@@ -1,0 +1,707 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-atomic-rs232-a136",
+  "kind": "accessory",
+  "catalogId": "m5stack-atomic-rs232-a136",
+  "title": "M5Stack ATOMIC RS232 · A136",
+  "summary": "MAX232 双向TTL/RS232电平转换，12V输入降压至5V；RS232外线不等于主控TTL串口。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T06:49:18Z",
+  "hardwareRevision": "A136; user hardware revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A136",
+    "family": "ATOMIC Base",
+    "controller": "MAX232ESE"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "SKU/主要器件",
+      "value": {
+        "sku": "A136",
+        "controller": "MAX232ESE"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "pin-map",
+      "label": "官方底部接口针表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "",
+          "",
+          "1",
+          "3V3"
+        ],
+        [
+          "",
+          "2",
+          "3",
+          "UART_RX"
+        ],
+        [
+          "",
+          "4",
+          "5",
+          "UART_TX"
+        ],
+        [
+          "5V",
+          "6",
+          "7",
+          ""
+        ],
+        [
+          "GND",
+          "8",
+          "9",
+          ""
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "compatibility-restriction",
+      "label": "官方排除主控",
+      "value": [
+        "C008-C"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "compat-layer"
+      ]
+    },
+    {
+      "id": "size-conflict",
+      "label": "规格表与尺寸图",
+      "value": {
+        "specificationTable": "24x48x18mm",
+        "drawing": "24x48x17.5mm"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "common-board-template",
+      "label": "Common Type A板形模板",
+      "value": {
+        "width": 20,
+        "length": 43.8,
+        "thickness": 1,
+        "claim": "common template, not target SKU PCB layout"
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "common-atomic-cad"
+      ],
+      "method": "Native Common Atomic Type A STEP component bounding box read with OpenCascade; only rigid placement, no scale.",
+      "unit": "mm"
+    },
+    {
+      "id": "host-pin-differences",
+      "label": "主控GPIO矩阵",
+      "value": {
+        "C008": {
+          "2": "G21",
+          "3": "G22",
+          "4": "G25",
+          "5": "G19",
+          "7": "G23",
+          "9": "G33"
+        },
+        "C008-B": {
+          "2": "G21",
+          "3": "G22",
+          "4": "G25",
+          "5": "G19",
+          "7": "G23",
+          "9": "G33"
+        },
+        "C008-C": {
+          "2": "G21",
+          "3": "G22/I2S_DOUT",
+          "4": "G25",
+          "5": "G19/I2S_BLCK",
+          "7": "G23/I2S_DIN",
+          "9": "G33/I2S_LRCK"
+        },
+        "C123": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        },
+        "C124": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        },
+        "C126": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "compat-hosts"
+      ],
+      "notes": "Physical bus pins map to different GPIOs on original ATOM and S3/S3R. No runtime implementation is inferred."
+    },
+    {
+      "id": "external-power",
+      "label": "外部供电",
+      "value": {
+        "input": 12,
+        "output": 5,
+        "unit": "V"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "pin-conflict",
+      "label": "UART方向资料冲突",
+      "value": {
+        "productPinMap": {
+          "bus3": "UART_RX",
+          "bus5": "UART_TX"
+        },
+        "compatibilityTemplate": {
+          "bus3": "UART_TX",
+          "bus5": "UART_RX"
+        },
+        "stickerATOM": {
+          "RX": 22,
+          "TX": 19
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "compat-layer",
+        "photo-front",
+        "schematic-image-2"
+      ],
+      "notes": "Product schematic and sticker agree with bus3 RX / bus5 TX; preserve template conflict and require explicit mapping review."
+    },
+    {
+      "id": "terminal-name-conflict",
+      "label": "端子名称资料差异",
+      "value": "Specification table says VH3.96; package listing says HT3.96. Model uses only the corroborated4-position3.96mm geometry and does not assert exact mating manufacturer.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Pin1 and plug compatibility remain unverified."
+    },
+    {
+      "id": "cad-source-scope",
+      "label": "专用CAD检索范围",
+      "value": "Exact SKU names absent from the fixed M5_Hardware repository tree and no Structures link on these product pages; Common Atomic Type A is a blank PCB template, not a substitute exact SKU assembly.",
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-hardware-tree",
+        "official-docs",
+        "common-atomic-cad"
+      ]
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "官方程序调查",
+      "value": "Official documentation provides host-side examples/EasyLoader links. These accessories contain no standalone ESP32 host; a host example is not accessory factory firmware.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-0",
+      "label": "External Port",
+      "value": "VH-3.96 4P",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Level Conversion Chip",
+      "value": "MAX232",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-2",
+      "label": "DC-DC",
+      "value": "A0Z1282CI",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Housing Material",
+      "value": "Plastic (PC)",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Product Size",
+      "value": "24.0 x 48.0 x 18.0mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Product Weight",
+      "value": "9.4g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Package Size",
+      "value": "136.0 x 92.0 x 13.0mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Gross Weight",
+      "value": "14.5g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimensions-pdf",
+      "title": "Atomic RS232 Base Model Size PDF",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf",
+      "fetchedAt": "2026-11-26T06:26:11Z",
+      "mediaType": "application/pdf",
+      "bytes": 65383,
+      "sha256": "35bfdf3aecc0675f65a9171b59a3ed65b2507281207bfa6c52ea44c2c5c9112f"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack A136 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/atomic-rs232-base-w-o-atom-lite",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/atomic-rs232-base-w-o-atom-lite",
+      "fetchedAt": "2026-11-26T06:24:59Z",
+      "mediaType": "text/html",
+      "bytes": 695431,
+      "sha256": "92aec6f41f7f9cb20eaf8f8f92e71475ca88259f6f2742ac2d0860b42c18254c"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack A136 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_558fcc93-e50d-467a-8c01-8eb791124975.webp?v=1691657818",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_558fcc93-e50d-467a-8c01-8eb791124975.webp?v=1691657818",
+      "fetchedAt": "2026-11-26T06:25:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 47681,
+      "sha256": "29fd86fa4f95102acf9fb80114109426f3dd6a5c2144bbcee20509d8a4b0d175"
+    },
+    {
+      "id": "dimensions",
+      "title": "dimensions",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm_page_01.png",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm_page_01.png",
+      "fetchedAt": "2026-11-26T06:26:16Z",
+      "mediaType": "image/jpg",
+      "bytes": 1398596,
+      "sha256": "6b1fcb84d50e4e6a36b4ef666e762b90443468591de7f70bfd2758d439c08739"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack A136 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_b9e329f1-58da-4bee-97fd-ea3d29e97d51.webp?v=1691657816",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_b9e329f1-58da-4bee-97fd-ea3d29e97d51.webp?v=1691657816",
+      "fetchedAt": "2026-11-26T06:24:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 26141,
+      "sha256": "e4f632d490186bf204b42fdfebb8b70d7a73b6e0dc097dcad94219dbbced96d6"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack A136 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_45a9b549-5b68-4aa7-9ac7-2e70760b8a4b.webp?v=1691657816",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_45a9b549-5b68-4aa7-9ac7-2e70760b8a4b.webp?v=1691657816",
+      "fetchedAt": "2026-11-26T06:25:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 48423,
+      "sha256": "eeb20f0763c025f50b1efbf09389da87387b0d91b15fc24a8069bee4f575ae5f"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack A136 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_60d6b863-dac0-44e0-acac-5e098edf7970.webp?v=1691657817",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_60d6b863-dac0-44e0-acac-5e098edf7970.webp?v=1691657817",
+      "fetchedAt": "2026-11-26T06:25:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21925,
+      "sha256": "397cedc7f8d4d580dfe285becda117f471222d81428d328b981d62c94ec92ba2"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack A136 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_bf362a9b-4516-4848-a1fd-93f27d731bac.webp?v=1691657817",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_bf362a9b-4516-4848-a1fd-93f27d731bac.webp?v=1691657817",
+      "fetchedAt": "2026-11-26T06:24:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 59781,
+      "sha256": "aa1ab64d47dcabf8c93e5725b07d2680280d312c789140de67090bc91bf7d768"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack A136 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_63b19fc5-5959-410a-8da1-eecfa30ae4e0.webp?v=1691657816",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_63b19fc5-5959-410a-8da1-eecfa30ae4e0.webp?v=1691657816",
+      "fetchedAt": "2026-11-26T06:25:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 23389,
+      "sha256": "58fbb05a515fea4d3f09153d0da1abe25e9cdccb8b15d4fcfadc492dcb4b6668"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack A136 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_0d899569-3374-46df-8301-28bf5e023b7a.webp?v=1691657817",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_0d899569-3374-46df-8301-28bf5e023b7a.webp?v=1691657817",
+      "fetchedAt": "2026-11-26T06:24:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 115288,
+      "sha256": "a0688bcc75236206c7333b2a9f2a90978c1b60705af2fd3b475cea92935bb845"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack A136 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_314d9e7b-b152-4db5-a41e-16faeb8c1cb9.webp?v=1691657817",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_314d9e7b-b152-4db5-a41e-16faeb8c1cb9.webp?v=1691657817",
+      "fetchedAt": "2026-11-26T06:25:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 60455,
+      "sha256": "08d9106172b6e815da119237293a567856e5099424b7bc69b3185283611717de"
+    },
+    {
+      "id": "compat-layer",
+      "title": "M5Stack official ATOMIC compatibility data",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_atomic_compatible.json",
+      "archiveName": "compat-layer.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_atomic_compatible.json",
+      "fetchedAt": "2026-11-26T06:30:03Z",
+      "mediaType": "application/json",
+      "bytes": 13657,
+      "sha256": "b90bce0c9322e83e178806ab83441ecb32fedbbbd9f56c5027d0245790a2b5f2"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack A136 official photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_1e2b069a-023d-410f-a795-c907be66e238.webp?v=1691657815",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_1e2b069a-023d-410f-a795-c907be66e238.webp?v=1691657815",
+      "fetchedAt": "2026-11-26T06:25:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 33400,
+      "sha256": "480123beb8db787e12fcc13e311141621016be1fea3bcc4a231d2ff72391428d"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack A136 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_91f20f62-16f7-4699-9aa2-af9406792eb3.webp?v=1691657816",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_91f20f62-16f7-4699-9aa2-af9406792eb3.webp?v=1691657816",
+      "fetchedAt": "2026-11-26T06:24:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43109,
+      "sha256": "04a9f321b5bc47270e6b1afa52b704bfa5bb8ba4529bb0e7c7920c949e61e71a"
+    },
+    {
+      "id": "wiring-image-1",
+      "title": "schematics",
+      "kind": "pin-map",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20RS232%20Base/img-0b5ff32c-a49e-4f05-a4e7-9ef94207bc70.webp",
+      "archiveName": "wiring-image-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20RS232%20Base/img-0b5ff32c-a49e-4f05-a4e7-9ef94207bc70.webp",
+      "fetchedAt": "2026-11-26T06:30:05Z",
+      "mediaType": "image/webp",
+      "bytes": 59494,
+      "sha256": "786621d92c0338c26cd564e7b3cffb68da2c0e35951a3da7ca4dbd379d798aab"
+    },
+    {
+      "id": "schematic-image-2",
+      "title": "schematics",
+      "kind": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20RS232%20Base/img-0b5ff32c-a49e-4f05-a4e7-9ef94207bc70.webp",
+      "archiveName": "schematic-image-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20RS232%20Base/img-0b5ff32c-a49e-4f05-a4e7-9ef94207bc70.webp",
+      "fetchedAt": "2026-11-26T06:30:05Z",
+      "mediaType": "image/webp",
+      "bytes": 59494,
+      "sha256": "786621d92c0338c26cd564e7b3cffb68da2c0e35951a3da7ca4dbd379d798aab"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack A136 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/A136",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atomic_RS232_Base",
+      "fetchedAt": "2026-11-26T06:25:01Z",
+      "mediaType": "text/html",
+      "bytes": 132561,
+      "sha256": "be56e416ca95b6a9413faf666fe55be7e74deaede76d4f9cf83226feba1adbd0"
+    },
+    {
+      "id": "compat-hosts",
+      "title": "M5Stack official ATOM host pin definitions",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "archiveName": "compat-hosts.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "fetchedAt": "2026-11-26T06:30:04Z",
+      "mediaType": "application/json",
+      "bytes": 4742,
+      "sha256": "351703f2170c7d3a692b07d8199984f9e20da2721267a5b4434a706bd05bd515"
+    },
+    {
+      "id": "manufacturer-hardware-tree",
+      "title": "M5Stack hardware repository tree at fixed revision",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "kind": "manufacturer-cad-discovery",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:38:49Z",
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38",
+      "bytes": 244573,
+      "mediaType": "application/json",
+      "archiveName": "hardware-tree.json",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      }
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack A136 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_45a9b549-5b68-4aa7-9ac7-2e70760b8a4b.webp?v=1691657816",
+      "archiveName": "reference-front.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_45a9b549-5b68-4aa7-9ac7-2e70760b8a4b.webp?v=1691657816",
+      "fetchedAt": "2026-11-26T06:25:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 48423,
+      "sha256": "eeb20f0763c025f50b1efbf09389da87387b0d91b15fc24a8069bee4f575ae5f"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack A136 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_63b19fc5-5959-410a-8da1-eecfa30ae4e0.webp?v=1691657816",
+      "archiveName": "reference-back.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_63b19fc5-5959-410a-8da1-eecfa30ae4e0.webp?v=1691657816",
+      "fetchedAt": "2026-11-26T06:25:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 23389,
+      "sha256": "58fbb05a515fea4d3f09153d0da1abe25e9cdccb8b15d4fcfadc492dcb4b6668"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack A136 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_bf362a9b-4516-4848-a1fd-93f27d731bac.webp?v=1691657817",
+      "archiveName": "reference-oblique.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_bf362a9b-4516-4848-a1fd-93f27d731bac.webp?v=1691657817",
+      "fetchedAt": "2026-11-26T06:24:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 59781,
+      "sha256": "aa1ab64d47dcabf8c93e5725b07d2680280d312c789140de67090bc91bf7d768"
+    },
+    {
+      "id": "photo-connector",
+      "title": "M5Stack A136 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_b9e329f1-58da-4bee-97fd-ea3d29e97d51.webp?v=1691657816",
+      "archiveName": "reference-connector.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_b9e329f1-58da-4bee-97fd-ea3d29e97d51.webp?v=1691657816",
+      "fetchedAt": "2026-11-26T06:24:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 26141,
+      "sha256": "e4f632d490186bf204b42fdfebb8b70d7a73b6e0dc097dcad94219dbbced96d6"
+    },
+    {
+      "id": "common-atomic-cad",
+      "title": "M5Stack common Atomic Type A structure Atomic_Type_A.step",
+      "kind": "manufacturer-common-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "fetchedAt": "2026-11-26T06:27:01Z",
+      "mediaType": "text/plain",
+      "bytes": 120995,
+      "sha256": "d4393811beca60ce0efd0bd1b1c729c350d0bd9f4c58a5ec61faed305488d104",
+      "archiveName": "Atomic_Type_A.step",
+      "status": "fetched",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "notes": "Common Type A blank PCB outline only. Not SKU-specific CAD or component layout."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-26T16:50:07Z",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "id": "cad-license",
+      "title": "M5_Hardware MIT license",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "license.txt"
+    }
+  ],
+  "assets": [
+    {
+      "id": "common-atomic-cad",
+      "sourceId": "common-atomic-cad",
+      "role": "manufacturer-common-pcb-outline-template",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "localUrl": "../assets/m5stack-atomic-rs232-a136/common-atomic-type-a.step"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "sku-pcb-layout",
+      "label": "该SKU的PCB/层叠/内部布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "common-atomic-cad",
+        "official-docs"
+      ],
+      "notes": "Common template and visible photograph do not establish layout or hidden component heights."
+    },
+    {
+      "id": "connection-fit",
+      "label": "逐针3D方位/插合深度/主机对接位置",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "photo-connector"
+      ],
+      "notes": "Anchors are source-constrained estimates. No auto mounting/cables."
+    },
+    {
+      "id": "guest-support",
+      "label": "客体外设与实机验证",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "This batch is visual-only."
+    }
+  ],
+  "collectionNotes": [
+    "外壳按该SKU官方尺寸图与多视图照片重建，未找到该SKU专用CAD；Common Atomic Type A STEP仅为PCB轮廓模板，不能当作本型号完整PCB工程。",
+    "板厚/轮廓采用公开Common模板并与照片核对，实际布局、隐藏器件和层叠仍未知；PCB上保留UNKNOWN。可见照片面只表示外观，不表示布局/电气验证。",
+    "接口空腔、插针和支撑按图纸/照片近似；逐针3D插合方位和隐藏深度未独立核验，未生成已连接线缆或自动吸附主控。",
+    "本批仅外观/知识与连接规划；GPIO/I²C/UART/CAN/SPI、供电压降/隔离/终端电阻及实机行为均未模拟。",
+    "规格表与独立尺寸图不一致；模型采用尺寸图24×48×17.5mm，完整装配/照片对照不等于制造精度证明。",
+    "浏览器正反侧视、照片叠图、金色/紫透、UNKNOWN可读性和mini/iframe仍待验收。",
+    "RS232文档/原理图/背贴的RX/TX与官方compat UART模板方向相反；不得无条件继承模板或自动判为已兼容。",
+    "UNKNOWN显示标识改用512×128透明粗体字图，字形实际高约2.2mm，在原模板板面原位置显示；非原厂丝印，不改变未知布局或模拟支持结论。"
+  ]
+}

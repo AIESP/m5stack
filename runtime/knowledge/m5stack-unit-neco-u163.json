@@ -1,0 +1,593 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-neco-u163",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-neco-u163",
+  "title": "M5Stack Neco RGB Unit · U163",
+  "summary": "单块猫耳板预览；SKU包装含两块，第二块功能板未在本实例重复还原。35×WS2812C-2020 / tactile button 功能配件；按精确SKU原生结构或尺寸/原图建立独立外观和接口资料，未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T12:50:35Z",
+  "hardwareRevision": "U163; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U163",
+    "controller": "35×WS2812C-2020 / tactile button"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与器件身份",
+      "value": {
+        "sku": "U163",
+        "controller": "35×WS2812C-2020 / tactile button"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "grove-interface",
+      "label": "模块侧Grove方向/分组，非通用接线承诺",
+      "value": {
+        "protocol": "RGB-chain+button",
+        "addresses": [],
+        "black": "GND",
+        "red": "5V, detailedsourcegraph retained",
+        "yellow": "J1RGB-IN/J2RGB-OUT",
+        "white": "S1toGND sharedBTN net, no pull-updrawn",
+        "passThrough": false,
+        "notes": "Neco is active35LEDserialregeneration pluscommonbutton/power; not passiveyellowhub. OtherSKU hasoneexternalGrove endpoint, no topology inferred from internalheaders."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "reference-10",
+        "technical-image-18",
+        "technical-image-19",
+        "component-datasheet-2"
+      ]
+    },
+    {
+      "id": "electrical-boundaries",
+      "label": "公开原理图/器件资料电气边界，非实测",
+      "value": {
+        "supplyV": 5,
+        "ledsPerBoard": 35,
+        "boardsPerPackage": 2,
+        "chain": "J1 pin2yellowIN ->U1…U35 DIN/DOUT ->J2 pin2yellowOUT, active serial regeneration, not yellow passivebus. LED spatial indices not calibrated from schematic alone.",
+        "shared": "J1/J2 red5V andblackGND directcommon; whitePIN1 directcommon withS1 toGND, no pull-up drawn. Wired button net acrosschain, not a second independent input.",
+        "logic": "FetchedWS2812C-2020 manual: VDD maximumrating3.7–5.3V, inputabsolute-0.3..VDD+0.7, atVDD5V VIH min2.7V/VILmax0.7V; distinguish absolute from operation and check actualhost VOH/waveform. Not a3.3V wholeboard supply certification.",
+        "current": "Source5mA perLED,35perboard; not a measured wholeboard or fullwhite transient budget. Manufacturer recommends brightness20 and avoiding prolonged all-on.",
+        "connector": "Two source-native whiteHY2.0-4P sockets; printed arrows/IN/OUT preserved. No automatic mating/physical pin1 calibration or implemented RGB/button route.",
+        "note": "Grove RGB serial chain, not I2C/Qwiic or a passiveHub; address-free timing and current budgets still apply. Packaging2boards is not70LED on one board."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "reference-10",
+        "technical-image-18",
+        "technical-image-19",
+        "component-datasheet-2"
+      ]
+    },
+    {
+      "id": "dimension-scope",
+      "label": "完整外廓与壳体/套装范围",
+      "value": {
+        "dimensions": {
+          "width": 47.1463,
+          "height": 44.592,
+          "depth": 10.1415,
+          "unit": "mm",
+          "basis": "native-cad-and-drawing-or-explicit-source-estimates",
+          "sourceId": "dimensions",
+          "scope": "OneNeco board of two in SKUpackage. NativeSTEP complete geometry47.1463×44.592×10.1415 unscaled, roundedexactdoc/drawing47.1×44.6×10.1; historicalsource dimensions maydiffer."
+        },
+        "sourceCaseMm": null
+      },
+      "basis": "image-measurement",
+      "uncertainty": "NativeCAD tessellation within0.05mm; independentcomponent/board silhouette heights andcamera mapping +/-1.0mm estimates, exactmanufacturing/opticalfit unverified.",
+      "method": "Native source completebounds and explicit case/drawing/photograph component estimates; complete vsrounded product scopes disclosed, no optical ormanufacturing fit certification.",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "native-source-selection",
+      "label": "固定SKU原生结构选择",
+      "value": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "revision": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "paths": [
+          "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Neco%20Unit/NECO.stp"
+        ],
+        "scope": "NecoexternalSTEP is anindependentofficiallinkedfile, notcovered bypinnedrepositoryMIT/license/commit; preserveits ownhash/UTC/sourcepath. Allnativegeometryunscaled."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "cad-linked"
+      ]
+    },
+    {
+      "id": "chain-networks",
+      "label": "35灯再生链/共用按键与供电，非被动Hub",
+      "value": {
+        "ledsPerBoard": 35,
+        "boardsPerPackage": 2,
+        "chain": "J1 pin2yellowIN ->U1…U35 DIN/DOUT ->J2 pin2yellowOUT, active serial regeneration, not yellow passivebus. LED spatial indices not calibrated from schematic alone.",
+        "shared": "J1/J2 red5V andblackGND directcommon; whitePIN1 directcommon withS1 toGND, no pull-up drawn. Wired button net acrosschain, not a second independent input.",
+        "logic": "FetchedWS2812C-2020 manual: VDD maximumrating3.7–5.3V, inputabsolute-0.3..VDD+0.7, atVDD5V VIH min2.7V/VILmax0.7V; distinguish absolute from operation and check actualhost VOH/waveform. Not a3.3V wholeboard supply certification.",
+        "current": "Source5mA perLED,35perboard; not a measured wholeboard or fullwhite transient budget. Manufacturer recommends brightness20 and avoiding prolonged all-on."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "reference-10",
+        "technical-image-18",
+        "technical-image-19",
+        "component-datasheet-2"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "LED Model",
+          "WS2812C-2020"
+        ],
+        [
+          "Current per LED",
+          "5mA"
+        ],
+        [
+          "Brightness Levels",
+          "256 levels"
+        ],
+        [
+          "Connection Type",
+          "Serial cascading interface"
+        ],
+        [
+          "Operating Temperature",
+          "0-85°C"
+        ],
+        [
+          "Number of Colors",
+          "16,777,216 colors"
+        ],
+        [
+          "Product Size",
+          "47.1 x 44.6 x 10.1mm"
+        ],
+        [
+          "Product Weight",
+          "9.6g"
+        ],
+        [
+          "Package Size",
+          "99.0 x 66.0 x 27.0mm"
+        ],
+        [
+          "Gross Weight",
+          "52.8g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit Neco",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.B",
+          "GND",
+          "5V",
+          "DATA",
+          "BTN"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "software-and-firmware-investigation",
+      "label": "主机示例/内部固件调查，未下载二进制",
+      "value": {
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/FastLED/FastLED/wiki/Overview",
+            "title": "Unit Neco Arduino Library"
+          },
+          {
+            "heading": "Arduino",
+            "url": "/en/arduino/projects/unit/unit_neco",
+            "title": "Unit Neco Arduino Tutorial"
+          }
+        ],
+        "internalReadmeSourceIds": [],
+        "role": "Hostexamples/libraries andSTM32/moduleinternalfirmware. RollerlinkedREADMEisU182withoptionalslipring; exactLiteproductionimage notindependentlyconfirmed. NecoLEDchain has noindependentESP32image; U221isPoE-P4addon; SIM7028internalfirmware notESP32.",
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmwareBinary": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U163",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Neco",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:50Z",
+      "sha256": "ad16da949cb056311171c22280547dbe0358050bee9e75b1bfc9547e01b16d73",
+      "bytes": 134549,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/neco-unit-with-led-ws2812c",
+      "resolvedUrl": "https://shop.m5stack.com/products/neco-unit-with-led-ws2812c",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:54Z",
+      "sha256": "7e58ad9ee423b8f1bbc17accaf4cb4c488900ac5ae9e3fe3e6e6748c412fa63e",
+      "bytes": 701135,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_0b96877e-faac-45aa-80f9-a6d29e0a3605.webp?v=1687344735",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_0b96877e-faac-45aa-80f9-a6d29e0a3605.webp?v=1687344735",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:58Z",
+      "sha256": "3cf4423c290eec2a34877c4b87b27abf7b350d25d111dcd166e7115613824462",
+      "bytes": 53554,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d0f5182a-f0d5-4b7d-93ef-aecfdffca998.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d0f5182a-f0d5-4b7d-93ef-aecfdffca998.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:58Z",
+      "sha256": "2cc2281dce3362e0f45f119c9b9a4026d8b9bad39e9fdd1556b9c36ccd61568b",
+      "bytes": 105462,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_f38428aa-d9e5-4ce2-84bb-e3c4badcaad4.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_f38428aa-d9e5-4ce2-84bb-e3c4badcaad4.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:58Z",
+      "sha256": "391c747baa4f53f953e3ac25318e23d1ca5f6dc8090332c416dc2df2ee68b088",
+      "bytes": 41672,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_5d6c8116-2b35-485d-9680-10c8e802809c.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_5d6c8116-2b35-485d-9680-10c8e802809c.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:58Z",
+      "sha256": "77426d747a97b847a6f2656d02c023092ce5b586884c559b942b175db0b55f95",
+      "bytes": 44725,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_388e3c7b-9b2a-4686-bbbc-d7ef616e3ad2.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_388e3c7b-9b2a-4686-bbbc-d7ef616e3ad2.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:01Z",
+      "sha256": "e1af66bbb65cdca4380506c5bb658ce32452ff52ad3e0de192f0dd678458a1c9",
+      "bytes": 46266,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_eba41151-1f75-4ff5-9d68-cc9a2664e0ac.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_eba41151-1f75-4ff5-9d68-cc9a2664e0ac.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:01Z",
+      "sha256": "4741cf1fbc6d6d8f7db4daf68bb803f9c0db5471dab800d7123c6cda5d41b0e5",
+      "bytes": 44812,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "title": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_c0c446d9-ec1c-486c-9214-b890efad5054.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_c0c446d9-ec1c-486c-9214-b890efad5054.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:01Z",
+      "sha256": "b72f2d3028b4607c1b94811106e2514f10e07c89c2ceadba2b99453f52994eba",
+      "bytes": 26617,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-6.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "title": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_4c2a20ed-a3d7-41e0-ba39-ba1b90a36427.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_4c2a20ed-a3d7-41e0-ba39-ba1b90a36427.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:01Z",
+      "sha256": "8ca18b2181e504db83bf4c8976df3d038209d3566ab35cac3e749be9d8d1ca93",
+      "bytes": 26994,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-7.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "title": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_25353d3e-bd0e-4336-a602-4d3fcb84dbbd.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_25353d3e-bd0e-4336-a602-4d3fcb84dbbd.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:05Z",
+      "sha256": "9cd990fd5038d13c76204bffb06adbd39fbe03fd18ab050963cf8f2ca58afc7d",
+      "bytes": 33179,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-8.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-9",
+      "title": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_6b000bed-1ec9-48a8-8af8-bf0b1aad4c03.webp?v=1688350586",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_6b000bed-1ec9-48a8-8af8-bf0b1aad4c03.webp?v=1688350586",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:05Z",
+      "sha256": "fc9de24729e50693d09166627fbf1b7613943d5486b784ec8a1c63951f584cd8",
+      "bytes": 40776,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-9.webp",
+      "kind": "product-photo",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "reference-10",
+      "title": "reference-10",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/618/Sch_neco-unit.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/618/Sch_neco-unit.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:06Z",
+      "sha256": "9f3df7508654832aba7fc60db9b0151c8ac1f7aa321d5b2a9dccfffd926e79d9",
+      "bytes": 259528,
+      "mediaType": "application/pdf",
+      "archiveName": "reference-10.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "technical-image-18",
+      "title": "technical-image-18",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/618/Sch_neco-unit_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/618/Sch_neco-unit_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:07Z",
+      "sha256": "961e4437ab3fdc5459927c17eedce6ffa812815533525785d8d94ed07f3094a2",
+      "bytes": 578452,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-18.png",
+      "kind": "schematic",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "technical-image-19",
+      "title": "technical-image-19",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/618/Sch_neco-unit_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/618/Sch_neco-unit_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:06Z",
+      "sha256": "961e4437ab3fdc5459927c17eedce6ffa812815533525785d8d94ed07f3094a2",
+      "bytes": 578452,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-19.png",
+      "kind": "schematic",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-20",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/767/U163_Model_Size_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/767/U163_Model_Size_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:06Z",
+      "sha256": "477a757107ef3532bd46bcf4cdb791090027fc5cd0c3b09e1d65e394cf6d22be",
+      "bytes": 465392,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-20.png",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:09Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "cad-linked",
+      "title": "cad-linked",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Neco%20Unit/NECO.stp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Neco%20Unit/NECO.stp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:03:13Z",
+      "sha256": "fd8e70ffe7d8c571c6060d6c3fe2910ca26b3ab7df258bf815fecb1c5a17dbec",
+      "bytes": 2386141,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-linked.stp",
+      "kind": "manufacturer-cad",
+      "discoveredFrom": "official-docs",
+      "notes": "Official documentation externalSTEP; not in pinnedM5_Hardware tree, independent contentSHA/UTC. No explicit open license for this linkedSTEP verified; manufacturer rights retained."
+    },
+    {
+      "id": "component-datasheet-2",
+      "title": "WS2812C-2020 Datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Neco%20Unit/WS2812C-2020.PDF",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Neco%20Unit/WS2812C-2020.PDF",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:06:03Z",
+      "sha256": "d94ce9b1922493d888b5b94489765b834761acbfad1d9c2d7808a5d8a47883f5",
+      "bytes": 759366,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-2.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_0b96877e-faac-45aa-80f9-a6d29e0a3605.webp?v=1687344735",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-0.webp"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d0f5182a-f0d5-4b7d-93ef-aecfdffca998.webp?v=1688350586",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-1.webp"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_f38428aa-d9e5-4ce2-84bb-e3c4badcaad4.webp?v=1688350586",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-2.webp"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_5d6c8116-2b35-485d-9680-10c8e802809c.webp?v=1688350586",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-3.webp"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_388e3c7b-9b2a-4686-bbbc-d7ef616e3ad2.webp?v=1688350586",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-4.webp"
+    },
+    {
+      "id": "reference-5",
+      "sourceId": "photo-5",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_eba41151-1f75-4ff5-9d68-cc9a2664e0ac.webp?v=1688350586",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-5.webp"
+    },
+    {
+      "id": "reference-6",
+      "sourceId": "photo-6",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_c0c446d9-ec1c-486c-9214-b890efad5054.webp?v=1688350586",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-6.webp"
+    },
+    {
+      "id": "reference-7",
+      "sourceId": "photo-7",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_4c2a20ed-a3d7-41e0-ba39-ba1b90a36427.webp?v=1688350586",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-7.webp"
+    },
+    {
+      "id": "reference-8",
+      "sourceId": "photo-8",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_25353d3e-bd0e-4336-a602-4d3fcb84dbbd.webp?v=1688350586",
+      "localUrl": "./assets/m5stack-unit-neco-u163/photo-8.webp"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "本SKU客体路由/输入输出",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only; no protocol, firmware or physicalacceptance."
+    },
+    {
+      "id": "layout-stackup-fit",
+      "label": "PCB电气布局/层叠/隐藏结构与实物插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Neco native3D geometry retained separately; no manufacturingelectricalPCB/stackup accepted. Otherboardenvelopes/hiddenheight remainestimated."
+    }
+  ],
+  "collectionNotes": [
+    "单块猫耳板预览；SKU包装含两块，第二块功能板未在本实例重复还原。",
+    "Source-backed visual/knowledge only; this exactSKU guest protocol/input/output andelectricalrouting unavailable. No downloadedfirmware binary, simulatedLED/motor/display/RF animation or network/ranging injection.",
+    "No browserGPU/WebGL, mini/iframe, realhardware or calibrated1:1camera acceptance. ActualThree meshes/UV/matrices exported to independentBlenderCPU; shader/transparentordering/fontdifferences remain.",
+    "Source-native geometry unscaled whereavailable. Explicitestimatedcomponentheights/photo relief/hiddenconnector depth/seating and physicalpin1/mating unverified; no connectedcableanchors or interactivecontrols.",
+    "Grove RGB serial chain, not I2C/Qwiic or a passiveHub; address-free timing and current budgets still apply. Packaging2boards is not70LED on one board.",
+    "OneNeco board of two in SKUpackage. NativeSTEP complete geometry47.1463×44.592×10.1415 unscaled, roundedexactdoc/drawing47.1×44.6×10.1; historicalsource dimensions maydiffer.",
+    "OfficialexternalNECO.stp contains1solid+1open-shell, both retained; everytriangle ofsource0 appears once in explicitmaterialpartitions. No sourceSTEP displaycolors, regionalblack/white/yellow/metal assignments estimated fromofficialphotos.",
+    "PCB/components geometry knownfromnativeSTEP, electricalPCBengineering/layout/stackup/heightrevision stillunverified. Small0.001mmrearUNKNOWN annotationcarrier does not replace nativeCAD or physicalsilkscreen. Boardandallcomponents remain fixed; no fakecase or disassembly.",
+    "35nativeLEDpositions andfrontphoto appearance retained; schematicU1..35 ordernotspatiallyverified andnoLEDIndex/hotspot/emissionregistered. Packagingcontains2boards/70LEDexample, oneboardpreviewhas35.",
+    "Researchoriginals/rawHTML/thirdpartycomponentPDF/sourceREADME/duplicatehugeimages andacquisitionreceipts remainlocal, publicfrozeninputsonlynecessaryCAD/selectedphotos/schematic/dimensions/license/structuredmanifest."
+  ]
+}

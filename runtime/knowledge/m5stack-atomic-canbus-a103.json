@@ -1,0 +1,682 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-atomic-canbus-a103",
+  "kind": "accessory",
+  "catalogId": "m5stack-atomic-canbus-a103",
+  "title": "M5Stack ATOMIC CANBus · A103",
+  "summary": "CA-IS3050G隔离CAN收发器及隔离DC-DC；主机必须提供CAN控制器，产品针表UART字样不意味着UART转CAN。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T06:49:18Z",
+  "hardwareRevision": "A103; user hardware revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A103",
+    "family": "ATOMIC Base",
+    "controller": "CA-IS3050G"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "SKU/主要器件",
+      "value": {
+        "sku": "A103",
+        "controller": "CA-IS3050G"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "pin-map",
+      "label": "官方底部接口针表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "",
+          "",
+          "1",
+          "3V3"
+        ],
+        [
+          "",
+          "2",
+          "3",
+          "UART_TX"
+        ],
+        [
+          "",
+          "4",
+          "5",
+          "UART_RX"
+        ],
+        [
+          "5V",
+          "6",
+          "7",
+          ""
+        ],
+        [
+          "GND",
+          "8",
+          "9",
+          ""
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "compatibility-restriction",
+      "label": "官方排除主控",
+      "value": [
+        "C008-C"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "compat-layer"
+      ]
+    },
+    {
+      "id": "size-conflict",
+      "label": "规格表与尺寸图",
+      "value": {
+        "specificationTable": "24x48x18mm",
+        "drawing": "24x48x17.5mm"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "common-board-template",
+      "label": "Common Type A板形模板",
+      "value": {
+        "width": 20,
+        "length": 43.8,
+        "thickness": 1,
+        "claim": "common template, not target SKU PCB layout"
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "common-atomic-cad"
+      ],
+      "method": "Native Common Atomic Type A STEP component bounding box read with OpenCascade; only rigid placement, no scale.",
+      "unit": "mm"
+    },
+    {
+      "id": "host-pin-differences",
+      "label": "主控GPIO矩阵",
+      "value": {
+        "C008": {
+          "2": "G21",
+          "3": "G22",
+          "4": "G25",
+          "5": "G19",
+          "7": "G23",
+          "9": "G33"
+        },
+        "C008-B": {
+          "2": "G21",
+          "3": "G22",
+          "4": "G25",
+          "5": "G19",
+          "7": "G23",
+          "9": "G33"
+        },
+        "C008-C": {
+          "2": "G21",
+          "3": "G22/I2S_DOUT",
+          "4": "G25",
+          "5": "G19/I2S_BLCK",
+          "7": "G23/I2S_DIN",
+          "9": "G33/I2S_LRCK"
+        },
+        "C123": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        },
+        "C124": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        },
+        "C126": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "compat-hosts"
+      ],
+      "notes": "Physical bus pins map to different GPIOs on original ATOM and S3/S3R. No runtime implementation is inferred."
+    },
+    {
+      "id": "can-levels",
+      "label": "CAN接口及隔离",
+      "value": {
+        "terminals": [
+          "CAN_H",
+          "CAN_L",
+          "NC",
+          "SHIELD"
+        ],
+        "hostSignals": [
+          "CAN_TX",
+          "CAN_RX"
+        ],
+        "commonModeV": [
+          -12,
+          12
+        ],
+        "power": "host5V through isolated DC-DC; third terminalNC"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image-2",
+        "photo-front"
+      ],
+      "notes": "UART naming in generic pin table is not a UART-to-CAN protocol bridge."
+    },
+    {
+      "id": "cad-source-scope",
+      "label": "专用CAD检索范围",
+      "value": "Exact SKU names absent from the fixed M5_Hardware repository tree and no Structures link on these product pages; Common Atomic Type A is a blank PCB template, not a substitute exact SKU assembly.",
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-hardware-tree",
+        "official-docs",
+        "common-atomic-cad"
+      ]
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "官方程序调查",
+      "value": "Official documentation provides host-side examples/EasyLoader links. These accessories contain no standalone ESP32 host; a host example is not accessory factory firmware.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-0",
+      "label": "External Port",
+      "value": "HT3.96-4P",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-1",
+      "label": "CAN Transceiver Model",
+      "value": "CA-IS3050G",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Maximum Rate",
+      "value": "1Mbps",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Supported Nodes",
+      "value": "110",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Low Loop Delay",
+      "value": "150ns",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Common-mode Voltage",
+      "value": "-12V ~ 12V",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Operating Temperature",
+      "value": "0 ~ 40°C",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Casing Material",
+      "value": "Plastic (PC)",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Product Size",
+      "value": "24 x 48 x 18mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Package Size",
+      "value": "136 x 92 x 20mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Product Weight",
+      "value": "11.1g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-11",
+      "label": "Gross Weight",
+      "value": "15.6g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimensions-pdf",
+      "title": "Atomic CAN Base Model Size PDF",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/927/A103_model_size.pdf",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/927/A103_model_size.pdf",
+      "fetchedAt": "2026-11-26T06:26:15Z",
+      "mediaType": "application/pdf",
+      "bytes": 65383,
+      "sha256": "35bfdf3aecc0675f65a9171b59a3ed65b2507281207bfa6c52ea44c2c5c9112f"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack A103 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/atomic-canbus-base-ca-is3050g",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/atomic-canbus-base-ca-is3050g",
+      "fetchedAt": "2026-11-26T06:24:47Z",
+      "mediaType": "text/html",
+      "bytes": 698785,
+      "sha256": "f838a2382518c0a68b69ca5ad6eda0a1594a00ffa182725f425f9033198a5c7d"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack A103 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ad5bb6cc-23aa-4241-9bfc-530e43ecfb82.webp?v=1702007843",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ad5bb6cc-23aa-4241-9bfc-530e43ecfb82.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 35430,
+      "sha256": "a80704345da4779cf6928ff41965560f6e483554e64dc5b23ab8e658c0fcfc9a"
+    },
+    {
+      "id": "dimensions",
+      "title": "dimensions",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/927/A103_model_size_page_01.png",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/927/A103_model_size_page_01.png",
+      "fetchedAt": "2026-11-26T06:26:17Z",
+      "mediaType": "image/jpg",
+      "bytes": 1398596,
+      "sha256": "6b1fcb84d50e4e6a36b4ef666e762b90443468591de7f70bfd2758d439c08739"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack A103 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_bfad69dc-0526-4aa9-8e65-048e55a6fa6e.webp?v=1702007843",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_bfad69dc-0526-4aa9-8e65-048e55a6fa6e.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 19930,
+      "sha256": "3273a127fba8ed0c238db7c7515bcd31b0b4b3c14c2c52ee16770efccd67e1fa"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack A103 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_ebbb5d4e-8808-40ce-9b1d-29af819e1edc.webp?v=1702007843",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_ebbb5d4e-8808-40ce-9b1d-29af819e1edc.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22530,
+      "sha256": "420c35e4bbf5e67aa5c12285830fbc4fcde64e183f86536dddc8d368f3ad0aca"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack A103 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_1da0d317-7f55-4982-84c9-bd51dc2e4a8c.webp?v=1702007843",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_1da0d317-7f55-4982-84c9-bd51dc2e4a8c.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37418,
+      "sha256": "13855db26aedd22d53bec03a5f07203ea81d2a01626a11f70761594d7f83b46f"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack A103 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_578a4712-14b9-4498-8bec-1b6284dde417.webp?v=1702007843",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_578a4712-14b9-4498-8bec-1b6284dde417.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 57081,
+      "sha256": "d9dccbab7956ef8e7b2f5f77b0523ccce8f50e390a1126a4ac2e9e53740e2ac7"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack A103 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_23cbe316-6148-49d4-b215-3faf0f59a685.webp?v=1702007843",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_23cbe316-6148-49d4-b215-3faf0f59a685.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 100781,
+      "sha256": "14efcdaee6f502a396a5fce2fc6fe61b06a15f4014e6ff66acd81a5f7311a86a"
+    },
+    {
+      "id": "compat-layer",
+      "title": "M5Stack official ATOMIC compatibility data",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_atomic_compatible.json",
+      "archiveName": "compat-layer.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_atomic_compatible.json",
+      "fetchedAt": "2026-11-26T06:30:07Z",
+      "mediaType": "application/json",
+      "bytes": 13657,
+      "sha256": "b90bce0c9322e83e178806ab83441ecb32fedbbbd9f56c5027d0245790a2b5f2"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack A103 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_5a245ad9-80bb-4c8b-87fc-b850535a6e41.webp?v=1702007843",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_5a245ad9-80bb-4c8b-87fc-b850535a6e41.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43176,
+      "sha256": "2af26e2b60e5ab53e793d926dbc6b68ed46658c51b294638b69d8c359daea7e9"
+    },
+    {
+      "id": "wiring-image-1",
+      "title": "schematics",
+      "kind": "pin-map",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20CAN%20Base/img-fa481a72-f110-4866-9266-b67369f6ff2a.webp",
+      "archiveName": "wiring-image-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20CAN%20Base/img-fa481a72-f110-4866-9266-b67369f6ff2a.webp",
+      "fetchedAt": "2026-11-26T06:30:05Z",
+      "mediaType": "image/webp",
+      "bytes": 124300,
+      "sha256": "14471ad2d57d0bc57c1868501d55da2d06db7566782d6b0f7592247c5fe7cb19"
+    },
+    {
+      "id": "schematic-image-2",
+      "title": "schematics",
+      "kind": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20CAN%20Base/img-fa481a72-f110-4866-9266-b67369f6ff2a.webp",
+      "archiveName": "schematic-image-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20CAN%20Base/img-fa481a72-f110-4866-9266-b67369f6ff2a.webp",
+      "fetchedAt": "2026-11-26T06:30:08Z",
+      "mediaType": "image/webp",
+      "bytes": 124300,
+      "sha256": "14471ad2d57d0bc57c1868501d55da2d06db7566782d6b0f7592247c5fe7cb19"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack A103 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/A103",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atomic_CAN_Base",
+      "fetchedAt": "2026-11-26T06:24:53Z",
+      "mediaType": "text/html",
+      "bytes": 131638,
+      "sha256": "ff09a0f48f1f19a70cd988f40da8422dbb89b5b8bb269626e21c581ac4240561"
+    },
+    {
+      "id": "compat-hosts",
+      "title": "M5Stack official ATOM host pin definitions",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "archiveName": "compat-hosts.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "fetchedAt": "2026-11-26T06:30:06Z",
+      "mediaType": "application/json",
+      "bytes": 4742,
+      "sha256": "351703f2170c7d3a692b07d8199984f9e20da2721267a5b4434a706bd05bd515"
+    },
+    {
+      "id": "manufacturer-hardware-tree",
+      "title": "M5Stack hardware repository tree at fixed revision",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "kind": "manufacturer-cad-discovery",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:38:49Z",
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38",
+      "bytes": 244573,
+      "mediaType": "application/json",
+      "archiveName": "hardware-tree.json",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      }
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack A103 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_5a245ad9-80bb-4c8b-87fc-b850535a6e41.webp?v=1702007843",
+      "archiveName": "reference-front.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_5a245ad9-80bb-4c8b-87fc-b850535a6e41.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43176,
+      "sha256": "2af26e2b60e5ab53e793d926dbc6b68ed46658c51b294638b69d8c359daea7e9"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack A103 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_bfad69dc-0526-4aa9-8e65-048e55a6fa6e.webp?v=1702007843",
+      "archiveName": "reference-back.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_bfad69dc-0526-4aa9-8e65-048e55a6fa6e.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 19930,
+      "sha256": "3273a127fba8ed0c238db7c7515bcd31b0b4b3c14c2c52ee16770efccd67e1fa"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack A103 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_578a4712-14b9-4498-8bec-1b6284dde417.webp?v=1702007843",
+      "archiveName": "reference-oblique.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_578a4712-14b9-4498-8bec-1b6284dde417.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 57081,
+      "sha256": "d9dccbab7956ef8e7b2f5f77b0523ccce8f50e390a1126a4ac2e9e53740e2ac7"
+    },
+    {
+      "id": "photo-connector",
+      "title": "M5Stack A103 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_ebbb5d4e-8808-40ce-9b1d-29af819e1edc.webp?v=1702007843",
+      "archiveName": "reference-connector.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_ebbb5d4e-8808-40ce-9b1d-29af819e1edc.webp?v=1702007843",
+      "fetchedAt": "2026-11-26T06:24:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22530,
+      "sha256": "420c35e4bbf5e67aa5c12285830fbc4fcde64e183f86536dddc8d368f3ad0aca"
+    },
+    {
+      "id": "common-atomic-cad",
+      "title": "M5Stack common Atomic Type A structure Atomic_Type_A.step",
+      "kind": "manufacturer-common-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "fetchedAt": "2026-11-26T06:27:01Z",
+      "mediaType": "text/plain",
+      "bytes": 120995,
+      "sha256": "d4393811beca60ce0efd0bd1b1c729c350d0bd9f4c58a5ec61faed305488d104",
+      "archiveName": "Atomic_Type_A.step",
+      "status": "fetched",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "notes": "Common Type A blank PCB outline only. Not SKU-specific CAD or component layout."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-26T16:50:07Z",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "id": "cad-license",
+      "title": "M5_Hardware MIT license",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "license.txt"
+    }
+  ],
+  "assets": [
+    {
+      "id": "common-atomic-cad",
+      "sourceId": "common-atomic-cad",
+      "role": "manufacturer-common-pcb-outline-template",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "localUrl": "../assets/m5stack-atomic-canbus-a103/common-atomic-type-a.step"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "sku-pcb-layout",
+      "label": "该SKU的PCB/层叠/内部布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "common-atomic-cad",
+        "official-docs"
+      ],
+      "notes": "Common template and visible photograph do not establish layout or hidden component heights."
+    },
+    {
+      "id": "connection-fit",
+      "label": "逐针3D方位/插合深度/主机对接位置",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "photo-connector"
+      ],
+      "notes": "Anchors are source-constrained estimates. No auto mounting/cables."
+    },
+    {
+      "id": "guest-support",
+      "label": "客体外设与实机验证",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "This batch is visual-only."
+    }
+  ],
+  "collectionNotes": [
+    "外壳按该SKU官方尺寸图与多视图照片重建，未找到该SKU专用CAD；Common Atomic Type A STEP仅为PCB轮廓模板，不能当作本型号完整PCB工程。",
+    "板厚/轮廓采用公开Common模板并与照片核对，实际布局、隐藏器件和层叠仍未知；PCB上保留UNKNOWN。可见照片面只表示外观，不表示布局/电气验证。",
+    "接口空腔、插针和支撑按图纸/照片近似；逐针3D插合方位和隐藏深度未独立核验，未生成已连接线缆或自动吸附主控。",
+    "本批仅外观/知识与连接规划；GPIO/I²C/UART/CAN/SPI、供电压降/隔离/终端电阻及实机行为均未模拟。",
+    "规格表与独立尺寸图不一致；模型采用尺寸图24×48×17.5mm，完整装配/照片对照不等于制造精度证明。",
+    "浏览器正反侧视、照片叠图、金色/紫透、UNKNOWN可读性和mini/iframe仍待验收。",
+    "UNKNOWN显示标识改用512×128透明粗体字图，字形实际高约2.2mm，在原模板板面原位置显示；非原厂丝印，不改变未知布局或模拟支持结论。"
+  ]
+}

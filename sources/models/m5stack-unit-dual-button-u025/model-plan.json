@@ -1,0 +1,372 @@
+{
+  "sourceId": "manufacturer-cad",
+  "title": "Mini Dual Button Unit",
+  "summary": "两只独立瞬时按钮分别使用 Grove 黄线和白线，属于 GPIO 输入配件而非 I²C 设备。",
+  "hardwareRevision": "U025; user hardware unconfirmed",
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "shell-back",
+      "role": "shell",
+      "color": "#eeeeeb"
+    },
+    {
+      "sourceComponent": 2,
+      "name": "shell-front",
+      "role": "shell",
+      "color": "#eeeeeb"
+    }
+  ],
+  "matrixRows": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      280
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "assemblyNotes": "Native assembled components 0 and 2, translated +280 mm X. No scaling. Top +Y; input -Y.",
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Translated print-layout duplicate; assembled pair 0/2 retained."
+    },
+    {
+      "index": 3,
+      "reason": "Translated print-layout duplicate; assembled pair 0/2 retained."
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 48,
+    "depth": 15,
+    "unit": "mm",
+    "shellDepth": 12
+  },
+  "targets": [
+    {
+      "name": "native-shell-width",
+      "axis": 0,
+      "valueMm": 24,
+      "toleranceMm": 0.06
+    },
+    {
+      "name": "native-shell-depth",
+      "axis": 2,
+      "valueMm": 12,
+      "toleranceMm": 0.06
+    },
+    {
+      "name": "native-shell-length",
+      "axis": 1,
+      "valueMm": 48,
+      "toleranceMm": 0.06
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "back-paper",
+      "sizeMm": [
+        16.3,
+        28.9
+      ],
+      "radiusMm": 0.15,
+      "positionMm": [
+        0,
+        6.55,
+        -2.825
+      ],
+      "side": "back",
+      "role": "label",
+      "sourceIds": [
+        "photo-5"
+      ],
+      "color": "#ffffff",
+      "notes": "Separate thin paper face at measured body recess, with no shell or hole projection.",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.15,
+          -7.8999999999999995,
+          8.15,
+          21.0
+        ],
+        "mode": "decal"
+      }
+    }
+  ],
+  "textureSources": [
+    {
+      "sourceId": "photo-5",
+      "file": "label.webp",
+      "cropXYXY": [
+        294,
+        136,
+        493,
+        489
+      ],
+      "notes": "Only the physical printed-paper face; shell, holes and screw excluded. Placement is a photo measurement, not a mechanical fit claim."
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          18,
+          31,
+          1
+        ],
+        "centerMm": [
+          0,
+          5,
+          3
+        ]
+      },
+      "color": "#859188",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1"
+      ],
+      "notes": "Internal PCB size/position constrained by shell fit only, not actual board CAD."
+    },
+    {
+      "id": "button-blue",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 5.75,
+        "depthMm": 3,
+        "centerMm": [
+          0,
+          13,
+          10.7
+        ]
+      },
+      "color": "#007bcb",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-4"
+      ],
+      "notes": "Official drawing gives 11.5mm button diameter, centers at 11/25mm from top and total15mm. Height3mm completes native12mm shell. Runtime control semantics are bound separately by the exact StopWatch accessory route; geometry itself is unchanged."
+    },
+    {
+      "id": "button-red",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 5.75,
+        "depthMm": 3,
+        "centerMm": [
+          0,
+          -1,
+          10.7
+        ]
+      },
+      "color": "#e61b19",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-4"
+      ],
+      "notes": "Official drawing gives 11.5mm button diameter, centers at 11/25mm from top and total15mm. Height3mm completes native12mm shell. Runtime control semantics are bound separately by the exact StopWatch accessory route; geometry itself is unchanged."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#151a18",
+      "geometry": {
+        "centerMm": [
+          0,
+          -24,
+          2.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "screw-back",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.5,
+        "depthMm": 0.35,
+        "centerMm": [
+          0,
+          -12,
+          -2.62
+        ]
+      },
+      "color": "#b2b6ad",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "dimensions"
+      ],
+      "notes": "One visible back fastener; hidden length/thread unspecified."
+    }
+  ],
+  "photos": [
+    {
+      "sourceId": "photo-4",
+      "view": "front"
+    },
+    {
+      "sourceId": "photo-5",
+      "view": "back"
+    },
+    {
+      "sourceId": "photo-3",
+      "view": "oblique"
+    }
+  ],
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      48,
+      15
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-shell",
+        "label": "Front shell",
+        "parts": [
+          "shell-front"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Separate shell along model thickness axis for inspection. The retained assembly transform is exact; hidden disassembly path is not validated."
+      },
+      {
+        "id": "back-shell",
+        "label": "Back shell and label",
+        "parts": [
+          "shell-back",
+          "back-paper",
+          "screw-back"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Back shell, physical label and visible recessed fastener move as a viewing group. Hidden assembly order remains unverified."
+      }
+    ]
+  },
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        -100,
+        -90,
+        170
+      ],
+      "span": 62,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -120,
+        65
+      ],
+      "span": 48,
+      "target": [
+        0,
+        -12,
+        2
+      ]
+    }
+  },
+  "limitations": [
+    "StopWatch Port A 的红键 G10、蓝键 G11 数字稳态已接入真实 GPIO；支持直接连接或单层 U006，其他主机与 RC/抖动未验证，未实机验证。",
+    "厂家 STL 只覆盖壳体/结构件，剔除重复打印排版；没有取得板级 CAD，pcb-main 为 UNKNOWN 占位。",
+    "连接器、紧固件及补建器件的隐藏尺寸为照片/图纸约束近似；接口逐针三维方向未完成独立核验，因此不生成已连接线缆。",
+    "同视角数值照片叠图、透明材质/插接和公开工作台交互仍待浏览器验收；不宣称1:1制造精度。"
+  ],
+  "facts": [],
+  "supportingAssets": [
+    {
+      "sourceId": "dimensions",
+      "file": "dimensions-reference.png"
+    },
+    {
+      "sourceId": "schematic",
+      "file": "schematic-reference.pdf"
+    }
+  ]
+}

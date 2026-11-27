@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-chain-servo2-u223",
+  "kind": "accessory",
+  "catalogId": "m5stack-chain-servo2-u223",
+  "title": "8Servos2 Chain / STM32G031",
+  "summary": "8Servos2 Chain / STM32G031有来源静态3D与接口/拓扑知识，未实现客体行为。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T13:36:19Z",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U223"
+  },
+  "hardwareRevision": "U223; actualpurchasedrevision/firmwareunknown",
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32G031G8U6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Configurable IO Channels",
+      "value": "8, supports operating modes: servo control, digital input/output, ADC input, RGB LED, PWM mode",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "IO Channel Interface",
+      "value": "8 x 2.54-3P",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Communication Interface",
+      "value": "UART @ Chain Series Communication Protocol (IN / OUT)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "DC Power Port",
+      "value": "Input: DC 9–24V, compatible with DC5521 (5.5 × 2.1 mm) plug, center positive",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Step-Down Chip",
+      "value": "SY8303AIC",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Power Output",
+      "value": "DC 5V, max 3A (shared by all onboard loads)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Current Detection Circuit",
+      "value": "INA199A1DCKR, paired with a 10mΩ sampling resistor",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Indicator",
+      "value": "Red DC input monitoring indicator, green undervoltage monitoring indicator",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Standby Power Consumption",
+      "value": "DC 12V@5.71mA",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Operating Power Consumption",
+      "value": "DC 12V@1.6A (8 servo loads)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-11",
+      "label": "Product Size",
+      "value": "56.0 x 24.0 x 11.5mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-12",
+      "label": "Product Weight",
+      "value": "11.7g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-13",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 14.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-14",
+      "label": "Gross Weight",
+      "value": "17.1g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "UART",
+      "value": [
+        [
+          "STM32G031G8U6",
+          "PB7",
+          "PB6",
+          "PA14",
+          "PA15"
+        ],
+        [
+          "UART1",
+          "RXD1",
+          "TXD1",
+          "",
+          ""
+        ],
+        [
+          "UART2",
+          "",
+          "",
+          "TXD2",
+          "RXD2"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "source-table"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "Product Comparison",
+      "value": [
+        [
+          "Product Compare",
+          "Unit 8Servos2-I2C",
+          "Unit 8Servos2-Chain"
+        ],
+        [
+          "Communication Interface",
+          "I2C",
+          "UART (Chain Protocol)"
+        ],
+        [
+          "Node Expansion",
+          "I2C address: 0x25 ~ 0x34",
+          "Chain cascade"
+        ],
+        [
+          "Channel Count",
+          "8",
+          "8"
+        ],
+        [
+          "Operating Modes",
+          "Digital input/output / Servo / ADC / RGB / PWM",
+          "Digital input/output / Servo / ADC / RGB / PWM"
+        ],
+        [
+          "Power Input",
+          "DC 9 ~ 24V",
+          "DC 9 ~ 24V"
+        ],
+        [
+          "Servo Power Supply",
+          "DC 5V",
+          "DC 5V"
+        ],
+        [
+          "Current Detection",
+          "INA199",
+          "INA199"
+        ],
+        [
+          "Core Chip",
+          "STM32G031G8U6",
+          "STM32G031G8U6"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "source-table"
+    },
+    {
+      "id": "exact-controller",
+      "label": "精确SKU芯片",
+      "value": "STM32G031G8U6 + SY8303AIC",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "interface",
+      "label": "外部逻辑接口",
+      "value": {
+        "protocol": "uart",
+        "default7BitAddress": null,
+        "groveNominalPowerPinV": 5,
+        "roles": {
+          "black": "GND",
+          "red": "5V (actualdirection in power fact)",
+          "yellow": "IN: UART1_RX; OUT: UART2_TX",
+          "white": "IN: UART1_TX; OUT: UART2_RX"
+        }
+      },
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Logicalsignalnames are not local3Dpin1/keying/fit certification; visual cable anchors remain disabled."
+    },
+    {
+      "id": "power-signal-boundary",
+      "label": "供电方向/信号电平",
+      "value": "DC9–24V centre-positive5521经PTC(标hold2A/trip4A)到SY8303AIC，5V最大3A由本板及Grove共用。两个Grove的VCC_5V直接共网，无电源隔离；10mΩ分流在VCC_5V→SERVOS_5V之间，INA199A1只检测本地八组负载合计，不是每通道或全部下游Grove。SSP7615-33 LDO供3.3V逻辑。",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Schematic-derived circuit interpretation; not measured transition/current/voltage guarantee or physicalvalidation."
+    },
+    {
+      "id": "topology-plan",
+      "label": "多模块/菊链/Hub方案",
+      "value": "IN/OUT为独立UART1/2的主动Chain节点：IN黄RX1/白TX1，OUT黄TX2/白RX2，使直连线可到下一IN。不是被动I2C Hub或小型Chain底插；分支需已有协议感知路由而非把两个TX短接。8组3P是GND/5V/SIG，单板3A共享而非每舵机3A；多板共5V/独立DC时须预算和处理源互联。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨品牌兼容边界",
+      "value": "Grove2mm物理口承载3.3VUART Chain，不是I2C/Qwiic；两端信号角色不同，不能用通用I2C hub替代主动链。3P供电5V不代表ADC/SIG任意5V容忍，需按对应STM32引脚/模式、舵机/外部RGB阈值验证。未认证的本地针序/插合不显示已连接。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "future-behavior",
+      "label": "行为实现方案与范围",
+      "value": "后续需实现精确Chain序号/枚举/转发/帧校验/尾节点、单/全部8通道模式/上拉/输入/输出/ADC/servo/RGB/PWM/timer、限流/电压监测与重启状态。内部STM32源码为行为依据，未编译/执行；当前无可点编码器、舵机脉冲、ADC或下游响应。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "主控绑定方案",
+      "value": "按精确Core/Stick/Atom/S3等型号、实际端口GPIO/控制器/供电流向/电平/上拉及驱动版本绑定；示例不是运行验证，不能按品牌或家族名继承全部兼容。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "geometry-scope",
+      "label": "模型口径",
+      "value": {
+        "completeStockBodyMm": {
+          "width": 24,
+          "height": 56,
+          "depth": 11.5,
+          "unit": "mm"
+        },
+        "nativeCaseMm": [
+          24,
+          56,
+          11.5
+        ],
+        "completeness": {
+          "scope": "bounded-source-backed-main-unit-preview",
+          "engineeringFit": "unknown"
+        },
+        "nativeSource": "ExacttargetmultiviewvectorPDF/photo reconstructed visiblecase, no exact3DCAD"
+      },
+      "sourceIds": [
+        "dimensions",
+        "photo-front"
+      ],
+      "basis": "official",
+      "notes": "Native CAD is never scaled. Geometry envelopes/unknown carriers and calibratedphotofit are separate. Requiredsourcepictures inspected; no generatedmanufacturerletters."
+    },
+    {
+      "id": "variant-population",
+      "label": "Chain硬件人口差异",
+      "value": {
+        "IN": {
+          "port": "−Y Grove",
+          "yellow": "RX1 PB7",
+          "white": "TX1 PB6"
+        },
+        "OUT": {
+          "port": "+Y Grove",
+          "yellow": "TX2 PA14",
+          "white": "RX2 PA15"
+        },
+        "chainPopulation": "R8/R9NC;R10/R11=0Ω",
+        "i2cAlternative": "R8/R9=0Ω;R10/R11NC, notthisChainSKU",
+        "SW1": "NC hexswitch;R15–18/C20–23NC",
+        "uart1Pullups": "2.2k to3.3V",
+        "GPIOChannels": [
+          "PA0",
+          "PA1",
+          "PA2",
+          "PA3",
+          "PA6",
+          "PA7",
+          "PB0",
+          "PB1"
+        ]
+      },
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "No address encoder3D/input or I2Caddress inherited fromcomparisonSKU."
+    },
+    {
+      "id": "chain-source-lead",
+      "label": "Chain源码线索",
+      "value": {
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c",
+        "folder": "Unit-8Servos-Chain/code/APP",
+        "softwareVersion": "0x01",
+        "bothUART": "1152008N1",
+        "commandGroups": {
+          "mode": "0x10..0x13",
+          "input": "0x30..0x35",
+          "output": "0x40..0x43",
+          "ADC": "0x50..0x51",
+          "servo": "0x60..0x63",
+          "RGB": "0x70..0x77",
+          "PWM": "0x80..0x83",
+          "timer": "0x90..0x93",
+          "Vref_Grove_DC_Current": "0xA0..0xA3"
+        },
+        "execution": false
+      },
+      "sourceIds": [
+        "firmware-tree",
+        "fw-core-chain-function-servos2-chain-function-h",
+        "fw-core-chain-function-base-function-h",
+        "fw-core-src-usart-c"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "geometry-source-decision",
+      "label": "壳体来源核对",
+      "value": {
+        "exactCADFound": false,
+        "targetCaseEnvelopeMm": [
+          24,
+          56,
+          11.5
+        ],
+        "lowerLEGOFaceMm": 8,
+        "targetWholeEnvelopeMm": [
+          24,
+          56,
+          11.5
+        ],
+        "rejectedU165CaseEnvelopeMm": [
+          24,
+          55,
+          8
+        ],
+        "targetVectorM5": "OriginaltwoPDFclosedcontours, source24mm/56mmscale, no typography/U165reuse",
+        "hiddenWallAndJoint": "unknown"
+      },
+      "sourceIds": [
+        "dimensions-pdf",
+        "dimensions",
+        "related-cad-u165",
+        "manufacturer-tree",
+        "photo-front",
+        "photo-back"
+      ],
+      "basis": "official",
+      "notes": "Independenttargetvisiblecase reconstruction, notmanufacturer3DCAD;upperlabelhood11.5/lowerLEGOface8,3.5step. Flat8hypothesisrejectedbecauseDCbodywouldoccludesourcecontinuouspaper. Estimatedengravingdepth.2 andwall1.2 disclosed in modelplan."
+    },
+    {
+      "id": "host-examples",
+      "label": "主机资料与执行边界",
+      "value": {
+        "references": [
+          {
+            "title": "Unit 8Servos2-Chain Arduino Driver Library",
+            "url": "https://github.com/m5stack/M5Chain",
+            "role": "host-library/tutorial/loader-reference",
+            "status": "linked-not-executed"
+          },
+          {
+            "title": "Unit 8Servos2-Chain Arduino Tutorial",
+            "url": "/en/arduino/projects/unit/unit_8servos2_chain",
+            "role": "host-library/tutorial/loader-reference",
+            "status": "linked-not-executed"
+          },
+          {
+            "title": "Unit 8Servos2-Chain UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/chain/servos8_v2.html",
+            "role": "host-library/tutorial/loader-reference",
+            "status": "linked-not-executed"
+          }
+        ],
+        "internalSourceFetched": true,
+        "internalExecutableRun": false,
+        "guestBackendImplemented": false
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Hostlibraries/tutorials are notaccessoryMCUexecutionproof. Internalbinarylinks, ifpresent, are notdownloaded/executedimages; exactsourcefolderidentity separatelyretained."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "purchased-revision",
+      "label": "User hardware/firmware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CatalogSKUdoesnotidentifyactualflashedversionorBOM."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "ActualPCB/stack/hiddenmounting",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "schematic-pdf"
+      ],
+      "notes": "Unknowncarrierenvelopes/clearanceexclusionsnotrealPCBdrilling/placement."
+    },
+    {
+      "id": "physical-pin1",
+      "label": "Local3D pin1/keying/mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-oblique"
+      ],
+      "notes": "Logicalpinsdonotcertifylocalmirrors/mating,anchorsdisabled."
+    },
+    {
+      "id": "fanout-and-power",
+      "label": "Guaranteedtotalbus/currentfanout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "notes": "Sumhost/regulator/cables/contact/pullups/capacitance/thermal/burstconditionsnotvalidated."
+    },
+    {
+      "id": "browser-hardware",
+      "label": "Browser/hardware/guestacceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree/CPUqualitativeisnotWebGL/workbench/iframe/1:1fit/firmware/hardwareproof."
+    }
+  ],
+  "sources": [
+    {
+      "id": "related-cad-u165",
+      "title": "Related U165 Unit8Servos case CAD — NOT exact U223",
+      "kind": "manufacturer-cad-related-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U165_Unit_8Servos/Structures/Unit_8Servos.stl",
+      "archiveName": "related-u165.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "notes": "Mechanical comparison lead only; U223 electrical/circuit/firmware is independently sourced and cannot inherit U165.",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U165_Unit_8Servos/Structures/Unit_8Servos.stl",
+      "fetchedAt": "2026-11-26T12:02:54Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 507284,
+      "sha256": "63fc0740b6b147986986ab849615274dd6281f781a7aabeb8180b43e27752153"
+    },
+    {
+      "id": "fw-core-user-output-user-output-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/User/output/user_output.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/output/user_output.c",
+      "archiveName": "fw-Core__User__output__user_output.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"317265b0e2b5f306482b88779ce37b7c4f0ff871\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/output/user_output.c",
+      "fetchedAt": "2026-11-26T12:05:35Z",
+      "mediaType": "text/plain",
+      "bytes": 2686,
+      "sha256": "bbf2d49302db5c9edf9a838b9ef2eac6efc8badf5369181097ba8575204321fc"
+    },
+    {
+      "id": "fw-core-user-time-user-time-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/User/time/user_time.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/time/user_time.c",
+      "archiveName": "fw-Core__User__time__user_time.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"b7994ac1b69c62da339d53cda04c5202161bcb98\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/time/user_time.c",
+      "fetchedAt": "2026-11-26T12:05:35Z",
+      "mediaType": "text/plain",
+      "bytes": 6016,
+      "sha256": "5c93ffa14cf0e9ca917f3df9af4e12631a9c5839d5c18a19286d0e1296aef2ac"
+    },
+    {
+      "id": "firmware-license",
+      "title": "M5Chain-Series-Internal-FW repository license",
+      "kind": "source-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/LICENSE",
+      "archiveName": "firmware-license.txt",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/LICENSE",
+      "fetchedAt": "2026-11-26T12:05:39Z",
+      "mediaType": "text/plain",
+      "bytes": 1082,
+      "sha256": "2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f"
+    },
+    {
+      "id": "fw-core-user-adc-user-adc-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/User/adc/user_adc.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/adc/user_adc.c",
+      "archiveName": "fw-Core__User__adc__user_adc.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"7e04c3829e3d2c29029178075fbc7e2d1fa50ea2\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/adc/user_adc.c",
+      "fetchedAt": "2026-11-26T12:05:35Z",
+      "mediaType": "text/plain",
+      "bytes": 6126,
+      "sha256": "6c18967133877aaa4fdd28283e09ab64319fc51287fbae985bb973e3b8c3ae76"
+    },
+    {
+      "id": "fw-core-src-usart-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/Src/usart.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Src/usart.c",
+      "archiveName": "fw-Core__Src__usart.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Local public file is the explicitly recorded whitespace-only derivative (archive SHA 31576f4bbfe02a3afc31b992ac50b1e2e9080384dc4ae7a6155278fece869ee7); fetched SHA/bytes/UTC still identify original HTTP bytes. Original raw and receipt remain in research. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"473a09737333076df1cce839ce10c8dafebd9a48\",\"publicSourceArchive\":{\"archiveBytes\":15482,\"archiveSha256\":\"31576f4bbfe02a3afc31b992ac50b1e2e9080384dc4ae7a6155278fece869ee7\",\"file\":\"fw-Core__Src__usart.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":15924,\"originalSha256\":\"24b4cff9209f025b84da2e097676ea71b7149471a87856a63beb430158d824a1\"}} Original asset metadata retained losslessly: {\"assetId\":\"fw-core-src-usart-c\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":15482,\"archiveSha256\":\"31576f4bbfe02a3afc31b992ac50b1e2e9080384dc4ae7a6155278fece869ee7\",\"file\":\"fw-Core__Src__usart.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":15924,\"originalSha256\":\"24b4cff9209f025b84da2e097676ea71b7149471a87856a63beb430158d824a1\"}}}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Src/usart.c",
+      "fetchedAt": "2026-11-26T12:05:32Z",
+      "mediaType": "text/plain",
+      "bytes": 15924,
+      "sha256": "24b4cff9209f025b84da2e097676ea71b7149471a87856a63beb430158d824a1"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Unit 8Servos2-Chain Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/U223_Unit_8Servos2-Chain_model_size.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/U223_Unit_8Servos2-Chain_model_size.pdf",
+      "fetchedAt": "2026-11-26T11:59:28Z",
+      "mediaType": "application/pdf",
+      "bytes": 60200,
+      "sha256": "b7e9c380cbb364547acfe9b1cb6b44300d37856bd9de8ab7b0b3dc46d430aa94"
+    },
+    {
+      "id": "fw-core-chain-function-base-function-h",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/Chain_Function/base_function.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/base_function.h",
+      "archiveName": "fw-Core__Chain_Function__base_function.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"0259c61cc7621bd009e0f4b4fbf5b87f5aab8c92\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/base_function.h",
+      "fetchedAt": "2026-11-26T12:05:32Z",
+      "mediaType": "text/plain",
+      "bytes": 5480,
+      "sha256": "1dd01dafd4967ab4346191ce18008ff949f557cabd049c5eaa7ed652a2d806d7"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U223 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/8-channel-servo2-chain-stm32g031",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/8-channel-servo2-chain-stm32g031",
+      "fetchedAt": "2026-11-26T11:58:30Z",
+      "mediaType": "text/html",
+      "bytes": 741680,
+      "sha256": "ea8f0c1a7baf9fc277aeb66ef170b249c65720ca60ab134298d34043633db692"
+    },
+    {
+      "id": "fw-core-user-pwm-user-pwm-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/User/pwm/user_pwm.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/pwm/user_pwm.c",
+      "archiveName": "fw-Core__User__pwm__user_pwm.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"a39de6c4a237a1c87ed0219c89508940f5876751\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/pwm/user_pwm.c",
+      "fetchedAt": "2026-11-26T12:05:35Z",
+      "mediaType": "text/plain",
+      "bytes": 3820,
+      "sha256": "247f0b718e85968eb0c4c4114cb5d6d311c6d81456a267adeba5e77baf7ca993"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U223 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_8.webp?v=1790221189",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_8.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 71848,
+      "sha256": "eab83fc8582b1a1c6a9753196020f875c5aa0869dba604e888a8ac2a33875742"
+    },
+    {
+      "id": "fw-core-user-sys-user-sys-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/User/sys/user_sys.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/sys/user_sys.c",
+      "archiveName": "fw-Core__User__sys__user_sys.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"f98bae0a7f5e94a8dd68b51034d6f390a3e2dfc5\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/sys/user_sys.c",
+      "fetchedAt": "2026-11-26T12:05:35Z",
+      "mediaType": "text/plain",
+      "bytes": 9011,
+      "sha256": "580e92fb6a4de4858164838f92e1a7be614caaf50c62d2a69da1a637727cd6e3"
+    },
+    {
+      "id": "dimensions",
+      "title": "U223 Model Size",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/U223_Unit_8Servos2-Chain_model_size_page_01.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/U223_Unit_8Servos2-Chain_model_size_page_01.png",
+      "fetchedAt": "2026-11-26T11:59:28Z",
+      "mediaType": "image/jpg",
+      "bytes": 410003,
+      "sha256": "c7f8a0c439f92f38b80ba718159c01852545af2ad5de26895fbb19a6f1b7534c"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U223 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_11.webp?v=1790221189",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_11.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34797,
+      "sha256": "e3383c882539b19ff995a9668b4a25f2a7b3492b3cfb49444457e9933e354795"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U223 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_5.webp?v=1790221189",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_5.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 85647,
+      "sha256": "313cded5451417a9d7a1ea135b835c54b2082d654804c5b0ebc9a0121a0d6018"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack U223 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_12.webp?v=1790221189",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_12.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21538,
+      "sha256": "753f738ae302f0119f73633f00a74f393f20134d892836f440147ae7124976ce"
+    },
+    {
+      "id": "fw-core-chain-function-servos2-chain-function-h",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/Chain_Function/servos2_chain_function.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/servos2_chain_function.h",
+      "archiveName": "fw-Core__Chain_Function__servos2_chain_function.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"aeeb63c1884bbb34d39005e16c43a850e0cb8d92\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/servos2_chain_function.h",
+      "fetchedAt": "2026-11-26T12:05:32Z",
+      "mediaType": "text/plain",
+      "bytes": 10272,
+      "sha256": "5d107f5db25d599f6cdf58d25d5edee32ea88955f7b591c15342051fdb2e78c6"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U223 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_1.webp?v=1790221189",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_1.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:30Z",
+      "mediaType": "image/jpeg",
+      "bytes": 107987,
+      "sha256": "8e9059a7e5476650d93ae134d763883a336b0c25f8ffea710b1cc23d6895f019"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U223 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_3.webp?v=1790221189",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_3.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 79887,
+      "sha256": "41546bc674b5a57ae3f463579a5413aa25d1a36cc144c180e4cda52b2af7e3a7"
+    },
+    {
+      "id": "fw-core-chain-function-servos2-chain-function-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/Chain_Function/servos2_chain_function.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/servos2_chain_function.c",
+      "archiveName": "fw-Core__Chain_Function__servos2_chain_function.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"d47baae2a34609f49e1f3d6327be7392b16443d1\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/servos2_chain_function.c",
+      "fetchedAt": "2026-11-26T12:05:32Z",
+      "mediaType": "text/plain",
+      "bytes": 33450,
+      "sha256": "4be7ce52f3123fd5c08bda76247a960c9ab723d6bae42bdf6d027d8ae18229a1"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U223 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_4.webp?v=1790221189",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_4.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:30Z",
+      "mediaType": "image/jpeg",
+      "bytes": 285929,
+      "sha256": "ef81c0794a055c31139784c543e30552aeafa6723641df9cb31503f4c6ce9971"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit 8Servos2-Chain Schematic PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/SCH_Unit_8Servos2-Chain_V0.4_SCH_PDF_20260526_2026_05_26_17_14_00.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/SCH_Unit_8Servos2-Chain_V0.4_SCH_PDF_20260526_2026_05_26_17_14_00.pdf",
+      "fetchedAt": "2026-11-26T11:59:27Z",
+      "mediaType": "application/pdf",
+      "bytes": 467513,
+      "sha256": "c07b0d1f2acb3063bd264e0ae95ca4145007eb1348ef8a2884cbb33b15a99a50"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U223 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_6.webp?v=1790221189",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_6.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 82394,
+      "sha256": "e9c5c2d977992cda91c6fd8ebfada24ece5413819e8b78bc68807e468178a1a6"
+    },
+    {
+      "id": "firmware-ref",
+      "title": "M5Chain-Series-Internal-FW main reference snapshot",
+      "kind": "firmware-revision",
+      "url": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/ref/heads/main",
+      "archiveName": "firmware-ref.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/ref/heads/main",
+      "fetchedAt": "2026-11-26T12:03:26Z",
+      "mediaType": "application/json",
+      "bytes": 366,
+      "sha256": "70c202a8b25128bdb44dd8ffad31ca7e3a4f2d5f373e847de3e956a9f973effd"
+    },
+    {
+      "id": "fw-core-user-input-user-input-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/User/input/user_input.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/input/user_input.c",
+      "archiveName": "fw-Core__User__input__user_input.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Local public file is the explicitly recorded whitespace-only derivative (archive SHA ef85c8532ae6d9b328a1619157de9394b57f4f7ca6352fae48b46ddb01f49143); fetched SHA/bytes/UTC still identify original HTTP bytes. Original raw and receipt remain in research. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"04400ead3409da6a8528b9a8a0906a5f20bc36da\",\"publicSourceArchive\":{\"archiveBytes\":2070,\"archiveSha256\":\"ef85c8532ae6d9b328a1619157de9394b57f4f7ca6352fae48b46ddb01f49143\",\"file\":\"fw-Core__User__input__user_input.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":2069,\"originalSha256\":\"f47e0226e69a4daa8b605323a369d3ca86328cdf812100aedfbefb395fad11b4\"}} Original asset metadata retained losslessly: {\"assetId\":\"fw-core-user-input-user_input-c\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":2070,\"archiveSha256\":\"ef85c8532ae6d9b328a1619157de9394b57f4f7ca6352fae48b46ddb01f49143\",\"file\":\"fw-Core__User__input__user_input.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":2069,\"originalSha256\":\"f47e0226e69a4daa8b605323a369d3ca86328cdf812100aedfbefb395fad11b4\"}}}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/input/user_input.c",
+      "fetchedAt": "2026-11-26T12:05:35Z",
+      "mediaType": "text/plain",
+      "bytes": 2069,
+      "sha256": "f47e0226e69a4daa8b605323a369d3ca86328cdf812100aedfbefb395fad11b4"
+    },
+    {
+      "id": "fw-core-src-main-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/Src/main.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Src/main.c",
+      "archiveName": "fw-Core__Src__main.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Local public file is the explicitly recorded whitespace-only derivative (archive SHA 6f581c2ce08a5c052e983afd6f2fdbfc6e0fc49d28e202508bd3e5701bbd2554); fetched SHA/bytes/UTC still identify original HTTP bytes. Original raw and receipt remain in research. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"d21cf957a2961527caf2f65d8eb2461975c44471\",\"publicSourceArchive\":{\"archiveBytes\":18057,\"archiveSha256\":\"6f581c2ce08a5c052e983afd6f2fdbfc6e0fc49d28e202508bd3e5701bbd2554\",\"file\":\"fw-Core__Src__main.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":18525,\"originalSha256\":\"48f21c25e847245df6a06e057e06ebfcbf13618e556cc3648ff56b0e4ff7d7c4\"}} Original asset metadata retained losslessly: {\"assetId\":\"fw-core-src-main-c\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":18057,\"archiveSha256\":\"6f581c2ce08a5c052e983afd6f2fdbfc6e0fc49d28e202508bd3e5701bbd2554\",\"file\":\"fw-Core__Src__main.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":18525,\"originalSha256\":\"48f21c25e847245df6a06e057e06ebfcbf13618e556cc3648ff56b0e4ff7d7c4\"}}}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Src/main.c",
+      "fetchedAt": "2026-11-26T12:05:32Z",
+      "mediaType": "text/plain",
+      "bytes": 18525,
+      "sha256": "48f21c25e847245df6a06e057e06ebfcbf13618e556cc3648ff56b0e4ff7d7c4"
+    },
+    {
+      "id": "fw-core-user-rgb-user-rgb-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/User/rgb/user_rgb.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/rgb/user_rgb.c",
+      "archiveName": "fw-Core__User__rgb__user_rgb.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"b09de627d02434e20cb274d25cf5377328935620\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/rgb/user_rgb.c",
+      "fetchedAt": "2026-11-26T12:05:35Z",
+      "mediaType": "text/plain",
+      "bytes": 6030,
+      "sha256": "90141b1f1f0fa233b43e0fa106e05abdda9f7374f640e0bb50140c8dc6548868"
+    },
+    {
+      "id": "firmware-tree",
+      "title": "M5Chain-Series-Internal-FW fixed complete source tree",
+      "kind": "firmware-source-index",
+      "url": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/trees/421e922663bb4d3aad535cf8f24bd4e009fa608c?recursive=1",
+      "archiveName": "firmware-tree.json",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/trees/421e922663bb4d3aad535cf8f24bd4e009fa608c?recursive=1",
+      "fetchedAt": "2026-11-26T12:03:29Z",
+      "mediaType": "application/json",
+      "bytes": 1406695,
+      "sha256": "251fc46dd7c9336ecedca31b6cdcdf45484539aabf12cde4645cd341640cf3b7"
+    },
+    {
+      "id": "fw-core-inc-main-h",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/Inc/main.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Inc/main.h",
+      "archiveName": "fw-Core__Inc__main.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Local public file is the explicitly recorded whitespace-only derivative (archive SHA ffe9b7246ed41ab45635e9902f81b186d19ae43be1d2873b7ac479026282a76f); fetched SHA/bytes/UTC still identify original HTTP bytes. Original raw and receipt remain in research. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"da960a630556fbfa5eea34c13f9f229550ba9a87\",\"publicSourceArchive\":{\"archiveBytes\":3558,\"archiveSha256\":\"ffe9b7246ed41ab45635e9902f81b186d19ae43be1d2873b7ac479026282a76f\",\"file\":\"fw-Core__Inc__main.h\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":3667,\"originalSha256\":\"dcdb3c596d445c7363794c089900abc4417c0ad067ed0a913e7a2bc0eedd7f78\"}} Original asset metadata retained losslessly: {\"assetId\":\"fw-core-inc-main-h\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":3558,\"archiveSha256\":\"ffe9b7246ed41ab45635e9902f81b186d19ae43be1d2873b7ac479026282a76f\",\"file\":\"fw-Core__Inc__main.h\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":3667,\"originalSha256\":\"dcdb3c596d445c7363794c089900abc4417c0ad067ed0a913e7a2bc0eedd7f78\"}}}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Inc/main.h",
+      "fetchedAt": "2026-11-26T12:05:32Z",
+      "mediaType": "text/plain",
+      "bytes": 3667,
+      "sha256": "dcdb3c596d445c7363794c089900abc4417c0ad067ed0a913e7a2bc0eedd7f78"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack U223 storefront shared photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_13.webp?v=1790221189",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_13.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 79174,
+      "sha256": "71fdbcba7c1eb9e38036df4b8694b7dde4a67ba0f0c010382f538ffe5ed7f506"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U223 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_7.webp?v=1790221189",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_7.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 77044,
+      "sha256": "36fd0c866722e859e7c9dd9b6909e51d11bc90d772d22f31ef806a153aec7a65"
+    },
+    {
+      "id": "fw-core-chain-function-base-function-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/Chain_Function/base_function.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/base_function.c",
+      "archiveName": "fw-Core__Chain_Function__base_function.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"8ec2e8add77350aeaf2c2ba474d35d137de72bcc\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/base_function.c",
+      "fetchedAt": "2026-11-26T12:05:32Z",
+      "mediaType": "text/plain",
+      "bytes": 16099,
+      "sha256": "71c414e78c095f030eaf4b4fcdbc2a8133ea6dffb1d94cf974117b0111853727"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Unit 8Servos2-Chain Internal Firmware",
+      "url": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Unit-8Servos-Chain",
+      "kind": "firmware-source",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Unit-8Servos-Chain",
+      "fetchedAt": "2026-11-26T11:59:30Z",
+      "mediaType": "text/html",
+      "bytes": 179696,
+      "sha256": "3aeaba60d5740e7b1702d6138037a8eb7b3b4a20c3c0f2e862d292ae2ce15a6f"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U223 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/SCH_Unit_8Servos2-Chain_V0.4_SCH_PDF_20260526_2026_05_26_17_14_00_page_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/SCH_Unit_8Servos2-Chain_V0.4_SCH_PDF_20260526_2026_05_26_17_14_00_page_01.png",
+      "fetchedAt": "2026-11-26T11:59:30Z",
+      "mediaType": "image/jpg",
+      "bytes": 1629539,
+      "sha256": "6ddb09cb7b78a415bd3c6c2c037534cb9d100c115f5b3b3b8f404c7b2d6fd318"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U223 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U223",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_8Servos2-Chain",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "text/html",
+      "bytes": 139584,
+      "sha256": "f854e03c7e264c7cba0647cc59a987266fb93a4a07f118e222913e938f42d9a2"
+    },
+    {
+      "id": "fw-core-user-servo-user-servo-c",
+      "title": "Exact SKU internal source: Unit-8Servos-Chain/code/APP/Core/User/servo/user_servo.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/servo/user_servo.c",
+      "archiveName": "fw-Core__User__servo__user_servo.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "commit": "421e922663bb4d3aad535cf8f24bd4e009fa608c"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"5de6e587d685267dd5e66567db5a326027e4d7fb\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/servo/user_servo.c",
+      "fetchedAt": "2026-11-26T12:05:35Z",
+      "mediaType": "text/plain",
+      "bytes": 4670,
+      "sha256": "2ac73ca6009459728450b07d613c98dafd7aa865c4fd73eed8169d35e48ec171"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U223 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_7.webp?v=1790221189",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_7.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 77044,
+      "sha256": "36fd0c866722e859e7c9dd9b6909e51d11bc90d772d22f31ef806a153aec7a65"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U223 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_8.webp?v=1790221189",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_8.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 71848,
+      "sha256": "eab83fc8582b1a1c6a9753196020f875c5aa0869dba604e888a8ac2a33875742"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U223 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_3.webp?v=1790221189",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_3.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 79887,
+      "sha256": "41546bc674b5a57ae3f463579a5413aa25d1a36cc144c180e4cda52b2af7e3a7"
+    },
+    {
+      "id": "photo-dc-side",
+      "title": "M5Stack U223 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_12.webp?v=1790221189",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_12.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21538,
+      "sha256": "753f738ae302f0119f73633f00a74f393f20134d892836f440147ae7124976ce"
+    },
+    {
+      "id": "photo-port",
+      "title": "M5Stack U223 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_11.webp?v=1790221189",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_11.webp?v=1790221189",
+      "fetchedAt": "2026-11-26T11:58:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34797,
+      "sha256": "e3383c882539b19ff995a9668b4a25f2a7b3492b3cfb49444457e9933e354795"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "manufacturer-tree",
+      "title": "Complete fixed manufacturer tree: exact U223 absent",
+      "kind": "manufacturer-cad-index",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "archiveName": "manufacturer-tree.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "fetchedAt": "2026-11-26T10:25:27Z",
+      "mediaType": "application/json",
+      "bytes": 244573,
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38",
+      "notes": "Original acquisition metadata retained losslessly: {\"acquisitionTitleOriginal\":\"Complete fixed manufacturer CAD index for exact U166 search\"}"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "related-cad-u165",
+      "sourceId": "related-cad-u165",
+      "role": "manufacturer-cad-related-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U165_Unit_8Servos/Structures/Unit_8Servos.stl",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-rejected-u165.stl"
+    },
+    {
+      "id": "fw-core-user-output-user-output-c",
+      "sourceId": "fw-core-user-output-user-output-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/output/user_output.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__User__output__user_output.c"
+    },
+    {
+      "id": "fw-core-user-time-user-time-c",
+      "sourceId": "fw-core-user-time-user-time-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/time/user_time.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__User__time__user_time.c"
+    },
+    {
+      "id": "firmware-license",
+      "sourceId": "firmware-license",
+      "role": "source-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/LICENSE",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/firmware-license.txt"
+    },
+    {
+      "id": "fw-core-user-adc-user-adc-c",
+      "sourceId": "fw-core-user-adc-user-adc-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/adc/user_adc.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__User__adc__user_adc.c"
+    },
+    {
+      "id": "fw-core-src-usart-c",
+      "sourceId": "fw-core-src-usart-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Src/usart.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__Src__usart.c"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/U223_Unit_8Servos2-Chain_model_size.pdf",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/dimensions-pdf.pdf"
+    },
+    {
+      "id": "fw-core-chain-function-base-function-h",
+      "sourceId": "fw-core-chain-function-base-function-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/base_function.h",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__Chain_Function__base_function.h"
+    },
+    {
+      "id": "fw-core-user-pwm-user-pwm-c",
+      "sourceId": "fw-core-user-pwm-user-pwm-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/pwm/user_pwm.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__User__pwm__user_pwm.c"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_8.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-5.webp"
+    },
+    {
+      "id": "fw-core-user-sys-user-sys-c",
+      "sourceId": "fw-core-user-sys-user-sys-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/sys/user_sys.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__User__sys__user_sys.c"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/U223_Unit_8Servos2-Chain_model_size_page_01.png",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/dimensions.png"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_11.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_5.webp?v=1790221189"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_12.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-7.webp"
+    },
+    {
+      "id": "fw-core-chain-function-servos2-chain-function-h",
+      "sourceId": "fw-core-chain-function-servos2-chain-function-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/servos2_chain_function.h",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__Chain_Function__servos2_chain_function.h"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_1.webp?v=1790221189"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_3.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-9.webp"
+    },
+    {
+      "id": "fw-core-chain-function-servos2-chain-function-c",
+      "sourceId": "fw-core-chain-function-servos2-chain-function-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/servos2_chain_function.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__Chain_Function__servos2_chain_function.c"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_4.webp?v=1790221189"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/SCH_Unit_8Servos2-Chain_V0.4_SCH_PDF_20260526_2026_05_26_17_14_00.pdf",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_6.webp?v=1790221189"
+    },
+    {
+      "id": "firmware-ref",
+      "sourceId": "firmware-ref",
+      "role": "firmware-revision",
+      "url": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/ref/heads/main",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/firmware-ref.json"
+    },
+    {
+      "id": "fw-core-user-input-user-input-c",
+      "sourceId": "fw-core-user-input-user-input-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/input/user_input.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__User__input__user_input.c"
+    },
+    {
+      "id": "fw-core-src-main-c",
+      "sourceId": "fw-core-src-main-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Src/main.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__Src__main.c"
+    },
+    {
+      "id": "fw-core-user-rgb-user-rgb-c",
+      "sourceId": "fw-core-user-rgb-user-rgb-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/rgb/user_rgb.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__User__rgb__user_rgb.c"
+    },
+    {
+      "id": "firmware-tree",
+      "sourceId": "firmware-tree",
+      "role": "firmware-source-index",
+      "url": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/trees/421e922663bb4d3aad535cf8f24bd4e009fa608c?recursive=1",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/firmware-tree.json"
+    },
+    {
+      "id": "fw-core-inc-main-h",
+      "sourceId": "fw-core-inc-main-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Inc/main.h",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__Inc__main.h"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_13.webp?v=1790221189"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_7.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-3.webp"
+    },
+    {
+      "id": "fw-core-chain-function-base-function-c",
+      "sourceId": "fw-core-chain-function-base-function-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/Chain_Function/base_function.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__Chain_Function__base_function.c"
+    },
+    {
+      "id": "internal-firmware",
+      "sourceId": "internal-firmware",
+      "role": "firmware-source",
+      "url": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Unit-8Servos-Chain"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1280/SCH_Unit_8Servos2-Chain_V0.4_SCH_PDF_20260526_2026_05_26_17_14_00_page_01.png",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/schematic-image.png"
+    },
+    {
+      "id": "fw-core-user-servo-user-servo-c",
+      "sourceId": "fw-core-user-servo-user-servo-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Unit-8Servos-Chain/code/APP/Core/User/servo/user_servo.c",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/fw-Core__User__servo__user_servo.c"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_7.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_8.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_3.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-9.webp"
+    },
+    {
+      "id": "photo-dc-side",
+      "sourceId": "photo-dc-side",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_12.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-port",
+      "sourceId": "photo-port",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U223_8-Channel_Servo2_Chain_STM32G031_11.webp?v=1790221189",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/reference-photo-4.webp"
+    },
+    {
+      "id": "manufacturer-tree",
+      "sourceId": "manufacturer-tree",
+      "role": "manufacturer-cad-index",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "localUrl": "./assets/m5stack-chain-servo2-u223/manufacturer-tree.json"
+    },
+    {
+      "id": "qwiic-spec",
+      "sourceId": "qwiic-spec",
+      "role": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic"
+    }
+  ],
+  "revisions": [],
+  "collectionNotes": [
+    "PerSKUexactdocs/circuits/photographs andfixedCAD/source examined; no familycompatibilityinheritance.",
+    "Body/fittedports versusmissingfunctionalantennasareexplicit. Purebundledwires/looseconnectorsnotstandaloneSKUcounts.",
+    "KnownsourcecodeisnotSTM32/modemexecution. Allguest/input/output/connectedanchorsdisabled.",
+    "Schema source ID map (original to knowledge; original model-plan/HTTP receipt IDs unchanged): {\"fw-core-chain_function-base_function-c\":\"fw-core-chain-function-base-function-c\",\"fw-core-chain_function-base_function-h\":\"fw-core-chain-function-base-function-h\",\"fw-core-chain_function-servos2_chain_function-c\":\"fw-core-chain-function-servos2-chain-function-c\",\"fw-core-chain_function-servos2_chain_function-h\":\"fw-core-chain-function-servos2-chain-function-h\",\"fw-core-user-adc-user_adc-c\":\"fw-core-user-adc-user-adc-c\",\"fw-core-user-input-user_input-c\":\"fw-core-user-input-user-input-c\",\"fw-core-user-output-user_output-c\":\"fw-core-user-output-user-output-c\",\"fw-core-user-pwm-user_pwm-c\":\"fw-core-user-pwm-user-pwm-c\",\"fw-core-user-rgb-user_rgb-c\":\"fw-core-user-rgb-user-rgb-c\",\"fw-core-user-servo-user_servo-c\":\"fw-core-user-servo-user-servo-c\",\"fw-core-user-sys-user_sys-c\":\"fw-core-user-sys-user-sys-c\",\"fw-core-user-time-user_time-c\":\"fw-core-user-time-user-time-c\"}"
+  ]
+}

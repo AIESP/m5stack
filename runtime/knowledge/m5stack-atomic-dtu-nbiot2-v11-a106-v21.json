@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-atomic-dtu-nbiot2-v11-a106-v21",
+  "kind": "accessory",
+  "catalogId": "m5stack-atomic-dtu-nbiot2-v11-a106-v21",
+  "title": "M5Stack Atom DTU NBIoT2 v1.1 · A106-V21",
+  "summary": "机身与独立天线的有限预览；官方随附1只HT3.96-4P功能配合插头尚未建模（非耗材），当前仅展示板载固定座，未还原完整包装套件。 不含Atom主控的SIM7028 NB-IoT2 v1.1底座；官方所链原理图Grove信号R14/R15标NC，默认通路/装板版次待核，不能按预留I²C描述直接连线。",
+  "summarySourceIds": [
+    "official-docs",
+    "technical-0",
+    "photo-1"
+  ],
+  "updatedAt": "2026-11-26T17:25:32Z",
+  "hardwareRevision": "A106-V21; populated board/firmware subrevision unconfirmed",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A106-V21",
+    "family": "Atom DTU NBIoT2 v1.1"
+  },
+  "facts": [
+    {
+      "id": "official-envelope",
+      "label": "官方模块尺寸（模型轴）",
+      "value": {
+        "width": 24,
+        "height": 64.3,
+        "depth": 28.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "product-role",
+      "label": "产品身份",
+      "value": {
+        "role": "base accessory, controller NOT INCLUDED",
+        "host": "Atom family with separately verified host map",
+        "guestExecution": "not implemented"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "visual-source-boundary",
+      "label": "模型来源边界",
+      "value": {
+        "manufacturerCAD": false,
+        "scope": "Independent reconstruction from exact target linked dimension drawing and source photos; complete fixed hardware tree/document checked, not global proof of absence",
+        "PCB": "Visible photo appearances where available; hidden heights/layout UNKNOWN"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimension-source-0",
+        "photo-3",
+        "photo-7"
+      ],
+      "method": "Target photos and exact official linked drawing constrain visible form; crop/trace coordinates retained. No calibrated fit or component-height claim.",
+      "uncertainty": "Visible geometry allocation ±0.5mm or greater; antenna silhouettes ≥1mm. Hidden mechanics and tolerance unknown."
+    },
+    {
+      "id": "host-mount",
+      "label": "Atom9针逻辑表",
+      "value": {
+        "left": {
+          "2": "PORT.A",
+          "4": "PORT.A",
+          "6": "5V",
+          "8": "GND"
+        },
+        "right": {
+          "1": "3V3",
+          "3": "NBIoT2_UART_RX",
+          "5": "NBIoT2_UART_TX",
+          "7": "RS485_TX",
+          "9": "RS485_RX"
+        },
+        "scope": "Exact SKU official table. Signal perspective, 3D pin1 and host Lite/S3/S3R mapping must be independently verified; no cross-SKU TX/RX inheritance"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "included-resources",
+      "label": "随附功能资源",
+      "value": {
+        "antenna": {
+          "lengthMm": 108,
+          "diameterMm": 10,
+          "status": "separate bounded detached visual, profile/hinge/contacts/radiator/mating unknown"
+        },
+        "HT3_96MatingPlug": {
+          "included": true,
+          "quantity": 1,
+          "modeled": false,
+          "excludedAsConsumable": false,
+          "displayScope": "Current simulator module/antenna only; hardware Includes source, not simulator execution evidence."
+        },
+        "controller": "NOT INCLUDED per exact target poster",
+        "consumables": "hex key/screw/sticker or wire not separate product models"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "modem",
+      "label": "通信模块规格",
+      "value": {
+        "modem": "SIM7028",
+        "CatNBBands": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B8",
+          "B12",
+          "B13",
+          "B14",
+          "B17",
+          "B18",
+          "B19",
+          "B20",
+          "B25",
+          "B26",
+          "B28",
+          "B66",
+          "B70",
+          "B85"
+        ],
+        "UART": "115200bps@8N;stopbit count not specified in product table",
+        "protocols": [
+          "TCP",
+          "UDP",
+          "HTTP",
+          "TLS",
+          "DTLS",
+          "DNS",
+          "NTP",
+          "PING",
+          "LWM2M",
+          "COAP",
+          "MQTT",
+          "MQTTS",
+          "SSL"
+        ],
+        "downlinkKbps": 127,
+        "uplinkKbps": 159,
+        "IOexpander": "M5IOE1, power enable/reset/input voltage ADC",
+        "scope": "Documented capabilities, not guest protocol or RF behavior"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "grove-nc",
+      "label": "所链原理图Grove开路配置",
+      "value": {
+        "connector": "J1 HY2.0_IIC",
+        "R14": "NC, G21 to J1 IIC_SCL",
+        "R15": "NC, G25 to J1 IIC_SDA",
+        "power": "J1 VCC+5V/GND",
+        "scope": "Depicted linked schematic population only; actual board revision/population unconfirmed. Generic reserved I2C/custom Grove wording does not prove default continuity",
+        "automaticI2CRoute": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "technical-0"
+      ]
+    },
+    {
+      "id": "antenna-boundary",
+      "label": "天线接口资料边界",
+      "value": {
+        "productLabel": "SMA",
+        "textPolarity": "male thread,female pin",
+        "lengthMm": 108,
+        "diameterMm": 10,
+        "nominalMHz": [
+          850,
+          1900
+        ],
+        "gain": "2.0±0.5",
+        "VSWR": "≤3.0",
+        "decision": "Keep naming/polarity unconfirmed; no automatic SMA/RP-SMA equivalence or matching all listed Cat-NB bands"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "模块供电资料",
+      "value": {
+        "RS485HT3_96InputV": [
+          9,
+          24
+        ],
+        "GroveOutput": "5V1.3A underRS485 power",
+        "SIMoff": {
+          "supplyV": 24,
+          "currentMa": 9,
+          "scope": "RS485 supply"
+        },
+        "standby": {
+          "supplyV": 5,
+          "currentMa": 8.82
+        },
+        "working": {
+          "supplyV": 5,
+          "currentMa": 43.91,
+          "scope": "continuousTX/RX reported value, not maximum"
+        },
+        "USBTypeC": "Store says5V/USB-off5V2.61mA; base photos lack Type-C socket, may refer to external controller, unresolved",
+        "parallelSupplyApproval": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "storefront-original"
+      ]
+    },
+    {
+      "id": "rs485-test",
+      "label": "文档RS485试验边界",
+      "value": {
+        "termination": "120ohm added across A/B",
+        "distanceM": 100,
+        "reportedMaxKbps": 512,
+        "packetLossPercent": 0,
+        "errorRatePercent": 0,
+        "scope": "Reported source test with condition, not a simulator or independent hardware test"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "factory-survey",
+      "label": "固件入口调查",
+      "value": {
+        "M5IOE1": "https://github.com/m5stack/M5IOE1",
+        "TinyGSM": "https://github.com/m5stack/TinyGSM",
+        "fixedFactoryHostBinary": "not identified",
+        "binaryDownloaded": false,
+        "hostOrRadioExecuted": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-net-direction",
+      "label": "9针标签视角与所链电路方向",
+      "value": {
+        "AtomLegacyHeader5Pin": {
+          "pin1": "3V3",
+          "pin2": "G22 hostTX -> modemRX",
+          "pin3": "G19 hostRX <- modemTX",
+          "pin4": "G23 hostTX -> RS485_DI",
+          "pin5": "G33 hostRX <- RS485_RO"
+        },
+        "docsRow7": "RS485_TX",
+        "docsRow9": "RS485_RX",
+        "decision": "Different document label perspectives are preserved alongside actual linked net directions; not proof of physical pin swapping. Production revision, connector local pin1 and cross-family mapping remain unverified"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "technical-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "poster-s3lite-map",
+      "label": "目标海报AtomS3 Lite映射",
+      "value": {
+        "host": "AtomS3 Lite explicitly named in target poster",
+        "header4": {
+          "SCL": 39,
+          "SDA": 38,
+          "VCC": "5V",
+          "GND": "GND"
+        },
+        "header5": {
+          "VCC": "3V3",
+          "modemRX": "from hostG5 TX",
+          "modemTX": "to hostG6 RX",
+          "RS485TX": "from hostG7 TX",
+          "RS485RX": "to hostG8 RX"
+        },
+        "scope": "Printed host-specific header map, separate from J1 Grove NC series links. Does not establish same map on AtomS3R or prove 3D mating"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-1",
+        "photo-3",
+        "technical-0"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimension-source-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/A106-V21-atomdtu.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:18Z",
+      "mediaType": "application/pdf",
+      "bytes": 378077,
+      "sha256": "0d179714f93d8d2563a355efa18b75051227fd968606b2717b56611f8420db3d",
+      "archiveName": "reference-dimension-source-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/A106-V21-atomdtu.pdf",
+      "title": "A106-V21 official linked dimension drawing",
+      "kind": "dimension-drawing",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:18.183222Z"
+    },
+    {
+      "id": "dimension-source-1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/A106-V21-atomdtu_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:24Z",
+      "mediaType": "image/jpg",
+      "bytes": 807827,
+      "sha256": "90e41d1b8599574d6a3bb6a58b5bb23ae7a7fc61cbaaeb3f0c62c7fc11603f3e",
+      "archiveName": "reference-dimension-source-1.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/A106-V21-atomdtu_page_01.png",
+      "title": "A106-V21 official linked dimension drawing",
+      "kind": "dimension-drawing",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:24.446992Z"
+    },
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/atom/Atom_DTU_NBIoT2_v1.1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:54Z",
+      "mediaType": "text/html",
+      "bytes": 143907,
+      "sha256": "7d8261553d8b55d6a1f70f88f8f1e3eed121d6d1e9f7ec06f35ecd9f1f11602f",
+      "archiveName": "reference-docs.html",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atom_DTU_NBIoT2_v1.1",
+      "title": "A106-V21 official product documentation",
+      "kind": "product-doc",
+      "notes": "Raw HTML acquisition is research-local and is not mirrored in public assets or required by frozen geometry rebuild. archiveName identifies the original acquired document, not a public local URL. Original URL/UTC/SHA/bytes remain unchanged. The separately hashed documentation-evidence.json is a derived product-section excerpt, not raw HTTP bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:54.460545Z"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_e5df5be2-927e-4cfc-94ee-cdf6b85e4719.webp?v=1768528654",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:53Z",
+      "mediaType": "image/jpeg",
+      "bytes": 98030,
+      "sha256": "5c4e8e0704e83a03af5a306366c81222f651f49d33344703d21473925727898d",
+      "archiveName": "reference-photo-0.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_e5df5be2-927e-4cfc-94ee-cdf6b85e4719.webp?v=1768528654",
+      "title": "A106-V21 official product photo 0",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:53.018623Z"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_1514e598-2dcc-4cb9-8568-04726e462c48.webp?v=1768528654",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:53Z",
+      "mediaType": "image/jpeg",
+      "bytes": 209691,
+      "sha256": "f92d627e1fc6a1debdcdce970fa2442b0795e6ced675bd812e43ce0877040b30",
+      "archiveName": "reference-photo-1.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_1514e598-2dcc-4cb9-8568-04726e462c48.webp?v=1768528654",
+      "title": "A106-V21 official product photo 1",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:53.002748Z"
+    },
+    {
+      "id": "photo-10",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_97d7ae00-9da9-467a-b0a1-95a4ba839b77.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31060,
+      "sha256": "a9c0b87172da5b8bb742e4fa60fd96c162d02549d4da3a9804dfe3a1c1614aeb",
+      "archiveName": "reference-photo-10.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_97d7ae00-9da9-467a-b0a1-95a4ba839b77.webp?v=1774407351",
+      "title": "A106-V21 official product photo 10",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.562450Z"
+    },
+    {
+      "id": "photo-11",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_07b18d33-c771-4aed-9cae-06b8ad203cd8.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 58263,
+      "sha256": "abd1e3218a8b25638823b0b3c8c5b1b34a58b25eea9cae987c492334d3bca126",
+      "archiveName": "reference-photo-11.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_07b18d33-c771-4aed-9cae-06b8ad203cd8.webp?v=1774407351",
+      "title": "A106-V21 official product photo 11",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.461359Z"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_dcd3f92e-5ba2-4b23-8be9-70a05081115e.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 174387,
+      "sha256": "24b00befa863fd7ccd298d2adb32a2bedb7a4b946a8f4472748a318137049daf",
+      "archiveName": "reference-photo-2.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_dcd3f92e-5ba2-4b23-8be9-70a05081115e.webp?v=1774407351",
+      "title": "A106-V21 official product photo 2",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.516028Z"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_462ca2f3-de5a-430d-bd15-26f52bcec69f.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 77075,
+      "sha256": "4a5f168b81a4d0d27453deb0f852765ba8e2241ea1016b841ad6a5ebb8769d29",
+      "archiveName": "reference-photo-3.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_462ca2f3-de5a-430d-bd15-26f52bcec69f.webp?v=1774407351",
+      "title": "A106-V21 official product photo 3",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.494492Z"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_f84babf5-a8cf-420f-8e5a-d2886e04375e.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 58122,
+      "sha256": "4f1e112f95606892a996dfd21d128f1a66b104f785826390356d3b265b906379",
+      "archiveName": "reference-photo-4.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_f84babf5-a8cf-420f-8e5a-d2886e04375e.webp?v=1774407351",
+      "title": "A106-V21 official product photo 4",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.477988Z"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b081f34f-f819-4ca6-af08-5b2c01ede6ea.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65446,
+      "sha256": "6b961fbf26ef94b8ed0dba696721371c79f898d2ab809c941c0de711474f4c73",
+      "archiveName": "reference-photo-5.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b081f34f-f819-4ca6-af08-5b2c01ede6ea.webp?v=1774407351",
+      "title": "A106-V21 official product photo 5",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.547250Z"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e78ad6d5-5a2e-47cd-9f0f-5b1e5106497f.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 48078,
+      "sha256": "72efcad695bf57cac1e1073b2366f1bafad9c38c0af619fc7c53bfe292061cf9",
+      "archiveName": "reference-photo-6.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e78ad6d5-5a2e-47cd-9f0f-5b1e5106497f.webp?v=1774407351",
+      "title": "A106-V21 official product photo 6",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.459545Z"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_bd8d1191-403e-44e7-a1f4-6bcd9b4a4f25.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36493,
+      "sha256": "7efe40f294726efc836c1c54434aa50fd68bd2009f9d5459aab521737857a642",
+      "archiveName": "reference-photo-7.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_bd8d1191-403e-44e7-a1f4-6bcd9b4a4f25.webp?v=1774407351",
+      "title": "A106-V21 official product photo 7",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.502814Z"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_bc785573-52ef-4f67-963e-ff98f559f288.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34543,
+      "sha256": "463de0ba1259a2c7d1c3bdda045fd74bfe9685606c07677596922f7a2b7a0bcc",
+      "archiveName": "reference-photo-8.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_bc785573-52ef-4f67-963e-ff98f559f288.webp?v=1774407351",
+      "title": "A106-V21 official product photo 8",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.466790Z"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_1452c8ed-5ae1-48af-a121-69bda30f9441.webp?v=1774407351",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 23616,
+      "sha256": "cd7d876876b1a6877f47273fac241b4cea14a537745441d9f172d1944c4ec00e",
+      "archiveName": "reference-photo-9.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_1452c8ed-5ae1-48af-a121-69bda30f9441.webp?v=1774407351",
+      "title": "A106-V21 official product photo 9",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:57.502775Z"
+    },
+    {
+      "id": "technical-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/SCH_Atom_DTU_NBIoT_v1.1_2025_11_06_19_20_28.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:12Z",
+      "mediaType": "application/pdf",
+      "bytes": 481121,
+      "sha256": "2589ebe9eea7418b07c41d7db10b9e7daeddf5e65f63eade977b5d811cf5995b",
+      "archiveName": "reference-technical-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/SCH_Atom_DTU_NBIoT_v1.1_2025_11_06_19_20_28.pdf",
+      "title": "A106-V21 official linked schematic",
+      "kind": "schematic",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:12.206686Z"
+    },
+    {
+      "id": "storefront-original",
+      "url": "https://shop.m5stack.com/products/atomic-dtu-nb-iot2-global-version-v1-1-sim7028.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T13:22:50Z",
+      "mediaType": "application/json",
+      "bytes": 21020,
+      "sha256": "ac58c64b7de7581e2db245a2b0643671d92273d2802c9c12bc458241e61b4d85",
+      "archiveName": "storefront-original.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/atomic-dtu-nb-iot2-global-version-v1-1-sim7028.json",
+      "title": "A106-V21 official storefront product response",
+      "kind": "product-doc",
+      "notes": "Exact original HTTP JSON remains research-local. Public storefront-evidence.json is a separately hashed derivative, not original bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T13:22:50.514619Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "source-0",
+      "sourceId": "dimension-source-0",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/A106-V21-atomdtu.pdf",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-dimension-source-0.pdf"
+    },
+    {
+      "id": "source-1",
+      "sourceId": "dimension-source-1",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/A106-V21-atomdtu_page_01.png",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-dimension-source-1.png"
+    },
+    {
+      "id": "source-3",
+      "sourceId": "photo-0",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_e5df5be2-927e-4cfc-94ee-cdf6b85e4719.webp?v=1768528654",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-0.webp"
+    },
+    {
+      "id": "source-4",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_1514e598-2dcc-4cb9-8568-04726e462c48.webp?v=1768528654",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-1.webp"
+    },
+    {
+      "id": "source-5",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_97d7ae00-9da9-467a-b0a1-95a4ba839b77.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-10.webp"
+    },
+    {
+      "id": "source-6",
+      "sourceId": "photo-11",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_07b18d33-c771-4aed-9cae-06b8ad203cd8.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-11.webp"
+    },
+    {
+      "id": "source-7",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_dcd3f92e-5ba2-4b23-8be9-70a05081115e.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-2.webp"
+    },
+    {
+      "id": "source-8",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_462ca2f3-de5a-430d-bd15-26f52bcec69f.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-3.webp"
+    },
+    {
+      "id": "source-9",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_f84babf5-a8cf-420f-8e5a-d2886e04375e.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-4.webp"
+    },
+    {
+      "id": "source-10",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b081f34f-f819-4ca6-af08-5b2c01ede6ea.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-5.webp"
+    },
+    {
+      "id": "source-11",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e78ad6d5-5a2e-47cd-9f0f-5b1e5106497f.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-6.webp"
+    },
+    {
+      "id": "source-12",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_bd8d1191-403e-44e7-a1f4-6bcd9b4a4f25.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-7.webp"
+    },
+    {
+      "id": "source-13",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_bc785573-52ef-4f67-963e-ff98f559f288.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-8.webp"
+    },
+    {
+      "id": "source-14",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_1452c8ed-5ae1-48af-a121-69bda30f9441.webp?v=1774407351",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-photo-9.webp"
+    },
+    {
+      "id": "source-15",
+      "sourceId": "technical-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/SCH_Atom_DTU_NBIoT_v1.1_2025_11_06_19_20_28.pdf",
+      "localUrl": "./assets/m5stack-atomic-dtu-nbiot2-v11-a106-v21/reference-technical-0.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "physical-fit",
+      "label": "局部插合与公差",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "端口空腔/外向法线不等于针序镜像、工差或实物插合；所有电气连接锚点禁用。"
+    },
+    {
+      "id": "board-revision",
+      "label": "装板/固件版本",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "官方所链原理图的配置不证明手头实例装板阻值、MCU备选或固件版本。"
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨品牌直连",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "需独立核供电、电平/上拉、协议、地址、功耗、键槽和逐针映射。I2C同总线不增加GPIO或独立隔离通道。"
+    },
+    {
+      "id": "guest-functions",
+      "label": "客体功能执行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "仅产品知识和partial visual预览，没有新增舵机、ADC称重、HDMI、USB、SDIO、AT射频或RS485执行。"
+    }
+  ],
+  "collectionNotes": [
+    "机身与独立天线的有限预览；官方随附1只HT3.96-4P功能配合插头尚未建模（非耗材），当前仅展示板载固定座，未还原完整包装套件。",
+    "Atomic base accessory only: exact target poster states compatible controllers are NOT INCLUDED. No Atom Lite/S3/S3R controller, bootable host or CPU is bundled into this base preview. Nine-pin signal labels are product-specific; no inherited cross-family GPIO map or automatic host route.",
+    "Linked schematic marks Grove signal-series R14/R15 NC; G21/G25 to J1 data pins are not connected in that depicted population. The generic reserved I2C/custom Grove description does not prove default continuity. Installed revision/population and bus/address remain unconfirmed.",
+    "Partial visual preview. No servo, weighing, HDMI capture, USB/SDIO, radio, AT-command or RS485 guest execution is implemented or accepted.",
+    "Local connector pin1, insertion orientation, hidden contacts and manufacturing fit are unverified. Cable anchors are disabled. Logical pin tables do not prove a local 3D pin map.",
+    "Photos/drawings constrain visible appearance; hidden board layout, component heights, wall thickness, internal fasteners and tolerances remain UNKNOWN or explicitly estimated. Source photos are not relicensed as project MIT.",
+    "No exact-SKU manufacturer CAD was found in the checked document/fixed hardware tree. Case, DIN clip and terminals are independently bounded from target drawing/photos; no sibling case copied. Hidden latch/spring/thread/tolerance and board positions are estimated.",
+    "Functional included antenna is retained separately or explicitly reported missing; RF propagation/certification and physical SMA polarity/mating are not validated. Loose HT3.96 mating plug is not yet modeled; exact hidden plug geometry unknown.",
+    "Antenna text says SMA with male thread/female pin; do not resolve this naming/polarity conflict by memory. Radio capability does not establish this850–1900MHz antenna matching every listed Cat-NB band.",
+    "Store lists USB Type-C5V and USB-off current, but this base source photos do not show a Type-C socket; any such supply may refer to an external controller. No Type-C port is invented on the base.",
+    "Document9pin right7=RS485_TX/right9=RS485_RX differs from A152 labels. Printed artwork lists legacy/S3 GPIO pairs; absent host mapping must remain unknown."
+  ]
+}

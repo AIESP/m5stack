@@ -1,0 +1,1229 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-weight-i2c-u180",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-weight-i2c-u180",
+  "title": "Weight I2C / STM32F030 + HX711",
+  "summary": "机身有限预览；官方随附 HT3.96-4P 功能螺钉插头尚未建模（非耗材），当前仅展示已装固定4P座，完整包装产品3D尚未完成。 有来源静态3D与电气/拓扑知识，未实现客体行为。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T14:58:11Z",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U180"
+  },
+  "hardwareRevision": "U180; actualpurchasedrevision/firmwareunknown",
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32F030F4P6@32-bit ARM",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Resolution",
+      "value": "24Bit",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Communication Interface",
+      "value": "I2C Communication @0x26",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Operating Temp",
+      "value": "0 ~ 40°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Product Size",
+      "value": "32.0 x 24.0 x 11.3mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Product Weight",
+      "value": "5.2g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 12.3mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Gross Weight",
+      "value": "13.3g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit Weight-I2C",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "source-table"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "Internal Firmware",
+      "value": [
+        [
+          "Firmware Version",
+          "Update",
+          "Protocol",
+          "Note"
+        ],
+        [
+          "v3",
+          "Initial release version",
+          "Unit Weight-I2C I2C Protocol v3",
+          "/"
+        ],
+        [
+          "v4",
+          "Removed absolute value limit for ADC change value to allow display of negative weights.",
+          "No protocol changes, using v3 version",
+          "/"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "source-table"
+    },
+    {
+      "id": "pin-table-3",
+      "label": "Product Comparison",
+      "value": [
+        [
+          "Product Compare",
+          "Unit Scales",
+          "Scales Kit",
+          "Unit Mini Scales",
+          "Unit Weight",
+          "Unit Weight-I2C"
+        ],
+        [
+          "Communication Protocol",
+          "I2C",
+          "ADC",
+          "I2C",
+          "ADC",
+          "I2C"
+        ],
+        [
+          "Chip Solution",
+          "STM32+HX711",
+          "HX711",
+          "STM32+HX711",
+          "HX711",
+          "STM32+HX711"
+        ],
+        [
+          "Sensor Range",
+          "0 ~ 20kg",
+          "0 ~ 200kg",
+          "0 ~ 5kg",
+          "Depends on the strain gauge and controller chip",
+          "Depends on the strain gauge and controller chip"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "source-table"
+    },
+    {
+      "id": "exact-controller",
+      "label": "精确SKU芯片",
+      "value": "STM32F030F4P6 + HX711",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "interface",
+      "label": "外部逻辑接口",
+      "value": {
+        "protocol": "i2c",
+        "default7BitAddress": "0x26",
+        "groveNominalPowerPinV": 5,
+        "roles": {
+          "black": "GND",
+          "red": "5V (actualdirection in power fact)",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Logicalsignalnames are not local3Dpin1/keying/fit certification; visual cable anchors remain disabled."
+    },
+    {
+      "id": "power-signal-boundary",
+      "label": "供电方向/信号电平",
+      "value": "Grove BUS_5V输入供HX711及HX6306P332MR LDO3.3V；SDA/SCL各4.7k上拉到3.3V。HX711本身DOUT/PD_SCK接STM32 PA5/PA6，不是Grove外部接口。S8550及20k/8.2k反馈构成桥式传感器模拟激励，不能把红色5V或未知传感器满量程直接当称重值。",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Schematic-derived circuit interpretation; not measured transition/current/voltage guarantee or physicalvalidation."
+    },
+    {
+      "id": "topology-plan",
+      "label": "多模块/菊链/Hub方案",
+      "value": "一个MCU桥一个默认0x26。共享I2C可在地址、上拉、电容/线长/速度及供电满足时接多只；改址须先隔离同址设备，避免广播式同时改址。原始HX711传感器通过E+/E−/A+/A−四端接入，不是I2C菊链。被动Hub不隔离地址或桥式模拟激励。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨品牌兼容边界",
+      "value": "3.3V上拉信号可作为Grove/Qwiic跨品牌候选，但本SKU标称外部5V供电，不能直接接Qwiic3.3V电源网或把5V注入其中。应确认适配线GND/SDA/SCL/极性并独立隔离VCC后供5V，不能套用裸HX711的时钟协议或假定所有loadcell满量程相同。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "future-behavior",
+      "label": "行为实现方案与范围",
+      "value": "后续需实现精确桥固件v4/协议v3、校准系数/去皮/极性/过滤、持久改址和HX711采样时序；输入应为独立桥式传感器电信号/校准条件，不能硬编码固定kg范围。当前无I2C应答/称重输出或内部STM32执行。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "主控绑定方案",
+      "value": "按精确Core/Stick/Atom/S3等型号、实际端口GPIO/控制器/供电流向/电平/上拉及驱动版本绑定；示例不是运行验证，不能按品牌或家族名继承全部兼容。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "geometry-scope",
+      "label": "模型口径",
+      "value": {
+        "completeStockBodyMm": {
+          "width": 24,
+          "height": 32,
+          "depth": 11.3,
+          "unit": "mm"
+        },
+        "nativeCaseMm": [
+          24,
+          32,
+          8
+        ],
+        "completeness": {
+          "status": "partial",
+          "scope": "main-unit-with-installed-fixed-terminal-carrier-only",
+          "fullIncludedProductModeled": false,
+          "missingFunctionalComponents": [
+            {
+              "id": "functional-ht396-4p-plug",
+              "name": "Included HT3.96-4P screw terminal mating plug",
+              "kind": "functional-component",
+              "role": "Detachable four-pole screw terminal mating plug",
+              "listedAsIncluded": true,
+              "excludedAsConsumable": false,
+              "geometryStatus": "unavailable",
+              "dimensionsMm": null,
+              "assemblyPose": "unknown",
+              "sourceIds": [
+                "official-docs",
+                "photo-2",
+                "photo-9"
+              ],
+              "reason": "Official Includes explicitly lists 1 x HT3.96-4P; target bundle photographs show the separate orange screw plug. Nominal family pitch does not establish body depth, screw bore, hidden clip or assembled insertion depth. Not discarded as a cable, consumable or separate-SKU policy."
+            }
+          ],
+          "sourceIds": [
+            "official-docs",
+            "photo-2",
+            "photo-9"
+          ],
+          "notes": "机身有限预览；官方随附 HT3.96-4P 功能螺钉插头尚未建模（非耗材），当前仅展示已装固定4P座，完整包装产品3D尚未完成。"
+        },
+        "nativeSource": "ExactSKUrigidnativeSTL"
+      },
+      "sourceIds": [
+        "dimensions",
+        "photo-front"
+      ],
+      "basis": "official",
+      "notes": "Native CAD is never scaled. Geometry envelopes/unknown carriers and calibratedphotofit are separate. Requiredsourcepictures inspected; no generatedmanufacturerletters."
+    },
+    {
+      "id": "bridge-firmware",
+      "label": "内部MCU源码线索",
+      "value": {
+        "repository": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "folder": "weight-i2c-code/weight-i2c",
+        "sourceFirmwareVersion": 4,
+        "defaultAddress": "0x26",
+        "registerLeads": {
+          "raw32": "0x00",
+          "weightFloat": "0x10",
+          "calibrationFloat": "0x40",
+          "tare": "0x50",
+          "weightTimes100Int32": "0x60",
+          "text16": "0x70",
+          "filters": "0x80..0x82",
+          "polarity": "0x90",
+          "version": "0xFE",
+          "persistentAddress": "0xFF",
+          "bootloader": "0xFD"
+        },
+        "addressCodeAccepts": "nonzero <128; reserved I2C addresses still need handling",
+        "execution": false
+      },
+      "sourceIds": [
+        "fw-core-src-main-c",
+        "firmware-tree",
+        "protocol-manual"
+      ],
+      "basis": "official",
+      "notes": "Currentexactfolder sourcev4; protocolv3 remainsdocumented. Code includes reusedRGBhelpers, no RGBhardware proven onthisSKU. Not executed or an ESP-hostimage."
+    },
+    {
+      "id": "loadcell-boundary",
+      "label": "桥式传感器边界",
+      "value": {
+        "defaultExternalLoadcell": null,
+        "terminalFrontLeftToRight": [
+          "A+ (S+)",
+          "A− (S−)",
+          "E−",
+          "E+"
+        ],
+        "HX711Rate": "RATE tiedGND→10SPS sourcecircuit",
+        "nominal24BitADC": true
+      },
+      "sourceIds": [
+        "schematic-pdf",
+        "photo-front",
+        "dimensions"
+      ],
+      "basis": "official",
+      "notes": "No fixedloadcellrange/accuracy from24-bitresolution. Logical terminalpolaritynot certified3Dpin1/matingfit."
+    },
+    {
+      "id": "host-examples",
+      "label": "主机资料与执行边界",
+      "value": {
+        "references": [
+          {
+            "title": "Unit Weight-I2C Arduino Library",
+            "url": "https://github.com/m5stack/M5Unit-WeightI2C",
+            "role": "host-library/tutorial/loader-reference",
+            "status": "linked-not-executed"
+          },
+          {
+            "title": "Unit Weight-I2C UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/weight_i2c.html",
+            "role": "host-library/tutorial/loader-reference",
+            "status": "linked-not-executed"
+          }
+        ],
+        "internalSourceFetched": true,
+        "internalExecutableRun": false,
+        "guestBackendImplemented": false
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Hostlibraries/tutorials are notaccessoryMCUexecutionproof. Internalbinarylinks, ifpresent, are notdownloaded/executedimages; exactsourcefolderidentity separatelyretained."
+    },
+    {
+      "id": "source-observation-v3-v4-negative-weight",
+      "label": "Source revision/version boundary; release date unknown",
+      "value": {
+        "id": "v3-v4-negative-weight",
+        "sourceIds": [
+          "official-docs",
+          "fw-core-src-main-c",
+          "protocol-manual"
+        ],
+        "notes": "Officialv4removesabsoluteADCchangelimit toallownegativeweights, no protocolchangefromv3. Sourceversion4 notproofuserboardflashedversion."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "fw-core-src-main-c",
+        "protocol-manual"
+      ],
+      "notes": "Original undated source observation preserved verbatim in value. No release date has been inferred from source retrieval, README or current firmware header."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "purchased-revision",
+      "label": "User hardware/firmware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CatalogSKUdoesnotidentifyactualflashedversionorBOM."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "ActualPCB/stack/hiddenmounting",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "schematic-pdf"
+      ],
+      "notes": "Unknowncarrierenvelopes/clearanceexclusionsnotrealPCBdrilling/placement."
+    },
+    {
+      "id": "physical-pin1",
+      "label": "Local3D pin1/keying/mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-oblique"
+      ],
+      "notes": "Logicalpinsdonotcertifylocalmirrors/mating,anchorsdisabled."
+    },
+    {
+      "id": "fanout-and-power",
+      "label": "Guaranteedtotalbus/currentfanout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "notes": "Sumhost/regulator/cables/contact/pullups/capacitance/thermal/burstconditionsnotvalidated."
+    },
+    {
+      "id": "browser-hardware",
+      "label": "Browser/hardware/guestacceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree/CPUqualitativeisnotWebGL/workbench/iframe/1:1fit/firmware/hardwareproof."
+    }
+  ],
+  "sources": [
+    {
+      "id": "fw-core-src-i2c-ex-c",
+      "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/i2c_ex.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c_ex.c",
+      "archiveName": "fw-Core__Src__i2c_ex.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Local public file is the explicitly recorded whitespace-only derivative (archive SHA b1bf34e6cd5eb39227a900a75a8e9483c29437261e29b55cc3267de0d93c3f9d); fetched SHA/bytes/UTC still identify original HTTP bytes. Original raw and receipt remain in research. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"be75d80c8a7a2197bcd4239722e938d3897e4f37\",\"publicSourceArchive\":{\"archiveBytes\":6342,\"archiveSha256\":\"b1bf34e6cd5eb39227a900a75a8e9483c29437261e29b55cc3267de0d93c3f9d\",\"file\":\"fw-Core__Src__i2c_ex.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":6391,\"originalSha256\":\"f629f6a9d49aa94985a90ffdc2e2c00a2b9dd44d5cf2ea44f7ad6f310ee63450\"}} Original asset metadata retained losslessly: {\"assetId\":\"fw-core-src-i2c_ex-c\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":6342,\"archiveSha256\":\"b1bf34e6cd5eb39227a900a75a8e9483c29437261e29b55cc3267de0d93c3f9d\",\"file\":\"fw-Core__Src__i2c_ex.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":6391,\"originalSha256\":\"f629f6a9d49aa94985a90ffdc2e2c00a2b9dd44d5cf2ea44f7ad6f310ee63450\"}}}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c_ex.c",
+      "fetchedAt": "2026-11-26T12:05:27Z",
+      "mediaType": "text/plain",
+      "bytes": 6391,
+      "sha256": "f629f6a9d49aa94985a90ffdc2e2c00a2b9dd44d5cf2ea44f7ad6f310ee63450"
+    },
+    {
+      "id": "protocol-manual",
+      "title": "Unit Weight-I2C I2C Protocol v3",
+      "kind": "protocol-manual",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-WeightI2C/f80e52331c0f5e0e49658e273fe55ce2dd62a959/docs/Unit_Weight_I2C_Protocol.pdf",
+      "archiveName": "protocol-manual.pdf",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-WeightI2C",
+        "commit": "f80e52331c0f5e0e49658e273fe55ce2dd62a959"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-WeightI2C/f80e52331c0f5e0e49658e273fe55ce2dd62a959/docs/Unit_Weight_I2C_Protocol.pdf",
+      "fetchedAt": "2026-11-26T12:30:53Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 48565,
+      "sha256": "d391017a32b3a5f04b7368de6ea2a05762714903d43e0536c5fed7604f9dab2f"
+    },
+    {
+      "id": "firmware-license",
+      "title": "M5Unit-Miniscale-Internal-FW repository license",
+      "kind": "source-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/LICENSE",
+      "archiveName": "firmware-license.txt",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/LICENSE",
+      "fetchedAt": "2026-11-26T12:05:32Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "586c63f9e73c61acfab50adfb63f067d90a63729d6f339d1ee981db08976ff0f"
+    },
+    {
+      "id": "fw-core-inc-i2c-ex-h",
+      "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Inc/i2c_ex.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/i2c_ex.h",
+      "archiveName": "fw-Core__Inc__i2c_ex.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"0c5a4cd0a9d8e65abd520007aa524d210b3b7bf1\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/i2c_ex.h",
+      "fetchedAt": "2026-11-26T12:05:27Z",
+      "mediaType": "text/plain",
+      "bytes": 1271,
+      "sha256": "4c2562ceb898308078989695e0fafec00c2202bacd8807d549296955be4ad3d4"
+    },
+    {
+      "id": "dimensions",
+      "title": "U180 Model Size",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-Weight%20I2C/img-c48c5579-3111-4266-8f9b-9e748e4bccef.jpg",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-Weight%20I2C/img-c48c5579-3111-4266-8f9b-9e748e4bccef.jpg",
+      "fetchedAt": "2026-11-26T11:59:31Z",
+      "mediaType": "image/jpeg",
+      "bytes": 539328,
+      "sha256": "3102189890b4ce1e329fba40bb6535a67aa37a6206682e7bf3c1fb0f3dbfc23f"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U180 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/weight-i2c-unit-hx711",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/weight-i2c-unit-hx711",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "text/html",
+      "bytes": 689944,
+      "sha256": "2ed8723a934805c3a6af3635140ac5bc402b196d89e630bd066e1fc5ba63896f"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U180 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_dc937f8b-fd7a-4db6-9fe5-218df2b353eb.webp?v=1706848460",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_dc937f8b-fd7a-4db6-9fe5-218df2b353eb.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30548,
+      "sha256": "7a5507a59594ca52c3e2e25cbc000e8c5465075ecc1405f1bdca8eb4adf9e3a3"
+    },
+    {
+      "id": "fw-core-src-gpio-c",
+      "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/gpio.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/gpio.c",
+      "archiveName": "fw-Core__Src__gpio.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"fd023c8185e1342f8919811ab4fff50530f88b6f\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/gpio.c",
+      "fetchedAt": "2026-11-26T12:05:27Z",
+      "mediaType": "text/plain",
+      "bytes": 3303,
+      "sha256": "72ac6705498108f1633f69199f93559a61f3242490764791bc222fd43d024ac9"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U180 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_46a4cdb1-861a-4deb-ac74-3a6650a5f019.webp?v=1706848460",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_46a4cdb1-861a-4deb-ac74-3a6650a5f019.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21403,
+      "sha256": "88b09397224df627681ad1b54c1c5fd983de16ff40c7ce8d14f18ecb10506031"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U180 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22130,
+      "sha256": "aeb17ec714e4a3ff366d7ffca19c5a67314c04e021c0a2a9d44949db75b79c66"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack U180 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30721,
+      "sha256": "474260f1b5e1cbe9ca033765ca065eadbdb8562ed4d9bc322ebe5fdb4acbf2fc"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U180 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_4da9fac9-979d-4995-bf73-241d2a4f59f2.webp?v=1706848460",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_4da9fac9-979d-4995-bf73-241d2a4f59f2.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 47112,
+      "sha256": "501c86ba1316c45fa3687023249bb483f03af90e690c5573136c8aa864876fdf"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U180 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_ea65f59f-5c04-4e0a-8ada-ce26a15729dd.webp?v=1706848460",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_ea65f59f-5c04-4e0a-8ada-ce26a15729dd.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37891,
+      "sha256": "2632b940d36662af7d8e73d362ac383ba97066cec59b9d054e68471de028cd56"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U180 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_41527b0f-0870-4707-b5f3-2a3ab80c9c4a.webp?v=1706848460",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_41527b0f-0870-4707-b5f3-2a3ab80c9c4a.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 99975,
+      "sha256": "c1163e82095b4edf0e643915b87a27bc6ff5782aac7a089eff47af51475ed5c3"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit Weight-I2C Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C.pdf",
+      "fetchedAt": "2026-11-26T11:59:28Z",
+      "mediaType": "application/pdf",
+      "bytes": 73427,
+      "sha256": "6f71917464606ba2056bc7678af9b9efb41eea33d5cecdb36b716961034c2101"
+    },
+    {
+      "id": "protocol-ref",
+      "title": "Official WeightI2C protocol repository reference snapshot",
+      "kind": "firmware-revision",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-WeightI2C/git/ref/heads/main",
+      "archiveName": "protocol-ref.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-WeightI2C/git/ref/heads/main",
+      "fetchedAt": "2026-11-26T12:30:49Z",
+      "mediaType": "application/json",
+      "bytes": 346,
+      "sha256": "a42c92319b4f095fbbfd4fa38293e2d6d1eb47aadf2f1c4e6b195c6d3594fa88"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U180 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30928,
+      "sha256": "ea6050b5dba148021f1089c7e1c5e94f2315cde4aec0280ff72a8aa377dfc12d"
+    },
+    {
+      "id": "firmware-ref",
+      "title": "M5Unit-Miniscale-Internal-FW main reference snapshot",
+      "kind": "firmware-revision",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/ref/heads/main",
+      "archiveName": "firmware-ref.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/ref/heads/main",
+      "fetchedAt": "2026-11-26T12:03:26Z",
+      "mediaType": "application/json",
+      "bytes": 370,
+      "sha256": "e27dbb6c7b6363b4944e6cc3eedfdaee2d923d2304bf0ec6ad896ca2e1b0353e"
+    },
+    {
+      "id": "fw-core-src-flash-c",
+      "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/flash.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/flash.c",
+      "archiveName": "fw-Core__Src__flash.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Local public file is the explicitly recorded whitespace-only derivative (archive SHA 8e7aa985d1732650635b70cf15ff084a494b4b2f2c342b016b2eb03bcbc728fb); fetched SHA/bytes/UTC still identify original HTTP bytes. Original raw and receipt remain in research. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"890bdddaf73a4915481f86c08069126d987cc95c\",\"publicSourceArchive\":{\"archiveBytes\":6401,\"archiveSha256\":\"8e7aa985d1732650635b70cf15ff084a494b4b2f2c342b016b2eb03bcbc728fb\",\"file\":\"fw-Core__Src__flash.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":6587,\"originalSha256\":\"9b123054ba0d981c6c82bc5a810ca86bfc12702e0ed74a39ee193b85e3abff1c\"}} Original asset metadata retained losslessly: {\"assetId\":\"fw-core-src-flash-c\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":6401,\"archiveSha256\":\"8e7aa985d1732650635b70cf15ff084a494b4b2f2c342b016b2eb03bcbc728fb\",\"file\":\"fw-Core__Src__flash.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":6587,\"originalSha256\":\"9b123054ba0d981c6c82bc5a810ca86bfc12702e0ed74a39ee193b85e3abff1c\"}}}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/flash.c",
+      "fetchedAt": "2026-11-26T12:05:27Z",
+      "mediaType": "text/plain",
+      "bytes": 6587,
+      "sha256": "9b123054ba0d981c6c82bc5a810ca86bfc12702e0ed74a39ee193b85e3abff1c"
+    },
+    {
+      "id": "fw-core-src-main-c",
+      "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/main.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/main.c",
+      "archiveName": "fw-Core__Src__main.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Local public file is the explicitly recorded whitespace-only derivative (archive SHA e52fbca8fd641c7618bad5d74a4247d6004016e96ed74649934ab2ebf867f4f3); fetched SHA/bytes/UTC still identify original HTTP bytes. Original raw and receipt remain in research. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"5d659d15b752d0812522ae45a091bb46e86b687c\",\"publicSourceArchive\":{\"archiveBytes\":18632,\"archiveSha256\":\"e52fbca8fd641c7618bad5d74a4247d6004016e96ed74649934ab2ebf867f4f3\",\"file\":\"fw-Core__Src__main.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":18752,\"originalSha256\":\"16baccbde467333688805c64bb419466d0e34adb15022001ddd94f9466e2ce1c\"}} Original asset metadata retained losslessly: {\"assetId\":\"fw-core-src-main-c\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":18632,\"archiveSha256\":\"e52fbca8fd641c7618bad5d74a4247d6004016e96ed74649934ab2ebf867f4f3\",\"file\":\"fw-Core__Src__main.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":18752,\"originalSha256\":\"16baccbde467333688805c64bb419466d0e34adb15022001ddd94f9466e2ce1c\"}}}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/main.c",
+      "fetchedAt": "2026-11-26T12:05:28Z",
+      "mediaType": "text/plain",
+      "bytes": 18752,
+      "sha256": "16baccbde467333688805c64bb419466d0e34adb15022001ddd94f9466e2ce1c"
+    },
+    {
+      "id": "fw-core-src-i2c-c",
+      "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/i2c.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c.c",
+      "archiveName": "fw-Core__Src__i2c.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"894bfb8e6ab49f2b02cc4a290ad1e0433c276369\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c.c",
+      "fetchedAt": "2026-11-26T12:05:27Z",
+      "mediaType": "text/plain",
+      "bytes": 2843,
+      "sha256": "0da3ae321a8f246d1bc32b657c3fd45eed05c5834b1003517780576939041273"
+    },
+    {
+      "id": "firmware-tree",
+      "title": "M5Unit-Miniscale-Internal-FW fixed complete source tree",
+      "kind": "firmware-source-index",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/trees/683ce3ed15f67c41714eeb7c38083bbd75a94729?recursive=1",
+      "archiveName": "firmware-tree.json",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/trees/683ce3ed15f67c41714eeb7c38083bbd75a94729?recursive=1",
+      "fetchedAt": "2026-11-26T12:03:29Z",
+      "mediaType": "application/json",
+      "bytes": 764151,
+      "sha256": "842dfa10dc24b6b2a30b9900c896bf6c8a0dbb35d6c5bd71c08c795c284972f0"
+    },
+    {
+      "id": "fw-core-inc-main-h",
+      "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Inc/main.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/main.h",
+      "archiveName": "fw-Core__Inc__main.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"8f7f941d132479df4cad205883ed88c42e9eeca4\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/main.h",
+      "fetchedAt": "2026-11-26T12:05:27Z",
+      "mediaType": "text/plain",
+      "bytes": 2544,
+      "sha256": "46cf6245b7c59192207f8f13eb13a3b50e102b322409932f77fad052b1aadf58"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U180 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 29463,
+      "sha256": "464de2456b45cd27fc8f83c39fb72a44ea17dbbc51d349a3e2c6ef2957e37b4f"
+    },
+    {
+      "id": "fw-core-src-sk6812-c",
+      "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/sk6812.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/sk6812.c",
+      "archiveName": "fw-Core__Src__sk6812.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+        "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+      },
+      "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed. Local public file is the explicitly recorded whitespace-only derivative (archive SHA 33dd660a20885db5ac700fdd304cbad9821e7b011a8a4d80ab22b2e9795c3bf6); fetched SHA/bytes/UTC still identify original HTTP bytes. Original raw and receipt remain in research. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"d996646da3a5f7e8e970de374c9f2da77f17b623\",\"publicSourceArchive\":{\"archiveBytes\":3285,\"archiveSha256\":\"33dd660a20885db5ac700fdd304cbad9821e7b011a8a4d80ab22b2e9795c3bf6\",\"file\":\"fw-Core__Src__sk6812.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":3288,\"originalSha256\":\"7bf22557762576695c78c89a8b1b129805d9710a64594ce782d82cef22bae2a6\"}} Original asset metadata retained losslessly: {\"assetId\":\"fw-core-src-sk6812-c\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":3285,\"archiveSha256\":\"33dd660a20885db5ac700fdd304cbad9821e7b011a8a4d80ab22b2e9795c3bf6\",\"file\":\"fw-Core__Src__sk6812.c\",\"method\":\"Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate.\",\"originalBytes\":3288,\"originalSha256\":\"7bf22557762576695c78c89a8b1b129805d9710a64594ce782d82cef22bae2a6\"}}}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/sk6812.c",
+      "fetchedAt": "2026-11-26T12:05:27Z",
+      "mediaType": "text/plain",
+      "bytes": 3288,
+      "sha256": "7bf22557762576695c78c89a8b1b129805d9710a64594ce782d82cef22bae2a6"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Unit Weight-I2C Internal Firmware",
+      "url": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW/tree/main/weight-i2c-code",
+      "kind": "firmware-source",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW/tree/main/weight-i2c-code",
+      "fetchedAt": "2026-11-26T11:59:29Z",
+      "mediaType": "text/html",
+      "bytes": 162704,
+      "sha256": "e8ba09dc9a0561b89b172fae734382ed3f8ab663291f12dfcbb7147022477b3b"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U180 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C_sch_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C_sch_01.png",
+      "fetchedAt": "2026-11-26T11:59:29Z",
+      "mediaType": "image/jpg",
+      "bytes": 504301,
+      "sha256": "cd4c9919b9b3b317f9d0db70941eff24a939254f29ba380220037ddcd94f1fac"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U180 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U180",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Weight-I2C",
+      "fetchedAt": "2026-11-26T11:58:19Z",
+      "mediaType": "text/html",
+      "bytes": 140890,
+      "sha256": "21cb5a14a2baf01a63dc3fd562ad38ca8430e4c0a607acedd7c059ee386f501e"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U180 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U180_Unit_Weight-I2C/Structures/Unit_Weight-I2C.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U180_Unit_Weight-I2C/Structures/Unit_Weight-I2C.stl",
+      "fetchedAt": "2026-11-26T11:59:33Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 910284,
+      "sha256": "35fc1597feba75b538b5ab141cb29ec1b94c52f946e28ccb6586d235c1961d36"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U180 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30721,
+      "sha256": "474260f1b5e1cbe9ca033765ca065eadbdb8562ed4d9bc322ebe5fdb4acbf2fc"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U180 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 29463,
+      "sha256": "464de2456b45cd27fc8f83c39fb72a44ea17dbbc51d349a3e2c6ef2957e37b4f"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U180 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30928,
+      "sha256": "ea6050b5dba148021f1089c7e1c5e94f2315cde4aec0280ff72a8aa377dfc12d"
+    },
+    {
+      "id": "photo-port",
+      "title": "M5Stack U180 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+      "fetchedAt": "2026-11-26T11:58:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22130,
+      "sha256": "aeb17ec714e4a3ff366d7ffca19c5a67314c04e021c0a2a9d44949db75b79c66"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fw-core-src-i2c-ex-c",
+      "sourceId": "fw-core-src-i2c-ex-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c_ex.c",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/fw-Core__Src__i2c_ex.c"
+    },
+    {
+      "id": "protocol-manual",
+      "sourceId": "protocol-manual",
+      "role": "protocol-manual",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-WeightI2C/f80e52331c0f5e0e49658e273fe55ce2dd62a959/docs/Unit_Weight_I2C_Protocol.pdf",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/protocol-manual.pdf"
+    },
+    {
+      "id": "firmware-license",
+      "sourceId": "firmware-license",
+      "role": "source-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/LICENSE",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/firmware-license.txt"
+    },
+    {
+      "id": "fw-core-inc-i2c-ex-h",
+      "sourceId": "fw-core-inc-i2c-ex-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/i2c_ex.h",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/fw-Core__Inc__i2c_ex.h"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-Weight%20I2C/img-c48c5579-3111-4266-8f9b-9e748e4bccef.jpg",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/dimensions.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_dc937f8b-fd7a-4db6-9fe5-218df2b353eb.webp?v=1706848460"
+    },
+    {
+      "id": "fw-core-src-gpio-c",
+      "sourceId": "fw-core-src-gpio-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/gpio.c",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/fw-Core__Src__gpio.c"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_46a4cdb1-861a-4deb-ac74-3a6650a5f019.webp?v=1706848460"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_4da9fac9-979d-4995-bf73-241d2a4f59f2.webp?v=1706848460"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_ea65f59f-5c04-4e0a-8ada-ce26a15729dd.webp?v=1706848460"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_41527b0f-0870-4707-b5f3-2a3ab80c9c4a.webp?v=1706848460"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C.pdf",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/schematic-pdf.pdf"
+    },
+    {
+      "id": "protocol-ref",
+      "sourceId": "protocol-ref",
+      "role": "firmware-revision",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-WeightI2C/git/ref/heads/main",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/protocol-ref.json"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/reference-photo-8.webp"
+    },
+    {
+      "id": "firmware-ref",
+      "sourceId": "firmware-ref",
+      "role": "firmware-revision",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/ref/heads/main",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/firmware-ref.json"
+    },
+    {
+      "id": "fw-core-src-flash-c",
+      "sourceId": "fw-core-src-flash-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/flash.c",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/fw-Core__Src__flash.c"
+    },
+    {
+      "id": "fw-core-src-main-c",
+      "sourceId": "fw-core-src-main-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/main.c",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/fw-Core__Src__main.c"
+    },
+    {
+      "id": "fw-core-src-i2c-c",
+      "sourceId": "fw-core-src-i2c-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c.c",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/fw-Core__Src__i2c.c"
+    },
+    {
+      "id": "firmware-tree",
+      "sourceId": "firmware-tree",
+      "role": "firmware-source-index",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/trees/683ce3ed15f67c41714eeb7c38083bbd75a94729?recursive=1",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/firmware-tree.json"
+    },
+    {
+      "id": "fw-core-inc-main-h",
+      "sourceId": "fw-core-inc-main-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/main.h",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/fw-Core__Inc__main.h"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/reference-photo-3.webp"
+    },
+    {
+      "id": "fw-core-src-sk6812-c",
+      "sourceId": "fw-core-src-sk6812-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/sk6812.c",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/fw-Core__Src__sk6812.c"
+    },
+    {
+      "id": "internal-firmware",
+      "sourceId": "internal-firmware",
+      "role": "firmware-source",
+      "url": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW/tree/main/weight-i2c-code"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/schematic-image.png"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U180_Unit_Weight-I2C/Structures/Unit_Weight-I2C.stl",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/reference-photo-8.webp"
+    },
+    {
+      "id": "photo-port",
+      "sourceId": "photo-port",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+      "localUrl": "./assets/m5stack-unit-weight-i2c-u180/reference-photo-6.webp"
+    },
+    {
+      "id": "qwiic-spec",
+      "sourceId": "qwiic-spec",
+      "role": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic"
+    }
+  ],
+  "revisions": [],
+  "collectionNotes": [
+    "PerSKUexactdocs/circuits/photographs andfixedCAD/source examined; no familycompatibilityinheritance.",
+    "Body/fittedports versusmissingfunctionalantennasareexplicit. Purebundledwires/looseconnectorsnotstandaloneSKUcounts.",
+    "KnownsourcecodeisnotSTM32/modemexecution. Allguest/input/output/connectedanchorsdisabled.",
+    "Schema source ID map (original to knowledge; original model-plan/HTTP receipt IDs unchanged): {\"fw-core-inc-i2c_ex-h\":\"fw-core-inc-i2c-ex-h\",\"fw-core-src-i2c_ex-c\":\"fw-core-src-i2c-ex-c\"}"
+  ]
+}

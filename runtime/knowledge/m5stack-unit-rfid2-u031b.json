@@ -1,0 +1,659 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-rfid2-u031b",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-rfid2-u031b",
+  "title": "Unit RFID2 / WS1850S",
+  "summary": "Unit RFID2 / WS1850S，Grove I²C 传感器单元；当前为有来源外观预览，客体传感器行为尚未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T07:28:39Z",
+  "hardwareRevision": "U031-B; manufacturer CAD revision fixed, purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U031-B"
+  },
+  "facts": [
+    {
+      "id": "sensor-identity",
+      "label": "Exact SKU sensing/reader IC",
+      "value": "WS1850S",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Read/Write IC",
+      "value": "WS1850S",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Operating Freq",
+      "value": "13.56MHz",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Communication Interface",
+      "value": "I2C @0x28",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Supported Prot",
+      "value": "ISO/IEC 14443 Type A/Type B",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Product Size",
+      "value": "48.0 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Product Weight",
+      "value": "5.9g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 16.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Gross Weight",
+      "value": "11.3g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "grove-table-1",
+      "label": "Official per-wire interface table",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "i2c-address",
+      "label": "Documented 7-bit I²C address",
+      "value": 40,
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Source fact metadata retained verbatim: {\"hex\":\"0x28\"}."
+    },
+    {
+      "id": "grove-supply",
+      "label": "Documented Grove supply",
+      "value": 5,
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "unit": "V",
+      "notes": "Board connector supply, not a declaration of sensor silicon VDD or accepted host logic voltage."
+    },
+    {
+      "id": "native-shell-size",
+      "label": "Manufacturer shell assembled envelope",
+      "value": [
+        24,
+        48,
+        8
+      ],
+      "sourceIds": [
+        "manufacturer-cad-2"
+      ],
+      "basis": "cad-measurement",
+      "unit": "mm",
+      "method": "Retain native assembled shell pair and original triangles, rigid matrixRows only. See model-plan.json and verification.json. No fit/scale to reference."
+    },
+    {
+      "id": "single-port",
+      "label": "Exposed bus sockets",
+      "value": 1,
+      "sourceIds": [
+        "photo-1",
+        "photo-3"
+      ],
+      "basis": "image-measurement",
+      "method": "Inspect exact product front/back/oblique photos; one exposed Grove port, no downstream output socket seen.",
+      "uncertainty": "Hidden test pads and internal service connectors are not counted; external observed geometry only."
+    },
+    {
+      "id": "schematic-observation",
+      "label": "Observed official schematic circuit",
+      "value": "Official linked schematic labels U1 MFRC522 while exact docs and physical back label identify WS1850S. The drawing shows HT7533 and4.7k SDA/SCL pull-ups to3.3V, but applicability to the WS1850S revision is unconfirmed.",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official",
+      "notes": "Literal drawing observation, not PCB placement or a verification of the user hardware revision."
+    },
+    {
+      "id": "cross-brand-connection-plan",
+      "label": "Cross-brand Grove / Qwiic planning boundary",
+      "value": "Conditional adapter planning only: map named GND/power/SDA/SCL, not wire colors; Qwiic uses JST-SH1mm and3.3V power/logic, whereas the Unit documents HY2.0 and5V power. Never assume a passive cable supplies the required voltage or translates signals. Current WS1850S signal thresholds/pull-up circuit remain unverified due schematic mismatch; reject automatic direct compatibility.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Peripheral firmware / host examples investigation",
+      "value": {
+        "status": "No independently flashable accessory MCU/image documented for this sensor/reader. Official host-side Arduino/UIFlow and EasyLoader links are documentation/example entries; not standalone accessory factory firmware. No exact accessory XiaoZhi or M5Burner image identified on this product page.",
+        "linkedResources": [
+          {
+            "title": "Unit RFID UiFlow1 Docs",
+            "url": "https://docs.m5stack.com/en/uiflow/blockly/unit/rfid",
+            "status": "linked"
+          },
+          {
+            "title": "Unit RFID UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/rfid.html",
+            "status": "linked"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Unit/EasyLoader_RFID.exe",
+            "status": "linked"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No binary downloaded, run, or mirrored. Host example provenance does not prove emulator peripheral support."
+    },
+    {
+      "id": "simulation-support",
+      "label": "Implemented platform support",
+      "value": "visual-only: source-backed local mesh/texture preview and inspection groups. No guest I²C register engine, driver response, power routing, insertion or sensor environment input implemented.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "source-observation-reader-schematic-mismatch",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "reader-schematic-mismatch",
+        "sourceIds": [
+          "official-docs",
+          "photo-5",
+          "schematic-image",
+          "schematic"
+        ],
+        "notes": "Exact SKU docs and back paper identify WS1850S; linked schematic drawing identifies MFRC522. Do not infer current IC tolerances, binary firmware or PCB layout from this predecessor-looking drawing."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-5",
+        "schematic-image",
+        "schematic"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    },
+    {
+      "id": "source-observation-published-mass-difference",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "published-mass-difference",
+        "sourceIds": [
+          "official-docs",
+          "official-shop"
+        ],
+        "notes": "Docs vs storefront mass differ:4.7g vs4.1g forU056;5.9g vs6.0g forU031-B. Preserve both, do not infer a board revision from mass."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "official-shop"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Board revision owned by the user cannot be inferred from SKU."
+    },
+    {
+      "id": "pcb-layout",
+      "label": "PCB layout and hidden component placement",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad-2"
+      ],
+      "notes": "Fixed manufacturer directory contains shell STL only; no PCB/Gerber/Footprints/board assembly CAD obtained. Estimated cavity board carries UNKNOWN."
+    },
+    {
+      "id": "port-pin1-3d",
+      "label": "Individual socket physical pin1 direction",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ],
+      "notes": "Named wire table is verified; mating view/pin1 mirror/hidden insertion depth not independently proven, so no connected cable."
+    },
+    {
+      "id": "current-budget",
+      "label": "Full board current budget",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Chip consumption or sensing table is not whole-board worst-case supply current; multi-module power budget unverified."
+    },
+    {
+      "id": "host-routes",
+      "label": "Per-host exact GPIO and rail control",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Requires exact host revision, actual chosen port, configurable I²C GPIO, onboard bus collisions and switched-rail review. No automatic family-wide host claim."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimensions",
+      "title": "module size",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/rfid2/%E5%8E%9F%E7%90%86%E5%9B%BE.jpg",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/rfid2/%E5%8E%9F%E7%90%86%E5%9B%BE.jpg",
+      "fetchedAt": "2026-11-26T07:15:19Z",
+      "mediaType": "image/jpeg",
+      "bytes": 448154,
+      "sha256": "fdbc801b874ed401d6ce2f3b5d377a6b15dea13c99a685ec0bc787bb91136797"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U031-B official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/rfid-unit-2-ws1850s",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/rfid-unit-2-ws1850s",
+      "fetchedAt": "2026-11-26T07:13:50Z",
+      "mediaType": "text/html",
+      "bytes": 704533,
+      "sha256": "b559a41b58fa2ba6483b02ebf6877e93db41eaaddcaa6b66a0fd257c700b6bd1"
+    },
+    {
+      "id": "datasheet-2",
+      "title": "WS1850S",
+      "kind": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/rfid2/WS1850S%20QFN-32.PDF",
+      "archiveName": "datasheet-2.PDF",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/rfid2/WS1850S%20QFN-32.PDF",
+      "fetchedAt": "2026-11-26T07:15:18Z",
+      "mediaType": "application/pdf",
+      "bytes": 1079187,
+      "sha256": "b5942c81cd68aa07b6563c35c8a87d08598c62b1121acc8dc814a0b835868f6a"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U031-B official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U031-B-package.webp?v=1770188249",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U031-B-package.webp?v=1770188249",
+      "fetchedAt": "2026-11-26T07:13:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 52761,
+      "sha256": "63d97a996bb9a6afffeeceb2b9ad1dc532ec4d01cc779d3234cafe093eee75bf"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U031-B official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e26d64b1-70c0-4c86-a29f-650499c426a7.jpg?v=1770188249",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e26d64b1-70c0-4c86-a29f-650499c426a7.jpg?v=1770188249",
+      "fetchedAt": "2026-11-26T07:13:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 23002,
+      "sha256": "6c0e0636418418bb8439cb2bc5472343c2b6c32d32ae3d56f7651713d14a81f0"
+    },
+    {
+      "id": "manufacturer-cad-1",
+      "title": "M5Stack U031-B native CAD Unit_RFID2_Bottom_Shell.stl",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Bottom_Shell.stl",
+      "archiveName": "source-1.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Bottom_Shell.stl",
+      "fetchedAt": "2026-11-26T07:15:15Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 339884,
+      "sha256": "d7e27c218c6f1a06bc0fc043711e2fbbcfa9ed410900aa8caddb97db42ce1194"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U031-B official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7fde30d8-7a26-46a8-9d48-d11a90fbfb7c.jpg?v=1635500589",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7fde30d8-7a26-46a8-9d48-d11a90fbfb7c.jpg?v=1635500589",
+      "fetchedAt": "2026-11-26T07:13:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 79036,
+      "sha256": "521627b1ed63985da67f2095514db9e1ff2a32900843bea5122f7fefce896ca2"
+    },
+    {
+      "id": "datasheet-3",
+      "title": "MFRC522",
+      "kind": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/MFRC522_en.pdf",
+      "archiveName": "datasheet-3.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/MFRC522_en.pdf",
+      "fetchedAt": "2026-11-26T07:15:19Z",
+      "mediaType": "application/pdf",
+      "bytes": 833199,
+      "sha256": "5e2fdff12348a21b0203fed3fc49a252d589c39511324ad29396e1975fe01451"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U031-B official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_7686af7e-7cad-4c1d-8f4d-82f4a30c4b2c.jpg?v=1770188249",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_7686af7e-7cad-4c1d-8f4d-82f4a30c4b2c.jpg?v=1770188249",
+      "fetchedAt": "2026-11-26T07:13:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 17058,
+      "sha256": "f5eec6d86f9ab22146c6974ca064846ed671d7678cf8ec78c6978fe2abfc8c20"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U031-B official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_0bed871f-02d7-4a3b-8836-01ff85580d05.webp?v=1770188249",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_0bed871f-02d7-4a3b-8836-01ff85580d05.webp?v=1770188249",
+      "fetchedAt": "2026-11-26T07:13:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 62849,
+      "sha256": "18710dcf0af8d1560fde3125f133ae51a28aff9b576a683a1361bced2bcb1de7"
+    },
+    {
+      "id": "manufacturer-cad-2",
+      "title": "M5Stack U031-B native CAD Unit_RFID2_Face_Shell.stl",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Face_Shell.stl",
+      "archiveName": "source-2.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Face_Shell.stl",
+      "fetchedAt": "2026-11-26T07:15:15Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 350884,
+      "sha256": "085ab9d2823623cecfbd6e54b683ed44e7d244ab70d612f58fddbed8a87aca09"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U031-B official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_8846421a-292d-4ab8-abf9-567ba9e65f62.jpg?v=1635500588",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_8846421a-292d-4ab8-abf9-567ba9e65f62.jpg?v=1635500588",
+      "fetchedAt": "2026-11-26T07:13:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34414,
+      "sha256": "7493803d63d0fcb02b18998ce294dbbff8702ea8ba39ee2217a61e26acf60214"
+    },
+    {
+      "id": "schematic",
+      "title": "Unit RFID2 Schematics PDF",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3.pdf",
+      "archiveName": "schematic.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3.pdf",
+      "fetchedAt": "2026-11-26T07:15:18Z",
+      "mediaType": "application/pdf",
+      "bytes": 156911,
+      "sha256": "09bd5b4593b6627f1762fc3ac2fbe25cf8fb3a5913917bc7367f899fa4a627a4"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:15Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "schematic-image",
+      "title": "Preview",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3_page_01.png",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3_page_01.png",
+      "fetchedAt": "2026-11-26T07:15:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 773465,
+      "sha256": "8f4d9db180d4f5fb0e29f59e908bc6e6c8b55c3a83de4a98fe6e48412f7e22f8"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U031-B official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U031-B",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RFID2",
+      "fetchedAt": "2026-11-26T07:13:53Z",
+      "mediaType": "text/html",
+      "bytes": 138725,
+      "sha256": "b9002cfd909dbc09dc745e0d93dc117a7569e268b5bec2e88ff6fb39f12df175"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/rfid2/%E5%8E%9F%E7%90%86%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-rfid2-u031b/dimensions-reference.jpg"
+    },
+    {
+      "id": "datasheet-2",
+      "sourceId": "datasheet-2",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/rfid2/WS1850S%20QFN-32.PDF"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U031-B-package.webp?v=1770188249"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e26d64b1-70c0-4c86-a29f-650499c426a7.jpg?v=1770188249",
+      "localUrl": "./assets/m5stack-unit-rfid2-u031b/reference-photo-5.jpg"
+    },
+    {
+      "id": "manufacturer-cad-1",
+      "sourceId": "manufacturer-cad-1",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Bottom_Shell.stl",
+      "localUrl": "./assets/m5stack-unit-rfid2-u031b/source-source-1.stl"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7fde30d8-7a26-46a8-9d48-d11a90fbfb7c.jpg?v=1635500589"
+    },
+    {
+      "id": "datasheet-3",
+      "sourceId": "datasheet-3",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/MFRC522_en.pdf"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_7686af7e-7cad-4c1d-8f4d-82f4a30c4b2c.jpg?v=1770188249"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_0bed871f-02d7-4a3b-8836-01ff85580d05.webp?v=1770188249",
+      "localUrl": "./assets/m5stack-unit-rfid2-u031b/reference-photo-3.webp"
+    },
+    {
+      "id": "manufacturer-cad-2",
+      "sourceId": "manufacturer-cad-2",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Face_Shell.stl",
+      "localUrl": "./assets/m5stack-unit-rfid2-u031b/source.stl"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_8846421a-292d-4ab8-abf9-567ba9e65f62.jpg?v=1635500588",
+      "localUrl": "./assets/m5stack-unit-rfid2-u031b/reference-photo-1.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3.pdf"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3_page_01.png",
+      "localUrl": "./assets/m5stack-unit-rfid2-u031b/schematic-reference.png"
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU pages and native CAD retained independently; no sibling firmware/runtime alias.",
+    "Full original official page/PDF downloads are source receipts; committed reference photographs and textures remain manufacturer copyright, not relicensed under MIT.",
+    "ColorU009 and ToFU010 collide at0x29 on one passive bus. Hub fan-out does not isolate addresses; separate true mux channels must also be selected one at a time.",
+    "One Grove socket means no direct physical output daisy chain. Shared-bus fan-out requires a real passive hub; logical I²C mux branches differ from MCU expanders.",
+    "No implemented guest protocol is claimed by preview, metadata or offline render."
+  ]
+}

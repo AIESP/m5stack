@@ -1,0 +1,535 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-extio2-u011b",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-extio2-u011b",
+  "title": "M5Stack U011-B",
+  "summary": "STM32F030F4P6 I²C八路IO扩展，默认0x45且地址可配置；3.3V IO与Grove5V供电分开记录。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T09:51:46Z",
+  "hardwareRevision": "U011-B; exact PCB subrevision/internal version unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U011-B",
+    "roles": [
+      "host-dependent-electronic-accessory"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U011-B",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-specification",
+      "label": "官方规格原表",
+      "value": [
+        [
+          "MCU",
+          "STM32F030F4P6"
+        ],
+        [
+          "Communication Interface",
+          "I2C @0x45"
+        ],
+        [
+          "Number of IO Expansions",
+          "8"
+        ],
+        [
+          "IO Interface Pin Spacing",
+          "2.54mm"
+        ],
+        [
+          "IO Supported Modes",
+          "Digital input/output, ADC, SERVO control, RGB LED control"
+        ],
+        [
+          "IO Supported Input/Output Level",
+          "3.3V"
+        ],
+        [
+          "Product Size",
+          "32.0 x 24.0 x 10.2mm"
+        ],
+        [
+          "Product Weight",
+          "5.0g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 11.2mm"
+        ],
+        [
+          "Gross Weight",
+          "10.0g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-pinmap",
+      "label": "官方逐线定义",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.A",
+            "GND",
+            "5V",
+            "SDA",
+            "SCL"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "logic",
+      "label": "5V供电/3.3V逻辑",
+      "value": "HT7533→3.3V; SDA/SCL各10k上拉3.3V;IO0..7=STM32PA0..PA7,3.3V IO. P2pins1..8=IO0..7,9=VCC5V,10=GND;背贴排列不是已核实3Dpin1。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ]
+    },
+    {
+      "id": "multi-device",
+      "label": "同总线多实例",
+      "value": "I2C默认0x45且可配置地址；同总线多Unit需唯一地址/上拉/供电核算，不是被动Hub或凭接头菊链GPIO。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "internal-versions",
+      "label": "内部固件版本分开",
+      "value": "官方文档v1初版、v3新增PWM/I2CIAP；当前实物内部版本未知。固定官方内部仓库26239d901fff70211b21f02bf94b6bd21c233911列出U011-B_EXTIO2_STM32_V3_JIE_20250311.hex，为STM32内部固件，非ESP32运行镜像；仅链接不镜像/未执行。",
+      "basis": "official",
+      "sourceIds": [
+        "internal-fw-tree",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "linked-internal-image",
+      "label": "仅发现STM32内部固件文件",
+      "value": {
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2-Internal-FW/26239d901fff70211b21f02bf94b6bd21c233911/Firmwares/U011-B_EXTIO2_STM32_V3_JIE_20250311.hex",
+        "status": "linked",
+        "gitBlobSha1": "3103aef94a49c9110fdfb2051588137ad876c4bc",
+        "sha256": null,
+        "target": "STM32F030F4P6",
+        "simulationVerified": false,
+        "role": "internal-not-ESP32-board-image"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "internal-fw-tree"
+      ]
+    },
+    {
+      "id": "geometry-scope",
+      "label": "CAD/照片重建范围",
+      "value": {
+        "native": "ExactSKU native enclosure components[0, 2]; no populatedPCB or supplier connector CAD. Printed-layout duplicates/other-product counterpart exclusions explicit.",
+        "extent": "Native/reconstructed full envelope[24, 32, 10.2]mm; independent official nominal[24, 32, 10.2]mm."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad",
+        "front-photo",
+        "official-docs"
+      ],
+      "method": "Exact native assembled components and rigid transforms; source drawing/case scales bound proxy/UV geometry. No whole-file scale-to-bounds.",
+      "uncertainty": "Source-case dimensions retained; no-supplier connector/cell/component geometry roughly±0.8–1.5mm. A06812vs13.3conflict retained. Internal layerstack/hiddenfit unknown."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "出厂/UIFlow/小智调查",
+      "value": "STM32内部FW独立仓库及v1/v3协议已保留；HEX只链接，当前内部版本/仿真执行未验证。官方Arduino/UIFlow为ESP32主机示例，无精确本配件小智固件映射。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_05b1528d-d39b-4768-bb71-fadb4c8a67f9.jpg?v=1651831919",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_05b1528d-d39b-4768-bb71-fadb4c8a67f9.jpg?v=1651831919",
+      "status": "fetched",
+      "sha256": "056b757e8d9f2621a88ab7367f4f9ea9aebefd26e8a3392c0d82d5de9b2d7caf",
+      "bytes": 32405,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T09:25:11Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_013502af-6dc7-4f6a-89d6-3e30c540a2ac.jpg?v=1651831919",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_013502af-6dc7-4f6a-89d6-3e30c540a2ac.jpg?v=1651831919",
+      "status": "fetched",
+      "sha256": "cd19c5c49d45f6c633ff9b96d5ef39fcda0e624af061be0b7d39720019bb2ed7",
+      "bytes": 25232,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T09:25:11Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b05dcc8d-335f-4121-a450-7017a24468e0.jpg?v=1651831918",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b05dcc8d-335f-4121-a450-7017a24468e0.jpg?v=1651831918",
+      "status": "fetched",
+      "sha256": "cd3a7941bfc2260417485fc9a07a12a809b1d64be3d814d65debe6069ee11ac8",
+      "bytes": 14054,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T09:25:11Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_f1a357dd-01f7-44c6-aac8-81850a61f26c.jpg?v=1651831918",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_f1a357dd-01f7-44c6-aac8-81850a61f26c.jpg?v=1651831918",
+      "status": "fetched",
+      "sha256": "d93dd6f513d071e0c435efadf439c27238183a60e2436ca32183933a0d3b3149",
+      "bytes": 30881,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T09:25:11Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U011-B_Unit_EXT.IO2/Structures/Unit_EXT.IO2.stl",
+      "kind": "manufacturer-cad",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U011-B_Unit_EXT.IO2/Structures/Unit_EXT.IO2.stl",
+      "status": "fetched",
+      "sha256": "f3be342c70b1148ca156f290eabe248718d5a52cc08396ef2f9fe9f75e146fc4",
+      "bytes": 350084,
+      "mediaType": "application/octet-stream",
+      "id": "manufacturer-cad",
+      "title": "M5Stack official manufacturer-cad",
+      "archiveName": "source.stl",
+      "fetchedAt": "2026-11-26T09:25:15Z",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "repository": "m5stack/M5_Hardware"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "M5Stack official cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-26T09:25:15Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/extio2/3ad33fb83c15cac23cfb9ae5dccf684.png",
+      "kind": "dimension-drawing",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/extio2/3ad33fb83c15cac23cfb9ae5dccf684.png",
+      "status": "fetched",
+      "sha256": "76903042ad050e0c49e43bd7c1c4101d05caa0352332e87a73772d755b7d6f42",
+      "bytes": 228393,
+      "mediaType": "image/png",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimensions-0.jpg",
+      "fetchedAt": "2026-11-26T09:25:17Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/574/Sch_UNIT-EXTIO2.pdf",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/574/Sch_UNIT-EXTIO2.pdf",
+      "status": "fetched",
+      "sha256": "710b8ec8af9487fc356984519fd9c99aee22e7c8ee78568a45a9c75b40627be7",
+      "bytes": 116245,
+      "mediaType": "application/pdf",
+      "id": "schematic",
+      "title": "M5Stack official schematic",
+      "archiveName": "schematic.pdf",
+      "fetchedAt": "2026-11-26T09:25:16Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2-Internal-FW/26239d901fff70211b21f02bf94b6bd21c233911/README.md",
+      "kind": "internal-firmware-source",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2-Internal-FW/26239d901fff70211b21f02bf94b6bd21c233911/README.md",
+      "status": "fetched",
+      "sha256": "e1c3b089b87698817c1f6dea10f4bbc681729f019d9498a5bd9337e43685e950",
+      "bytes": 6603,
+      "mediaType": "text/plain",
+      "id": "internal-fw-readme",
+      "title": "M5Stack official internal-fw-readme",
+      "archiveName": "internal-fw-README.md",
+      "fetchedAt": "2026-11-26T09:35:26Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2-Internal-FW/26239d901fff70211b21f02bf94b6bd21c233911/LICENSE",
+      "kind": "license",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2-Internal-FW/26239d901fff70211b21f02bf94b6bd21c233911/LICENSE",
+      "status": "fetched",
+      "sha256": "933b145df9ba4be240ab6c43d39588b2d8cc808f51f0235d240a5c06038cd0ac",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "internal-fw-license",
+      "title": "M5Stack official internal-fw-license",
+      "archiveName": "internal-fw-LICENSE.txt",
+      "fetchedAt": "2026-11-26T09:35:26Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2/fcf67c4b16e9b27f9f57ec5ec01ec01efd8e7fec/docs/V1/EXTIO2_V1_Protocol.pdf",
+      "kind": "protocol",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2/fcf67c4b16e9b27f9f57ec5ec01ec01efd8e7fec/docs/V1/EXTIO2_V1_Protocol.pdf",
+      "status": "fetched",
+      "sha256": "8a940dc8daffd03628c897319f801f3b2c1cab35e7026ebf3f4ca287c9aa724d",
+      "bytes": 58245,
+      "mediaType": "application/octet-stream",
+      "id": "i2c-protocol-v1",
+      "title": "M5Stack official i2c-protocol-v1",
+      "archiveName": "i2c-protocol-v1.pdf",
+      "fetchedAt": "2026-11-26T09:35:26Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2/fcf67c4b16e9b27f9f57ec5ec01ec01efd8e7fec/docs/V3/EXTIO2_V3_Protocol.pdf",
+      "kind": "protocol",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2/fcf67c4b16e9b27f9f57ec5ec01ec01efd8e7fec/docs/V3/EXTIO2_V3_Protocol.pdf",
+      "status": "fetched",
+      "sha256": "c8c76659340f0aa216a3cff2de41a76e5b443ac9daa91f94a6fae5e0b9ff39e9",
+      "bytes": 59309,
+      "mediaType": "application/octet-stream",
+      "id": "i2c-protocol-v3",
+      "title": "M5Stack official i2c-protocol-v3",
+      "archiveName": "i2c-protocol-v3.pdf",
+      "fetchedAt": "2026-11-26T09:35:26Z"
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5Unit-EXTIO2-Internal-FW/git/trees/e365be64e3d2e5bca7f9ed8643b64600ff0a715f?recursive=1",
+      "kind": "official-repository-tree",
+      "status": "fetched",
+      "mediaType": "application/json",
+      "bytes": 123161,
+      "sha256": "b03d34e14d56e57c8f3b561beaaccf0fc5e30a377a4d6ae236a6db9f6f9446dd",
+      "notes": "GitHub connector returned JSON text, retained UTF8 plus final newline; hash is archived response text, not HTTP transfer encoding. Pinned commit resolved independently via commits endpoint; no firmwarebinary mirrored.",
+      "id": "internal-fw-tree",
+      "title": "M5Stack official internal-fw-tree",
+      "archiveName": "internal-fw-tree.json",
+      "fetchedAt": "2026-11-26T09:34:59Z",
+      "revision": {
+        "commit": "26239d901fff70211b21f02bf94b6bd21c233911",
+        "repository": "m5stack/M5Unit-EXTIO2-Internal-FW"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5Unit-EXTIO2/git/trees/a33dba99d03c8fd3545617ab266e15c328af3051?recursive=1",
+      "kind": "official-repository-tree",
+      "status": "fetched",
+      "mediaType": "application/json",
+      "bytes": 6719,
+      "sha256": "1dd0441c216d65ce484a6dd44f276a20f710f4b89ad41a254ab4ba282c64738e",
+      "notes": "GitHub connector returned JSON text, retained UTF8 plus final newline; hash is archived response text, not HTTP transfer encoding. Pinned commit resolved independently via commits endpoint; no firmwarebinary mirrored.",
+      "id": "protocol-tree",
+      "title": "M5Stack official protocol-tree",
+      "archiveName": "protocol-tree.json",
+      "fetchedAt": "2026-11-26T09:34:59Z",
+      "revision": {
+        "commit": "fcf67c4b16e9b27f9f57ec5ec01ec01efd8e7fec",
+        "repository": "m5stack/M5Unit-EXTIO2"
+      }
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U011-B",
+      "kind": "product-documentation",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_EXT.IO2",
+      "status": "fetched",
+      "sha256": "60937de4d92d45ae0f89570d1dfba8ebc4e9f331a28ed56a60ae329e8a3d87b4",
+      "bytes": 138255,
+      "mediaType": "text/html",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T09:25:20Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_05b1528d-d39b-4768-bb71-fadb4c8a67f9.jpg?v=1651831919",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_013502af-6dc7-4f6a-89d6-3e30c540a2ac.jpg?v=1651831919",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b05dcc8d-335f-4121-a450-7017a24468e0.jpg?v=1651831918",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_f1a357dd-01f7-44c6-aac8-81850a61f26c.jpg?v=1651831918",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U011-B_Unit_EXT.IO2/Structures/Unit_EXT.IO2.stl",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/extio2/3ad33fb83c15cac23cfb9ae5dccf684.png",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/dimensions-0.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/574/Sch_UNIT-EXTIO2.pdf",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/schematic.pdf"
+    },
+    {
+      "id": "internal-fw-readme",
+      "sourceId": "internal-fw-readme",
+      "role": "internal-firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2-Internal-FW/26239d901fff70211b21f02bf94b6bd21c233911/README.md",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/internal-fw-README.md"
+    },
+    {
+      "id": "internal-fw-license",
+      "sourceId": "internal-fw-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2-Internal-FW/26239d901fff70211b21f02bf94b6bd21c233911/LICENSE",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/internal-fw-LICENSE.txt"
+    },
+    {
+      "id": "i2c-protocol-v1",
+      "sourceId": "i2c-protocol-v1",
+      "role": "protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2/fcf67c4b16e9b27f9f57ec5ec01ec01efd8e7fec/docs/V1/EXTIO2_V1_Protocol.pdf",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/i2c-protocol-v1.pdf"
+    },
+    {
+      "id": "i2c-protocol-v3",
+      "sourceId": "i2c-protocol-v3",
+      "role": "protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EXTIO2/fcf67c4b16e9b27f9f57ec5ec01ec01efd8e7fec/docs/V3/EXTIO2_V3_Protocol.pdf",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/i2c-protocol-v3.pdf"
+    },
+    {
+      "id": "internal-fw-tree",
+      "sourceId": "internal-fw-tree",
+      "role": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-EXTIO2-Internal-FW/git/trees/e365be64e3d2e5bca7f9ed8643b64600ff0a715f?recursive=1",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/internal-fw-tree.json"
+    },
+    {
+      "id": "protocol-tree",
+      "sourceId": "protocol-tree",
+      "role": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-EXTIO2/git/trees/a33dba99d03c8fd3545617ab266e15c328af3051?recursive=1",
+      "localUrl": "./assets/m5stack-unit-extio2-u011b/protocol-tree.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "板层/隐藏元件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Exact populated PCB/cell-protection layout not established; neutral supported UNKNOWN where applicable."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口pin1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Source logicalpinmaps distinct from3Dmirror/orientation; allanchorsfalse."
+    },
+    {
+      "id": "execution",
+      "label": "客体/电气/实机行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No runtime transport or real hardware validation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "浏览器GPU与同视角1:1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree/CPUchecksseparate; no optical-fit manufacturingclaim."
+    }
+  ],
+  "collectionNotes": [
+    "仅外观/资料；未实现GPIO/I²C/UART/音频/MIDI/指纹/供电或TF传输，零伪输入/发光/播放，所有接口锚点禁连。",
+    "原厂CAD保留原三角形和共同刚体矩阵；PCB/器件/端子重建与真实板级CAD区分。内部板层/精确插合/三维pin1和镜像未知。",
+    "照片印刷面独立裁切、透视校正与透明轮廓；原色/金色/紫透仅改外壳，纸贴/PCB/电池/传感器/插口保持独立材质。",
+    "CPU/实际Three复核不等于浏览器GPU、1:1制造或实机验证。"
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-lorawan-eu868-u184",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-lorawan-eu868-u184",
+  "title": "M5Stack Unit LoRaWAN EU868 · U184-EU868",
+  "summary": "EU868版STM32WLE5/RAK3172 LoRaWAN Unit，UART115200；195mm天线单独检查摆放，非已连接RF链路。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T11:10:15Z",
+  "hardwareRevision": "U184-EU868; exact populatedPCB/internal firmware version unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U184-EU868",
+    "roles": [
+      "host-dependent-electronic-accessory"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U184-EU868",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-specification",
+      "label": "官方规格原表",
+      "value": [
+        [
+          "LoRa Solution",
+          "STM32WLE5 @256 KB Flash, 64 KB RAM"
+        ],
+        [
+          "Supported Frequency Band",
+          "EU868 (863-870 MHz)"
+        ],
+        [
+          "Protocol Support",
+          "LoRaWAN® 1.0.3 protocol (Class A, Class B, Class C)"
+        ],
+        [
+          "Receiver Sensitivity",
+          "-137 dBm"
+        ],
+        [
+          "LoRaWAN Activation Modes",
+          "OTAA, ABP"
+        ],
+        [
+          "Communication Modes",
+          "LoRaWAN and Point-to-Point (P2P)"
+        ],
+        [
+          "Communication Range (P2P)",
+          "2300m (125Kbps), 1300m (500Kbps)"
+        ],
+        [
+          "Interface Type",
+          "UART serial port @ default baud rate 115200, supports AT commands"
+        ],
+        [
+          "Antenna Type",
+          "High-performance rubber duck antenna, 50 ohms impedance @2.8dBi, total length 195mm, SMA male connector"
+        ],
+        [
+          "Standby Power Consumption",
+          "Idle state: DC 5V/7.23mASleep state: DC 5V/28.61uA"
+        ],
+        [
+          "Operating Current",
+          "(500Kbps) Data reception: DC 5V/9.20mAData transmission: DC 5V/11.36mA (125Kbps) Data reception: DC 5V/8.43mAData transmission: DC 5V/117.16mA"
+        ],
+        [
+          "Operating Temperature",
+          "0 ~ 40°C"
+        ],
+        [
+          "Product Size",
+          "71.4 x 24.0 x 8.0mm"
+        ],
+        [
+          "Product Weight",
+          "11.9g"
+        ],
+        [
+          "Package Size",
+          "243.0 x 93.0 x 9.0mm"
+        ],
+        [
+          "Gross Weight",
+          "38.6g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-pinmap",
+      "label": "官方逐口逻辑脚位",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.C",
+            "GND",
+            "5V",
+            "UART_RX",
+            "UART_TX"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "band-identity",
+      "label": "频段与UART身份",
+      "value": "精确EU868版STM32WLE5/RAK3172，863–870MHz、LoRaWAN1.0.3 ClassA/B/C与P2P；UART115200/8N1及AT控制。与ASR6501旧LoRaWAN868及US915/AS923/CN470版分开。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "protocol-0"
+      ]
+    },
+    {
+      "id": "power-signals",
+      "label": "供电与逻辑",
+      "value": "Grove红5V/黑GND/黄Unit_RX/白Unit_TX；VRH3301NLX给RAK3172供3.3V，UART RX/TX各22Ω串联。不能把串阻当5V电平转换；主机TX接Unit_RX/RX接Unit_TX，实际逻辑阈值、物理pin1/镜像仍须逐口核实。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic-pdf-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "firmware-family",
+      "label": "AT固件版本边界",
+      "value": "官方链接RAK3172AT手册明确区分RUI3与旧≤1.0.4命令集；当前模组装载版本未知，不能混用命令集或将射频联网视为UART线缆模拟。主机例程不是独立ESP32配件出厂镜像。",
+      "basis": "official",
+      "sourceIds": [
+        "protocol-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "antenna-scope",
+      "label": "天线与尺寸范围",
+      "value": "厂家71.4×24×8mm仅为模块含SMA伸出；随附195mm/2.8dBi/50Ω/SMA公头橡胶天线单独资源。模型采用明确分离检查摆放，天线轮廓/直径有界估计，不把布局范围标作出厂整机尺寸。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "kit-photo",
+        "dimension-image"
+      ]
+    },
+    {
+      "id": "geometry-scope",
+      "label": "CAD/照片重建范围",
+      "value": {
+        "native": "ExactSKU native enclosure components[0, 2] only, no populatedPCB/supplier connector/sensor/motor CAD.",
+        "extent": "Native24x64x8mm module + source7.4mm SMAprojection gives24x71.4x8. Included195mm rubberduckantenna is separate non-mated straight inspectionlayout atX42,Y-32..163; full scene59x195x10, not official wholekitbounds."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "side-photo",
+        "dimension-image",
+        "manufacturer-cad"
+      ],
+      "method": "Scale1 rigid native preservation where available, independent drawing and exact source-photo constrained components/UV. Full-source conflicts retained.",
+      "uncertainty": "No exact populatedPCB/supplier connector CAD. Small components/profile/hidden supports roughly±.6–1.5mm; 195mm antenna diameter±2mm; stated nominal independent lengths retained. Glass thin-layer stack±.5mm; hidden fit and optical transparency uncalibrated."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2659cf10-943e-41f0-a5b9-ed991d7e8c32.webp?v=1734681976",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2659cf10-943e-41f0-a5b9-ed991d7e8c32.webp?v=1734681976",
+      "sha256": "f1d6c025f5d3ff06ed48a23b6e52df99c5fb51c1615b26893c431b78fb0833d1",
+      "bytes": 22802,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T10:47:58Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4b8f0ea3-5c00-47c8-9474-f1aed17bff1f.webp?v=1734664585",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4b8f0ea3-5c00-47c8-9474-f1aed17bff1f.webp?v=1734664585",
+      "sha256": "09544b29ac47d36d0e7373aa89f8a79b720ae18a1068cfef7e1ee3f0c9e63251",
+      "bytes": 23985,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T10:47:58Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_6defd183-dc77-40de-9727-6cd527dc8eee.webp?v=1734681976",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_6defd183-dc77-40de-9727-6cd527dc8eee.webp?v=1734681976",
+      "sha256": "95be0e006964d940d7cea567e2d28b075857172e8de1ac7f0ef96673accc6add",
+      "bytes": 19667,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:02Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_c70878e3-22b9-4a17-ae75-b22525cf0150.webp?v=1734664585",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_c70878e3-22b9-4a17-ae75-b22525cf0150.webp?v=1734664585",
+      "sha256": "56d0880b336ee879d0369de288be4955d1a62d38160820ae1f4f16ee2409ef73",
+      "bytes": 41869,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T10:47:58Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_634aee76-8793-4734-b5ca-f506e6ee1e8e.webp?v=1734664585",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_634aee76-8793-4734-b5ca-f506e6ee1e8e.webp?v=1734664585",
+      "sha256": "6fc760d9689fffc0ebd6de0be78e4c96f35d4921c94a131ec687bca2eef1be62",
+      "bytes": 85770,
+      "mediaType": "image/jpeg",
+      "id": "kit-photo",
+      "title": "M5Stack official kit-photo",
+      "archiveName": "reference-kit-photo.jpg",
+      "fetchedAt": "2026-11-26T10:47:58Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U184-EU868_Unit_LoRaWAN-EU868/Structures/Unit_LoRaWAN-EU868.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U184-EU868_Unit_LoRaWAN-EU868/Structures/Unit_LoRaWAN-EU868.stl",
+      "sha256": "6d93ea1962caf38864027accc041acb990a61e3360581aad16edf30ec294b17f",
+      "bytes": 659284,
+      "mediaType": "application/octet-stream",
+      "id": "manufacturer-cad",
+      "title": "M5Stack official manufacturer-cad",
+      "archiveName": "source.stl",
+      "fetchedAt": "2026-11-26T10:48:06Z",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "repository": "m5stack/M5_Hardware"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "M5Stack official cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-26T10:48:06Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/Sch_UNIT-LoRaWAN-RAK.pdf",
+      "kind": "protocol",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/Sch_UNIT-LoRaWAN-RAK.pdf",
+      "status": "fetched",
+      "sha256": "d773ed2e0740b6ff8cc350d55a298647e15d2b3d69767802519fe48bc3d05137",
+      "bytes": 216929,
+      "mediaType": "application/pdf",
+      "id": "schematic-pdf-0",
+      "title": "M5Stack official schematic-pdf-0",
+      "archiveName": "schematic-pdf-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:11Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/schematic.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/schematic.png",
+      "status": "fetched",
+      "sha256": "6def63d71dca037aa67dff4bd11dd51418f453e8fa9a1cc794867509b3166570",
+      "bytes": 110223,
+      "mediaType": "image/png",
+      "id": "schematic-image-0",
+      "title": "M5Stack official schematic-image-0",
+      "archiveName": "schematic-image-0.png",
+      "fetchedAt": "2026-11-26T10:49:12Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/model%20size.jpg",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/model%20size.jpg",
+      "status": "fetched",
+      "sha256": "5e049c898baa3a1aa7c758a8128244518edee0ed8aab43e966e532a8747fee3d",
+      "bytes": 566978,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimension-image-0.jpg",
+      "fetchedAt": "2026-11-26T10:49:12Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/data%20sheet.pdf",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/data%20sheet.pdf",
+      "status": "fetched",
+      "sha256": "5bffe744c05b25bfeb24ebe5608b93856aba1d5667c0f0c8d50abad787c1bea6",
+      "bytes": 3191294,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-0",
+      "title": "M5Stack official chip-datasheet-0",
+      "archiveName": "chip-datasheet-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:12Z"
+    },
+    {
+      "kind": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/695/WisDuo_RAK3172_Module_RAK3172_WisDuo_AT_Command_Manual_LoRaWAN_P2P_Commands_Guide.pdf",
+      "notes": "Unit LoRaWAN-EU868 AT Command Manual",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/695/WisDuo_RAK3172_Module_RAK3172_WisDuo_AT_Command_Manual_LoRaWAN_P2P_Commands_Guide.pdf",
+      "sha256": "4e9762bf7dc31bda16682a4b14689dd92892b92155fb28d3459f4521444dd7b0",
+      "bytes": 155540,
+      "mediaType": "application/pdf",
+      "id": "protocol-0",
+      "title": "M5Stack official protocol-0",
+      "archiveName": "protocol-0.pdf",
+      "fetchedAt": "2026-11-26T10:52:27Z"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U184-EU868",
+      "kind": "product-documentation",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_LoRaWAN-EU868",
+      "sha256": "802cff9fff9ab7d30f1f4b758a18368153bc018d91cc564d499ae897864c4fab",
+      "bytes": 139655,
+      "mediaType": "text/html",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T10:48:05Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2659cf10-943e-41f0-a5b9-ed991d7e8c32.webp?v=1734681976",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4b8f0ea3-5c00-47c8-9474-f1aed17bff1f.webp?v=1734664585",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_6defd183-dc77-40de-9727-6cd527dc8eee.webp?v=1734681976",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_c70878e3-22b9-4a17-ae75-b22525cf0150.webp?v=1734664585",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "kit-photo",
+      "sourceId": "kit-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_634aee76-8793-4734-b5ca-f506e6ee1e8e.webp?v=1734664585",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/reference-kit-photo.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U184-EU868_Unit_LoRaWAN-EU868/Structures/Unit_LoRaWAN-EU868.stl",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "schematic-pdf-0",
+      "sourceId": "schematic-pdf-0",
+      "role": "protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/Sch_UNIT-LoRaWAN-RAK.pdf",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/schematic-pdf-0.pdf"
+    },
+    {
+      "id": "schematic-image-0",
+      "sourceId": "schematic-image-0",
+      "role": "schematic",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/schematic.png",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/schematic-image-0.png"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "wiring-diagram",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/model%20size.jpg",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/dimension-image-0.jpg"
+    },
+    {
+      "id": "chip-datasheet-0",
+      "sourceId": "chip-datasheet-0",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/data%20sheet.pdf",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/chip-datasheet-0.pdf"
+    },
+    {
+      "id": "protocol-0",
+      "sourceId": "protocol-0",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/695/WisDuo_RAK3172_Module_RAK3172_WisDuo_AT_Command_Manual_LoRaWAN_P2P_Commands_Guide.pdf",
+      "localUrl": "./assets/m5stack-unit-lorawan-eu868-u184/protocol-0.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "隐藏元件与板层",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supported reverse UNKNOWN on neutral board; exact populatedPCB layout/supplier connector mating not established."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口pin1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Logical source pinmap distinct from physical mirror/orientation; disabled wire anchors."
+    },
+    {
+      "id": "execution",
+      "label": "真实客体与电气行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No runtime electrical/optical/display/RF/motor implementation or hardware validation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "浏览器GPU与同视角1:1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CPU/actualThree review only, no optical/mating manufacturingclaim."
+    }
+  ],
+  "collectionNotes": [
+    "仅外观和有来源的知识，未实现电气/总线/红外/屏幕/射频/电机/音频输出；无伪输入或动画，所有接口锚点禁连。",
+    "精确SKU原厂CAD保持原三角形、共同刚体变换和scale1；照片重建/内部UNKNOWN与真实器件CAD区分。",
+    "印刷照片仅用于独立裁切的静态印字/贴纸；宣传屏幕内容不烘焙成输出。原色/金色/紫透仅改外壳。",
+    "CPU/实际Three检查不等于浏览器GPU、同视角1:1精度、客体行为或实机验证。"
+  ]
+}

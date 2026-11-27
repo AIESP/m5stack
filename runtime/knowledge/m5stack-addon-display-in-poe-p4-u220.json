@@ -1,0 +1,615 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-addon-display-in-poe-p4-u220",
+  "kind": "accessory",
+  "catalogId": "m5stack-addon-display-in-poe-p4-u220",
+  "title": "M5Stack AddOn Display In For PoE-P4 · U220",
+  "summary": "PoE-P4用 LT6911D HDMI→2-lane MIPI CSI 裸板，含USB-A和microSD；24P与9+6排针的信号范围存在文案/图纸冲突，未建立自动路由或SDIO传输。",
+  "summarySourceIds": [
+    "official-docs",
+    "technical-0"
+  ],
+  "updatedAt": "2026-11-26T17:25:32Z",
+  "hardwareRevision": "U220; populated board/firmware subrevision unconfirmed",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U220",
+    "family": "AddOn Display In For PoE-P4"
+  },
+  "facts": [
+    {
+      "id": "official-envelope",
+      "label": "官方模块尺寸（模型轴）",
+      "value": {
+        "width": 20.3,
+        "height": 63.1,
+        "depth": 15.5
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "product-role",
+      "label": "产品身份",
+      "value": {
+        "role": "bare expansion PCB",
+        "host": "PoE-P4",
+        "guestExecution": "not implemented"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "visual-source-boundary",
+      "label": "模型来源边界",
+      "value": {
+        "manufacturerCAD": false,
+        "scope": "Independent reconstruction from exact target linked dimension drawing and source photos; complete fixed hardware tree/document checked, not global proof of absence",
+        "PCB": "Visible photo appearances where available; hidden heights/layout UNKNOWN"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimension-source-0",
+        "photo-5",
+        "photo-2"
+      ],
+      "method": "Target photos and exact official linked drawing constrain visible form; crop/trace coordinates retained. No calibrated fit or component-height claim.",
+      "uncertainty": "Visible geometry allocation ±0.5mm or greater; antenna silhouettes ≥1mm. Hidden mechanics and tolerance unknown."
+    },
+    {
+      "id": "conversion",
+      "label": "视频转换规格",
+      "value": {
+        "chip": "LT6911D",
+        "I2CAddress": "0x56",
+        "input": "HDMI Type-A",
+        "output": "2-lane MIPI CSI",
+        "timings": [
+          "1280×720@60Hz",
+          "1920×1080@30Hz"
+        ],
+        "control": "INTIO/GPIO5 emits200ms pulse on resolution change per linked schematic",
+        "scope": "Product/source capability; no capture or timing behavior implemented"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "csi24-netlist",
+      "label": "24P FPC原理图逐脚信号",
+      "value": {
+        "pitchMm": 0.5,
+        "pins": {
+          "1": "GND",
+          "2": "SCL_1V8",
+          "3": "SDA_1V8",
+          "4": "GND",
+          "5": "GND",
+          "6": "NC",
+          "7": "GND",
+          "8": "RST_1V8",
+          "9": "GND",
+          "10": "MIPI1_lane1_P",
+          "11": "MIPI1_lane1_N",
+          "12": "GND",
+          "13": "MIPI1_CLK_P",
+          "14": "MIPI1_CLK_N",
+          "15": "GND",
+          "16": "MIPI1_lane0_P",
+          "17": "MIPI1_lane0_N",
+          "18": "GND",
+          "19": "NC",
+          "20": "NC",
+          "21": "GND",
+          "22": "VCC_1V8",
+          "23": "NC",
+          "24": "GND"
+        },
+        "scope": "Linked V0.3 schematic numbering; connector physical viewing side/key/mating mirror not verified. Board revision unknown. No local 3D pin map."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "technical-0"
+      ]
+    },
+    {
+      "id": "separate-host-headers",
+      "label": "独立SDIO/USB/电源排针",
+      "value": {
+        "header9": {
+          "1": "SDIO_G13_CMD",
+          "2": "SDIO_G12_CK",
+          "3": "SDIO_G11_D3",
+          "4": "SDIO_G10_D2",
+          "5": "SDIO_G9_D1",
+          "6": "SDIO_G8_D0",
+          "7": "USB1_D_P",
+          "8": "USB1_D_N",
+          "9": "VCC_5V"
+        },
+        "header6": {
+          "1": "GND",
+          "2": "NC",
+          "3": "NC",
+          "4": "G38/INTIO",
+          "5": "G37_TF_DET",
+          "6": "VCC_3V3"
+        },
+        "scope": "Separate from CSI24P in V0.3 linked schematic; host GPIO symbols are PoE-P4 context, not generic ESP32 pins or local 3D ordering"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "technical-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "routing-prose-conflict",
+      "label": "接口承载文案冲突",
+      "value": {
+        "prose": "Video/control/storage/USB routed through24P",
+        "tablesAndSchematic": "CSI/I2C1V8/reset on24P;SDIO/USB/5V on separate9+6 pins",
+        "decision": "Preserve conflict, do not create automatic host attachment/routing",
+        "applicability": "Linked V0.3 schematic/target photo revV0.3; installed production revision still unconfirmed"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "technical-0",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "storage-power",
+      "label": "储存与供电边界",
+      "value": {
+        "storage": "microSD on host SDIO, TF_DET",
+        "requiredPlatformDefault": {
+          "imageMiB": 64,
+          "format": "FAT32",
+          "status": "configuration requirement; no guest transport implemented or card/image creation claimed by this visual record"
+        },
+        "USB": "Type-A host,5V0.5A product rating",
+        "powerInput": "5V via PoE-P4 expansion",
+        "reportedStandby": {
+          "supplyV": 5,
+          "currentMa": 30.75,
+          "scope": "entire device excluding DSI display"
+        },
+        "reportedOperating": {
+          "supplyV": 5,
+          "currentMa": 388.13,
+          "scope": "entire device including DSI display; not standalone module maximum"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Linked schematic MT9700 limit comment680mA is a different circuit-level limit than product USB0.5A rating. Neither is an approved external host budget."
+    },
+    {
+      "id": "dimensional-precision",
+      "label": "官方标注精度",
+      "value": {
+        "catalogMm": [
+          20.3,
+          63.1,
+          15.5
+        ],
+        "drawingMm": [
+          20.34,
+          63.14,
+          15.54
+        ],
+        "decision": "Use drawing precision without claiming manufacturing tolerance"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimension-source-0"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimension-source-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/U220-AddOn_Display_In_For_PoE-P4_model_size.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:17Z",
+      "mediaType": "application/pdf",
+      "bytes": 317045,
+      "sha256": "e08b7d76052ee0cc437558cdcb734f85b2abcbafa69cc9030842f211fdb764d9",
+      "archiveName": "reference-dimension-source-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/U220-AddOn_Display_In_For_PoE-P4_model_size.pdf",
+      "title": "U220 official linked dimension drawing",
+      "kind": "dimension-drawing",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:17.949442Z"
+    },
+    {
+      "id": "dimension-source-1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/U220-AddOn_Display_In_For_PoE-P4_model_size_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 432775,
+      "sha256": "86d409fd87b3dcb3c75fd4ab438ee6f14282795b7df5cc607a4c87a9f9821e63",
+      "archiveName": "reference-dimension-source-1.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/U220-AddOn_Display_In_For_PoE-P4_model_size_page_01.png",
+      "title": "U220 official linked dimension drawing",
+      "kind": "dimension-drawing",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:18.550491Z"
+    },
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/addon/AddOn_Display_In_For_PoE-P4",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:42Z",
+      "mediaType": "text/html",
+      "bytes": 138693,
+      "sha256": "062efbaacbf16a256bf066f858704f5c1b89fd83d92b0342ddb2b678358eff22",
+      "archiveName": "reference-docs.html",
+      "resolvedUrl": "https://docs.m5stack.com/en/addon/AddOn_Display_In_For_PoE-P4",
+      "title": "U220 official product documentation",
+      "kind": "product-doc",
+      "notes": "Raw HTML acquisition is research-local and is not mirrored in public assets or required by frozen geometry rebuild. archiveName identifies the original acquired document, not a public local URL. Original URL/UTC/SHA/bytes remain unchanged. The separately hashed documentation-evidence.json is a derived product-section excerpt, not raw HTTP bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:42.903930Z"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_1.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 108958,
+      "sha256": "938992004c14e5509bb12ecfb40d97193c48ba873d8ba67d6256271bfb742321",
+      "archiveName": "reference-photo-0.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_1.webp?v=1786000383",
+      "title": "U220 official product photo 0",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.474404Z"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_4.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 232660,
+      "sha256": "f69da126c423c8553554d257602db6d31f0474146c81e5c39b51aa93053c8e3e",
+      "archiveName": "reference-photo-1.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_4.webp?v=1786000383",
+      "title": "U220 official product photo 1",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.595673Z"
+    },
+    {
+      "id": "photo-10",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_6.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 73961,
+      "sha256": "a5de727c63fad8bcad7bb9adf3db4e147267a3920c0fd9cb1661def2241baf96",
+      "archiveName": "reference-photo-10.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_6.webp?v=1786000383",
+      "title": "U220 official product photo 10",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:49.466410Z"
+    },
+    {
+      "id": "photo-11",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_14.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 64244,
+      "sha256": "5e2909c615b332cc4e4a791575850608e66e3f26aca45ebd1731b7c58f88ce95",
+      "archiveName": "reference-photo-11.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_14.webp?v=1786000383",
+      "title": "U220 official product photo 11",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:49.554617Z"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_9.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 107235,
+      "sha256": "22c823aa893555168663217335207de05a8152f694744c6b4b383d5c2b891a90",
+      "archiveName": "reference-photo-2.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_9.webp?v=1786000383",
+      "title": "U220 official product photo 2",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.518417Z"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_7.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 57357,
+      "sha256": "4b8c19ba235a07a56d32e4f8e999ac87fff1446c31d984829de689842caca049",
+      "archiveName": "reference-photo-3.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_7.webp?v=1786000383",
+      "title": "U220 official product photo 3",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.506729Z"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_13.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34149,
+      "sha256": "57fe2c000c8393b1c8ab148059b80f354a3c3d7c3f40ec5b11bd1e4353b99873",
+      "archiveName": "reference-photo-4.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_13.webp?v=1786000383",
+      "title": "U220 official product photo 4",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.479259Z"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_8.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 104465,
+      "sha256": "c17a0b510731044d282759625f452b365e43952d30cd64611022754847f5132f",
+      "archiveName": "reference-photo-5.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_8.webp?v=1786000383",
+      "title": "U220 official product photo 5",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.550450Z"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_12.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37468,
+      "sha256": "9d280becb7a5ba4752bccccf3274c8e020258ca3c114f24da0d149003a4508fe",
+      "archiveName": "reference-photo-6.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_12.webp?v=1786000383",
+      "title": "U220 official product photo 6",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.482552Z"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_5.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 86625,
+      "sha256": "f3c09b8d4d21843afbfb15ad805bf54eedaa2a3a072a29fdeca80c8dc771b965",
+      "archiveName": "reference-photo-7.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_5.webp?v=1786000383",
+      "title": "U220 official product photo 7",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:49.485493Z"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_11.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 32388,
+      "sha256": "5c537f5a900f294a541aed04014f2cdbc828c902fb728b0c1c1a637919f688cd",
+      "archiveName": "reference-photo-8.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_11.webp?v=1786000383",
+      "title": "U220 official product photo 8",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:49.474664Z"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_10.webp?v=1786000383",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34742,
+      "sha256": "d6435f7aaea5093ae99c9066f8c8d948cea63aa51f008ed0dd36fcc3f4ef5c97",
+      "archiveName": "reference-photo-9.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_10.webp?v=1786000383",
+      "title": "U220 official product photo 9",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:49.521524Z"
+    },
+    {
+      "id": "technical-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/SCH_UnitPoEP4_display_in_V0.3_SCH_PDF_20260326_2026_03_26_16_04_18.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:12Z",
+      "mediaType": "application/pdf",
+      "bytes": 463581,
+      "sha256": "3bf94123f22f333210240564d83dd291facc36de42c3886918dd6b8b68a1ddad",
+      "archiveName": "reference-technical-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/SCH_UnitPoEP4_display_in_V0.3_SCH_PDF_20260326_2026_03_26_16_04_18.pdf",
+      "title": "U220 official linked schematic",
+      "kind": "schematic",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:12.690524Z"
+    },
+    {
+      "id": "storefront-original",
+      "url": "https://shop.m5stack.com/products/add-on-display-in-for-poe-p4-lt6911d.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T13:22:50Z",
+      "mediaType": "application/json",
+      "bytes": 16893,
+      "sha256": "43d71b22423e618a5e38d29d38063da93922abee4101155a75e5a9d1bad8a2ff",
+      "archiveName": "storefront-original.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/add-on-display-in-for-poe-p4-lt6911d.json",
+      "title": "U220 official storefront product response",
+      "kind": "product-doc",
+      "notes": "Exact original HTTP JSON remains research-local. Public storefront-evidence.json is a separately hashed derivative, not original bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T13:22:50.490495Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "source-0",
+      "sourceId": "dimension-source-0",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/U220-AddOn_Display_In_For_PoE-P4_model_size.pdf",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-dimension-source-0.pdf"
+    },
+    {
+      "id": "source-1",
+      "sourceId": "dimension-source-1",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/U220-AddOn_Display_In_For_PoE-P4_model_size_page_01.png",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-dimension-source-1.png"
+    },
+    {
+      "id": "source-3",
+      "sourceId": "photo-0",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_1.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-0.webp"
+    },
+    {
+      "id": "source-4",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_4.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-1.webp"
+    },
+    {
+      "id": "source-5",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_6.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-10.webp"
+    },
+    {
+      "id": "source-6",
+      "sourceId": "photo-11",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_14.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-11.webp"
+    },
+    {
+      "id": "source-7",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_9.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-2.webp"
+    },
+    {
+      "id": "source-8",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_7.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-3.webp"
+    },
+    {
+      "id": "source-9",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_13.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-4.webp"
+    },
+    {
+      "id": "source-10",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_8.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-5.webp"
+    },
+    {
+      "id": "source-11",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_12.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-6.webp"
+    },
+    {
+      "id": "source-12",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_5.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-7.webp"
+    },
+    {
+      "id": "source-13",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_11.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-8.webp"
+    },
+    {
+      "id": "source-14",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_10.webp?v=1786000383",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-photo-9.webp"
+    },
+    {
+      "id": "source-15",
+      "sourceId": "technical-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/SCH_UnitPoEP4_display_in_V0.3_SCH_PDF_20260326_2026_03_26_16_04_18.pdf",
+      "localUrl": "./assets/m5stack-addon-display-in-poe-p4-u220/reference-technical-0.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "physical-fit",
+      "label": "局部插合与公差",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "端口空腔/外向法线不等于针序镜像、工差或实物插合；所有电气连接锚点禁用。"
+    },
+    {
+      "id": "board-revision",
+      "label": "装板/固件版本",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "官方所链原理图的配置不证明手头实例装板阻值、MCU备选或固件版本。"
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨品牌直连",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "需独立核供电、电平/上拉、协议、地址、功耗、键槽和逐针映射。I2C同总线不增加GPIO或独立隔离通道。"
+    },
+    {
+      "id": "guest-functions",
+      "label": "客体功能执行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "仅产品知识和partial visual预览，没有新增舵机、ADC称重、HDMI、USB、SDIO、AT射频或RS485执行。"
+    }
+  ],
+  "collectionNotes": [
+    "Public prose says video/control/storage/USB pass through24P, but the separate pin tables and V0.3 linked schematic place CSI/I2C1V8/reset on24P and SDIO/USB/5V on separate9+6 headers. Preserve this conflict; no automatic host routing.",
+    "Partial visual preview. No servo, weighing, HDMI capture, USB/SDIO, radio, AT-command or RS485 guest execution is implemented or accepted.",
+    "Local connector pin1, insertion orientation, hidden contacts and manufacturing fit are unverified. Cable anchors are disabled. Logical pin tables do not prove a local 3D pin map.",
+    "Photos/drawings constrain visible appearance; hidden board layout, component heights, wall thickness, internal fasteners and tolerances remain UNKNOWN or explicitly estimated. Source photos are not relicensed as project MIT.",
+    "No exact-SKU board CAD/Gerber/embedded STEP found in checked sources. The bare board is independently drawn from the linked dimensions and two source-visible PCB faces. Visible photo planes do not establish component heights, PCB stackup/routing or internal layout fidelity. No shell exists to recolor.",
+    "Document63.1×20.3×15.5mm and drawing63.14×20.34×15.54mm are separate source precisions. Header/board/connector depth allocation is a bounded image estimate, not certified mechanical fit.",
+    "microSD is physically present and uses host SDIO. A prepared64MiB FAT32 image is platform-local configuration only; transport, card insertion/detect and guest mounting remain unimplemented. Included FPC is a connection resource; no separate consumable model."
+  ]
+}

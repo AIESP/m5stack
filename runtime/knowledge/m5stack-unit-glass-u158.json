@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-glass-u158",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-glass-u158",
+  "title": "M5Stack Unit Glass · U158",
+  "summary": "1.51英寸透明OLED Unit，STM32/SSD1309、I²C0x3D；未点亮透光区域与双面结构按官方图纸/照片重建。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T11:10:15Z",
+  "hardwareRevision": "U158; exact populatedPCB/internal firmware version unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U158",
+    "roles": [
+      "host-dependent-electronic-accessory"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U158",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-specification",
+      "label": "官方规格原表",
+      "value": [
+        [
+          "MCU",
+          "STM32F030F4P6"
+        ],
+        [
+          "Display",
+          "1.51-inch Transparent OLED"
+        ],
+        [
+          "Resolution",
+          "128 x 64"
+        ],
+        [
+          "Display Color",
+          "Blue"
+        ],
+        [
+          "Display Area",
+          "35.05 x 18 mm"
+        ],
+        [
+          "Panel Size",
+          "42.04 x 27.22 x 1.25 mm"
+        ],
+        [
+          "Viewing Angle",
+          "Full viewing angle"
+        ],
+        [
+          "Operating Temp.",
+          "0 ~ 40°C"
+        ],
+        [
+          "Logic Voltage",
+          "3.3V"
+        ],
+        [
+          "I2C Address",
+          "0x3D"
+        ],
+        [
+          "Communication Interface",
+          "I2C Communication @0x3D"
+        ],
+        [
+          "Product Size",
+          "53.0 x 42.0 x 6.0 mm"
+        ],
+        [
+          "Product Weight",
+          "10.1 g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 7.0 mm"
+        ],
+        [
+          "Gross Weight",
+          "16.4 g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-pinmap",
+      "label": "官方逐口逻辑脚位",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.A",
+            "GND",
+            "5V",
+            "SDA",
+            "SCL"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "display-transport",
+      "label": "透明显示与总线",
+      "value": "STM32F030F4P6桥接SSD1309，Grove I²C0x3D；总分辨率128×64、透明区128×56。35.05×18mm有效显示区、37×19mm盖板开窗和42.04×27.22×1.25mm面板分开。内置显示SPI不是Grove SPI。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimension-image",
+        "schematic-pdf-0"
+      ]
+    },
+    {
+      "id": "power-signals",
+      "label": "电源与逻辑",
+      "value": "Grove红5V/黑GND/黄SDA/白SCL；BL8075CB5TR33为3.3V，SGM6601升压12.5V给OLED，SDA/SCL R3/R4各10kΩ到3.3V。不能仅凭3.3V逻辑规格声称整机Qwiic3.3V供电兼容。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic-pdf-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "buttons-protocol",
+      "label": "按键与缓冲区",
+      "value": "官方V4协议以0xD0读KEY_A/B，0x80字符串缓存最多64字节、0x90图缓存1024字节，Show/Clear/翻转/蜂鸣器为MCU命令；这不是裸SSD1309内存映射。现有0xF0版本查询未证明地址设置命令，固定0x3D同总线重复地址需mux/独立总线。",
+      "basis": "official",
+      "sourceIds": [
+        "protocol-0"
+      ]
+    },
+    {
+      "id": "cad-scope",
+      "label": "三维资料范围",
+      "value": "精确SKU未发现官方STL/STEP/板级布局；有官方42×53×6mm多视图和精确照片，可做有来源的板/玻璃/隔柱外形估计，隐藏层叠/供应商插合未知。未点亮屏幕不烘焙宣传字符。",
+      "basis": "official",
+      "sourceIds": [
+        "dimension-image",
+        "front-photo",
+        "back-photo",
+        "side-photo"
+      ]
+    },
+    {
+      "id": "firmware-survey",
+      "label": "内部固件调查",
+      "value": "精确GLASS内部源仓库固定commit，完整tree无BIN/HEX；源码/协议V4不代表物理设备当前版本，不是ESP32出厂镜像或运行验收。",
+      "basis": "official",
+      "sourceIds": [
+        "internal-fw-tree",
+        "internal-fw-readme",
+        "protocol-0"
+      ]
+    },
+    {
+      "id": "geometry-scope",
+      "label": "CAD/照片重建范围",
+      "value": {
+        "native": "No exact U158 enclosure/PCB/STEP/STL found in pinned officialtree. Full geometry is explicit officialdrawing and source-photo constrained reconstruction, not manufacturerCAD.",
+        "extent": "Official42x53x6 assembleddrawing; no scaling: 42mm coverwidth,53mm overallinclPCBears,46mm coverheight. Separate panel42.04x27.22x1.25 and display35.05x18 retained; viewport37x19 is coveraperture, not activepixels."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "side-photo",
+        "dimension-image"
+      ],
+      "method": "Scale1 rigid native preservation where available, independent drawing and exact source-photo constrained components/UV. Full-source conflicts retained.",
+      "uncertainty": "No exact populatedPCB/supplier connector CAD. Small components/profile/hidden supports roughly±.6–1.5mm; 195mm antenna diameter±2mm; stated nominal independent lengths retained. Glass thin-layer stack±.5mm; hidden fit and optical transparency uncalibrated."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_4ae8a9c1-31f4-4d75-8108-8ee7efb47f96.webp?v=1698293711",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_4ae8a9c1-31f4-4d75-8108-8ee7efb47f96.webp?v=1698293711",
+      "sha256": "e442e592ddadb5f23a12aa54d9ad59e39ed0f907e164d63b8dec53ff54329aaf",
+      "bytes": 42649,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:09Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_2bbc8002-e02f-41cf-97a5-9703233a4544.webp?v=1698293711",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_2bbc8002-e02f-41cf-97a5-9703233a4544.webp?v=1698293711",
+      "sha256": "d13a7126cb1ae41197b990d5ed46145edc0550e061aefb6cd8fd3761403421d3",
+      "bytes": 38873,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:06Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_24f41417-67d5-40df-a5a0-f20ea55a9538.webp?v=1698293711",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_24f41417-67d5-40df-a5a0-f20ea55a9538.webp?v=1698293711",
+      "sha256": "fc3a8cf8670c81117739049a50b49dc95f7fd9573f7bf3e1c8bbe6779b34a717",
+      "bytes": 60379,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:09Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d2f51d5b-192f-453e-9296-f730e4e901ed.webp?v=1677225656",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d2f51d5b-192f-453e-9296-f730e4e901ed.webp?v=1677225656",
+      "sha256": "547fb7585e05528aaec5d50443c2aa7fe68a2295881e49a1b8156ba0cc037da3",
+      "bytes": 57569,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:05Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS.pdf",
+      "kind": "protocol",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS.pdf",
+      "status": "fetched",
+      "sha256": "4f41e0de23cb9dc743b8c780d2d6015b5883560727848b4cc3f478089bfb90bf",
+      "bytes": 236805,
+      "mediaType": "application/pdf",
+      "id": "schematic-pdf-0",
+      "title": "M5Stack official schematic-pdf-0",
+      "archiveName": "schematic-pdf-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:15Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS_sch_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS_sch_01.png",
+      "status": "fetched",
+      "sha256": "0df8640150fa5a7b7f80843f40303959db9ace05ae9e8286bc0069f39e4de398",
+      "bytes": 727018,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-0",
+      "title": "M5Stack official schematic-image-0",
+      "archiveName": "schematic-image-0.png",
+      "fetchedAt": "2026-11-26T10:49:15Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS_sch_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS_sch_01.png",
+      "status": "fetched",
+      "sha256": "0df8640150fa5a7b7f80843f40303959db9ace05ae9e8286bc0069f39e4de398",
+      "bytes": 727018,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-1",
+      "title": "M5Stack official schematic-image-1",
+      "archiveName": "schematic-image-1.png",
+      "fetchedAt": "2026-11-26T10:49:15Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Glass%20Unit/img-81ef47d6-593a-4f70-96c8-1cedd6038c53.png",
+      "kind": "dimension-drawing",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/Glass%20Unit/img-81ef47d6-593a-4f70-96c8-1cedd6038c53.png",
+      "sha256": "95c02b8ed4ef21808f226672664f579d89bb504c7d719d7b2365655d0e0db2a3",
+      "bytes": 360961,
+      "mediaType": "image/png",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimension-image-0.png",
+      "fetchedAt": "2026-11-26T10:50:03Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/STM32F030F4P6.PDF",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/STM32F030F4P6.PDF",
+      "status": "fetched",
+      "sha256": "2cb57cb91b7694e1e0f76b6847aaf4fb3205e7903aa044886d0b3ff7265c8519",
+      "bytes": 1223581,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-0",
+      "title": "M5Stack official chip-datasheet-0",
+      "archiveName": "chip-datasheet-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:15Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/U158%20unit%20glass/SSD1309.pdf",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/U158%20unit%20glass/SSD1309.pdf",
+      "status": "fetched",
+      "sha256": "7946195c6acbd09282994552b8c18c969e8560b733b65b461b5c3498327351c1",
+      "bytes": 1803348,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-1",
+      "title": "M5Stack official chip-datasheet-1",
+      "archiveName": "chip-datasheet-1.pdf",
+      "fetchedAt": "2026-11-26T10:49:16Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/U158%20unit%20glass/ZJY-2856KLBAG01.pdf",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/U158%20unit%20glass/ZJY-2856KLBAG01.pdf",
+      "status": "fetched",
+      "sha256": "aa75136cd6de51a53821ad0a9d354884ac77ac0240e1a9aaa433e5a83bef89cb",
+      "bytes": 17094535,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-2",
+      "title": "M5Stack official chip-datasheet-2",
+      "archiveName": "chip-datasheet-2.pdf",
+      "fetchedAt": "2026-11-26T10:49:18Z"
+    },
+    {
+      "kind": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-GLASS-Internal-FW/git/trees/6b4527fab55abe6c304534a9ffba7f97bdae9aa4?recursive=1",
+      "status": "fetched",
+      "sha256": "c414717034e682a6c7583e9e8777b1cfe21c9928879e95492de2fa312aee9328",
+      "bytes": 664870,
+      "mediaType": "application/json",
+      "notes": "GitHub connector tree JSON retained UTF8 plus newline; SHA256 describes archived response. Commit/tree resolved with commits API; binaries linked only.",
+      "id": "internal-fw-tree",
+      "title": "M5Stack official internal-fw-tree",
+      "archiveName": "internal-fw-tree.json",
+      "fetchedAt": "2026-11-26T10:52:18Z",
+      "revision": {
+        "commit": "9404bccafcd3fddd3ff785abed9a880d09118e7c",
+        "repository": "m5stack/M5Unit-GLASS-Internal-FW"
+      }
+    },
+    {
+      "kind": "internal-firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-GLASS-Internal-FW/9404bccafcd3fddd3ff785abed9a880d09118e7c/README.md",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-GLASS-Internal-FW/9404bccafcd3fddd3ff785abed9a880d09118e7c/README.md",
+      "sha256": "c24f3cfd455b2db138de7480cde06a076f9b4ff2814ae0f22fe1db4328b04be3",
+      "bytes": 27,
+      "mediaType": "text/plain",
+      "id": "internal-fw-readme",
+      "title": "M5Stack official internal-fw-readme",
+      "archiveName": "internal-fw-README.md",
+      "fetchedAt": "2026-11-26T10:52:22Z",
+      "revision": {
+        "commit": "9404bccafcd3fddd3ff785abed9a880d09118e7c",
+        "repository": "m5stack/M5Unit-GLASS-Internal-FW"
+      }
+    },
+    {
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-GLASS-Internal-FW/9404bccafcd3fddd3ff785abed9a880d09118e7c/LICENSE",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-GLASS-Internal-FW/9404bccafcd3fddd3ff785abed9a880d09118e7c/LICENSE",
+      "sha256": "933b145df9ba4be240ab6c43d39588b2d8cc808f51f0235d240a5c06038cd0ac",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "internal-fw-license",
+      "title": "M5Stack official internal-fw-license",
+      "archiveName": "internal-fw-LICENSE.txt",
+      "fetchedAt": "2026-11-26T10:52:22Z",
+      "revision": {
+        "commit": "9404bccafcd3fddd3ff785abed9a880d09118e7c",
+        "repository": "m5stack/M5Unit-GLASS-Internal-FW"
+      }
+    },
+    {
+      "kind": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/UnitGlass_I2C_Protocol.pdf",
+      "notes": "Unit Glass I2C Protocol PDF",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/UnitGlass_I2C_Protocol.pdf",
+      "sha256": "3b8c3b676102cfaa81df9b85aaa8cc0c5f7f9fbf4956e8ac3f0f3c29ac7f2c86",
+      "bytes": 57805,
+      "mediaType": "application/pdf",
+      "id": "protocol-0",
+      "title": "M5Stack official protocol-0",
+      "archiveName": "protocol-0.pdf",
+      "fetchedAt": "2026-11-26T10:52:30Z"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U158",
+      "kind": "product-documentation",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Glass",
+      "sha256": "6327a3b0bd2d26ce0cebc9c00169fd37e3314c67aa51d8bd596d2bab9e050d1b",
+      "bytes": 136288,
+      "mediaType": "text/html",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T10:48:18Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_4ae8a9c1-31f4-4d75-8108-8ee7efb47f96.webp?v=1698293711",
+      "localUrl": "./assets/m5stack-unit-glass-u158/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_2bbc8002-e02f-41cf-97a5-9703233a4544.webp?v=1698293711",
+      "localUrl": "./assets/m5stack-unit-glass-u158/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_24f41417-67d5-40df-a5a0-f20ea55a9538.webp?v=1698293711",
+      "localUrl": "./assets/m5stack-unit-glass-u158/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d2f51d5b-192f-453e-9296-f730e4e901ed.webp?v=1677225656",
+      "localUrl": "./assets/m5stack-unit-glass-u158/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "schematic-pdf-0",
+      "sourceId": "schematic-pdf-0",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS.pdf",
+      "localUrl": "./assets/m5stack-unit-glass-u158/schematic-pdf-0.pdf"
+    },
+    {
+      "id": "schematic-image-0",
+      "sourceId": "schematic-image-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-glass-u158/schematic-image-0.png"
+    },
+    {
+      "id": "schematic-image-1",
+      "sourceId": "schematic-image-1",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/Sch_UNIT-GLASS_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-glass-u158/schematic-image-1.png"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Glass%20Unit/img-81ef47d6-593a-4f70-96c8-1cedd6038c53.png",
+      "localUrl": "./assets/m5stack-unit-glass-u158/dimension-image-0.png"
+    },
+    {
+      "id": "chip-datasheet-0",
+      "sourceId": "chip-datasheet-0",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/STM32F030F4P6.PDF",
+      "localUrl": "./assets/m5stack-unit-glass-u158/chip-datasheet-0.pdf"
+    },
+    {
+      "id": "chip-datasheet-1",
+      "sourceId": "chip-datasheet-1",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/U158%20unit%20glass/SSD1309.pdf",
+      "localUrl": "./assets/m5stack-unit-glass-u158/chip-datasheet-1.pdf"
+    },
+    {
+      "id": "chip-datasheet-2",
+      "sourceId": "chip-datasheet-2",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/U158%20unit%20glass/ZJY-2856KLBAG01.pdf",
+      "localUrl": "./assets/m5stack-unit-glass-u158/chip-datasheet-2.pdf"
+    },
+    {
+      "id": "internal-fw-tree",
+      "sourceId": "internal-fw-tree",
+      "role": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-GLASS-Internal-FW/git/trees/6b4527fab55abe6c304534a9ffba7f97bdae9aa4?recursive=1",
+      "localUrl": "./assets/m5stack-unit-glass-u158/internal-fw-tree.json"
+    },
+    {
+      "id": "internal-fw-readme",
+      "sourceId": "internal-fw-readme",
+      "role": "internal-firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-GLASS-Internal-FW/9404bccafcd3fddd3ff785abed9a880d09118e7c/README.md",
+      "localUrl": "./assets/m5stack-unit-glass-u158/internal-fw-README.md"
+    },
+    {
+      "id": "internal-fw-license",
+      "sourceId": "internal-fw-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-GLASS-Internal-FW/9404bccafcd3fddd3ff785abed9a880d09118e7c/LICENSE",
+      "localUrl": "./assets/m5stack-unit-glass-u158/internal-fw-LICENSE.txt"
+    },
+    {
+      "id": "protocol-0",
+      "sourceId": "protocol-0",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/612/UnitGlass_I2C_Protocol.pdf",
+      "localUrl": "./assets/m5stack-unit-glass-u158/protocol-0.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "隐藏元件与板层",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supported reverse UNKNOWN on neutral board; exact populatedPCB layout/supplier connector mating not established."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口pin1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Logical source pinmap distinct from physical mirror/orientation; disabled wire anchors."
+    },
+    {
+      "id": "execution",
+      "label": "真实客体与电气行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No runtime electrical/optical/display/RF/motor implementation or hardware validation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "浏览器GPU与同视角1:1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CPU/actualThree review only, no optical/mating manufacturingclaim."
+    }
+  ],
+  "collectionNotes": [
+    "仅外观和有来源的知识，未实现电气/总线/红外/屏幕/射频/电机/音频输出；无伪输入或动画，所有接口锚点禁连。",
+    "精确SKU原厂CAD保持原三角形、共同刚体变换和scale1；照片重建/内部UNKNOWN与真实器件CAD区分。",
+    "印刷照片仅用于独立裁切的静态印字/贴纸；宣传屏幕内容不烘焙成输出。原色/金色/紫透仅改外壳。",
+    "CPU/实际Three检查不等于浏览器GPU、同视角1:1精度、客体行为或实机验证。"
+  ]
+}

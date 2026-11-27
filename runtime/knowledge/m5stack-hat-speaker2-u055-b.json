@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-hat-speaker2-u055-b",
+  "kind": "accessory",
+  "catalogId": "m5stack-hat-speaker2-u055-b",
+  "title": "M5Stack Speaker 2 HAT · U055-B",
+  "summary": "SPK2 3.3V I2S 主体有限预览；官方兼容表排除 K048，需逐主机核对 SDATA 输出引脚。无音频行为。",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-11-26T12:27:06Z",
+  "hardwareRevision": "U055-B; physical/userboard/firmware revision unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U055-B",
+    "family": "Stick HAT"
+  },
+  "facts": [
+    {
+      "id": "devices",
+      "label": "Exacttarget devices",
+      "value": [
+        "MAX98357A"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "circuit",
+      "label": "Targetsource electricalreview",
+      "value": {
+        "supplyV": 3.3,
+        "speakerW": 1,
+        "sampleRateKHz": [
+          8,
+          96
+        ],
+        "bits": [
+          16,
+          24,
+          32
+        ],
+        "sdMode": "10k3V3",
+        "gainSlot": "0ohmGND",
+        "speaker": "Internal P2 differential OUTN/OUTP via0ohm; neitherGND, hiddenplacementnotestablished"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "interface",
+      "label": "Targetinterfaces",
+      "value": {
+        "protocol": "I2S",
+        "header": {
+          "type": "Stick-HAT-8P",
+          "pitchMm": 2.54,
+          "localPin1": "unknown",
+          "autoconnections": false,
+          "schematicP1": {
+            "1": "GND",
+            "2": "5VOUT_NC",
+            "3": "G26/BCLK",
+            "4": "G36/G25 SDATA",
+            "5": "G0/LRCLK",
+            "6": "BAT_NC",
+            "7": "3V3 VDD",
+            "8": "5VIN_NC"
+          }
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "host-compatibility",
+      "label": "Sourcehostcompatibility andconflict",
+      "value": {
+        "vendorHat": "bus6BCLK/bus5DATA/bus4LRCLK; explicitly incompatibleK048",
+        "K048": "bus6G26/bus5G36/bus4G25",
+        "K016P2": "bus6G26/bus5G36/G25/bus4G0; requires outputcapableG25 path",
+        "classicEsp32": "GPIO34..39 input-only perprimaryEspressifdatasheet; do not infer36canoutput orgeneralizeS3",
+        "conflict": "Shop/overview ForStickCPlus conflicts with exactcompatibilitymatrix; conditional only; schematicP1 numbering reverseslogicalvendorbusindex"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "vendor-hat-compatibility",
+        "vendor-host-pins",
+        "host-esp32-datasheet",
+        "docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "U055-B official documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/U055-B",
+      "resolvedUrl": "https://docs.m5stack.com/en/hat/Hat_SPK2",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:38Z",
+      "mediaType": "text/html",
+      "bytes": 134713,
+      "sha256": "403980950b70a86498549c5e98c43be9ca2c64d1fbdedc7aee4b1e7e1d12a7c0",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Raw HTML archive is research-local, not publicly mirrored or needed by frozen geometry rebuild. Original archiveName/URL/UTC/SHA/bytes identify unchanged acquired HTTP bytes, not a public local URL. documentation-evidence.json is an independently hashed derived complete-product-article excerpt, not HTTP bytes.\nPreserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"docs.html\"}"
+    },
+    {
+      "id": "shop",
+      "title": "U055-B official product",
+      "url": "https://shop.m5stack.com/products/m5stickcplus-speaker-2-hat-max98357.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/m5stickcplus-speaker-2-hat-max98357.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:42Z",
+      "mediaType": "text/javascript",
+      "bytes": 15399,
+      "sha256": "1b0e34e6c07e5351305e24805f0fd1267a65f0d7bd0aeabafb903b841763e24b",
+      "archiveName": "shop.json",
+      "kind": "shop-product",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"shop.json\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "U055-B official photo 0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-20b44754-2357-4fcd-be78-77f1107f89ec.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-20b44754-2357-4fcd-be78-77f1107f89ec.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:47Z",
+      "mediaType": "image/webp",
+      "bytes": 58984,
+      "sha256": "2ad31b7b322da2ab4acca47f79bbd702ad29e6f5f1e28d7fffccf39116facee9",
+      "archiveName": "reference-photo-0.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-0.webp\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "U055-B official photo 1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-21e6a1b5-96cc-4f83-b5a2-352a5409e08b.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-21e6a1b5-96cc-4f83-b5a2-352a5409e08b.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:48Z",
+      "mediaType": "image/webp",
+      "bytes": 30838,
+      "sha256": "14505737db671f16048d1cfefdb90797dfcff7627fdb9d6e24f2217d9e9bd342",
+      "archiveName": "reference-photo-1.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-1.webp\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "U055-B official photo 2",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-bca7b5e5-edf7-47c1-b8cd-1bb667412de6.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-bca7b5e5-edf7-47c1-b8cd-1bb667412de6.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:47Z",
+      "mediaType": "image/webp",
+      "bytes": 26408,
+      "sha256": "a1fba72ac28ffdc2949d8f578ad4233ce988855824b9a88286d974b9bde78594",
+      "archiveName": "reference-photo-2.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-2.webp\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "U055-B official photo 3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-a900d785-f76d-45ae-9f0e-bb63b3706d2d.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-a900d785-f76d-45ae-9f0e-bb63b3706d2d.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:49Z",
+      "mediaType": "image/webp",
+      "bytes": 17820,
+      "sha256": "d3eeca79a8bb0ece7a91455e8697a3af6ded453016eb90bcbc0730f17e994ceb",
+      "archiveName": "reference-photo-3.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-3.webp\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "U055-B official photo 4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-9279e6ec-30e3-48ad-ba80-1261e12c482c.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-9279e6ec-30e3-48ad-ba80-1261e12c482c.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:53Z",
+      "mediaType": "image/webp",
+      "bytes": 24648,
+      "sha256": "9ff4cab26b8caf17d9bfc7c382ab6c0d48d36a484b01c92ea34d2be3064604cb",
+      "archiveName": "reference-photo-4.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-4.webp\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "U055-B official photo 5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-d2095389-378f-439f-89b4-a47a6fd8f3ef.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-d2095389-378f-439f-89b4-a47a6fd8f3ef.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:52Z",
+      "mediaType": "image/webp",
+      "bytes": 26462,
+      "sha256": "c23f5f2ddcf29ac75f42f078be81cbcf0924af9bb6868f697a187fcbe0f641bd",
+      "archiveName": "reference-photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-5.webp\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "U055-B official photo 6",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-36ecca13-f706-4c88-92b7-59c89ce3b1d0.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-36ecca13-f706-4c88-92b7-59c89ce3b1d0.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:53Z",
+      "mediaType": "image/webp",
+      "bytes": 37946,
+      "sha256": "725e8e56ae5d8beea29e5d69b5ec6e81d72e626ade618d7a58e904708a5cda8f",
+      "archiveName": "reference-photo-6.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-6.webp\"}"
+    },
+    {
+      "id": "photo-7",
+      "title": "U055-B official photo 7",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-aa8d4ced-9df4-4b0b-863d-57cdcded46c9.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-aa8d4ced-9df4-4b0b-863d-57cdcded46c9.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:53Z",
+      "mediaType": "image/webp",
+      "bytes": 31108,
+      "sha256": "26d65ec8c4dfd0327d150249ac60abfe61d031681dbe165bd05d75dccf7e7e40",
+      "archiveName": "reference-photo-7.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-7.webp\"}"
+    },
+    {
+      "id": "photo-8",
+      "title": "U055-B official photo 8",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-46461c27-ac48-4b65-9ac5-3140802c01c7.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/Hat-SPK2/img-46461c27-ac48-4b65-9ac5-3140802c01c7.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:42:58Z",
+      "mediaType": "image/webp",
+      "bytes": 31472,
+      "sha256": "1eca443108aeb3045cb7e01560bf45028e81707da516e2067f4558c479f39821",
+      "archiveName": "reference-photo-8.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-8.webp\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "U055-B official schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/580/Sch_Hat_SPK2_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/580/Sch_Hat_SPK2_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:16Z",
+      "mediaType": "image/jpg",
+      "bytes": 300543,
+      "sha256": "3a8a0f63cea8b1ceb2d15f2246509553e876b064a8a5a69d2bd45267f6136e2a",
+      "archiveName": "schematic.png",
+      "kind": "schematic",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"schematic.png\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "U055-B official dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/861/HATSPK1and2_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/861/HATSPK1and2_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:20Z",
+      "mediaType": "image/jpg",
+      "bytes": 294907,
+      "sha256": "c50bb63f9e40d8d7e41825eccc2536f69e7e300b2a5f867de903990e09e72f08",
+      "archiveName": "dimensions.png",
+      "kind": "dimension-drawing",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"dimensions.png\"}"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "U055-B official schematic-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/580/Sch_Hat_SPK2.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/580/Sch_Hat_SPK2.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:25Z",
+      "mediaType": "application/pdf",
+      "bytes": 92790,
+      "sha256": "f6079385919a416172ecdb4a0ab4a739b99801493a6eca8b67a3387b7b24b6cf",
+      "archiveName": "schematic-pdf.pdf",
+      "kind": "schematic",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"schematic-pdf.pdf\"}"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "U055-B official dimensions-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/861/HATSPK.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/861/HATSPK.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:29Z",
+      "mediaType": "application/pdf",
+      "bytes": 58766,
+      "sha256": "82abb24b72b14c9631bcbcc16fc56f44b1625f8a91eaff209c80fff49c6020ee",
+      "archiveName": "dimensions-pdf.pdf",
+      "kind": "dimension-drawing",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"dimensions-pdf.pdf\"}"
+    },
+    {
+      "id": "vendor-hat-compatibility",
+      "title": "vendor-hat-compatibility official source dataset",
+      "url": "https://docs.m5stack.com/compatible/product_hat_compatible.json",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_hat_compatible.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:32Z",
+      "mediaType": "application/json",
+      "bytes": 4643,
+      "sha256": "1307e56d4f80d385293faec5bfb920b8c711236413755337a7dfaddf3268f199",
+      "archiveName": "vendor-hat-compatibility.json",
+      "kind": "compatibility-data",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"vendor-hat-compatibility.json\"}"
+    },
+    {
+      "id": "vendor-host-pins",
+      "title": "vendor-host-pins official source dataset",
+      "url": "https://docs.m5stack.com/compatible/product_stick_define.json",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_stick_define.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:36Z",
+      "mediaType": "application/json",
+      "bytes": 4718,
+      "sha256": "a37d75082acefb416a2e6f4dc429de393f868b5efb31889d7ff5ba29221dba29",
+      "archiveName": "vendor-host-pins.json",
+      "kind": "compatibility-data",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"vendor-host-pins.json\"}"
+    },
+    {
+      "id": "host-esp32-datasheet",
+      "title": "Classic ESP32 GPIO input/output limits (host caveat, not a generic Stick mapping)",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+      "resolvedUrl": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:32Z",
+      "mediaType": "application/pdf",
+      "bytes": 989523,
+      "sha256": "a7917e6b47528c9dcab06837a49d452e582751335797db879f1cf2d17cd29adf",
+      "archiveName": "host-esp32-datasheet.pdf",
+      "kind": "datasheet",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"host-esp32-datasheet.pdf\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/861/HATSPK1and2_page_01.png"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/861/HATSPK.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "TruePCBoutline/layout/stackup",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Partial UNKNOWN carrier; photoPCBprint doesnotestablish fullsourceCAD."
+    },
+    {
+      "id": "local-pin-fit",
+      "label": "Local3Dpin1/insertion/keyfit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "No connectedanchors; schematicnets notmeasuredmatingpose."
+    },
+    {
+      "id": "guest-behavior",
+      "label": "Guestbehavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Source-backed visual-only preview."
+    },
+    {
+      "id": "cross-brand-power",
+      "label": "Cross-brand/aggregatepower acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Perport supplydirection/pullups/logic/address andsourcehostmapping mustbeverified; no universalQwiic/Grove/Stick acceptance."
+    }
+  ],
+  "collectionNotes": [
+    "SPK2 3.3V I2S 主体有限预览；官方兼容表排除 K048，需逐主机核对 SDATA 输出引脚。无音频行为。",
+    "No exacttarget3DCAD found in complete frozenhardwaretree or docs. Source2Douterprofile135pts and82actualgrilleholes; full24.94tip vs centralbody18.63. Not oldU0555Vanalog.",
+    "Source-backed visual-only, no guestI2C/UART/I2S/audio/motor/encoder/GPIO/PWM/LED/OLED behavior or hostinput/ledIndex; connectedanchors disabled.",
+    "Sourceelectricalnettables are separate from local3Dpin1/key/insertion/mating pose, allunverified; neitheruniversalStick norGrove/Qwiiccompatibility inferred.",
+    "Partialcarrier/truelayers/stackup/hiddenwires/components/assemblyremain UNKNOWN; staticvisiblegeometry doesnotestablishPCB CAD.",
+    "Drawing/photo-builtfeatures have boundedestimates, uncalibratedsourcecamera/color and no1:1/mechanicalfit acceptance. Shellcolor affects onlycase, notboard/metal/connector/paper/unlitlenses.",
+    "OriginalHTTPHTML andreceipt research-local unchanged; independentpublic productexcerpt, no unrelatedfooter/contactscript. Officialphotos/derivatives have no separatelyverifiedopenlicense, not relicensedMIT.",
+    "ActualThree/CPU/offlinebytechecks do not establishbrowser/WebGL/firmware/physicalbehavior. Pureloosecable/screw/hexkey/mechanicalLEGOconsumables excludedstandalone; fittedfunctionalportsretained.",
+    "SourceexplicitK048incompatibility retained despiteolderForStickCPlusmarketing. ClassicGPIO36input-only; outputcapableSDATA route mustbeverified perhost. SPK2uses3V3, oldU0555Vanalog model notapplicable.",
+    "DifferentialhiddenOUTN/OUTP capsule/wireplacement unresolved, neitherGND; no fabricated2PsocketfromredPCBpatch."
+  ]
+}

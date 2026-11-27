@@ -1,0 +1,746 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-thermal-u016",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-thermal-u016",
+  "title": "Thermal / MLX90640",
+  "summary": "Thermal / MLX90640功能Unit；当前为有来源外观预览和接口知识，客体外设行为未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T10:36:14Z",
+  "hardwareRevision": "U016; purchased circuit revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U016"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact SKU circuit / controller",
+      "value": "MLX90640",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Communication Interface",
+      "value": "I2C Communication @ 0x33",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Operating Current",
+      "value": "23mA",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Field of View",
+      "value": "110°×75°",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Temperature Range",
+      "value": "-40°C ~ 300°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Accuracy",
+      "value": "±1.5°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Refresh Rate",
+      "value": "0.5Hz ~ 64Hz",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Operating Temperature",
+      "value": "-40°C ~ 85°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Product Size",
+      "value": "32.0 x 24.0 x 8.6mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Product Weight",
+      "value": "5.1g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 9.6mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Gross Weight",
+      "value": "10.1g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit Thermal",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download",
+          "Note"
+        ],
+        [
+          "Unit Thermal Test Easyloader",
+          "download",
+          "/"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-interface",
+      "label": "Grove roles",
+      "value": {
+        "protocol": "i2c",
+        "powerV": 5,
+        "default7BitAddress": "0x33",
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Logical colour roles from exact docs/schematic. Port colour does not prove protocol, local3Dpin1/mirror, host GPIO assignment or accepted voltage."
+    },
+    {
+      "id": "exact-schematic-observation",
+      "label": "Exact SKU netlist observation",
+      "value": "HT7533 convertsGroveVCC5V to3.3V forMLX90640. SDA/SCL connectdirectlyto the sensor; each4.7k pullup goes to externalVCC5V, not3.3V. LinkedMLX90640datasheetrev11section9 explicitlystatesSDA/SCL5Vtolerant; this does not make a3.3VQwiicbus5Vtolerant. NoI2CmuxorperipheralMCUshown.",
+      "sourceIds": [
+        "schematic-pdf",
+        "sensor-datasheet"
+      ],
+      "basis": "official",
+      "notes": "Observed source circuit, not verified purchased-board revision, component coordinates, guaranteed host thresholds or runtime behavior."
+    },
+    {
+      "id": "thermal-sensor-tolerance",
+      "label": "Linked sensor voltage distinction",
+      "value": {
+        "sensorOperatingV": [
+          3,
+          3.6
+        ],
+        "nominalV": 3.3,
+        "sdaScl5VTolerant": true,
+        "reference": "MLX90640 datasheet revision11, electricalsection8 andapplicationsection9"
+      },
+      "sourceIds": [
+        "sensor-datasheet",
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "5VtolerantI/O doesnotmean5Vsensorsupply; the actualHT7533rail is3.3V."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multi-module / daisy-chain / hub plan",
+      "value": "I²C 默认0x33，4.7k上拉到外部5V。同地址阵列需独立实际总线、通道复用，或单独验证 EEPROM 地址修改；EEPROM 擦写次数有限。被动 Hub 不隔离地址。32×24帧、子页、校准流量、上拉、电容和电源都需计入。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Cross-brand electrical boundary",
+      "value": "MLX90640 数据表明确 SDA/SCL 可耐5V，但不能由此推断同总线 Qwiic 器件也可承受本板5V上拉。跨接需有源电平转换或已验证的上拉域修改，并为模块单独提供5V；适配线 VCC 与 Qwiic 3.3V隔离。机械转接头不足以解决。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding-policy",
+      "label": "Host binding policy",
+      "value": "按精确主机型号、已实现控制器、端口 GPIO、信号/上拉和电源路由绑定。官方示例只提供线索，没有固件执行证明；不按品牌继承，不合并主机所有内外总线。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-plan",
+      "label": "Guest behavior boundary",
+      "value": "后续需实现 MLX90640 EEPROM 校准/身份、16位寄存器/RAM、子页/数据就绪、32×24温度刺激、FOV和辐射/环境温度/发射率语义。当前光学窗口仅显示未上电外观，不生成热图或主机屏幕输出。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Firmware investigation",
+      "value": {
+        "internalController": "DirectASIC/analogue/transceiver circuit, no MCU firmware target identified",
+        "hostExamples": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/THERMAL_MLX90640",
+            "title": "Unit Thermal Test Example with M5Core"
+          },
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Core2/tree/master/examples/Unit/THERMAL_MLX90640",
+            "title": "Unit Thermal Test Example with M5Core2"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/thermal.html",
+            "title": "Unit Thermal UiFlow2 Docs"
+          },
+          {
+            "heading": "EasyLoader",
+            "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/THERMAL/ezLoader-779bfbf3-0155-4277-ab85-8a07c024a190.exe",
+            "title": "download"
+          }
+        ],
+        "execution": "No host/accessory binary downloaded,flashedor run; no guest behavior implemented"
+      },
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Manufacturer hostloaders/examples are referencesonly; never substitutehostfirmwareforaccessoryidentity."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack U016 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_35b8166a-2656-4edd-b836-d0850e65c99f.jpg?v=1676450683",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_35b8166a-2656-4edd-b836-d0850e65c99f.jpg?v=1676450683",
+      "fetchedAt": "2026-11-26T10:00:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 77301,
+      "sha256": "fce93fc6c046bd245c41f82f077db2ef7005ccde0f34b2eb95fd72b24e5ac6d0"
+    },
+    {
+      "id": "dimensions",
+      "title": "U016 Model Size",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/thermal/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/thermal/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "fetchedAt": "2026-11-26T10:05:10Z",
+      "mediaType": "image/jpeg",
+      "bytes": 504787,
+      "sha256": "a6e7eed3d8406d7d85d7e32142f273a08df08a2d4e3266cbfbd232d953faba7b"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U016 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/thermal-camera",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/thermal-camera",
+      "fetchedAt": "2026-11-26T10:00:17Z",
+      "mediaType": "text/html",
+      "bytes": 670286,
+      "sha256": "c75cd51de62ea92c5c4f6fc85e1e713214eb80f47d2dabdf6409baabb8ea6595"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U016 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+      "fetchedAt": "2026-11-26T10:00:19Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34380,
+      "sha256": "f42cd33a2c7ebdab74ec13001ccb0775097f8f52f6c5b580bd3d309260a24121"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit Thermal Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE.pdf",
+      "fetchedAt": "2026-11-26T10:05:09Z",
+      "mediaType": "application/pdf",
+      "bytes": 111105,
+      "sha256": "437347e46af501f6bb738543436464786ad37a6e984d45e6e2f67df44398c77e"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U016 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a33cab50-117a-4339-b79d-a796158cb4d9.jpg?v=1676450683",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a33cab50-117a-4339-b79d-a796158cb4d9.jpg?v=1676450683",
+      "fetchedAt": "2026-11-26T10:00:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 70540,
+      "sha256": "7f9e319bcee0e8807b075a1cca4c06632d79cbd927d896f227273c8eadaee421"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U016 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U016-package.webp?v=1768537849",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U016-package.webp?v=1768537849",
+      "fetchedAt": "2026-11-26T10:00:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 50913,
+      "sha256": "3e8487f8c993f7cfc061da2c1be61725c7aa41ec3422f2d79c122ae42a66f1ec"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U016 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_c5bf8745-2550-43af-8562-2f5166ae7655.jpg?v=1676450684",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_c5bf8745-2550-43af-8562-2f5166ae7655.jpg?v=1676450684",
+      "fetchedAt": "2026-11-26T10:00:19Z",
+      "mediaType": "image/jpeg",
+      "bytes": 77600,
+      "sha256": "bdd8e5128dd8de33ebc90351d38db5965c2ad9001aa338308d4365a97d061c0c"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U016 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+      "fetchedAt": "2026-11-26T10:00:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31145,
+      "sha256": "8cda8e8904c8855cb438c0965889e4f3c7f45b00607a7dd6497634edad90682d"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U016 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+      "fetchedAt": "2026-11-26T10:00:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 32875,
+      "sha256": "e975b1a04e443efe71aacaa84fcb805a13b38c7a60fdb368a7382685fc0023ea"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U016 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE_page_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE_page_01.png",
+      "fetchedAt": "2026-11-26T10:05:08Z",
+      "mediaType": "image/jpg",
+      "bytes": 378876,
+      "sha256": "18b13428c26c9d3c3155d47aca8f0dface250362abdaf1ee7f726acbf96ad966"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U016 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_da61404e-59a2-4ba6-88bc-b23dcb59fc24.jpg?v=1676450684",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_da61404e-59a2-4ba6-88bc-b23dcb59fc24.jpg?v=1676450684",
+      "fetchedAt": "2026-11-26T10:00:19Z",
+      "mediaType": "image/jpeg",
+      "bytes": 17332,
+      "sha256": "c3f9fcc9ad4e8bb378dee6401cd74fd52b919a768953461c973e6035aa35d48a"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U016 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U016",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Thermal",
+      "fetchedAt": "2026-11-26T10:00:22Z",
+      "mediaType": "text/html",
+      "bytes": 139400,
+      "sha256": "71a8d8a28b538f6332b44cef4706c98657e07702abbb41ffbad422fb67e5eee3"
+    },
+    {
+      "id": "sensor-datasheet",
+      "title": "sensor-datasheet linked by exact official SKU docs",
+      "kind": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90640-Datasheet-Melexis_en.pdf",
+      "archiveName": "sensor-datasheet.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90640-Datasheet-Melexis_en.pdf",
+      "fetchedAt": "2026-11-26T10:21:29Z",
+      "mediaType": "application/pdf",
+      "bytes": 2937265,
+      "sha256": "6985079e9f5009e16dc2912a0c8b573ff2f28ba0e3cbb52cbb36c4e8a18d09c0"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U016 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U016_Unit_Thermal/Structures/Unit_Thermal.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U016_Unit_Thermal/Structures/Unit_Thermal.stl",
+      "fetchedAt": "2026-11-26T10:05:07Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 330684,
+      "sha256": "df58b3db5e61ec45f7f202071f00375d07be2d1dbdc57a23681231247d9f3b34"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U016 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+      "fetchedAt": "2026-11-26T10:00:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31145,
+      "sha256": "8cda8e8904c8855cb438c0965889e4f3c7f45b00607a7dd6497634edad90682d"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U016 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+      "fetchedAt": "2026-11-26T10:00:19Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34380,
+      "sha256": "f42cd33a2c7ebdab74ec13001ccb0775097f8f52f6c5b580bd3d309260a24121"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U016 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+      "fetchedAt": "2026-11-26T10:00:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 32875,
+      "sha256": "e975b1a04e443efe71aacaa84fcb805a13b38c7a60fdb368a7382685fc0023ea"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_35b8166a-2656-4edd-b836-d0850e65c99f.jpg?v=1676450683"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/thermal/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/dimensions.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/reference-photo-5.jpg"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE.pdf",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a33cab50-117a-4339-b79d-a796158cb4d9.jpg?v=1676450683"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U016-package.webp?v=1768537849"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_c5bf8745-2550-43af-8562-2f5166ae7655.jpg?v=1676450684"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/reference-photo-1.jpg"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE_page_01.png",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/schematic-image.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_da61404e-59a2-4ba6-88bc-b23dcb59fc24.jpg?v=1676450684"
+    },
+    {
+      "id": "sensor-datasheet",
+      "sourceId": "sensor-datasheet",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90640-Datasheet-Melexis_en.pdf",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/sensor-datasheet.pdf"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U016_Unit_Thermal/Structures/Unit_Thermal.stl",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+      "localUrl": "./assets/m5stack-unit-thermal-u016/reference-photo-1.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "Purchased hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ExactpurchasedPCB/circuitrevisionnotknownfromcatalogSKU."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "Board engineering/stack/hidden mounting",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "photo-back"
+      ],
+      "notes": "本SKU内部载板仅据机壳、安装孔避让及可见热阵列/接口位置作显示用估计；完整PCB轮廓、层叠、走线、真实钻孔与隐藏安装未知。"
+    },
+    {
+      "id": "connector-pin1",
+      "label": "Physical local pin1/mirror/fit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "dimensions"
+      ],
+      "notes": "Logicalrolesknown;per-port3Dmirror/hiddeninsertiondepthnotcertified,no connectedanchors."
+    },
+    {
+      "id": "host-electrical-acceptance",
+      "label": "Exact host electrical acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "notes": "Supplies/pullups areobserved;selectedhostpinlimits,powerrouteandtotalbusloadneedseparateverification."
+    },
+    {
+      "id": "aggregate-fanout",
+      "label": "Guaranteed fan-out",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No blanketchainlength/power/contact/capacitanceguarantee fromconnectorfamily."
+    }
+  ],
+  "collectionNotes": [
+    "Every exact SKU docs prose/tables/photos/drawing/schematic reviewed; no protocol or circuit inherited from shared shell.",
+    "Source raised packages/opticalfaces/nativeknob remain separate, printablelabels isolated from shellcolour. UNKNOWN is authorannotation, not manufacturerprinting.",
+    "No loosecables/screwmates counted as body or completeditems. U166fixeddisplay/FPC isnot falsely exploded.",
+    "No guest inputs, connectedanchors, framebuffer, emittedlightor runningperipheralfirmware claimed."
+  ]
+}

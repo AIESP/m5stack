@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-hat-rs485-u067",
+  "kind": "accessory",
+  "catalogId": "m5stack-hat-rs485-u067",
+  "title": "M5Stack RS485 HAT · U067",
+  "summary": "RS485 HAT 12V 转 5VIN 主体有限预览；RX 到主机的 3.3V 安全性未确认，终端电阻标为 120Ω/NC。无收发行为。",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-11-26T12:27:06Z",
+  "hardwareRevision": "U067; physical/userboard/firmware revision unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U067",
+    "family": "Stick HAT"
+  },
+  "facts": [
+    {
+      "id": "devices",
+      "label": "Exacttarget devices",
+      "value": [
+        "SP485EEN-L/TR",
+        "AOZ1282CI"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "circuit",
+      "label": "Targetsource electricalreview",
+      "value": {
+        "intendedTerminalSupplyV": 12,
+        "terminalP1": {
+          "1": "B",
+          "2": "A",
+          "3": "12V",
+          "4": "GND"
+        },
+        "buck": "AOZ1282CI12V→5VIN P2.8, SP485 separatehost5VOUT P2.2; no local short asserted",
+        "tx": "SP485 DI tiedGND; T0via4.7kSS8050 drivescommonDE/RE,4.7k5Vpullup; data by automaticper-bitdriverenable, not normalDI-dataUART",
+        "rx": "RO via1k toG26_R0, no explicit3V3divider/leveltranslator/clamp; logiccompatibility unverified",
+        "bias": "A4.7kto5V/B4.7ktoGND",
+        "termination": "R4 120ohm/NC, actual populationunknown",
+        "baud": 115200
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "interface",
+      "label": "Targetinterfaces",
+      "value": {
+        "protocol": "UART / RS485",
+        "header": {
+          "type": "Stick-HAT-8P",
+          "pitchMm": 2.54,
+          "localPin1": "unknown",
+          "autoconnections": false,
+          "schematicP2": {
+            "1": "GND",
+            "2": "5VOUT/SP485supply",
+            "3": "G26_R0",
+            "4": "G36_NC",
+            "5": "G0_T0",
+            "6": "BAT_NC",
+            "7": "3V3unused",
+            "8": "5VIN/buckoutput"
+          }
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "U067 official documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/U067",
+      "resolvedUrl": "https://docs.m5stack.com/en/hat/Hat_RS485",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:07Z",
+      "mediaType": "text/html",
+      "bytes": 129405,
+      "sha256": "d2b4b81d9654a57600972df87f8d9ac737be9876f785f3e694e8f4bf5df78d77",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Raw HTML archive is research-local, not publicly mirrored or needed by frozen geometry rebuild. Original archiveName/URL/UTC/SHA/bytes identify unchanged acquired HTTP bytes, not a public local URL. documentation-evidence.json is an independently hashed derived complete-product-article excerpt, not HTTP bytes.\nPreserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"docs.html\"}"
+    },
+    {
+      "id": "shop",
+      "title": "U067 official product",
+      "url": "https://shop.m5stack.com/products/m5stickc-rs485-hat-aoz1282ci.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/m5stickc-rs485-hat-aoz1282ci.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:11Z",
+      "mediaType": "text/javascript",
+      "bytes": 12365,
+      "sha256": "7018af312d4ec9194d2978eaffed219742bf3be6d787378315d72881ee03b931",
+      "archiveName": "shop.json",
+      "kind": "shop-product",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"shop.json\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "U067 official photo 0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:16Z",
+      "mediaType": "image/webp",
+      "bytes": 121304,
+      "sha256": "67be4ab0abab743d0be3e6be48d016542df8ff76c3dfdcaeb7216111c38038e0",
+      "archiveName": "reference-photo-0.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-0.webp\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "U067 official photo 1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:17Z",
+      "mediaType": "image/webp",
+      "bytes": 49418,
+      "sha256": "d9c932b614dfb54c29cd8d5c2b3ef62d0e4d148476e7de8fd0345f13739d21bc",
+      "archiveName": "reference-photo-1.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-1.webp\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "U067 official photo 2",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_03.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:16Z",
+      "mediaType": "image/webp",
+      "bytes": 66242,
+      "sha256": "b5e3de3f7342cf372cb915a73f9dc5c281bfbeded4d490ac151bc627633b989d",
+      "archiveName": "reference-photo-2.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-2.webp\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "U067 official photo 3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_04.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_04.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:16Z",
+      "mediaType": "image/webp",
+      "bytes": 29160,
+      "sha256": "9140ad255bd49033f6239ee0bc50e5ec1c69d2b1f7b15a3ccbe1395233edf352",
+      "archiveName": "reference-photo-3.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-3.webp\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "U067 official photo 4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_06.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_06.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:21Z",
+      "mediaType": "image/webp",
+      "bytes": 36548,
+      "sha256": "fe20b06d89070e06ccfd2545e367e2d3ee7bcc373bc067a06fdb50afae16f860",
+      "archiveName": "reference-photo-4.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-4.webp\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "U067 official schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-rs485/hat-rs485_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:34Z",
+      "mediaType": "image/webp",
+      "bytes": 42866,
+      "sha256": "45f014af0cc3d3da440dc5de05daab196335905e8b32f98e79a0c52398bb9708",
+      "archiveName": "schematic.webp",
+      "kind": "schematic",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"schematic.webp\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "U067 official dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/864/HATRS485_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/864/HATRS485_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:39Z",
+      "mediaType": "image/jpg",
+      "bytes": 273829,
+      "sha256": "a5cb4a493a3874aded79ce246b3fb97a8da36cee09642abdff9080c3dd74f937",
+      "archiveName": "dimensions.png",
+      "kind": "dimension-drawing",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"dimensions.png\"}"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "U067 official dimensions-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/864/HATRS485.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/864/HATRS485.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:43Z",
+      "mediaType": "application/pdf",
+      "bytes": 56752,
+      "sha256": "19c36ea2918488e04a87c7af0b49ebd68467c5b91f0eb067f4550d6fb9a23f26",
+      "archiveName": "dimensions-pdf.pdf",
+      "kind": "dimension-drawing",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"dimensions-pdf.pdf\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/864/HATRS485_page_01.png"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/864/HATRS485.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "TruePCBoutline/layout/stackup",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Partial UNKNOWN carrier; photoPCBprint doesnotestablish fullsourceCAD."
+    },
+    {
+      "id": "local-pin-fit",
+      "label": "Local3Dpin1/insertion/keyfit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "No connectedanchors; schematicnets notmeasuredmatingpose."
+    },
+    {
+      "id": "guest-behavior",
+      "label": "Guestbehavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Source-backed visual-only preview."
+    },
+    {
+      "id": "cross-brand-power",
+      "label": "Cross-brand/aggregatepower acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Perport supplydirection/pullups/logic/address andsourcehostmapping mustbeverified; no universalQwiic/Grove/Stick acceptance."
+    }
+  ],
+  "collectionNotes": [
+    "RS485 HAT 12V 转 5VIN 主体有限预览；RX 到主机的 3.3V 安全性未确认，终端电阻标为 120Ω/NC。无收发行为。",
+    "No target3DCAD. Exacttarget2Dprofile138pts,13.7depth,34.94fulltip vs29.89centralbody; do not extrapolate12Vintendedinput to chipabsoluterange.",
+    "Source-backed visual-only, no guestI2C/UART/I2S/audio/motor/encoder/GPIO/PWM/LED/OLED behavior or hostinput/ledIndex; connectedanchors disabled.",
+    "Sourceelectricalnettables are separate from local3Dpin1/key/insertion/mating pose, allunverified; neitheruniversalStick norGrove/Qwiiccompatibility inferred.",
+    "Partialcarrier/truelayers/stackup/hiddenwires/components/assemblyremain UNKNOWN; staticvisiblegeometry doesnotestablishPCB CAD.",
+    "Drawing/photo-builtfeatures have boundedestimates, uncalibratedsourcecamera/color and no1:1/mechanicalfit acceptance. Shellcolor affects onlycase, notboard/metal/connector/paper/unlitlenses.",
+    "OriginalHTTPHTML andreceipt research-local unchanged; independentpublic productexcerpt, no unrelatedfooter/contactscript. Officialphotos/derivatives have no separatelyverifiedopenlicense, not relicensedMIT.",
+    "ActualThree/CPU/offlinebytechecks do not establishbrowser/WebGL/firmware/physicalbehavior. Pureloosecable/screw/hexkey/mechanicalLEGOconsumables excludedstandalone; fittedfunctionalportsretained.",
+    "SP485RO-toG26 has1kseries/noexplicit3V3leveltranslator; highlevelinputsafecompatibilityunverified, do notclaimuniversalStickor3V3safe.",
+    "Buck5VIN andSP485host5VOUT aredistinctschematicnets, not locallyshorted. DIgrounded/DE-REautomaticperbit circuit and120ohm/NC preserved."
+  ]
+}

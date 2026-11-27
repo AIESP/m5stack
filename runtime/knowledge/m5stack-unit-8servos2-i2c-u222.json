@@ -1,0 +1,553 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-8servos2-i2c-u222",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-8servos2-i2c-u222",
+  "title": "M5Stack Unit 8Servos2-I2C · U222",
+  "summary": "8通道 STM32G031 舵机/IO 扩展，两个 Grove 在 Unit 配置下共享 I²C，地址旋钮0x25–0x34；9–24V降压的5V/3A为共享预算，装板跳线和实例地址待核。",
+  "summarySourceIds": [
+    "official-docs",
+    "technical-0"
+  ],
+  "updatedAt": "2026-11-26T17:25:32Z",
+  "hardwareRevision": "U222; populated board/firmware subrevision unconfirmed",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U222",
+    "family": "Unit 8Servos2-I2C"
+  },
+  "facts": [
+    {
+      "id": "official-envelope",
+      "label": "官方模块尺寸（模型轴）",
+      "value": {
+        "width": 24,
+        "height": 56,
+        "depth": 11.5
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "product-role",
+      "label": "产品身份",
+      "value": {
+        "role": "electronic Unit peripheral",
+        "host": "external host with verified I2C/power",
+        "guestExecution": "not implemented"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "visual-source-boundary",
+      "label": "模型来源边界",
+      "value": {
+        "manufacturerCAD": false,
+        "scope": "Independent reconstruction from exact target linked dimension drawing and source photos; complete fixed hardware tree/document checked, not global proof of absence",
+        "PCB": "Visible photo appearances where available; hidden heights/layout UNKNOWN"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimension-source-0",
+        "photo-2",
+        "photo-7"
+      ],
+      "method": "Target photos and exact official linked drawing constrain visible form; crop/trace coordinates retained. No calibrated fit or component-height claim.",
+      "uncertainty": "Visible geometry allocation ±0.5mm or greater; antenna silhouettes ≥1mm. Hidden mechanics and tolerance unknown."
+    },
+    {
+      "id": "controller-channels",
+      "label": "控制与输出",
+      "value": {
+        "MCU": "STM32G031G8U6",
+        "channels": 8,
+        "interfaces": "8×2.54-3P",
+        "modes": [
+          "servo",
+          "digital input",
+          "digital output",
+          "ADC input",
+          "RGB LED",
+          "PWM"
+        ],
+        "notExtraPhysicalHostGpio": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "i2c-addresses",
+      "label": "地址与菊链",
+      "value": {
+        "protocol": "I2C",
+        "addresses": {
+          "0": "0x25",
+          "1": "0x26",
+          "2": "0x27",
+          "3": "0x28",
+          "4": "0x29",
+          "5": "0x2A",
+          "6": "0x2B",
+          "7": "0x2C",
+          "8": "0x2D",
+          "9": "0x2E",
+          "A": "0x2F",
+          "B": "0x30",
+          "C": "0x31",
+          "D": "0x32",
+          "E": "0x33",
+          "F": "0x34"
+        },
+        "rotaryInstance": "unknown",
+        "ports": "2×HY2.0-4P on same bus; neither mux nor extra independent I2C controller",
+        "black": "GND",
+        "red": "5V",
+        "yellow": "SDA",
+        "white": "SCL"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "unit-chain-config",
+      "label": "同页原理图Unit/Chain配置",
+      "value": {
+        "Unit": {
+          "R8": "0ohm",
+          "R9": "0ohm",
+          "R10": "NC",
+          "R11": "NC",
+          "Grove2SDA": "same SDA/RX1 node as Grove1",
+          "Grove2SCL": "same SCL/TX1 node as Grove1"
+        },
+        "Chain": {
+          "R8": "NC",
+          "R9": "NC",
+          "R10": "0ohm",
+          "R11": "0ohm",
+          "Grove2": "TX2/RX2 instead of direct parallel I2C"
+        },
+        "pullups": {
+          "R21": "2.2kohm toVCC_3V3",
+          "R22": "2.2kohm toVCC_3V3"
+        },
+        "scope": "Official linked schematic configuration, installed board revision/population and measured bus-high/3.3V I/O tolerance unknown; no crossbrand approval"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "technical-0"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "电源与检测",
+      "value": {
+        "DCInputV": [
+          9,
+          24
+        ],
+        "plug": "DC5521,5.5×2.1mm,center positive",
+        "stepDown": "SY8303AIC",
+        "outputV": 5,
+        "outputMaxA": 3,
+        "budget": "shared by onboard loads, all servo channels and Grove host supply output",
+        "currentSense": "INA199A1DCKR /10mohm",
+        "standby": {
+          "supplyV": 12,
+          "currentMa": 4.56
+        },
+        "reportedOperating": {
+          "supplyV": 12,
+          "currentA": 1.6,
+          "condition": "8 servo loads, not measured maximum"
+        },
+        "indicators": {
+          "red": "DC input>8.5V",
+          "green": "Grove input<4.5V",
+          "guestBehavior": "not implemented"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "firmware-survey",
+      "label": "内部固件/主机库调查",
+      "value": {
+        "hostLibrary": "https://github.com/m5stack/M5Unit-8Servos2-I2C",
+        "internalFW": "https://github.com/m5stack/M5Unit-8Servos2-I2C-Internal-FW",
+        "sourceRole": "official linked source/example; not a fixed factory host binary",
+        "fixedFactoryFirmware": "not identified",
+        "downloadedBinary": false,
+        "executed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimension-source-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/U222_Unit_8Servos2-I2C_model_size.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:17Z",
+      "mediaType": "application/pdf",
+      "bytes": 60200,
+      "sha256": "b7e9c380cbb364547acfe9b1cb6b44300d37856bd9de8ab7b0b3dc46d430aa94",
+      "archiveName": "reference-dimension-source-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/U222_Unit_8Servos2-I2C_model_size.pdf",
+      "title": "U222 official linked dimension drawing",
+      "kind": "dimension-drawing",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:17.867172Z"
+    },
+    {
+      "id": "dimension-source-1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/U222_Unit_8Servos2-I2C_model_size_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 410003,
+      "sha256": "c7f8a0c439f92f38b80ba718159c01852545af2ad5de26895fbb19a6f1b7534c",
+      "archiveName": "reference-dimension-source-1.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/U222_Unit_8Servos2-I2C_model_size_page_01.png",
+      "title": "U222 official linked dimension drawing",
+      "kind": "dimension-drawing",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:18.586522Z"
+    },
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:37Z",
+      "mediaType": "text/html",
+      "bytes": 140101,
+      "sha256": "844f6ec53d491f525dc0b789614697b22c5dc0ed1013d3766189f8dbbbf80b1d",
+      "archiveName": "reference-docs.html",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C",
+      "title": "U222 official product documentation",
+      "kind": "product-doc",
+      "notes": "Raw HTML acquisition is research-local and is not mirrored in public assets or required by frozen geometry rebuild. archiveName identifies the original acquired document, not a public local URL. Original URL/UTC/SHA/bytes remain unchanged. The separately hashed documentation-evidence.json is a derived product-section excerpt, not raw HTTP bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:37.480082Z"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_1.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 113701,
+      "sha256": "6e316bdddf1613ebc5449de0ae7342e610dc24ebfeb369fc0de8dc474a49dafa",
+      "archiveName": "reference-photo-0.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_1.webp?v=1790220820",
+      "title": "U222 official product photo 0",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.241065Z"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_4.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 281360,
+      "sha256": "c51ff6b57bd2b58032db7a2638267d0b0b59db62e2b429f5e739f78d8caf550a",
+      "archiveName": "reference-photo-1.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_4.webp?v=1790220820",
+      "title": "U222 official product photo 1",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.374555Z"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_7.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 73633,
+      "sha256": "5f54f8574313183aeb1ead0a2d96b50931ef8aab15c59969c7525512e1046680",
+      "archiveName": "reference-photo-2.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_7.webp?v=1790220820",
+      "title": "U222 official product photo 2",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.314422Z"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_11.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 33805,
+      "sha256": "c0e1a4a0bad8fe92d18de073cc1786ccc75177bed0ad5d98f2b736d4e1c37b22",
+      "archiveName": "reference-photo-3.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_11.webp?v=1790220820",
+      "title": "U222 official product photo 3",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.290743Z"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_6.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 80333,
+      "sha256": "4563801a24db81a99284fa22a70725682bd5e069ed6b0ed7cb82c0c02f6c8af9",
+      "archiveName": "reference-photo-4.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_6.webp?v=1790220820",
+      "title": "U222 official product photo 4",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.326398Z"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_5.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 97175,
+      "sha256": "ab985202479f228c343eddfdab70cc2debd7a867844cc4b255fbb4a6d8a426de",
+      "archiveName": "reference-photo-5.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_5.webp?v=1790220820",
+      "title": "U222 official product photo 5",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.248940Z"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_12.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21538,
+      "sha256": "753f738ae302f0119f73633f00a74f393f20134d892836f440147ae7124976ce",
+      "archiveName": "reference-photo-6.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_12.webp?v=1790220820",
+      "title": "U222 official product photo 6",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.186533Z"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_8.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 74118,
+      "sha256": "2276bad5b73e634021ea5148cc92c22aeedbc67b2d73e260899b99c515ced16d",
+      "archiveName": "reference-photo-7.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_8.webp?v=1790220820",
+      "title": "U222 official product photo 7",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.354418Z"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_3.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 85446,
+      "sha256": "da847adbd7b49056391f93e5c167b53e638cb5df889ed24c14bc1960d523e3e8",
+      "archiveName": "reference-photo-8.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_3.webp?v=1790220820",
+      "title": "U222 official product photo 8",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:36.378415Z"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_13.webp?v=1790220820",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 77830,
+      "sha256": "420ccce684a860a27abd97589a0607787f4340a8be4d952fbbd4ec81193d5925",
+      "archiveName": "reference-photo-9.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_13.webp?v=1790220820",
+      "title": "U222 official product photo 9",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.350543Z"
+    },
+    {
+      "id": "technical-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/SCH_Unit_8Servos2-I2C_V0.4_SCH_PDF_20260526_2026_05_26_11_47_47.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:13Z",
+      "mediaType": "application/pdf",
+      "bytes": 407375,
+      "sha256": "0bfcb87adeba6984e559a2376f8738234ade66b67d156a67bacdedcc751a71eb",
+      "archiveName": "reference-technical-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/SCH_Unit_8Servos2-I2C_V0.4_SCH_PDF_20260526_2026_05_26_11_47_47.pdf",
+      "title": "U222 official linked schematic",
+      "kind": "schematic",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:13.314699Z"
+    },
+    {
+      "id": "storefront-original",
+      "url": "https://shop.m5stack.com/products/8-channel-servo2-i2c-unit-stm32g031.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T13:22:50Z",
+      "mediaType": "application/json",
+      "bytes": 18071,
+      "sha256": "723924e5138212b1b45daa02fb521756f553baac07bd9778b1e5e1e6500a051a",
+      "archiveName": "storefront-original.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/8-channel-servo2-i2c-unit-stm32g031.json",
+      "title": "U222 official storefront product response",
+      "kind": "product-doc",
+      "notes": "Exact original HTTP JSON remains research-local. Public storefront-evidence.json is a separately hashed derivative, not original bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T13:22:50.530914Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "source-0",
+      "sourceId": "dimension-source-0",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/U222_Unit_8Servos2-I2C_model_size.pdf",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-dimension-source-0.pdf"
+    },
+    {
+      "id": "source-1",
+      "sourceId": "dimension-source-1",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/U222_Unit_8Servos2-I2C_model_size_page_01.png",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-dimension-source-1.png"
+    },
+    {
+      "id": "source-3",
+      "sourceId": "photo-0",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_1.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-0.webp"
+    },
+    {
+      "id": "source-4",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_4.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-1.webp"
+    },
+    {
+      "id": "source-5",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_7.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-2.webp"
+    },
+    {
+      "id": "source-6",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_11.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-3.webp"
+    },
+    {
+      "id": "source-7",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_6.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-4.webp"
+    },
+    {
+      "id": "source-8",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_5.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-5.webp"
+    },
+    {
+      "id": "source-9",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_12.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-6.webp"
+    },
+    {
+      "id": "source-10",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_8.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-7.webp"
+    },
+    {
+      "id": "source-11",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_3.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-8.webp"
+    },
+    {
+      "id": "source-12",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U222_8-Channel_Servo2_I2C_Unit_STM32G031_13.webp?v=1790220820",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-photo-9.webp"
+    },
+    {
+      "id": "source-13",
+      "sourceId": "technical-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1281/SCH_Unit_8Servos2-I2C_V0.4_SCH_PDF_20260526_2026_05_26_11_47_47.pdf",
+      "localUrl": "./assets/m5stack-unit-8servos2-i2c-u222/reference-technical-0.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "physical-fit",
+      "label": "局部插合与公差",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "端口空腔/外向法线不等于针序镜像、工差或实物插合；所有电气连接锚点禁用。"
+    },
+    {
+      "id": "board-revision",
+      "label": "装板/固件版本",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "官方所链原理图的配置不证明手头实例装板阻值、MCU备选或固件版本。"
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨品牌直连",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "需独立核供电、电平/上拉、协议、地址、功耗、键槽和逐针映射。I2C同总线不增加GPIO或独立隔离通道。"
+    },
+    {
+      "id": "guest-functions",
+      "label": "客体功能执行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "仅产品知识和partial visual预览，没有新增舵机、ADC称重、HDMI、USB、SDIO、AT射频或RS485执行。"
+    }
+  ],
+  "collectionNotes": [
+    "The two Grove connectors share I2C only in the linked schematic Unit configuration: R8/R9=0 ohm and R10/R11=NC. Chain configuration differs. Board revision/population and instance rotary address are unconfirmed; shared 5V power output is not approval to parallel arbitrary supplies.",
+    "Partial visual preview. No servo, weighing, HDMI capture, USB/SDIO, radio, AT-command or RS485 guest execution is implemented or accepted.",
+    "Local connector pin1, insertion orientation, hidden contacts and manufacturing fit are unverified. Cable anchors are disabled. Logical pin tables do not prove a local 3D pin map.",
+    "Photos/drawings constrain visible appearance; hidden board layout, component heights, wall thickness, internal fasteners and tolerances remain UNKNOWN or explicitly estimated. Source photos are not relicensed as project MIT.",
+    "No exact-SKU manufacturer CAD was found in the checked official document and fixed hardware tree. This is a separate drawing/photo-bounded reconstruction, not U165 or a generic case. Source-linked schematic R21/R22 are 2.2kohm to3.3V; actual high level and 3.3V tolerance are not measured.",
+    "DC9–24V to5V max3A is the total shared output budget for onboard loads, servos and Grove host output, not3A per connector. Source says8 configurable channels, not8 extra host GPIO wires."
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-uwb-u100",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-uwb-u100",
+  "title": "M5Stack UWB Unit · U100",
+  "summary": "BU01 / STM32F103C8T6 / DW1000 功能配件；精确SKU原生外壳、来源印刷/可见组件与接口供电边界。未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T11:53:31Z",
+  "hardwareRevision": "U100; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U100",
+    "controller": "BU01 / STM32F103C8T6 / DW1000"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/区域与器件资料",
+      "value": {
+        "sku": "U100",
+        "controller": "BU01 / STM32F103C8T6 / DW1000"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "grove-interface",
+      "label": "模块侧Grove信号/方向",
+      "value": {
+        "protocol": "UART",
+        "addresses": [],
+        "black": "GND",
+        "red": "5V input",
+        "yellow": "RXD input per module docs/back print",
+        "white": "TXD output per module docs/back print",
+        "passThrough": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "electrical-boundaries",
+      "label": "公开模块/图纸电气边界，非实测",
+      "value": {
+        "supplyV": 5,
+        "controller": "BU01/STM32F103C8T6 withDW1000, not ESP32",
+        "signals": {
+          "yellow": "RXD module input per documentation/back print",
+          "white": "TXD module output per documentation/back print"
+        },
+        "logicRail": "SY8089/4.7uH and100k/22k feedback ->VCC_3V3",
+        "schematicContinuity": "Posted MCU/headers useUART_TX/UART_RX, Grove drawing usesTXD/RXD aliases without explicit continuity between those labels. Preserve naming/continuity uncertainty rather than claiming a complete proven netlist.",
+        "interface": "ExternalGrove UART AT command module. InternalSPI/header signals do not create an externalSPI/I2C route or a positioning-injection shortcut.",
+        "note": "UART UWB endpoint; source dimensions/RF accuracy andAT examples are not evidence of a simulatedDW1000, pulse time-of-flight, spatial calibration or guest output. No range/position injection orRF simulation implemented."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "technical-image-18",
+        "technical-image-19",
+        "technical-image-20",
+        "technical-image-21",
+        "component-datasheet-0",
+        "component-datasheet-1"
+      ]
+    },
+    {
+      "id": "native-source-selection",
+      "label": "固定SKU结构文件选择",
+      "value": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "paths": [
+          "Products/U100_Unit_UWB/Structures/Unit_UWB.stl"
+        ],
+        "nativeCaseMm": [
+          24,
+          48,
+          8
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "cad-0"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "MCU",
+          "STM32F103C8T6"
+        ],
+        [
+          "Data transfer rate",
+          "110 kbit/s, 850 kbit/s, and 6.8 Mbit/s"
+        ],
+        [
+          "Frequency band",
+          "6 bands: from 3.5 GHz to 6.5 GHz"
+        ],
+        [
+          "Transmit power",
+          "-14 dBm/-10 dBm"
+        ],
+        [
+          "Transmit power density",
+          "<-41.3 dBm / MHz"
+        ],
+        [
+          "Supported packet size",
+          "1023 bytes"
+        ],
+        [
+          "Modulation method",
+          "BPM (Binary Phase Modulation) and BPSK (Binary Phase Shift Keying)"
+        ],
+        [
+          "FDMA",
+          "6 channels"
+        ],
+        [
+          "Product Size",
+          "48.0 x 24.0 x 8.0mm"
+        ],
+        [
+          "Product Weight",
+          "8.2g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 9.0mm"
+        ],
+        [
+          "Gross Weight",
+          "13.5g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit UWB",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.C",
+          "GND",
+          "5V",
+          "UART_RX",
+          "UART_TX"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Notes"
+        ],
+        [
+          "Unit UWB Example with M5Core",
+          "download",
+          "/"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "software-and-firmware-investigation",
+      "label": "官方程序/内部固件调查",
+      "value": {
+        "role": "Grove host examples/libraries/test EasyLoader; U024-C/LoRaWAN/UWB have internal MCU/proprietary module firmware, but no standalone ESP32 accessory runtime/default target is established",
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "/en/arduino/projects/unit/unit_uwb",
+            "title": "Unit UWB Arduino Tutorial"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "/en/uiflow/blockly/unit/uwb",
+            "title": "Unit UWB UiFlow1 Docs"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/uwb.html",
+            "title": "Unit UWB UiFlow2 Docs"
+          },
+          {
+            "heading": "EasyLoader",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/UNIT/For%20M5Core/EasyLoader_UWB_UNIT_With_M5Core.exe",
+            "title": "download"
+          }
+        ],
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmwareBinary": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U100",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_UWB",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:48Z",
+      "sha256": "64b08d35fb34da206849013b61dfb63b67c7fd1bb1fa79463cf7b9080df02a01",
+      "bytes": 139748,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/ultra-wideband-uwb-unit-indoor-positioning-module-dw1000",
+      "resolvedUrl": "https://shop.m5stack.com/products/ultra-wideband-uwb-unit-indoor-positioning-module-dw1000",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:53Z",
+      "sha256": "103b9891c83270790fbdd2a355eafa4d2e9fabb87900692c63f0d6967268eb4c",
+      "bytes": 714555,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d384681d-be7d-4a97-9c72-b47f8ce36e2c.jpg?v=1608513605",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d384681d-be7d-4a97-9c72-b47f8ce36e2c.jpg?v=1608513605",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:57Z",
+      "sha256": "2e41a6ba620afabbd21e40e35b243bead129cb9f5e77c1b42f5f412db2766265",
+      "bytes": 31628,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6d94f9d1-446a-40ce-82a2-b0acda9131f3.jpg?v=1608513605",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6d94f9d1-446a-40ce-82a2-b0acda9131f3.jpg?v=1608513605",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:57Z",
+      "sha256": "04a042039fa280d1f6443ded012e4b050f7c015343cf416521fa84fc99204746",
+      "bytes": 76466,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.jpg",
+      "kind": "product-photo",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_525b2dc1-3c88-4fc4-ba6f-aaa0ca457285.jpg?v=1608513606",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_525b2dc1-3c88-4fc4-ba6f-aaa0ca457285.jpg?v=1608513606",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:57Z",
+      "sha256": "bd6783e98816842ca3a9da7779002c2062cd44a43c7941a9dc1b2a69b5ba4bf5",
+      "bytes": 19673,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_00ae64f4-53fa-43eb-b8fc-64230a455065.jpg?v=1608513606",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_00ae64f4-53fa-43eb-b8fc-64230a455065.jpg?v=1608513606",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:57Z",
+      "sha256": "7576d8267c639be7b97ae868a71e3296a4cfbefc1b28f4e92537b93b55a40783",
+      "bytes": 33974,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_6c8e1582-6114-4b88-8419-a6994a32f39e.jpg?v=1608513606",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_6c8e1582-6114-4b88-8419-a6994a32f39e.jpg?v=1608513606",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:01Z",
+      "sha256": "c1507655522963d5f6d6ec45994bf795dcd2b5a205656da4f8d36e34fac30a82",
+      "bytes": 21340,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_aa866e33-4613-4200-b1a8-8e93f25bea8d.jpg?v=1608513606",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_aa866e33-4613-4200-b1a8-8e93f25bea8d.jpg?v=1608513606",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:01Z",
+      "sha256": "7483d1a704af239f36149e63a7aebe06336519a3ab8acc4758ebaf7d7515d42d",
+      "bytes": 21654,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "title": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_298da73c-378c-4c53-bb40-4863337aade3.jpg?v=1608513606",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_298da73c-378c-4c53-bb40-4863337aade3.jpg?v=1608513606",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:01Z",
+      "sha256": "d137943520ae35df4e4298fc860fa370f7426d25e784a501e6e0fb2e7f4cb5a8",
+      "bytes": 21190,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-6.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U100_Unit_UWB/Structures/Unit_UWB.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U100_Unit_UWB/Structures/Unit_UWB.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:02Z",
+      "sha256": "97ac73e3be6eb5c5aa36cc6aa8307428465f502851e8aef2c4b1a938c8bb5caa",
+      "bytes": 379684,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "technical-image-18",
+      "title": "technical-image-18",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/uwb/uwb_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/uwb/uwb_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:08Z",
+      "sha256": "65dd38507eaeddf75f81d54386d63849c0b893207ac0576970f7387c2bea19c4",
+      "bytes": 79848,
+      "mediaType": "image/webp",
+      "archiveName": "technical-image-18.webp",
+      "kind": "schematic"
+    },
+    {
+      "id": "technical-image-19",
+      "title": "technical-image-19",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/uwb/uwb_sch_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/uwb/uwb_sch_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:07Z",
+      "sha256": "94eefef3043322b9e549903ddc2036e15dc03e484c836a8c98ece8ee1c92d6e0",
+      "bytes": 56388,
+      "mediaType": "image/webp",
+      "archiveName": "technical-image-19.webp",
+      "kind": "schematic"
+    },
+    {
+      "id": "technical-image-20",
+      "title": "technical-image-20",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/uwb/uwb_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/uwb/uwb_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:07Z",
+      "sha256": "65dd38507eaeddf75f81d54386d63849c0b893207ac0576970f7387c2bea19c4",
+      "bytes": 79848,
+      "mediaType": "image/webp",
+      "archiveName": "technical-image-20.webp",
+      "kind": "schematic",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "technical-image-21",
+      "title": "technical-image-21",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/uwb/uwb_sch_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/uwb/uwb_sch_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:07Z",
+      "sha256": "94eefef3043322b9e549903ddc2036e15dc03e484c836a8c98ece8ee1c92d6e0",
+      "bytes": 56388,
+      "mediaType": "image/webp",
+      "archiveName": "technical-image-21.webp",
+      "kind": "schematic",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-22",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/uwb/model%20size.png",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/uwb/model%20size.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:12Z",
+      "sha256": "6235e927705e96fb499300eabe21b7f30aacb49d9d69529bf6c93a64f6c59fb1",
+      "bytes": 211909,
+      "mediaType": "image/png",
+      "archiveName": "technical-image-22.png",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:11Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "component-datasheet-0",
+      "title": "component-datasheet-0",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/uwb/nodemcu-bu01-specification_1_14.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/uwb/nodemcu-bu01-specification_1_14.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:27:56Z",
+      "sha256": "a6ddf3405a4db58b23d873e4c0417ce81cfa42c49bb35ce46450da08c04f8a3b",
+      "bytes": 2251933,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-0.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "component-datasheet-1",
+      "title": "component-datasheet-1",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/uwb/dwm1000-datasheet-1.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/uwb/dwm1000-datasheet-1.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:28:00Z",
+      "sha256": "e0632e48e23810c0ff6b2a264bf7f0e30c28e62824708bef57dc7026e6b338bb",
+      "bytes": 1646696,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-1.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d384681d-be7d-4a97-9c72-b47f8ce36e2c.jpg?v=1608513605",
+      "localUrl": "./assets/m5stack-unit-uwb-u100/photo-0.jpg"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_525b2dc1-3c88-4fc4-ba6f-aaa0ca457285.jpg?v=1608513606",
+      "localUrl": "./assets/m5stack-unit-uwb-u100/photo-2.jpg"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_00ae64f4-53fa-43eb-b8fc-64230a455065.jpg?v=1608513606",
+      "localUrl": "./assets/m5stack-unit-uwb-u100/photo-3.jpg"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_6c8e1582-6114-4b88-8419-a6994a32f39e.jpg?v=1608513606",
+      "localUrl": "./assets/m5stack-unit-uwb-u100/photo-4.jpg"
+    },
+    {
+      "id": "reference-5",
+      "sourceId": "photo-5",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_aa866e33-4613-4200-b1a8-8e93f25bea8d.jpg?v=1608513606",
+      "localUrl": "./assets/m5stack-unit-uwb-u100/photo-5.jpg"
+    },
+    {
+      "id": "reference-6",
+      "sourceId": "photo-6",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_298da73c-378c-4c53-bb40-4863337aade3.jpg?v=1608513606",
+      "localUrl": "./assets/m5stack-unit-uwb-u100/photo-6.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "本SKU客体输入输出/电气路由",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only, no physical or guest behavior acceptance."
+    },
+    {
+      "id": "board-layout-fit-revision",
+      "label": "PCB布局/层叠/隐藏高度/插合与版次",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "CaseCAD and photographed appearance do not establish manufacturing PCB or actual mating/revision compatibility."
+    }
+  ],
+  "collectionNotes": [
+    "Source-backed visual/knowledge only, no implemented guest route/input/output for this SKU. No firmware binary downloaded or preview animation substituted for behavior.",
+    "Native structure geometry is unscaled. Board layout/stackup, component heights, hidden connector moulding/depth and actual mechanical/electrical mating unverified; all derived positions/geometry are explicit estimates.",
+    "No browser GPU/WebGL, mini/iframe, real hardware or calibrated1:1 camera registration acceptance. Independent CPU photos are unaligned qualitative references.",
+    "Grove shape does not prove electrical compatibility, supply headroom, signals/directions or host pin matrix. No unverified connected cable anchors or interactive controls.",
+    "UART UWB endpoint; source dimensions/RF accuracy andAT examples are not evidence of a simulatedDW1000, pulse time-of-flight, spatial calibration or guest output. No range/position injection orRF simulation implemented.",
+    "Two source bare-board faces establish appearance only. Combined board envelope/majorMCU height are estimates; separate carrier/submodule spacing/layout/stackup and minor component relief remainunknown. Gold antenna black oval is printed substrate, not a physical throughhole.",
+    "Front blue circular icon/UWB graphic and back DW1000 diagram are original paper, not an LED, display or simulated positioning state. Continuous paper crosses native cutouts on explicit0.10mm film without fabricated plastic backing.",
+    "RawHTML/duplicate huge rasters/third-party datasheets/unused photos remain research-local with originalURL/finalURL/UTC/hash/bytes; public frozen inputs are necessary selected nativeCAD/photos/schematics/dimensions/license and structured manifest. No firmware binary."
+  ]
+}

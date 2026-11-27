@@ -1,0 +1,632 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-dual-button-u025",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "shell-back",
+      "role": "shell",
+      "color": "#eeeeeb",
+      "byteOffset": 0,
+      "vertexCount": 5664,
+      "boundsMm": [
+        [
+          -12.0,
+          -24.0,
+          -2.799999952316284
+        ],
+        [
+          12.0,
+          24.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "sourceComponent": 2,
+      "name": "shell-front",
+      "role": "shell",
+      "color": "#eeeeeb",
+      "byteOffset": 135936,
+      "vertexCount": 7290,
+      "boundsMm": [
+        [
+          -12.0,
+          -24.0,
+          -0.800000011920929
+        ],
+        [
+          12.0,
+          24.0,
+          9.199999809265137
+        ]
+      ]
+    },
+    {
+      "name": "back-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.15,
+          -7.8999999999999995,
+          8.15,
+          21.0
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 310896,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -8.149999618530273,
+          -7.900000095367432,
+          -2.825000047683716
+        ],
+        [
+          8.149999618530273,
+          21.0,
+          -2.825000047683716
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5"
+      ],
+      "notes": "Separate thin paper face at measured body recess, with no shell or hole projection."
+    }
+  ],
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        280
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 1,
+    "note": "Native assembled components 0 and 2, translated +280 mm X. No scaling. Top +Y; input -Y."
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Translated print-layout duplicate; assembled pair 0/2 retained."
+    },
+    {
+      "index": 3,
+      "reason": "Translated print-layout duplicate; assembled pair 0/2 retained."
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 48,
+    "depth": 15,
+    "unit": "mm",
+    "shellDepth": 12
+  },
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      48,
+      15
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-shell",
+        "label": "Front shell",
+        "parts": [
+          "shell-front"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Separate shell along model thickness axis for inspection. The retained assembly transform is exact; hidden disassembly path is not validated."
+      },
+      {
+        "id": "back-shell",
+        "label": "Back shell and label",
+        "parts": [
+          "shell-back",
+          "back-paper",
+          "screw-back"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Back shell, physical label and visible recessed fastener move as a viewing group. Hidden assembly order remains unverified."
+      }
+    ]
+  },
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          18,
+          31,
+          1
+        ],
+        "centerMm": [
+          0,
+          5,
+          3
+        ]
+      },
+      "color": "#859188",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1"
+      ],
+      "notes": "Internal PCB size/position constrained by shell fit only, not actual board CAD."
+    },
+    {
+      "id": "button-blue",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 5.75,
+        "depthMm": 3,
+        "centerMm": [
+          0,
+          13,
+          10.7
+        ]
+      },
+      "color": "#007bcb",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-4"
+      ],
+      "notes": "Official drawing gives 11.5mm button diameter, centers at 11/25mm from top and total15mm. Height3mm completes native12mm shell. Runtime control semantics are bound separately by the exact StopWatch accessory route; geometry itself is unchanged."
+    },
+    {
+      "id": "button-red",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 5.75,
+        "depthMm": 3,
+        "centerMm": [
+          0,
+          -1,
+          10.7
+        ]
+      },
+      "color": "#e61b19",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-4"
+      ],
+      "notes": "Official drawing gives 11.5mm button diameter, centers at 11/25mm from top and total15mm. Height3mm completes native12mm shell. Runtime control semantics are bound separately by the exact StopWatch accessory route; geometry itself is unchanged."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#151a18",
+      "geometry": {
+        "centerMm": [
+          0,
+          -24,
+          2.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "screw-back",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.5,
+        "depthMm": 0.35,
+        "centerMm": [
+          0,
+          -12,
+          -2.62
+        ]
+      },
+      "color": "#b2b6ad",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "dimensions"
+      ],
+      "notes": "One visible back fastener; hidden length/thread unspecified."
+    }
+  ],
+  "derivedSurfaces": [
+    {
+      "name": "back-paper",
+      "sizeMm": [
+        16.3,
+        28.9
+      ],
+      "radiusMm": 0.15,
+      "positionMm": [
+        0,
+        6.55,
+        -2.825
+      ],
+      "side": "back",
+      "role": "label",
+      "sourceIds": [
+        "photo-5"
+      ],
+      "color": "#ffffff",
+      "notes": "Separate thin paper face at measured body recess, with no shell or hole projection.",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.15,
+          -7.8999999999999995,
+          8.15,
+          21.0
+        ],
+        "mode": "decal"
+      }
+    }
+  ],
+  "referencePhotos": [
+    {
+      "sourceId": "photo-4",
+      "view": "front",
+      "file": "reference-photo-4.jpg",
+      "sourceSha256": "60fcabd004e1b68602f259ed948323e075142e8c1ca18ed085f8792438155952"
+    },
+    {
+      "sourceId": "photo-5",
+      "view": "back",
+      "file": "reference-photo-5.jpg",
+      "sourceSha256": "e50a1612e34a057e09d7160466df6841464dfcf9686593da85f68f85a5e10685"
+    },
+    {
+      "sourceId": "photo-3",
+      "view": "oblique",
+      "file": "reference-photo-3.jpg",
+      "sourceSha256": "170b0e88a7bed892b155f8ae8f1a2de98daf13eca9c274492e5045dad527d185"
+    }
+  ],
+  "textures": [
+    {
+      "sourceId": "photo-5",
+      "file": "label.webp",
+      "cropXYXY": [
+        294,
+        136,
+        493,
+        489
+      ],
+      "notes": "Only the physical printed-paper face; shell, holes and screw excluded. Placement is a photo measurement, not a mechanical fit claim.",
+      "sourceSha256": "e50a1612e34a057e09d7160466df6841464dfcf9686593da85f68f85a5e10685",
+      "outputPixels": [
+        199,
+        353
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        -100,
+        -90,
+        170
+      ],
+      "span": 62,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -120,
+        65
+      ],
+      "span": 48,
+      "target": [
+        0,
+        -12,
+        2
+      ]
+    }
+  },
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U025_Unit_Dual_Button/Structures/Unit_Dual_Button.stl",
+    "sourceSha256": "9c10606097cbd5e86ab7e83c8a84fbb502caf11cb1baf0cfbe18e27df039c2ad",
+    "tessellation": {
+      "step": "OpenCascade 7.8.1.1; absolute deflection0.05mm, angle0.2rad, native solids plus orphan shells/faces; units converted by STEP reader to millimetres",
+      "stl": "Original triangles"
+    },
+    "sourceLicense": "MIT; Copyright (c) 2021 M5Stack; see LICENSE-M5Stack.txt",
+    "photoRights": "Official product photographs copyright M5Stack / named manufacturer. No separate open photo license verified; retained for product reference, not relicensed under project MIT.",
+    "sources": [
+      {
+        "id": "official-shop",
+        "url": "https://shop.m5stack.com/products/mini-dual-button-unit",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/mini-dual-button-unit",
+        "fetchedAt": "2026-11-26T06:04:43Z",
+        "mediaType": "text/html",
+        "bytes": 689120,
+        "sha256": "6306fb716e7ea21871343bdabd1ac716ebcee968a96967022a873b508324386f",
+        "title": "M5Stack U025 official-shop",
+        "kind": "product-page"
+      },
+      {
+        "id": "dimensions",
+        "title": "dimensions",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/805/U025_Model_Size_page_01.png",
+        "archiveName": "dimensions.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/805/U025_Model_Size_page_01.png",
+        "fetchedAt": "2026-11-26T06:06:22Z",
+        "mediaType": "image/jpg",
+        "bytes": 446329,
+        "sha256": "a295a259de010b359cd24d93f27f3997a417ae331165a7a3435260daae86f494",
+        "kind": "dimension-drawing"
+      },
+      {
+        "id": "photo-6",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U025-package.webp?v=1769074945",
+        "archiveName": "photo-6.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U025-package.webp?v=1769074945",
+        "fetchedAt": "2026-11-26T06:04:42Z",
+        "mediaType": "image/jpeg",
+        "bytes": 48936,
+        "sha256": "96c1f64aa0421cf6a8dfc60b1bf3e176bd9d30c0375d6a6b6bb7709e08fce0c9",
+        "title": "M5Stack U025 photo-6",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-5",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_8d9b9cbc-c559-426b-b984-d56f8fdfeed2.jpg?v=1656925821",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_8d9b9cbc-c559-426b-b984-d56f8fdfeed2.jpg?v=1656925821",
+        "fetchedAt": "2026-11-26T06:04:42Z",
+        "mediaType": "image/jpeg",
+        "bytes": 25879,
+        "sha256": "e50a1612e34a057e09d7160466df6841464dfcf9686593da85f68f85a5e10685",
+        "title": "M5Stack U025 photo-5",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-2",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_e99c8cd7-0044-4d20-8e9f-a4cbffb0740f.jpg?v=1656925821",
+        "archiveName": "photo-2.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_e99c8cd7-0044-4d20-8e9f-a4cbffb0740f.jpg?v=1656925821",
+        "fetchedAt": "2026-11-26T06:04:41Z",
+        "mediaType": "image/jpeg",
+        "bytes": 65766,
+        "sha256": "5c565f8060582d63444e225d8d1dde1e549bc90b79ba5a6a125072c80da6cf08",
+        "title": "M5Stack U025 photo-2",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-4",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_ac8272c1-60df-46d2-8b16-e061406c05ff.jpg?v=1656925821",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_ac8272c1-60df-46d2-8b16-e061406c05ff.jpg?v=1656925821",
+        "fetchedAt": "2026-11-26T06:04:42Z",
+        "mediaType": "image/jpeg",
+        "bytes": 35005,
+        "sha256": "60fcabd004e1b68602f259ed948323e075142e8c1ca18ed085f8792438155952",
+        "title": "M5Stack U025 photo-4",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-1",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e1d38e95-18a6-4fa4-a1bf-a10f866f06f1.jpg?v=1592785370",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e1d38e95-18a6-4fa4-a1bf-a10f866f06f1.jpg?v=1592785370",
+        "fetchedAt": "2026-11-26T06:04:42Z",
+        "mediaType": "image/jpeg",
+        "bytes": 39097,
+        "sha256": "d3cee75ed360e6170275fdd3cc4c6fd825f29e087b28ee0b4fc92a52f3739203",
+        "title": "M5Stack U025 photo-1",
+        "kind": "product-photo"
+      },
+      {
+        "id": "schematic",
+        "title": "Unit Dual Button Schematics PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/578/Sch_UNIT_DualButton_v1.1.pdf",
+        "archiveName": "schematic.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/578/Sch_UNIT_DualButton_v1.1.pdf",
+        "fetchedAt": "2026-11-26T06:06:20Z",
+        "mediaType": "application/pdf",
+        "bytes": 66079,
+        "sha256": "864802a38bbec0c053bb9a1b6d7840c70b7d637196690b2de47fe0edd8c056b5",
+        "kind": "schematic"
+      },
+      {
+        "id": "cad-license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T06:04:45Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "title": "M5Stack U025 cad-license",
+        "kind": "license"
+      },
+      {
+        "id": "schematic-image",
+        "title": "Preview",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/578/Sch_UNIT_DualButton_v1.1_sch_01.png",
+        "archiveName": "schematic-image.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/578/Sch_UNIT_DualButton_v1.1_sch_01.png",
+        "fetchedAt": "2026-11-26T06:06:22Z",
+        "mediaType": "image/jpg",
+        "bytes": 246554,
+        "sha256": "4fe33f1fff95f6addb819b54c5d8bf3337eac264d675a4cee8dea291b317561e",
+        "kind": "schematic"
+      },
+      {
+        "id": "photo-3",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_61d3f865-b14d-443a-b584-a4ed0a850f43.jpg?v=1656925821",
+        "archiveName": "photo-3.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_61d3f865-b14d-443a-b584-a4ed0a850f43.jpg?v=1656925821",
+        "fetchedAt": "2026-11-26T06:04:42Z",
+        "mediaType": "image/jpeg",
+        "bytes": 19152,
+        "sha256": "170b0e88a7bed892b155f8ae8f1a2de98daf13eca9c274492e5045dad527d185",
+        "title": "M5Stack U025 photo-3",
+        "kind": "product-photo"
+      },
+      {
+        "id": "official-docs",
+        "url": "https://docs.m5stack.com/en/products/sku/U025",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Dual_Button",
+        "fetchedAt": "2026-11-26T06:04:49Z",
+        "mediaType": "text/html",
+        "bytes": 136706,
+        "sha256": "86db26a61a4a29f9218e3d13e76d62944e2264746cce81c83ff38e69c6d75ff7",
+        "title": "M5Stack U025 official-docs",
+        "kind": "product-page"
+      },
+      {
+        "id": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U025_Unit_Dual_Button/Structures/Unit_Dual_Button.stl",
+        "archiveName": "source.stl",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U025_Unit_Dual_Button/Structures/Unit_Dual_Button.stl",
+        "fetchedAt": "2026-11-26T06:04:45Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 431884,
+        "sha256": "9c10606097cbd5e86ab7e83c8a84fbb502caf11cb1baf0cfbe18e27df039c2ad",
+        "title": "M5Stack U025 manufacturer-cad",
+        "kind": "manufacturer-cad",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "StopWatch Port A 的红键 G10、蓝键 G11 数字稳态已接入真实 GPIO；支持直接连接或单层 U006，其他主机与 RC/抖动未验证，未实机验证。",
+    "厂家 STL 只覆盖壳体/结构件，剔除重复打印排版；没有取得板级 CAD，pcb-main 为 UNKNOWN 占位。",
+    "连接器、紧固件及补建器件的隐藏尺寸为照片/图纸约束近似；接口逐针三维方向未完成独立核验，因此不生成已连接线缆。",
+    "同视角数值照片叠图、透明材质/插接和公开工作台交互仍待浏览器验收；不宣称1:1制造精度。"
+  ],
+  "artifacts": {
+    "label.webp": "0b961bb83d8110b2ee82f475b7898a87ba7c760aae72fd45a2e42805b263b687",
+    "geometry.bin": "f86acaa4c25415f0c29139bf447ebc4e41fa6e06af753256eaf5f9e8412fcb29",
+    "reference-photo-3.jpg": "170b0e88a7bed892b155f8ae8f1a2de98daf13eca9c274492e5045dad527d185",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "reference-photo-5.jpg": "e50a1612e34a057e09d7160466df6841464dfcf9686593da85f68f85a5e10685",
+    "source.stl": "9c10606097cbd5e86ab7e83c8a84fbb502caf11cb1baf0cfbe18e27df039c2ad",
+    "reference-photo-4.jpg": "60fcabd004e1b68602f259ed948323e075142e8c1ca18ed085f8792438155952",
+    "dimensions-reference.png": "a295a259de010b359cd24d93f27f3997a417ae331165a7a3435260daae86f494",
+    "schematic-reference.pdf": "864802a38bbec0c053bb9a1b6d7840c70b7d637196690b2de47fe0edd8c056b5"
+  },
+  "supportingAssets": [
+    {
+      "sourceId": "dimensions",
+      "file": "dimensions-reference.png",
+      "sha256": "a295a259de010b359cd24d93f27f3997a417ae331165a7a3435260daae86f494"
+    },
+    {
+      "sourceId": "schematic",
+      "file": "schematic-reference.pdf",
+      "sha256": "864802a38bbec0c053bb9a1b6d7840c70b7d637196690b2de47fe0edd8c056b5"
+    }
+  ]
+}

@@ -1,0 +1,890 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-rollercan-lite-u188",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-rollercan-lite-u188",
+  "title": "M5Stack Unit RollerCAN Lite · U188-LITE",
+  "summary": "本模型仅含机身、电机及可见轴承口的有限预览；随附独立支架、法兰、安装板等机械资源未还原，不代表完整包装套件，亦不单列为新增SKU。 无滑环RollerCAN Lite，I²C0x64及同侧双XT30(2+2)CAN，5V/6–16V供电域分开；不继承旋转端Grove。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T16:14:39Z",
+  "hardwareRevision": "U188-LITE; exact populatedPCB/internal firmware version unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U188-LITE",
+    "roles": [
+      "host-dependent-electronic-accessory"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U188-LITE",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-specification",
+      "label": "官方规格原表",
+      "value": [
+        [
+          "MCU",
+          "STM32G431CBU6@Cortex-M4, 128KB-Flash, 32KB-SRAM, 170MHz"
+        ],
+        [
+          "Motor Type",
+          "D3504 200KV brushless motor@diameter: 41mm"
+        ],
+        [
+          "Driver Chip",
+          "DRV8311HRRWR"
+        ],
+        [
+          "Angle Sensor",
+          "TLI5012BE1000"
+        ],
+        [
+          "Communication Interfaces",
+          "2x CAN (XT30 interface) @XT30 (2+2) PW-M 1x I2C (0x64)"
+        ],
+        [
+          "Display",
+          "0.66-inch OLED display, resolution: 64 x 48, SPI communication"
+        ],
+        [
+          "RGB LEDs",
+          "2x WS2812-2020"
+        ],
+        [
+          "Motor Power",
+          "CAN (XT30 interface) power supply@6-16VGrove port DC 5V power supply"
+        ],
+        [
+          "Load",
+          "Load:50g Motor speed:2100rpm Current:DC 16V/225mALoad:200g Motor speed:1400rpm Current:DC 16V/601mALoad:500g (max load) Motor speed:560rpm Current:DC 16V/918mANo load: DC 16V/78mA"
+        ],
+        [
+          "Standby Current",
+          "Grove port DC 5V power supply@70mACAN (XT30 interface) power supply DC 16V@32mA"
+        ],
+        [
+          "Noise",
+          "48dB"
+        ],
+        [
+          "Output Torque",
+          "Grove port DC 5V power supply:0.021N.m/0.2kgf.cm@current 350mACAN (XT30 interface) power supply:0.065N.m/0.66kgf.cm@current 927mA"
+        ],
+        [
+          "Operating Temperature",
+          "0 ~ 40°C"
+        ],
+        [
+          "Product Size",
+          "40.0 x 40.0 x 40.0mm"
+        ],
+        [
+          "Product Weight",
+          "72.2g"
+        ],
+        [
+          "Package Size",
+          "105.0 x 76.0 x 54.0mm"
+        ],
+        [
+          "Gross Weight",
+          "154.0g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-pinmap",
+      "label": "官方逐口逻辑脚位",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.A",
+            "GND",
+            "5V",
+            "SDA",
+            "SCL"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "lite-identity",
+      "label": "无滑环版本",
+      "value": "精确U188-Lite不带滑环；上部旋转端没有被继承为Grove扩展口，不能把U188带滑环的旋转传输/持续旋转连线事实套用。STM32G431CBU6、DRV8311、D3504/200KV、OLED64×48、两颗WS2812是产品规格。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "power-domains",
+      "label": "CAN电源与Grove电源",
+      "value": "Grove为5V；XT30(2+2)侧为6–16V，不能把高压送入Grove/Qwiic。原理图PVIN经LGS5124转SYS_5V，经保险到VEXT_5V，GroveVEXT_5V经DSS34支路到PVIN；外部同时供电/电流回流能力未验证，不把接口外形当自动电源合并许可。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic-pdf-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "bus-domains",
+      "label": "双CAN与I²C",
+      "value": "Grove I²C0x64，R8/R9各5.1kΩ到MCU_VDD；单SIT1044QTK/3收发器接EXT_CANH/EXT_CANL。两只XT30(2+2)在同一侧上下叠放，不是两路隔离CAN控制器；连接器板逐针并联/终端电阻/接头镜像尚未取得独立证据，不能仅凭双口宣称菊链已模拟。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic-pdf-0",
+        "official-docs",
+        "side-photo"
+      ]
+    },
+    {
+      "id": "protocol-versions",
+      "label": "协议版本",
+      "value": "所附I²C手册V2/FW2024-10-11默认0x64；CAN手册为CAN2.0扩展29bit ID、默认1Mbps，另列500/125kbps与可配置CAN ID。协议版本和新V4内部仓库不能无版本核对地合并，未执行FOC/机械负载/显示/声光行为。",
+      "basis": "official",
+      "sourceIds": [
+        "protocol-0",
+        "protocol-1",
+        "internal-fw-tree"
+      ]
+    },
+    {
+      "id": "angle-chip-conflict",
+      "label": "角度芯片标号差异",
+      "value": "产品表写TLI5012BE1000；原理图U7写TLE5012BE1000，差异保留，不虚构硅片版号。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic-pdf-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "firmware-family-conflict",
+      "label": "出厂固件精确映射未知",
+      "value": "Lite官方页链接RollerCAN内部repo，但README标SKU U188/当前V3且描述可选滑环；固定tree含U188命名V3和V4 BIN/HEX。只保留远程链接、GitblobSHA1/字节；未下载镜像，不能认定精确Lite出厂版本或杜撰SHA256。",
+      "basis": "official",
+      "sourceIds": [
+        "internal-fw-readme",
+        "internal-fw-tree",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "geometry-scope",
+      "label": "CAD/照片重建范围",
+      "value": {
+        "native": "ExactSKU native enclosure components[0, 2, 5] only, no populatedPCB/supplier connector/sensor/motor CAD.",
+        "extent": "Exact nativebase40.0244x40x15.2mm plus independentlydrawnØ41motor/mount envelope40mm tall. Complete41x41x40mm, source40x40x40tableconflict retained. Included bracket/flange/motor-mountingplate are outside this body-only preview, not counted as separately modeled mechanical SKUs or a complete included kit; no slipring/topGrove onLite. NativecommonRz180 alignsrearAleft/PortAright andCANbottom/lightpipetop to exactphoto; doubleCANon-Y/Grove-X/debug+X. No independentper-shell rotation."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "side-photo",
+        "dimension-image",
+        "manufacturer-cad"
+      ],
+      "method": "Scale1 rigid native preservation where available, independent drawing and exact source-photo constrained components/UV. Full-source conflicts retained.",
+      "uncertainty": "No exact populatedPCB/supplier connector CAD. Small components/profile/hidden supports roughly±.6–1.5mm; 195mm antenna diameter±2mm; stated nominal independent lengths retained. Glass thin-layer stack±.5mm; hidden fit and optical transparency uncalibrated."
+    },
+    {
+      "id": "visible-front-bearing-seat-20261126",
+      "label": "可见前端金属环与支撑凹座",
+      "value": {
+        "sourceIds": [
+          "front-photo",
+          "oblique-photo",
+          "dimension-image-3"
+        ],
+        "officialShaftBoreMm": {
+          "nominal": 12.6,
+          "plus": 0.1,
+          "minus": 0
+        },
+        "photoMeasurement": {
+          "innerLipEllipseAxesPx": [
+            148.76539611816406,
+            150.68643188476562
+          ],
+          "outerHoughRadiusPx": 87.0,
+          "outerEllipseAxesPx": [
+            172.46006774902344,
+            175.06752014160156
+          ],
+          "odFromInnerScaleRangeMm": [
+            14.420653714194057,
+            14.827714047372124
+          ],
+          "chosenOuterDiameterMm": 15,
+          "outerDiameterUncertaintyMm": 0.5,
+          "method": "Exact source front image, fixedROI295,300,510,510/Canny50,130. Visually selected426/498point ellipse boundaries scaled by official12.6mm shaft bore give14.42..14.83mm cross-axis range (matched axes14.61/14.64). Rounded visible OD15±.5 handles perspective/edge identity; Hough is a supplementary87px boundary, not supplier CAD or camera calibration.",
+          "reproductionReceipt": "docs/platform/evidence/m5stack-unit-rollercan-lite-u188/bearing-correction/photo-measurement.json"
+        },
+        "seat": {
+          "bottomMm": 37.5,
+          "supportTopMm": 39.2,
+          "pocketTopMm": 40,
+          "pocketRadiusMm": 7.65,
+          "bearingBottomMm": 39.2,
+          "bearingTopMm": 39.85,
+          "radialClearanceMm": 0.15,
+          "topRecessMm": 0.15,
+          "scope": "Depths/clearance are chosen bounded display reconstruction, not actual fit tolerances; ring supported and separate, no solid overlap."
+        },
+        "unknown": [
+          "exact bearing type/OD/section/seal/ball geometry",
+          "deeper shaft wall and6mm radial-magnet aperture global pose",
+          "precise pocket/retaining method and rotating mechanics"
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "oblique-photo",
+        "dimension-image-3"
+      ],
+      "method": "Exact source front image, fixedROI295,300,510,510/Canny50,130. Visually selected426/498point ellipse boundaries scaled by official12.6mm shaft bore give14.42..14.83mm cross-axis range (matched axes14.61/14.64). Rounded visible OD15±.5 handles perspective/edge identity; Hough is a supplementary87px boundary, not supplier CAD or camera calibration.",
+      "uncertainty": "Only visible lip/support-pocket reconstruction.OD15±.5mm; depth.65±.3/pocket.8±.4mm and clearance .15 are explicit display estimates, not supplier tolerances or confirmed fit. Native case/other assemblies unchanged."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_e6c3201f-d048-434b-b123-7facdcd639a1.webp?v=1729214640",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_e6c3201f-d048-434b-b123-7facdcd639a1.webp?v=1729214640",
+      "sha256": "a89e97d4716a9fe98433ba3e947383977942465f7f9b98c2289ce47a67b9206f",
+      "bytes": 54570,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:26Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_137a2166-b07d-4183-8ab4-7cb6c09a0592.webp?v=1729214640",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_137a2166-b07d-4183-8ab4-7cb6c09a0592.webp?v=1729214640",
+      "sha256": "d2152f1758dcd3518b56f256590972cbd9edb6619c43a748b377b16dde46f73e",
+      "bytes": 51903,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:26Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0dccae7b-cf85-49a9-9851-fcbb78e74a2c.webp?v=1729214640",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0dccae7b-cf85-49a9-9851-fcbb78e74a2c.webp?v=1729214640",
+      "sha256": "ceb0f9517a3700f5ec5685f75eed6bc8170b7ab4355e8ebb93edbbb407afc6c5",
+      "bytes": 32243,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:22Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_b8c89817-d8c1-4518-ac03-aa25486c51b5.webp?v=1729214640",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_b8c89817-d8c1-4518-ac03-aa25486c51b5.webp?v=1729214640",
+      "sha256": "9f9a6649f8899e1fdedfcb17d2eeb7e10c863b5682edb407abdc46f329f5775d",
+      "bytes": 46707,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:22Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_fca511a7-b670-4248-9d7c-a338e5c13811.webp?v=1729214640",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_fca511a7-b670-4248-9d7c-a338e5c13811.webp?v=1729214640",
+      "sha256": "5789ba9f72b74febea3ecd4057b6f6f047afbeb75b2c0db83cef93649fea0a39",
+      "bytes": 31504,
+      "mediaType": "image/jpeg",
+      "id": "debug-photo",
+      "title": "M5Stack official debug-photo",
+      "archiveName": "reference-debug-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:26Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U188-Lite_Unit_RollerCAN-Lite/Structures/Unit_RollerCAN-Lite.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U188-Lite_Unit_RollerCAN-Lite/Structures/Unit_RollerCAN-Lite.stl",
+      "sha256": "fcbfaa9800feed24908a74c915d4f3b8669ae00430231f7aace27be10f587185",
+      "bytes": 873084,
+      "mediaType": "application/octet-stream",
+      "id": "manufacturer-cad",
+      "title": "M5Stack official manufacturer-cad",
+      "archiveName": "source.stl",
+      "fetchedAt": "2026-11-26T10:48:32Z",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "repository": "m5stack/M5_Hardware"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "M5Stack official cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-26T10:48:32Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/3.webp",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/3.webp",
+      "status": "fetched",
+      "sha256": "9645b5f6d73c77647aceb0c9cc3d717c6e0845ca73b025e8a06ceafda8859505",
+      "bytes": 27392,
+      "mediaType": "image/webp",
+      "id": "learn-reference-0",
+      "title": "M5Stack official learn-reference-0",
+      "archiveName": "learn-reference-0.webp",
+      "fetchedAt": "2026-11-26T10:49:20Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/sch_Unit-RollerCAN_V1.0.pdf",
+      "kind": "protocol",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/sch_Unit-RollerCAN_V1.0.pdf",
+      "status": "fetched",
+      "sha256": "d9656db1a9073a87c1fb7d6555bd42aa372b656fd9c8568356c508e9d116383f",
+      "bytes": 411505,
+      "mediaType": "application/pdf",
+      "id": "schematic-pdf-0",
+      "title": "M5Stack official schematic-pdf-0",
+      "archiveName": "schematic-pdf-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:22Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/778/sch_Unit-RollerCAN_V1.0_page_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/778/sch_Unit-RollerCAN_V1.0_page_01.png",
+      "status": "fetched",
+      "sha256": "930210237083c8f1754136113800c39b332c601db47644194b4ae6b8c4d5817c",
+      "bytes": 1624905,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-0",
+      "title": "M5Stack official schematic-image-0",
+      "archiveName": "schematic-image-0.png",
+      "fetchedAt": "2026-11-26T10:49:22Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/778/sch_Unit-RollerCAN_V1.0_page_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/778/sch_Unit-RollerCAN_V1.0_page_01.png",
+      "status": "fetched",
+      "sha256": "930210237083c8f1754136113800c39b332c601db47644194b4ae6b8c4d5817c",
+      "bytes": 1624905,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-1",
+      "title": "M5Stack official schematic-image-1",
+      "archiveName": "schematic-image-1.png",
+      "fetchedAt": "2026-11-26T10:49:23Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "status": "fetched",
+      "sha256": "443997d6d9d6a1d303edfb7892531c9c838962f692c3085604b63a9115d34873",
+      "bytes": 736022,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimension-image-0.jpg",
+      "fetchedAt": "2026-11-26T10:49:24Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "status": "fetched",
+      "sha256": "b9410bc2bcbb79cf438222af9b2138fb11db22e055ac36b25be42585793095a9",
+      "bytes": 445188,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image-1",
+      "title": "M5Stack official dimension-image-1",
+      "archiveName": "dimension-image-1.jpg",
+      "fetchedAt": "2026-11-26T10:49:24Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "status": "fetched",
+      "sha256": "7c3cabf5f5de0fd772d98d51b86b09f51022ee27d2350fd31a6a1eb26cd794e7",
+      "bytes": 560587,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image-2",
+      "title": "M5Stack official dimension-image-2",
+      "archiveName": "dimension-image-2.jpg",
+      "fetchedAt": "2026-11-26T10:49:24Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/modelsize_01.png",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/modelsize_01.png",
+      "status": "fetched",
+      "sha256": "e3f8ee409fc06d487e4ae316b9270aeb7252c9c15a32a3a341f1d9552c5a22d6",
+      "bytes": 592740,
+      "mediaType": "image/jpg",
+      "id": "dimension-image-3",
+      "title": "M5Stack official dimension-image-3",
+      "archiveName": "dimension-image-3.png",
+      "fetchedAt": "2026-11-26T10:49:26Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "status": "fetched",
+      "sha256": "443997d6d9d6a1d303edfb7892531c9c838962f692c3085604b63a9115d34873",
+      "bytes": 736022,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image-4",
+      "title": "M5Stack official dimension-image-4",
+      "archiveName": "dimension-image-4.jpg",
+      "fetchedAt": "2026-11-26T10:49:24Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "status": "fetched",
+      "sha256": "b9410bc2bcbb79cf438222af9b2138fb11db22e055ac36b25be42585793095a9",
+      "bytes": 445188,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image-5",
+      "title": "M5Stack official dimension-image-5",
+      "archiveName": "dimension-image-5.jpg",
+      "fetchedAt": "2026-11-26T10:49:24Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "status": "fetched",
+      "sha256": "7c3cabf5f5de0fd772d98d51b86b09f51022ee27d2350fd31a6a1eb26cd794e7",
+      "bytes": 560587,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image-6",
+      "title": "M5Stack official dimension-image-6",
+      "archiveName": "dimension-image-6.jpg",
+      "fetchedAt": "2026-11-26T10:49:29Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/modelsize_01.png",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/modelsize_01.png",
+      "status": "fetched",
+      "sha256": "e3f8ee409fc06d487e4ae316b9270aeb7252c9c15a32a3a341f1d9552c5a22d6",
+      "bytes": 592740,
+      "mediaType": "image/jpg",
+      "id": "dimension-image-7",
+      "title": "M5Stack official dimension-image-7",
+      "archiveName": "dimension-image-7.png",
+      "fetchedAt": "2026-11-26T10:49:26Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/TLI5012BE1000.pdf",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/TLI5012BE1000.pdf",
+      "status": "fetched",
+      "sha256": "93e1de23e1ee28520309f0f4ecb7db905291ca43956485b1dfaf2936a0a95983",
+      "bytes": 2149228,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-0",
+      "title": "M5Stack official chip-datasheet-0",
+      "archiveName": "chip-datasheet-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:29Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/DRV8311HRRWR.pdf",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/DRV8311HRRWR.pdf",
+      "status": "fetched",
+      "sha256": "87546156972f3a55380cb8a3212f3ee02a2a054b0cb176f396a18cef6681c9df",
+      "bytes": 3034394,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-1",
+      "title": "M5Stack official chip-datasheet-1",
+      "archiveName": "chip-datasheet-1.pdf",
+      "fetchedAt": "2026-11-26T10:49:30Z"
+    },
+    {
+      "kind": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-RollerCAN-Internal-FW/git/trees/cd34044dabc9ceaec9eb75fd085617a819006c8e?recursive=1",
+      "status": "fetched",
+      "sha256": "9f9652fe90475050d458079ab39ce468e44712a90f56ec3891e814d27fb14089",
+      "bytes": 803635,
+      "mediaType": "application/json",
+      "notes": "GitHub connector tree JSON retained UTF8 plus newline; SHA256 describes archived response. Commit/tree resolved with commits API; binaries linked only.",
+      "id": "internal-fw-tree",
+      "title": "M5Stack official internal-fw-tree",
+      "archiveName": "internal-fw-tree.json",
+      "fetchedAt": "2026-11-26T10:52:18Z",
+      "revision": {
+        "commit": "5410e37b6910eb3a80c7446bdfbdd3ce93893389",
+        "repository": "m5stack/M5Unit-RollerCAN-Internal-FW"
+      }
+    },
+    {
+      "kind": "internal-firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-RollerCAN-Internal-FW/5410e37b6910eb3a80c7446bdfbdd3ce93893389/README.md",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-RollerCAN-Internal-FW/5410e37b6910eb3a80c7446bdfbdd3ce93893389/README.md",
+      "sha256": "5bf0204692bca6058d4ef9f0f37a9248d5fceddb87030f49f1c4dd5bcb084a26",
+      "bytes": 4219,
+      "mediaType": "text/plain",
+      "id": "internal-fw-readme",
+      "title": "M5Stack official internal-fw-readme",
+      "archiveName": "internal-fw-README.md",
+      "fetchedAt": "2026-11-26T10:52:22Z",
+      "revision": {
+        "commit": "5410e37b6910eb3a80c7446bdfbdd3ce93893389",
+        "repository": "m5stack/M5Unit-RollerCAN-Internal-FW"
+      }
+    },
+    {
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-RollerCAN-Internal-FW/5410e37b6910eb3a80c7446bdfbdd3ce93893389/LICENSE",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-RollerCAN-Internal-FW/5410e37b6910eb3a80c7446bdfbdd3ce93893389/LICENSE",
+      "sha256": "0e123df9eb854601170fe17c0f4e3cbc96d70a625f27ad0a4f7c2b02eefd1149",
+      "bytes": 1082,
+      "mediaType": "text/plain",
+      "id": "internal-fw-license",
+      "title": "M5Stack official internal-fw-license",
+      "archiveName": "internal-fw-LICENSE.txt",
+      "fetchedAt": "2026-11-26T10:52:26Z",
+      "revision": {
+        "commit": "5410e37b6910eb3a80c7446bdfbdd3ce93893389",
+        "repository": "m5stack/M5Unit-RollerCAN-Internal-FW"
+      }
+    },
+    {
+      "kind": "protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/ROLLERCAN_I2C%E5%8D%8F%E8%AE%AE_V2_20241011.pdf",
+      "notes": "Unit RollerCAN-I2C Protocol PDF",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/ROLLERCAN_I2C%E5%8D%8F%E8%AE%AE_V2_20241011.pdf",
+      "sha256": "9994b681ef52f03a616c52709f1ceea0397101a664223066d5d4a1ff1b49a357",
+      "bytes": 62903,
+      "mediaType": "application/pdf",
+      "id": "protocol-0",
+      "title": "M5Stack official protocol-0",
+      "archiveName": "protocol-0.pdf",
+      "fetchedAt": "2026-11-26T10:52:26Z"
+    },
+    {
+      "kind": "protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/UnitBLDC_CAN_%E5%8D%8F%E8%AE%AE_V1_20241011-EN.pdf",
+      "notes": "Unit RollerCAN-CAN Protocol PDF",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/UnitBLDC_CAN_%E5%8D%8F%E8%AE%AE_V1_20241011-EN.pdf",
+      "sha256": "34c99ba82bc5d8d6888d6de7bec1baf6f12a8d69e0a4a9c69ca7a5a7801784d1",
+      "bytes": 78972,
+      "mediaType": "application/pdf",
+      "id": "protocol-1",
+      "title": "M5Stack official protocol-1",
+      "archiveName": "protocol-1.pdf",
+      "fetchedAt": "2026-11-26T10:52:27Z"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U188-Lite",
+      "kind": "product-documentation",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RollerCAN-Lite",
+      "sha256": "996133e58d9246a024c298860c64072327d50bfd00884324005f8c046b641d41",
+      "bytes": 147722,
+      "mediaType": "text/html",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T10:48:36Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_e6c3201f-d048-434b-b123-7facdcd639a1.webp?v=1729214640",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_137a2166-b07d-4183-8ab4-7cb6c09a0592.webp?v=1729214640",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0dccae7b-cf85-49a9-9851-fcbb78e74a2c.webp?v=1729214640",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_b8c89817-d8c1-4518-ac03-aa25486c51b5.webp?v=1729214640",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "debug-photo",
+      "sourceId": "debug-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_fca511a7-b670-4248-9d7c-a338e5c13811.webp?v=1729214640",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/reference-debug-photo.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U188-Lite_Unit_RollerCAN-Lite/Structures/Unit_RollerCAN-Lite.stl",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "learn-reference-0",
+      "sourceId": "learn-reference-0",
+      "role": "wiring-diagram",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/3.webp",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/learn-reference-0.webp"
+    },
+    {
+      "id": "schematic-pdf-0",
+      "sourceId": "schematic-pdf-0",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/sch_Unit-RollerCAN_V1.0.pdf",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/schematic-pdf-0.pdf"
+    },
+    {
+      "id": "schematic-image-0",
+      "sourceId": "schematic-image-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/778/sch_Unit-RollerCAN_V1.0_page_01.png",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/schematic-image-0.png"
+    },
+    {
+      "id": "schematic-image-1",
+      "sourceId": "schematic-image-1",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/778/sch_Unit-RollerCAN_V1.0_page_01.png",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/schematic-image-1.png"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "wiring-diagram",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/dimension-image-0.jpg"
+    },
+    {
+      "id": "dimension-image-1",
+      "sourceId": "dimension-image-1",
+      "role": "wiring-diagram",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/dimension-image-1.jpg"
+    },
+    {
+      "id": "dimension-image-2",
+      "sourceId": "dimension-image-2",
+      "role": "wiring-diagram",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/dimension-image-2.jpg"
+    },
+    {
+      "id": "dimension-image-3",
+      "sourceId": "dimension-image-3",
+      "role": "wiring-diagram",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/modelsize_01.png",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/dimension-image-3.png"
+    },
+    {
+      "id": "dimension-image-4",
+      "sourceId": "dimension-image-4",
+      "role": "wiring-diagram",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/dimension-image-4.jpg"
+    },
+    {
+      "id": "dimension-image-5",
+      "sourceId": "dimension-image-5",
+      "role": "wiring-diagram",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/dimension-image-5.jpg"
+    },
+    {
+      "id": "dimension-image-6",
+      "sourceId": "dimension-image-6",
+      "role": "wiring-diagram",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/dimension-image-6.jpg"
+    },
+    {
+      "id": "dimension-image-7",
+      "sourceId": "dimension-image-7",
+      "role": "wiring-diagram",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/modelsize_01.png",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/dimension-image-7.png"
+    },
+    {
+      "id": "chip-datasheet-0",
+      "sourceId": "chip-datasheet-0",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/TLI5012BE1000.pdf",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/chip-datasheet-0.pdf"
+    },
+    {
+      "id": "chip-datasheet-1",
+      "sourceId": "chip-datasheet-1",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/DRV8311HRRWR.pdf",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/chip-datasheet-1.pdf"
+    },
+    {
+      "id": "internal-fw-tree",
+      "sourceId": "internal-fw-tree",
+      "role": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-RollerCAN-Internal-FW/git/trees/cd34044dabc9ceaec9eb75fd085617a819006c8e?recursive=1",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/internal-fw-tree.json"
+    },
+    {
+      "id": "internal-fw-readme",
+      "sourceId": "internal-fw-readme",
+      "role": "internal-firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-RollerCAN-Internal-FW/5410e37b6910eb3a80c7446bdfbdd3ce93893389/README.md",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/internal-fw-README.md"
+    },
+    {
+      "id": "internal-fw-license",
+      "sourceId": "internal-fw-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-RollerCAN-Internal-FW/5410e37b6910eb3a80c7446bdfbdd3ce93893389/LICENSE",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/internal-fw-LICENSE.txt"
+    },
+    {
+      "id": "protocol-0",
+      "sourceId": "protocol-0",
+      "role": "protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/ROLLERCAN_I2C%E5%8D%8F%E8%AE%AE_V2_20241011.pdf",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/protocol-0.pdf"
+    },
+    {
+      "id": "protocol-1",
+      "sourceId": "protocol-1",
+      "role": "protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-RollerCAN%20Lite/UnitBLDC_CAN_%E5%8D%8F%E8%AE%AE_V1_20241011-EN.pdf",
+      "localUrl": "./assets/m5stack-unit-rollercan-lite-u188/protocol-1.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "隐藏元件与板层",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supported reverse UNKNOWN on neutral board; exact populatedPCB layout/supplier connector mating not established."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口pin1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Logical source pinmap distinct from physical mirror/orientation; disabled wire anchors."
+    },
+    {
+      "id": "execution",
+      "label": "真实客体与电气行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No runtime electrical/optical/display/RF/motor implementation or hardware validation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "浏览器GPU与同视角1:1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CPU/actualThree review only, no optical/mating manufacturingclaim."
+    },
+    {
+      "id": "bearing-internal-section-and-deep-magnet-pose",
+      "label": "轴承精确截面/型号及深部磁环位置",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "front-photo",
+        "oblique-photo",
+        "dimension-image-3"
+      ],
+      "notes": "Motor drawing identifies12.6mm shaft hole and6mm radial magnet center hole, but hidden bearing partnumber/section/balls/seals and global magnet Z location are not resolved. No internal component is invented to fill the front bore."
+    }
+  ],
+  "collectionNotes": [
+    "本模型仅含机身、电机及可见轴承口的有限预览；随附独立支架、法兰、安装板等机械资源未还原，不代表完整包装套件，亦不单列为新增SKU。",
+    "仅外观和有来源的知识，未实现电气/总线/红外/屏幕/射频/电机/音频输出；无伪输入或动画，所有接口锚点禁连。",
+    "精确SKU原厂CAD保持原三角形、共同刚体变换和scale1；照片重建/内部UNKNOWN与真实器件CAD区分。",
+    "印刷照片仅用于独立裁切的静态印字/贴纸；宣传屏幕内容不烘焙成输出。原色/金色/紫透仅改外壳。",
+    "CPU/实际Three检查不等于浏览器GPU、同视角1:1精度、客体行为或实机验证。"
+  ]
+}

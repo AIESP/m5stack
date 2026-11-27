@@ -1,0 +1,641 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-ain420ma-u162",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-ain420ma-u162",
+  "title": "M5Stack Unit AIN4-20mA · U162",
+  "summary": "STM32G030单路4–20mA采集Unit，I²C0x55；隔离侧24V/IN与Grove5V及跳帽配置分开记录。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T10:38:34Z",
+  "hardwareRevision": "U162; exact PCB subrevision/internal version unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U162",
+    "roles": [
+      "host-dependent-electronic-accessory"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U162",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-specification",
+      "label": "官方规格原表",
+      "value": [
+        [
+          "MCU",
+          "STM32G030F6P6"
+        ],
+        [
+          "Signal Isolation Chip",
+          "HCNR200"
+        ],
+        [
+          "Op-Amp Chip",
+          "SGM321YC5/TR"
+        ],
+        [
+          "Communication Interface",
+          "I2C @0x55"
+        ],
+        [
+          "IN+ and IN- Input Impedance Typical Value",
+          "200Ω"
+        ],
+        [
+          "Operating Temperature",
+          "0 ~ 40°C"
+        ],
+        [
+          "Product Size",
+          "56.0 x 24.0 x 11.3mm"
+        ],
+        [
+          "Product Weight",
+          "8.8g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 12.3mm"
+        ],
+        [
+          "Gross Weight",
+          "17.1g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-pinmap",
+      "label": "官方逐线定义",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.A",
+            "GND",
+            "5V",
+            "SDA",
+            "SCL"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "power-and-isolation",
+      "label": "主机/隔离侧分域",
+      "value": "HX6306P332MR5Vto3.3V, SDA/SCL4.7kΩ pullups3.3V. P1pins1=24V,2=GND_ISO,3=IN+,4=IN-. HCNR200analogisolationpath separatefromhostGrove5V/GND; no moduleisolationrating or arbitrarygroundbonding inferred.",
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "jumper-mode",
+      "label": "跳帽术语与真实网络",
+      "value": {
+        "passiveSensorWithExternal24V": {
+          "schematicTerm": "Active Input",
+          "bridges": [
+            "P2.1-P2.2",
+            "P2.3-P2.4",
+            "P3.1-P3.2"
+          ],
+          "path": "24V→IN+→sensor→IN-→M1+→measurement→M1-→GND_ISO"
+        },
+        "selfPoweredActiveSensor": {
+          "schematicTerm": "Passive Input",
+          "bridges": [
+            "P2.2-P3.1",
+            "P2.3-P3.2"
+          ],
+          "path": "IN+→M1+→measurement→M1-→IN-"
+        },
+        "note": "Inputactive/passive and sensoractive/passive describe different perspectives; not a silentjumperreversal. 3Dcap-to-logicalpin mapping/currentdefault unresolved."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "official-docs",
+        "jumper-reference-0",
+        "jumper-reference-1"
+      ]
+    },
+    {
+      "id": "bus-and-firmware-scope",
+      "label": "地址与内部固件范围",
+      "value": "ExactUnitdocs:I2C0x55. No addresschangeprotocolverified or EXTIO2modeborrowed. OfficiallinkleadsM5Module-4-20mA-Internal-FW pinned e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c; sourcefound buttreehasnoBIN/HEXandREADMEonlyMODULE4_20MA, soexactready-to-flashU162image/hardwaremapping unresolved.",
+      "basis": "official",
+      "sourceIds": [
+        "internal-fw-tree",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "geometry-scope",
+      "label": "CAD/照片重建范围",
+      "value": {
+        "native": "ExactSKU-directory native enclosure only; original selectedcomponents[0, 3]. No populatedPCB/supplier terminal/sensor CAD; additional visible parts are independently photo/drawing constrained.",
+        "extent": "Native case24x56x8mm plus separately constrained visible parts; full official nominal[24, 56, 11.3]mm, no whole-file scaling. Default orange interface is unplugged mountedheader from side reference; included detachable4Pmate is an unmodeled connectionresource. No full mating/wholekit fit claim."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad",
+        "front-photo",
+        "official-docs"
+      ],
+      "method": "Exact native assembled components and rigid transforms; source drawing/case scales bound proxy/UV geometry. No whole-file scale-to-bounds.",
+      "uncertainty": "Source-case dimensions retained; no-supplier connector/cell/component geometry roughly±0.8–1.5mm. Proxy dimensions bounded by source drawing/nativecase/photos; hidden connector fit unresolved. Internal layerstack/hiddenfit unknown."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "出厂/UIFlow/小智调查",
+      "value": "OfficialU162documentlinks familyinternalSTM32repository namedModule4-20mA; sourcecodefound butexactready-to-flashU162image/hardwarerevisionmapping unresolved.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "internal-fw-tree"
+      ]
+    },
+    {
+      "id": "included-terminal-resource",
+      "label": "随附功能端子",
+      "value": {
+        "includedQuantity": 1,
+        "connectorFamily": "HT3.96-4P"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_99d367ae-ff51-4c35-ad97-f2db4011fcc3.webp?v=1685071837",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_99d367ae-ff51-4c35-ad97-f2db4011fcc3.webp?v=1685071837",
+      "status": "fetched",
+      "sha256": "dc173d20b7609c11b3ba997b58b129d4b60894fcc967aaf5ab9f8f90374cb757",
+      "bytes": 43273,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T09:58:52Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_33e70c78-d568-4b0b-bb30-8e1f7699902f.webp?v=1685071837",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_33e70c78-d568-4b0b-bb30-8e1f7699902f.webp?v=1685071837",
+      "status": "fetched",
+      "sha256": "37817c69bdd7efab4208603b5b7e0adda6b8dc01696e89750435acc25ef4a6ab",
+      "bytes": 29972,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T09:58:52Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_8b92c2b1-1f55-4b7f-988e-c7781445b94a.webp?v=1685071836",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_8b92c2b1-1f55-4b7f-988e-c7781445b94a.webp?v=1685071836",
+      "status": "fetched",
+      "sha256": "fbe7741a8f33ed46181ad827343a91c5125340fb8964bdf497443290ac6ad1d8",
+      "bytes": 32719,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T09:58:52Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_2db34c5b-36db-42d9-9a1e-6a5b415569e4.webp?v=1685071836",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_2db34c5b-36db-42d9-9a1e-6a5b415569e4.webp?v=1685071836",
+      "status": "fetched",
+      "sha256": "860d4d2a9cf1ad769083422b4a21960288300d2e257fed729d615e3753c239d6",
+      "bytes": 49442,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T09:58:47Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U162_Unit_AIN4-20mA/Structures/Unit_AIN4-20mA.stl",
+      "kind": "manufacturer-cad",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U162_Unit_AIN4-20mA/Structures/Unit_AIN4-20mA.stl",
+      "status": "fetched",
+      "sha256": "721a4b63f046277f5474a570411293e83c01cd1fb0b41324b04dce5faec902ae",
+      "bytes": 568884,
+      "mediaType": "application/octet-stream",
+      "id": "manufacturer-cad",
+      "title": "M5Stack official manufacturer-cad",
+      "archiveName": "source.stl",
+      "fetchedAt": "2026-11-26T09:58:54Z",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "repository": "m5stack/M5_Hardware"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "M5Stack official cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-26T09:58:54Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01.pdf",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01.pdf",
+      "status": "fetched",
+      "sha256": "7a3bdca9887caf0450ffbc80fa37a6630b9609065f041f1647066092d73b152e",
+      "bytes": 93439,
+      "mediaType": "application/pdf",
+      "id": "schematic",
+      "title": "M5Stack official schematic",
+      "archiveName": "schematic.pdf",
+      "fetchedAt": "2026-11-26T09:58:56Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/AIN4-20mA%20Unit/%E5%B0%BA%E5%AF%B8%E5%9B%BE.png",
+      "kind": "dimension-drawing",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/AIN4-20mA%20Unit/%E5%B0%BA%E5%AF%B8%E5%9B%BE.png",
+      "status": "fetched",
+      "sha256": "aef65710d24e865c916ae7abfcc11c36c4d8178e6bdac043a1e46fc6098ef592",
+      "bytes": 55582,
+      "mediaType": "image/png",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimensions-0.jpg",
+      "fetchedAt": "2026-11-26T09:58:57Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/743/unit_ain4_20ma_passive_sensor_connect_01.png",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/743/unit_ain4_20ma_passive_sensor_connect_01.png",
+      "status": "fetched",
+      "sha256": "1a987e44f1cf3a036e0b75dd45891e991053edb7108ff638cf112185fd4f2d21",
+      "bytes": 523489,
+      "mediaType": "image/jpg",
+      "id": "jumper-reference-0",
+      "title": "M5Stack official jumper-reference-0",
+      "archiveName": "jumper-reference-0.png",
+      "fetchedAt": "2026-11-26T10:00:43Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/743/unit_ain4_20ma_active_sensor_connect_01.png",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/743/unit_ain4_20ma_active_sensor_connect_01.png",
+      "status": "fetched",
+      "sha256": "23e6384b9a6bd275b1bdbaf542ed4a1afd2609992a23b4464686dcab8236f0a9",
+      "bytes": 507944,
+      "mediaType": "image/jpg",
+      "id": "jumper-reference-1",
+      "title": "M5Stack official jumper-reference-1",
+      "archiveName": "jumper-reference-1.png",
+      "fetchedAt": "2026-11-26T10:00:43Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01_sch_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01_sch_01.png",
+      "status": "fetched",
+      "sha256": "d18acd6ea19824fe4946091ca9b1c9fdd510bd8d6f072449df151a003296172d",
+      "bytes": 616970,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-0",
+      "title": "M5Stack official schematic-image-0",
+      "archiveName": "schematic-image-0.png",
+      "fetchedAt": "2026-11-26T10:00:44Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01_sch_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01_sch_01.png",
+      "status": "fetched",
+      "sha256": "d18acd6ea19824fe4946091ca9b1c9fdd510bd8d6f072449df151a003296172d",
+      "bytes": 616970,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-1",
+      "title": "M5Stack official schematic-image-1",
+      "archiveName": "schematic-image-1.png",
+      "fetchedAt": "2026-11-26T10:00:47Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/STM32G030F6%20datasheet.PDF",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/STM32G030F6%20datasheet.PDF",
+      "status": "fetched",
+      "sha256": "bd4d70f72b2e82c5965a2b92ef3b9c96ad48c0ecdf195cf900d14cd47bff09f5",
+      "bytes": 1495458,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-0",
+      "title": "M5Stack official chip-datasheet-0",
+      "archiveName": "chip-datasheet-0.pdf",
+      "fetchedAt": "2026-11-26T10:00:52Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/HCNR200%20datasheet.PDF",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/HCNR200%20datasheet.PDF",
+      "status": "fetched",
+      "sha256": "10d611536bf8aee5f5c9603ccee576a33708dbc9cb726ffdd9212b8f5c624627",
+      "bytes": 409600,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-1",
+      "title": "M5Stack official chip-datasheet-1",
+      "archiveName": "chip-datasheet-1.pdf",
+      "fetchedAt": "2026-11-26T10:00:52Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/SGM321YC5%20datasheet.PDF",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/SGM321YC5%20datasheet.PDF",
+      "status": "fetched",
+      "sha256": "bb0c20800ca9d05b814e83c65baad82f3dd06884b96cdcca6b9c04f522d89d31",
+      "bytes": 570516,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-2",
+      "title": "M5Stack official chip-datasheet-2",
+      "archiveName": "chip-datasheet-2.pdf",
+      "fetchedAt": "2026-11-26T10:00:51Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-4-20mA-Internal-FW/e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c/README.md",
+      "kind": "internal-firmware-source",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-4-20mA-Internal-FW/e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c/README.md",
+      "status": "fetched",
+      "sha256": "a19aa888cb58e8089c6d9cd6a5fcf72a00d576a6b380e150fef0b7de9348c804",
+      "bytes": 16,
+      "mediaType": "text/plain",
+      "id": "internal-fw-readme",
+      "title": "M5Stack official internal-fw-readme",
+      "archiveName": "internal-fw-README.md",
+      "fetchedAt": "2026-11-26T10:00:55Z",
+      "revision": {
+        "commit": "e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c",
+        "repository": "m5stack/M5Module-4-20mA-Internal-FW"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-4-20mA-Internal-FW/e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c/LICENSE",
+      "kind": "license",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-4-20mA-Internal-FW/e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c/LICENSE",
+      "status": "fetched",
+      "sha256": "933b145df9ba4be240ab6c43d39588b2d8cc808f51f0235d240a5c06038cd0ac",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "internal-fw-license",
+      "title": "M5Stack official internal-fw-license",
+      "archiveName": "internal-fw-LICENSE.txt",
+      "fetchedAt": "2026-11-26T10:00:55Z",
+      "revision": {
+        "commit": "e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c",
+        "repository": "m5stack/M5Module-4-20mA-Internal-FW"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5Module-4-20mA-Internal-FW/git/trees/575489b93cc195a8363a85a91e292617f956b3a7?recursive=1",
+      "kind": "official-repository-tree",
+      "status": "fetched",
+      "mediaType": "application/json",
+      "bytes": 892579,
+      "sha256": "a68ebb59943240d5efa481b2bbbfcc31e8ef896d41ded79ce883409de84d0263",
+      "notes": "GitHub connector JSON payload retained UTF8 plus final newline; hash describes archived response. Commit resolved independently via commits endpoint; no firmwarebinary mirrored.",
+      "id": "internal-fw-tree",
+      "title": "M5Stack official internal-fw-tree",
+      "archiveName": "internal-fw-tree.json",
+      "fetchedAt": "2026-11-26T10:00:36Z",
+      "revision": {
+        "commit": "e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c",
+        "repository": "m5stack/M5Module-4-20mA-Internal-FW"
+      }
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U162",
+      "kind": "product-documentation",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_AIN4-20mA",
+      "status": "fetched",
+      "sha256": "8d0822ce4a44e0e0c6e8cbc92ad86e4410a5e187f412584b8c58ede4a31b8ce2",
+      "bytes": 139969,
+      "mediaType": "text/html",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T09:59:01Z",
+      "notes": "Original HTTP archive is research-local; URL/UTC/SHA/bytes identify unchanged acquired bytes, not a public runtime/model artifact."
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_99d367ae-ff51-4c35-ad97-f2db4011fcc3.webp?v=1685071837",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_33e70c78-d568-4b0b-bb30-8e1f7699902f.webp?v=1685071837",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_8b92c2b1-1f55-4b7f-988e-c7781445b94a.webp?v=1685071836",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_2db34c5b-36db-42d9-9a1e-6a5b415569e4.webp?v=1685071836",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U162_Unit_AIN4-20mA/Structures/Unit_AIN4-20mA.stl",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01.pdf",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/schematic.pdf"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/AIN4-20mA%20Unit/%E5%B0%BA%E5%AF%B8%E5%9B%BE.png",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/dimensions-0.jpg"
+    },
+    {
+      "id": "jumper-reference-0",
+      "sourceId": "jumper-reference-0",
+      "role": "wiring-diagram",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/743/unit_ain4_20ma_passive_sensor_connect_01.png",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/jumper-reference-0.png"
+    },
+    {
+      "id": "jumper-reference-1",
+      "sourceId": "jumper-reference-1",
+      "role": "wiring-diagram",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/743/unit_ain4_20ma_active_sensor_connect_01.png",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/jumper-reference-1.png"
+    },
+    {
+      "id": "schematic-image-0",
+      "sourceId": "schematic-image-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/schematic-image-0.png"
+    },
+    {
+      "id": "schematic-image-1",
+      "sourceId": "schematic-image-1",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/617/SCH_UNIT_AIN4-20mA_V1.01_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/schematic-image-1.png"
+    },
+    {
+      "id": "chip-datasheet-0",
+      "sourceId": "chip-datasheet-0",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/STM32G030F6%20datasheet.PDF",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/chip-datasheet-0.pdf"
+    },
+    {
+      "id": "chip-datasheet-1",
+      "sourceId": "chip-datasheet-1",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/HCNR200%20datasheet.PDF",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/chip-datasheet-1.pdf"
+    },
+    {
+      "id": "chip-datasheet-2",
+      "sourceId": "chip-datasheet-2",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/U162%20AIN4-20mA%20Unit/SGM321YC5%20datasheet.PDF",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/chip-datasheet-2.pdf"
+    },
+    {
+      "id": "internal-fw-readme",
+      "sourceId": "internal-fw-readme",
+      "role": "internal-firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-4-20mA-Internal-FW/e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c/README.md",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/internal-fw-README.md"
+    },
+    {
+      "id": "internal-fw-license",
+      "sourceId": "internal-fw-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-4-20mA-Internal-FW/e8d381ed15413f2ae1585b3f7c1cadcd9c9f4c1c/LICENSE",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/internal-fw-LICENSE.txt"
+    },
+    {
+      "id": "internal-fw-tree",
+      "sourceId": "internal-fw-tree",
+      "role": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4-20mA-Internal-FW/git/trees/575489b93cc195a8363a85a91e292617f956b3a7?recursive=1",
+      "localUrl": "./assets/m5stack-unit-ain420ma-u162/internal-fw-tree.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "板层/隐藏元件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Exact populated PCB/cell-protection layout not established; neutral supported UNKNOWN where applicable."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口pin1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Source logicalpinmaps distinct from3Dmirror/orientation; allanchorsfalse."
+    },
+    {
+      "id": "execution",
+      "label": "客体/电气/实机行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No runtime transport or real hardware validation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "浏览器GPU与同视角1:1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree/CPUchecksseparate; no optical-fit manufacturingclaim."
+    }
+  ],
+  "collectionNotes": [
+    "主体有限预览；随附1只HT3.96-4P功能插头尚未建模（非耗材），插合位置与精确配合未核实。",
+    "仅外观/资料；未实现GPIO/I²C/UART/音频/MIDI/指纹/供电或TF传输，零伪输入/发光/播放，所有接口锚点禁连。",
+    "原厂CAD保留原三角形和共同刚体矩阵；PCB/器件/端子重建与真实板级CAD区分。内部板层/精确插合/三维pin1和镜像未知。",
+    "照片印刷面独立裁切、透视校正与透明轮廓；原色/金色/紫透仅改外壳，纸贴/PCB/电池/传感器/插口保持独立材质。",
+    "CPU/实际Three复核不等于浏览器GPU、1:1制造或实机验证。",
+    "橙色端子默认按官方拔下配对件的开口排针照片重建；附带可拆4P配对件仅保留连接资源记录。未假造螺钉、接线或完整插合精度。"
+  ]
+}

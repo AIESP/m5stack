@@ -1,0 +1,479 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-ultrasonic-io-u098b2",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-ultrasonic-io-u098b2",
+  "title": "M5Stack Ultrasonic IO Unit · U098-B2",
+  "summary": "RCWL-9620 功能配件；原生外壳或有来源的裸板外观、独立印刷与连接/供电边界。未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T11:15:51Z",
+  "hardwareRevision": "U098-B2; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U098-B2",
+    "controller": "RCWL-9620"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与主要器件",
+      "value": {
+        "sku": "U098-B2",
+        "controller": "RCWL-9620"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "grove-interface",
+      "label": "Grove线序/方向（模块视角）",
+      "value": {
+        "protocol": "GPIO-TRIG-ECHO",
+        "black": "GND",
+        "red": "5V INPUT",
+        "yellow": "TRIG input",
+        "white": "ECHO output",
+        "i2c": false,
+        "passThrough": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "electrical-boundaries",
+      "label": "公开电路/模块边界，非实测",
+      "value": {
+        "supplyV": 5,
+        "signals": {
+          "yellow": "host drives TRIG",
+          "white": "module drives ECHO"
+        },
+        "measurement": {
+          "rangeCm": [
+            2,
+            450
+          ],
+          "cycleMs": 50,
+          "accuracyPercent": 2,
+          "frequencyHz": 40000
+        },
+        "componentData": "LinkedRCWL-9620v1.0 supports GPIO/UART/IIC/1-wire by population straps,2.8–5.5V chip supply and5.5V I/O tolerance. This exact SKU is GPIO; no external address inferred from chip alternatives.",
+        "trigger": "Component manual GPIO trigger high >10us; ECHO pulse represents round-trip flight time.3.5m+ response delay stated by module docs.",
+        "echoVoltage": "Exact moduleECHO VOH/drive voltage/clamp and host3.3V tolerance not established by a5.5V-tolerant input statement; module schematics/PCB CAD not published in fetched sources",
+        "note": "U098-B2 is not I2C U098 or an automatically interchangeable UART mode. Check host TRIG/ECHO directions, ECHO voltage and board pin matrix separately. No ultrasonic propagation, temperature, pulse capture or guest range response implemented."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "component-datasheet"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "Ultrasonic Distance Chip",
+          "RCWL-9620"
+        ],
+        [
+          "Range",
+          "2cm-450cm"
+        ],
+        [
+          "Probe Specification",
+          "16mm"
+        ],
+        [
+          "Receive/Transmit Frequency",
+          "40KHz"
+        ],
+        [
+          "Receive Sensitivity",
+          "-65dB"
+        ],
+        [
+          "Beam Angle",
+          "60°"
+        ],
+        [
+          "Measurement Accuracy",
+          "±2%"
+        ],
+        [
+          "Measurement Cycle",
+          "50ms"
+        ],
+        [
+          "Operating Current",
+          "3mA"
+        ],
+        [
+          "Product Size",
+          "56.0 x 24.0 x 15.2mm"
+        ],
+        [
+          "Product Weight",
+          "11.8g"
+        ],
+        [
+          "Package Size",
+          "75.0 x 46.0 x 36.0mm"
+        ],
+        [
+          "Gross Weight",
+          "27.0g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit Ultrasonic-IO",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "GPIO",
+          "GND",
+          "5V",
+          "TRIG",
+          "ECHO"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "software-investigation",
+      "label": "官方程序/固件调查",
+      "value": {
+        "role": "U125 is an analog power converter; other modules have host-side examples/library/test EasyLoader, not standalone ESP32 products",
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Unit-Sonic/blob/master/examples/Unit_SonicIO_M5Atom/Unit_SonicIO_M5Atom.ino",
+            "title": "Unit Ultrasonic-IO with M5Atom"
+          },
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Unit-Sonic/blob/master/examples/Unit_SonicIO_M5Core/Unit_SonicIO_M5Core.ino",
+            "title": "Unit Ultrasonic-IO with M5Core"
+          },
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Unit-Sonic/blob/master/examples/Unit_SonicIO_M5Core2/Unit_SonicIO_M5Core2.ino",
+            "title": "Unit Ultrasonic-IO with M5Core2"
+          },
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Unit-Sonic/blob/master/examples/Unit_SonicIO_M5StickC/Unit_SonicIO_M5StickC.ino",
+            "title": "Unit Ultrasonic-IO with M5StickC"
+          },
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Unit-Sonic/blob/master/examples/Unit_SonicIO_M5StickCPlus/Unit_SonicIO_M5StickCPlus.ino",
+            "title": "Unit Ultrasonic-IO with M5StickCPlus"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "/en/uiflow/blockly/unit/sonic_io",
+            "title": "Unit Ultrasonic-IO UiFlow1 Docs"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/ultrasonic_io.html",
+            "title": "Unit Ultrasonic-IO UiFlow2 Docs"
+          }
+        ],
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmware": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U098-B2",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Ultrasonic-IO",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:50:49Z",
+      "sha256": "813a2c931696d40baf32e0d96e50182565a1fcc6fba27d4f555608aef4e368c5",
+      "bytes": 136402,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Original archived research-locally; receipt preserves URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party datasheets, duplicated giant schematic rasters and unused photos are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/ultrasonic-distance-unit-i-o-rcwl-9620",
+      "resolvedUrl": "https://shop.m5stack.com/products/ultrasonic-distance-unit-i-o-rcwl-9620",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:50:56Z",
+      "sha256": "17013853d26b5258dd2269afad1effb1aea567b480800b52b20952b48b91e260",
+      "bytes": 704952,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Original archived research-locally; receipt preserves URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party datasheets, duplicated giant schematic rasters and unused photos are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_95d86c15-fc47-45f9-a9e8-166bda46484f.jpg?v=1637309693",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_95d86c15-fc47-45f9-a9e8-166bda46484f.jpg?v=1637309693",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:00Z",
+      "sha256": "4e2c16c4bac13687f7a61e98627098250dab9f325637b379302bbdda63ef600c",
+      "bytes": 40091,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d271bf06-6c32-4d8d-97dd-01d893f0d4d6.jpg?v=1637309694",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d271bf06-6c32-4d8d-97dd-01d893f0d4d6.jpg?v=1637309694",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:00Z",
+      "sha256": "86dc87aa73d75561bf5b5f3a1668f5300053a11bed6d18a4c2c3a1693bb80880",
+      "bytes": 78300,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_cb1e9201-438f-4f5a-8347-a9853fa3dc9b.jpg?v=1637309693",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_cb1e9201-438f-4f5a-8347-a9853fa3dc9b.jpg?v=1637309693",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:00Z",
+      "sha256": "ecc5ed28a3a1d9d651fc4ecbf5b8b45b26bc8c244ef7b0b2cb811e369e06968f",
+      "bytes": 24742,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_5eeb8ba8-7471-4b42-a6c6-cd33cb9b9ca0.jpg?v=1637309694",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_5eeb8ba8-7471-4b42-a6c6-cd33cb9b9ca0.jpg?v=1637309694",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:00Z",
+      "sha256": "e7c317d4ec3404adf49ceef580296c5975f85c562193b119a016738f97291b9c",
+      "bytes": 39852,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_6f6d3c1a-7fcf-40fe-ad51-ff11caf1eeb9.jpg?v=1637309694",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_6f6d3c1a-7fcf-40fe-ad51-ff11caf1eeb9.jpg?v=1637309694",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:04Z",
+      "sha256": "39a891e1286f1db60fb4d5648317b88893a544a5cf29b31dc55639c6363462f0",
+      "bytes": 22765,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_d0b9c8a3-8b13-4c42-ad92-5100a124dfe3.jpg?v=1637309693",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_d0b9c8a3-8b13-4c42-ad92-5100a124dfe3.jpg?v=1637309693",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:04Z",
+      "sha256": "d5caef618347b958c2e4043059f7616d3a483e5539720062be1f4ea2a32c2f24",
+      "bytes": 50053,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "title": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_e757d2af-0a0a-4949-aa92-05367756965d.jpg?v=1637309694",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_e757d2af-0a0a-4949-aa92-05367756965d.jpg?v=1637309694",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:04Z",
+      "sha256": "988760dc2fbe446d1903c85735aa55247f26ceeb26a597388d2b55517dbc361c",
+      "bytes": 35957,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-6.jpg",
+      "kind": "product-photo",
+      "notes": "Original archived research-locally; receipt preserves URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party datasheets, duplicated giant schematic rasters and unused photos are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "photo-7",
+      "title": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_2d28e8fd-bf87-4df4-beee-e1562938598d.jpg?v=1637309694",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_2d28e8fd-bf87-4df4-beee-e1562938598d.jpg?v=1637309694",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:04Z",
+      "sha256": "af00cdeb93b6b7de6628b6b589ae19d2a1365c1f9abdf6ade498b43764f56e1a",
+      "bytes": 24170,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-7.jpg",
+      "kind": "product-photo",
+      "notes": "Original archived research-locally; receipt preserves URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party datasheets, duplicated giant schematic rasters and unused photos are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U098-B2_Unit_Ultrasonic-IO/Structures/Unit_Ultrasonic-IO.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U098-B2_Unit_Ultrasonic-IO/Structures/Unit_Ultrasonic-IO.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:10Z",
+      "sha256": "d46c6964f9a9b45be2d103db6a338e61fe97ed7315dec1f661e4af78b9095ed2",
+      "bytes": 551084,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-18",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/UNIT%20SONIC%20I2C/model%20size.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/UNIT%20SONIC%20I2C/model%20size.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:10Z",
+      "sha256": "e241d461687544cc6ff1d9813ca02a9eba7e12e1e18ea8e3d72cc0cdffe159dc",
+      "bytes": 633931,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-18.jpg",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:51:10Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "component-datasheet",
+      "title": "component-datasheet",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/697/RCWL-9620-V1.0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/697/RCWL-9620-V1.0.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:54:59Z",
+      "sha256": "264b0220145e1bbcbe3fafe65e188ac6e1f5216e22fcb310c9772738227bfd7b",
+      "bytes": 532871,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original archived research-locally; receipt preserves URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party datasheets, duplicated giant schematic rasters and unused photos are not public frozen-plan dependencies or firmware mirrors."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_95d86c15-fc47-45f9-a9e8-166bda46484f.jpg?v=1637309693",
+      "localUrl": "./assets/m5stack-unit-ultrasonic-io-u098b2/photo-0.jpg"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d271bf06-6c32-4d8d-97dd-01d893f0d4d6.jpg?v=1637309694",
+      "localUrl": "./assets/m5stack-unit-ultrasonic-io-u098b2/photo-1.jpg"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_cb1e9201-438f-4f5a-8347-a9853fa3dc9b.jpg?v=1637309693",
+      "localUrl": "./assets/m5stack-unit-ultrasonic-io-u098b2/photo-2.jpg"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_5eeb8ba8-7471-4b42-a6c6-cd33cb9b9ca0.jpg?v=1637309694",
+      "localUrl": "./assets/m5stack-unit-ultrasonic-io-u098b2/photo-3.jpg"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_6f6d3c1a-7fcf-40fe-ad51-ff11caf1eeb9.jpg?v=1637309694",
+      "localUrl": "./assets/m5stack-unit-ultrasonic-io-u098b2/photo-4.jpg"
+    },
+    {
+      "id": "reference-5",
+      "sourceId": "photo-5",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_d0b9c8a3-8b13-4c42-ad92-5100a124dfe3.jpg?v=1637309693",
+      "localUrl": "./assets/m5stack-unit-ultrasonic-io-u098b2/photo-5.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "本SKU客体输入输出与路由",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only, no firmware execution or physical routing acceptance."
+    },
+    {
+      "id": "board-cad-and-fit",
+      "label": "PCB布局/层叠/隐藏高度/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "CaseSTL or source appearance is not boardCAD; dimensions/known photo faces and UNKNOWN geometry status remain separate."
+    }
+  ],
+  "collectionNotes": [
+    "Visual/knowledge only, no implemented guest transport or physical input/output acceptance for this SKU. No firmware download or artificial preview animation.",
+    "Native source case is unscaled where available. PCB layout/stackup, component heights, hidden connector moulding/depth and mechanical mating remain unverified; estimated parts explicitly identified.",
+    "No browser GPU, mini/iframe, real-hardware or calibrated1:1 photo registration acceptance. CPU source-photo comparisons are qualitative and unaligned.",
+    "SameGrove housing does not establish supply direction, protocol, signal mapping or logic tolerance. No unverified connected cable anchors or interactive controls.",
+    "U098-B2 is not I2C U098 or an automatically interchangeable UART mode. Check host TRIG/ECHO directions, ECHO voltage and board pin matrix separately. No ultrasonic propagation, temperature, pulse capture or guest range response implemented.",
+    "Native source case is about24.028×56.028×9mm, full15.2mm includes16mm probes. Bare-board photoUNIT-SONIC2 has a different source/version scope than caseCAD; silhouette/photo projection/extra case-boss clearance are explicit estimates, no manufacturing/revision fit certification. Recessed mesh faces are planar original-photo appearance; acoustic concavity/weave relief is unmodeled.",
+    "RawHTML/third-party datasheets/unused photos remain research-local with full acquisition receipts; public frozen inputs are necessary sourceCAD/photos/schematics/dimensions/license and structured manifest, no firmware binary."
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-tvoc-u088",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-tvoc-u088",
+  "title": "Unit Mini TVOC/eCO2 / SGP30",
+  "summary": "Unit Mini TVOC/eCO2 / SGP30，Grove I²C 传感器单元；当前为有来源外观预览，客体传感器行为尚未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T07:28:39Z",
+  "hardwareRevision": "U088; manufacturer CAD revision fixed, purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U088"
+  },
+  "facts": [
+    {
+      "id": "sensor-identity",
+      "label": "Exact SKU sensing/reader IC",
+      "value": "SGP30",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Measurement Range",
+      "value": "Ethanol: 0-1000ppm, H2: 0-1000ppm, TVOC: 0-60000 ppb, eCO2: 400-60000 ppm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "TVOC and eCO2 Sampling Rate",
+      "value": "1Hz",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "TVOC and eCO2 Sampling Accuracy",
+      "value": "TVOC: 1/6/32ppb, eCO2: 1/3/9/31ppm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Communication Interface",
+      "value": "I2C @0x58",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Housing Material",
+      "value": "Plastic (PC)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Product Size",
+      "value": "24.0 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Product Weight",
+      "value": "3.2g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 9.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Gross Weight",
+      "value": "6.7g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "grove-table-1",
+      "label": "Official per-wire interface table",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "i2c-address",
+      "label": "Documented 7-bit I²C address",
+      "value": 88,
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Source fact metadata retained verbatim: {\"hex\":\"0x58\"}."
+    },
+    {
+      "id": "grove-supply",
+      "label": "Documented Grove supply",
+      "value": 5,
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "unit": "V",
+      "notes": "Board connector supply, not a declaration of sensor silicon VDD or accepted host logic voltage."
+    },
+    {
+      "id": "native-shell-size",
+      "label": "Manufacturer shell assembled envelope",
+      "value": [
+        24,
+        24,
+        8
+      ],
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "basis": "cad-measurement",
+      "unit": "mm",
+      "method": "Retain native assembled shell pair and original triangles, rigid matrixRows only. See model-plan.json and verification.json. No fit/scale to reference."
+    },
+    {
+      "id": "single-port",
+      "label": "Exposed bus sockets",
+      "value": 1,
+      "sourceIds": [
+        "photo-1",
+        "photo-3"
+      ],
+      "basis": "image-measurement",
+      "method": "Inspect exact product front/back/oblique photos; one exposed Grove port, no downstream output socket seen.",
+      "uncertainty": "Hidden test pads and internal service connectors are not counted; external observed geometry only."
+    },
+    {
+      "id": "schematic-observation",
+      "label": "Observed official schematic circuit",
+      "value": "RT9193-1.8V internal regulator; BSS138 SDA/SCL translation; R1/R2 4.7k external pull-ups to+5V, R3/R4 4.7k internal pull-ups to+1.8V. eCO2 is an equivalent estimate, not a direct CO2 measurement.",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official",
+      "notes": "Literal drawing observation, not PCB placement or a verification of the user hardware revision."
+    },
+    {
+      "id": "cross-brand-connection-plan",
+      "label": "Cross-brand Grove / Qwiic planning boundary",
+      "value": "Conditional adapter planning only: map named GND/power/SDA/SCL, not wire colors; Qwiic uses JST-SH1mm and3.3V power/logic, whereas the Unit documents HY2.0 and5V power. Never assume a passive cable supplies the required voltage or translates signals. This schematic pulls the external bus to the board5V supply; require reviewed rail isolation and bidirectional level shifting before3.3V-only Qwiic. Direct compatibility is not established.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Peripheral firmware / host examples investigation",
+      "value": {
+        "status": "No independently flashable accessory MCU/image documented for this sensor/reader. Official host-side Arduino/UIFlow and EasyLoader links are documentation/example entries; not standalone accessory factory firmware. No exact accessory XiaoZhi or M5Burner image identified on this product page.",
+        "linkedResources": [
+          {
+            "title": "Unit Mini TVOC/eCO2 Test Example",
+            "url": "https://github.com/m5stack/M5-ProductExampleCodes/tree/master/Unit/TVOC/UIFlow",
+            "status": "linked"
+          },
+          {
+            "title": "Unit Mini TVOC/eCO2 UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/tvoc.html",
+            "status": "linked"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/UNIT/For%20M5Core/EasyLoader_TVOC_Unit.exe",
+            "status": "linked"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No binary downloaded, run, or mirrored. Host example provenance does not prove emulator peripheral support."
+    },
+    {
+      "id": "simulation-support",
+      "label": "Implemented platform support",
+      "value": "visual-only: source-backed local mesh/texture preview and inspection groups. No guest I²C register engine, driver response, power routing, insertion or sensor environment input implemented.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Board revision owned by the user cannot be inferred from SKU."
+    },
+    {
+      "id": "pcb-layout",
+      "label": "PCB layout and hidden component placement",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "notes": "Fixed manufacturer directory contains shell STL only; no PCB/Gerber/Footprints/board assembly CAD obtained. Estimated cavity board carries UNKNOWN."
+    },
+    {
+      "id": "port-pin1-3d",
+      "label": "Individual socket physical pin1 direction",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ],
+      "notes": "Named wire table is verified; mating view/pin1 mirror/hidden insertion depth not independently proven, so no connected cable."
+    },
+    {
+      "id": "current-budget",
+      "label": "Full board current budget",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Chip consumption or sensing table is not whole-board worst-case supply current; multi-module power budget unverified."
+    },
+    {
+      "id": "host-routes",
+      "label": "Per-host exact GPIO and rail control",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Requires exact host revision, actual chosen port, configurable I²C GPIO, onboard bus collisions and switched-rail review. No automatic family-wide host claim."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimensions",
+      "title": "dimensions",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/tvoc/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/tvoc/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "fetchedAt": "2026-11-26T07:15:14Z",
+      "mediaType": "image/jpeg",
+      "bytes": 472359,
+      "sha256": "f325a2e06246acb311a0fd71b8b1c5c02866a5b76e6cccf768b2ebcdad455020"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U088 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/tvoc-eco2-gas-unit-sgp30",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/tvoc-eco2-gas-unit-sgp30",
+      "fetchedAt": "2026-11-26T07:13:58Z",
+      "mediaType": "text/html",
+      "bytes": 709818,
+      "sha256": "8ae1267694ccd7190bfe28499ff40348f8f04137e1fba9625dafd6d48aa22e6f"
+    },
+    {
+      "id": "schematic-image",
+      "title": "schematic-image",
+      "kind": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/tvoc/tvoc_sch_01.webp",
+      "archiveName": "schematic-image.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/tvoc/tvoc_sch_01.webp",
+      "fetchedAt": "2026-11-26T07:15:13Z",
+      "mediaType": "image/webp",
+      "bytes": 31740,
+      "sha256": "e3e857fea653e05cdf1e8ea35a56fd112ec09adc9c5041462b186a8d0a9367eb"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack U088 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c5b17803-2bfd-4361-bc40-f693560e74a3.webp?v=1676451112",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c5b17803-2bfd-4361-bc40-f693560e74a3.webp?v=1676451112",
+      "fetchedAt": "2026-11-26T07:14:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 35733,
+      "sha256": "7eebcbf3484d02f7594262b8e89160033de9adac11bc86efe0abbf6abb23d1bf"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U088 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_36dcd0fd-58a3-43e4-a885-41ea96561d6d.jpg?v=1676451112",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_36dcd0fd-58a3-43e4-a885-41ea96561d6d.jpg?v=1676451112",
+      "fetchedAt": "2026-11-26T07:13:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20978,
+      "sha256": "142b958249b93cd25814ec97d23519e49646e42770fde260373df62bffb9a571"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U088 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_08bce529-95cf-491a-96a8-127146f459db.jpg?v=1676451113",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_08bce529-95cf-491a-96a8-127146f459db.jpg?v=1676451113",
+      "fetchedAt": "2026-11-26T07:13:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 68246,
+      "sha256": "52c9107b0090688466958471b74fdc1a3ad8c790f308dfaf0acbc84c13891aa8"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U088 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_5050c733-0c97-41eb-bd93-71b8ad9d794c.jpg?v=1676451112",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_5050c733-0c97-41eb-bd93-71b8ad9d794c.jpg?v=1676451112",
+      "fetchedAt": "2026-11-26T07:14:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18386,
+      "sha256": "c8f1724098a3b6e8922e56eb51b23af24f1bdad21c1fc9f784bbadb4f8d54da7"
+    },
+    {
+      "id": "datasheet-1",
+      "title": "SGP30",
+      "kind": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/Sensirion_Gas_Sensors_SGP30_Datasheet.pdf",
+      "archiveName": "datasheet-1.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/Sensirion_Gas_Sensors_SGP30_Datasheet.pdf",
+      "fetchedAt": "2026-11-26T07:15:13Z",
+      "mediaType": "application/pdf",
+      "bytes": 1104590,
+      "sha256": "b62e5a4e8e142afbbe6d1621b2d3b2909ad4494623399d3bbae89a0c42af9ce0"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U088 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_15a0cbc3-c1c9-48a5-bcd9-59aabbeb0e95.jpg?v=1676451113",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_15a0cbc3-c1c9-48a5-bcd9-59aabbeb0e95.jpg?v=1676451113",
+      "fetchedAt": "2026-11-26T07:13:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28408,
+      "sha256": "5b50897d84819e9ea8fa6ff63ae04b0f932d65f365788c47931e1b0d8701c8e5"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U088 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_396ff532-f0ac-4eee-b102-cbc9afdd97c9.jpg?v=1598833693",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_396ff532-f0ac-4eee-b102-cbc9afdd97c9.jpg?v=1598833693",
+      "fetchedAt": "2026-11-26T07:13:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 35856,
+      "sha256": "f05fdc03507ea8c9caee3784c6e168226012aeff9b8538b1b444b8df736e0bc5"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U088 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_93c86078-37ef-4ffd-bdfb-62e288a51f66.jpg?v=1676451113",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_93c86078-37ef-4ffd-bdfb-62e288a51f66.jpg?v=1676451113",
+      "fetchedAt": "2026-11-26T07:13:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 17966,
+      "sha256": "f5bc95c27629d710e6b8a3f24d750f6b8189cb387c3039eb49fba9d1d47aa45b"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U088 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U088",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Mini_TVOC_eCO2",
+      "fetchedAt": "2026-11-26T07:14:00Z",
+      "mediaType": "text/html",
+      "bytes": 135514,
+      "sha256": "aa767fb2b513856bb2b373125bbd64ec38bb882940a6482fd1c76c808342cf24"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "M5Stack U088 native CAD Unit_Mini_TVOCeCO2.stl",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U088_Unit_Mini_TVOC_eCO2/Structures/Unit_Mini_TVOCeCO2.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U088_Unit_Mini_TVOC_eCO2/Structures/Unit_Mini_TVOCeCO2.stl",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 444284,
+      "sha256": "81e52ba8442293518c47cce8205814272bbf4f25856ca2260ef9cfb73cfcc320"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/tvoc/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-tvoc-u088/dimensions-reference.jpg"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/tvoc/tvoc_sch_01.webp",
+      "localUrl": "./assets/m5stack-unit-tvoc-u088/schematic-reference.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c5b17803-2bfd-4361-bc40-f693560e74a3.webp?v=1676451112"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_36dcd0fd-58a3-43e4-a885-41ea96561d6d.jpg?v=1676451112",
+      "localUrl": "./assets/m5stack-unit-tvoc-u088/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_08bce529-95cf-491a-96a8-127146f459db.jpg?v=1676451113"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_5050c733-0c97-41eb-bd93-71b8ad9d794c.jpg?v=1676451112"
+    },
+    {
+      "id": "datasheet-1",
+      "sourceId": "datasheet-1",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/Sensirion_Gas_Sensors_SGP30_Datasheet.pdf"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_15a0cbc3-c1c9-48a5-bcd9-59aabbeb0e95.jpg?v=1676451113",
+      "localUrl": "./assets/m5stack-unit-tvoc-u088/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_396ff532-f0ac-4eee-b102-cbc9afdd97c9.jpg?v=1598833693"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_93c86078-37ef-4ffd-bdfb-62e288a51f66.jpg?v=1676451113",
+      "localUrl": "./assets/m5stack-unit-tvoc-u088/reference-photo-3.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U088_Unit_Mini_TVOC_eCO2/Structures/Unit_Mini_TVOCeCO2.stl",
+      "localUrl": "./assets/m5stack-unit-tvoc-u088/source.stl"
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU pages and native CAD retained independently; no sibling firmware/runtime alias.",
+    "Full original official page/PDF downloads are source receipts; committed reference photographs and textures remain manufacturer copyright, not relicensed under MIT.",
+    "ColorU009 and ToFU010 collide at0x29 on one passive bus. Hub fan-out does not isolate addresses; separate true mux channels must also be selected one at a time.",
+    "One Grove socket means no direct physical output daisy chain. Shared-bus fan-out requires a real passive hub; logical I²C mux branches differ from MCU expanders.",
+    "No implemented guest protocol is claimed by preview, metadata or offline render."
+  ]
+}

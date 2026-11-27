@@ -1,0 +1,519 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-rs485-iso-u094",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-rs485-iso-u094",
+  "title": "M5Stack isolated RS485 Unit · U094",
+  "summary": "CA-IS3082W / B0505ST16-W5 功能模块；保留精确原生外壳、真实来源印刷与接口/供电边界。未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T10:38:18Z",
+  "hardwareRevision": "U094; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U094",
+    "controller": "CA-IS3082W / B0505ST16-W5"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与器件",
+      "value": {
+        "sku": "U094",
+        "chip": "CA-IS3082W / B0505ST16-W5"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-interface",
+      "label": "Grove主机侧",
+      "value": {
+        "protocol": "UART-to-isolated-RS485",
+        "addresses": [],
+        "pins": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "UART_RX",
+          "white": "UART_TX"
+        },
+        "supplyV": 5,
+        "grovePassThrough": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "published-electrical-boundary",
+      "label": "公开图纸电源/信号/隔离边界（非实测）",
+      "value": {
+        "supplyV": 5,
+        "hostLogicRail": "HOST_3V3 from MST5333",
+        "isolationPower": "B0505ST16-W5: HOST_5V/HOST_GND to isolated VCC_5V/GND",
+        "hostSignals": {
+          "yellow": "UART_RX module-perspective: input to DI6",
+          "white": "UART_TX module-perspective: output from RO3 through R7/BSS138 network"
+        },
+        "directionCircuit": "BSS138 Q1/Q2/R7–R13 network; detailed timing not simulated",
+        "busBias": "R8=4.7k from485_B to isolatedGND; R10=4.7k from485_A to isolatedVCC5V",
+        "busConnector": {
+          "type": "VH3.96-4P",
+          "pin1": "SHIELD (paper label G)",
+          "pin2": "NC",
+          "pin3": "485_OUT_A",
+          "pin4": "485_OUT_B"
+        },
+        "domains": [
+          "HOST_GND",
+          "isolated GND",
+          "SHIELD"
+        ],
+        "shieldReferenceNetwork": {
+          "R6Ohm": 1000000,
+          "C12F": 1e-09,
+          "C12RatingV": 2000,
+          "scope": "Published1Mohm parallel1nF coupling between isolatedGND andSHIELD, not a zero-ohm net merge. HOST_GND remains a distinct isolation-side net; no such analog coupling is simulated."
+        },
+        "termination": "Separate120ohm resistor shown in kit; not an automatically connected built-in termination",
+        "note": "Isolated half-duplex TTL/UART to RS485 physical layer. RX/TX labels use module perspective; yellow is DI input and white is RO output, so do not inherit a generic PortC pin-direction mapping. Host ground, isolated ground and shield remain separate. No simulated galvanic isolation, bus timing/turnaround or automatic termination."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "reference-8",
+        "technical-image-16",
+        "technical-image-17"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "Withstand Voltage",
+          "1000V"
+        ],
+        [
+          "Maximum Nodes",
+          "256"
+        ],
+        [
+          "ESD",
+          "±15KV"
+        ],
+        [
+          "Protection Features",
+          "Fail-safe, Overcurrent protection, Thermal shutdown protection"
+        ],
+        [
+          "Product Size",
+          "56.0 x 24.0 x 10.2mm"
+        ],
+        [
+          "Product Weight",
+          "9.1g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 11.2mm"
+        ],
+        [
+          "Gross Weight",
+          "17.8g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit RS485-ISO",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.C",
+          "GND",
+          "5V",
+          "UART_RX",
+          "UART_TX"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Remarks"
+        ],
+        [
+          "Unit RS485-ISO Test Easyloader",
+          "download",
+          "/"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-software-investigation",
+      "label": "固件/库与示例调查",
+      "value": {
+        "role": "Host-side examples/libraries or test EasyLoader; these accessories have no standalone ESP32 product MCU",
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/ArduinoRS485",
+            "title": "Arduino485"
+          },
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/ArduinoModbus",
+            "title": "ArduinoModbus"
+          },
+          {
+            "heading": "Arduino",
+            "url": "/en/arduino/projects/unit/unit_rs485_iso",
+            "title": "Unit RS485-ISO Arduino Tutorial"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "https://github.com/m5stack/M5-ProductExampleCodes/tree/master/Unit/ISO485/UIFlow",
+            "title": "Unit RS485-ISO Test Example"
+          },
+          {
+            "heading": "EasyLoader",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/UNIT/For%20M5Core/EasyLoader_ISO485_UNIT_With_M5Core.exe",
+            "title": "download"
+          }
+        ],
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmware": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U094",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RS485-ISO",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:27Z",
+      "sha256": "6d189b3247a7aec36b8cd25875d4e7ba1a89e11c4f4c1cc6eb64f08f0dd13540",
+      "bytes": 138330,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/isolated-rs485-unit",
+      "resolvedUrl": "https://shop.m5stack.com/products/isolated-rs485-unit",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:31Z",
+      "sha256": "4c203425a2bf37bfc6a5417a8cf5b3fdf1789c47363fe97ec1f385847c0efe84",
+      "bytes": 712498,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0643f41c-7725-4986-a4b1-2b7f7b0ae3ae.jpg?v=1600043394",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0643f41c-7725-4986-a4b1-2b7f7b0ae3ae.jpg?v=1600043394",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:35Z",
+      "sha256": "22e63d8ac823717e557d6c0fc895ddc6dfe10619143caecffc822704bcb95032",
+      "bytes": 40940,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_8af9abbc-210f-4353-ae74-f2d1302431ef.jpg?v=1652239490",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_8af9abbc-210f-4353-ae74-f2d1302431ef.jpg?v=1652239490",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:36Z",
+      "sha256": "b537e38baa16b046e34970755137b8b2a787d1fefea4c327f9334a946de1f205",
+      "bytes": 81234,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_638d6c4a-a303-4b43-867b-4d9d44ae6138.jpg?v=1652239490",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_638d6c4a-a303-4b43-867b-4d9d44ae6138.jpg?v=1652239490",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:36Z",
+      "sha256": "3faf865ad4ac2877f722ac1b6ede107d8cf9a8039b8ba88e7bce67fd2c3c0cd8",
+      "bytes": 37114,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_915581b6-27da-4f84-aa2f-2b4660de6ae1.jpg?v=1652239490",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_915581b6-27da-4f84-aa2f-2b4660de6ae1.jpg?v=1652239490",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:36Z",
+      "sha256": "9dc35436c0cc264ffbdaf3132bedd1f79dcdf532d6b05d022ae9bd7bc61532dd",
+      "bytes": 29077,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_6c0ec88a-0023-4239-ad72-b231b38d2096.jpg?v=1652239490",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_6c0ec88a-0023-4239-ad72-b231b38d2096.jpg?v=1652239490",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:39Z",
+      "sha256": "27a7be7210afa1bf1d7b2f18c73b0df6bff97e25ec2a98967db4444b62365245",
+      "bytes": 37694,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_d6b5ec45-50fc-431c-82e0-566d0321b1d0.jpg?v=1652239490",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_d6b5ec45-50fc-431c-82e0-566d0321b1d0.jpg?v=1652239490",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:39Z",
+      "sha256": "3dfbbaa2d2536fb185abb2a7187644a919ba2811d80a63149244bf0661bc5d6b",
+      "bytes": 28493,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "title": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_66f10157-0725-4f2d-a856-56f2bfc16d97.jpg?v=1652239490",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_66f10157-0725-4f2d-a856-56f2bfc16d97.jpg?v=1652239490",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:39Z",
+      "sha256": "fc88c2b89be936d10a1ae236891bf4a746f7cbfa7a49f179a75cfe9ee8437aa9",
+      "bytes": 28232,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-6.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U094_Unit_RS485-ISO/Structures/Unit_RS485-ISO.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U094_Unit_RS485-ISO/Structures/Unit_RS485-ISO.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:41Z",
+      "sha256": "c61de23c40f45b9b2699a12d0fe1456b461d4fe1def9bfb9393486a0f2c81c62",
+      "bytes": 563084,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "reference-8",
+      "title": "reference-8",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/588/SCH_UNIT_ISO485_v1.1.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/588/SCH_UNIT_ISO485_v1.1.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:27Z",
+      "sha256": "d0460763bca87ffabdcacabf6cc4abcd689a7c4b2dd8c81aaf9b0463abcb7674",
+      "bytes": 189233,
+      "mediaType": "application/pdf",
+      "archiveName": "reference-8.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "technical-image-16",
+      "title": "technical-image-16",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/588/SCH_UNIT_ISO485_v1.1_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/588/SCH_UNIT_ISO485_v1.1_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:48Z",
+      "sha256": "ed7400bc012b37cada211c8d4264b53d98a5e6b6b85c0c3645e1066b500d0f1a",
+      "bytes": 637882,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-16.png",
+      "kind": "schematic"
+    },
+    {
+      "id": "technical-image-17",
+      "title": "technical-image-17",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/588/SCH_UNIT_ISO485_v1.1_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/588/SCH_UNIT_ISO485_v1.1_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:48Z",
+      "sha256": "ed7400bc012b37cada211c8d4264b53d98a5e6b6b85c0c3645e1066b500d0f1a",
+      "bytes": 637882,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-17.png",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-18",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/839/U085_Model_Size.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/839/U085_Model_Size.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:26Z",
+      "sha256": "9a9f09918d22d8ea79572ddc396b9fb4d3c6d6a4d4b0acc5fa64ea3cf9d06993",
+      "bytes": 511171,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-18.jpg",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:51:52Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "component-datasheet-0",
+      "title": "ISO485",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/IS3082W.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/IS3082W.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:58:02Z",
+      "sha256": "2bff84ef5388d1508999d6432ba5126c89d61b98ddd99890a3afe40bde0446a7",
+      "bytes": 993628,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-0.pdf",
+      "kind": "component-datasheet",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0643f41c-7725-4986-a4b1-2b7f7b0ae3ae.jpg?v=1600043394",
+      "localUrl": "./assets/m5stack-unit-rs485-iso-u094/photo-0.jpg"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_8af9abbc-210f-4353-ae74-f2d1302431ef.jpg?v=1652239490",
+      "localUrl": "./assets/m5stack-unit-rs485-iso-u094/photo-1.jpg"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_638d6c4a-a303-4b43-867b-4d9d44ae6138.jpg?v=1652239490",
+      "localUrl": "./assets/m5stack-unit-rs485-iso-u094/photo-2.jpg"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_915581b6-27da-4f84-aa2f-2b4660de6ae1.jpg?v=1652239490",
+      "localUrl": "./assets/m5stack-unit-rs485-iso-u094/photo-3.jpg"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_6c0ec88a-0023-4239-ad72-b231b38d2096.jpg?v=1652239490",
+      "localUrl": "./assets/m5stack-unit-rs485-iso-u094/photo-4.jpg"
+    },
+    {
+      "id": "reference-5",
+      "sourceId": "photo-5",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_d6b5ec45-50fc-431c-82e0-566d0321b1d0.jpg?v=1652239490",
+      "localUrl": "./assets/m5stack-unit-rs485-iso-u094/photo-5.jpg"
+    },
+    {
+      "id": "reference-6",
+      "sourceId": "photo-6",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_66f10157-0725-4f2d-a856-56f2bfc16d97.jpg?v=1652239490",
+      "localUrl": "./assets/m5stack-unit-rs485-iso-u094/photo-6.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "客体传输与真实输入输出",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only; no firmware execution, modeled protocol response or physical connection acceptance."
+    },
+    {
+      "id": "native-pcb-layout",
+      "label": "原生PCB/器件高度与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Exact official folders contain caseSTL, no boardCAD. TwoU094photo faces establish appearance only; hidden layout/stackup, component heights and per-port mating remain unverified."
+    }
+  ],
+  "collectionNotes": [
+    "Source-backed visual/knowledge only: no guest CAN/TWAI, UART/RS485, PDM, ADC/comparator or I2C gesture route implemented. No power/isolation/optical/acoustic response acceptance.",
+    "Native case CAD is unscaled. Estimated board envelopes, visible component heights, connector hidden moulding/depth and optical/plastic/metal finishes are not manufacturing geometry.",
+    "No browser GPU/mini/iframe or calibrated1:1 aligned photo fit. Source photos are unaligned qualitative references.",
+    "Grove shape does not establish protocol/pin/voltage compatibility. Per-host signals, direction, supply, logic tolerance and driver checks remain necessary; Qwiic3.3V operation is not inferred. No unverified connected anchors or interactive controls.",
+    "Isolated half-duplex TTL/UART to RS485 physical layer. RX/TX labels use module perspective; yellow is DI input and white is RO output, so do not inherit a generic PortC pin-direction mapping. Host ground, isolated ground and shield remain separate. No simulated galvanic isolation, bus timing/turnaround or automatic termination.",
+    "Native case is24×56×8mm; complete24×56×10.2mm envelope uses an explicitly estimated assembledVH3.96-4P housing/contact geometry. Exact plug/base split, pin1/mating and hidden insertion depth unverified.",
+    "Continuous front/rear source print crosses native front cutouts/rear side-clip recess margins using explicit0.10mm films; backing/adhesive/support mechanics unknown. Grove, VH and board stay fixed relative to one another during visual inspection.",
+    "SHIELD(labelG) is not automatically HOST_GND or isolatedGND. No conductive passive bridge, isolation-rating simulation or implicit termination. Included spare connector/resistor/cable are not separately counted consumable SKUs.",
+    "Both bare-board photos provide appearance only; nativePCB/stackup/component heights remain unknown. Green board and original two faces retained, with a back UNKNOWN geometry-status annotation on a blank region. Front connectors are separately modeled and excluded from projection.",
+    "RawHTML/third-party datasheets/unused photos remain research-local with exact acquisition receipts; public frozen inputs are necessary nativeCAD, chosen sourcephotos, officialschematics/dimensions/license and structured manifest. No firmware binary downloaded."
+  ]
+}

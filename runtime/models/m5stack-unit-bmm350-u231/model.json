@@ -1,0 +1,667 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-bmm350-u231",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "name": "shell-back",
+      "role": "shell",
+      "color": "#d4d6d0",
+      "basis": "manufacturer-cad",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "byteOffset": 0,
+      "vertexCount": 7992,
+      "boundsMm": [
+        [
+          -12.0,
+          -12.000000000000174,
+          0.0
+        ],
+        [
+          12.0,
+          12.0,
+          3.5999999046325684
+        ]
+      ],
+      "sourceComponent": 0,
+      "texture": {
+        "file": "rear-paper.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.1,
+          4.9,
+          8.1,
+          9.1
+        ],
+        "mode": "decal",
+        "minNormalZ": 0.95,
+        "zPlanesMm": [
+          0.2
+        ],
+        "zToleranceMm": 0.003
+      }
+    },
+    {
+      "name": "shell-front",
+      "role": "shell",
+      "color": "#d4d6d0",
+      "basis": "manufacturer-cad",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "byteOffset": 191808,
+      "vertexCount": 4572,
+      "boundsMm": [
+        [
+          -12.0,
+          -12.000000000000174,
+          2.0
+        ],
+        [
+          12.0,
+          12.0,
+          8.0
+        ]
+      ],
+      "sourceComponent": 3,
+      "texture": {
+        "file": "front-paper.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -9,
+          5.1,
+          9,
+          9
+        ],
+        "mode": "decal",
+        "minNormalZ": 0.95,
+        "zPlanesMm": [
+          7.8
+        ],
+        "zToleranceMm": 0.003
+      }
+    },
+    {
+      "name": "rear-fastener",
+      "role": "fastener",
+      "color": "#afb5a9",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-6",
+        "dimensions"
+      ],
+      "byteOffset": 301536,
+      "vertexCount": 1068,
+      "boundsMm": [
+        [
+          -1.9,
+          -1.9,
+          0.45
+        ],
+        [
+          1.9,
+          1.9,
+          0.8500000000000001
+        ]
+      ],
+      "material": {
+        "metalness": 0.75,
+        "roughness": 0.3
+      }
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "axis-paper",
+      "kind": "label",
+      "texture": "axis-paper.webp",
+      "geometry": {
+        "sizeMm": [
+          6.3,
+          6.3
+        ],
+        "centerMm": [
+          0,
+          0,
+          8.015
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "manufacturer-cad"
+      ],
+      "notes": "Source-visible circular printed-axis paper on the native flat8mm front face,0.015mm outward. Printed axes do not install guest sensor/world-pose mapping."
+    },
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "color": "#405d49",
+      "geometry": {
+        "sizeMm": [
+          10.4,
+          20,
+          1
+        ],
+        "centerMm": [
+          0,
+          0,
+          4.2
+        ],
+        "labelSide": "both",
+        "labelSizeMm": [
+          9,
+          2.5
+        ],
+        "labelOffsetMm": [
+          0,
+          5
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-0"
+      ],
+      "notes": "Partial central carrier, not a complete PCB outline. It deliberately avoids the source-visible open mounting bores. Position/layers/solder fit unverified."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#ad3731",
+      "housingVariant": "open-roof",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          0,
+          -12.015,
+          5.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-0",
+        "schematic"
+      ],
+      "notes": "Source front end mouth normal-Y, open roof faces+Z; nominal2mm contact pitch. Source rails/pin labels do not prove local contact pin1 or insertion/key fit. No connected cable."
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 24,
+    "depth": 8,
+    "unit": "mm",
+    "sourceId": "dimensions"
+  },
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        1,
+        0,
+        0,
+        -122.52239990234375
+      ],
+      [
+        0,
+        1,
+        0,
+        -12
+      ],
+      [
+        0,
+        0,
+        1,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "translationMm": [
+      -122.52239990234375,
+      -12,
+      8
+    ],
+    "scale": 1,
+    "note": "Rigid common native-source translation only."
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Alternate native print-layout copy"
+    },
+    {
+      "index": 2,
+      "reason": "Alternate native print-layout copy"
+    },
+    {
+      "id": "bundled-cable",
+      "reason": "Consumable omitted as standalone model; unit connector retained."
+    }
+  ],
+  "referencePhotos": [
+    {
+      "view": "front",
+      "sourceId": "photo-5",
+      "file": "reference-photo-5.webp"
+    },
+    {
+      "view": "back",
+      "sourceId": "photo-6",
+      "file": "reference-photo-6.webp"
+    },
+    {
+      "view": "oblique",
+      "sourceId": "photo-1",
+      "file": "reference-photo-1.webp"
+    }
+  ],
+  "textures": [
+    {
+      "file": "front-paper.webp",
+      "sourceId": "photo-5",
+      "cropXYXY": [
+        518,
+        516,
+        1077,
+        634
+      ],
+      "alphaShape": "rounded",
+      "polygonPixels": null,
+      "cornerRadiusPixels": 28,
+      "transparentExteriorPixels": 3,
+      "method": "Lossless unchanged source pixels in actual marking/paper region; near-normal crop, uncalibrated physical mapping ±0.4mm."
+    },
+    {
+      "file": "rear-paper.webp",
+      "sourceId": "photo-6",
+      "cropXYXY": [
+        545,
+        509,
+        1056,
+        642
+      ],
+      "alphaShape": "rounded",
+      "polygonPixels": null,
+      "cornerRadiusPixels": 3,
+      "transparentExteriorPixels": 3,
+      "method": "Lossless unchanged source pixels in actual marking/paper region; near-normal crop, uncalibrated physical mapping ±0.4mm."
+    },
+    {
+      "file": "axis-paper.webp",
+      "sourceId": "photo-5",
+      "cropXYXY": [
+        695,
+        695,
+        890,
+        891
+      ],
+      "alphaShape": "circle",
+      "polygonPixels": null,
+      "cornerRadiusPixels": 5,
+      "transparentExteriorPixels": 3,
+      "method": "Lossless unchanged source pixels in actual marking/paper region; near-normal crop, uncalibrated physical mapping ±0.4mm."
+    }
+  ],
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      24,
+      8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-shell",
+        "parts": [
+          "shell-front",
+          "axis-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          18
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-5"
+        ],
+        "notes": "Native upper shell and attached source marking/paper stay together; viewing separation only."
+      },
+      {
+        "id": "rear-shell",
+        "parts": [
+          "shell-back",
+          "rear-fastener"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -10
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-6"
+        ],
+        "notes": "Native rear case, its actual paper surface and visible screw remain together; hidden fastener fit unknown."
+      },
+      {
+        "id": "pcb-assembly",
+        "parts": [
+          "pcb-main",
+          "grove"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          8
+        ],
+        "sourceIds": [
+          "dimensions",
+          "schematic",
+          "photo-0"
+        ],
+        "notes": "Partial UNKNOWN board, socket, optional selector and visible sensor approximations remain rigid. No validated internal teardown/placement claim."
+      }
+    ]
+  },
+  "attachmentPoints": [
+    {
+      "id": "unverified-grove-pin-pose",
+      "contactCount": 4,
+      "localPin1": "unknown",
+      "allowConnections": false,
+      "sourceIds": [
+        "dimensions",
+        "schematic"
+      ]
+    }
+  ],
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sources": [
+      {
+        "id": "docs",
+        "title": "U231 official documentation",
+        "url": "https://docs.m5stack.com/en/products/sku/U231",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_BMM350",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:23Z",
+        "mediaType": "text/html",
+        "bytes": 141844,
+        "sha256": "a5710589b84607bdd4cd987f4515f66b329042e31ad7395b185cb2cb23884b5d",
+        "archiveName": "docs.html",
+        "kind": "product-doc",
+        "acquisitionArchiveNameOriginal": "docs.html",
+        "notes": "Raw HTML archive is research-local, not publicly mirrored or needed by frozen geometry rebuild. Original archiveName/URL/UTC/SHA/bytes identify unchanged acquired HTTP bytes, not a public local URL. documentation-evidence.json is an independently hashed derived complete-product-article excerpt, not HTTP bytes."
+      },
+      {
+        "id": "shop",
+        "title": "U231 official product",
+        "url": "https://shop.m5stack.com/products/3-axis-magnetometer-unit-bmm350.js",
+        "resolvedUrl": "https://shop.m5stack.com/products/3-axis-magnetometer-unit-bmm350.js",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:26Z",
+        "mediaType": "text/javascript",
+        "bytes": 19957,
+        "sha256": "30594458b5e5b26527ace16c1cb49616d12a7f75e415ce72b48e376e00eb17fc",
+        "archiveName": "shop.json",
+        "kind": "shop-product",
+        "acquisitionArchiveNameOriginal": "shop.json"
+      },
+      {
+        "id": "photo-0",
+        "title": "U231 official photo 0",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_01.webp",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_01.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:30Z",
+        "mediaType": "image/webp",
+        "bytes": 134886,
+        "sha256": "370635e4e0269dd1eba76fed141bb543d3c7bbbbd52eae9faf54c861605e287a",
+        "archiveName": "reference-photo-0.webp",
+        "kind": "product-photo",
+        "acquisitionArchiveNameOriginal": "photo-0.webp"
+      },
+      {
+        "id": "photo-1",
+        "title": "U231 official photo 1",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_02.webp",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_02.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:30Z",
+        "mediaType": "image/webp",
+        "bytes": 38778,
+        "sha256": "f4fa5d2ffabc77f84a8cf9dbbe6dc4ff0394336f4646cdb47a38f17bb98fbf8c",
+        "archiveName": "reference-photo-1.webp",
+        "kind": "product-photo",
+        "acquisitionArchiveNameOriginal": "photo-1.webp"
+      },
+      {
+        "id": "photo-3",
+        "title": "U231 official photo 3",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_04.webp",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_04.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:30Z",
+        "mediaType": "image/webp",
+        "bytes": 45506,
+        "sha256": "458c79fbd23ba97ac750ce8b913b9bc8a84f0f29dcbb0a877be423c02967fb5b",
+        "archiveName": "reference-photo-3.webp",
+        "kind": "product-photo",
+        "acquisitionArchiveNameOriginal": "photo-3.webp"
+      },
+      {
+        "id": "photo-5",
+        "title": "U231 official photo 5",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_06.webp",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_06.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:34Z",
+        "mediaType": "image/webp",
+        "bytes": 29126,
+        "sha256": "b342005fc199bd503dfc5ff3cebe16ba3d0b09bc4ceefa08a52b56b12dc1dceb",
+        "archiveName": "reference-photo-5.webp",
+        "kind": "product-photo",
+        "acquisitionArchiveNameOriginal": "photo-5.webp"
+      },
+      {
+        "id": "photo-6",
+        "title": "U231 official photo 6",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_07.webp",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_07.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:34Z",
+        "mediaType": "image/webp",
+        "bytes": 38128,
+        "sha256": "d32d967ef777a28dad8ca07baa6cda55d9aa4f468f798478f6050c359c29b33f",
+        "archiveName": "reference-photo-6.webp",
+        "kind": "product-photo",
+        "acquisitionArchiveNameOriginal": "photo-6.webp"
+      },
+      {
+        "id": "photo-7",
+        "title": "U231 official photo 7",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_08.webp",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_08.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:34Z",
+        "mediaType": "image/webp",
+        "bytes": 22456,
+        "sha256": "19c0f95168e46f83358963a733cb0c2ab3a2cb2fd91a603c633c7016b3ff4660",
+        "archiveName": "reference-photo-7.webp",
+        "kind": "product-photo",
+        "acquisitionArchiveNameOriginal": "photo-7.webp"
+      },
+      {
+        "id": "photo-9",
+        "title": "U231 official photo 9",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_10.webp",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_main_pictures_10.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:35:38Z",
+        "mediaType": "image/webp",
+        "bytes": 17284,
+        "sha256": "99048f2e6e908f3a3acb62f84bd6bf06d3914aaec731cf070269c1360b236287",
+        "archiveName": "reference-photo-9.webp",
+        "kind": "product-photo",
+        "acquisitionArchiveNameOriginal": "photo-9.webp"
+      },
+      {
+        "id": "schematic",
+        "title": "U231 official schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_sche_page_01.png",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_sche_page_01.png",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:38:46Z",
+        "mediaType": "image/jpg",
+        "bytes": 584925,
+        "sha256": "5597bc388a459abe0070e3b551b41f9d554fa4dedaa1ea50443246602dfb9fcb",
+        "archiveName": "schematic.png",
+        "kind": "schematic",
+        "acquisitionArchiveNameOriginal": "schematic.png"
+      },
+      {
+        "id": "schematic-pdf",
+        "title": "U231 official schematic PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_sche.pdf",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/U231_Unit_BMM350_sche.pdf",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:38:51Z",
+        "mediaType": "application/pdf",
+        "bytes": 410867,
+        "sha256": "d7b6d85b4e82f7dbfd85d99fa813c8469bd09086b072d06457be90256c964875",
+        "archiveName": "schematic-pdf.pdf",
+        "kind": "schematic",
+        "acquisitionArchiveNameOriginal": "schematic-pdf.pdf"
+      },
+      {
+        "id": "dimensions",
+        "title": "U231 official dimensions",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/Unit_BMM350__model_size_page_01.png",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/Unit_BMM350__model_size_page_01.png",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:38:56Z",
+        "mediaType": "image/jpg",
+        "bytes": 434321,
+        "sha256": "a7bc90ffcd51e08f4d5a734cc79e7aac76cef0da59c87940dec2766643431dc9",
+        "archiveName": "dimensions.png",
+        "kind": "dimension-drawing",
+        "acquisitionArchiveNameOriginal": "dimensions.png"
+      },
+      {
+        "id": "dimensions-pdf",
+        "title": "U231 official dimensions PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/Unit_BMM350__model_size.pdf",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1293/Unit_BMM350__model_size.pdf",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:39:00Z",
+        "mediaType": "application/pdf",
+        "bytes": 25500,
+        "sha256": "2c76235da236a46412bbcb728a95ee0e84419ee6b4678928fdd1aeee3906c865",
+        "archiveName": "dimensions-pdf.pdf",
+        "kind": "dimension-drawing",
+        "acquisitionArchiveNameOriginal": "dimensions-pdf.pdf"
+      },
+      {
+        "id": "manufacturer-cad",
+        "title": "U231 manufacturer SKU-path native printable structure",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U231_Unit_BMM350/Structures/Unit_BMM350.stl",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U231_Unit_BMM350/Structures/Unit_BMM350.stl",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T08:36:05Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 418884,
+        "sha256": "eb0ac3380c22da14add40ea3cec458f6b2827bb3edd8a25b9a1999b0c4f6d1dd",
+        "archiveName": "source.stl",
+        "kind": "mechanical-cad",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "repoPath": "Products/U231_Unit_BMM350/Structures/Unit_BMM350.stl",
+        "acquisitionArchiveNameOriginal": "source.stl"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "mediaType": "text/plain; charset=utf-8",
+        "fetchedAt": "2026-10-26T16:50:07Z",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "id": "cad-license",
+        "title": "M5_Hardware MIT license",
+        "kind": "license",
+        "status": "fetched",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "acquisitionArchiveNameOriginal": "license.txt"
+      }
+    ],
+    "sourceLicense": "Manufacturer shell CAD MIT with original license; official photo/derivatives have no verified separate open license.",
+    "nativeUnits": "Binary STL has no embedded unit declaration; scale1 source envelope matches independent mm drawing.",
+    "nativeHeader": "solid UNIT_DOF6"
+  },
+  "interfaceReview": {
+    "sku": "U231",
+    "chips": [
+      "BMM350"
+    ],
+    "fixedI2c": [
+      20
+    ],
+    "selectableI2c": null,
+    "pullupsOhm": 4700,
+    "logicRailV": 3.3,
+    "coreRailV": {
+      "BMM350": 1.8
+    },
+    "population": "Shared schematic still draws BMI270/SPA06 symbols but their values areNC. Do not reserve0x68/69 or0x76 or inherit functional DIP; source rear side-slot is empty/unpopulated."
+  },
+  "limitations": [
+    "Source-backed visual preview and per-SKU interface evidence only. No guest I2C/register/sensor/pose or selector behavior, host input bindings or hardware validation.",
+    "Official SKU-path printable shells retain native triangles with rigid mm translation, no scaling. Shared design headers do not establish PCB population, commercial fit or true PCB layout. Alternate print copies omitted.",
+    "Only a partial narrow UNKNOWN board carrier is estimated, preserving source-visible empty mounting apertures. Concealed outline, layers, routing, components and solder-tail fit are unknown.",
+    "Red open-roof Grove, screw, optional selector and visible optical features are photo/drawing approximations. Local 3D pin1, keying/insertion fit and powered mating remain unknown: connected anchors disabled.",
+    "5V supply and 3V3 I2C pullups are separate source facts. Qwiic mechanical/pin/power adaptation requires verification; source per-device rails/resistors do not certify arbitrary aggregate bus capacitance/current or powered cross-brand fit.",
+    "Paper retains exact-SKU source pixels. Placement/material/color/camera remain uncalibrated. Official photographs and derivatives are references without a verified separate open license, not relicensed under project MIT.",
+    "Shell-only gold/purple preserves independent paper, board, red connector, fastener, selector and optics. UNKNOWN carrier and electronic features stay rigid during inspection. Offline Three/CPU evidence is not browser WebGL or calibrated1:1 acceptance.",
+    "Bundled cable is omitted as a separate consumable model/SKU; the necessary unit socket and visible assembly screw remain.",
+    "U228/U229/U230/U231 official housing downloads are byte-identical with UNIT_DOF6 header. Each target population/address/selector/paper is audited independently; no shared-housing electronics is inherited.",
+    "BMI270/SPA06 symbols remain in the shared schematic but their values are NC. Target is BMM350 only0x14; no functional BMI selector is invented in the empty side opening."
+  ],
+  "artifacts": {
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "axis-paper.webp": "489d1473ff7f9fbd267d92d4306c195e9865436855243b608261376fa0d3268a",
+    "dimensions-pdf.pdf": "2c76235da236a46412bbcb728a95ee0e84419ee6b4678928fdd1aeee3906c865",
+    "dimensions.png": "a7bc90ffcd51e08f4d5a734cc79e7aac76cef0da59c87940dec2766643431dc9",
+    "documentation-evidence.json": "b836510e108e8f7953b2c0f9d47f02cae5b503b4a61fae09b5615a085487aa04",
+    "front-paper.webp": "dd6f6ba51812f81b2722c102b288e3173b4b9aaa0d737371ea863dc33936e5a5",
+    "geometry.bin": "8a019cfc6d17a0107a0f67c5b302cd1abe87a7462dbf827e8b7b30b8fbbea5bd",
+    "model-plan.json": "049aa72ce7fc4e3ee0adb8ca2bb604309249efa843fe98be50eb7c7450627968",
+    "rear-paper.webp": "f43140920d10fd778f97cb49121ecbec1384a18932856c1cd42f0b6229f6f473",
+    "reference-photo-0.webp": "370635e4e0269dd1eba76fed141bb543d3c7bbbbd52eae9faf54c861605e287a",
+    "reference-photo-1.webp": "f4fa5d2ffabc77f84a8cf9dbbe6dc4ff0394336f4646cdb47a38f17bb98fbf8c",
+    "reference-photo-3.webp": "458c79fbd23ba97ac750ce8b913b9bc8a84f0f29dcbb0a877be423c02967fb5b",
+    "reference-photo-5.webp": "b342005fc199bd503dfc5ff3cebe16ba3d0b09bc4ceefa08a52b56b12dc1dceb",
+    "reference-photo-6.webp": "d32d967ef777a28dad8ca07baa6cda55d9aa4f468f798478f6050c359c29b33f",
+    "reference-photo-7.webp": "19c0f95168e46f83358963a733cb0c2ab3a2cb2fd91a603c633c7016b3ff4660",
+    "reference-photo-9.webp": "99048f2e6e908f3a3acb62f84bd6bf06d3914aaec731cf070269c1360b236287",
+    "schematic-pdf.pdf": "d7b6d85b4e82f7dbfd85d99fa813c8469bd09086b072d06457be90256c964875",
+    "schematic.png": "5597bc388a459abe0070e3b551b41f9d554fa4dedaa1ea50443246602dfb9fcb",
+    "shop.json": "30594458b5e5b26527ace16c1cb49616d12a7f75e415ce72b48e376e00eb17fc",
+    "source.stl": "eb0ac3380c22da14add40ea3cec458f6b2827bb3edd8a25b9a1999b0c4f6d1dd"
+  }
+}

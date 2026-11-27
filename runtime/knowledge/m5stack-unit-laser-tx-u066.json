@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-laser-tx-u066",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-laser-tx-u066",
+  "title": "Laser TX",
+  "summary": "Laser TX功能Unit；当前为有来源外观预览与连接知识，客体外设行为未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T09:21:04Z",
+  "hardwareRevision": "U066; exact purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U066"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact-SKU circuit / controller",
+      "value": "AO3400A + laser emitter",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Operating Voltage",
+      "value": "5V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Product Size",
+      "value": "32.0 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Product Weight",
+      "value": "4.9g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 9.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Gross Weight",
+      "value": "10.0g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit Laser TX",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.B",
+          "GND",
+          "5V",
+          "DIN",
+          "NC"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Remarks"
+        ],
+        [
+          "Unit Laser TX Test Example Easyloader",
+          "download",
+          "/"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-interface",
+      "label": "Grove interface",
+      "value": {
+        "protocol": "digital",
+        "powerV": 5,
+        "default7BitAddress": null,
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "DIN",
+          "white": "NC"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "5V power specification is not proof of accepted host signal voltage; no physical3Dpin1/cable certification."
+    },
+    {
+      "id": "exact-schematic-observation",
+      "label": "Exact-SKU electrical observation",
+      "value": "AO3400A low-sideMOSFET switches laser fromVCC5V. DIN net labelledMOSI goes through1k togate, with51k pulldown; other Grove signal namedMISO has no shown function. These legacy names do not establish SPI: no clock/return interface.100nF decoupling paths shown.",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official",
+      "notes": "Observed netlist only; not component coordinates, verified revision, guaranteed voltage thresholds or hardware acceptance."
+    },
+    {
+      "id": "published-emitter",
+      "label": "Published optical label",
+      "value": {
+        "wavelengthNm": 650,
+        "opticalPowerMw": 5
+      },
+      "sourceIds": [
+        "photo-back",
+        "official-shop"
+      ],
+      "basis": "official",
+      "notes": "Manufacturer printing/marketing, not a measured or safety-class certification. No optical propagation model."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multiple modules, daisy chain and hub plan",
+      "value": "One digital DIN gate, no address or serial bus. Use a selected host GPIO output and5V/GND power route. Passive fan-out would drive modules together rather than individually address them; independent control needs independent GPIO or an implemented expander. WhiteNC is not a second control wire.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Grove/Qwiic cross-brand boundary",
+      "value": "This5V-powered digital gate does not use QwiicI2C, so passive Grove/JST-SH adaptation is not protocol conversion. Other-brand GroveGPIO must match DIN/GND/power and actual drive thresholds; a matching shell does not guarantee compatibility.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding-policy",
+      "label": "M5Stack host binding",
+      "value": "Bind to the exact selected host profile and enabled bus/GPIO/UART pins, actual5V/GND supply and signal-voltage domain. PortA/B/C labels are intended classes, not universal pin assignments or blanket compatibility across Core/Stick/Atom/other brands.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-plan",
+      "label": "Behavior implementation boundary",
+      "value": "Future output model could display GPIO/PWM commanded emission state only after the exact route/driver behavior is verified. Current model provides a dark physical aperture and no emitted beam, control stimulus or guest output.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Manufacturer firmware investigation",
+      "value": {
+        "accessoryControllerType": "direct sensor/ADC/driver/display ASIC or transistor circuit; no peripheralMCU image identified",
+        "hostExamples": [
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Unit/LASER/EasyLoader_LASER_TX.exe",
+            "heading": "EasyLoader",
+            "role": "host-example-loader-reference",
+            "status": "linked-not-downloaded",
+            "applicability": "Exact supported host/flash target must be verified; not internal accessory firmware"
+          }
+        ],
+        "sourceDriverLinks": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/LASER",
+            "title": "Unit Laser TX Test Example"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "/en/uiflow/blockly/unit/laser_tx",
+            "title": "Unit Laser TX UiFlow1 Docs"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/laser_tx.html",
+            "title": "Unit Laser TX UiFlow2 Docs"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "basis": "official",
+      "notes": "Manufacturer host example loaders/Arduino/UIFlow links investigated as references only. No binary downloaded/run, no factory/XiaoZhi/M5Burner host identity invented. Direct peripheral behavior remains unimplemented."
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-shop",
+      "title": "M5Stack U066 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/laser-tx-unit",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/laser-tx-unit",
+      "fetchedAt": "2026-11-26T08:45:53Z",
+      "mediaType": "text/html",
+      "bytes": 691331,
+      "sha256": "67be8577a8a2c556a606692ccd444442c6c7f4e16ae2ca108ee8a2abbaaa6def"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U066 Schematics",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/laser-tx/laser-tx_sch_01.webp",
+      "kind": "schematic",
+      "archiveName": "schematic-image.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/laser-tx/laser-tx_sch_01.webp",
+      "fetchedAt": "2026-11-26T08:46:50Z",
+      "mediaType": "image/webp",
+      "bytes": 16820,
+      "sha256": "a2a1ef4141450840929d166ca32d336be0b9995dce1df353c64d5e776320c2c6"
+    },
+    {
+      "id": "dimensions",
+      "title": "U066 Model Size",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/843/U065_Model_Size_sch_01.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/843/U065_Model_Size_sch_01.png",
+      "fetchedAt": "2026-11-26T08:46:45Z",
+      "mediaType": "image/jpg",
+      "bytes": 364778,
+      "sha256": "87cf777e0b52ed3831f71f07fb35192ba1a3867a63c765f041c3445cbd1fb9cf"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U066 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U066-package.webp?v=1766570593",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U066-package.webp?v=1766570593",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 49350,
+      "sha256": "80745412116ee697e483b9b8f2a77d70d64714a537d7c783dc14a39c929f53e0"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U066 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27595,
+      "sha256": "4c936b310e38af1e8c316668810999e8f0294ec78cbf1636fa0c36b6ce9a0f5b"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U066 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_8c7ef388-09a4-4f45-9013-dddb4f6e0b46.jpg?v=1652239573",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_8c7ef388-09a4-4f45-9013-dddb4f6e0b46.jpg?v=1652239573",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 75274,
+      "sha256": "dbe8242f5dbca61ac2f4ae82af4ba6ac6625d3ecba5dc47e11a8dfc470bd890e"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U066 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30147,
+      "sha256": "bb4093e277a29172d6ceaf0c87e79e436410d3e68e94d0ddf4d3b8eaa56ecfdd"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U066 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 39683,
+      "sha256": "af305a7e3fe7246fd590320fa8ff8ab5d50473227079426259de757da1393d41"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U066 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_a61888af-aab5-430f-8291-5b488264cc07.jpg?v=1652239573",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_a61888af-aab5-430f-8291-5b488264cc07.jpg?v=1652239573",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20223,
+      "sha256": "e8bda744bb881f223c3db1e779a9563b773f3ab36d348c5090930ba9f1a919c0"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U066 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U066",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Laser_TX",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "text/html",
+      "bytes": 134674,
+      "sha256": "97c845cf2a7fef816b39e3c77f715051b1c24b042ab21dac3eb9107143d72710"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U066 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U066_Unit_Laser_TX/Structures/Unit_Laser_TX.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U066_Unit_Laser_TX/Structures/Unit_Laser_TX.stl",
+      "fetchedAt": "2026-11-26T08:46:47Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 355684,
+      "sha256": "8813adc77f4b54b93dc3d961357c4f807ae26a50e6a02b0fab39f1c21ed5d9b0"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U066 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30147,
+      "sha256": "bb4093e277a29172d6ceaf0c87e79e436410d3e68e94d0ddf4d3b8eaa56ecfdd"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U066 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27595,
+      "sha256": "4c936b310e38af1e8c316668810999e8f0294ec78cbf1636fa0c36b6ce9a0f5b"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U066 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 39683,
+      "sha256": "af305a7e3fe7246fd590320fa8ff8ab5d50473227079426259de757da1393d41"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/laser-tx/laser-tx_sch_01.webp",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/schematic-image.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/843/U065_Model_Size_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/dimensions.png"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U066-package.webp?v=1766570593"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_8c7ef388-09a4-4f45-9013-dddb4f6e0b46.jpg?v=1652239573"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_a61888af-aab5-430f-8291-5b488264cc07.jpg?v=1652239573"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U066_Unit_Laser_TX/Structures/Unit_Laser_TX.stl",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+      "localUrl": "./assets/m5stack-unit-laser-tx-u066/reference-photo-1.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Catalog SKU does not identify exact purchased circuit/PCB revision."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "PCB engineering/thickness/layers",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "notes": "本SKU内部载板为按机壳、安装孔避让和可见激光部件约束的显示用估计；真实PCB轮廓、层叠、走线、钻孔及隐藏安装未知。"
+    },
+    {
+      "id": "connector-pin1",
+      "label": "Physical pin1/mirror/mating fit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "dimensions"
+      ],
+      "notes": "Per-port local orientation/insertion depth not independently certified, no connected cable anchors."
+    },
+    {
+      "id": "host-signal-acceptance",
+      "label": "Guaranteed signal input/output voltage compatibility",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "notes": "Source rail/pullup observed; exact host and chip guaranteed logic ranges still require verified datasheets/route."
+    },
+    {
+      "id": "aggregate-power",
+      "label": "Guaranteed hub/daisy-chain fan-out count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Power sources, wiring/contact ratings, combined pullups/capacitance and simultaneous operating load are not certified."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU native case/source photos/schematic reviewed independently; shared case shape does not inherit protocol or controller.",
+    "Known raised parts remain separate envelopes. U095 photo art is not PCB engineering verification; UNKNOWN remains readable in expanded-back inspection.",
+    "Loose Grove wire and removable screw plug are not silently counted as body geometry or completed standalone accessories.",
+    "Printed original photo characters remain independent of shell recolor. No demo screen framebuffer, emission beam or guest input/output claimed."
+  ]
+}

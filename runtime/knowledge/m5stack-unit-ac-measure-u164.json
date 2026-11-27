@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-ac-measure-u164",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-ac-measure-u164",
+  "title": "M5Stack Unit AC Measure · U164",
+  "summary": "HLW8032与STM32G030隔离式交流测量单元，主机I2C固定0x42；高压端子与Grove主机口分开记录。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T10:39:30Z",
+  "hardwareRevision": "U164; exact PCB subrevision unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U164",
+    "family": "Unit AC Measure"
+  },
+  "facts": [
+    {
+      "id": "dimensions",
+      "label": "官方整机尺寸（独立保留源冲突）",
+      "value": {
+        "width": 24,
+        "height": 56,
+        "depth": 10.3
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "host-interface",
+      "label": "官方Grove主机接口",
+      "value": {
+        "type": "HY2.0-4P",
+        "protocol": "I2C",
+        "address": "0x42",
+        "black": "GND",
+        "red": "5V",
+        "yellow": "SDA",
+        "white": "SCL"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "cad-fidelity",
+      "label": "原厂壳体",
+      "value": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "nativeCaseMm": [
+          24,
+          56,
+          8
+        ],
+        "transform": "rigid translation [0,-28,8] only",
+        "printedCopiesOmitted": true
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "method": "Split exact-SKU manufacturer STL connected components, retain one installed case pair, apply rigid translation [0,-28,8] only, measure original case envelope; no uniform scaling."
+    },
+    {
+      "id": "front-paper",
+      "label": "正面连续纸贴",
+      "value": {
+        "sizeMm": [
+          15.9,
+          26.9
+        ],
+        "centerMm": [
+          0,
+          2.3,
+          7.815
+        ],
+        "nativeCaseIsolationWindow": "paper bridge confirmed by exact-SKU external photo"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-2",
+        "manufacturer-cad"
+      ],
+      "method": "Manual inspection/crop of retained exact-SKU source photograph, bounded against the native case envelope; no camera-calibrated manufacturing measurement.",
+      "uncertainty": "Visual dimensions estimated ±0.5mm; exact terminal protrusion, adhesive and paper deformation are not dimensioned. Not an official manufacturer correction."
+    },
+    {
+      "id": "measurement",
+      "label": "官方测量结构",
+      "value": {
+        "measurementIc": "HLW8032",
+        "controller": "STM32G030",
+        "optocoupler": "EL357NB",
+        "acVoltageV": [
+          100,
+          240
+        ],
+        "ratedCurrentA": 10,
+        "hostProtocol": "I2C; chip-side communication is not a Grove UART interface"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "ac-internal-netlist",
+      "label": "原理图P1端子内部网络",
+      "value": {
+        "P1": {
+          "1": "AC_N_IN",
+          "2": "AC_L_IN",
+          "3": "AC_N_OUT",
+          "4": "AC_L_OUT"
+        },
+        "protectiveEarthTerminal": "not shown in schematic",
+        "physicalPin1PhotoMapping": "unverified"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "technical-0"
+      ]
+    },
+    {
+      "id": "terminal-table-conflict",
+      "label": "N1接线表资料冲突",
+      "value": {
+        "htmlTable": "N1 labeled Ground (PE)",
+        "schematic": "AC_N_IN, neutral input network",
+        "automaticMapping": "blocked; do not synthesize a protective-earth connection"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "technical-0"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/unit/Unit_AC_Measure",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:48Z",
+      "mediaType": "text/html",
+      "bytes": 140448,
+      "sha256": "46e6729f3ca3ec9ef1b04afd550fc7bcff2bc70c92ef97f1176210da5b8bf935",
+      "archiveName": "reference-docs.html",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_AC_Measure",
+      "title": "U164 exact official documentation",
+      "kind": "product-doc",
+      "notes": "Raw HTML acquisition is research-local and is not mirrored in public assets or required by frozen geometry rebuild. archiveName identifies the original acquired document, not a public local URL. Original URL/UTC/SHA/bytes remain unchanged. The separately hashed documentation-evidence.json is a derived product-section excerpt, not raw HTTP bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:48.053634Z"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_821ab56b-98dd-4f02-a756-144bd4b3360c.webp?v=1688695214",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 44999,
+      "sha256": "a1b443ac3b5d1a4f38de0b03c76948acb8967e6fe936d8a139d6dd40578a5050",
+      "archiveName": "reference-photo-0.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_821ab56b-98dd-4f02-a756-144bd4b3360c.webp?v=1688695214",
+      "title": "U164 exact official photo 0",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:46.618830Z"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_e5b87835-86ba-4a7e-8fc8-2796388bf7dc.webp?v=1688695230",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 115384,
+      "sha256": "b8cbbba26b77399c4356f7d6a83753c6729d56d6387ea5772060bec1990db351",
+      "archiveName": "reference-photo-1.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_e5b87835-86ba-4a7e-8fc8-2796388bf7dc.webp?v=1688695230",
+      "title": "U164 exact official photo 1",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:46.761114Z"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_1724f830-f21e-4b37-8c64-97dee21e3d7b.webp?v=1768901357",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 26698,
+      "sha256": "67d7465ddfdf55284c4928768e7f5fbf9923d25524d64003f852f6f611374008",
+      "archiveName": "reference-photo-2.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_1724f830-f21e-4b37-8c64-97dee21e3d7b.webp?v=1768901357",
+      "title": "U164 exact official photo 2",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:46.842477Z"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_057f81ba-a9fb-4435-a4a6-6c36156697bd.webp?v=1768901357",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28588,
+      "sha256": "144e9bb5f5753589cd74dd55a7eb33f99ce08c3c3791bc5ff5ea2e92c75199be",
+      "archiveName": "reference-photo-3.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_057f81ba-a9fb-4435-a4a6-6c36156697bd.webp?v=1768901357",
+      "title": "U164 exact official photo 3",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:50.191983Z"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_89ac2fc4-1954-4be3-b8a7-66fd1d46e406.webp?v=1768901357",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27605,
+      "sha256": "7e9ef885ba93b72a947189d71f53a3e235dc6047f15ba5be6172355eb74b36d6",
+      "archiveName": "reference-photo-4.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_89ac2fc4-1954-4be3-b8a7-66fd1d46e406.webp?v=1768901357",
+      "title": "U164 exact official photo 4",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:50.162873Z"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3658c701-620e-4694-bdc2-ca5bf4ba1090.webp?v=1768901357",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 38274,
+      "sha256": "d1f2d6e07768ddb29e63908518e67f8982ee468f1f2da6b1d8b9c535e4f39aaa",
+      "archiveName": "reference-photo-5.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3658c701-620e-4694-bdc2-ca5bf4ba1090.webp?v=1768901357",
+      "title": "U164 exact official photo 5",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:50.166895Z"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_32759d1a-b144-4bb7-a40a-152e8b952152.webp?v=1768901357",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43536,
+      "sha256": "518ff27d363d899c4ec4aaecb81a0d0f90dbe2aa6cb6ddb029c3cbf1a91c6d4e",
+      "archiveName": "reference-photo-6.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_32759d1a-b144-4bb7-a40a-152e8b952152.webp?v=1768901357",
+      "title": "U164 exact official photo 6",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:50.178758Z"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_4d4773f6-5fc9-4d90-838d-b641265e4755.webp?v=1768901357",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31086,
+      "sha256": "db18f8a348b0946d4253a5c419e977b5c87c52087a14053a0c81ca4e24a1389c",
+      "archiveName": "reference-photo-7.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_4d4773f6-5fc9-4d90-838d-b641265e4755.webp?v=1768901357",
+      "title": "U164 exact official photo 7",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:50.199315Z"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_4a9c138f-46ae-4f0e-a962-aba07fd41d1c.webp?v=1768901357",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31953,
+      "sha256": "ed4792824f58a966b63a347be36ea46d9de89f2c7d002842027a3a7301efc5e7",
+      "archiveName": "reference-photo-8.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_4a9c138f-46ae-4f0e-a962-aba07fd41d1c.webp?v=1768901357",
+      "title": "U164 exact official photo 8",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:50.297707Z"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U164-package.webp?v=1766563447",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 58129,
+      "sha256": "f5477bd89bad49b7652aa0d888eed5b6e6c61853e502c3a610086943bcf145c9",
+      "archiveName": "reference-photo-9.webp",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U164-package.webp?v=1766563447",
+      "title": "U164 exact official photo 9",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:50.234473Z"
+    },
+    {
+      "id": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U164_Unit_AC_Measure/Structures/Unit_AC_Measure.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:48Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 559284,
+      "sha256": "afe09d25cd5bb93cb5d13fbf5b2b2813741f36cd41d95915a65835efc21a3f02",
+      "archiveName": "source.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U164_Unit_AC_Measure/Structures/Unit_AC_Measure.stl",
+      "title": "U164 exact official CAD",
+      "kind": "cad",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:48.106463Z"
+    },
+    {
+      "id": "technical-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/619/SCH_UNIT_AC_Measure_V1.01.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:13:52Z",
+      "mediaType": "application/pdf",
+      "bytes": 75662,
+      "sha256": "8189ed3b7a9fbf9e5ea115a035459c2105f064039ae8eab5e8381a84be1019f8",
+      "archiveName": "reference-technical-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/619/SCH_UNIT_AC_Measure_V1.01.pdf",
+      "title": "U164 exact official circuit diagram",
+      "kind": "schematic",
+      "acquisitionTimestampOriginal": "2026-11-26T08:13:52.650894Z"
+    },
+    {
+      "id": "manufacturer-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T08:09:52Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "title": "M5Stack hardware MIT license at fixed revision",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "acquisitionTimestampOriginal": "2026-11-26T08:09:52.376120Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "source-1",
+      "sourceId": "photo-0",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_821ab56b-98dd-4f02-a756-144bd4b3360c.webp?v=1688695214",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-0.webp"
+    },
+    {
+      "id": "source-2",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_e5b87835-86ba-4a7e-8fc8-2796388bf7dc.webp?v=1688695230",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-1.webp"
+    },
+    {
+      "id": "source-3",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_1724f830-f21e-4b37-8c64-97dee21e3d7b.webp?v=1768901357",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-2.webp"
+    },
+    {
+      "id": "source-4",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_057f81ba-a9fb-4435-a4a6-6c36156697bd.webp?v=1768901357",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-3.webp"
+    },
+    {
+      "id": "source-5",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_89ac2fc4-1954-4be3-b8a7-66fd1d46e406.webp?v=1768901357",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-4.webp"
+    },
+    {
+      "id": "source-6",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3658c701-620e-4694-bdc2-ca5bf4ba1090.webp?v=1768901357",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-5.webp"
+    },
+    {
+      "id": "source-7",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_32759d1a-b144-4bb7-a40a-152e8b952152.webp?v=1768901357",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-6.webp"
+    },
+    {
+      "id": "source-8",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_4d4773f6-5fc9-4d90-838d-b641265e4755.webp?v=1768901357",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-7.webp"
+    },
+    {
+      "id": "source-9",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_4a9c138f-46ae-4f0e-a962-aba07fd41d1c.webp?v=1768901357",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-8.webp"
+    },
+    {
+      "id": "source-10",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U164-package.webp?v=1766563447",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-photo-9.webp"
+    },
+    {
+      "id": "source-11",
+      "sourceId": "manufacturer-cad",
+      "role": "cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U164_Unit_AC_Measure/Structures/Unit_AC_Measure.stl",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/source.stl"
+    },
+    {
+      "id": "source-12",
+      "sourceId": "technical-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/619/SCH_UNIT_AC_Measure_V1.01.pdf",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/reference-technical-0.pdf"
+    },
+    {
+      "id": "source-13",
+      "sourceId": "manufacturer-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-ac-measure-u164/LICENSE-M5Stack.txt"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "真实PCB完整轮廓、元件布局、隔离槽与走线",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "背部是印在外壳上的电路示意纸贴，不能当作PCB实物照片。仅提供有UNKNOWN标识的局部载体。"
+    },
+    {
+      "id": "connector-mating",
+      "label": "端子及Grove局部针1、插合深度和三维逐线映射",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "开放插口与四根接触针形态已近似；精确针序空间证据不足，所有连线锚点禁用。"
+    },
+    {
+      "id": "qwiic-compatibility",
+      "label": "其他品牌3.3V Qwiic端口的电气通过",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "模块标称Grove供电5V；被动换头不进行电压或协议转换。需逐主机确认供电、逻辑容限、上拉与地址。"
+    },
+    {
+      "id": "guest-runtime",
+      "label": "新增测量器件客体响应、校准与实机验证",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "没有实现或验证外设寄存器、测量注入和固件读取；3D图像不是执行证据。"
+    }
+  ],
+  "collectionNotes": [
+    "Visual-only accessory model: no new I2C/ADC/measurement or guest firmware response.",
+    "Exact SKU manufacturer shell triangles use a rigid transform only; native pack print-layout copies are omitted, not scaled to the whole product.",
+    "Front paper bridges the native isolation window and back paper crosses two contact-tab channels, independently visible as continuous target-SKU paper; hidden metal continuation, adhesive/support and paper deformation are unverified.",
+    "Internal PCB is a bounded partial UNKNOWN carrier, not an exact board outline, component layout or routed circuit.",
+    "Orange 3.96mm-pitch 4P header, HY2.0-4P red socket, contacts and hidden mating depth are image estimates; pin1/line-color 3D mapping and cables disabled.",
+    "Exact source photographs have no independently verified open redistribution license; not relicensed as project MIT.",
+    "CPU review and loader geometry checks do not prove browser GPU transparency, manufacturing fit, guest output or real-hardware compatibility."
+  ]
+}

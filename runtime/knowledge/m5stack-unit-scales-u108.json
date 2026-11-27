@@ -1,0 +1,589 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-scales-u108",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-scales-u108",
+  "title": "M5Stack Unit Scales · U108",
+  "summary": "20kg称重单元，HX711由STM32读出，主机接口为I²C0x26；保留原厂塑料CAD及其与照片不同的M5字向，载荷变形/传感器读数和客体功能未模拟。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T17:25:32Z",
+  "hardwareRevision": "U108; populated board/firmware subrevision unconfirmed",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U108",
+    "family": "Unit Scales"
+  },
+  "facts": [
+    {
+      "id": "official-envelope",
+      "label": "官方模块尺寸（模型轴）",
+      "value": {
+        "width": 40,
+        "height": 56,
+        "depth": 41
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "product-role",
+      "label": "产品身份",
+      "value": {
+        "role": "electronic Unit peripheral",
+        "host": "external host with verified I2C/power",
+        "guestExecution": "not implemented"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "native-components",
+      "label": "原厂安装组件",
+      "value": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "nativeComponentCount": 8,
+        "installed": [
+          0,
+          2,
+          4,
+          7
+        ],
+        "omitted": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "omittedReason": "Independent print-layout duplicates",
+        "matrix": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "scale": 1
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "method": "Exact retained SKU STL components under a recorded rigid transform, scale1; no whole-package rescaling."
+    },
+    {
+      "id": "host-interface",
+      "label": "主机接口",
+      "value": {
+        "type": "HY2.0-4P",
+        "protocol": "I2C",
+        "address": "0x26",
+        "black": "GND",
+        "red": "5V",
+        "yellow": "SDA",
+        "white": "SCL",
+        "notDirectHX711Pins": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "acquisition",
+      "label": "称重与内部控制",
+      "value": {
+        "capacityKg": 20,
+        "MCU": "STM32F030F4P6",
+        "ADC": "HX711",
+        "ADCBits": 24,
+        "gains": [
+          32,
+          64,
+          128
+        ],
+        "outputSPS": 10,
+        "RGB": "SK6812 on internal PA7",
+        "tare": "button on internal PA2",
+        "hostGPIOs": "not these internal pins"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "schematic-boundary",
+      "label": "所链原理图配置",
+      "value": {
+        "regulator": "HT7333 5Vto3.3V",
+        "R6": "4.7kohm I2C_CLK to3.3V",
+        "R7": "4.7kohm I2C_DATA to3.3V",
+        "MCUNote": "STM32F030F4P6 (alternative XM1008F6P6)",
+        "installedRevision": "unconfirmed; no MCU substitution or I/O tolerance inferred from schematic note"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "technical-0"
+      ]
+    },
+    {
+      "id": "reported-errors",
+      "label": "文档称重误差表",
+      "value": {
+        "weightG": [
+          50,
+          100,
+          250,
+          500,
+          1000
+        ],
+        "absoluteErrorG": [
+          0.45,
+          0.25,
+          0.2,
+          0.25,
+          4.15
+        ],
+        "relativeErrorPercent": [
+          0.9,
+          0.3,
+          0.1,
+          0.1,
+          0.4
+        ],
+        "scope": "Reported table, unspecified measurement setup; not full-range calibrated accuracy or simulator output"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "weight-source-difference",
+      "label": "重量资料差异",
+      "value": {
+        "docsG": 83.5,
+        "storeG": 82.4,
+        "decision": "retain separately; physical revision/measurement conditions unknown"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "storefront-original"
+      ]
+    },
+    {
+      "id": "firmware-survey",
+      "label": "内部固件/主机库调查",
+      "value": {
+        "hostLibrary": "https://github.com/m5stack/M5Unit-Scales",
+        "internalFW": "https://github.com/m5stack/M5Unit-Scales-Internal-FW",
+        "fixedFactoryHostBinary": "not identified",
+        "binaryDownloaded": false,
+        "executed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimension-source-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/UNIT%20Scales/img-18e45241-a9b7-4d70-ab63-ba93b7473f18.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:18Z",
+      "mediaType": "image/png",
+      "bytes": 133815,
+      "sha256": "88d15726550eb8b1219b7cdfa7a14521c329f68abdfc92ac55b899c379dfc130",
+      "archiveName": "reference-dimension-source-0.png",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/UNIT%20Scales/img-18e45241-a9b7-4d70-ab63-ba93b7473f18.png",
+      "title": "U108 official linked dimension drawing",
+      "kind": "dimension-drawing",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:18.764294Z"
+    },
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/unit/Unit_Scales",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:41Z",
+      "mediaType": "text/html",
+      "bytes": 140939,
+      "sha256": "f60c2ff0e31c0b43b5b65233df6fe1684067ccb1ab32e4661b1411cc314b4591",
+      "archiveName": "reference-docs.html",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Scales",
+      "title": "U108 official product documentation",
+      "kind": "product-doc",
+      "notes": "Raw HTML acquisition is research-local and is not mirrored in public assets or required by frozen geometry rebuild. archiveName identifies the original acquired document, not a public local URL. Original URL/UTC/SHA/bytes remain unchanged. The separately hashed documentation-evidence.json is a derived product-section excerpt, not raw HTTP bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:41.386301Z"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_82c88e5e-75fb-4674-84de-2b2152a00a6c.jpg?v=1662714599",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40895,
+      "sha256": "01872de167f53e29a4083de9566e854a63b31d2230582192b7d467e0f4ec06ec",
+      "archiveName": "reference-photo-0.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_82c88e5e-75fb-4674-84de-2b2152a00a6c.jpg?v=1662714599",
+      "title": "U108 official product photo 0",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.203312Z"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_c9995b56-0fcc-4d84-a5a7-7270c2c605ac.jpg?v=1662714600",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 101132,
+      "sha256": "09750bfbecb3d7435909e510aff295170dc34e830ff09c3dc944dd5a4724c3a6",
+      "archiveName": "reference-photo-1.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_c9995b56-0fcc-4d84-a5a7-7270c2c605ac.jpg?v=1662714600",
+      "title": "U108 official product photo 1",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.318991Z"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5bf54339-f566-43e0-b72f-7d46c84ae8ea.jpg?v=1662714597",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43738,
+      "sha256": "8dc2014ac1db3661a25c444a3daeb52931c11ed3dce5a7a1f98fd6d74128a4f2",
+      "archiveName": "reference-photo-2.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5bf54339-f566-43e0-b72f-7d46c84ae8ea.jpg?v=1662714597",
+      "title": "U108 official product photo 2",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.290557Z"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_2344aded-c154-4524-a7d5-e5f493be102e.jpg?v=1662714597",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27427,
+      "sha256": "e30f4dbeaa01ce4473aef1574530dcf28874eba3eea883ef1e3d529f6236f7b4",
+      "archiveName": "reference-photo-3.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_2344aded-c154-4524-a7d5-e5f493be102e.jpg?v=1662714597",
+      "title": "U108 official product photo 3",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.246495Z"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_aa523149-0087-4cb5-84b2-b51861e13e88.jpg?v=1662714599",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25765,
+      "sha256": "70ad6cd7444a09d41b31923969e508d1df4979a84be2ab118dfa45060af9b22a",
+      "archiveName": "reference-photo-4.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_aa523149-0087-4cb5-84b2-b51861e13e88.jpg?v=1662714599",
+      "title": "U108 official product photo 4",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.287235Z"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_bf92c84d-860f-4075-9ca5-164ee219237a.jpg?v=1662714597",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28481,
+      "sha256": "4362cd0d09d87dde39700721f244aa56184ecb08b5bf2f2503708182eee8d7f7",
+      "archiveName": "reference-photo-5.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_bf92c84d-860f-4075-9ca5-164ee219237a.jpg?v=1662714597",
+      "title": "U108 official product photo 5",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.266713Z"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_273ad13e-70dc-4e09-b896-3edc4131f705.jpg?v=1662714597",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24543,
+      "sha256": "613c21ed5fc2b3f27c8fe3d0b7625e834d9414b78aa9852333d44632c6157138",
+      "archiveName": "reference-photo-6.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_273ad13e-70dc-4e09-b896-3edc4131f705.jpg?v=1662714597",
+      "title": "U108 official product photo 6",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.258461Z"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_5651627f-61bb-4bae-9a75-ec8e31f69439.jpg?v=1662714598",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 26539,
+      "sha256": "3e7485f8656c0c577df958e9196741e49a611d429e44c50b8fbb2576f63fa57c",
+      "archiveName": "reference-photo-7.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_5651627f-61bb-4bae-9a75-ec8e31f69439.jpg?v=1662714598",
+      "title": "U108 official product photo 7",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:40.254490Z"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_f5d684a2-5e1c-4ee4-9f7e-502eaef2af12.jpg?v=1662714599",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 39298,
+      "sha256": "c4348cfe3daedafdeb443850ee980ee8ab1e55f0b315fcfa02a2e6712fa2920d",
+      "archiveName": "reference-photo-8.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_f5d684a2-5e1c-4ee4-9f7e-502eaef2af12.jpg?v=1662714599",
+      "title": "U108 official product photo 8",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.414509Z"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/13_ceada627-b1e3-4f2b-9d1d-60701118c953.jpg?v=1662714598",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 79578,
+      "sha256": "b1c3de378ae4322917d900fff81956f5e4e78efd1aa8a7dfd3c0c75263eb349e",
+      "archiveName": "reference-photo-9.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/13_ceada627-b1e3-4f2b-9d1d-60701118c953.jpg?v=1662714598",
+      "title": "U108 official product photo 9",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:44.470481Z"
+    },
+    {
+      "id": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U108_Unit_Scales/Structures/Unit_Scales.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:37:45Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 1669484,
+      "sha256": "c7c8eee64e9238e66e1ded057c442f4b09754dea2a27240f7aab843c17d30bc3",
+      "archiveName": "source.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U108_Unit_Scales/Structures/Unit_Scales.stl",
+      "title": "U108 official exact-SKU native CAD",
+      "kind": "cad",
+      "acquisitionTimestampOriginal": "2026-11-26T12:37:45.131551Z"
+    },
+    {
+      "id": "technical-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/592/Sch_UNIT-Scales.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:11Z",
+      "mediaType": "application/pdf",
+      "bytes": 190148,
+      "sha256": "14f9db4f2e77370e98c45d6b07740b8b1a7efb032c3d95d4a03cb0b9c2090be3",
+      "archiveName": "reference-technical-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/592/Sch_UNIT-Scales.pdf",
+      "title": "U108 official linked schematic",
+      "kind": "schematic",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:11.878675Z"
+    },
+    {
+      "id": "manufacturer-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:38:04Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "title": "M5Stack hardware MIT license at fixed revision",
+      "kind": "license",
+      "acquisitionTimestampOriginal": "2026-11-26T12:38:04.223440Z"
+    },
+    {
+      "id": "storefront-original",
+      "url": "https://shop.m5stack.com/products/scales-unit-with-20kgs-range-hx711.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T13:22:50Z",
+      "mediaType": "application/json",
+      "bytes": 13420,
+      "sha256": "7a9ad4a802b2217889baa1c5c2aa8624d33e7626bc12fb27dfec13e1e192adcc",
+      "archiveName": "storefront-original.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/scales-unit-with-20kgs-range-hx711.json",
+      "title": "U108 official storefront product response",
+      "kind": "product-doc",
+      "notes": "Exact original HTTP JSON remains research-local. Public storefront-evidence.json is a separately hashed derivative, not original bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T13:22:50.478620Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "source-0",
+      "sourceId": "dimension-source-0",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/UNIT%20Scales/img-18e45241-a9b7-4d70-ab63-ba93b7473f18.png",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-dimension-source-0.png"
+    },
+    {
+      "id": "source-2",
+      "sourceId": "photo-0",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_82c88e5e-75fb-4674-84de-2b2152a00a6c.jpg?v=1662714599",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-0.jpg"
+    },
+    {
+      "id": "source-3",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_c9995b56-0fcc-4d84-a5a7-7270c2c605ac.jpg?v=1662714600",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-1.jpg"
+    },
+    {
+      "id": "source-4",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5bf54339-f566-43e0-b72f-7d46c84ae8ea.jpg?v=1662714597",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-2.jpg"
+    },
+    {
+      "id": "source-5",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_2344aded-c154-4524-a7d5-e5f493be102e.jpg?v=1662714597",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-3.jpg"
+    },
+    {
+      "id": "source-6",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_aa523149-0087-4cb5-84b2-b51861e13e88.jpg?v=1662714599",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-4.jpg"
+    },
+    {
+      "id": "source-7",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_bf92c84d-860f-4075-9ca5-164ee219237a.jpg?v=1662714597",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-5.jpg"
+    },
+    {
+      "id": "source-8",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_273ad13e-70dc-4e09-b896-3edc4131f705.jpg?v=1662714597",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-6.jpg"
+    },
+    {
+      "id": "source-9",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_5651627f-61bb-4bae-9a75-ec8e31f69439.jpg?v=1662714598",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-7.jpg"
+    },
+    {
+      "id": "source-10",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_f5d684a2-5e1c-4ee4-9f7e-502eaef2af12.jpg?v=1662714599",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-8.jpg"
+    },
+    {
+      "id": "source-11",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/13_ceada627-b1e3-4f2b-9d1d-60701118c953.jpg?v=1662714598",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-photo-9.jpg"
+    },
+    {
+      "id": "source-12",
+      "sourceId": "manufacturer-cad",
+      "role": "cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U108_Unit_Scales/Structures/Unit_Scales.stl",
+      "localUrl": "./assets/m5stack-unit-scales-u108/source.stl"
+    },
+    {
+      "id": "source-13",
+      "sourceId": "technical-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/592/Sch_UNIT-Scales.pdf",
+      "localUrl": "./assets/m5stack-unit-scales-u108/reference-technical-0.pdf"
+    },
+    {
+      "id": "source-14",
+      "sourceId": "manufacturer-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-scales-u108/LICENSE-M5Stack.txt"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "physical-fit",
+      "label": "局部插合与公差",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "端口空腔/外向法线不等于针序镜像、工差或实物插合；所有电气连接锚点禁用。"
+    },
+    {
+      "id": "board-revision",
+      "label": "装板/固件版本",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "官方所链原理图的配置不证明手头实例装板阻值、MCU备选或固件版本。"
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨品牌直连",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "需独立核供电、电平/上拉、协议、地址、功耗、键槽和逐针映射。I2C同总线不增加GPIO或独立隔离通道。"
+    },
+    {
+      "id": "guest-functions",
+      "label": "客体功能执行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "仅产品知识和partial visual预览，没有新增舵机、ADC称重、HDMI、USB、SDIO、AT射频或RS485执行。"
+    }
+  ],
+  "collectionNotes": [
+    "Native M5 glyph orientation follows the untouched source CAD/drawing; the target top photo shows a different glyph direction. Printed tool/photo revision and physical correspondence remain unknown; no texture hides or rotates the native glyph.",
+    "Partial visual preview. No servo, weighing, HDMI capture, USB/SDIO, radio, AT-command or RS485 guest execution is implemented or accepted.",
+    "Local connector pin1, insertion orientation, hidden contacts and manufacturing fit are unverified. Cable anchors are disabled. Logical pin tables do not prove a local 3D pin map.",
+    "Photos/drawings constrain visible appearance; hidden board layout, component heights, wall thickness, internal fasteners and tolerances remain UNKNOWN or explicitly estimated. Source photos are not relicensed as project MIT.",
+    "Exact-SKU native components are retained at scale1, with rigid Z-90deg rotation and Z+4mm. Native duplicates in print layout are omitted, not rescaled to the envelope. Metal load cell, cable/strain relief and visible screws absent from plastic CAD are bounded photo estimates; hidden mechanical calibration/strain behavior is unknown.",
+    "Host interface is STM32 I2C0x26, not direct HX711 clock/data wiring. Linked schematic MCU note also permits XM1008F6P6, while product table saysSTM32F030F4P6; populated revision unknown. Weight83.5g docs versus82.4g store are retained separately."
+  ]
+}

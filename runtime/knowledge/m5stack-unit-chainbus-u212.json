@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-chainbus-u212",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-chainbus-u212",
+  "title": "M5Stack Unit ChainBUS · U212",
+  "summary": "STM32G031 将 Chain Bus UART 菊链命令转换为上方 I²C/GPIO/ADC 扩展；左右 IN/OUT 属于链路，不是通用并联 Grove。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T06:49:27Z",
+  "hardwareRevision": "U212; user hardware unconfirmed",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U212",
+    "family": "Unit ChainBUS",
+    "controller": "STM32G031G8U6"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "SKU与器件",
+      "value": {
+        "sku": "U212",
+        "controller": "STM32G031G8U6"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "官方外形尺寸",
+      "value": {
+        "width": 24,
+        "height": 29.8,
+        "depth": 8,
+        "unit": "mm"
+      },
+      "unit": "mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "chain-uart",
+      "label": "链路协议",
+      "value": {
+        "protocol": "Chain Bus UART",
+        "baudRate": 115200,
+        "dataBits": 8,
+        "parity": "none",
+        "stopBits": 1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "protocol"
+      ]
+    },
+    {
+      "id": "pin-map",
+      "label": "各口线序（线色信号，非三维pin1方向）",
+      "value": {
+        "expansion": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA/IO/ADC",
+          "white": "SCL/IO/ADC"
+        },
+        "input": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "UART1_RX",
+          "white": "UART1_TX"
+        },
+        "output": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "UART2_TX",
+          "white": "UART2_RX"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32G031G8U6",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Interface",
+      "value": "2 x HY2.0-4P UART Interfaces, 1 x HY2.0-4P Multifunction Expansion Interface",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-2",
+      "label": "RGB LED",
+      "value": "1 x WS2812",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Communication",
+      "value": "UART 115200bps @ 8N1",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Chain Protocol",
+      "value": "Chain Bus UART daisy-chain communication protocol",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Chain Features",
+      "value": "Device UID query, version query, link device enumeration, heartbeat, etc.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Expansion I/O",
+      "value": "I2C communication control, GPIO management (including interrupt configuration and status query), ADC sampling, NVIC interrupt management",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Power Consumption",
+      "value": "RGB white light max brightness 3.3V@17.72mA",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Product Size",
+      "value": "29.8 x 24.0 x 8.0mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Product Weight",
+      "value": "3.9g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 10.0mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-11",
+      "label": "Gross Weight",
+      "value": "8.7g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "internal-firmware-investigation",
+      "label": "官方内部固件调查",
+      "value": "Official documentation links MCU firmware source; no standalone ESP32 image, versioned factory binary or guest execution is verified in this batch.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Unit-ChainBus"
+    },
+    {
+      "id": "front-pin-paper-restoration",
+      "group": "model",
+      "label": "正面针脚窄纸标复原",
+      "value": {
+        "derivation": {
+          "sourceId": "photo-4",
+          "sourceFile": "reference-photo-4.webp",
+          "nominalBodyEnvelopePixels": [
+            315,
+            389,
+            888,
+            952
+          ],
+          "nominalBodySizeMm": [
+            24,
+            24
+          ],
+          "supportPart": "shell-front",
+          "supportPlaneZMm": 3.8,
+          "paperPlaneZMm": 3.815,
+          "crops": {
+            "in": [
+              517,
+              631,
+              582,
+              857
+            ],
+            "out": [
+              625,
+              631,
+              687,
+              857
+            ]
+          },
+          "uncertainty": "±0.4 mm photo-envelope scale/placement; hidden paper thickness not measured.",
+          "notes": "Two distinct printed columns only, excluding blue socket housings, central release clip and lower shell lip. Native CAD supplies continuous supporting faces; no new carrier or full-product photo overlay."
+        },
+        "textureHashes": {
+          "front-pin-in.webp": "ec59b3c2b989e9b1c0005a5edd59ef3d88c4f8f8b5260a9665293dda056f2624",
+          "front-pin-out.webp": "fc6050828231771f693bbe4e259377e4bdc180ebd014da4bc9cdb499020b076d"
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4",
+        "manufacturer-cad"
+      ],
+      "method": "Two narrow exact-SKU front-photo crops on independent paper faces; 153-point manufacturer support check per column. Excludes the sockets, lower lip and central release clip.",
+      "uncertainty": "±0.4 mm photo-envelope scale/position; paper thickness/insertion depth and PCB layout remain unknown."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "protocol",
+      "title": "Unit ChainBus Protocol PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/M5Stack-Unit-ChainBus-Protocol-EN.pdf",
+      "archiveName": "protocol.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/M5Stack-Unit-ChainBus-Protocol-EN.pdf",
+      "fetchedAt": "2026-11-26T06:06:22Z",
+      "mediaType": "application/pdf",
+      "bytes": 134210,
+      "sha256": "e72ae2d109c9e00febc24afd3bb8641b574f276b8b0a06a77f01fde2d9b1ee02",
+      "kind": "protocol"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Unit ChainBus Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/U212-model-size-unit-chainbus.pdf",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/U212-model-size-unit-chainbus.pdf",
+      "fetchedAt": "2026-11-26T06:06:20Z",
+      "mediaType": "application/pdf",
+      "bytes": 60170,
+      "sha256": "02bcbdf8d6d8aedc1ad93fd9cfcd0153507e75e3efa174d22da246556fb867bd",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "official-shop",
+      "url": "https://shop.m5stack.com/products/unit-chainbus-stm32g031",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/unit-chainbus-stm32g031",
+      "fetchedAt": "2026-11-26T06:05:03Z",
+      "mediaType": "text/html",
+      "bytes": 723516,
+      "sha256": "970ff77033ae06f41184153abacf3e6d2904eeaa619fa1f2617a54cdd4748601",
+      "title": "M5Stack U212 official-shop",
+      "kind": "product-page"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2457a4a6-bbd2-474a-a2e3-1688fb623795.webp?v=1768363023",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2457a4a6-bbd2-474a-a2e3-1688fb623795.webp?v=1768363023",
+      "fetchedAt": "2026-11-26T06:05:08Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40649,
+      "sha256": "c0b89738cd5c489f59a2ea5e924d49afc4f881fa84473aaccc8d07b37e393610",
+      "title": "M5Stack U212 photo-5",
+      "kind": "product-photo"
+    },
+    {
+      "id": "dimensions",
+      "title": "dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/U212-model-size-unit-chainbus_page_01.png",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/U212-model-size-unit-chainbus_page_01.png",
+      "fetchedAt": "2026-11-26T06:06:21Z",
+      "mediaType": "image/jpg",
+      "bytes": 529924,
+      "sha256": "3412f5e7125ae7eb91cbba9b126b21aea4a65334ba96f25bf923a824192f2906",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_731240b6-0f08-462b-b14a-389f1f2d01e6.webp?v=1768363023",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_731240b6-0f08-462b-b14a-389f1f2d01e6.webp?v=1768363023",
+      "fetchedAt": "2026-11-26T06:05:08Z",
+      "mediaType": "image/jpeg",
+      "bytes": 50484,
+      "sha256": "9bc37340f8125791244659ca38cfe2349b6068cd39e6f2af7612fdb8d704fd09",
+      "title": "M5Stack U212 photo-4",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ba447847-64ca-4b0e-a342-07056a476545.webp?v=1768363023",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ba447847-64ca-4b0e-a342-07056a476545.webp?v=1768363023",
+      "fetchedAt": "2026-11-26T06:05:08Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37222,
+      "sha256": "c30f0b991cd11e01f3c09ae27e4874405f7bc4ee8d253d7563ae2bb024b3e0ac",
+      "title": "M5Stack U212 photo-6",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_dc1064a3-3737-428c-a073-bf5d939a778b.webp?v=1768363023",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_dc1064a3-3737-428c-a073-bf5d939a778b.webp?v=1768363023",
+      "fetchedAt": "2026-11-26T06:05:08Z",
+      "mediaType": "image/jpeg",
+      "bytes": 64260,
+      "sha256": "ffa27e98840aa07ae6c12040da1917eaf06be445b965fab6cf715faaafa8d8a9",
+      "title": "M5Stack U212 photo-7",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_2730e1c0-9b7e-47e1-b1d7-0f7021b2aef3.webp?v=1767925340",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_2730e1c0-9b7e-47e1-b1d7-0f7021b2aef3.webp?v=1767925340",
+      "fetchedAt": "2026-11-26T06:05:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 88425,
+      "sha256": "bce4c2c381525cfc21b6f522f20ec8dc38ae01b2f52d990b9db2d3e61428e0f2",
+      "title": "M5Stack U212 photo-1",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_d58d60ee-a97c-4228-a32d-bfc9a1dec2f1.webp?v=1768363023",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_d58d60ee-a97c-4228-a32d-bfc9a1dec2f1.webp?v=1768363023",
+      "fetchedAt": "2026-11-26T06:05:08Z",
+      "mediaType": "image/jpeg",
+      "bytes": 83165,
+      "sha256": "6568268c50bab868c31d3b330643e04f891f5440867860a2f966625482eecf44",
+      "title": "M5Stack U212 photo-9",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_e4d325a2-4a10-4ec8-af17-5f841705327d.webp?v=1767925340",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_e4d325a2-4a10-4ec8-af17-5f841705327d.webp?v=1767925340",
+      "fetchedAt": "2026-11-26T06:05:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 205584,
+      "sha256": "29f467a3c67e2fe5eb59f5d7e8427e6aed4689094b3b3cf2fddc1caa2e749e62",
+      "title": "M5Stack U212 photo-2",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_ed825a23-0459-4efd-84bc-b854624b4d17.webp?v=1768363023",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_ed825a23-0459-4efd-84bc-b854624b4d17.webp?v=1768363023",
+      "fetchedAt": "2026-11-26T06:05:08Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20493,
+      "sha256": "c83b30333a90d58a5300a2e1bf9bc45197d6aad85962d72389aa674e8beb4744",
+      "title": "M5Stack U212 photo-8",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-10",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_b66d9f4a-28da-41ce-a9fa-b36e8eabf12b.webp?v=1768363023",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_b66d9f4a-28da-41ce-a9fa-b36e8eabf12b.webp?v=1768363023",
+      "fetchedAt": "2026-11-26T06:05:08Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65336,
+      "sha256": "2cf54be9fb0d54afcf971e08099932a3cee78e2522733122a3e5bcf8ccb3c43a",
+      "title": "M5Stack U212 photo-10",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_46192b5d-df54-41f2-8311-f378123003ee.webp?v=1768363023",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_46192b5d-df54-41f2-8311-f378123003ee.webp?v=1768363023",
+      "fetchedAt": "2026-11-26T06:05:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 96307,
+      "sha256": "9c92b64644f99cb38e5ece867ae3bd2e5d1e2c7aa75a1f887db05dcaae84c120",
+      "title": "M5Stack U212 photo-3",
+      "kind": "product-photo"
+    },
+    {
+      "id": "schematic",
+      "title": "Unit ChainBus Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/SCH_ChainBus_SCH_Main_V1.0_20250704_2025_11_28_11_09_00.pdf",
+      "archiveName": "schematic.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/SCH_ChainBus_SCH_Main_V1.0_20250704_2025_11_28_11_09_00.pdf",
+      "fetchedAt": "2026-11-26T06:06:21Z",
+      "mediaType": "application/pdf",
+      "bytes": 63448,
+      "sha256": "497404e926a719613b82a1aef6ed8ffde97b865c291d79af600a6a7da2c8a50e",
+      "kind": "schematic"
+    },
+    {
+      "id": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T06:05:12Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "title": "M5Stack U212 cad-license",
+      "kind": "license"
+    },
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U212",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_ChainBus",
+      "fetchedAt": "2026-11-26T06:05:06Z",
+      "mediaType": "text/html",
+      "bytes": 143165,
+      "sha256": "b6f230b39af1fade2b3b78528d9cffa990fcaabba827a730369ef6e9b6d3d69d",
+      "title": "M5Stack U212 official-docs",
+      "kind": "product-page"
+    },
+    {
+      "id": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U212_Unit_ChainBus/Structures/Unit_ChainBus.stl",
+      "archiveName": "source.stl",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U212_Unit_ChainBus/Structures/Unit_ChainBus.stl",
+      "fetchedAt": "2026-11-26T06:05:12Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 415684,
+      "sha256": "1990fa8181b64d5b021891634fac4cd24e4871c09f75155fcdcb2d0d7d781ef0",
+      "title": "M5Stack U212 manufacturer-cad",
+      "kind": "manufacturer-cad",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      }
+    },
+    {
+      "id": "linked-internal-firmware",
+      "title": "Unit ChainBus Internal Firmware",
+      "url": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Unit-ChainBus",
+      "kind": "internal-firmware-source",
+      "status": "linked",
+      "discoveredFrom": "official-docs"
+    }
+  ],
+  "assets": [
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-shell-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U212_Unit_ChainBus/Structures/Unit_ChainBus.stl",
+      "localUrl": "../assets/m5stack-unit-chainbus-u212/source.stl"
+    },
+    {
+      "id": "front-pin-in",
+      "sourceId": "photo-4",
+      "role": "exact-sku-photo-derived-paper",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_731240b6-0f08-462b-b14a-389f1f2d01e6.webp?v=1768363023",
+      "localUrl": "../assets/m5stack-unit-chainbus-u212/front-pin-in.webp"
+    },
+    {
+      "id": "front-pin-out",
+      "sourceId": "photo-4",
+      "role": "exact-sku-photo-derived-paper",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_731240b6-0f08-462b-b14a-389f1f2d01e6.webp?v=1768363023",
+      "localUrl": "../assets/m5stack-unit-chainbus-u212/front-pin-out.webp"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "板级布局、层叠和内部结构",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad",
+        "official-docs"
+      ],
+      "notes": "Retained manufacturer STL is shell geometry only. The model explicitly preserves pcb-main UNKNOWN."
+    },
+    {
+      "id": "connector-pin1",
+      "label": "每个插口的三维pin1方向/隐藏插合深度",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ],
+      "notes": "Signal-by-color is a separate known fact. No cable is generated until individual physical orientation is verified."
+    },
+    {
+      "id": "guest-behavior",
+      "label": "客体外设与实机行为验收",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Not implemented in this batch; visual-only is explicit."
+    }
+  ],
+  "collectionNotes": [
+    "仅完成来源可追溯的外观模型与连接方案；未实现客体 GPIO/I²C/UART 器件行为，未实机验证。",
+    "厂家 STL 只覆盖壳体/结构件，剔除重复打印排版；没有取得板级 CAD，pcb-main 为 UNKNOWN 占位。",
+    "连接器、紧固件及补建器件的隐藏尺寸为照片/图纸约束近似；接口逐针三维方向未完成独立核验，因此不生成已连接线缆。",
+    "同视角数值照片叠图、透明材质/插接和公开工作台交互仍待浏览器验收；不宣称1:1制造精度。",
+    "ChainBUS 转换固件、枚举/UID/心跳/UART时序、GPIO/ADC 与 RGB 尚未接入客体；不把接口形状相同作为协议互通。",
+    "正面两条针脚窄标使用photo-4原始纸贴像素，承载于已核对的厂家shell-front平面；不覆盖连接器或中央卡扣。浏览器和真实纸边仍待独立验收。"
+  ]
+}

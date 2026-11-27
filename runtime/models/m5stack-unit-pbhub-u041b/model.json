@@ -1,0 +1,963 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-pbhub-u041b",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "shell-back",
+      "role": "shell",
+      "color": "#eeeeda",
+      "byteOffset": 0,
+      "vertexCount": 5616,
+      "boundsMm": [
+        [
+          -12.0,
+          -24.0,
+          -2.799999952316284
+        ],
+        [
+          12.0,
+          24.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "sourceComponent": 2,
+      "name": "shell-front",
+      "role": "shell",
+      "color": "#eeeeda",
+      "byteOffset": 134784,
+      "vertexCount": 4878,
+      "boundsMm": [
+        [
+          -12.0,
+          -24.0,
+          -0.800000011920929
+        ],
+        [
+          12.0,
+          24.0,
+          5.199999809265137
+        ]
+      ]
+    },
+    {
+      "name": "pcb-photo-face",
+      "sourceComponent": null,
+      "role": "pcb",
+      "texture": {
+        "file": "pcb-face.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -10.2,
+          -7.7,
+          10.2,
+          21.7
+        ],
+        "mode": "decal"
+      },
+      "color": "#181b18",
+      "byteOffset": 251856,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -10.199999809265137,
+          -7.699999809265137,
+          2.9149999618530273
+        ],
+        [
+          10.199999809265137,
+          21.700000762939453,
+          2.9149999618530273
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Photo-constrained board face; masked independent raised components."
+    },
+    {
+      "name": "back-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.25,
+          -8.0,
+          8.25,
+          20.6
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 255600,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -8.25,
+          -8.0,
+          -2.825000047683716
+        ],
+        [
+          8.25,
+          20.600000381469727,
+          -2.825000047683716
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-7"
+      ],
+      "notes": "Separate thin paper face at measured body recess, with no shell or hole projection."
+    }
+  ],
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        80
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 1,
+    "note": "Retain native assembled shell components 0 and 2; translate +80 mm in X only. No scaling. Top is +Y; input mouth is -Y."
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Translated duplicate print-layout copy; the already assembled parts 0 and 2 are retained."
+    },
+    {
+      "index": 3,
+      "reason": "Translated duplicate print-layout copy; the already assembled parts 0 and 2 are retained."
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 48,
+    "depth": 10.8,
+    "unit": "mm",
+    "shellDepth": 8
+  },
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      48,
+      10.8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-shell",
+        "label": "Front shell",
+        "parts": [
+          "shell-front"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Separate shell along model thickness axis for inspection. The retained assembly transform is exact; hidden disassembly path is not validated."
+      },
+      {
+        "id": "back-shell",
+        "label": "Back shell and label",
+        "parts": [
+          "shell-back",
+          "back-paper",
+          "screw-back"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Back shell, physical label and visible recessed fastener move as a viewing group. Hidden assembly order remains unverified."
+      }
+    ]
+  },
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          20.4,
+          29.4,
+          1
+        ],
+        "centerMm": [
+          0,
+          7.0,
+          2.4
+        ],
+        "labelSide": "back"
+      },
+      "color": "#181b18",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3",
+        "dimensions"
+      ],
+      "notes": "Outline, thickness and position are inferred from visible board/window; front photograph is known appearance only, reverse/layout/layers remain UNKNOWN."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#971c3b",
+      "geometry": {
+        "centerMm": [
+          0,
+          -24,
+          2.6
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-0",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#171a17",
+      "geometry": {
+        "centerMm": [
+          7.6,
+          -0.1,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-1",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#171a17",
+      "geometry": {
+        "centerMm": [
+          7.6,
+          10.2,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-2",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#171a17",
+      "geometry": {
+        "centerMm": [
+          5.0,
+          18.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-3",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#171a17",
+      "geometry": {
+        "centerMm": [
+          -5.0,
+          18.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-4",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#171a17",
+      "geometry": {
+        "centerMm": [
+          -7.6,
+          10.2,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-5",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#171a17",
+      "geometry": {
+        "centerMm": [
+          -7.6,
+          -0.1,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "controller-package",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          4.8,
+          5.1,
+          1.0
+        ],
+        "centerMm": [
+          0,
+          2.5,
+          3.4
+        ]
+      },
+      "color": "#202624",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Visible controller package envelope estimated from source photo; hidden pad/lead geometry is unknown."
+    },
+    {
+      "id": "screw-back",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.5,
+        "depthMm": 0.35,
+        "centerMm": [
+          0,
+          -12,
+          -2.62
+        ]
+      },
+      "color": "#b2b6ad",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-7",
+        "dimensions"
+      ],
+      "notes": "One visible back fastener; hidden length, thread and socket depth remain unknown."
+    }
+  ],
+  "derivedSurfaces": [
+    {
+      "name": "pcb-photo-face",
+      "sizeMm": [
+        20.4,
+        29.4
+      ],
+      "radiusMm": 0.15,
+      "positionMm": [
+        0,
+        7,
+        2.915
+      ],
+      "role": "pcb",
+      "color": "#181b18",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Photo-constrained board face; masked independent raised components.",
+      "texture": {
+        "file": "pcb-face.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -10.2,
+          -7.7,
+          10.2,
+          21.7
+        ],
+        "mode": "decal"
+      }
+    },
+    {
+      "name": "back-paper",
+      "sizeMm": [
+        16.5,
+        28.6
+      ],
+      "radiusMm": 0.15,
+      "positionMm": [
+        0,
+        6.3,
+        -2.825
+      ],
+      "side": "back",
+      "role": "label",
+      "sourceIds": [
+        "photo-7"
+      ],
+      "color": "#ffffff",
+      "notes": "Separate thin paper face at measured body recess, with no shell or hole projection.",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.25,
+          -8.0,
+          8.25,
+          20.6
+        ],
+        "mode": "decal"
+      }
+    }
+  ],
+  "referencePhotos": [
+    {
+      "sourceId": "photo-3",
+      "view": "front",
+      "file": "reference-photo-3.jpg",
+      "sourceSha256": "153da1f138e6199f646484f15f3b72b0c1b41c02f3a0add2d05e16d4f4baa373"
+    },
+    {
+      "sourceId": "photo-7",
+      "view": "back",
+      "file": "reference-photo-7.jpg",
+      "sourceSha256": "426ec6a28d5ceec93b200b44ab46837f6ecc20a19eaab37aa0043930fe1a6a8b"
+    },
+    {
+      "sourceId": "photo-4",
+      "view": "oblique",
+      "file": "reference-photo-4.jpg",
+      "sourceSha256": "07ec3f0056f1e6ca8c5afebddab49117831f1d982d621cdde2805cde531f37ee"
+    }
+  ],
+  "textures": [
+    {
+      "sourceId": "photo-3",
+      "file": "pcb-face.webp",
+      "cropXYXY": [
+        290,
+        181,
+        508,
+        485
+      ],
+      "alphaMask": {
+        "includePolygons": [
+          [
+            [
+              290,
+              181
+            ],
+            [
+              508,
+              181
+            ],
+            [
+              508,
+              485
+            ],
+            [
+              290,
+              485
+            ]
+          ]
+        ],
+        "excludeRects": [
+          [
+            288,
+            180,
+            510,
+            250
+          ],
+          [
+            288,
+            250,
+            353,
+            485
+          ],
+          [
+            451,
+            250,
+            510,
+            485
+          ],
+          [
+            360,
+            342,
+            438,
+            405
+          ]
+        ]
+      },
+      "notes": "Only visible board plane; separate sockets/chips are excluded. Photographic color and silkscreen are not PCB CAD or measured layout.",
+      "sourceSha256": "153da1f138e6199f646484f15f3b72b0c1b41c02f3a0add2d05e16d4f4baa373",
+      "outputPixels": [
+        218,
+        304
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    },
+    {
+      "sourceId": "photo-7",
+      "file": "label.webp",
+      "cropXYXY": [
+        311,
+        166,
+        490,
+        477
+      ],
+      "notes": "Only the physical printed-paper face; shell, holes and screw excluded. Placement is a photo measurement, not a mechanical fit claim.",
+      "sourceSha256": "426ec6a28d5ceec93b200b44ab46837f6ecc20a19eaab37aa0043930fe1a6a8b",
+      "outputPixels": [
+        179,
+        311
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        -100,
+        -90,
+        170
+      ],
+      "span": 62,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -120,
+        65
+      ],
+      "span": 48,
+      "target": [
+        0,
+        -12,
+        2
+      ]
+    }
+  },
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U041-B_Unit_PbHub_v1.1/Structures/Unit_PbHub_v1.1.stl",
+    "sourceSha256": "b10f9d582a6b12e22e7b51b6059517028cb96c1d1c73330460cd184c50499982",
+    "tessellation": {
+      "step": "OpenCascade 7.8.1.1; absolute deflection0.05mm, angle0.2rad, native solids plus orphan shells/faces; units converted by STEP reader to millimetres",
+      "stl": "Original triangles"
+    },
+    "sourceLicense": "MIT; Copyright (c) 2021 M5Stack; see LICENSE-M5Stack.txt",
+    "photoRights": "Official product photographs copyright M5Stack / named manufacturer. No separate open photo license verified; retained for product reference, not relicensed under project MIT.",
+    "sources": [
+      {
+        "id": "photo-7",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_a4540404-eeb3-49cb-aa8d-4f3bdd39bf6b.jpg?v=1660288589",
+        "archiveName": "photo-7.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_a4540404-eeb3-49cb-aa8d-4f3bdd39bf6b.jpg?v=1660288589",
+        "fetchedAt": "2026-11-26T06:04:59Z",
+        "mediaType": "image/jpeg",
+        "bytes": 27487,
+        "sha256": "426ec6a28d5ceec93b200b44ab46837f6ecc20a19eaab37aa0043930fe1a6a8b",
+        "title": "M5Stack U041-B photo-7",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-8",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_8aa2638e-4db4-4926-93d5-c9d272903ec4.jpg?v=1660288588",
+        "archiveName": "photo-8.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_8aa2638e-4db4-4926-93d5-c9d272903ec4.jpg?v=1660288588",
+        "fetchedAt": "2026-11-26T06:05:03Z",
+        "mediaType": "image/jpeg",
+        "bytes": 35473,
+        "sha256": "dec4db387475117f51f6dbb2d2488c64a055dedb06fa74572e8e52ad3a677a24",
+        "title": "M5Stack U041-B photo-8",
+        "kind": "product-photo"
+      },
+      {
+        "id": "protocol",
+        "title": "M5Stack PbHub v1.1 I2C protocol v2 PDF",
+        "kind": "protocol",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-PbHub/main/docs/V2/PbHub_V2_I2C_Protocol.pdf",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-PbHub/main/docs/V2/PbHub_V2_I2C_Protocol.pdf",
+        "fetchedAt": "2026-11-26T06:17:54Z",
+        "mediaType": "application/octet-stream",
+        "archiveName": "protocol.pdf",
+        "status": "fetched",
+        "bytes": 57606,
+        "sha256": "40b0353c30cd063a5f762677ac510b9cecd395b295a17ab8b864724a1dc6e59b"
+      },
+      {
+        "id": "official-shop",
+        "url": "https://shop.m5stack.com/products/i-o-hub-1-to-6-expansion-unit-stm32f0",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/i-o-hub-1-to-6-expansion-unit-stm32f0",
+        "fetchedAt": "2026-11-26T06:04:58Z",
+        "mediaType": "text/html",
+        "bytes": 685029,
+        "sha256": "39dc1a411f63c0021fe263c781ddaf0304fc09aa7c879dd14102b9004fd3b5e1",
+        "title": "M5Stack U041-B official-shop",
+        "kind": "product-page"
+      },
+      {
+        "id": "protocol-v2-page",
+        "title": "Unit PbHub v1.1 I2C Protocol v1",
+        "url": "https://github.com/m5stack/M5Unit-PbHub/blob/main/docs/V1/PbHub_V1_I2C_Protocol.pdf",
+        "archiveName": "protocol-v2-page.html",
+        "status": "fetched",
+        "resolvedUrl": "https://github.com/m5stack/M5Unit-PbHub/blob/main/docs/V1/PbHub_V1_I2C_Protocol.pdf",
+        "fetchedAt": "2026-11-26T06:06:30Z",
+        "mediaType": "text/html",
+        "bytes": 164699,
+        "sha256": "d69fcda8313fce27ec20beaf93def154978239b973706b70f4846737e79dc85e",
+        "kind": "protocol"
+      },
+      {
+        "id": "dimensions",
+        "title": "dimensions",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/793/U040-B_Module_Size_sch_01.png",
+        "archiveName": "dimensions.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/793/U040-B_Module_Size_sch_01.png",
+        "fetchedAt": "2026-11-26T06:06:25Z",
+        "mediaType": "image/jpg",
+        "bytes": 347128,
+        "sha256": "78d6ddcc2ec86ec7d7f4d6302976c3cee28eee25aa3ae4fa4b9a63647f7bacb3",
+        "kind": "dimension-drawing"
+      },
+      {
+        "id": "photo-5",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_e402ab7f-57f0-413b-81ca-e6e82c200884.jpg?v=1769067795",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_e402ab7f-57f0-413b-81ca-e6e82c200884.jpg?v=1769067795",
+        "fetchedAt": "2026-11-26T06:04:59Z",
+        "mediaType": "image/jpeg",
+        "bytes": 23490,
+        "sha256": "80a8777a93839442e7d97cadb8cb44624ad3ab1cf229c5948a0c873d98bb7822",
+        "title": "M5Stack U041-B photo-5",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-2",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_76656cac-41bf-48d3-98c3-7550f7662fba.jpg?v=1660288587",
+        "archiveName": "photo-2.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_76656cac-41bf-48d3-98c3-7550f7662fba.jpg?v=1660288587",
+        "fetchedAt": "2026-11-26T06:04:59Z",
+        "mediaType": "image/jpeg",
+        "bytes": 102094,
+        "sha256": "9f4370f815e30b07b020b7f3ca64d139cc95c48f605d271a042a129e40716e48",
+        "title": "M5Stack U041-B photo-2",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-6",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_dbb4d1ba-79e8-4379-9de3-02a3e8088b84.jpg?v=1769067795",
+        "archiveName": "photo-6.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_dbb4d1ba-79e8-4379-9de3-02a3e8088b84.jpg?v=1769067795",
+        "fetchedAt": "2026-11-26T06:04:59Z",
+        "mediaType": "image/jpeg",
+        "bytes": 19449,
+        "sha256": "6e052e89b620593ca3cecad85e5961baf3c83a126d938b5c9d0d71611ced9f8e",
+        "title": "M5Stack U041-B photo-6",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-4",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_0ea8f132-e9db-431f-b37a-5131d8a413b3.jpg?v=1769067795",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_0ea8f132-e9db-431f-b37a-5131d8a413b3.jpg?v=1769067795",
+        "fetchedAt": "2026-11-26T06:04:59Z",
+        "mediaType": "image/jpeg",
+        "bytes": 26461,
+        "sha256": "07ec3f0056f1e6ca8c5afebddab49117831f1d982d621cdde2805cde531f37ee",
+        "title": "M5Stack U041-B photo-4",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-1",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_f336c702-5093-4634-91cd-f65bdc6934b6.jpg?v=1660288586",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_f336c702-5093-4634-91cd-f65bdc6934b6.jpg?v=1660288586",
+        "fetchedAt": "2026-11-26T06:04:59Z",
+        "mediaType": "image/jpeg",
+        "bytes": 42213,
+        "sha256": "9930a526e4f57469f8d864c91c7afa2e6e39e8b70dc5c07185adb9cfce285092",
+        "title": "M5Stack U041-B photo-1",
+        "kind": "product-photo"
+      },
+      {
+        "id": "schematic",
+        "title": "Unit PbHub v1.1 Schematics PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/579/SHC_UNIT_PBHUB_v1.1.pdf",
+        "archiveName": "schematic.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/579/SHC_UNIT_PBHUB_v1.1.pdf",
+        "fetchedAt": "2026-11-26T06:06:25Z",
+        "mediaType": "application/pdf",
+        "bytes": 157045,
+        "sha256": "12071994fb43685ea09fa54bc3deda37532cf97e21f4f8d918a2bd33a9e61199",
+        "kind": "schematic"
+      },
+      {
+        "id": "cad-license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T06:05:03Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "title": "M5Stack U041-B cad-license",
+        "kind": "license"
+      },
+      {
+        "id": "schematic-image",
+        "title": "Preview",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/579/SHC_UNIT_PBHUB_v1.1_sch_01.png",
+        "archiveName": "schematic-image.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/579/SHC_UNIT_PBHUB_v1.1_sch_01.png",
+        "fetchedAt": "2026-11-26T06:06:25Z",
+        "mediaType": "image/jpg",
+        "bytes": 542445,
+        "sha256": "e25b0b50de830de93a3ede8af841a36be7c03c23dd4b8b051fc899392596672d",
+        "kind": "schematic"
+      },
+      {
+        "id": "photo-3",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_6f5ed339-7cf6-4758-951c-b4ff92c075a5.jpg?v=1769067795",
+        "archiveName": "photo-3.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_6f5ed339-7cf6-4758-951c-b4ff92c075a5.jpg?v=1769067795",
+        "fetchedAt": "2026-11-26T06:04:59Z",
+        "mediaType": "image/jpeg",
+        "bytes": 29325,
+        "sha256": "153da1f138e6199f646484f15f3b72b0c1b41c02f3a0add2d05e16d4f4baa373",
+        "title": "M5Stack U041-B photo-3",
+        "kind": "product-photo"
+      },
+      {
+        "id": "official-docs",
+        "url": "https://docs.m5stack.com/en/products/sku/U041-B",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1",
+        "fetchedAt": "2026-11-26T06:05:02Z",
+        "mediaType": "text/html",
+        "bytes": 138930,
+        "sha256": "7394b4ffdeebadc79dbd2f6602b5343c454db0ba5ae2b2d2aea3d634836de2ba",
+        "title": "M5Stack U041-B official-docs",
+        "kind": "product-page"
+      },
+      {
+        "id": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U041-B_Unit_PbHub_v1.1/Structures/Unit_PbHub_v1.1.stl",
+        "archiveName": "source.stl",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U041-B_Unit_PbHub_v1.1/Structures/Unit_PbHub_v1.1.stl",
+        "fetchedAt": "2026-11-26T06:05:03Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 349884,
+        "sha256": "b10f9d582a6b12e22e7b51b6059517028cb96c1d1c73330460cd184c50499982",
+        "title": "M5Stack U041-B manufacturer-cad",
+        "kind": "manufacturer-cad",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "仅完成来源可追溯的外观模型与连接方案；未实现客体 GPIO/I²C/UART 器件行为，未实机验证。",
+    "厂家 STL 只覆盖壳体/结构件，剔除重复打印排版；没有取得板级 CAD，pcb-main 为 UNKNOWN 占位。",
+    "连接器、紧固件及补建器件的隐藏尺寸为照片/图纸约束近似；接口逐针三维方向未完成独立核验，因此不生成已连接线缆。",
+    "同视角数值照片叠图、透明材质/插接和公开工作台交互仍待浏览器验收；不宣称1:1制造精度。"
+  ],
+  "artifacts": {
+    "label.webp": "26e3d03bcc5ea4e8b43d82d59d5553b019457c0e7f51e07bac4bd68c9a15613b",
+    "reference-photo-7.jpg": "426ec6a28d5ceec93b200b44ab46837f6ecc20a19eaab37aa0043930fe1a6a8b",
+    "geometry.bin": "72eb8c1216f0235f550ad417943384f8dfdcb61ba37c57ba5dcf41afac0b6c8b",
+    "reference-photo-3.jpg": "153da1f138e6199f646484f15f3b72b0c1b41c02f3a0add2d05e16d4f4baa373",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "pcb-face.webp": "4e4adbd068019f09e886272f5e4301255448b9ed034f6d53847a9cad6c30af63",
+    "source.stl": "b10f9d582a6b12e22e7b51b6059517028cb96c1d1c73330460cd184c50499982",
+    "reference-photo-4.jpg": "07ec3f0056f1e6ca8c5afebddab49117831f1d982d621cdde2805cde531f37ee",
+    "dimensions-reference.png": "78d6ddcc2ec86ec7d7f4d6302976c3cee28eee25aa3ae4fa4b9a63647f7bacb3",
+    "schematic-reference.pdf": "12071994fb43685ea09fa54bc3deda37532cf97e21f4f8d918a2bd33a9e61199",
+    "protocol-reference.pdf": "40b0353c30cd063a5f762677ac510b9cecd395b295a17ab8b864724a1dc6e59b"
+  },
+  "supportingAssets": [
+    {
+      "sourceId": "dimensions",
+      "file": "dimensions-reference.png",
+      "sha256": "78d6ddcc2ec86ec7d7f4d6302976c3cee28eee25aa3ae4fa4b9a63647f7bacb3"
+    },
+    {
+      "sourceId": "schematic",
+      "file": "schematic-reference.pdf",
+      "sha256": "12071994fb43685ea09fa54bc3deda37532cf97e21f4f8d918a2bd33a9e61199"
+    },
+    {
+      "sourceId": "protocol",
+      "file": "protocol-reference.pdf",
+      "sha256": "40b0353c30cd063a5f762677ac510b9cecd395b295a17ab8b864724a1dc6e59b"
+    }
+  ]
+}

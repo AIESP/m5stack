@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-hat-cback-driver-a100",
+  "kind": "accessory",
+  "catalogId": "m5stack-hat-cback-driver-a100",
+  "title": "M5Stack CBack Driver HAT · A100",
+  "summary": "CBack Driver 主体有限预览；舵机电压直连 BAT，PortA 共用 I2C，PortB INPUT 同时连主机 G36。无舵机/GPIO行为。",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-11-26T15:44:03Z",
+  "hardwareRevision": "A100; physical/userboard/firmware revision unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A100",
+    "family": "Stick HAT"
+  },
+  "facts": [
+    {
+      "id": "devices",
+      "label": "Exacttarget devices",
+      "value": [
+        "STM32F030F4P6"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "circuit",
+      "label": "Targetsource electricalreview",
+      "value": {
+        "supply": "MCU3V3, Grove5VOUT, servoBATdirect",
+        "i2c": "0x38 SDA=G0 SCL=G26; no externalpullup shown, internal/hostpullups unknown",
+        "servoP3": [
+          "CH2",
+          "CH1",
+          "BAT",
+          "BAT",
+          "GND",
+          "GND"
+        ],
+        "servoP4": [
+          "CH4",
+          "CH3",
+          "BAT",
+          "BAT",
+          "GND",
+          "GND"
+        ],
+        "servoPower": "DirecthostBAT, no regulated5V claim;15mAboardconsumption not4servobudget",
+        "documentConflict": "PortBOUTPUT register0x30 markedR despite outputrole; do not silently reinterpret",
+        "includes": "No includedservos; SG90 isexample only. Board,2M2screws,hexkey,optionalLEGOpiece"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "interface",
+      "label": "Targetinterfaces",
+      "value": {
+        "protocol": "I2C / GPIO / PWM",
+        "header": {
+          "type": "Stick-HAT-8P",
+          "pitchMm": 2.54,
+          "localPin1": "unknown",
+          "autoconnections": false,
+          "schematicP2": {
+            "1": "GND",
+            "2": "5VOUT",
+            "3": "G26/SCL",
+            "4": "G36/INPUT",
+            "5": "G0/SDA",
+            "6": "BAT",
+            "7": "3V3",
+            "8": "5VIN_NC"
+          }
+        },
+        "grove": {
+          "count": 2,
+          "portA": "PassivehostI2Ccontinuation withMCU0x38 onsharedbus",
+          "portB": "INPUT=MCUPA5 ANDHATP2.4G36; OUTPUT=MCUPA4 only; 5V/GND"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "host-default-address",
+      "label": "Hostdefaultaddress",
+      "value": "0x38",
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "included-mechanical-connector",
+      "label": "Included detachable connector and selected source state",
+      "value": {
+        "includes": "1 LEGO compatible connector,2M2×5screws,hexkey",
+        "geometry": "Separate raised crossbar/bosses/centralstep/lowerringears",
+        "selectedState": "Photo3 no-host fitted connector, empty small bores",
+        "hostContext": "Photo0/4 Stick host excluded; do not add host-installed screws"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-3",
+        "photo-4",
+        "dimensions"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "A100 official documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/A100",
+      "resolvedUrl": "https://docs.m5stack.com/en/hat/Hat_CBack_Driver",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:31Z",
+      "mediaType": "text/html",
+      "bytes": 134760,
+      "sha256": "e77ccc014d73a74c749ca7b6cf188719c276c3c88df54a93cc48ddd687b65f4d",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Raw HTML archive is research-local, not publicly mirrored or needed by frozen geometry rebuild. Original archiveName/URL/UTC/SHA/bytes identify unchanged acquired HTTP bytes, not a public local URL. documentation-evidence.json is an independently hashed derived complete-product-article excerpt, not HTTP bytes.\nPreserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"docs.html\"}"
+    },
+    {
+      "id": "shop",
+      "title": "A100 official product",
+      "url": "https://shop.m5stack.com/products/c-back-hat-with-servo-driver-stm32f0.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/c-back-hat-with-servo-driver-stm32f0.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:35Z",
+      "mediaType": "text/javascript",
+      "bytes": 13837,
+      "sha256": "54a0806e45061115714a5f7afc908eba0a1c864a5fa369b274cad47890ead0f5",
+      "archiveName": "shop.json",
+      "kind": "shop-product",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"shop.json\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "A100 official photo 0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_01.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_01.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:41Z",
+      "mediaType": "image/jpg",
+      "bytes": 279746,
+      "sha256": "5b675df56c582d2774b8f207da06f606fd8ec784b05a2177f2f5f25f61f33fe6",
+      "archiveName": "reference-photo-0.jpg",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-0.jpg\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "A100 official photo 1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_02.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_02.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:41Z",
+      "mediaType": "image/jpg",
+      "bytes": 86168,
+      "sha256": "7e747d669730826217e7e8dc2bcfdcbbe715d02c6c912762589a73f6c934eb8c",
+      "archiveName": "reference-photo-1.jpg",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-1.jpg\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "A100 official photo 2",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-weight.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-weight.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:41Z",
+      "mediaType": "image/jpg",
+      "bytes": 225875,
+      "sha256": "834509d9c8ab24685d46a07ad788deb6b6f141a08b77121956ec9733d6b005ce",
+      "archiveName": "reference-photo-2.jpg",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-2.jpg\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "A100 official photo 3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_03.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:42Z",
+      "mediaType": "image/webp",
+      "bytes": 28902,
+      "sha256": "57a7c6ee9841a91c49d24283d8fe68c1a2fc6ecc57b1ee6d6f84c042b5f0dc94",
+      "archiveName": "reference-photo-3.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-3.webp\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "A100 official photo 4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_03.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_03.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:45Z",
+      "mediaType": "image/jpg",
+      "bytes": 80766,
+      "sha256": "4ed1987d3e284cd71f1217a6d44a1ac451e08bd18923a974007a20c316fabcad",
+      "archiveName": "reference-photo-4.jpg",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-4.jpg\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "A100 official photo 5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_05.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_05.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:47Z",
+      "mediaType": "image/webp",
+      "bytes": 36234,
+      "sha256": "f7b78893f0d3a7c722e0d4bb7e631c4b141746112d1f3c2f8a89d961290409e4",
+      "archiveName": "reference-photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-5.webp\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "A100 official schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:48Z",
+      "mediaType": "image/webp",
+      "bytes": 137832,
+      "sha256": "38624912fb9135b9b6b37974f2d7311e75a49e5973e6544ee964d0aec3d97a4a",
+      "archiveName": "schematic.webp",
+      "kind": "schematic",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"schematic.webp\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "A100 official dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-hatcback_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-hatcback_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:52Z",
+      "mediaType": "image/jpg",
+      "bytes": 290297,
+      "sha256": "58736062d80c8ad66d3e0fc8178cd38c61acf7bbdeed607c4bb283639e9ba338",
+      "archiveName": "dimensions.png",
+      "kind": "dimension-drawing",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"dimensions.png\"}"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "A100 official dimensions-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:58Z",
+      "mediaType": "application/pdf",
+      "bytes": 65567,
+      "sha256": "ce61b7249b1f29e2a1c6aee7dacb7162f2d8f83201dcaa677f09c9193755472d",
+      "archiveName": "dimensions-pdf.pdf",
+      "kind": "dimension-drawing",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"dimensions-pdf.pdf\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-hatcback_page_01.png"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "TruePCBoutline/layout/stackup",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Partial UNKNOWN carrier; photoPCBprint doesnotestablish fullsourceCAD."
+    },
+    {
+      "id": "local-pin-fit",
+      "label": "Local3Dpin1/insertion/keyfit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "No connectedanchors; schematicnets notmeasuredmatingpose."
+    },
+    {
+      "id": "guest-behavior",
+      "label": "Guestbehavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Source-backed visual-only preview."
+    },
+    {
+      "id": "cross-brand-power",
+      "label": "Cross-brand/aggregatepower acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Perport supplydirection/pullups/logic/address andsourcehostmapping mustbeverified; no universalQwiic/Grove/Stick acceptance."
+    },
+    {
+      "id": "connector-hidden-joining-plane",
+      "label": "LEGO connector hidden receiver depth/material of rear center points",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-3"
+      ],
+      "notes": "Visible depth estimated ±0.8mm; hidden interface/fastener shafts and material of rear center points unverified. Not a manufacturer CAD/fit model."
+    }
+  ],
+  "collectionNotes": [
+    "CBack Driver 主体有限预览；舵机电压直连 BAT，PortA 共用 I2C，PortB INPUT 同时连主机 G36。无舵机/GPIO行为。",
+    "A100 selected no-host state includes the detachable LEGO-compatible connector seen separately inphoto0 and fitted with empty small bores inphoto3. Raised front crossbar/annular bosses/step/ring ears reconstructed as separate mechanical assembly resource, no standalone consumable SKU. Two silver M2×5 heads appear in host-installed photo0/4 context, not added to no-host state; rear central points material/function unverified. Hidden receiver/join depth estimated ±0.8mm, not CAD/fit.",
+    "No target3DCAD; own boundedLhook/exposedboardframe from exacttarget23.74x49.12x21drawing/photos. Roundedshop23.7x49.2separate. Reject footeronlyvectorcycle as wholecase.",
+    "Source-backed visual-only, no guestI2C/UART/I2S/audio/motor/encoder/GPIO/PWM/LED/OLED behavior or hostinput/ledIndex; connectedanchors disabled.",
+    "Sourceelectricalnettables are separate from local3Dpin1/key/insertion/mating pose, allunverified; neitheruniversalStick norGrove/Qwiiccompatibility inferred.",
+    "Partialcarrier/truelayers/stackup/hiddenwires/components/assemblyremain UNKNOWN; staticvisiblegeometry doesnotestablishPCB CAD.",
+    "Drawing/photo-builtfeatures have boundedestimates, uncalibratedsourcecamera/color and no1:1/mechanicalfit acceptance. Shellcolor affects onlycase, notboard/metal/connector/paper/unlitlenses.",
+    "OriginalHTTPHTML andreceipt research-local unchanged; independentpublic productexcerpt, no unrelatedfooter/contactscript. Officialphotos/derivatives have no separatelyverifiedopenlicense, not relicensedMIT.",
+    "ActualThree/CPU/offlinebytechecks do not establishbrowser/WebGL/firmware/physicalbehavior. Pureloosecable/screw/hexkey/mechanicalLEGOconsumables excludedstandalone; fittedfunctionalportsretained.",
+    "ServopowerdirectBAT, notregulated5V; board15mA notservoaggregatebudget. PortApassiveI2C sharesaddressspace; PortBINPUT sharedhostG36 andMCUPA5.",
+    "Mainframe/hookreconstructionnotmanufacturerCAD; sourcePCBimage notprintedontoplastic. No servosincluded, optionalStickhostincontextphotos notmodeled."
+  ]
+}

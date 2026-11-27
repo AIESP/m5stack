@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-8encoder-u153",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-8encoder-u153",
+  "title": "8Encoder",
+  "summary": "8Encoder，I²C输入控制模块；当前仅静态3D与资料适配。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T08:35:20Z",
+  "hardwareRevision": "U153; exact purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U153"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact-SKU declared controller",
+      "value": "STM32F030C8T6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32F030C8T6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "RGB",
+      "value": "WS2812C-2020",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Input Voltage",
+      "value": "5v",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Communication Interface",
+      "value": "I2C Communication @0x41",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Press Life",
+      "value": ">50000 times",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Product Size",
+      "value": "128.0 x 24.0 x 25.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Product Weight",
+      "value": "43.9g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Package Size",
+      "value": "131.0 x 27.0 x 27.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Gross Weight",
+      "value": "52.7g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit 8Encoder",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-port",
+      "label": "External interface",
+      "value": {
+        "protocol": "I2C",
+        "default7BitAddress": "0x41",
+        "powerV": 5,
+        "ports": 1,
+        "connector": "HY2.0-4P",
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "schematic-observation",
+      "label": "Exact-SKU circuit observation",
+      "value": "BL8075CB5TR33 regulator3.3V,4.7k SDA/SCL pullups3.3V; PB10SCL/PB11SDA. EightEC11A encoders with A/B channels, separate push contacts toPB2..PB9, switchPB1; nineWS2812C-2020 on3.3V, PB0data.10k input pullups and100nF debounce capacitors visible.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Schematic netlist is not physical layout or proof of user-owned board revision."
+    },
+    {
+      "id": "i2c-address-plan",
+      "label": "Documented address configuration",
+      "value": "Manufacturer protocol includes an address-setting field. Distinct default addresses in this batch can coexist; same-model defaults must be individually readdressed using applicable firmware or isolated behind an I2C mux. Never send an address-write broadcast while same-address nodes are all active.",
+      "sourceIds": [
+        "protocol-manual"
+      ],
+      "basis": "official",
+      "notes": "Address field exact byte/register, valid range and persistence must match the exact firmware version; no guest register behavior implemented."
+    },
+    {
+      "id": "internal-firmware-investigation",
+      "label": "Exact official internal firmware research",
+      "value": {
+        "repository": "https://github.com/m5stack/M5Unit-8Encoder-Internal-FW",
+        "commitObservedInFetchedGitHubPage": "d822bd3e9d0b628a92131782a689fdb5882653d2",
+        "readmeSource": "https://raw.githubusercontent.com/m5stack/M5Unit-8Encoder-Internal-FW/d822bd3e9d0b628a92131782a689fdb5882653d2/README.md",
+        "images": [
+          {
+            "role": "internal-peripheral-firmware-reference",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Unit-8Encoder-Internal-FW/d822bd3e9d0b628a92131782a689fdb5882653d2/firmware/M5Unit-8Encoder-Internal-FW-V2.hex",
+            "path": "firmware/M5Unit-8Encoder-Internal-FW-V2.hex",
+            "status": "linked",
+            "target": "STM32F030C8T6",
+            "notes": "Linked only; no downloaded image SHA256, no execution or host-M5Burner firmware mapping."
+          },
+          {
+            "role": "internal-peripheral-firmware-reference",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Unit-8Encoder-Internal-FW/d822bd3e9d0b628a92131782a689fdb5882653d2/firmware/U153-M5Unit-8Encoder-Internal-FW-STM32F030C8-V3-20260930.hex",
+            "path": "firmware/U153-M5Unit-8Encoder-Internal-FW-STM32F030C8-V3-20260930.hex",
+            "status": "linked",
+            "target": "STM32F030C8T6",
+            "notes": "Linked only; no downloaded image SHA256, no execution or host-M5Burner firmware mapping."
+          }
+        ],
+        "status": "official source repository and pinned README found; image applicability not validated"
+      },
+      "sourceIds": [
+        "official-docs",
+        "internal-readme"
+      ],
+      "basis": "official",
+      "notes": "Internal STM32 accessory firmware is separate from ESP32 host firmware. API tree lookup returned403 and is retained as a failed receipt; HTML/README fallback succeeded. No factory image downloaded/executed, no XiaoZhi host identity invented."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multi-module / hub plan",
+      "value": "A passive I2C/Grove hub shares the host bus. Multiple modules require unique active7-bit addresses, compatible pullups and aggregate power/capacitance. A PCA9548A mux isolates address domains by channel; neither a hub nor a second physical socket creates another MCU bus.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Cross-brand compatibility",
+      "value": "HY2.0 Grove and Qwiic JST-SH are mechanically different. This product requires5V power. Exact schematic shows3.3V signal pullups; a correctly wired adapter with separate5V power may share a compatible3.3V I2C bus after full pullup/logic checks. Qwiic3.3V power alone is not a5V substitute. Other-brand Grove also needs explicit pin roles, voltage and I2C protocol; never use analog/digital/UART Grove merely because it fits.",
+      "sourceIds": [
+        "official-docs",
+        "qwiic-spec",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "M5Stack host compatibility policy",
+      "value": "Require an actual selected host profile with resolved I2C SDA/SCL pins and5V/GND route. Use exact Core/Core2/CoreS3/Stick/Atom external-port records rather than inheriting all M5Stack products. A UART/GPIO port with the same shell is not automatically compatible. None of these accessories is itself an ESP32 host/controller kit.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-boundary",
+      "label": "Implemented scope",
+      "value": "Source knowledge, static part materials, source-backed geometry and safe inspection only. No I2C guest execution, EEPROM/address writes, input dispatch, RGB output mapping or connected cable anchors.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "source-observation-protocol-fw-version-scope",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "protocol-fw-version-scope",
+        "sourceIds": [
+          "protocol-manual",
+          "internal-image-directory"
+        ],
+        "notes": "I2C protocol PDF labels FWV2; exact official image directory also containsV3-20260930. Neither identifies the purchased-board version; no blind register/bootloader compatibility promise."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "protocol-manual",
+        "internal-image-directory"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    },
+    {
+      "id": "source-observation-case-depth-disagreement",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "case-depth-disagreement",
+        "sourceIds": [
+          "manufacturer-cad",
+          "dimensions"
+        ],
+        "notes": "Corresponding SKU exact STL assembled case is10mm; official dimension drawing says8mm. Native mesh kept at scale1, complete knob top23/25mm. Related hidden fit remains unknown."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-cad",
+        "dimensions"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack U153 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_3ecfe5f0-c71e-4efe-a87c-e6423d999dcf.jpg?v=1668765001",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_3ecfe5f0-c71e-4efe-a87c-e6423d999dcf.jpg?v=1668765001",
+      "fetchedAt": "2026-11-26T08:10:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22090,
+      "sha256": "864c8ebc70157270991e034531318fbd588c6b9001c988c04bfbd32f0b2c4bdf"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack U153 official photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_395e226c-7ce8-40f1-8f9e-eed025019038.jpg?v=1668765000",
+      "archiveName": "photo-10.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_395e226c-7ce8-40f1-8f9e-eed025019038.jpg?v=1668765000",
+      "fetchedAt": "2026-11-26T08:10:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 49467,
+      "sha256": "9f12b6c35eaba86db70c9fa7b34703c1e0ea826232e3566a09e48f23dc20b294"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U153 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_efaf7db4-5f50-49e3-aec5-0a45f45717eb.jpg?v=1668764999",
+      "archiveName": "photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_efaf7db4-5f50-49e3-aec5-0a45f45717eb.jpg?v=1668764999",
+      "fetchedAt": "2026-11-26T08:10:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31540,
+      "sha256": "b478779ee57990f90d14d3c7552c563fb155e73a7b1f0e3c21fc7ff49a24ddba"
+    },
+    {
+      "id": "protocol-manual",
+      "title": "Official 8Encoder I2C protocol linked from internal firmware README",
+      "kind": "protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-8Encoder/main/docs/8Encoder_I2C_Protocol.pdf",
+      "archiveName": "protocol-manual.pdf",
+      "discoveredFrom": "internal-readme",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-8Encoder/main/docs/8Encoder_I2C_Protocol.pdf",
+      "fetchedAt": "2026-11-26T08:32:58Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 51120,
+      "sha256": "75d5443ebe7e145622a5441720eb5d084c9f39055a25f2d0abdd78eb8a6ae8e6"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U153 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/8-encoder-unit-stm32f030",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/8-encoder-unit-stm32f030",
+      "fetchedAt": "2026-11-26T08:10:18Z",
+      "mediaType": "text/html",
+      "bytes": 701341,
+      "sha256": "8086d7c7864f2d920d7d76de0b4b69899ba1e096118d3a5ee2c1508041c1239d"
+    },
+    {
+      "id": "internal-image-directory",
+      "title": "Official pinned internal firmware image directory",
+      "kind": "firmware-source",
+      "url": "https://github.com/m5stack/M5Unit-8Encoder-Internal-FW/tree/d822bd3e9d0b628a92131782a689fdb5882653d2/firmware",
+      "archiveName": "internal-image-directory.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Unit-8Encoder-Internal-FW/tree/d822bd3e9d0b628a92131782a689fdb5882653d2/firmware",
+      "fetchedAt": "2026-11-26T08:32:05Z",
+      "mediaType": "text/html",
+      "bytes": 165153,
+      "sha256": "c889ff4e664153aeffe084377bc28496bc3f2ad9aca9bd6332ad1b81cac5d026"
+    },
+    {
+      "id": "dimensions",
+      "title": "U153 Model Size",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Encoder/img-55ebb676-2b3c-4b9a-a192-b85bf0d1a87c.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Encoder/img-55ebb676-2b3c-4b9a-a192-b85bf0d1a87c.png",
+      "fetchedAt": "2026-11-26T08:11:43Z",
+      "mediaType": "image/png",
+      "bytes": 602774,
+      "sha256": "8f63277c68e8ff2d519ebe9f18c706ac5916f9a90e49c640b0b0dda91d5b61b3"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U153 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c2115cdd-6e55-453e-9b6c-57cb52e90b47.jpg?v=1668765000",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c2115cdd-6e55-453e-9b6c-57cb52e90b47.jpg?v=1668765000",
+      "fetchedAt": "2026-11-26T08:10:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21874,
+      "sha256": "4d55b9068b9a6cf33385603caf33912143837137cef15bd60df73da4b64bac75"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit 8Encoder Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/607/SCH_UNIT_8Encoder_V1.01.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/607/SCH_UNIT_8Encoder_V1.01.pdf",
+      "fetchedAt": "2026-11-26T08:11:38Z",
+      "mediaType": "application/pdf",
+      "bytes": 81588,
+      "sha256": "4abdba0a16c39dccb39a41ef740529364fce89cd0d38397b534a3ef650354be2"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U153 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_779896e2-d383-4c38-96f4-7dba7c26cce8.jpg?v=1668765000",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_779896e2-d383-4c38-96f4-7dba7c26cce8.jpg?v=1668765000",
+      "fetchedAt": "2026-11-26T08:10:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 114356,
+      "sha256": "1797db299245b2832a7e4d7af55d534b2a747e7638a18b20e458bd7e0f66dd46"
+    },
+    {
+      "id": "internal-readme",
+      "title": "Official exact-SKU internal peripheral firmware README pinned commit",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-8Encoder-Internal-FW/d822bd3e9d0b628a92131782a689fdb5882653d2/README.md",
+      "archiveName": "internal-readme.md",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-8Encoder-Internal-FW/d822bd3e9d0b628a92131782a689fdb5882653d2/README.md",
+      "fetchedAt": "2026-11-26T08:32:05Z",
+      "mediaType": "text/plain",
+      "bytes": 275,
+      "sha256": "6852068a1b2cb7953375e8ba1f8e716c449c0ab6b8c591215e7257589ed3366a"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U153 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_0b491f42-ac33-4202-a7bf-14e4071b889b.jpg?v=1668765002",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_0b491f42-ac33-4202-a7bf-14e4071b889b.jpg?v=1668765002",
+      "fetchedAt": "2026-11-26T08:10:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21614,
+      "sha256": "2b687998e6f724a576d8687170139c53d0f0a7185d732c73db84b68db757819d"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U153 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_0e88ac6c-22e0-432b-9bd1-d4166ca707de.jpg?v=1668765000",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_0e88ac6c-22e0-432b-9bd1-d4166ca707de.jpg?v=1668765000",
+      "fetchedAt": "2026-11-26T08:10:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24905,
+      "sha256": "00794b35b90ec700dfdf17a384f9d3026be098cca4b5b6ce31642e768bdaccf8"
+    },
+    {
+      "id": "internal-firmware-tree",
+      "title": "Official peripheral internal firmware fixed tree",
+      "kind": "firmware-source",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-8Encoder-Internal-FW/git/trees/HEAD?recursive=1",
+      "status": "failed",
+      "attemptedAt": "2026-11-26T08:30:13Z",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U153 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edc5fd51-8f61-441d-afca-b71d765f3cd6.jpg?v=1668764999",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edc5fd51-8f61-441d-afca-b71d765f3cd6.jpg?v=1668764999",
+      "fetchedAt": "2026-11-26T08:10:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 39137,
+      "sha256": "d82a8bdd0f8429b3eee30b103d0b09e15f1e8d81ebc598ad6693f1152ae47f06"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U153 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_abb0aab7-6d73-40da-9932-982c009220c0.jpg?v=1668765001",
+      "archiveName": "photo-9.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_abb0aab7-6d73-40da-9932-982c009220c0.jpg?v=1668765001",
+      "fetchedAt": "2026-11-26T08:10:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18985,
+      "sha256": "136358f5ebd9dbf8acaf2a94e933bc706c345a2d2022c89d34727f07f031ae7d"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Unit 8Encoder Internal Firmware",
+      "url": "https://github.com/m5stack/M5Unit-8Encoder-Internal-FW",
+      "kind": "firmware-source",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Unit-8Encoder-Internal-FW",
+      "fetchedAt": "2026-11-26T08:11:42Z",
+      "mediaType": "text/html",
+      "bytes": 216053,
+      "sha256": "51d1b21b77aef85f08503ce567ef1464997e64839851d544fee04ddd12674b2e"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U153 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/607/SCH_UNIT_8Encoder_V1.01_sch_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/607/SCH_UNIT_8Encoder_V1.01_sch_01.png",
+      "fetchedAt": "2026-11-26T08:11:39Z",
+      "mediaType": "image/jpg",
+      "bytes": 898590,
+      "sha256": "75d0558295a7325c0499d532af4081b0cf764bf37f0287085b962283fccbb332"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U153 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_227468f1-5c48-46ba-a158-1654e65b9429.jpg?v=1668765000",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_227468f1-5c48-46ba-a158-1654e65b9429.jpg?v=1668765000",
+      "fetchedAt": "2026-11-26T08:10:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25190,
+      "sha256": "4beb58c4a5e4c66f4d9b410fc140fcc3bc53715708a049987cdce2c71978d12c"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U153 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U153",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_8Encoder",
+      "fetchedAt": "2026-11-26T08:10:28Z",
+      "mediaType": "text/html",
+      "bytes": 139249,
+      "sha256": "8bd424247cf8381c66431123456bbcaccdde75f273a104cd0919f3ebe4ebe7ae"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U153 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U153_Unit_8Encoder/Structures/Unit_8Encoder.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U153_Unit_8Encoder/Structures/Unit_8Encoder.stl",
+      "fetchedAt": "2026-11-26T08:11:41Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 1150884,
+      "sha256": "5b45475396b14f6def172c2b3cf20ed42471a4a8c049ec3c0316a8f89e25ef09"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U153 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_0b491f42-ac33-4202-a7bf-14e4071b889b.jpg?v=1668765002",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_0b491f42-ac33-4202-a7bf-14e4071b889b.jpg?v=1668765002",
+      "fetchedAt": "2026-11-26T08:10:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21614,
+      "sha256": "2b687998e6f724a576d8687170139c53d0f0a7185d732c73db84b68db757819d"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U153 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_3ecfe5f0-c71e-4efe-a87c-e6423d999dcf.jpg?v=1668765001",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_3ecfe5f0-c71e-4efe-a87c-e6423d999dcf.jpg?v=1668765001",
+      "fetchedAt": "2026-11-26T08:10:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22090,
+      "sha256": "864c8ebc70157270991e034531318fbd588c6b9001c988c04bfbd32f0b2c4bdf"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U153 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edc5fd51-8f61-441d-afca-b71d765f3cd6.jpg?v=1668764999",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edc5fd51-8f61-441d-afca-b71d765f3cd6.jpg?v=1668764999",
+      "fetchedAt": "2026-11-26T08:10:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 39137,
+      "sha256": "d82a8bdd0f8429b3eee30b103d0b09e15f1e8d81ebc598ad6693f1152ae47f06"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_3ecfe5f0-c71e-4efe-a87c-e6423d999dcf.jpg?v=1668765001",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_395e226c-7ce8-40f1-8f9e-eed025019038.jpg?v=1668765000"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_efaf7db4-5f50-49e3-aec5-0a45f45717eb.jpg?v=1668764999"
+    },
+    {
+      "id": "protocol-manual",
+      "sourceId": "protocol-manual",
+      "role": "protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-8Encoder/main/docs/8Encoder_I2C_Protocol.pdf",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/protocol-manual.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Encoder/img-55ebb676-2b3c-4b9a-a192-b85bf0d1a87c.png",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/dimensions.png"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c2115cdd-6e55-453e-9b6c-57cb52e90b47.jpg?v=1668765000"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/607/SCH_UNIT_8Encoder_V1.01.pdf",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_779896e2-d383-4c38-96f4-7dba7c26cce8.jpg?v=1668765000"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_0b491f42-ac33-4202-a7bf-14e4071b889b.jpg?v=1668765002",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_0e88ac6c-22e0-432b-9bd1-d4166ca707de.jpg?v=1668765000"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edc5fd51-8f61-441d-afca-b71d765f3cd6.jpg?v=1668764999",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_abb0aab7-6d73-40da-9932-982c009220c0.jpg?v=1668765001"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/607/SCH_UNIT_8Encoder_V1.01_sch_01.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_227468f1-5c48-46ba-a158-1654e65b9429.jpg?v=1668765000"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U153_Unit_8Encoder/Structures/Unit_8Encoder.stl",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_0b491f42-ac33-4202-a7bf-14e4071b889b.jpg?v=1668765002",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_3ecfe5f0-c71e-4efe-a87c-e6423d999dcf.jpg?v=1668765001",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edc5fd51-8f61-441d-afca-b71d765f3cd6.jpg?v=1668764999",
+      "localUrl": "./assets/m5stack-unit-8encoder-u153/reference-photo-1.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned board revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU not exact purchased board revision/firmware."
+    },
+    {
+      "id": "board-layout",
+      "label": "PCB engineering/layout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "No exact board CAD/PcbDoc/Gerber/placement source. Photographed appearances do not prove thickness/layers/routing or package footprint."
+    },
+    {
+      "id": "pin1-pose",
+      "label": "Physical pin1 / mirrored 3D pose",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "Mouth axis is photo-derived; four-pin local orientation and insertion fit unverified, cables disabled."
+    },
+    {
+      "id": "safe-chain-count",
+      "label": "Guaranteed fan-out / node count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supply/wire/contact limits and combined pullups/capacitance not proven. No arbitrary chain-length claim."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU photos and circuit reviewed independently even when native STL cases are byte-identical.",
+    "Static mechanical controls are not advertised as implemented guest inputs.",
+    "Original printed art remains independent from recolorable plastic/metal/PCB.",
+    "Manufacturer internal MCU firmware is separate from M5Stack host firmware and requires exact target/revision applicability."
+  ]
+}

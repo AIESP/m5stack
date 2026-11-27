@@ -1,0 +1,648 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-atomic-tfcard-a135",
+  "kind": "accessory",
+  "catalogId": "m5stack-atomic-tfcard-a135",
+  "title": "M5Stack ATOMIC TFCard · A135",
+  "summary": "SPI microSD读写底座；官方标16GB FAT/FAT32，CS路由有未决项，当前没有客体存储传输。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T06:49:18Z",
+  "hardwareRevision": "A135; user hardware revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A135",
+    "family": "ATOMIC Base",
+    "controller": "SPI microSD socket"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "SKU/主要器件",
+      "value": {
+        "sku": "A135",
+        "controller": "SPI microSD socket"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "pin-map",
+      "label": "官方底部接口针表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "",
+          "",
+          "1",
+          "3V3"
+        ],
+        [
+          "",
+          "2",
+          "3",
+          ""
+        ],
+        [
+          "",
+          "4",
+          "5",
+          "SPI_MOSI"
+        ],
+        [
+          "5V",
+          "6",
+          "7",
+          "SPI_CLK"
+        ],
+        [
+          "GND",
+          "8",
+          "9",
+          "SPI_MISO"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "compatibility-restriction",
+      "label": "官方排除主控",
+      "value": [
+        "C008-C"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "compat-layer"
+      ]
+    },
+    {
+      "id": "size-conflict",
+      "label": "规格表与尺寸图",
+      "value": {
+        "specificationTable": "24x48x18mm",
+        "drawing": "24x48x17.5mm"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "common-board-template",
+      "label": "Common Type A板形模板",
+      "value": {
+        "width": 20,
+        "length": 43.8,
+        "thickness": 1,
+        "claim": "common template, not target SKU PCB layout"
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "common-atomic-cad"
+      ],
+      "method": "Native Common Atomic Type A STEP component bounding box read with OpenCascade; only rigid placement, no scale.",
+      "unit": "mm"
+    },
+    {
+      "id": "host-pin-differences",
+      "label": "主控GPIO矩阵",
+      "value": {
+        "C008": {
+          "2": "G21",
+          "3": "G22",
+          "4": "G25",
+          "5": "G19",
+          "7": "G23",
+          "9": "G33"
+        },
+        "C008-B": {
+          "2": "G21",
+          "3": "G22",
+          "4": "G25",
+          "5": "G19",
+          "7": "G23",
+          "9": "G33"
+        },
+        "C008-C": {
+          "2": "G21",
+          "3": "G22/I2S_DOUT",
+          "4": "G25",
+          "5": "G19/I2S_BLCK",
+          "7": "G23/I2S_DIN",
+          "9": "G33/I2S_LRCK"
+        },
+        "C123": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        },
+        "C124": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        },
+        "C126": {
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "7": "G7",
+          "9": "G8"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "compat-hosts"
+      ],
+      "notes": "Physical bus pins map to different GPIOs on original ATOM and S3/S3R. No runtime implementation is inferred."
+    },
+    {
+      "id": "storage",
+      "label": "存储事实",
+      "value": {
+        "bus": "SPI",
+        "capacityMaxGb": 16,
+        "filesystems": [
+          "FAT",
+          "FAT32"
+        ],
+        "physicalSlot": "microSD",
+        "guestTransport": "not implemented",
+        "defaultImagePolicy": "64MiB FAT32 when accessory storage is implemented; never overwrite existing user image"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "cad-source-scope",
+      "label": "专用CAD检索范围",
+      "value": "Exact SKU names absent from the fixed M5_Hardware repository tree and no Structures link on these product pages; Common Atomic Type A is a blank PCB template, not a substitute exact SKU assembly.",
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-hardware-tree",
+        "official-docs",
+        "common-atomic-cad"
+      ]
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "官方程序调查",
+      "value": "Official documentation provides host-side examples/EasyLoader links. These accessories contain no standalone ESP32 host; a host example is not accessory factory firmware.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Supported Type",
+      "value": "16GB FAT/FAT32 microSD",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Product Size",
+      "value": "48 x 24 x 18mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Product Weight",
+      "value": "8.8g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Package Size",
+      "value": "136 x 92 x 20mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Gross Weight",
+      "value": "10.9g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimensions-pdf",
+      "title": "Atomic TFCard Base Model Size PDF",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/912/A077-atomic.pdf",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/912/A077-atomic.pdf",
+      "fetchedAt": "2026-11-26T06:26:15Z",
+      "mediaType": "application/pdf",
+      "bytes": 68552,
+      "sha256": "5563286ff9df4ea22e0aa5fa2a8ffda0d01be1af281891ce864f83ee999e334d"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack A135 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/atomic-tf-card-reader",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/atomic-tf-card-reader",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "text/html",
+      "bytes": 688790,
+      "sha256": "b3fd8b839518d4ab9437eb87ddda4f89928f20458e1abc62c03df2a48d70eacc"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack A135 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_51e57f30-5c83-4e74-b37a-6f51334f8981.webp?v=1700201756",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_51e57f30-5c83-4e74-b37a-6f51334f8981.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20432,
+      "sha256": "3631578fb0ecad5ad62e384fda827bdf87ff2ca2e60370faf1ea8e68ea781b90"
+    },
+    {
+      "id": "dimensions",
+      "title": "dimensions",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/912/A077-atomic_page_01.png",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/912/A077-atomic_page_01.png",
+      "fetchedAt": "2026-11-26T06:26:16Z",
+      "mediaType": "image/jpg",
+      "bytes": 1393132,
+      "sha256": "22711e4022229e9dd2cc45df082daddc85961300e5485fcc94d44977c0094710"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack A135 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_9d784ac5-8348-42b7-9164-1f9f7604bb7c.webp?v=1700201756",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_9d784ac5-8348-42b7-9164-1f9f7604bb7c.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18880,
+      "sha256": "f1c5c32f6bbef440703963c648f1c0e9e14d439e4d22244f97a65189c88c7ed3"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack A135 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_aa5d8a5f-e48d-4d3e-bcda-d7b1c894c905.webp?v=1700201756",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_aa5d8a5f-e48d-4d3e-bcda-d7b1c894c905.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41162,
+      "sha256": "bc6e87bf81c94a9ff9e6263e012419bb27214c1503ef65afe449eb1af89decf0"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack A135 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_436ac360-c960-4deb-81db-ff7618dded7f.webp?v=1700201756",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_436ac360-c960-4deb-81db-ff7618dded7f.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22893,
+      "sha256": "8b0737792a2d069d5cab66d5d946f702fb0c91174206bd346d53f3104e9993ee"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack A135 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ba3659b5-b82d-4e70-9baf-8e91e1761a7b.webp?v=1700201756",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ba3659b5-b82d-4e70-9baf-8e91e1761a7b.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 55585,
+      "sha256": "755ca26f0d887a0ae4429d69cc9710e8dec1e75c3095f391ee9b1bb139d649c6"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack A135 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_e4abbd63-e095-44b5-9417-b69ddf3c620c.webp?v=1700201756",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_e4abbd63-e095-44b5-9417-b69ddf3c620c.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 33517,
+      "sha256": "3d1ac744f4a46d278d351e6cac142cb58c9ae9dd890465d83480c3ccec8a8572"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack A135 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b74affad-0d6b-4434-af20-9e9cbdf6d1ee.webp?v=1700201756",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b74affad-0d6b-4434-af20-9e9cbdf6d1ee.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 98708,
+      "sha256": "b1c25efc5304a957324b144d413610b7165fc943a90e06b2800a1b0a5c38ff6c"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack A135 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_e9358442-1bbd-40df-bfef-82397c9a951b.webp?v=1700201756",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_e9358442-1bbd-40df-bfef-82397c9a951b.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 38661,
+      "sha256": "6e00ff13c9bf6d7c91732c7f99ade946fee966a283e64e3e90a48bf0e72fbb82"
+    },
+    {
+      "id": "compat-layer",
+      "title": "M5Stack official ATOMIC compatibility data",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_atomic_compatible.json",
+      "archiveName": "compat-layer.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_atomic_compatible.json",
+      "fetchedAt": "2026-11-26T06:30:07Z",
+      "mediaType": "application/json",
+      "bytes": 13657,
+      "sha256": "b90bce0c9322e83e178806ab83441ecb32fedbbbd9f56c5027d0245790a2b5f2"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack A135 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_58ada13a-6e30-4797-891d-7d6593f57f2a.webp?v=1700201756",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_58ada13a-6e30-4797-891d-7d6593f57f2a.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41750,
+      "sha256": "fc8656e3db727432dfa09d9150569277fbdb1441ea7a48e9d750a9ef3978f11c"
+    },
+    {
+      "id": "wiring-image-1",
+      "title": "schematics",
+      "kind": "pin-map",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20TF-Card%20Reader/img-88bbd018-3961-4acb-b12e-83c16a1accb7.webp",
+      "archiveName": "wiring-image-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20TF-Card%20Reader/img-88bbd018-3961-4acb-b12e-83c16a1accb7.webp",
+      "fetchedAt": "2026-11-26T06:30:04Z",
+      "mediaType": "image/webp",
+      "bytes": 21334,
+      "sha256": "3d4abface7a9b356c8350c26f1ae7deb1e5cda1f7ba2f24212b3f67fea0a67d2"
+    },
+    {
+      "id": "schematic-image-2",
+      "title": "schematics",
+      "kind": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20TF-Card%20Reader/img-88bbd018-3961-4acb-b12e-83c16a1accb7.webp",
+      "archiveName": "schematic-image-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20TF-Card%20Reader/img-88bbd018-3961-4acb-b12e-83c16a1accb7.webp",
+      "fetchedAt": "2026-11-26T06:30:04Z",
+      "mediaType": "image/webp",
+      "bytes": 21334,
+      "sha256": "3d4abface7a9b356c8350c26f1ae7deb1e5cda1f7ba2f24212b3f67fea0a67d2"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack A135 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/A135",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atomic_TFCard_Base",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "text/html",
+      "bytes": 130942,
+      "sha256": "941ab2eaaff1464b171d3c327570dca8d109584bbc85b26e046757aa6ec9b57c"
+    },
+    {
+      "id": "compat-hosts",
+      "title": "M5Stack official ATOM host pin definitions",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "archiveName": "compat-hosts.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "fetchedAt": "2026-11-26T06:30:06Z",
+      "mediaType": "application/json",
+      "bytes": 4742,
+      "sha256": "351703f2170c7d3a692b07d8199984f9e20da2721267a5b4434a706bd05bd515"
+    },
+    {
+      "id": "manufacturer-hardware-tree",
+      "title": "M5Stack hardware repository tree at fixed revision",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "kind": "manufacturer-cad-discovery",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:38:49Z",
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38",
+      "bytes": 244573,
+      "mediaType": "application/json",
+      "archiveName": "hardware-tree.json",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      }
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack A135 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_58ada13a-6e30-4797-891d-7d6593f57f2a.webp?v=1700201756",
+      "archiveName": "reference-front.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_58ada13a-6e30-4797-891d-7d6593f57f2a.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41750,
+      "sha256": "fc8656e3db727432dfa09d9150569277fbdb1441ea7a48e9d750a9ef3978f11c"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack A135 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_51e57f30-5c83-4e74-b37a-6f51334f8981.webp?v=1700201756",
+      "archiveName": "reference-back.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_51e57f30-5c83-4e74-b37a-6f51334f8981.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20432,
+      "sha256": "3631578fb0ecad5ad62e384fda827bdf87ff2ca2e60370faf1ea8e68ea781b90"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack A135 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ba3659b5-b82d-4e70-9baf-8e91e1761a7b.webp?v=1700201756",
+      "archiveName": "reference-oblique.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ba3659b5-b82d-4e70-9baf-8e91e1761a7b.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 55585,
+      "sha256": "755ca26f0d887a0ae4429d69cc9710e8dec1e75c3095f391ee9b1bb139d649c6"
+    },
+    {
+      "id": "photo-connector",
+      "title": "M5Stack A135 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_9d784ac5-8348-42b7-9164-1f9f7604bb7c.webp?v=1700201756",
+      "archiveName": "reference-connector.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_9d784ac5-8348-42b7-9164-1f9f7604bb7c.webp?v=1700201756",
+      "fetchedAt": "2026-11-26T06:25:05Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18880,
+      "sha256": "f1c5c32f6bbef440703963c648f1c0e9e14d439e4d22244f97a65189c88c7ed3"
+    },
+    {
+      "id": "common-atomic-cad",
+      "title": "M5Stack common Atomic Type A structure Atomic_Type_A.step",
+      "kind": "manufacturer-common-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "fetchedAt": "2026-11-26T06:27:01Z",
+      "mediaType": "text/plain",
+      "bytes": 120995,
+      "sha256": "d4393811beca60ce0efd0bd1b1c729c350d0bd9f4c58a5ec61faed305488d104",
+      "archiveName": "Atomic_Type_A.step",
+      "status": "fetched",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "notes": "Common Type A blank PCB outline only. Not SKU-specific CAD or component layout."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-26T16:50:07Z",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "id": "cad-license",
+      "title": "M5_Hardware MIT license",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "license.txt"
+    }
+  ],
+  "assets": [
+    {
+      "id": "common-atomic-cad",
+      "sourceId": "common-atomic-cad",
+      "role": "manufacturer-common-pcb-outline-template",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Atomic_Type_A/Structures/Atomic_Type_A.step",
+      "localUrl": "../assets/m5stack-atomic-tfcard-a135/common-atomic-type-a.step"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "sku-pcb-layout",
+      "label": "该SKU的PCB/层叠/内部布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "common-atomic-cad",
+        "official-docs"
+      ],
+      "notes": "Common template and visible photograph do not establish layout or hidden component heights."
+    },
+    {
+      "id": "connection-fit",
+      "label": "逐针3D方位/插合深度/主机对接位置",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "photo-connector"
+      ],
+      "notes": "Anchors are source-constrained estimates. No auto mounting/cables."
+    },
+    {
+      "id": "guest-support",
+      "label": "客体外设与实机验证",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "This batch is visual-only."
+    },
+    {
+      "id": "spi-chip-select",
+      "label": "SPI CS主控映射",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image-2"
+      ],
+      "notes": "Product pin map names only MOSI/CLK/MISO; schematic CS shows pull-up without an established host net. Do not invent shared-bus selection."
+    }
+  ],
+  "collectionNotes": [
+    "外壳按该SKU官方尺寸图与多视图照片重建，未找到该SKU专用CAD；Common Atomic Type A STEP仅为PCB轮廓模板，不能当作本型号完整PCB工程。",
+    "板厚/轮廓采用公开Common模板并与照片核对，实际布局、隐藏器件和层叠仍未知；PCB上保留UNKNOWN。可见照片面只表示外观，不表示布局/电气验证。",
+    "接口空腔、插针和支撑按图纸/照片近似；逐针3D插合方位和隐藏深度未独立核验，未生成已连接线缆或自动吸附主控。",
+    "本批仅外观/知识与连接规划；GPIO/I²C/UART/CAN/SPI、供电压降/隔离/终端电阻及实机行为均未模拟。",
+    "规格表与独立尺寸图不一致；模型采用尺寸图24×48×17.5mm，完整装配/照片对照不等于制造精度证明。",
+    "浏览器正反侧视、照片叠图、金色/紫透、UNKNOWN可读性和mini/iframe仍待验收。",
+    "microSD真实卡槽已声明；CS主机映射未核清，当前无客体SPI传输或默认卡挂载。64MiB FAT32准备策略须在配件存储链路实现后沿平台合同接入，不能假装已读卡。",
+    "UNKNOWN显示标识改用512×128透明粗体字图，字形实际高约2.2mm，在原模板板面原位置显示；非原厂丝印，不改变未知布局或模拟支持结论。"
+  ]
+}

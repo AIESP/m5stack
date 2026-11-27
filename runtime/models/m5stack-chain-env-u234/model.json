@@ -1,0 +1,736 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-chain-env-u234",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "name": "shell-lower",
+      "role": "shell",
+      "color": "#d3d5d1",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "basis": "manufacturer-cad",
+      "byteOffset": 0,
+      "vertexCount": 9132,
+      "boundsMm": [
+        [
+          -11.99999238867187,
+          -12.000582838134765,
+          3.6181724283324e-11
+        ],
+        [
+          11.999992352539067,
+          12.000552780291141,
+          14.302054882085741
+        ]
+      ],
+      "sourceComponent": 0,
+      "sourceSku": "U234",
+      "texture": {
+        "file": "bottom-label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -4.9,
+          -4.15,
+          4.8,
+          4.25
+        ],
+        "mode": "decal",
+        "minNormalZ": 0.95,
+        "zPlanesMm": [
+          2.5
+        ],
+        "zToleranceMm": 0.008
+      }
+    },
+    {
+      "name": "shell-upper",
+      "role": "shell",
+      "color": "#d3d5d1",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "basis": "manufacturer-cad",
+      "byteOffset": 219168,
+      "vertexCount": 2400,
+      "boundsMm": [
+        [
+          -12.000022906249995,
+          -11.999478483276366,
+          11.499948501623095
+        ],
+        [
+          12.000022870117192,
+          12.000583257589565,
+          16.00235891345781
+        ]
+      ],
+      "sourceComponent": 2,
+      "sourceSku": "U234",
+      "texture": {
+        "file": "front-label.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -10.81,
+          6.02,
+          10.81,
+          10.81
+        ],
+        "mode": "decal",
+        "minNormalZ": 0.95,
+        "zPlanesMm": [
+          15.8
+        ],
+        "zToleranceMm": 0.008
+      }
+    },
+    {
+      "name": "env-visible-window-bezel",
+      "role": "shell",
+      "color": "#d3d5d1",
+      "sourceIds": [
+        "dimensions",
+        "photo-0"
+      ],
+      "basis": "image-measurement",
+      "byteOffset": 276768,
+      "vertexCount": 2112,
+      "boundsMm": [
+        [
+          -6.0,
+          -5.0,
+          14.8
+        ],
+        [
+          6.0,
+          5.0,
+          15.8
+        ]
+      ],
+      "notes": "Commercial source shows a white floor/bezel around the6.8x4.8 sensor window. Printable CAD leaves a larger opening; this source-backed visible fill is approximate and does not establish separate-part manufacturing topology."
+    },
+    {
+      "name": "env-visible-package-left",
+      "role": "sensor",
+      "color": "#a2a99b",
+      "sourceIds": [
+        "dimensions",
+        "photo-0"
+      ],
+      "basis": "image-measurement",
+      "byteOffset": 327456,
+      "vertexCount": 1044,
+      "boundsMm": [
+        [
+          -3.0,
+          -1.7,
+          13.2
+        ],
+        [
+          -0.20000000000000018,
+          1.7,
+          14.2
+        ]
+      ]
+    },
+    {
+      "name": "env-visible-package-right",
+      "role": "sensor",
+      "color": "#717c76",
+      "sourceIds": [
+        "dimensions",
+        "photo-0"
+      ],
+      "basis": "image-measurement",
+      "byteOffset": 352512,
+      "vertexCount": 1044,
+      "boundsMm": [
+        [
+          0.20000000000000018,
+          -1.7,
+          13.2
+        ],
+        [
+          3.0,
+          1.7,
+          14.2
+        ]
+      ]
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "side-paper",
+      "kind": "label",
+      "texture": "side-label.webp",
+      "geometry": {
+        "sizeMm": [
+          14.0,
+          7.8
+        ],
+        "centerMm": [
+          0,
+          -11.765,
+          7.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-8"
+      ],
+      "notes": "Source paper/foil only; camera and surface placement remain approximate."
+    },
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "color": "#4a6654",
+      "geometry": {
+        "sizeMm": [
+          20,
+          20,
+          1
+        ],
+        "centerMm": [
+          0,
+          0,
+          8
+        ],
+        "labelSide": "both",
+        "labelSizeMm": [
+          12,
+          2
+        ],
+        "labelOffsetMm": [
+          0,
+          -8.8
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-7",
+        "dimensions"
+      ],
+      "notes": "UNKNOWN neutral carrier spans source-visible board regions behind rear inspection holes; concealed outline/layers and exact placement unknown."
+    },
+    {
+      "id": "chain-in",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "allowConnections": false,
+      "housingColor": "#e4e2dc",
+      "geometry": {
+        "centerMm": [
+          -7.5,
+          0,
+          2.5
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-7",
+        "schematic",
+        "dimensions"
+      ],
+      "notes": "Underside insertion normal -Z, long sideY; source normalized180deg with native assembly pose. Local contact pin1 unknown; no inserted Bridge."
+    },
+    {
+      "id": "chain-out",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "allowConnections": false,
+      "housingColor": "#e4e2dc",
+      "geometry": {
+        "centerMm": [
+          7.5,
+          0,
+          2.5
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          -1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-7",
+        "schematic",
+        "dimensions"
+      ],
+      "notes": "Underside insertion normal -Z, long sideY; source normalized180deg with native assembly pose. Local contact pin1 unknown; no inserted Bridge."
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 24,
+    "depth": 16,
+    "unit": "mm",
+    "sourceId": "dimensions"
+  },
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        -1,
+        0,
+        0,
+        253.5336685
+      ],
+      [
+        0,
+        -1,
+        0,
+        11.9968575
+      ],
+      [
+        0,
+        0,
+        1,
+        4.5949339867
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "scale": 1,
+    "note": "Rigid Z rotation180deg and native-center translation; no scaling."
+  },
+  "sourceNominalMm": [
+    24,
+    24,
+    16
+  ],
+  "referencePhotos": [
+    {
+      "view": "front",
+      "sourceId": "photo-6",
+      "file": "reference-photo-6.jpg"
+    },
+    {
+      "view": "back",
+      "sourceId": "photo-7",
+      "file": "reference-back-normalized.webp"
+    },
+    {
+      "view": "oblique",
+      "sourceId": "photo-1",
+      "file": "reference-photo-1.jpg"
+    }
+  ],
+  "textures": [
+    {
+      "file": "front-label.webp",
+      "sourceId": "photo-6",
+      "normalizedCropXYXY": [
+        450,
+        455,
+        1150,
+        613
+      ],
+      "normalizationRotationDegrees": 0,
+      "polygonPixels": [
+        [
+          45,
+          3
+        ],
+        [
+          655,
+          3
+        ],
+        [
+          697,
+          45
+        ],
+        [
+          697,
+          155
+        ],
+        [
+          3,
+          155
+        ],
+        [
+          3,
+          45
+        ]
+      ],
+      "exclusionsPixels": null,
+      "alpha": "Real support boundary/holes; transparent 3px exterior; no generated source pixels."
+    },
+    {
+      "file": "bottom-label.webp",
+      "sourceId": "photo-7",
+      "normalizedCropXYXY": [
+        647,
+        666,
+        951,
+        931
+      ],
+      "normalizationRotationDegrees": 180,
+      "polygonPixels": null,
+      "exclusionsPixels": [
+        [
+          [
+            304,
+            65
+          ],
+          [
+            226,
+            132.5
+          ],
+          [
+            304,
+            200
+          ]
+        ]
+      ],
+      "alpha": "Real support boundary/holes; transparent 3px exterior; no generated source pixels."
+    },
+    {
+      "file": "reference-back-normalized.webp",
+      "sourceId": "photo-7",
+      "normalizationRotationDegrees": 180,
+      "method": "Lossless rigid image orientation only; original retained separately, no camera fit."
+    },
+    {
+      "file": "side-label.webp",
+      "sourceId": "photo-8",
+      "normalizedCropXYXY": [
+        543,
+        680,
+        1054,
+        966
+      ],
+      "normalizationRotationDegrees": 0,
+      "polygonPixels": null,
+      "exclusionsPixels": null,
+      "alpha": "Real support boundary/holes; transparent 3px exterior; no generated source pixels."
+    }
+  ],
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      24,
+      16
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-case",
+        "parts": [
+          "shell-upper",
+          "env-visible-window-bezel"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          22
+        ],
+        "sourceIds": [
+          "dimensions",
+          "photo-0"
+        ],
+        "notes": "Rigid source-referenced viewing separation; concealed fasteners and teardown/mating fit remain unverified."
+      },
+      {
+        "id": "lower-case",
+        "parts": [
+          "shell-lower",
+          "side-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -8
+        ],
+        "sourceIds": [
+          "dimensions",
+          "photo-0"
+        ],
+        "notes": "Rigid source-referenced viewing separation; concealed fasteners and teardown/mating fit remain unverified."
+      },
+      {
+        "id": "pcb-assembly",
+        "parts": [
+          "pcb-main",
+          "chain-in",
+          "chain-out",
+          "env-visible-package-left",
+          "env-visible-package-right"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          10
+        ],
+        "sourceIds": [
+          "photo-7",
+          "schematic"
+        ],
+        "notes": "Rigid source-referenced viewing separation; concealed fasteners and teardown/mating fit remain unverified."
+      }
+    ]
+  },
+  "attachmentPoints": [
+    {
+      "id": "unverified-local-contacts",
+      "allowConnections": false,
+      "localPin1": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "photo-0"
+      ]
+    }
+  ],
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sources": [
+      {
+        "id": "docs",
+        "title": "U234 official documentation",
+        "url": "https://docs.m5stack.com/en/products/sku/U234",
+        "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_ENV",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:43:00Z",
+        "mediaType": "text/html",
+        "bytes": 142627,
+        "sha256": "6875ace517a00363d1473de693765547630dbb46d7e7a9d6d980353d77f67b5e",
+        "archiveName": "docs.html",
+        "kind": "product-doc"
+      },
+      {
+        "id": "shop",
+        "title": "U234 official product",
+        "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003.js",
+        "resolvedUrl": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003.js",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:43:04Z",
+        "mediaType": "text/javascript",
+        "bytes": 19393,
+        "sha256": "1cc4b1d54500a64a77c8da650c1a45009c435b66459400b1ec80d643a6ff81b9",
+        "archiveName": "shop.json",
+        "kind": "shop-product"
+      },
+      {
+        "id": "photo-0",
+        "title": "U234 official photo 0",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_01.jpg",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_01.jpg",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:43:10Z",
+        "mediaType": "image/jpg",
+        "bytes": 742833,
+        "sha256": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+        "archiveName": "photo-0.jpg",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-1",
+        "title": "U234 official photo 1",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_02.jpg",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_02.jpg",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:43:09Z",
+        "mediaType": "image/jpg",
+        "bytes": 207880,
+        "sha256": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+        "archiveName": "photo-1.jpg",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-3",
+        "title": "U234 official photo 3",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_04.jpg",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_04.jpg",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:43:12Z",
+        "mediaType": "image/jpg",
+        "bytes": 307278,
+        "sha256": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+        "archiveName": "photo-3.jpg",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-6",
+        "title": "U234 official photo 6",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_07.jpg",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_07.jpg",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:43:13Z",
+        "mediaType": "image/jpg",
+        "bytes": 231503,
+        "sha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+        "archiveName": "photo-6.jpg",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-7",
+        "title": "U234 official photo 7",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_08.jpg",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_08.jpg",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:43:14Z",
+        "mediaType": "image/jpg",
+        "bytes": 318189,
+        "sha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+        "archiveName": "photo-7.jpg",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-8",
+        "title": "U234 official photo 8",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_09.jpg",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_09.jpg",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:43:17Z",
+        "mediaType": "image/jpg",
+        "bytes": 257358,
+        "sha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+        "archiveName": "photo-8.jpg",
+        "kind": "product-photo"
+      },
+      {
+        "id": "schematic",
+        "title": "U234 official schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722_page_01.png",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722_page_01.png",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:48:10Z",
+        "mediaType": "image/jpg",
+        "bytes": 721957,
+        "sha256": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+        "archiveName": "schematic.png",
+        "kind": "schematic"
+      },
+      {
+        "id": "schematic-pdf",
+        "title": "U234 official schematic PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722.pdf",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722.pdf",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:48:14Z",
+        "mediaType": "application/pdf",
+        "bytes": 383318,
+        "sha256": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+        "archiveName": "schematic-pdf.pdf",
+        "kind": "schematic"
+      },
+      {
+        "id": "dimensions",
+        "title": "U234 official dimensions",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size_page_01.png",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size_page_01.png",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:48:18Z",
+        "mediaType": "image/jpg",
+        "bytes": 504069,
+        "sha256": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+        "archiveName": "dimensions.png",
+        "kind": "dimension-drawing"
+      },
+      {
+        "id": "dimensions-pdf",
+        "title": "U234 official dimensions PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size.pdf",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size.pdf",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:48:22Z",
+        "mediaType": "application/pdf",
+        "bytes": 91426,
+        "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+        "archiveName": "dimensions-pdf.pdf",
+        "kind": "dimension-drawing"
+      },
+      {
+        "id": "manufacturer-cad",
+        "title": "U234 manufacturer printable native structure",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U234_Chain_ENV/Structures/Chain%20_ENV.stl",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U234_Chain_ENV/Structures/Chain%20_ENV.stl",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T07:48:26Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 384484,
+        "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+        "archiveName": "source.stl",
+        "kind": "mechanical-cad",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "path": "Products/U234_Chain_ENV/Structures/Chain _ENV.stl"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "mediaType": "text/plain; charset=utf-8",
+        "fetchedAt": "2026-10-26T16:50:07Z",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "id": "cad-license",
+        "title": "M5_Hardware MIT license",
+        "kind": "license",
+        "status": "fetched",
+        "archiveName": "license.txt"
+      }
+    ],
+    "sourceLicense": "Manufacturer CAD MIT where used; derived geometry project license. Official photos have no verified separate open license.",
+    "photoRights": "Retained original/derived source pixels are references and are not relicensed under project MIT."
+  },
+  "limitations": [
+    "Source-backed exterior preview and interface knowledge only. Guest UART/I2C packets, environmental/ADC/joystick/encoder/button/RGB and battery/charging behavior are not implemented; no hardware validation.",
+    "Every physical anchor is disabled. Source-symbol pin numbering and photo-facing connector sides do not prove local 3D pin1 orientation, insertion/key fit, contact routing or safe powered mating.",
+    "Unknown PCB layout/layer stack retain visible UNKNOWN carriers. Concealed outline, board thickness, mounting fit, components and cell-lead routing are estimates; no fabricated Gerber, placement or component inventory.",
+    "Official photos and derivative textures remain reference material, with no verified separate open license and no project-MIT relicense. Paper/PCB/battery/connector/control material stays separate from recolorable housing.",
+    "Actual Three/material/independent CPU views are distinct from browser WebGL behavior, calibrated same-view photo fit and physical manufacturing acceptance.",
+    "Two underside-facing HY2.0-4P sockets carry directional UART 115200bps 8N1 with 5V power; they are not a passive I2C/Grove hub. Local MCU-side sensor I2C is not an external I2C route.",
+    "Socket rims, inward depth, contact roof/key details and the UNKNOWN carrier are exact-SKU-photo approximations. Their visible sides follow source labels; local contact pin1 and actual inserted Chain Bridge are not reconstructed.",
+    "Exact U234 printable source CAD retains native triangles under rigid 180-degree Z rotation/translation. Alternate print copies are omitted. Assembly pose is source-reference interpretation, not mechanical-fit certification.",
+    "Printable source CAD leaves a larger front opening than the commercial photo-visible white sensor bezel/floor. A target-photo/drawing12x10 white fill around the6.8x4.8 window is explicitly reconstructed. Its hidden attachment, exact depth and separate-part versus monolithic topology are unknown; native CAD triangles are unchanged."
+  ],
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Alternate print-layout copy or explicitly replaced target upper shell"
+    },
+    {
+      "index": 3,
+      "reason": "Alternate print-layout copy or explicitly replaced target upper shell"
+    }
+  ],
+  "artifacts": {
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "bottom-label.webp": "181bfc68656778104f8eea4c51ca047c480cedee71bdec514ca42829fb8982ed",
+    "dimensions-pdf.pdf": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+    "dimensions.png": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+    "docs.html": "6875ace517a00363d1473de693765547630dbb46d7e7a9d6d980353d77f67b5e",
+    "front-label.webp": "1534c2271e71f690c853b0ed9a19c574e7b921436c2ce72477bbcb4658ece1e1",
+    "geometry.bin": "a07965f3628c96bb5860ed5837c8823393c1b5cafecd6d8d9b6f690bb0e37471",
+    "model-plan.json": "48dc2a72155b7303d5d1ed8d2e6080f46c1a7209b9dc7c94843586b076798c70",
+    "reference-back-normalized.webp": "37be0f039b8f45564acd20727152d4d6312fab319250be7ada77ed48e675b75e",
+    "reference-photo-0.jpg": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+    "reference-photo-1.jpg": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+    "reference-photo-3.jpg": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+    "reference-photo-6.jpg": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+    "reference-photo-7.jpg": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+    "reference-photo-8.jpg": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+    "schematic-pdf.pdf": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+    "schematic.png": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+    "shop.json": "1cc4b1d54500a64a77c8da650c1a45009c435b66459400b1ec80d643a6ff81b9",
+    "side-label.webp": "1c72a9cc98a7895643ecf9e09a578762dca2efba450c13d278b3a0258a5061b3",
+    "source.stl": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0"
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-lorawan-us915-u184",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-lorawan-us915-u184",
+  "title": "M5Stack LoRaWAN US915 Unit · U184-US915",
+  "summary": "未装天线机身有限预览；附送功能天线未在本模型还原（非耗材）。RAK3172(H) / STM32WLE5 功能配件；精确SKU原生外壳、来源印刷/可见组件与接口供电边界。未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T12:24:30Z",
+  "hardwareRevision": "U184-US915; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U184-US915",
+    "controller": "RAK3172(H) / STM32WLE5"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/区域与器件资料",
+      "value": {
+        "sku": "U184-US915",
+        "controller": "RAK3172(H) / STM32WLE5"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "grove-interface",
+      "label": "模块侧Grove信号/方向",
+      "value": {
+        "protocol": "UART",
+        "addresses": [],
+        "black": "GND",
+        "red": "5V input",
+        "yellow": "RXD input to module",
+        "white": "TXD output from module",
+        "passThrough": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "electrical-boundaries",
+      "label": "公开模块/图纸电气边界，非实测",
+      "value": {
+        "supplyV": 5,
+        "radio": "RAK3172(H)/STM32WLE5;256KBFlash/64KBRAM, US915902–928MHz, LoRaWAN1.0.3ClassA/B/C orP2P",
+        "uartBaud": 115200,
+        "signals": {
+          "yellow": "Port pin2TX host-perspective ->R10=22ohm ->moduleU2_RX input",
+          "white": "moduleU2_TX output ->R9=22ohm ->port pin1RX host-perspective"
+        },
+        "logicRail": "VRH3301NLX regulates5V to3.3V; R6/R7/D2 andESD network are not a general5V level translator",
+        "sourceScope": "US915 docs link shared schematic/datasheet stored underCN470 URL. Schematic includes470/868/915/923RF options; this is not proof of the exact populated regional BOM.",
+        "note": "Regional UART AT radio endpoint, not oldASR6501/Ra-07H or a passive gateway/hub. Exact source/logic tolerance and host mapping remain separate fromRF specifications; no LoRaWAN/P2P/AT or real radio operation simulated."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "reference-10",
+        "technical-image-18",
+        "component-datasheet-0"
+      ]
+    },
+    {
+      "id": "native-source-selection",
+      "label": "固定SKU结构文件选择",
+      "value": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "paths": [
+          "Products/U184_Unit_LoRaWAN-US915/Structures/Unit_LoRaWAN-US915.stl"
+        ],
+        "nativeCaseMm": [
+          24,
+          64,
+          8
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "cad-0"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "LoRa Solution",
+          "STM32WLE5 @256 KB Flash, 64 KB RAM"
+        ],
+        [
+          "Supported Frequency",
+          "US915 (902-928 MHz)"
+        ],
+        [
+          "Protocol Support",
+          "LoRaWAN® 1.0.3 protocol (Class A, Class B, Class C)"
+        ],
+        [
+          "Receiver Sensitivity",
+          "-137 dBm"
+        ],
+        [
+          "LoRaWAN Activation",
+          "OTAA, ABP"
+        ],
+        [
+          "Communication Mode",
+          "LoRaWAN and point-to-point (P2P)"
+        ],
+        [
+          "Communication Range (P2P)",
+          "2300m (125Kbps), 1300m (500Kbps)"
+        ],
+        [
+          "Interface Type",
+          "UART serial port @ default baud rate 115200, supports AT commands"
+        ],
+        [
+          "Antenna Type",
+          "High-performance rubber duck antenna, 50-ohm impedance @2.3dBi, total length 195mm, SMA male connector"
+        ],
+        [
+          "Standby Power Consumption",
+          "Idle state: DC 5V/7.23mA; Sleep state: DC 5V/28.61uA"
+        ],
+        [
+          "Operating Current",
+          "(500Kbps) Data reception: DC 5V/9.20mA; Data transmission: DC 5V/11.36mA; (125Kbps) Data reception: DC 5V/8.43mA; Data transmission: DC 5V/117.16mA"
+        ],
+        [
+          "Operating Temperature",
+          "0 ~ 40°C"
+        ],
+        [
+          "Product Size",
+          "71.4 x 24.0 x 8.0mm"
+        ],
+        [
+          "Product Weight",
+          "11.9g"
+        ],
+        [
+          "Package Size",
+          "243.0 x 93.0 x 9.0mm"
+        ],
+        [
+          "Gross Weight",
+          "37.0g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Learn",
+      "value": [
+        [
+          "Mode",
+          "Downlink Real-time Performance",
+          "Power Consumption",
+          "Application Scenarios"
+        ],
+        [
+          "Class A",
+          "Lowest",
+          "Lowest",
+          "Periodic data upload, low-power sensors"
+        ],
+        [
+          "Class B",
+          "Medium",
+          "Medium",
+          "Timed control devices"
+        ],
+        [
+          "Class C",
+          "Highest",
+          "Highest",
+          "Real-time control devices, industrial automation"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-2",
+      "label": "Unit LoRaWAN-US915",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.C",
+          "GND",
+          "5V",
+          "UART_RX",
+          "UART_TX"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-3",
+      "label": "Product Comparison",
+      "value": [
+        [
+          "Product Comparison Table",
+          "Unit LoRaWAN-US915",
+          "Unit LoRaWAN 915MHz"
+        ],
+        [
+          "LoRa Solution",
+          "RAK3172 @ STM32WLE5",
+          "Ra-07H @ ASR6501"
+        ],
+        [
+          "Receiver Sensitivity",
+          "Minimum -137 dBm",
+          "Minimum -137 dBm"
+        ],
+        [
+          "Interface Type",
+          "UART @ default baud rate: 115200",
+          "UART @ default baud rate: 115200"
+        ],
+        [
+          "LoRaWAN Protocol Version",
+          "LoRaWAN 1.0.3, supports Class A/B/C",
+          "LoRaWAN 1.0.1, supports Class A/C"
+        ],
+        [
+          "Transmit Power",
+          "Maximum 22 dBm",
+          "Maximum 21 dBm"
+        ],
+        [
+          "Protocol Stack Support",
+          "Built-in LoRaWAN protocol stack",
+          "Built-in LoRaWAN protocol stack"
+        ],
+        [
+          "Communication Mode",
+          "LoRaWAN and point-to-point (P2P)",
+          "LoRaWAN"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "software-and-firmware-investigation",
+      "label": "官方程序/内部固件调查",
+      "value": {
+        "role": "Grove host examples/libraries/test EasyLoader; U024-C/LoRaWAN/UWB have internal MCU/proprietary module firmware, but no standalone ESP32 accessory runtime/default target is established",
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5-LoRaWAN-RAK",
+            "title": "Unit LoRaWAN-US915 Arduino Library"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/lorawan_rui3.html",
+            "title": "Unit LoRaWAN-US915 UiFlow2 Docs"
+          }
+        ],
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmwareBinary": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U184-US915",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_LoRaWAN-US915",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:17Z",
+      "sha256": "b88ca87cb4ff916fd694a877a00ba820c437fd9e7b6225b80da7354f53e26b2f",
+      "bytes": 139662,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/lorawan-unit-us915-stm32wle5-with-antenna",
+      "resolvedUrl": "https://shop.m5stack.com/products/lorawan-unit-us915-stm32wle5-with-antenna",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:21Z",
+      "sha256": "cef5374f6ec157951025ce5b0d2762a7ad6579d9d09266248b73dfc1c7c775ad",
+      "bytes": 719795,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_217870e7-17e9-4617-9ffe-08c69b1f1d76.webp?v=1734664671",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_217870e7-17e9-4617-9ffe-08c69b1f1d76.webp?v=1734664671",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:25Z",
+      "sha256": "312a812fb0dfea33d0b309cac4b0233b0fc49c564b8248d1b6c64ed62bd8424b",
+      "bytes": 42181,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_e5b22c78-64a2-4253-a331-3d4b6a0f21b1.webp?v=1734664671",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_e5b22c78-64a2-4253-a331-3d4b6a0f21b1.webp?v=1734664671",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:25Z",
+      "sha256": "ac4ffa37becc6b45bf53b3704e8d177a7bd11feed79cdfe574e1852d7fecfdeb",
+      "bytes": 86204,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_938571c4-7d32-468b-8eab-1fe5fcc20d6e.webp?v=1734664671",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_938571c4-7d32-468b-8eab-1fe5fcc20d6e.webp?v=1734664671",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:25Z",
+      "sha256": "65dbbe2e60ed2a2df27a8f108fa14127fd2cb38dc1a6280a015dfdff188ee65d",
+      "bytes": 24099,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_e75defec-5acd-43bf-b205-1fa8cc5a4668.webp?v=1734682024",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_e75defec-5acd-43bf-b205-1fa8cc5a4668.webp?v=1734682024",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:26Z",
+      "sha256": "f7f4a68952f422bbd9cbd62ac8947b6941afa891461ab19a0bf8a143a7f3fe45",
+      "bytes": 24266,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_6c708e17-8a96-4a27-82b6-cc5f3ccf6a4d.webp?v=1734682024",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_6c708e17-8a96-4a27-82b6-cc5f3ccf6a4d.webp?v=1734682024",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:30Z",
+      "sha256": "f2d2b6f46dda2ea71250413d4c07121a93e7be44fa262382871931e97f290577",
+      "bytes": 23224,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_709dd97f-a757-4e40-b9a5-01e97e2afa3b.webp?v=1734682024",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_709dd97f-a757-4e40-b9a5-01e97e2afa3b.webp?v=1734682024",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:30Z",
+      "sha256": "f06fd5df065884b6a2ea6711bb91b35532556b32bc7e5e4ac2abd4ab1dd727a4",
+      "bytes": 27017,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "photo-6",
+      "title": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_85bf2909-4459-45db-85c9-f7781f30e4ee.webp?v=1734682024",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_85bf2909-4459-45db-85c9-f7781f30e4ee.webp?v=1734682024",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:30Z",
+      "sha256": "e1a2404f611a273516e4673016d71cfa4ac61fac57579ec8ca581ca1dbdc2427",
+      "bytes": 19837,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-6.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "title": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_000cd9d5-cb9e-4197-99f2-75e673717948.webp?v=1734682024",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_000cd9d5-cb9e-4197-99f2-75e673717948.webp?v=1734682024",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:30Z",
+      "sha256": "523d24519fd367fd8847a107cd0026280c05072a4ef18527218e3f01721d1f38",
+      "bytes": 32369,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-7.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "title": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_6ced166d-4bc5-4212-9442-f0ebc6165dfa.webp?v=1734682024",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_6ced166d-4bc5-4212-9442-f0ebc6165dfa.webp?v=1734682024",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:34Z",
+      "sha256": "f4a5387dcecb883804ecdba5bbf9a71fa75f88f4d047cc56a1e5e27d955c66e4",
+      "bytes": 30801,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-8.webp",
+      "kind": "product-photo",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U184_Unit_LoRaWAN-US915/Structures/Unit_LoRaWAN-US915.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U184_Unit_LoRaWAN-US915/Structures/Unit_LoRaWAN-US915.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:25:42Z",
+      "sha256": "6d93ea1962caf38864027accc041acb990a61e3360581aad16edf30ec294b17f",
+      "bytes": 659284,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "reference-10",
+      "title": "reference-10",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/Sch_UNIT-LoRaWAN-RAK.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/Sch_UNIT-LoRaWAN-RAK.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:27:11Z",
+      "sha256": "d773ed2e0740b6ff8cc350d55a298647e15d2b3d69767802519fe48bc3d05137",
+      "bytes": 216929,
+      "mediaType": "application/pdf",
+      "archiveName": "reference-10.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "technical-image-18",
+      "title": "technical-image-18",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/schematic.png",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/schematic.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:36Z",
+      "sha256": "6def63d71dca037aa67dff4bd11dd51418f453e8fa9a1cc794867509b3166570",
+      "bytes": 110223,
+      "mediaType": "image/png",
+      "archiveName": "technical-image-18.png",
+      "kind": "schematic",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-19",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/model%20size.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/model%20size.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:36Z",
+      "sha256": "5e049c898baa3a1aa7c758a8128244518edee0ed8aab43e966e532a8747fee3d",
+      "bytes": 566978,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-19.jpg",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:24:38Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "component-datasheet-0",
+      "title": "component-datasheet-0",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/data%20sheet.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/data%20sheet.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:27:51Z",
+      "sha256": "5bffe744c05b25bfeb24ebe5608b93856aba1d5667c0f0c8d50abad787c1bea6",
+      "bytes": 3191294,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-0.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_217870e7-17e9-4617-9ffe-08c69b1f1d76.webp?v=1734664671",
+      "localUrl": "./assets/m5stack-unit-lorawan-us915-u184/photo-0.webp"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_e5b22c78-64a2-4253-a331-3d4b6a0f21b1.webp?v=1734664671",
+      "localUrl": "./assets/m5stack-unit-lorawan-us915-u184/photo-1.webp"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_938571c4-7d32-468b-8eab-1fe5fcc20d6e.webp?v=1734664671",
+      "localUrl": "./assets/m5stack-unit-lorawan-us915-u184/photo-2.webp"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_e75defec-5acd-43bf-b205-1fa8cc5a4668.webp?v=1734682024",
+      "localUrl": "./assets/m5stack-unit-lorawan-us915-u184/photo-3.webp"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_6c708e17-8a96-4a27-82b6-cc5f3ccf6a4d.webp?v=1734682024",
+      "localUrl": "./assets/m5stack-unit-lorawan-us915-u184/photo-4.webp"
+    },
+    {
+      "id": "reference-6",
+      "sourceId": "photo-6",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_85bf2909-4459-45db-85c9-f7781f30e4ee.webp?v=1734682024",
+      "localUrl": "./assets/m5stack-unit-lorawan-us915-u184/photo-6.webp"
+    },
+    {
+      "id": "reference-7",
+      "sourceId": "photo-7",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_000cd9d5-cb9e-4197-99f2-75e673717948.webp?v=1734682024",
+      "localUrl": "./assets/m5stack-unit-lorawan-us915-u184/photo-7.webp"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "本SKU客体输入输出/电气路由",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only, no physical or guest behavior acceptance."
+    },
+    {
+      "id": "board-layout-fit-revision",
+      "label": "PCB布局/层叠/隐藏高度/插合与版次",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "CaseCAD and photographed appearance do not establish manufacturing PCB or actual mating/revision compatibility."
+    }
+  ],
+  "collectionNotes": [
+    "未装天线机身有限预览；附送功能天线未在本模型还原（非耗材）。",
+    "Source-backed visual/knowledge only, no implemented guest route/input/output for this SKU. No firmware binary downloaded or preview animation substituted for behavior.",
+    "Native structure geometry is unscaled. Board layout/stackup, component heights, hidden connector moulding/depth and actual mechanical/electrical mating unverified; all derived positions/geometry are explicit estimates.",
+    "No browser GPU/WebGL, mini/iframe, real hardware or calibrated1:1 camera registration acceptance. Independent CPU photos are unaligned qualitative references.",
+    "Grove shape does not prove electrical compatibility, supply headroom, signals/directions or host pin matrix. No unverified connected cable anchors or interactive controls.",
+    "Regional UART AT radio endpoint, not oldASR6501/Ra-07H or a passive gateway/hub. Exact source/logic tolerance and host mapping remain separate fromRF specifications; no LoRaWAN/P2P/AT or real radio operation simulated.",
+    "Default source photos show the module with its removable antenna uninstalled. Native64mm case plus estimated SMA reaches71.4mm; supplied antenna remains a separate documented connection resource, not another counted SKU or falsely connected cable. Thread/depth/supplier and real SMA fit unverified.",
+    "Gold visible through the native end slot is part of the brass SMA fixture, not an LED. Gray case, original labels, connector contacts/insulator and optional radio resources have distinct material roles.",
+    "RawHTML/duplicate huge rasters/third-party datasheets/unused photos remain research-local with originalURL/finalURL/UTC/hash/bytes; public frozen inputs are necessary selected nativeCAD/photos/schematics/dimensions/license and structured manifest. No firmware binary."
+  ]
+}

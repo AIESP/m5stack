@@ -1,0 +1,716 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-cardkb-u035b-v11",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-cardkb-u035b-v11",
+  "title": "CardKB v1.1",
+  "summary": "CardKB v1.1，I²C输入控制模块；当前仅静态3D与资料适配。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T08:35:20Z",
+  "hardwareRevision": "U035-B; exact purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U035-B"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact-SKU declared controller",
+      "value": "ATMega8A",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "ATMega8A",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Number of Keys",
+      "value": "50",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "RGB LED",
+      "value": "1 pc",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Communication Interface",
+      "value": "I2C Communication @0x5F",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Product Size",
+      "value": "84.0 x 54.0 x 6.3mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Product Weight",
+      "value": "14.3g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Package Size",
+      "value": "170.0 x 120.0 x 7.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Gross Weight",
+      "value": "18.0g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit CardKB v1.1",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Note"
+        ],
+        [
+          "Unit CardKB example with M5Core",
+          "download",
+          "/"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-port",
+      "label": "External interface",
+      "value": {
+        "protocol": "I2C",
+        "default7BitAddress": "0x5F",
+        "powerV": 5,
+        "ports": 1,
+        "connector": "HY2.0-4P",
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cardkb-read-protocol",
+      "label": "Official host read behavior",
+      "value": {
+        "address": "0x5F",
+        "busHz": 100000,
+        "read": "Direct byte read returns key ASCII/special key code; no host key matrix GPIO inferred.",
+        "modifierModes": [
+          "Shift one-shot/double-lock",
+          "Sym one-shot/double-lock",
+          "Fn custom-mode key"
+        ]
+      },
+      "sourceIds": [
+        "protocol-manual"
+      ],
+      "basis": "official",
+      "notes": "Static key envelopes are noninteractive. Firmware/controller version must be resolved before adopting timing or modifier state machines."
+    },
+    {
+      "id": "cardkb-electrical-boundary",
+      "label": "Unknown pullup/logic tolerance",
+      "value": "Docs establish5V red power and I2C wire roles, but no exact ATMega8A board schematic/pullup rail has been verified. Do not infer3.3V-safe I2C from MCU family, connector shape or the hat/mega328 ISP image.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Photo chip marking and 50key positions establish appearance, not bus voltage tolerances."
+    },
+    {
+      "id": "internal-firmware-investigation",
+      "label": "Legacy firmware-link investigation",
+      "value": {
+        "status": "conflicting legacy firmware reference; applicability to U035-B ATMega8A unknown",
+        "exactDocsController": "ATMega8A",
+        "linkedPath": "Unit/CARDKB/firmware_328p/CardKeyBoard",
+        "observedCommit": "1bc38736e61a362080d1dffc4020b3a2a1dff6ae",
+        "legacyHexReference": {
+          "url": "https://raw.githubusercontent.com/m5stack/M5-ProductExampleCodes/1bc38736e61a362080d1dffc4020b3a2a1dff6ae/Unit/CARDKB/firmware_328p/CardKeyBoard.ino.eightanaloginputs.hex",
+          "status": "linked",
+          "applicability": "unknown;328p path is not ATMega8A proof"
+        }
+      },
+      "sourceIds": [
+        "official-docs",
+        "internal-firmware",
+        "cardkb-source-directory"
+      ],
+      "basis": "official",
+      "notes": "Source directory has only firmware_328p,Arduino,UIFlow,key XLSX. No hex downloaded/executed, no AVR simulator target added."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multi-module / hub plan",
+      "value": "A passive I2C/Grove hub shares the host bus. Multiple modules require unique active7-bit addresses, compatible pullups and aggregate power/capacitance. A PCA9548A mux isolates address domains by channel; neither a hub nor a second physical socket creates another MCU bus.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Cross-brand compatibility",
+      "value": "HY2.0 Grove and Qwiic JST-SH are mechanically different. This product requires5V power. Exact pullup rail and logic tolerance remain unknown; do not certify a passive Qwiic adapter. Qwiic3.3V power alone is not a5V substitute. Other-brand Grove also needs explicit pin roles, voltage and I2C protocol; never use analog/digital/UART Grove merely because it fits.",
+      "sourceIds": [
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "M5Stack host compatibility policy",
+      "value": "Require an actual selected host profile with resolved I2C SDA/SCL pins and5V/GND route. Use exact Core/Core2/CoreS3/Stick/Atom external-port records rather than inheriting all M5Stack products. A UART/GPIO port with the same shell is not automatically compatible. None of these accessories is itself an ESP32 host/controller kit.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-boundary",
+      "label": "Implemented scope",
+      "value": "Source knowledge, static part materials, source-backed geometry and safe inspection only. No I2C guest execution, EEPROM/address writes, input dispatch, RGB output mapping or connected cable anchors.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "source-observation-mcu-firmware-link-conflict",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "mcu-firmware-link-conflict",
+        "sourceIds": [
+          "official-docs",
+          "internal-firmware",
+          "cardkb-source-directory",
+          "isp-image"
+        ],
+        "notes": "U035-B controllerATMega8A vs firmware_328p path andhat/mega328 ISP picture; archive separately, never present as exact compatible flashing map."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "internal-firmware",
+        "cardkb-source-directory",
+        "isp-image"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    },
+    {
+      "id": "source-observation-manual-heading-conflict",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "manual-heading-conflict",
+        "sourceIds": [
+          "protocol-manual"
+        ],
+        "notes": "Official linked manual describesCardKBv1.1 and0x5F but some page headers sayUnitCardKB2; preserve mismatch without merging U203 hardware identity."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "protocol-manual"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack U035-B official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_76648fa5-26a2-4edc-a5cf-bb26d29aba00.jpg?v=1659688417",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_76648fa5-26a2-4edc-a5cf-bb26d29aba00.jpg?v=1659688417",
+      "fetchedAt": "2026-11-26T08:10:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24681,
+      "sha256": "e14929842273db7f95b70f0c9459910d5d8a179daffe0d5592cbe753ef415fa4"
+    },
+    {
+      "id": "protocol-manual",
+      "title": "Exact Unit CardKB v1.1 communication user manual",
+      "kind": "protocol-document",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/806/Unit_CardKB_v1_1_User_Manual_EN.pdf",
+      "archiveName": "protocol-manual.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/806/Unit_CardKB_v1_1_User_Manual_EN.pdf",
+      "fetchedAt": "2026-11-26T08:18:43Z",
+      "mediaType": "application/pdf",
+      "bytes": 253224,
+      "sha256": "9e9ba13465fde853540b135e4cd64d5e6e0d59d1b4b99ea184b4f9d0378f88e8"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Unit CardKB v1.1 Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/806/cardkeyboard_v1_1.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/806/cardkeyboard_v1_1.pdf",
+      "fetchedAt": "2026-11-26T08:11:37Z",
+      "mediaType": "application/pdf",
+      "bytes": 208184,
+      "sha256": "3052cf0d4590af6b597dd8870b436f7a4a57cb2a0a14e9213df1c9b5da5ead22"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U035-B official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/cardkb-mini-keyboard-programmable-unit-v1-1-mega8a",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/cardkb-mini-keyboard-programmable-unit-v1-1-mega8a",
+      "fetchedAt": "2026-11-26T08:10:18Z",
+      "mediaType": "text/html",
+      "bytes": 701436,
+      "sha256": "8101f49ea644b2a9ed633317062e05d207c5a51f46bf8b11d49662b068c685a0"
+    },
+    {
+      "id": "dimensions",
+      "title": "U035-B Model Size",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/806/cardkeyboard_v1_1_page_01.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/806/cardkeyboard_v1_1_page_01.png",
+      "fetchedAt": "2026-11-26T08:11:38Z",
+      "mediaType": "image/jpg",
+      "bytes": 386033,
+      "sha256": "76ed13c3d923979d359c94b7d89d10cab4bee078834088ca8683b88fe454ef57"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U035-B official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_1d19e730-5e9f-4eb6-9f78-f8c7a75db2ea.jpg?v=1659688417",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_1d19e730-5e9f-4eb6-9f78-f8c7a75db2ea.jpg?v=1659688417",
+      "fetchedAt": "2026-11-26T08:10:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 71807,
+      "sha256": "11dbab062c9200ca7880cb3a22648ba9636c8d953503bc571e11b2b108901e06"
+    },
+    {
+      "id": "cardkb-source-directory",
+      "title": "Official CardKB source directory listing",
+      "kind": "firmware-source",
+      "url": "https://api.github.com/repos/m5stack/M5-ProductExampleCodes/contents/Unit/CARDKB",
+      "archiveName": "cardkb-source-directory.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5-ProductExampleCodes/contents/Unit/CARDKB",
+      "fetchedAt": "2026-11-26T08:18:38Z",
+      "mediaType": "application/json",
+      "bytes": 3403,
+      "sha256": "0e76ab454685bdc86400a4dbca3fef0806d28e14435c6bf835d421cc91faa1a8"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U035-B official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5274c035-f944-47aa-8172-783b7a448c61.jpg?v=1659688417",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5274c035-f944-47aa-8172-783b7a448c61.jpg?v=1659688417",
+      "fetchedAt": "2026-11-26T08:10:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 132105,
+      "sha256": "9df636a3105b8016f76149309dd31fa69c5632b783490300e772e7bff5a4d43b"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U035-B official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U035-B-package.webp?v=1766633420",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U035-B-package.webp?v=1766633420",
+      "fetchedAt": "2026-11-26T08:10:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 67588,
+      "sha256": "5e498e4cb6b17dce1d008241f8df38c438ad424fd7ef609181a3ed2006dfe1ad"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U035-B official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_eb392b66-874e-4c1d-80b9-08f118848db5.jpg?v=1659688419",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_eb392b66-874e-4c1d-80b9-08f118848db5.jpg?v=1659688419",
+      "fetchedAt": "2026-11-26T08:10:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 81927,
+      "sha256": "10e0101c6656fbf963ca2b686116d77cbb29a12ef4d95a0f3de3533c2880e4b1"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U035-B official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_614d5265-faaf-4c6a-a1f3-6dccc637e8d6.jpg?v=1659688418",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_614d5265-faaf-4c6a-a1f3-6dccc637e8d6.jpg?v=1659688418",
+      "fetchedAt": "2026-11-26T08:10:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24667,
+      "sha256": "1ae4be78f36d3a8261986ddb3e0c737877ed9bf588d85f90d1f28a97a8539a56"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U035-B official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_3e64d88a-f923-4dd1-b1bf-fe3850cd25d9.jpg?v=1659688418",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_3e64d88a-f923-4dd1-b1bf-fe3850cd25d9.jpg?v=1659688418",
+      "fetchedAt": "2026-11-26T08:10:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 76971,
+      "sha256": "04a44ed0508c401e8d156cdb2e4225929fbdfdaf7c1427a83f162790f7cd2926"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Unit CardKB v1.1 Internal Firmware",
+      "url": "https://github.com/m5stack/M5-ProductExampleCodes/tree/master/Unit/CARDKB/firmware_328p/CardKeyBoard",
+      "kind": "firmware-source",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5-ProductExampleCodes/tree/master/Unit/CARDKB/firmware_328p/CardKeyBoard",
+      "fetchedAt": "2026-11-26T08:11:36Z",
+      "mediaType": "text/html",
+      "bytes": 168728,
+      "sha256": "fecbb21f22a36b61a69de442f75e7be85398796164c114f12a873fbffe5803d3"
+    },
+    {
+      "id": "isp-image",
+      "title": "CardKB v1.1 linked ISP pin diagram (URL names hat/mega328; applicability unverified)",
+      "kind": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-cardkb/mega328_isp_sch_01.webp",
+      "archiveName": "isp-image.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-cardkb/mega328_isp_sch_01.webp",
+      "fetchedAt": "2026-11-26T08:18:41Z",
+      "mediaType": "image/webp",
+      "bytes": 16230,
+      "sha256": "0e7ae2fa4d5f2221b268ee18fa48f232d217850c620ec663b8f56615a28ac137"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U035-B official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_3196c4a1-0c8d-4ff4-b028-5777687373c0.jpg?v=1659688419",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_3196c4a1-0c8d-4ff4-b028-5777687373c0.jpg?v=1659688419",
+      "fetchedAt": "2026-11-26T08:10:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40104,
+      "sha256": "180d7f5d28d513d73ae6b5255771b1eae06004b0cb64d7bd4cd9c7e6ae63e310"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U035-B official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U035-B",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_CardKB_v1.1",
+      "fetchedAt": "2026-11-26T08:10:22Z",
+      "mediaType": "text/html",
+      "bytes": 133295,
+      "sha256": "b89e4d8fd789c5deb6a605b94a273317db6a43313c88f174c36fac1da4c6793b"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U035-B official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_eb392b66-874e-4c1d-80b9-08f118848db5.jpg?v=1659688419",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_eb392b66-874e-4c1d-80b9-08f118848db5.jpg?v=1659688419",
+      "fetchedAt": "2026-11-26T08:10:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 81927,
+      "sha256": "10e0101c6656fbf963ca2b686116d77cbb29a12ef4d95a0f3de3533c2880e4b1"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U035-B official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_76648fa5-26a2-4edc-a5cf-bb26d29aba00.jpg?v=1659688417",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_76648fa5-26a2-4edc-a5cf-bb26d29aba00.jpg?v=1659688417",
+      "fetchedAt": "2026-11-26T08:10:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24681,
+      "sha256": "e14929842273db7f95b70f0c9459910d5d8a179daffe0d5592cbe753ef415fa4"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U035-B official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_3e64d88a-f923-4dd1-b1bf-fe3850cd25d9.jpg?v=1659688418",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_3e64d88a-f923-4dd1-b1bf-fe3850cd25d9.jpg?v=1659688418",
+      "fetchedAt": "2026-11-26T08:10:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 76971,
+      "sha256": "04a44ed0508c401e8d156cdb2e4225929fbdfdaf7c1427a83f162790f7cd2926"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_76648fa5-26a2-4edc-a5cf-bb26d29aba00.jpg?v=1659688417",
+      "localUrl": "./assets/m5stack-unit-cardkb-u035b-v11/reference-photo-7.jpg"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/806/cardkeyboard_v1_1.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/806/cardkeyboard_v1_1_page_01.png",
+      "localUrl": "./assets/m5stack-unit-cardkb-u035b-v11/dimensions.png"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_1d19e730-5e9f-4eb6-9f78-f8c7a75db2ea.jpg?v=1659688417"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5274c035-f944-47aa-8172-783b7a448c61.jpg?v=1659688417"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U035-B-package.webp?v=1766633420"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_eb392b66-874e-4c1d-80b9-08f118848db5.jpg?v=1659688419",
+      "localUrl": "./assets/m5stack-unit-cardkb-u035b-v11/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_614d5265-faaf-4c6a-a1f3-6dccc637e8d6.jpg?v=1659688418"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_3e64d88a-f923-4dd1-b1bf-fe3850cd25d9.jpg?v=1659688418",
+      "localUrl": "./assets/m5stack-unit-cardkb-u035b-v11/reference-photo-1.jpg"
+    },
+    {
+      "id": "isp-image",
+      "sourceId": "isp-image",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-cardkb/mega328_isp_sch_01.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_3196c4a1-0c8d-4ff4-b028-5777687373c0.jpg?v=1659688419"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_eb392b66-874e-4c1d-80b9-08f118848db5.jpg?v=1659688419",
+      "localUrl": "./assets/m5stack-unit-cardkb-u035b-v11/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_76648fa5-26a2-4edc-a5cf-bb26d29aba00.jpg?v=1659688417",
+      "localUrl": "./assets/m5stack-unit-cardkb-u035b-v11/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_3e64d88a-f923-4dd1-b1bf-fe3850cd25d9.jpg?v=1659688418",
+      "localUrl": "./assets/m5stack-unit-cardkb-u035b-v11/reference-photo-1.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned board revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU not exact purchased board revision/firmware."
+    },
+    {
+      "id": "board-layout",
+      "label": "PCB engineering/layout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "No exact board CAD/PcbDoc/Gerber/placement source. Photographed appearances do not prove thickness/layers/routing or package footprint."
+    },
+    {
+      "id": "pin1-pose",
+      "label": "Physical pin1 / mirrored 3D pose",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "Mouth axis is photo-derived; four-pin local orientation and insertion fit unverified, cables disabled."
+    },
+    {
+      "id": "safe-chain-count",
+      "label": "Guaranteed fan-out / node count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supply/wire/contact limits and combined pullups/capacitance not proven. No arbitrary chain-length claim."
+    },
+    {
+      "id": "logic-pullup-rail",
+      "label": "Exact I2C pullup rail/logic tolerance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "isp-image"
+      ],
+      "notes": "No exact8A-board schematic identified; legacy ISP image not used as board-electrical proof."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU photos and circuit reviewed independently even when native STL cases are byte-identical.",
+    "Static mechanical controls are not advertised as implemented guest inputs.",
+    "Original printed art remains independent from recolorable plastic/metal/PCB.",
+    "Manufacturer internal MCU firmware is separate from M5Stack host firmware and requires exact target/revision applicability."
+  ]
+}

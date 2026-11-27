@@ -1,0 +1,615 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-mini-fan-u063",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-mini-fan-u063",
+  "title": "Mini Fan / N20 DC Motor",
+  "summary": "电机主体有限预览，随附两只功能桨叶未建模。Mini Fan / N20 DC Motor功能配件；有来源静态3D与接口知识，未实现客体行为。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T13:47:30Z",
+  "hardwareRevision": "U063; purchased circuit/firmware revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U063"
+  },
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "Product Size",
+      "value": "32.0 x 24.0 x 12.2mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Product Weight",
+      "value": "9.3g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 13.2mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Gross Weight",
+      "value": "15.2g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit Fan",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.B",
+          "GND",
+          "5V",
+          "DIN",
+          "NC"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Remarks"
+        ],
+        [
+          "Unit Fan Test Easyloader",
+          "download",
+          "/"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "controller",
+      "label": "Exact SKU circuit",
+      "value": "AO3400A + N20 DC Motor",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "external-interface",
+      "label": "Connector logical roles",
+      "value": {
+        "protocol": "digital",
+        "nominalPowerPinV": 5,
+        "powerPinUsed": true,
+        "default7BitAddress": null,
+        "roles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "DIN (GPIO / PWM)",
+          "white": "NC"
+        }
+      },
+      "sourceIds": [
+        "schematic-image",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Nominal red-wire voltage is separate from signal voltage. Physical3Dpin1/mirror/matingfit unknown; anchors disabled."
+    },
+    {
+      "id": "exact-circuit-observation",
+      "label": "精确SKU电路观察",
+      "value": "AO3400A低侧开关由DIN经1k驱动，栅极51k下拉；电机跨VCC与漏极，1N4148WS续流保护及100nF电容。图中MOSI/MISO是旧网名，并未组成SPI。无H桥、转向、测速或编码反馈。",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "topology-plan",
+      "label": "多模块/菊链/Hub方案",
+      "value": "每只电机一路DIN，无地址。被动Hub并联DIN会共同响应同一GPIO/PWM，不是独立转速通道；独立控制需独立GPIO或已实现扩展器。白线NC不是测速。额定/堵转/启动电流与线缆/Hub触点未给，不能从8800空载转速推导供电数量。",
+      "sourceIds": [
+        "schematic-image",
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "跨品牌电气边界",
+      "value": "非Qwiic I²C，被动机械适配不转协议。其他Grove GPIO按DIN/5V/GND与驱动阈值核对；电机电源和信号高电平是不同参数。没有通用3.3V直接供电或共享I²C时钟的兼容保证。",
+      "sourceIds": [
+        "schematic-image",
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "future-behavior",
+      "label": "行为实现边界",
+      "value": "后续行为应区分GPIO/PWM命令、惯性/负载/机械方向和堵转状态；8800RPM为厂商空载标称，不是线性占空比函数。当前轴和机罩静止，无旋转、桨叶、风场或转速反馈仿真。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "精确主机绑定",
+      "value": "按所选Core/Stick/Atom/其他品牌精确型号、已实现控制器、端口GPIO/电压/上拉/电源流向绑定；示例不是运行验证，不合并主机所有内外总线，不以家族名继承兼容。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "geometry-scope",
+      "label": "完整装配与商品规格口径",
+      "value": {
+        "completeModelMm": {
+          "width": 24,
+          "height": 34.6,
+          "depth": 12.2,
+          "unit": "mm"
+        },
+        "referenceCaseOrTableMm": [
+          24,
+          32,
+          12.2
+        ],
+        "nativeCad": "Fixed exact SKU native case, rigid originaltriangles",
+        "scope": "Original nominal case/table dimensions separately recorded in knowledge; complete dimensions include source-drawn protrusions/ears, not scale-normalized."
+      },
+      "sourceIds": [
+        "dimensions",
+        "photo-front"
+      ],
+      "basis": "official",
+      "notes": "A045-B full ears40mm, Fan shaft adds2.6mm, RCA full depth14.7mm per source drawing; raw manufacturer table facts preserved above. Derived outline/tolerances not metrology acceptance."
+    },
+    {
+      "id": "motor-published-rating",
+      "label": "厂商电机标称",
+      "value": {
+        "motor": "N20",
+        "noLoadRpm": 8800,
+        "direction": "single direction",
+        "control": "GPIO/PWM"
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No measured RPM/duty curve, stall/currentrating or airflow certification. Standard model is photographedbareaxis; two loosepropellers not geometrically guessed."
+    },
+    {
+      "id": "host-firmware-links",
+      "label": "主机示例调查",
+      "value": {
+        "references": [
+          {
+            "title": "Unit Fan Test Example",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/FAN",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          },
+          {
+            "title": "Unit Fan UiFlow1 Docs",
+            "url": "/en/uiflow/blockly/unit/fan",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Unit/EasyLoader_FAN.exe",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          }
+        ],
+        "accessoryGuestBehaviorImplemented": false
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Reference links only, no host/flash-target identity or firmware execution claimed. DirectLED/motor/passiveASIC Units have no discoveredperipheralMCUimage; Zigbeeinternalmoduleimageunknown."
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-shop",
+      "title": "M5Stack U063 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/mini-fan-unit",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/mini-fan-unit",
+      "fetchedAt": "2026-11-26T10:43:59Z",
+      "mediaType": "text/html",
+      "bytes": 684049,
+      "sha256": "5cb6475c9414bf360b2e8753b95d37399d607e81ec0821f2f7d2e2c93ee5e039"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U063 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/unit_fan_03.webp?v=1766567560",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/unit_fan_03.webp?v=1766567560",
+      "fetchedAt": "2026-11-26T10:44:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 29124,
+      "sha256": "c38c11d81e077594f71b284b5382022eedd02e577954710ecdb98896685a9f87"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U063 Schematics",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/unit_fan/unit_fan_sch_01.webp",
+      "kind": "schematic",
+      "archiveName": "schematic-image.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/unit_fan/unit_fan_sch_01.webp",
+      "fetchedAt": "2026-11-26T10:45:34Z",
+      "mediaType": "image/webp",
+      "bytes": 10844,
+      "sha256": "b008603cddfd4c1b55a4a2b8159c2e476e85a252484dfee1f800f1a72e389981"
+    },
+    {
+      "id": "dimensions",
+      "title": "U063 Model Size",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/unit_fan/model%20size.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/unit_fan/model%20size.png",
+      "fetchedAt": "2026-11-26T10:45:34Z",
+      "mediaType": "image/png",
+      "bytes": 57000,
+      "sha256": "77bc0c759772b255d3bba3858b6ee56b8e2065192d55d0c43f9b99dc74f3e0cd"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U063 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U063-package.webp?v=1766567560",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U063-package.webp?v=1766567560",
+      "fetchedAt": "2026-11-26T10:44:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 44757,
+      "sha256": "71ded1804682c51460b73ad4b201608185582694114a189f8ddb153f35929c89"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U063 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4.jpg?v=1598833631",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4.jpg?v=1598833631",
+      "fetchedAt": "2026-11-26T10:43:59Z",
+      "mediaType": "image/jpeg",
+      "bytes": 12467,
+      "sha256": "33eac01b002f07540c57a3ba27d744ddbc15524d74ef3fa874886b3ac7448a60"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U063 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_9a3e822c-569d-4102-8d0c-4a932f6cc9c9.jpg?v=1598833631",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_9a3e822c-569d-4102-8d0c-4a932f6cc9c9.jpg?v=1598833631",
+      "fetchedAt": "2026-11-26T10:44:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20569,
+      "sha256": "640ed8437d7b54b15071b56ce3d97d4d8b3ec42b3e2bb0a57d6c9a39ccc5f0c2"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U063 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e64a8952-bd92-4fd2-9977-474351c16864.jpg?v=1598833631",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e64a8952-bd92-4fd2-9977-474351c16864.jpg?v=1598833631",
+      "fetchedAt": "2026-11-26T10:43:59Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36053,
+      "sha256": "986015c16713e946dfb583dc6e0dd292f68eef37b6f113b70e211ff84061a3a2"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U063 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c53e0ecb-ee84-46b8-965a-2b54b1c56e16.jpg?v=1598833631",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c53e0ecb-ee84-46b8-965a-2b54b1c56e16.jpg?v=1598833631",
+      "fetchedAt": "2026-11-26T10:43:59Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25009,
+      "sha256": "f3719e7745aff510cbe2dc17859a8c411cd8358df724e9650b834ac97bdd032b"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U063 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U063",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Fan",
+      "fetchedAt": "2026-11-26T10:44:04Z",
+      "mediaType": "text/html",
+      "bytes": 132869,
+      "sha256": "c551aa4d1ccb02142fe55b0f5c4f98cec373cae43a89bc6d61383a3686305b79"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U063 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U063_Unit_Fan/Structures/Unit_Fan.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U063_Unit_Fan/Structures/Unit_Fan.stl",
+      "fetchedAt": "2026-11-26T10:45:33Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 375684,
+      "sha256": "73a8c523f1d9afcc443cfb577a37e550716d15e575437f82a9dccbfcea66b75d"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U063 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c53e0ecb-ee84-46b8-965a-2b54b1c56e16.jpg?v=1598833631",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c53e0ecb-ee84-46b8-965a-2b54b1c56e16.jpg?v=1598833631",
+      "fetchedAt": "2026-11-26T10:43:59Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25009,
+      "sha256": "f3719e7745aff510cbe2dc17859a8c411cd8358df724e9650b834ac97bdd032b"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U063 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_9a3e822c-569d-4102-8d0c-4a932f6cc9c9.jpg?v=1598833631",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_9a3e822c-569d-4102-8d0c-4a932f6cc9c9.jpg?v=1598833631",
+      "fetchedAt": "2026-11-26T10:44:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20569,
+      "sha256": "640ed8437d7b54b15071b56ce3d97d4d8b3ec42b3e2bb0a57d6c9a39ccc5f0c2"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U063 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4.jpg?v=1598833631",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4.jpg?v=1598833631",
+      "fetchedAt": "2026-11-26T10:43:59Z",
+      "mediaType": "image/jpeg",
+      "bytes": 12467,
+      "sha256": "33eac01b002f07540c57a3ba27d744ddbc15524d74ef3fa874886b3ac7448a60"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/unit_fan_03.webp?v=1766567560"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/unit_fan/unit_fan_sch_01.webp",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/schematic-image.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/unit_fan/model%20size.png",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/dimensions.png"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U063-package.webp?v=1766567560"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4.jpg?v=1598833631",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_9a3e822c-569d-4102-8d0c-4a932f6cc9c9.jpg?v=1598833631",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e64a8952-bd92-4fd2-9977-474351c16864.jpg?v=1598833631"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c53e0ecb-ee84-46b8-965a-2b54b1c56e16.jpg?v=1598833631",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/reference-photo-3.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U063_Unit_Fan/Structures/Unit_Fan.stl",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c53e0ecb-ee84-46b8-965a-2b54b1c56e16.jpg?v=1598833631",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_9a3e822c-569d-4102-8d0c-4a932f6cc9c9.jpg?v=1598833631",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4.jpg?v=1598833631",
+      "localUrl": "./assets/m5stack-unit-mini-fan-u063/reference-photo-2.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "purchased-revision",
+      "label": "Purchasedhardware/firmwareversion",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CatalogSKUdoesnotidentifyuserownedboard/firmwarerevision."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "PCBstack/routing/hiddenmounting",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "schematic-image"
+      ],
+      "notes": "本SKU内部载板仅按已知机壳、安装孔避让及可见部件约束为显示用估计；完整PCB轮廓、层叠、走线、真实钻孔和隐藏安装未知。"
+    },
+    {
+      "id": "physical-pin1",
+      "label": "Localphysicalpin1/mirror/mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-back"
+      ],
+      "notes": "Known logicalsignalsdonotcertifyalllocal3Dpinorientations; anchorsdisabled."
+    },
+    {
+      "id": "fan-out-limit",
+      "label": "Guaranteedmultimodulefanout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Hostsource/pullups/capacitance/load/transients/contact/cable/thermalconditionsnotguaranteed."
+    },
+    {
+      "id": "browser-hardware",
+      "label": "Browser/firmware/hardwareacceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CPUqualitative+actualThreeresultsnotbrowserWebGL/iframe/physicalhardwareproof."
+    }
+  ],
+  "collectionNotes": [
+    "电机主体有限预览，随附两只功能桨叶尚未建模（非耗材）。已核官方Includes为2×Propellers；桨径、弦长、厚度/扭转、毂孔和装轴位置缺少可靠尺寸，不猜翼型或配合，完整随附功能产品未完成外观建模。",
+    "Source complete nominal envelopes distinguish abbreviatedcatalog/case sizes; no scalingnativeCADtohideprotrusions.",
+    "ExactSKUdocs prose/tables/photographs/schematic reviewed, unknownengineeringnotborrowedfromfamily.",
+    "No guestcontrols/output/framebuffer/RF or connectedanchors. Stockbody photographs used; optionaldiffuser/loosepropellers/longantenna geometry gaps disclosed."
+  ]
+}

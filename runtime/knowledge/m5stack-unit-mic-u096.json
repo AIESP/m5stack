@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-mic-u096",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-mic-u096",
+  "title": "M5Stack Microphone Unit · U096",
+  "summary": "MAX4466 / LM393DR2G 功能模块；保留精确原生外壳、真实来源印刷与接口/供电边界。未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T10:38:18Z",
+  "hardwareRevision": "U096; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U096",
+    "controller": "MAX4466 / LM393DR2G"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与器件",
+      "value": {
+        "sku": "U096",
+        "chip": "MAX4466 / LM393DR2G"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-interface",
+      "label": "Grove主机侧",
+      "value": {
+        "protocol": "analog-and-digital-GPIO",
+        "addresses": [],
+        "pins": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "Digital Output",
+          "white": "Analog Output"
+        },
+        "supplyV": 5,
+        "grovePassThrough": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "published-electrical-boundary",
+      "label": "公开图纸电源/信号/隔离边界（非实测）",
+      "value": {
+        "supplyV": 5,
+        "logicRail": "HT7533 -> +3.3V",
+        "analog": "MAX4466 preamplifier Ain; R7=100k/R8=1k with AC coupling/filter network, not a calibrated audio transfer model",
+        "digital": "LM393DR2G open-collector Din; R1=10k pull-up to3.3V; R2=10k threshold pot",
+        "hostSignals": {
+          "yellow": "digital output from unit",
+          "white": "analog output from unit"
+        },
+        "note": "Analog/digital GPIO endpoint, not I2C/Qwiic. Host ADC range/loading and digital threshold need individual checks; no audio, envelope or comparator response implemented."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "technical-image-16"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "Microphone sensitivity/Signal-to-noise ratio",
+          "52dB/40dB"
+        ],
+        [
+          "Output signal",
+          "Analog/Digital"
+        ],
+        [
+          "Input voltage",
+          "5V"
+        ],
+        [
+          "Product Size",
+          "32.0 x 24.0 x 8.0mm"
+        ],
+        [
+          "Product Weight",
+          "4.6g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 9.0mm"
+        ],
+        [
+          "Gross Weight",
+          "10.0g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit MIC",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.B",
+          "GND",
+          "5V",
+          "Digital Output",
+          "Analog Output"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Notes"
+        ],
+        [
+          "Unit MIC Test Easyloader",
+          "download",
+          "/"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-software-investigation",
+      "label": "固件/库与示例调查",
+      "value": {
+        "role": "Host-side examples/libraries or test EasyLoader; these accessories have no standalone ESP32 product MCU",
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "/en/arduino/projects/unit/unit_mic",
+            "title": "Unit MIC Arduino tutorial"
+          },
+          {
+            "heading": "EasyLoader",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/UNIT/For%20M5Core/EasyLoader_MIC_Unit_With_M5Core.exe",
+            "title": "download"
+          }
+        ],
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmware": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U096",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_MIC",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:23Z",
+      "sha256": "c1077c93a7bd9024d7720f56573748af618c00ae6375b2784ea505701b920501",
+      "bytes": 134227,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/microphone-unit-lm393",
+      "resolvedUrl": "https://shop.m5stack.com/products/microphone-unit-lm393",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:27Z",
+      "sha256": "d747308f25fa33376173cca4f2b7e2b6b2e58711c0ada7dab7569d829b195c08",
+      "bytes": 695258,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0638bfe6-4d47-4ddd-9173-dbdc540e9e43.jpg?v=1600647921",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0638bfe6-4d47-4ddd-9173-dbdc540e9e43.jpg?v=1600647921",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:32Z",
+      "sha256": "7a2e59ad9d22a34cdff6e097d2278cfea7bb7559dde1965f460c00327931278a",
+      "bytes": 33090,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_729c836f-0aef-4632-9d7f-5c1bc956e748.jpg?v=1600647921",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_729c836f-0aef-4632-9d7f-5c1bc956e748.jpg?v=1600647921",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:32Z",
+      "sha256": "9e214b30351ff4ece39baf2ffd31fa5bbb98d5cd9f218bf17b851cf5fc403079",
+      "bytes": 75725,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_11317c5b-7ef9-4534-8977-bfd5fa61df0b.jpg?v=1600647922",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_11317c5b-7ef9-4534-8977-bfd5fa61df0b.jpg?v=1600647922",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:32Z",
+      "sha256": "9cf125e70c3749c3e39f92a6072a3a7bc0ed00058a95f7a32dabe552d6fe7781",
+      "bytes": 16274,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_6123ecb3-11a0-4355-98fc-f986e32f6f0f.jpg?v=1600647922",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_6123ecb3-11a0-4355-98fc-f986e32f6f0f.jpg?v=1600647922",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:32Z",
+      "sha256": "ab4ac3d863de79782ade2b5a9ddcba09db3699ebe88317aedb6290dded48058d",
+      "bytes": 23394,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_4910d23f-e21d-4205-a329-b990127b7a5d.jpg?v=1600647922",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_4910d23f-e21d-4205-a329-b990127b7a5d.jpg?v=1600647922",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:36Z",
+      "sha256": "0a416e1a24f626c254c21e277f586b9a875dfc18cc98c3815cf0d945ccfe2678",
+      "bytes": 24993,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U096-package.webp?v=1766561975",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U096-package.webp?v=1766561975",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:36Z",
+      "sha256": "c4707394b4d1c049d8b0b8f9af00d2cbd1ad406405d423504a88aeb383f416c2",
+      "bytes": 53771,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U096_Unit_MIC/Structures/Unit_MIC.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U096_Unit_MIC/Structures/Unit_MIC.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:36Z",
+      "sha256": "3033adf31fcc14703821b396e5d205bb087fec94621d779fa632bb9d888f659e",
+      "bytes": 328484,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "technical-image-16",
+      "title": "technical-image-16",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/mic/mic_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/mic/mic_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:36Z",
+      "sha256": "d77f8f978e51d1eb65c9aafb1be66ad44c1fb45d151d04687fac52f16ceb9df1",
+      "bytes": 13280,
+      "mediaType": "image/webp",
+      "archiveName": "technical-image-16.webp",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-17",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/mic/Module%20Size.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/mic/Module%20Size.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:45Z",
+      "sha256": "9a2bcd5727fcd65cf4f6a9715c316d7547e7c71794f31b924b4e0a5e873cd8a5",
+      "bytes": 456601,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-17.jpg",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:50:43Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "component-datasheet-0",
+      "title": "MAX4466",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/MAX4466_V2.PDF",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/MAX4466_V2.PDF",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:57:48Z",
+      "sha256": "0dd80886673252d0d612b4e361a85999cc88dd0664cdcc2d4d4cfd5e29abb1d8",
+      "bytes": 289729,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-0.pdf",
+      "kind": "component-datasheet",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "component-datasheet-1",
+      "title": "LM393",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/LM393.PDF",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/LM393.PDF",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:57:52Z",
+      "sha256": "86a12724e1b9448339caa7e801e92e54369c80bfb37065ded4a3923c1e2ba8bc",
+      "bytes": 118173,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-1.pdf",
+      "kind": "component-datasheet",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0638bfe6-4d47-4ddd-9173-dbdc540e9e43.jpg?v=1600647921",
+      "localUrl": "./assets/m5stack-unit-mic-u096/photo-0.jpg"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_729c836f-0aef-4632-9d7f-5c1bc956e748.jpg?v=1600647921",
+      "localUrl": "./assets/m5stack-unit-mic-u096/photo-1.jpg"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_11317c5b-7ef9-4534-8977-bfd5fa61df0b.jpg?v=1600647922",
+      "localUrl": "./assets/m5stack-unit-mic-u096/photo-2.jpg"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_6123ecb3-11a0-4355-98fc-f986e32f6f0f.jpg?v=1600647922",
+      "localUrl": "./assets/m5stack-unit-mic-u096/photo-3.jpg"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_4910d23f-e21d-4205-a329-b990127b7a5d.jpg?v=1600647922",
+      "localUrl": "./assets/m5stack-unit-mic-u096/photo-4.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "客体传输与真实输入输出",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only; no firmware execution, modeled protocol response or physical connection acceptance."
+    },
+    {
+      "id": "native-pcb-layout",
+      "label": "原生PCB/器件高度与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Exact official folders contain caseSTL, no boardCAD. TwoU094photo faces establish appearance only; hidden layout/stackup, component heights and per-port mating remain unverified."
+    }
+  ],
+  "collectionNotes": [
+    "Source-backed visual/knowledge only: no guest CAN/TWAI, UART/RS485, PDM, ADC/comparator or I2C gesture route implemented. No power/isolation/optical/acoustic response acceptance.",
+    "Native case CAD is unscaled. Estimated board envelopes, visible component heights, connector hidden moulding/depth and optical/plastic/metal finishes are not manufacturing geometry.",
+    "No browser GPU/mini/iframe or calibrated1:1 aligned photo fit. Source photos are unaligned qualitative references.",
+    "Grove shape does not establish protocol/pin/voltage compatibility. Per-host signals, direction, supply, logic tolerance and driver checks remain necessary; Qwiic3.3V operation is not inferred. No unverified connected anchors or interactive controls.",
+    "Analog/digital GPIO endpoint, not I2C/Qwiic. Host ADC range/loading and digital threshold need individual checks; no audio, envelope or comparator response implemented.",
+    "Microphone cap and blue pot are fixed source-visible component estimates. Potentiometer face/position does not establish threshold direction or audio transfer; no interactive control registered.",
+    "RawHTML/third-party datasheets/unused photos remain research-local with exact acquisition receipts; public frozen inputs are necessary nativeCAD, chosen sourcephotos, officialschematics/dimensions/license and structured manifest. No firmware binary downloaded."
+  ]
+}

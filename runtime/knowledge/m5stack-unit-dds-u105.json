@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-dds-u105",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-dds-u105",
+  "title": "M5Stack Unit DDS · U105",
+  "summary": "STM32F031/AD9833 DDS，I2C0x31、0–1MHz及0–0.6V；文档11位相位与芯片12位寄存器差异保留，固件实际范围未确认。",
+  "summarySourceIds": [
+    "official-docs",
+    "datasheet-0"
+  ],
+  "updatedAt": "2026-11-26T15:07:27Z",
+  "hardwareRevision": "U105; exacthidden board/firmware subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U105",
+    "family": "Unit DDS"
+  },
+  "facts": [
+    {
+      "id": "official-envelope",
+      "label": "官方整机尺寸（模型轴）",
+      "value": {
+        "width": 24,
+        "height": 71.4,
+        "depth": 8
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "unit": "mm"
+    },
+    {
+      "id": "host-interface",
+      "label": "主机接口",
+      "value": {
+        "type": "HY2.0-4P",
+        "black": "GND",
+        "red": "5V",
+        "protocol": "I2C",
+        "yellow": "SDA",
+        "white": "SCL",
+        "address": "0x31"
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "native-source",
+      "label": "原厂安装组件",
+      "value": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "installed": [
+          0,
+          3
+        ],
+        "nativeComponentCount": 4,
+        "rigidTransform": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -35.7
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            8.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "uniformScale": 1
+      },
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "basis": "cad-measurement",
+      "method": "ExactSKU retainednative components, recordedrigidtransform scale1; whole actualThree assembly checkedseparately."
+    },
+    {
+      "id": "dds",
+      "label": "信号源规格",
+      "value": {
+        "MCU": "STM32F031G4U6",
+        "generator": "AD9833",
+        "outputV": [
+          0,
+          0.6
+        ],
+        "frequencyMHz": [
+          0,
+          1
+        ],
+        "referenceClockMHz": 25,
+        "frequencyBits": 28,
+        "documentPhaseBits": 11,
+        "waveforms": [
+          "sine",
+          "triangle",
+          "square",
+          "sawtoothfixed13.6kHz",
+          "DC"
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "phase-resolution-boundary",
+      "label": "模块文档与芯片寄存器边界",
+      "value": {
+        "moduleDocumentBits": 11,
+        "AD9833PhaseRegisterBits": 12,
+        "supplierTable": "Table7 / Frequency and Phase Registers, page15",
+        "effectiveFirmwareRange": "unknown, no automaticcorrection/inference"
+      },
+      "sourceIds": [
+        "official-docs",
+        "datasheet-0"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "signal-port",
+      "label": "信号输出口",
+      "value": {
+        "type": "SMA",
+        "signal": "DDS analog waveform output",
+        "notRadioAntenna": true,
+        "includedSma2_54Wire": "consumable omitted"
+      },
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-3"
+      ],
+      "basis": "official"
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "datasheet-0",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/dds/ad9833.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:48Z",
+      "mediaType": "application/pdf",
+      "bytes": 476260,
+      "sha256": "426eb7a26ea9dc0d11743d986411992da46f35d0f8ebca4d324bda7cd628816d",
+      "archiveName": "reference-datasheet-0.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/dds/ad9833.pdf",
+      "title": "U105 official datasheet",
+      "kind": "datasheet",
+      "acquisitionTimestampOriginal": "2026-11-26T12:02:48.470957Z"
+    },
+    {
+      "id": "dimension-source-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/787/U105_Model_Size.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:44Z",
+      "mediaType": "image/jpg",
+      "bytes": 471869,
+      "sha256": "9371a9193e6fb8704621c2df12abbfb104ea388c3a1ba808529702f662f22337",
+      "archiveName": "reference-dimension-source-0.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/787/U105_Model_Size.jpg",
+      "title": "U105 official dimension drawing",
+      "kind": "dimension-drawing",
+      "acquisitionTimestampOriginal": "2026-11-26T12:02:44.718497Z"
+    },
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/unit/Unit_DDS",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:03Z",
+      "mediaType": "text/html",
+      "bytes": 134751,
+      "sha256": "2890096903cac195089d4f0ee617292c22273bfe8356d68944357c59edfab78d",
+      "archiveName": "reference-docs.html",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_DDS",
+      "title": "U105 official documentation",
+      "kind": "product-doc",
+      "notes": "Raw HTML acquisition is research-local and is not mirrored in public assets or required by frozen geometry rebuild. archiveName identifies the original acquired document, not a public local URL. Original URL/UTC/SHA/bytes remain unchanged. The separately hashed documentation-evidence.json is a derived product-section excerpt, not raw HTTP bytes.",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:03.195324Z"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba547a0e-1192-427c-8a36-60c861899734.jpg?v=1612138925",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40617,
+      "sha256": "ab16b2c9f80592bbc4d252bf9750434746d1dbe24a8f9a76cc9adac92df95fd6",
+      "archiveName": "reference-photo-0.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba547a0e-1192-427c-8a36-60c861899734.jpg?v=1612138925",
+      "title": "U105 official photo 0",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:01.178469Z"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_c0abecef-6f46-40e1-899b-f44ccdee486d.jpg?v=1612138925",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 109612,
+      "sha256": "df4771d774af0dd943cd0b28fb97baeb1a09eb418a3ed635f3623ad82c9f4956",
+      "archiveName": "reference-photo-1.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_c0abecef-6f46-40e1-899b-f44ccdee486d.jpg?v=1612138925",
+      "title": "U105 official photo 1",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:01.274613Z"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_199fddc0-42c9-4886-b2d3-e8342c06b769.jpg?v=1612138925",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30408,
+      "sha256": "f78e3f9aa884ae221136fe598cffb5a4d310f4e51d72d60696b2492fa64b6113",
+      "archiveName": "reference-photo-2.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_199fddc0-42c9-4886-b2d3-e8342c06b769.jpg?v=1612138925",
+      "title": "U105 official photo 2",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:01.242408Z"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_27194bb1-6b8f-49ed-a3a4-f9fd21cbddf4.jpg?v=1612138926",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 33495,
+      "sha256": "e57e60e576b3a2576f2fa048fcd98c5601e69cbc87fd87230cf491408c7a1189",
+      "archiveName": "reference-photo-3.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_27194bb1-6b8f-49ed-a3a4-f9fd21cbddf4.jpg?v=1612138926",
+      "title": "U105 official photo 3",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:01.210471Z"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_18a3cd91-c5bf-4b87-af3b-b04d0613e955.jpg?v=1612138926",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25273,
+      "sha256": "66e24f63a9ed4d7dbeb69a55b404fa241789aa8aa9d3abbae2ef6445ebe63b74",
+      "archiveName": "reference-photo-4.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_18a3cd91-c5bf-4b87-af3b-b04d0613e955.jpg?v=1612138926",
+      "title": "U105 official photo 4",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:01.106510Z"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_f4552ea5-92d0-40f6-9183-525213d174c0.jpg?v=1612138926",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 29002,
+      "sha256": "3f9fbbdc3a626d2fa8c462d68d71bc87362e716059ee666a8404c762c3e7d2eb",
+      "archiveName": "reference-photo-5.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_f4552ea5-92d0-40f6-9183-525213d174c0.jpg?v=1612138926",
+      "title": "U105 official photo 5",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:01.218441Z"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_c48ba236-eb3e-48a6-b19d-abc4e2f0e648.jpg?v=1612138926",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:04Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37062,
+      "sha256": "a1f4a4f30b70c2d55b3eac4f16d8d9d5e63017e981397d0e6163abe2497f0b0a",
+      "archiveName": "reference-photo-6.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_c48ba236-eb3e-48a6-b19d-abc4e2f0e648.jpg?v=1612138926",
+      "title": "U105 official photo 6",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:04.662462Z"
+    },
+    {
+      "id": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U105_Unit_DDS/Structures/Unit_DDS.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:03Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 656284,
+      "sha256": "51a2b9b92afe198f97b52e4a8a26e2dfd8330156af6061d2607167b68b614d9d",
+      "archiveName": "source.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U105_Unit_DDS/Structures/Unit_DDS.stl",
+      "title": "U105 official exact-SKU nativeCAD",
+      "kind": "cad",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:03.486884Z"
+    },
+    {
+      "id": "technical-image-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/dds/dds_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:06:18Z",
+      "mediaType": "image/webp",
+      "bytes": 214266,
+      "sha256": "ec76bf6dc6ae3fd13b08846d12e89734db2aa87d13b67e60879f6c6d915ade37",
+      "archiveName": "reference-technical-image-0.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/dds/dds_sch_01.webp",
+      "title": "U105 official schematic",
+      "kind": "schematic",
+      "acquisitionTimestampOriginal": "2026-11-26T12:06:18.990476Z"
+    },
+    {
+      "id": "manufacturer-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:01:08Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "title": "M5Stack hardware MIT license at fixed revision",
+      "kind": "license",
+      "acquisitionTimestampOriginal": "2026-11-26T12:01:08.466831Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "source-0",
+      "sourceId": "datasheet-0",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/dds/ad9833.pdf",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-datasheet-0.pdf"
+    },
+    {
+      "id": "source-1",
+      "sourceId": "dimension-source-0",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/787/U105_Model_Size.jpg",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-dimension-source-0.jpg"
+    },
+    {
+      "id": "source-3",
+      "sourceId": "photo-0",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba547a0e-1192-427c-8a36-60c861899734.jpg?v=1612138925",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-photo-0.jpg"
+    },
+    {
+      "id": "source-4",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_c0abecef-6f46-40e1-899b-f44ccdee486d.jpg?v=1612138925",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-photo-1.jpg"
+    },
+    {
+      "id": "source-5",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_199fddc0-42c9-4886-b2d3-e8342c06b769.jpg?v=1612138925",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-photo-2.jpg"
+    },
+    {
+      "id": "source-6",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_27194bb1-6b8f-49ed-a3a4-f9fd21cbddf4.jpg?v=1612138926",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-photo-3.jpg"
+    },
+    {
+      "id": "source-7",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_18a3cd91-c5bf-4b87-af3b-b04d0613e955.jpg?v=1612138926",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-photo-4.jpg"
+    },
+    {
+      "id": "source-8",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_f4552ea5-92d0-40f6-9183-525213d174c0.jpg?v=1612138926",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-photo-5.jpg"
+    },
+    {
+      "id": "source-9",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_c48ba236-eb3e-48a6-b19d-abc4e2f0e648.jpg?v=1612138926",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-photo-6.jpg"
+    },
+    {
+      "id": "source-10",
+      "sourceId": "manufacturer-cad",
+      "role": "cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U105_Unit_DDS/Structures/Unit_DDS.stl",
+      "localUrl": "./assets/m5stack-unit-dds-u105/source.stl"
+    },
+    {
+      "id": "source-11",
+      "sourceId": "technical-image-0",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/dds/dds_sch_01.webp",
+      "localUrl": "./assets/m5stack-unit-dds-u105/reference-technical-image-0.webp"
+    },
+    {
+      "id": "source-12",
+      "sourceId": "manufacturer-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-dds-u105/LICENSE-M5Stack.txt"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "未重建内部布局",
+      "value": null,
+      "sourceIds": [],
+      "basis": "unknown",
+      "notes": "只保留有界UNKNOWN载板；HBridge可见单面斜拍保留为参考，未虚构测量不到的板型、器件高度和反面。"
+    },
+    {
+      "id": "mating",
+      "label": "局部针序/插合与机械配合",
+      "value": null,
+      "sourceIds": [],
+      "basis": "unknown",
+      "notes": "逻辑信号/色表不证明局部模型针1、插合镜像或公差；所有Grove/场口连接锚点禁用。"
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨品牌批准",
+      "value": null,
+      "sourceIds": [],
+      "basis": "unknown",
+      "notes": "UnitMiniBPSv1.1官方原理图Grove侧上拉5V，不能默认Qwiic3.3V直连。其他I2C仍须核上拉、电压、地址、功耗；UART/隔离RS485/PoE不是靠被动改头得到I2C。"
+    },
+    {
+      "id": "guest-runtime",
+      "label": "客体功能执行",
+      "value": null,
+      "sourceIds": [],
+      "basis": "unknown",
+      "notes": "没有新增DMX总线/压力读数、开关/电机输出、DDS波形、MQTT连接或PoE供电效果，内部固件未执行。"
+    }
+  ],
+  "collectionNotes": [
+    "Partial source-backed visual preview; no guestDMX, pressure readings, motor drive, DDSwaveform or EthernetMQTT/PoE behavior acceptance.",
+    "Hidden board/routing/internal mounting isUNKNOWN; only independently sourced visible details estimated.",
+    "Grove and fieldconnector localpin1/mating/hidden contacts/manufacturing fit unknown. Allcableanchors disabled; logical tables do not establish3Dpin order.",
+    "No browser/GPU, calibratedphoto, physicalfit or cross-brand electrical approval. Officialphotos have no independentlyverified open redistribution license and are not relicensed as projectMIT.",
+    "Officialmodule phase specification says11bit while linked AD9833 supplierdatasheet phase registers are12bit. Preserve chip-versus-module boundary; effective firmware phase range unconfirmed. Source signaloutputSMA is not a radioantenna port; consumable SMA-to2.54 cable omitted."
+  ]
+}

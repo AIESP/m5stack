@@ -1,0 +1,736 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-8angle-u154",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-8angle-u154",
+  "title": "8Angle",
+  "summary": "8Angle，I²C输入控制模块；当前仅静态3D与资料适配。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T08:35:20Z",
+  "hardwareRevision": "U154; exact purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U154"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact-SKU declared controller",
+      "value": "STM32F030F4P6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32F030F4P6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "LDO",
+      "value": "ME6210A33M3G",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "RGB",
+      "value": "SK6812-3535",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Input Voltage",
+      "value": "5V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Interface",
+      "value": "I2C @0x43",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Product Size",
+      "value": "128.0 x 24.0 x 23.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Product Weight",
+      "value": "34.5g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Package Size",
+      "value": "131.0 x 27.0 x 27.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Gross Weight",
+      "value": "43.9g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit 8Angle",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-port",
+      "label": "External interface",
+      "value": {
+        "protocol": "I2C",
+        "default7BitAddress": "0x43",
+        "powerV": 5,
+        "ports": 1,
+        "connector": "HY2.0-4P",
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "schematic-observation",
+      "label": "Exact-SKU circuit observation",
+      "value": "ME6210A33M3G3.3V LDO,4.7k SDA/SCL pullups3.3V; STM32PA9=SCL,PA10=SDA. Eight potentiometer wipers toPA0/PA1/PA2/PA3/PA4/PA5/PA7/PB1; switchPF0, nineSK6812-3535 chain on3.3V with PA6data. Potentiometer resistance is not specified by schematic RPot symbols.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Schematic netlist is not physical layout or proof of user-owned board revision."
+    },
+    {
+      "id": "i2c-address-plan",
+      "label": "Documented address configuration",
+      "value": "Manufacturer protocol includes an address-setting field. Distinct default addresses in this batch can coexist; same-model defaults must be individually readdressed using applicable firmware or isolated behind an I2C mux. Never send an address-write broadcast while same-address nodes are all active.",
+      "sourceIds": [
+        "protocol-manual"
+      ],
+      "basis": "official",
+      "notes": "Address field exact byte/register, valid range and persistence must match the exact firmware version; no guest register behavior implemented."
+    },
+    {
+      "id": "internal-firmware-investigation",
+      "label": "Exact official internal firmware research",
+      "value": {
+        "repository": "https://github.com/m5stack/M5Unit-8Angle-Internal-FW",
+        "commitObservedInFetchedGitHubPage": "26957170dfe2cda158fdfaa33c99324ff3daabfe",
+        "readmeSource": "https://raw.githubusercontent.com/m5stack/M5Unit-8Angle-Internal-FW/26957170dfe2cda158fdfaa33c99324ff3daabfe/README.md",
+        "images": [],
+        "status": "official source repository and pinned README found; image applicability not validated"
+      },
+      "sourceIds": [
+        "official-docs",
+        "internal-readme"
+      ],
+      "basis": "official",
+      "notes": "Internal STM32 accessory firmware is separate from ESP32 host firmware. API tree lookup returned403 and is retained as a failed receipt; HTML/README fallback succeeded. No factory image downloaded/executed, no XiaoZhi host identity invented."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multi-module / hub plan",
+      "value": "A passive I2C/Grove hub shares the host bus. Multiple modules require unique active7-bit addresses, compatible pullups and aggregate power/capacitance. A PCA9548A mux isolates address domains by channel; neither a hub nor a second physical socket creates another MCU bus.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Cross-brand compatibility",
+      "value": "HY2.0 Grove and Qwiic JST-SH are mechanically different. This product requires5V power. Exact schematic shows3.3V signal pullups; a correctly wired adapter with separate5V power may share a compatible3.3V I2C bus after full pullup/logic checks. Qwiic3.3V power alone is not a5V substitute. Other-brand Grove also needs explicit pin roles, voltage and I2C protocol; never use analog/digital/UART Grove merely because it fits.",
+      "sourceIds": [
+        "official-docs",
+        "qwiic-spec",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "M5Stack host compatibility policy",
+      "value": "Require an actual selected host profile with resolved I2C SDA/SCL pins and5V/GND route. Use exact Core/Core2/CoreS3/Stick/Atom external-port records rather than inheriting all M5Stack products. A UART/GPIO port with the same shell is not automatically compatible. None of these accessories is itself an ESP32 host/controller kit.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-boundary",
+      "label": "Implemented scope",
+      "value": "Source knowledge, static part materials, source-backed geometry and safe inspection only. No I2C guest execution, EEPROM/address writes, input dispatch, RGB output mapping or connected cable anchors.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "source-observation-case-depth-disagreement",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "case-depth-disagreement",
+        "sourceIds": [
+          "manufacturer-cad",
+          "dimensions"
+        ],
+        "notes": "Corresponding SKU exact STL assembled case is10mm; official dimension drawing says8mm. Native mesh kept at scale1, complete knob top23/25mm. Related hidden fit remains unknown."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-cad",
+        "dimensions"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack U154 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_33294b73-89ec-4d4e-9906-9258f53722f6.jpg?v=1668159946",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_33294b73-89ec-4d4e-9906-9258f53722f6.jpg?v=1668159946",
+      "fetchedAt": "2026-11-26T08:10:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25295,
+      "sha256": "7373d68428dd025417cd9cc2caf7d6a50a71f41f5c557216a15f8f8d1100552b"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U154 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_328ca3d6-3fd1-4917-a05c-331ce4d94451.jpg?v=1668159949",
+      "archiveName": "photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_328ca3d6-3fd1-4917-a05c-331ce4d94451.jpg?v=1668159949",
+      "fetchedAt": "2026-11-26T08:10:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20418,
+      "sha256": "4ad5ac6ca313d246ca856d886b07e8c8ac9e889d5eadfbfc1b1900c27554b91c"
+    },
+    {
+      "id": "protocol-manual",
+      "title": "Official 8Angle I2C protocol linked from internal firmware README",
+      "kind": "protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-8Angle/main/docs/8Angle_I2C_Protocol.pdf",
+      "archiveName": "protocol-manual.pdf",
+      "discoveredFrom": "internal-readme",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-8Angle/main/docs/8Angle_I2C_Protocol.pdf",
+      "fetchedAt": "2026-11-26T08:32:58Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 86475,
+      "sha256": "23e8d727992925cf5c243da0f4a3be4a008210e91ae5119a9fbc2aa2bdd3efbc"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U154 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/8-angle-unit-with-potentiometer",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/8-angle-unit-with-potentiometer",
+      "fetchedAt": "2026-11-26T08:10:30Z",
+      "mediaType": "text/html",
+      "bytes": 694631,
+      "sha256": "10474d69de106222ab8029ab60bb6a4c2b1f8b7115f18846e6971d7fba17dffa"
+    },
+    {
+      "id": "dimensions",
+      "title": "U154 Model Size",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Angle/img-4b39398e-5590-43b9-8dfe-84eb4aec5312.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Angle/img-4b39398e-5590-43b9-8dfe-84eb4aec5312.png",
+      "fetchedAt": "2026-11-26T08:11:48Z",
+      "mediaType": "image/png",
+      "bytes": 603118,
+      "sha256": "71a87e3d887632dc42c7390a37b841afb194f984aa9c7db2b56bbdb3eb671e2d"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U154 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e04c78d2-afc1-4326-8511-bc4d5f5254a5.jpg?v=1668159945",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e04c78d2-afc1-4326-8511-bc4d5f5254a5.jpg?v=1668159945",
+      "fetchedAt": "2026-11-26T08:10:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25202,
+      "sha256": "18afe7c3057016dc0580ec9d8d0cac4461c5c22b6194839d40736cb578490176"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit 8Angle Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/608/SCH_UNIT_8Angle_V1.01.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/608/SCH_UNIT_8Angle_V1.01.pdf",
+      "fetchedAt": "2026-11-26T08:11:42Z",
+      "mediaType": "application/pdf",
+      "bytes": 75827,
+      "sha256": "62a0e48d9f93ef30637b9675162ae5355845cd644da213da7eb1a36f359125a9"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U154 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7beaa4f7-60c0-41a6-ba80-32bf46ce9874.jpg?v=1668159946",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7beaa4f7-60c0-41a6-ba80-32bf46ce9874.jpg?v=1668159946",
+      "fetchedAt": "2026-11-26T08:10:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 113054,
+      "sha256": "a5f8c9b0375a792645752f6f0ba937cd37be46584cbc6e9591ac8d9041990f8a"
+    },
+    {
+      "id": "internal-readme",
+      "title": "Official exact-SKU internal peripheral firmware README pinned commit",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-8Angle-Internal-FW/26957170dfe2cda158fdfaa33c99324ff3daabfe/README.md",
+      "archiveName": "internal-readme.md",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-8Angle-Internal-FW/26957170dfe2cda158fdfaa33c99324ff3daabfe/README.md",
+      "fetchedAt": "2026-11-26T08:32:05Z",
+      "mediaType": "text/plain",
+      "bytes": 265,
+      "sha256": "24e9c99d852f1768a88d470547421d75185c26af0b774a748b90df4898a8344b"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U154 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3b7feee2-43a9-4cac-9594-f961961d3c0d.jpg?v=1668159945",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3b7feee2-43a9-4cac-9594-f961961d3c0d.jpg?v=1668159945",
+      "fetchedAt": "2026-11-26T08:10:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30505,
+      "sha256": "d0444e88e029f9b2647ca6b081702da3e8e8719461320000d864be46c94c8fa2"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U154 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_6b042320-2feb-42b9-9e31-9503faf2d285.jpg?v=1668159946",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_6b042320-2feb-42b9-9e31-9503faf2d285.jpg?v=1668159946",
+      "fetchedAt": "2026-11-26T08:10:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31088,
+      "sha256": "ee017d34d28f34a0cc090800d15419eb1b2cf74759da95d9b907c60c70731c02"
+    },
+    {
+      "id": "internal-firmware-tree",
+      "title": "Official peripheral internal firmware fixed tree",
+      "kind": "firmware-source",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-8Angle-Internal-FW/git/trees/HEAD?recursive=1",
+      "status": "failed",
+      "attemptedAt": "2026-11-26T08:30:17Z",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U154 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0718ab34-6259-4f89-9ecf-ded9aaa5818e.jpg?v=1668159947",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0718ab34-6259-4f89-9ecf-ded9aaa5818e.jpg?v=1668159947",
+      "fetchedAt": "2026-11-26T08:10:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41898,
+      "sha256": "703396691863519027ee8d440c519edadd6e594435fabeb7d5f1278bde0096b0"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U154 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_a0498fbc-c5be-4f57-9c81-30ce8a3836f0.jpg?v=1668159945",
+      "archiveName": "photo-9.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_a0498fbc-c5be-4f57-9c81-30ce8a3836f0.jpg?v=1668159945",
+      "fetchedAt": "2026-11-26T08:10:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41019,
+      "sha256": "edeb26c9090d8e36a51dc28e6b23e5edfafbb32023532f455b81f0cc9bc4ac12"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Unit 8Angle Internal Firmware",
+      "url": "https://github.com/m5stack/M5Unit-8Angle-Internal-FW",
+      "kind": "firmware-source",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Unit-8Angle-Internal-FW",
+      "fetchedAt": "2026-11-26T08:11:45Z",
+      "mediaType": "text/html",
+      "bytes": 217154,
+      "sha256": "88577900a34edac82f118b7605db707969dce3c01a16f93dfd1fb745424b6345"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U154 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/608/SCH_UNIT_8Angle_V1.01_sch_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/608/SCH_UNIT_8Angle_V1.01_sch_01.png",
+      "fetchedAt": "2026-11-26T08:11:46Z",
+      "mediaType": "image/jpg",
+      "bytes": 549510,
+      "sha256": "09ccb86921121c350877d12758370e78e8d14ce4bcec58e1028e02add00885ed"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U154 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fa51bf08-7983-48be-a45e-e5037b7d2b4e.jpg?v=1668159947",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fa51bf08-7983-48be-a45e-e5037b7d2b4e.jpg?v=1668159947",
+      "fetchedAt": "2026-11-26T08:10:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 29005,
+      "sha256": "cf1839856ddfa296c2f5468167ee4c4269a35a1122e0bc4a51e8c16189b923e1"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U154 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U154",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_8Angle",
+      "fetchedAt": "2026-11-26T08:10:33Z",
+      "mediaType": "text/html",
+      "bytes": 139167,
+      "sha256": "2bbddc9e924b877a3d7da04b25b716fbbfb6fa28c666efb810160a1e670479aa"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U154 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U154_Unit_8Angle/Structures/Unit_8Angle.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U154_Unit_8Angle/Structures/Unit_8Angle.stl",
+      "fetchedAt": "2026-11-26T08:11:47Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 1150884,
+      "sha256": "5b45475396b14f6def172c2b3cf20ed42471a4a8c049ec3c0316a8f89e25ef09"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U154 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_33294b73-89ec-4d4e-9906-9258f53722f6.jpg?v=1668159946",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_33294b73-89ec-4d4e-9906-9258f53722f6.jpg?v=1668159946",
+      "fetchedAt": "2026-11-26T08:10:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25295,
+      "sha256": "7373d68428dd025417cd9cc2caf7d6a50a71f41f5c557216a15f8f8d1100552b"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U154 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_328ca3d6-3fd1-4917-a05c-331ce4d94451.jpg?v=1668159949",
+      "archiveName": "photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_328ca3d6-3fd1-4917-a05c-331ce4d94451.jpg?v=1668159949",
+      "fetchedAt": "2026-11-26T08:10:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20418,
+      "sha256": "4ad5ac6ca313d246ca856d886b07e8c8ac9e889d5eadfbfc1b1900c27554b91c"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U154 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0718ab34-6259-4f89-9ecf-ded9aaa5818e.jpg?v=1668159947",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0718ab34-6259-4f89-9ecf-ded9aaa5818e.jpg?v=1668159947",
+      "fetchedAt": "2026-11-26T08:10:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41898,
+      "sha256": "703396691863519027ee8d440c519edadd6e594435fabeb7d5f1278bde0096b0"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_33294b73-89ec-4d4e-9906-9258f53722f6.jpg?v=1668159946",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_328ca3d6-3fd1-4917-a05c-331ce4d94451.jpg?v=1668159949",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/reference-photo-8.jpg"
+    },
+    {
+      "id": "protocol-manual",
+      "sourceId": "protocol-manual",
+      "role": "protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-8Angle/main/docs/8Angle_I2C_Protocol.pdf",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/protocol-manual.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Angle/img-4b39398e-5590-43b9-8dfe-84eb4aec5312.png",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/dimensions.png"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e04c78d2-afc1-4326-8511-bc4d5f5254a5.jpg?v=1668159945"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/608/SCH_UNIT_8Angle_V1.01.pdf",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7beaa4f7-60c0-41a6-ba80-32bf46ce9874.jpg?v=1668159946"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3b7feee2-43a9-4cac-9594-f961961d3c0d.jpg?v=1668159945"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_6b042320-2feb-42b9-9e31-9503faf2d285.jpg?v=1668159946"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0718ab34-6259-4f89-9ecf-ded9aaa5818e.jpg?v=1668159947",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_a0498fbc-c5be-4f57-9c81-30ce8a3836f0.jpg?v=1668159945"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/608/SCH_UNIT_8Angle_V1.01_sch_01.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fa51bf08-7983-48be-a45e-e5037b7d2b4e.jpg?v=1668159947"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U154_Unit_8Angle/Structures/Unit_8Angle.stl",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_33294b73-89ec-4d4e-9906-9258f53722f6.jpg?v=1668159946",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_328ca3d6-3fd1-4917-a05c-331ce4d94451.jpg?v=1668159949",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/reference-photo-8.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_0718ab34-6259-4f89-9ecf-ded9aaa5818e.jpg?v=1668159947",
+      "localUrl": "./assets/m5stack-unit-8angle-u154/reference-photo-1.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned board revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU not exact purchased board revision/firmware."
+    },
+    {
+      "id": "board-layout",
+      "label": "PCB engineering/layout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "No exact board CAD/PcbDoc/Gerber/placement source. Photographed appearances do not prove thickness/layers/routing or package footprint."
+    },
+    {
+      "id": "pin1-pose",
+      "label": "Physical pin1 / mirrored 3D pose",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "Mouth axis is photo-derived; four-pin local orientation and insertion fit unverified, cables disabled."
+    },
+    {
+      "id": "safe-chain-count",
+      "label": "Guaranteed fan-out / node count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supply/wire/contact limits and combined pullups/capacitance not proven. No arbitrary chain-length claim."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU photos and circuit reviewed independently even when native STL cases are byte-identical.",
+    "Static mechanical controls are not advertised as implemented guest inputs.",
+    "Original printed art remains independent from recolorable plastic/metal/PCB.",
+    "Manufacturer internal MCU firmware is separate from M5Stack host firmware and requires exact target/revision applicability."
+  ]
+}

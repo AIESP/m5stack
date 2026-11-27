@@ -1,0 +1,819 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-rfid2-u031b",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "name": "shell-front",
+      "sourceComponent": 0,
+      "role": "shell",
+      "color": "#eeeeeb",
+      "byteOffset": 0,
+      "vertexCount": 21048,
+      "boundsMm": [
+        [
+          -11.999999046325684,
+          -24.0,
+          -2.0
+        ],
+        [
+          11.999999046325684,
+          24.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "name": "shell-back",
+      "sourceComponent": 0,
+      "role": "shell",
+      "color": "#eeeeeb",
+      "sourceId": "manufacturer-cad-1",
+      "byteOffset": 505152,
+      "vertexCount": 20388,
+      "boundsMm": [
+        [
+          -11.999999046325684,
+          -24.0,
+          -4.0
+        ],
+        [
+          11.999999046325684,
+          24.0,
+          0.8000011444091797
+        ]
+      ]
+    },
+    {
+      "name": "front-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "front-paper.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -10.0,
+          -7.5,
+          10.0,
+          22.5
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 994464,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -10.0,
+          -7.5,
+          4.025000095367432
+        ],
+        [
+          10.0,
+          22.5,
+          4.025000095367432
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "manufacturer-cad-2"
+      ],
+      "notes": "Independent physical printed-paper surface. Original manufacturer pixels; no plastic, fastener or hole projection. Photo-derived placement, not calibrated mechanical accuracy.Front paper bridges the source-CAD aperture, evidenced by the uninterrupted physical label in photo-1; no hidden support geometry invented."
+    },
+    {
+      "name": "back-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "back-paper.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.0,
+          -6.8,
+          8.0,
+          21.2
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 998208,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -8.0,
+          -6.800000190734863,
+          -3.825000047683716
+        ],
+        [
+          8.0,
+          21.200000762939453,
+          -3.825000047683716
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "manufacturer-cad-2"
+      ],
+      "notes": "Independent physical printed-paper surface. Original manufacturer pixels; no plastic, fastener or hole projection. Photo-derived placement, not calibrated mechanical accuracy."
+    }
+  ],
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        43.99841022491455
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -12.001625061035156
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        -26.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 1,
+    "note": "Native assembled shell pair retained at unit scale; only rigid transform shown in matrixRows. Additional separated print-layout duplicates omitted. Top +Y, Grove opening -Y, front +Z."
+  },
+  "omittedComponents": [],
+  "dimensions": {
+    "width": 24,
+    "height": 48,
+    "depth": 8,
+    "unit": "mm"
+  },
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      48,
+      8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-shell",
+        "label": "Front shell / paper",
+        "parts": [
+          "shell-front",
+          "front-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          14
+        ],
+        "sourceIds": [
+          "manufacturer-cad-2",
+          "photo-1"
+        ],
+        "notes": "Viewing separation along thickness axis, not a validated disassembly sequence. Paper follows its physical shell/frame."
+      },
+      {
+        "id": "back-shell",
+        "label": "Back shell / paper / fastener",
+        "parts": [
+          "shell-back",
+          "screw-back",
+          "back-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -14
+        ],
+        "sourceIds": [
+          "manufacturer-cad-2",
+          "photo-5"
+        ],
+        "notes": "Back paper and its visible recessed screw follow the shell. PCB and soldered Grove remain rigid at assembly origin."
+      }
+    ]
+  },
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          18,
+          42.0,
+          1
+        ],
+        "centerMm": [
+          0,
+          1.0,
+          0
+        ],
+        "shape": "polygon",
+        "outlineMm": [
+          [
+            -9,
+            21.0
+          ],
+          [
+            9,
+            21.0
+          ],
+          [
+            9,
+            -9.5
+          ],
+          [
+            5,
+            -9.5
+          ],
+          [
+            5,
+            -21.0
+          ],
+          [
+            -5,
+            -21.0
+          ],
+          [
+            -5,
+            -9.5
+          ],
+          [
+            -9,
+            -9.5
+          ]
+        ],
+        "holesMm": [],
+        "labelSide": "both",
+        "labelSizeMm": [
+          15,
+          3.8
+        ],
+        "labelOffsetMm": [
+          0,
+          17.0
+        ]
+      },
+      "color": "#859188",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-2",
+        "dimensions",
+        "photo-1"
+      ],
+      "notes": "UNKNOWN: shell-cavity-constrained estimated outline,1mm thickness and board level. No board CAD, routing or hidden package positions. Not a verified PCB silhouette. Narrow stem avoids Lego holes; physical board may differ."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#cb2345",
+      "housingVariant": "open-roof",
+      "geometry": {
+        "centerMm": [
+          0,
+          -24.0,
+          0.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "photo-4",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Photo-constrained mouth and orientation; generic visual housing, not exact manufacturer connector CAD. Per-pin physical left/right and insertion depth not independently verified; no cable."
+    },
+    {
+      "id": "screw-back",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.5,
+        "depthMm": 0.35,
+        "centerMm": [
+          0,
+          -12.0,
+          -2.62
+        ]
+      },
+      "color": "#b2b6ad",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "dimensions"
+      ],
+      "notes": "One visible recessed back fastener. Head size/depth approximate; hidden screw/thread not invented."
+    }
+  ],
+  "derivedSurfaces": [
+    {
+      "name": "front-paper",
+      "sizeMm": [
+        20,
+        30
+      ],
+      "radiusMm": 0.06,
+      "positionMm": [
+        0,
+        7.5,
+        4.025
+      ],
+      "side": "front",
+      "role": "label",
+      "sourceIds": [
+        "photo-1",
+        "manufacturer-cad-2"
+      ],
+      "color": "#ffffff",
+      "notes": "Independent physical printed-paper surface. Original manufacturer pixels; no plastic, fastener or hole projection. Photo-derived placement, not calibrated mechanical accuracy.Front paper bridges the source-CAD aperture, evidenced by the uninterrupted physical label in photo-1; no hidden support geometry invented.",
+      "texture": {
+        "file": "front-paper.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -10.0,
+          -7.5,
+          10.0,
+          22.5
+        ],
+        "mode": "decal"
+      }
+    },
+    {
+      "name": "back-paper",
+      "sizeMm": [
+        16,
+        28
+      ],
+      "radiusMm": 0.06,
+      "positionMm": [
+        0,
+        7.2,
+        -3.825
+      ],
+      "side": "back",
+      "role": "label",
+      "sourceIds": [
+        "photo-5",
+        "manufacturer-cad-2"
+      ],
+      "color": "#ffffff",
+      "notes": "Independent physical printed-paper surface. Original manufacturer pixels; no plastic, fastener or hole projection. Photo-derived placement, not calibrated mechanical accuracy.",
+      "texture": {
+        "file": "back-paper.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.0,
+          -6.8,
+          8.0,
+          21.2
+        ],
+        "mode": "decal"
+      }
+    }
+  ],
+  "referencePhotos": [
+    {
+      "sourceId": "photo-1",
+      "view": "front",
+      "file": "reference-photo-1.jpg",
+      "sourceSha256": "7493803d63d0fcb02b18998ce294dbbff8702ea8ba39ee2217a61e26acf60214"
+    },
+    {
+      "sourceId": "photo-5",
+      "view": "back",
+      "file": "reference-photo-5.jpg",
+      "sourceSha256": "6c0e0636418418bb8439cb2bc5472343c2b6c32d32ae3d56f7651713d14a81f0"
+    },
+    {
+      "sourceId": "photo-3",
+      "view": "oblique",
+      "file": "reference-photo-3.webp",
+      "sourceSha256": "18710dcf0af8d1560fde3125f133ae51a28aff9b576a683a1361bced2bcb1de7"
+    }
+  ],
+  "textures": [
+    {
+      "sourceId": "photo-1",
+      "file": "front-paper.webp",
+      "notes": "Only source photograph paper boundary retained. Deterministic crop/alpha; no shell/holes/screws or generated text.",
+      "perspectiveQuad": [
+        [
+          195,
+          338
+        ],
+        [
+          334,
+          251
+        ],
+        [
+          508,
+          422
+        ],
+        [
+          366,
+          512
+        ]
+      ],
+      "rectifiedPixels": [
+        400,
+        600
+      ],
+      "alphaMask": {
+        "includePolygons": [
+          [
+            [
+              195,
+              338
+            ],
+            [
+              334,
+              251
+            ],
+            [
+              508,
+              422
+            ],
+            [
+              366,
+              512
+            ]
+          ]
+        ]
+      },
+      "sourceSha256": "7493803d63d0fcb02b18998ce294dbbff8702ea8ba39ee2217a61e26acf60214",
+      "outputPixels": [
+        400,
+        600
+      ],
+      "method": "Four explicit original-image film corners rectified by OpenCV getPerspectiveTransform/warpPerspective (Lanczos4); original-coordinate alpha ROI and hardware exclusions applied before warp. Original pixels only; projection uncertainty recorded, not independent geometry verification."
+    },
+    {
+      "sourceId": "photo-5",
+      "file": "back-paper.webp",
+      "notes": "Only source photograph paper boundary retained. Deterministic crop/alpha; no shell/holes/screws or generated text.",
+      "cropXYXY": [
+        310,
+        158,
+        494,
+        477
+      ],
+      "alphaMask": {
+        "includeRoundedRects": [
+          {
+            "xyxy": [
+              310,
+              158,
+              494,
+              477
+            ],
+            "radiusPx": 2
+          }
+        ]
+      },
+      "sourceSha256": "6c0e0636418418bb8439cb2bc5472343c2b6c32d32ae3d56f7651713d14a81f0",
+      "outputPixels": [
+        184,
+        319
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 60,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 60,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        -100,
+        -90,
+        170
+      ],
+      "span": 60,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -120,
+        65
+      ],
+      "span": 60,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Face_Shell.stl",
+    "sourceSha256": "085ab9d2823623cecfbd6e54b683ed44e7d244ab70d612f58fddbed8a87aca09",
+    "tessellation": {
+      "step": "OpenCascade 7.8.1.1; absolute deflection0.05mm, angle0.2rad, native solids plus orphan shells/faces; units converted by STEP reader to millimetres",
+      "stl": "Original triangles"
+    },
+    "sourceLicense": "MIT; Copyright (c) 2021 M5Stack; see LICENSE-M5Stack.txt",
+    "photoRights": "Official product photographs copyright M5Stack / named manufacturer. No separate open photo license verified; retained for product reference, not relicensed under project MIT.",
+    "sources": [
+      {
+        "id": "dimensions",
+        "title": "module size",
+        "kind": "dimension-drawing",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/rfid2/%E5%8E%9F%E7%90%86%E5%9B%BE.jpg",
+        "archiveName": "dimensions.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/rfid2/%E5%8E%9F%E7%90%86%E5%9B%BE.jpg",
+        "fetchedAt": "2026-11-26T07:15:19Z",
+        "mediaType": "image/jpeg",
+        "bytes": 448154,
+        "sha256": "fdbc801b874ed401d6ce2f3b5d377a6b15dea13c99a685ec0bc787bb91136797"
+      },
+      {
+        "id": "official-shop",
+        "title": "M5Stack U031-B official storefront",
+        "kind": "product-page",
+        "url": "https://shop.m5stack.com/products/rfid-unit-2-ws1850s",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/rfid-unit-2-ws1850s",
+        "fetchedAt": "2026-11-26T07:13:50Z",
+        "mediaType": "text/html",
+        "bytes": 704533,
+        "sha256": "b559a41b58fa2ba6483b02ebf6877e93db41eaaddcaa6b66a0fd257c700b6bd1"
+      },
+      {
+        "id": "datasheet-2",
+        "title": "WS1850S",
+        "kind": "datasheet",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/rfid2/WS1850S%20QFN-32.PDF",
+        "archiveName": "datasheet-2.PDF",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/rfid2/WS1850S%20QFN-32.PDF",
+        "fetchedAt": "2026-11-26T07:15:18Z",
+        "mediaType": "application/pdf",
+        "bytes": 1079187,
+        "sha256": "b5942c81cd68aa07b6563c35c8a87d08598c62b1121acc8dc814a0b835868f6a"
+      },
+      {
+        "id": "photo-6",
+        "title": "M5Stack U031-B official photo 6",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U031-B-package.webp?v=1770188249",
+        "archiveName": "photo-6.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U031-B-package.webp?v=1770188249",
+        "fetchedAt": "2026-11-26T07:13:48Z",
+        "mediaType": "image/jpeg",
+        "bytes": 52761,
+        "sha256": "63d97a996bb9a6afffeeceb2b9ad1dc532ec4d01cc779d3234cafe093eee75bf"
+      },
+      {
+        "id": "photo-5",
+        "title": "M5Stack U031-B official photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e26d64b1-70c0-4c86-a29f-650499c426a7.jpg?v=1770188249",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e26d64b1-70c0-4c86-a29f-650499c426a7.jpg?v=1770188249",
+        "fetchedAt": "2026-11-26T07:13:48Z",
+        "mediaType": "image/jpeg",
+        "bytes": 23002,
+        "sha256": "6c0e0636418418bb8439cb2bc5472343c2b6c32d32ae3d56f7651713d14a81f0"
+      },
+      {
+        "id": "manufacturer-cad-1",
+        "title": "M5Stack U031-B native CAD Unit_RFID2_Bottom_Shell.stl",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Bottom_Shell.stl",
+        "archiveName": "source-1.stl",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Bottom_Shell.stl",
+        "fetchedAt": "2026-11-26T07:15:15Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 339884,
+        "sha256": "d7e27c218c6f1a06bc0fc043711e2fbbcfa9ed410900aa8caddb97db42ce1194"
+      },
+      {
+        "id": "photo-2",
+        "title": "M5Stack U031-B official photo 2",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7fde30d8-7a26-46a8-9d48-d11a90fbfb7c.jpg?v=1635500589",
+        "archiveName": "photo-2.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7fde30d8-7a26-46a8-9d48-d11a90fbfb7c.jpg?v=1635500589",
+        "fetchedAt": "2026-11-26T07:13:48Z",
+        "mediaType": "image/jpeg",
+        "bytes": 79036,
+        "sha256": "521627b1ed63985da67f2095514db9e1ff2a32900843bea5122f7fefce896ca2"
+      },
+      {
+        "id": "datasheet-3",
+        "title": "MFRC522",
+        "kind": "datasheet",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/MFRC522_en.pdf",
+        "archiveName": "datasheet-3.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/MFRC522_en.pdf",
+        "fetchedAt": "2026-11-26T07:15:19Z",
+        "mediaType": "application/pdf",
+        "bytes": 833199,
+        "sha256": "5e2fdff12348a21b0203fed3fc49a252d589c39511324ad29396e1975fe01451"
+      },
+      {
+        "id": "photo-4",
+        "title": "M5Stack U031-B official photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_7686af7e-7cad-4c1d-8f4d-82f4a30c4b2c.jpg?v=1770188249",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_7686af7e-7cad-4c1d-8f4d-82f4a30c4b2c.jpg?v=1770188249",
+        "fetchedAt": "2026-11-26T07:13:48Z",
+        "mediaType": "image/jpeg",
+        "bytes": 17058,
+        "sha256": "f5eec6d86f9ab22146c6974ca064846ed671d7678cf8ec78c6978fe2abfc8c20"
+      },
+      {
+        "id": "photo-3",
+        "title": "M5Stack U031-B official photo 3",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_0bed871f-02d7-4a3b-8836-01ff85580d05.webp?v=1770188249",
+        "archiveName": "photo-3.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_0bed871f-02d7-4a3b-8836-01ff85580d05.webp?v=1770188249",
+        "fetchedAt": "2026-11-26T07:13:48Z",
+        "mediaType": "image/jpeg",
+        "bytes": 62849,
+        "sha256": "18710dcf0af8d1560fde3125f133ae51a28aff9b576a683a1361bced2bcb1de7"
+      },
+      {
+        "id": "manufacturer-cad-2",
+        "title": "M5Stack U031-B native CAD Unit_RFID2_Face_Shell.stl",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Face_Shell.stl",
+        "archiveName": "source-2.stl",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U031-B_Unit_RFID2/Structures/Unit_RFID2_Face_Shell.stl",
+        "fetchedAt": "2026-11-26T07:15:15Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 350884,
+        "sha256": "085ab9d2823623cecfbd6e54b683ed44e7d244ab70d612f58fddbed8a87aca09"
+      },
+      {
+        "id": "photo-1",
+        "title": "M5Stack U031-B official photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_8846421a-292d-4ab8-abf9-567ba9e65f62.jpg?v=1635500588",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_8846421a-292d-4ab8-abf9-567ba9e65f62.jpg?v=1635500588",
+        "fetchedAt": "2026-11-26T07:13:48Z",
+        "mediaType": "image/jpeg",
+        "bytes": 34414,
+        "sha256": "7493803d63d0fcb02b18998ce294dbbff8702ea8ba39ee2217a61e26acf60214"
+      },
+      {
+        "id": "schematic",
+        "title": "Unit RFID2 Schematics PDF",
+        "kind": "schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3.pdf",
+        "archiveName": "schematic.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3.pdf",
+        "fetchedAt": "2026-11-26T07:15:18Z",
+        "mediaType": "application/pdf",
+        "bytes": 156911,
+        "sha256": "09bd5b4593b6627f1762fc3ac2fbe25cf8fb3a5913917bc7367f899fa4a627a4"
+      },
+      {
+        "id": "cad-license",
+        "title": "M5Stack hardware CAD MIT license",
+        "kind": "license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T07:15:15Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+      },
+      {
+        "id": "schematic-image",
+        "title": "Preview",
+        "kind": "schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3_page_01.png",
+        "archiveName": "schematic-image.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/841/U031-B-Sch_Unit-RFID_v1.3_page_01.png",
+        "fetchedAt": "2026-11-26T07:15:18Z",
+        "mediaType": "image/jpg",
+        "bytes": 773465,
+        "sha256": "8f4d9db180d4f5fb0e29f59e908bc6e6c8b55c3a83de4a98fe6e48412f7e22f8"
+      },
+      {
+        "id": "official-docs",
+        "title": "M5Stack U031-B official docs",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/products/sku/U031-B",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RFID2",
+        "fetchedAt": "2026-11-26T07:13:53Z",
+        "mediaType": "text/html",
+        "bytes": 138725,
+        "sha256": "b9002cfd909dbc09dc745e0d93dc117a7569e268b5bec2e88ff6fb39f12df175"
+      }
+    ]
+  },
+  "limitations": [
+    "精确 SKU 厂家 STL 仅提供壳体；未取得板级 CAD/布局，pcb-main 为 UNKNOWN 占位。",
+    "连接器及可见紧固件按官方照片约束近似；隐藏长度、材料与公差未知。",
+    "接口口沿与朝向为照片约束估算；没有逐针三维 pin1 镜像证据，不显示已连接线缆。",
+    "仅外观与知识适配；未实现客体 I²C 器件行为，未实机验证。",
+    "离线 Three 装配和 CPU 材质复核单独记录；浏览器照片对齐及工作台/iframe 交互尚未验收，不宣称 1:1 制造精度。",
+    "文档/背贴标 WS1850S，但链接的原理图 U1 标 MFRC522；保留冲突，不作为 WS1850S 电气及布局证明。"
+  ],
+  "artifacts": {
+    "source-source-1.stl": "d7e27c218c6f1a06bc0fc043711e2fbbcfa9ed410900aa8caddb97db42ce1194",
+    "reference-photo-1.jpg": "7493803d63d0fcb02b18998ce294dbbff8702ea8ba39ee2217a61e26acf60214",
+    "geometry.bin": "24371a844f62595760c2f093c4eba2dc3f9ba443eb6f5a9c45425b8ffc29a30c",
+    "front-paper.webp": "613550f4a4ef5c07bb12989192ed7230db2bc359697c2b4ddb97e03c260e1f2c",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "reference-photo-3.webp": "18710dcf0af8d1560fde3125f133ae51a28aff9b576a683a1361bced2bcb1de7",
+    "reference-photo-5.jpg": "6c0e0636418418bb8439cb2bc5472343c2b6c32d32ae3d56f7651713d14a81f0",
+    "source.stl": "085ab9d2823623cecfbd6e54b683ed44e7d244ab70d612f58fddbed8a87aca09",
+    "back-paper.webp": "1dc08835630ef896c6d642fabea5ec71083213d989f330cdd62dd13c356c1aa0",
+    "dimensions-reference.jpg": "fdbc801b874ed401d6ce2f3b5d377a6b15dea13c99a685ec0bc787bb91136797",
+    "schematic-reference.png": "8f4d9db180d4f5fb0e29f59e908bc6e6c8b55c3a83de4a98fe6e48412f7e22f8"
+  },
+  "supportingAssets": [
+    {
+      "sourceId": "dimensions",
+      "file": "dimensions-reference.jpg",
+      "sha256": "fdbc801b874ed401d6ce2f3b5d377a6b15dea13c99a685ec0bc787bb91136797"
+    },
+    {
+      "sourceId": "schematic-image",
+      "file": "schematic-reference.png",
+      "sha256": "8f4d9db180d4f5fb0e29f59e908bc6e6c8b55c3a83de4a98fe6e48412f7e22f8"
+    }
+  ]
+}

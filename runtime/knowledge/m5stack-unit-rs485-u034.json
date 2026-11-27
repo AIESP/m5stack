@@ -1,0 +1,617 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-rs485-u034",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-rs485-u034",
+  "title": "RS485 / TTL Converter",
+  "summary": "RS485 / TTL Converter功能Unit；当前为有来源外观预览与连接知识，客体外设行为未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T09:21:04Z",
+  "hardwareRevision": "U034; exact purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U034"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact-SKU circuit / controller",
+      "value": "SP485EEN-LTR",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Product Size",
+      "value": "32.0 x 24.0 x 10.2mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Product Weight",
+      "value": "5.0g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 16.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Gross Weight",
+      "value": "13.4g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit RS485",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.C",
+          "GND",
+          "5V",
+          "UART_RX",
+          "UART_TX"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-interface",
+      "label": "Grove interface",
+      "value": {
+        "protocol": "uart",
+        "powerV": 5,
+        "default7BitAddress": null,
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "UART_RX",
+          "white": "UART_TX"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "5V power specification is not proof of accepted host signal voltage; no physical3Dpin1/cable certification."
+    },
+    {
+      "id": "exact-schematic-observation",
+      "label": "Exact-SKU electrical observation",
+      "value": "SP485EEN-LTR powered5V. DI tiedGND; SS8050 transistor driven by UART_TX through1k controls the joined RE/DE pins, with4.7k pullup5V, providing automatic polarity/direction gating rather than a separate host DE pin. UART_RX comes fromRO through1k. A has4.7k bias to5V, B4.7k toGND; no120ohm termination shown.4P3.96 terminal carriesB/A/+12V/GND. AOZ1282CI converter makes5V from labelled12V; output joins Grove5V without shown powerORing.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Observed netlist only; not component coordinates, verified revision, guaranteed voltage thresholds or hardware acceptance."
+    },
+    {
+      "id": "power-flow-boundary",
+      "label": "Two-source power boundary",
+      "value": "Schematic regulator output and Grove5V are one net without shown ORing/isolation. Terminal-side power can therefore supply that net; simultaneously active host5V requires explicit source-selection/backfeed review. Connector red pin is not certified as always a sink.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multiple modules, daisy chain and hub plan",
+      "value": "Grove side is host UARTRX/TX with auto-direction transistor circuitry; differentialA/B terminal is the RS485 bus. Multi-drop belongs on the A/B side with actual bus wiring, endpoint/termination and power review. Passive Grove hub fan-out can short multiple RO receive outputs; it is not an independent UART splitter or an I2C channel. RS485 is a physical layer; addressing/Modbus framing is supplied by host/remote devices, not an embedded MCU in this unit.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Grove/Qwiic cross-brand boundary",
+      "value": "QwiicI2C is incompatible with this UART/RS485 physical layer.5V transceiver RO through1k is not proof of3.3V-safe receive output. Exact host thresholds/level conversion, UART pairing, A/B/GND references and power-source roles must be checked. Label12V/24V is legacy-photo evidence, not present schematic certification.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding-policy",
+      "label": "M5Stack host binding",
+      "value": "Bind to the exact selected host profile and enabled bus/GPIO/UART pins, actual5V/GND supply and signal-voltage domain. PortA/B/C labels are intended classes, not universal pin assignments or blanket compatibility across Core/Stick/Atom/other brands.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-plan",
+      "label": "Behavior implementation boundary",
+      "value": "Future route model needs UART bits/idle, automatic direction behavior, half-duplex line ownership and external differential peers. Do not claim Modbus processing or arbitrary RS485 node-address emulation in this MCU-free converter.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Manufacturer firmware investigation",
+      "value": {
+        "accessoryControllerType": "direct sensor/ADC/driver/display ASIC or transistor circuit; no peripheralMCU image identified",
+        "hostExamples": [],
+        "sourceDriverLinks": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/RS485_SP485EEN",
+            "title": "Unit RS485 Test Program"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "https://github.com/m5stack/M5-ProductExampleCodes/tree/master/Unit/RS485/UIFlow",
+            "title": "Unit RS485 Test Program"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Manufacturer host example loaders/Arduino/UIFlow links investigated as references only. No binary downloaded/run, no factory/XiaoZhi/M5Burner host identity invented. Direct peripheral behavior remains unimplemented."
+    },
+    {
+      "id": "source-observation-chip-and-supply-photo-conflict",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "chip-and-supply-photo-conflict",
+        "sourceIds": [
+          "photo-back",
+          "photo-oblique",
+          "schematic-pdf",
+          "official-shop"
+        ],
+        "notes": "Exact storefront back photo labelsMAX485 and12V/24V, whereas current schematic/marketing identifiesSP485EEN and12V-to5V. Preserve revision conflict. Actual purchased chip and accepted terminal supply range remain unknown."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-back",
+        "photo-oblique",
+        "schematic-pdf",
+        "official-shop"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "dimensions-pdf",
+      "title": "Unit RS485 Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Model_Size.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Model_Size.pdf",
+      "fetchedAt": "2026-11-26T08:46:43Z",
+      "mediaType": "application/pdf",
+      "bytes": 325329,
+      "sha256": "3a1887cb1303d3c8b7f2502253d2ccc702eabd870bcd27cb52479ec278debd0a"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U034 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/rs485-module",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/rs485-module",
+      "fetchedAt": "2026-11-26T08:45:53Z",
+      "mediaType": "text/html",
+      "bytes": 686010,
+      "sha256": "4ec891924ae0834943f045eb35def88aff22550b4d67ea5adfc3bd2ed56b105e"
+    },
+    {
+      "id": "dimensions",
+      "title": "U034 Model Size",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Model_Size.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Model_Size.png",
+      "fetchedAt": "2026-11-26T08:46:44Z",
+      "mediaType": "image/png",
+      "bytes": 227674,
+      "sha256": "8df10079b8eb0e13ac672facbc1d969b0630373a9af1d8dd8fb298b97e0caf9b"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U034 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U034-package.webp?v=1766571716",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U034-package.webp?v=1766571716",
+      "fetchedAt": "2026-11-26T08:45:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 55059,
+      "sha256": "8fcf668e1e82ae9daea1be960c2c7aa3e285e6d4398682f8c6f95205e9fc8b0c"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U034 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7702e53e-0637-452c-a121-428336931d39.jpg?v=1676450941",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7702e53e-0637-452c-a121-428336931d39.jpg?v=1676450941",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25632,
+      "sha256": "1daa35a36a6cfa93a9aed050c0d81d412c3de3e42fd6b6ae44a0b11e93675c16"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit RS485 Schematic PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Unit_RS485_sche.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Unit_RS485_sche.pdf",
+      "fetchedAt": "2026-11-26T08:46:44Z",
+      "mediaType": "application/pdf",
+      "bytes": 85330,
+      "sha256": "40d65a5d485ddfa4a0d601b68db75d56261780f7b22f60bef674cc2e75a11378"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U034 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_ff8e11b0-07a3-4513-867e-bccc181743db.jpg?v=1676450941",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_ff8e11b0-07a3-4513-867e-bccc181743db.jpg?v=1676450941",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 71429,
+      "sha256": "555561ec5db05197f65205c839861c0cd1426375e36b4c3d414d9a87c68ac4cd"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U034 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_74257c56-a7f1-4700-adc0-95baccb1bbcf.jpg?v=1676450940",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_74257c56-a7f1-4700-adc0-95baccb1bbcf.jpg?v=1676450940",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27238,
+      "sha256": "c538434ef87649d567c26f5e22f77777658128f9e4de677bd164ff44bc1adcec"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U034 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edb6b4e4-7086-42ce-a220-20e8bdec2f46.jpg?v=1676450942",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edb6b4e4-7086-42ce-a220-20e8bdec2f46.jpg?v=1676450942",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36523,
+      "sha256": "aaa1d13fd2265ff7616a41c66330f1b1c6372bf7f7360472179fee9b45d35e3b"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U034 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Unit_RS485_sche_page_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Unit_RS485_sche_page_01.png",
+      "fetchedAt": "2026-11-26T08:46:43Z",
+      "mediaType": "image/jpg",
+      "bytes": 441520,
+      "sha256": "3257fc38c3362e2651def61187346145d3dbafe25e5d639dfd90856afcfdaa96"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U034 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_776498fb-50a0-4cdd-a684-7277bc716f7e.jpg?v=1676450942",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_776498fb-50a0-4cdd-a684-7277bc716f7e.jpg?v=1676450942",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18852,
+      "sha256": "062455961a853048edbe61af353109ca82089db6e6160bfc0605f54164f1c46d"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U034 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U034",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RS485",
+      "fetchedAt": "2026-11-26T08:45:59Z",
+      "mediaType": "text/html",
+      "bytes": 136153,
+      "sha256": "2d4f39f40fc444d674975ccd9c3666e6f856aac175d820114b5cc8d14d266c15"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U034 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U034_Unit_RS485/Structures/Unit_RS485.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U034_Unit_RS485/Structures/Unit_RS485.stl",
+      "fetchedAt": "2026-11-26T08:46:42Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 328684,
+      "sha256": "d3a3bf0fbfbb48f6bbcc26c7514be6e695119339f0376a50fc0f8f73dd0e55ac"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U034 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_74257c56-a7f1-4700-adc0-95baccb1bbcf.jpg?v=1676450940",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_74257c56-a7f1-4700-adc0-95baccb1bbcf.jpg?v=1676450940",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27238,
+      "sha256": "c538434ef87649d567c26f5e22f77777658128f9e4de677bd164ff44bc1adcec"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U034 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7702e53e-0637-452c-a121-428336931d39.jpg?v=1676450941",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7702e53e-0637-452c-a121-428336931d39.jpg?v=1676450941",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25632,
+      "sha256": "1daa35a36a6cfa93a9aed050c0d81d412c3de3e42fd6b6ae44a0b11e93675c16"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U034 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edb6b4e4-7086-42ce-a220-20e8bdec2f46.jpg?v=1676450942",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edb6b4e4-7086-42ce-a220-20e8bdec2f46.jpg?v=1676450942",
+      "fetchedAt": "2026-11-26T08:45:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36523,
+      "sha256": "aaa1d13fd2265ff7616a41c66330f1b1c6372bf7f7360472179fee9b45d35e3b"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Model_Size.pdf",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/dimensions-pdf.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Model_Size.png",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/dimensions.png"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U034-package.webp?v=1766571716"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7702e53e-0637-452c-a121-428336931d39.jpg?v=1676450941",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/reference-photo-5.jpg"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Unit_RS485_sche.pdf",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_ff8e11b0-07a3-4513-867e-bccc181743db.jpg?v=1676450941"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_74257c56-a7f1-4700-adc0-95baccb1bbcf.jpg?v=1676450940",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edb6b4e4-7086-42ce-a220-20e8bdec2f46.jpg?v=1676450942",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/reference-photo-1.jpg"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/837/U034_Unit_RS485_sche_page_01.png",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/schematic-image.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_776498fb-50a0-4cdd-a684-7277bc716f7e.jpg?v=1676450942"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U034_Unit_RS485/Structures/Unit_RS485.stl",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_74257c56-a7f1-4700-adc0-95baccb1bbcf.jpg?v=1676450940",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7702e53e-0637-452c-a121-428336931d39.jpg?v=1676450941",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_edb6b4e4-7086-42ce-a220-20e8bdec2f46.jpg?v=1676450942",
+      "localUrl": "./assets/m5stack-unit-rs485-u034/reference-photo-1.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Catalog SKU does not identify exact purchased circuit/PCB revision."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "PCB engineering/thickness/layers",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "notes": "本SKU内部载板为按机壳、安装孔避让与可见接口约束的显示用估计；真实PCB轮廓、层叠、走线、钻孔及隐藏安装未知。"
+    },
+    {
+      "id": "connector-pin1",
+      "label": "Physical pin1/mirror/mating fit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "dimensions"
+      ],
+      "notes": "Per-port local orientation/insertion depth not independently certified, no connected cable anchors."
+    },
+    {
+      "id": "host-signal-acceptance",
+      "label": "Guaranteed signal input/output voltage compatibility",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "notes": "Source rail/pullup observed; exact host and chip guaranteed logic ranges still require verified datasheets/route."
+    },
+    {
+      "id": "aggregate-power",
+      "label": "Guaranteed hub/daisy-chain fan-out count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Power sources, wiring/contact ratings, combined pullups/capacitance and simultaneous operating load are not certified."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU native case/source photos/schematic reviewed independently; shared case shape does not inherit protocol or controller.",
+    "Known raised parts remain separate envelopes. U095 photo art is not PCB engineering verification; UNKNOWN remains readable in expanded-back inspection.",
+    "Loose Grove wire and removable screw plug are not silently counted as body geometry or completed standalone accessories.",
+    "Printed original photo characters remain independent of shell recolor. No demo screen framebuffer, emission beam or guest input/output claimed."
+  ]
+}

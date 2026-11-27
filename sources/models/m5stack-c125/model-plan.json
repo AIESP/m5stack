@@ -1,0 +1,364 @@
+{
+  "title": "M5Stack NanoC6 · C125",
+  "summary": "集成 ESP32-C6、RGB LED、红外发射、按键和 Grove 接口的微型开发板，支持 Wi-Fi 6、Thread 与 Zigbee。",
+  "matrixRows": [
+    [
+      0,
+      -1,
+      0,
+      6.353486
+    ],
+    [
+      1,
+      0,
+      0,
+      -11.832393
+    ],
+    [
+      0,
+      0,
+      1,
+      4.750003
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "case-bottom",
+      "color": "#00bed7",
+      "role": "shell"
+    },
+    {
+      "sourceComponent": 2,
+      "name": "case-top",
+      "color": "#00bed7",
+      "role": "shell"
+    }
+  ],
+  "assemblyNotes": "Select source components 0 and 2 in assembled positions; rotate +90 degrees around Z to Grove-up portrait orientation, preserving millimetres.",
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Print-layout copy of component 0 displaced in Y."
+    },
+    {
+      "index": 3,
+      "reason": "Print-layout copy of component 2 displaced in Y."
+    }
+  ],
+  "targets": [
+    {
+      "name": "width",
+      "axis": 0,
+      "valueMm": 12,
+      "toleranceMm": 0.1,
+      "sourceId": "official-docs"
+    },
+    {
+      "name": "height",
+      "axis": 1,
+      "valueMm": 23.5,
+      "toleranceMm": 0.1,
+      "sourceId": "official-docs"
+    },
+    {
+      "name": "depth",
+      "axis": 2,
+      "valueMm": 9.5,
+      "toleranceMm": 0.1,
+      "sourceId": "official-docs"
+    }
+  ],
+  "dimensions": {
+    "officialProductMm": [
+      23.5,
+      12,
+      9.5
+    ],
+    "cadPortraitMm": [
+      12,
+      23.469782,
+      9.5
+    ]
+  },
+  "presentation": {
+    "bodySizeMm": [
+      12,
+      23.5,
+      9.5
+    ],
+    "buttons": [
+      {
+        "id": "button",
+        "sizeMm": [
+          6.6,
+          6.4
+        ],
+        "positionMm": [
+          0,
+          -1.8,
+          4.77
+        ],
+        "sourceIds": [
+          "product-photo-91e7cf782f"
+        ],
+        "notes": "Actual case-top G9 flexure bounds from fixed manufacturer CAD/front photo; invisible hit plane, no keycap geometry replacement.",
+        "shape": "rectangle"
+      }
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front",
+        "parts": [
+          "case-top",
+          "rgb-light-window",
+          "cover-key:button"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          19
+        ],
+        "sourceIds": [
+          "manufacturer-cad-5bb5ba2e3b",
+          "product-photo-91e7cf782f"
+        ],
+        "notes": "The G9 housing flexure, its hit surface and the RGB slit projection follow the top shell. The Grove and USB-C visuals remain between the cases with the UNKNOWN board. The 19 mm displacement is a viewing offset."
+      },
+      {
+        "id": "rear",
+        "parts": [
+          "case-bottom",
+          "blue-light-window",
+          "rear-paper-label"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -13
+        ],
+        "sourceIds": [
+          "manufacturer-cad-5bb5ba2e3b",
+          "product-photo-8948e53bb3"
+        ],
+        "notes": "The rear blue light window remains at its documented case opening as the bottom shell separates. The 13 mm displacement is a viewing offset."
+      }
+    ]
+  },
+  "derivedParts": [
+    {
+      "geometry": {
+        "sizeMm": [
+          9.5,
+          19,
+          1
+        ],
+        "centerMm": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      "notes": "UNKNOWN approximate board envelope. Grove/USB metal connector internals are absent from manufacturer shell CAD, not fabricated as populated PCB.",
+      "kind": "pcb-placeholder",
+      "id": "pcb-main",
+      "label": "UNKNOWN",
+      "basis": "estimated"
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "basis": "photo-dimensions",
+      "geometry": {
+        "centerMm": [
+          0,
+          11.45,
+          1.4
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          0,
+          3.141592653589793
+        ]
+      },
+      "sourceIds": [
+        "product-photo-91e7cf782f",
+        "product-photo-c75a7368ab"
+      ],
+      "notes": "Open roof and visible pin channel follow official front/oblique photos; redundant solid housing removed. Dimensions/hidden depth estimated; physical pin orientation and insertion fit not verified, therefore connections remain disabled. Socket-local +Y roof faces product +Z (front), with mouth normal +Y; no pin-order claim.",
+      "allowConnections": false,
+      "housingVariant": "open-roof"
+    },
+    {
+      "id": "usb-c",
+      "kind": "connector-visual",
+      "connectorType": "USB-C",
+      "basis": "photo-dimensions",
+      "geometry": {
+        "centerMm": [
+          0,
+          -11.7,
+          -1
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "sourceIds": [
+        "product-photo-af772f4361"
+      ],
+      "notes": "USB-C visual mouth position estimated from side photo, ±1 mm; no exact-fit claim."
+    },
+    {
+      "id": "rgb-light-window",
+      "kind": "box",
+      "basis": "photo-dimensions",
+      "ledIndex": 0,
+      "color": "#142027",
+      "geometry": {
+        "sizeMm": [
+          3.4,
+          0.5,
+          0.05
+        ],
+        "centerMm": [
+          0,
+          -2.75,
+          4.65
+        ]
+      },
+      "sourceIds": [
+        "product-photo-3b7485a4d2",
+        "product-photo-91e7cf782f"
+      ],
+      "notes": "Optical approximation behind CAD slit (x ±2, y -2.75, surface z4.75 mm). Photo labels RGB G20 at slit; not a claim of internal package coordinates."
+    },
+    {
+      "id": "blue-light-window",
+      "kind": "box",
+      "basis": "photo-dimensions",
+      "ledIndex": 1,
+      "color": "#142027",
+      "geometry": {
+        "sizeMm": [
+          1.6,
+          1.6,
+          0.1
+        ],
+        "centerMm": [
+          0,
+          -9.8,
+          -4.1
+        ]
+      },
+      "sourceIds": [
+        "product-photo-3b7485a4d2",
+        "product-photo-8948e53bb3"
+      ],
+      "notes": "G7 blue light behind central rear USB-end slot, per official annotated photo. Hidden depth and optical area are estimated, not PCB CAD."
+    },
+    {
+      "id": "rear-paper-label",
+      "kind": "label",
+      "texture": "rear-paper-label.png",
+      "geometry": {
+        "sizeMm": [
+          8.8,
+          15.2
+        ],
+        "centerMm": [
+          0,
+          0,
+          -4.575
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "product-photo-8948e53bb3"
+      ],
+      "notes": "NanoC6 white rear identity/pinout paper within the recessed bottom-shell face. Grove and USB-C openings and end ventilation slots remain CAD geometry. Registration is estimated from the retained near-frontal photo and native CAD recess. Paper RGB/lighting are uncalibrated; the alpha plane follows its enclosure inspection group and remains independent of shell color."
+    }
+  ],
+  "facts": [
+    {
+      "id": "weight-conflict",
+      "label": "重量来源差异",
+      "value": "规格表与称重照片为 2.7 g；同页宣传图写 2.5 g，未确定版本差异。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "technical"
+    }
+  ],
+  "limitations": [
+    "Manufacturer CAD contains enclosure only; visible Grove/USB inserts are photo-derived approximations; label details are absent.",
+    "Exterior shell dimensions pass 0.1 mm tolerance; this does not certify absent connectors or populated board.",
+    "No display exists on NanoC6; no fabricated screen or framebuffer is added.",
+    "Partial runtime supports the G9 key, G19-powered G20 RGB and G7 blue LED; IR, RF and external Grove/factory display behavior are unverified.",
+    "PCB placeholder has no components. Its dimensions/placement are an enclosure-space estimate, not a verified PCB layout.",
+    "Manufacturer photo rights are separate from CAD MIT license. Materials are visual approximations, not measured reflectance."
+  ],
+  "sourceId": "manufacturer-cad-5bb5ba2e3b",
+  "photos": [
+    {
+      "sourceId": "product-photo-91e7cf782f",
+      "view": "front"
+    },
+    {
+      "sourceId": "product-photo-8948e53bb3",
+      "view": "back"
+    },
+    {
+      "sourceId": "product-photo-af772f4361",
+      "view": "USB-side"
+    },
+    {
+      "sourceId": "product-photo-c75a7368ab",
+      "view": "Grove-side"
+    },
+    {
+      "sourceId": "product-photo-3b7485a4d2",
+      "view": "annotated-controls-and-lights"
+    }
+  ],
+  "photoReview": "实际浏览器四视图确认 Grove 朝上方向，依据官方照片改为青色壳体；壳体尺寸检查通过。官方 CAD 未包含照片中白色 Grove 端子、USB 金属内芯和文字；当前 UNKNOWN PCB 通过开口可见，外观仍不完整，未标记 1:1 通过。",
+  "paperRestoration": {
+    "texture": {
+      "file": "rear-paper-label.png",
+      "sourceId": "product-photo-8948e53bb3",
+      "sourceSha256": "a35e9d3ffdf440384a19e3577728c547196b3187304bcb8e3164f6b6b72cce90",
+      "cropXYXY": [
+        333,
+        286,
+        469,
+        522
+      ],
+      "outputPixels": [
+        136,
+        236
+      ],
+      "method": "Original RGB crop without warp or generated lettering; explicit paper ROI intersected with nearest assembled CAD -Z face, gap 0.015–0.12 mm, one-texel mechanical edge clearance. Deterministic tools/restore-m5-rear-paper.py.",
+      "alphaMask": {
+        "radius": 3
+      },
+      "notes": "NanoC6 white rear identity/pinout paper within the recessed bottom-shell face. Grove and USB-C openings and end ventilation slots remain CAD geometry."
+    },
+    "originalCadSha256": "6898a0b828fb5cb4364211bd2943fb69839e2093213e86157f1e2ed9fcaae2f2",
+    "rebuild": "python tools/restore-m5-rear-paper.py m5stack-c125"
+  }
+}

@@ -1,0 +1,882 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-chain-rgb-u218",
+  "kind": "accessory",
+  "catalogId": "m5stack-chain-rgb-u218",
+  "title": "Chain RGB Matrix",
+  "summary": "Chain RGB Matrix，STM32G031G8U6 管理的方向性 Chain UART 节点；当前仅外观预览与资料适配。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T08:03:40Z",
+  "hardwareRevision": "U218; exact purchased board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U218"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact node MCU",
+      "value": "STM32G031G8U6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32G031G8U6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Input Power",
+      "value": "DC 5V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Communication",
+      "value": "UART 115200bps @ 8N1",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Interface",
+      "value": "2 x HY2.0-4P",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "RGB LED",
+      "value": "64 x WS2812E",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Color Format",
+      "value": "RGB565",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Standby Power",
+      "value": "DC 5V@13.46mA",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Working Power",
+      "value": "DC 5V@127.51mA (max brightness white)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Working Temp",
+      "value": "0 ~ 40°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Product Size",
+      "value": "24.0 x 24.0 x 16.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Product Weight",
+      "value": "6.5g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-11",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 11.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-12",
+      "label": "Gross Weight",
+      "value": "13.5g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "UART",
+      "value": [
+        [
+          "STM32G031",
+          "PB6",
+          "PB7",
+          "PA2",
+          "PA3"
+        ],
+        [
+          "UART1",
+          "TXD1",
+          "RXD1",
+          "",
+          ""
+        ],
+        [
+          "UART2",
+          "",
+          "",
+          "TXD2",
+          "RXD2"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-chain-transport",
+      "label": "External node transport",
+      "value": {
+        "protocol": "Chain UART cascade",
+        "baud": 115200,
+        "framing": "8N1",
+        "ports": 2,
+        "supplyV": 5
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Not I²C.5V is power rail; UART logic connects to3.3V MCU in the actual schematic."
+    },
+    {
+      "id": "directional-netlist",
+      "label": "Directional connector named-wire netlist",
+      "value": {
+        "input": {
+          "white": "UART1_TX/PB6",
+          "yellow": "UART1_RX/PB7",
+          "red": "5V",
+          "black": "GND"
+        },
+        "output": {
+          "white": "UART2_RX/PA3",
+          "yellow": "UART2_TX/PA2",
+          "red": "5V",
+          "black": "GND"
+        }
+      },
+      "sourceIds": [
+        "schematic-pdf",
+        "photo-back"
+      ],
+      "basis": "official",
+      "notes": "J1 IO2=TX1,IO1=RX1; J2 IO2=RX2,IO1=TX2. Standard cable colors follow documented black/red/yellow/white Grove roles; individual3D pin1 and role-to-side assignment remain unverified."
+    },
+    {
+      "id": "exact-schematic-observation",
+      "label": "Exact-SKU schematic observation",
+      "value": "TPAP7343D 3.3V regulator;64 WS2812E-1313 LEDs chained from MCU PA8 through series signal path.5V LED rail separate from3.3V MCU. Schematic note64×12.5mA=800mA@5V, not equivalent to the table127.51mA white operating condition.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Circuit observation, not PCB coordinates or validation of the hardware revision owned by the user."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Cascade and fan-out boundary",
+      "value": "Host UART → node IN; node MCU UART2 → next node IN. Node commands/return path require actual protocol forwarding. Neither two sockets nor an ordinary passive Grove/I²C Hub creates parallel Chain branches or extra GPIO. Multiple host buses require independent UART routes and aggregate power checks.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Grove/Qwiic compatibility boundary",
+      "value": "Mechanical HY2.0-4P Grove matching does not imply I²C or compatible logic. Exact3.3V UART signaling,5V power, pin map and Chain host protocol are required. Qwiic is3.3V I²C, so a passive Qwiic/Grove adapter is insufficient; an active protocol and voltage/power bridge would be needed.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "rgb-reference-function",
+      "label": "Documented RGB formatting",
+      "value": {
+        "pixels": [
+          8,
+          8
+        ],
+        "format": "RGB565",
+        "framePixels": 64,
+        "maxTextCharacters": 32,
+        "rotationDegrees": [
+          0,
+          90,
+          180,
+          270
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No live pixel/output model is declared; reference photo3 is unlit, not a framebuffer."
+    },
+    {
+      "id": "internal-firmware-investigation",
+      "label": "Official exact-SKU internal firmware investigation",
+      "value": {
+        "status": "found official internal STM32 firmware source/README and fixed-tree binary references",
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "treeSha": "421e922663bb4d3aad535cf8f24bd4e009fa608c",
+        "images": [
+          {
+            "role": "internal-firmware-reference",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-RGB/firmware/U218-Chain-RGB-STM32G031G8U6-FW-V1-Quan-20260512-0x08000000.bin",
+            "path": "Chain-RGB/firmware/U218-Chain-RGB-STM32G031G8U6-FW-V1-Quan-20260512-0x08000000.bin",
+            "gitBlobSha1": "730bba29d2e4d5a7b2f84546d4a02eb7ebb0d6bc",
+            "gitObjectBytes": 65536,
+            "status": "linked",
+            "target": "STM32G031G8U6",
+            "sourceIds": [
+              "internal-readme",
+              "chain-internal-tree"
+            ],
+            "notes": "Official internal peripheral image. Not fetched, SHA256 unknown; not an ESP32 host factory firmware or executable simulator target."
+          },
+          {
+            "role": "internal-firmware-reference",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-RGB/firmware/U218-Chain-RGB-STM32G031G8U6-FW-V1-Quan-20260512-0x08000000.hex",
+            "path": "Chain-RGB/firmware/U218-Chain-RGB-STM32G031G8U6-FW-V1-Quan-20260512-0x08000000.hex",
+            "gitBlobSha1": "8c0e174ceb0f0d90bbeb4d3d55d461454758213a",
+            "gitObjectBytes": 180252,
+            "status": "linked",
+            "target": "STM32G031G8U6",
+            "sourceIds": [
+              "internal-readme",
+              "chain-internal-tree"
+            ],
+            "notes": "Official internal peripheral image. Not fetched, SHA256 unknown; not an ESP32 host factory firmware or executable simulator target."
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs",
+        "internal-readme",
+        "chain-internal-tree"
+      ],
+      "basis": "official",
+      "notes": "No image downloaded/mirrored/executed. No STM32 execution model added. Official product page also links M5Chain Arduino driver and exact UIFlow2 class. No exact accessory XiaoZhi/M5Burner host mapping identified."
+    },
+    {
+      "id": "model-support",
+      "label": "Platform support boundary",
+      "value": "visual-only source-backed preview, source facts, rigid inspection. No STM32/Chain protocol state, LED output, sound, PIR input, slider input or physical route implementation.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "related-lower-envelope",
+      "label": "Related lower-shell source",
+      "value": [
+        23.9,
+        23.9,
+        14.3
+      ],
+      "sourceIds": [
+        "related-cad"
+      ],
+      "basis": "cad-measurement",
+      "unit": "mm",
+      "method": "Retain U205 STL component0 and translation(-90.49045104980469,-12,14.300000190734863), no scale. Target matrix-only side vent modifications separately declared. No exact target CAD found."
+    },
+    {
+      "id": "source-observation-power-bases",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "power-bases",
+        "sourceIds": [
+          "official-docs",
+          "schematic-pdf"
+        ],
+        "notes": "Table127.51mA white working vs schematic800mA LED sum have different bases. Neither establishes safe arbitrary chain length, connector rating or voltage drop."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "schematic-1",
+      "title": "m5stack-chain-rgb-u218 Schematics",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51_page_01.png",
+      "archiveName": "schematic-1.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51_page_01.png",
+      "fetchedAt": "2026-11-26T07:37:33Z",
+      "mediaType": "image/jpg",
+      "bytes": 1028965,
+      "sha256": "fcfa8a1df34aebbb1b49c3b312ea71876a863f40ec68ec75786e0f554ea8004a"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Chain RGB Model Size PDF",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size.pdf",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size.pdf",
+      "fetchedAt": "2026-11-26T07:37:32Z",
+      "mediaType": "application/pdf",
+      "bytes": 42333,
+      "sha256": "13ef289a1e0463695f087e491753aa0ebedb4beed9c91d38a918be931dece8f4"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U218 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds",
+      "fetchedAt": "2026-11-26T07:36:04Z",
+      "mediaType": "text/html",
+      "bytes": 715176,
+      "sha256": "f663cf83c67ff20d5f2017e2b630b6ef61a1850b01c4e0ea004be8c60c2a75c0"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U218 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_7.webp?v=1786525861",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_7.webp?v=1786525861",
+      "fetchedAt": "2026-11-26T07:36:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30037,
+      "sha256": "07dfc3264374d61bee1146e4f069706d96ce8358bc7588b93910409c5d5d5f54"
+    },
+    {
+      "id": "dimensions",
+      "title": "m5stack-chain-rgb-u218 Model Size",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size_page_01.png",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size_page_01.png",
+      "fetchedAt": "2026-11-26T07:37:31Z",
+      "mediaType": "image/jpg",
+      "bytes": 325843,
+      "sha256": "572830d896360e79b9f05999aaee9ef6396ca53f4b6dce02b18af7381ee54e94"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U218 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_3.webp?v=1786525815",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_3.webp?v=1786525815",
+      "fetchedAt": "2026-11-26T07:36:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 63649,
+      "sha256": "b187890ac7cb496defe084636e0f6e06858b07b3d9300a9e830a8dca54d73615"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U218 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs.webp?v=1786525801",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs.webp?v=1786525801",
+      "fetchedAt": "2026-11-26T07:36:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 56082,
+      "sha256": "4d1c49a2a3825c1643ccf2c7e5e1efcedf46baa15f251bb6b161f8986a2e53ad"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack U218 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_5.webp?v=1786525838",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_5.webp?v=1786525838",
+      "fetchedAt": "2026-11-26T07:36:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 48960,
+      "sha256": "621283c3aa1bd0dfb89e3b0714228971ed84fc146f0dd917a7e02a6177e890b0"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U218 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_11.webp?v=1786525912",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_11.webp?v=1786525912",
+      "fetchedAt": "2026-11-26T07:36:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 86286,
+      "sha256": "1dba4887d03c4ea5a0e4d8bfb04a84b5c53621717abc3e3c5140d82f1e456691"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U218 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_1.webp?v=1786525787",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_1.webp?v=1786525787",
+      "fetchedAt": "2026-11-26T07:36:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 55624,
+      "sha256": "53f91503f3e8621d64c89f9953c6a372d612fe69d378d591f6b145b9b78e0030"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U218 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_10.webp?v=1786525899",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_10.webp?v=1786525899",
+      "fetchedAt": "2026-11-26T07:36:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 177647,
+      "sha256": "f15daee06d656ca8d46124815728d9141779132096d06bd89661bff9ad1a60d0"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Chain RGB Schematics PDF",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51.pdf",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51.pdf",
+      "fetchedAt": "2026-11-26T07:37:33Z",
+      "mediaType": "application/pdf",
+      "bytes": 489689,
+      "sha256": "35dc35183747dc7da279f05defcac93d7bef282c9df6c3a0cde19c4184cd43fc"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U218 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_8.webp?v=1786525875",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_8.webp?v=1786525875",
+      "fetchedAt": "2026-11-26T07:36:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31365,
+      "sha256": "7d3bd7c69a484e60e5982a68d48f9d1b37cef3a01057b3e1a82fccb3655aea05"
+    },
+    {
+      "id": "internal-readme",
+      "title": "Official Chain RGB internal firmware README at 421e922663bb4d3aad535cf8f24bd4e009fa608c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-RGB/README.md",
+      "archiveName": "internal-readme.md",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-RGB/README.md",
+      "fetchedAt": "2026-11-26T07:41:41Z",
+      "mediaType": "text/plain",
+      "bytes": 177,
+      "sha256": "7d43d6e4a127ce6ec869f45aa1dbed583b9b01d89131574f6bc54e5f1cb9993c"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack U218 official photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_9.webp?v=1786525888",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_9.webp?v=1786525888",
+      "fetchedAt": "2026-11-26T07:36:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 54186,
+      "sha256": "aa3d5fb8f6fd01e9824c4642c97f89ad3678e730bca5c2e63062db6bb14c86bc"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U218 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_4.webp?v=1786525827",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_4.webp?v=1786525827",
+      "fetchedAt": "2026-11-26T07:36:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 50317,
+      "sha256": "0708845c2ca18ac0c6dc38e00ac8fd2aef3f9d025a6aff6c153da4bdfe1b5024"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Chain RGB Internal Firmware",
+      "kind": "firmware-source",
+      "url": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Chain-RGB",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Chain-RGB",
+      "fetchedAt": "2026-11-26T07:37:33Z",
+      "mediaType": "text/html",
+      "bytes": 178768,
+      "sha256": "0e3b8067f00354be3b4646e1a5049c93e8e5bde3f80a96127283dd03f138232d"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U218 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U218",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_RGB",
+      "fetchedAt": "2026-11-26T07:36:10Z",
+      "mediaType": "text/html",
+      "bytes": 137353,
+      "sha256": "414539b830a4dc0d71ec3f9174fa06fec7c8a2abf16c7e4ca9f3f9b195cdfb58"
+    },
+    {
+      "id": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:05:56Z",
+      "mediaType": "model/stl",
+      "bytes": 372484,
+      "sha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
+      "archiveName": "source.stl",
+      "title": "M5Stack U205 lower shell RELATED structure; not exact target SKU CAD",
+      "kind": "manufacturer-cad",
+      "notes": "Only related U205 component0 structure reused under rigid transform. No target circuit, board layout or firmware inference. Source acquisition metadata retained verbatim: {\"sourceSku\":\"U205\"}."
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-top",
+      "title": "M5Stack U218 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_4.webp?v=1786525827",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_4.webp?v=1786525827",
+      "fetchedAt": "2026-11-26T07:36:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 50317,
+      "sha256": "0708845c2ca18ac0c6dc38e00ac8fd2aef3f9d025a6aff6c153da4bdfe1b5024"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U218 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_5.webp?v=1786525838",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_5.webp?v=1786525838",
+      "fetchedAt": "2026-11-26T07:36:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 48960,
+      "sha256": "621283c3aa1bd0dfb89e3b0714228971ed84fc146f0dd917a7e02a6177e890b0"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U218 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_11.webp?v=1786525912",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_11.webp?v=1786525912",
+      "fetchedAt": "2026-11-26T07:36:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 86286,
+      "sha256": "1dba4887d03c4ea5a0e4d8bfb04a84b5c53621717abc3e3c5140d82f1e456691"
+    },
+    {
+      "id": "chain-internal-tree",
+      "title": "Official Chain internal firmware recursive source inventory",
+      "kind": "firmware-source",
+      "url": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/trees/main?recursive=1",
+      "archiveName": "chain-internal-tree.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/trees/main?recursive=1",
+      "fetchedAt": "2026-11-26T07:41:23Z",
+      "mediaType": "application/json",
+      "bytes": 1406695,
+      "sha256": "251fc46dd7c9336ecedca31b6cdcdf45484539aabf12cde4645cd341640cf3b7"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "schematic-1",
+      "sourceId": "schematic-1",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51_page_01.png"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size.pdf",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/dimensions-pdf.pdf"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_7.webp?v=1786525861"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size_page_01.png",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/dimensions.png"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_3.webp?v=1786525815"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs.webp?v=1786525801"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_5.webp?v=1786525838",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_11.webp?v=1786525912",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_1.webp?v=1786525787"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_10.webp?v=1786525899"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51.pdf",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_8.webp?v=1786525875"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_9.webp?v=1786525888"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_4.webp?v=1786525827",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/reference-photo-3.webp"
+    },
+    {
+      "id": "related-cad",
+      "sourceId": "related-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/source.stl"
+    },
+    {
+      "id": "photo-top",
+      "sourceId": "photo-top",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_4.webp?v=1786525827",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_5.webp?v=1786525838",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_11.webp?v=1786525912",
+      "localUrl": "./assets/m5stack-chain-rgb-u218/reference-photo-1.webp"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned board revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Catalog SKU does not identify exact purchased board revision."
+    },
+    {
+      "id": "target-board-cad",
+      "label": "Target PCB physical layout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "related-cad",
+        "schematic-pdf"
+      ],
+      "notes": "No exact target CAD/Footprints/PcbDoc/Gerber/board STEP found in fixed manufacturer tree. UNKNOWN board is estimated; schematics do not locate components."
+    },
+    {
+      "id": "pin1-pose",
+      "label": "Per-port physical pin1 / role-to-side mirror",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-back",
+        "schematic-pdf"
+      ],
+      "notes": "Net roles documented, but local socket pose/mating depth/left-right binding not independently certified. Connections disabled."
+    },
+    {
+      "id": "chain-budget",
+      "label": "Guaranteed maximum chain power/node count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Whole-chain wiring resistance, supply headroom, connector rating and simultaneous peak load remain unverified."
+    },
+    {
+      "id": "uart-io-tolerance",
+      "label": "Guaranteed external UART accepted voltage range",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "notes": "Signals connect to3.3V STM32. No5V-tolerant or3.3V Qwiic power compatibility inferred without exact chip/pin and board review."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU identity and circuit reviewed; related U205 shell is not a board/firmware alias.",
+    "Photo textures use only physical printed surfaces or the exact unlit matrix diffuser. No demo colors or smiley presented as guest output.",
+    "Included loose Chain Bridge is a separate adapter and is not silently inserted or included in body envelope.",
+    "Full source receipts and known conflicts preserved. Firmware and browser acceptance remain independent."
+  ]
+}

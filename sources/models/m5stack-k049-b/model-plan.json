@@ -1,0 +1,875 @@
+{
+  "sourceId": "manufacturer-cad-8384b12ae6",
+  "title": "M5Stack Paper v1.1 · K049-B",
+  "summary": "ESP32电子纸交互终端，配4.7英寸960×540触摸屏、1150mAh电池、温湿度传感器与三路Grove。",
+  "hardwareRevision": "1.1",
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "shell-front",
+      "color": "#e5e7e4",
+      "role": "shell"
+    },
+    {
+      "sourceComponent": 3,
+      "name": "shell-back",
+      "color": "#e5e7e4",
+      "role": "shell"
+    }
+  ],
+  "matrixRows": [
+    [
+      0,
+      1,
+      0,
+      -33.1500049
+    ],
+    [
+      -1,
+      0,
+      0,
+      57.1900831
+    ],
+    [
+      0,
+      0,
+      1,
+      4.0150833
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "assemblyNotes": "Components0 and3 share assembled coordinates;1 and2 are translated print-layout copies. Common -90deg Z rotation and center translation only. Export width67.0721mm differs by0.0721mm from67.0mm drawing; keep failed0.05mm check explicit.",
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Translated print-layout duplicate."
+    },
+    {
+      "index": 2,
+      "reason": "Translated print-layout duplicate."
+    }
+  ],
+  "targets": [
+    {
+      "name": "width",
+      "axis": 0,
+      "valueMm": 67,
+      "toleranceMm": 0.05,
+      "sourceId": "dimension-drawing-856a584407"
+    },
+    {
+      "name": "height",
+      "axis": 1,
+      "valueMm": 118.6,
+      "toleranceMm": 0.05,
+      "sourceId": "dimension-drawing-856a584407"
+    },
+    {
+      "name": "depth",
+      "axis": 2,
+      "valueMm": 10,
+      "toleranceMm": 0.05,
+      "sourceId": "dimension-drawing-856a584407"
+    }
+  ],
+  "dimensions": {
+    "width": 67,
+    "height": 118.6,
+    "depth": 10,
+    "sourceId": "dimension-drawing-856a584407"
+  },
+  "presentation": {
+    "inspectionGroups": [
+      {
+        "id": "display-housing",
+        "parts": [
+          "shell-front",
+          "front-bezel",
+          "live-display"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          33
+        ],
+        "sourceIds": [
+          "manufacturer-cad-8384b12ae6",
+          "dimension-drawing-856a584407",
+          "product-photo-31baa59a47"
+        ],
+        "notes": "The source front housing and its fitted display move on local +Z. The board and visual port inserts remain at their assembled positions. The separation is for inspection."
+      },
+      {
+        "id": "rear-housing",
+        "parts": [
+          "shell-back",
+          "paper-labels"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -30
+        ],
+        "sourceIds": [
+          "manufacturer-cad-8384b12ae6",
+          "product-photo-f52b52f0f7"
+        ],
+        "notes": "The sourced rear housing and its exterior paper leave together on local -Z. The clearance shows the UNKNOWN placeholder and is for viewing."
+      }
+    ],
+    "bodySizeMm": [
+      67,
+      118.6,
+      10
+    ],
+    "screen": {
+      "sizeMm": [
+        58.32,
+        103.68
+      ],
+      "positionMm": [
+        0,
+        2.4,
+        4.92
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "basis": "Active area dimensions explicitly specified; center estimated from official front photo/window."
+    }
+  },
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "label": "UNKNOWN",
+      "basis": "estimated",
+      "geometry": {
+        "sizeMm": [
+          60,
+          110,
+          1
+        ],
+        "centerMm": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "dimensionsMm": [
+        60,
+        110,
+        1
+      ],
+      "centerMm": [
+        0,
+        0,
+        -1
+      ],
+      "sourceIds": [],
+      "notes": "Blank board estimate bounded by source case. No components/traces or manufacturing placement established."
+    },
+    {
+      "id": "front-bezel",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          65,
+          116,
+          0.1
+        ],
+        "centerMm": [
+          0,
+          0,
+          4.8
+        ]
+      },
+      "color": "#e5e7e4",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimension-drawing-856a584407"
+      ],
+      "notes": "Visible insert estimated from drawing/photo; thickness and exact placement not manufacturer component CAD."
+    },
+    {
+      "id": "usb-c",
+      "kind": "connector-visual",
+      "connectorType": "USB-C",
+      "geometry": {
+        "centerMm": [
+          -23,
+          -59.2,
+          -0.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimension-drawing-856a584407"
+      ],
+      "notes": "Opening/visible terminal estimated from official drawing. Standard visual insert, no claimed physical or electrical verification."
+    },
+    {
+      "id": "grove-a",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "geometry": {
+        "centerMm": [
+          23,
+          -59.2,
+          -0.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimension-drawing-856a584407"
+      ],
+      "notes": "Opening/visible terminal estimated from official drawing. Standard visual insert, no claimed physical or electrical verification.",
+      "allowConnections": false,
+      "matingEvidence": {
+        "status": "unverified",
+        "sourceIds": [
+          "dimension-drawing-856a584407"
+        ],
+        "notes": "Visual opening location only; no cable is drawn until contact order and mating orientation are explicitly checked."
+      },
+      "housingColor": "#e4e5dc",
+      "housingColorEvidence": {
+        "basis": "image-measurement",
+        "sourceIds": [
+          "dimension-drawing-856a584407"
+        ],
+        "notes": "Socket plastic color category checked against the exact product source photograph; hex is an approximate display value, not a calibrated optical measurement. Contacts/inner shading independent from shell appearance."
+      }
+    },
+    {
+      "id": "grove-b",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "geometry": {
+        "centerMm": [
+          -33.4,
+          -41.9,
+          -0.4
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimension-drawing-856a584407"
+      ],
+      "notes": "Opening/visible terminal estimated from official drawing. Standard visual insert, no claimed physical or electrical verification.",
+      "allowConnections": false,
+      "matingEvidence": {
+        "status": "unverified",
+        "sourceIds": [
+          "dimension-drawing-856a584407"
+        ],
+        "notes": "Visual opening location only; no cable is drawn until contact order and mating orientation are explicitly checked."
+      },
+      "housingColor": "#e4e5dc",
+      "housingColorEvidence": {
+        "basis": "image-measurement",
+        "sourceIds": [
+          "dimension-drawing-856a584407"
+        ],
+        "notes": "Socket plastic color category checked against the exact product source photograph; hex is an approximate display value, not a calibrated optical measurement. Contacts/inner shading independent from shell appearance."
+      }
+    },
+    {
+      "id": "grove-c",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "geometry": {
+        "centerMm": [
+          -33.4,
+          -27.9,
+          -0.4
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimension-drawing-856a584407"
+      ],
+      "notes": "Opening/visible terminal estimated from official drawing. Standard visual insert, no claimed physical or electrical verification.",
+      "allowConnections": false,
+      "matingEvidence": {
+        "status": "unverified",
+        "sourceIds": [
+          "dimension-drawing-856a584407"
+        ],
+        "notes": "Visual opening location only; no cable is drawn until contact order and mating orientation are explicitly checked."
+      },
+      "housingColor": "#e4e5dc",
+      "housingColorEvidence": {
+        "basis": "image-measurement",
+        "sourceIds": [
+          "dimension-drawing-856a584407"
+        ],
+        "notes": "Socket plastic color category checked against the exact product source photograph; hex is an approximate display value, not a calibrated optical measurement. Contacts/inner shading independent from shell appearance."
+      }
+    },
+    {
+      "id": "paper-labels",
+      "kind": "label",
+      "texture": "paper-labels.png",
+      "geometry": {
+        "sizeMm": [
+          67.0,
+          118.6
+        ],
+        "centerMm": [
+          0.0,
+          0.0,
+          -5.025
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "product-photo-f52b52f0f7"
+      ],
+      "notes": "Independent transparent decal over the outer paper-bearing face; does not recolor the shell or cover visible mechanical holes. Planar placement is photograph-informed, not a manufacturing label CAD."
+    },
+    {
+      "id": "rotary-cap-rotary-left",
+      "kind": "plate",
+      "role": "button",
+      "controlId": "rotary-left",
+      "color": "#292a28",
+      "geometry": {
+        "outlineMm": [
+          [
+            -3.8681245,
+            -1.0
+          ],
+          [
+            -3.8277613,
+            -1.1611387
+          ],
+          [
+            -3.6955181,
+            -1.5307337
+          ],
+          [
+            -3.5276851,
+            -1.8855869
+          ],
+          [
+            -3.3258784,
+            -2.2222809
+          ],
+          [
+            -3.0920418,
+            -2.5375731
+          ],
+          [
+            -2.8284271,
+            -2.8284271
+          ],
+          [
+            -2.5375731,
+            -3.0920418
+          ],
+          [
+            -2.2222809,
+            -3.3258784
+          ],
+          [
+            -1.8855869,
+            -3.5276851
+          ],
+          [
+            -1.5307337,
+            -3.6955181
+          ],
+          [
+            -1.1611387,
+            -3.8277613
+          ],
+          [
+            -0.7803613,
+            -3.9231411
+          ],
+          [
+            -0.3920686,
+            -3.9807389
+          ],
+          [
+            -0.0,
+            -4.0
+          ],
+          [
+            0.3920686,
+            -3.9807389
+          ],
+          [
+            0.7803613,
+            -3.9231411
+          ],
+          [
+            1.1611387,
+            -3.8277613
+          ],
+          [
+            1.5307337,
+            -3.6955181
+          ],
+          [
+            1.8855869,
+            -3.5276851
+          ],
+          [
+            2.2222809,
+            -3.3258784
+          ],
+          [
+            2.5375731,
+            -3.0920418
+          ],
+          [
+            2.8284271,
+            -2.8284271
+          ],
+          [
+            3.0920418,
+            -2.5375731
+          ],
+          [
+            3.3258784,
+            -2.2222809
+          ],
+          [
+            3.5276851,
+            -1.8855869
+          ],
+          [
+            3.6955181,
+            -1.5307337
+          ],
+          [
+            3.8277613,
+            -1.1611387
+          ],
+          [
+            3.8681245,
+            -1.0
+          ]
+        ],
+        "depthMm": 2.0,
+        "centerMm": [
+          30.5,
+          0.55,
+          0.9
+        ]
+      },
+      "sourceIds": [
+        "product-photo-31baa59a47",
+        "product-photo-f52b52f0f7"
+      ],
+      "basis": "photo-estimated-visible-actuator",
+      "notes": "One physical black three-way dial cap partitioned into lower/press/upper selectable regions; not three physical switches or a continuous encoder. Diameter 8 mm, depth 2.0 mm and seating are exterior photo estimates constrained by the native side opening; +/-1.5 mm XY and +/-0.8 mm Z uncertainty. The three regions tile one disk and do not overlay the housing. Hidden axle, teeth, switch mechanism and PCB are unmodeled."
+    },
+    {
+      "id": "rotary-cap-rotary-press",
+      "kind": "plate",
+      "role": "button",
+      "controlId": "rotary-press",
+      "color": "#292a28",
+      "geometry": {
+        "outlineMm": [
+          [
+            4.0,
+            0.0
+          ],
+          [
+            3.9807389,
+            0.3920686
+          ],
+          [
+            3.9231411,
+            0.7803613
+          ],
+          [
+            3.8681245,
+            1.0
+          ],
+          [
+            -3.8681245,
+            1.0
+          ],
+          [
+            -3.9231411,
+            0.7803613
+          ],
+          [
+            -3.9807389,
+            0.3920686
+          ],
+          [
+            -4.0,
+            0.0
+          ],
+          [
+            -3.9807389,
+            -0.3920686
+          ],
+          [
+            -3.9231411,
+            -0.7803613
+          ],
+          [
+            -3.8681245,
+            -1.0
+          ],
+          [
+            3.8681245,
+            -1.0
+          ],
+          [
+            3.9231411,
+            -0.7803613
+          ],
+          [
+            3.9807389,
+            -0.3920686
+          ]
+        ],
+        "depthMm": 2.0,
+        "centerMm": [
+          30.5,
+          0.55,
+          0.9
+        ]
+      },
+      "sourceIds": [
+        "product-photo-31baa59a47",
+        "product-photo-f52b52f0f7"
+      ],
+      "basis": "photo-estimated-visible-actuator",
+      "notes": "One physical black three-way dial cap partitioned into lower/press/upper selectable regions; not three physical switches or a continuous encoder. Diameter 8 mm, depth 2.0 mm and seating are exterior photo estimates constrained by the native side opening; +/-1.5 mm XY and +/-0.8 mm Z uncertainty. The three regions tile one disk and do not overlay the housing. Hidden axle, teeth, switch mechanism and PCB are unmodeled."
+    },
+    {
+      "id": "rotary-cap-rotary-right",
+      "kind": "plate",
+      "role": "button",
+      "controlId": "rotary-right",
+      "color": "#292a28",
+      "geometry": {
+        "outlineMm": [
+          [
+            3.8681245,
+            1.0
+          ],
+          [
+            3.8277613,
+            1.1611387
+          ],
+          [
+            3.6955181,
+            1.5307337
+          ],
+          [
+            3.5276851,
+            1.8855869
+          ],
+          [
+            3.3258784,
+            2.2222809
+          ],
+          [
+            3.0920418,
+            2.5375731
+          ],
+          [
+            2.8284271,
+            2.8284271
+          ],
+          [
+            2.5375731,
+            3.0920418
+          ],
+          [
+            2.2222809,
+            3.3258784
+          ],
+          [
+            1.8855869,
+            3.5276851
+          ],
+          [
+            1.5307337,
+            3.6955181
+          ],
+          [
+            1.1611387,
+            3.8277613
+          ],
+          [
+            0.7803613,
+            3.9231411
+          ],
+          [
+            0.3920686,
+            3.9807389
+          ],
+          [
+            0.0,
+            4.0
+          ],
+          [
+            -0.3920686,
+            3.9807389
+          ],
+          [
+            -0.7803613,
+            3.9231411
+          ],
+          [
+            -1.1611387,
+            3.8277613
+          ],
+          [
+            -1.5307337,
+            3.6955181
+          ],
+          [
+            -1.8855869,
+            3.5276851
+          ],
+          [
+            -2.2222809,
+            3.3258784
+          ],
+          [
+            -2.5375731,
+            3.0920418
+          ],
+          [
+            -2.8284271,
+            2.8284271
+          ],
+          [
+            -3.0920418,
+            2.5375731
+          ],
+          [
+            -3.3258784,
+            2.2222809
+          ],
+          [
+            -3.5276851,
+            1.8855869
+          ],
+          [
+            -3.6955181,
+            1.5307337
+          ],
+          [
+            -3.8277613,
+            1.1611387
+          ],
+          [
+            -3.8681245,
+            1.0
+          ]
+        ],
+        "depthMm": 2.0,
+        "centerMm": [
+          30.5,
+          0.55,
+          0.9
+        ]
+      },
+      "sourceIds": [
+        "product-photo-31baa59a47",
+        "product-photo-f52b52f0f7"
+      ],
+      "basis": "photo-estimated-visible-actuator",
+      "notes": "One physical black three-way dial cap partitioned into lower/press/upper selectable regions; not three physical switches or a continuous encoder. Diameter 8 mm, depth 2.0 mm and seating are exterior photo estimates constrained by the native side opening; +/-1.5 mm XY and +/-0.8 mm Z uncertainty. The three regions tile one disk and do not overlay the housing. Hidden axle, teeth, switch mechanism and PCB are unmodeled."
+    }
+  ],
+  "photos": [
+    {
+      "sourceId": "product-photo-31baa59a47",
+      "view": "front"
+    },
+    {
+      "sourceId": "product-photo-f52b52f0f7",
+      "view": "back"
+    },
+    {
+      "sourceId": "product-photo-24f33a37ca",
+      "view": "side"
+    }
+  ],
+  "textureSources": [
+    {
+      "file": "paper-labels.png",
+      "sourceId": "product-photo-f52b52f0f7",
+      "cropXYXY": [
+        240,
+        110,
+        562,
+        687
+      ],
+      "notes": "Explicit paper-label alpha ROI in original photograph pixels. Case material, surrounding connector bodies and mechanical holes are excluded. Source lighting/perspective remain uncalibrated. The reset-adjacent mechanical slit at original pixels X290..298/Y281..309 is explicitly transparent; its photographic darkness is not printed paper.",
+      "alphaMask": {
+        "includeRoundedRects": [
+          {
+            "xyxy": [
+              302,
+              158,
+              511,
+              213
+            ],
+            "radiusPx": 2
+          },
+          {
+            "xyxy": [
+              287,
+              219,
+              512,
+              647
+            ],
+            "radiusPx": 2
+          }
+        ],
+        "includePolygons": [],
+        "excludeEllipses": [],
+        "excludePolygons": [
+          [
+            [
+              290,
+              281
+            ],
+            [
+              298,
+              281
+            ],
+            [
+              298,
+              309
+            ],
+            [
+              290,
+              309
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "span": 175
+    },
+    "back": {
+      "span": 164.5
+    },
+    "side": {
+      "position": [
+        -250,
+        0,
+        30
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "span": 150
+    }
+  },
+  "limitations": [
+    "Only source-backed exterior preview; board firmware execution is unavailable.",
+    "PCB UNKNOWN is a blank estimated placeholder; visible inserts are approximate unless independently dimensioned.",
+    "Reference photographs have uncalibrated lighting/perspective; no whole-product 1:1 pass or physical hardware validation is claimed.",
+    "Joysticks, reset actuator and exposed terminal details are incomplete; dimensions and electrical controls stay in knowledge without invented operation.",
+    "Source width misses independent0.05mm drawing tolerance by0.0221mm; no corrective geometry scaling applied.",
+    "Paper markings use explicit transparent source-photo masks; unlabelled shell remains a recolorable material. Photo lighting and minor paper placement are not calibrated.",
+    "The missing visible black three-way dial is now a separate photo-estimated cap; only its three actual surface regions emit the catalog GPIO37/38/39 button inputs. The native enclosure triangles and photographic artifacts are unchanged. No mechanical encoder or hidden switch accuracy is claimed."
+  ],
+  "catalog": {
+    "controls": [
+      {
+        "id": "rotary-right",
+        "name": "Rotary right",
+        "type": "button",
+        "pin": 37
+      },
+      {
+        "id": "rotary-press",
+        "name": "Rotary press / power",
+        "type": "button",
+        "pin": 38
+      },
+      {
+        "id": "rotary-left",
+        "name": "Rotary left",
+        "type": "button",
+        "pin": 39
+      },
+      {
+        "id": "touch",
+        "name": "Capacitive touch",
+        "type": "touch",
+        "controller": "GT911"
+      }
+    ],
+    "dimensions": {
+      "width": 67,
+      "height": 118.6,
+      "depth": 10,
+      "sourceId": "dimension-drawing-856a584407",
+      "unit": "mm"
+    }
+  },
+  "controlSurfaceRecipe": {
+    "version": 1,
+    "builder": "tools/rebuild-m5-control-models.py",
+    "baseModel": {
+      "file": "control-base-model.json.gz",
+      "sha256": "3a582fbb49a585907ac918d6959bdcfe5eae3ee7f456ea9588768cc8f061cac0",
+      "expandedSha256": "801bef907f0e6def7dbf83a431366823bf77cf4727f16553111ae0ebcbfe6ab8",
+      "scope": "Exact pre-control model metadata, preserved as immutable native data view. Original source CAD and artifact hashes remain inside this snapshot."
+    },
+    "baseGeometry": {
+      "file": "geometry.bin",
+      "sha256": "e09b503c49cafe83d918171375b605411f7db6ce3d1ee794304a069fb24b602a"
+    },
+    "nativePartitions": {},
+    "rangeMeaning": "Half-open triangle ranges in the pinned expanded geometry view of the named original model part; these are explicitly not current trimesh source-face indices. Partition order preserves the original byte offsets and original normals.",
+    "visibleGeometryDelta": true,
+    "limits": "Native manufacturing CAD remains unchanged. New black dial cap geometry is an independent exterior photo estimate, not exact engineering CAD. Every input is an actual cap surface, with no case-wide or through-shell hit region."
+  }
+}

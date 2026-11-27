@@ -1,0 +1,675 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-oled-u119",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-oled-u119",
+  "title": "OLED / SH1107",
+  "summary": "OLED / SH1107功能Unit；当前为有来源外观预览与连接知识，客体外设行为未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T09:21:04Z",
+  "hardwareRevision": "U119; exact purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U119"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact-SKU circuit / controller",
+      "value": "SH1107",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Operating current",
+      "value": "58mA",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Communication Interface",
+      "value": "I2C Communication @0x3C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Display size",
+      "value": "14.7 × 29.42mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Pixel pitch",
+      "value": "0.17×0.17mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Pixel size",
+      "value": "0.15×0.15mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Viewing angle",
+      "value": "Full viewing angle",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Operating temperature",
+      "value": "0 ~ 60°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Housing material",
+      "value": "Plastic (PC)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Product Size",
+      "value": "56.0 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Product Weight",
+      "value": "10.0g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Package Size",
+      "value": "68.0 x 57.0 x 17.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-11",
+      "label": "Gross Weight",
+      "value": "21.3g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit OLED",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-interface",
+      "label": "Grove interface",
+      "value": {
+        "protocol": "i2c",
+        "powerV": 5,
+        "default7BitAddress": "0x3C",
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "5V power specification is not proof of accepted host signal voltage; no physical3Dpin1/cable certification."
+    },
+    {
+      "id": "exact-schematic-observation",
+      "label": "Exact-SKU electrical observation",
+      "value": "HT7533 makes3.3V; SGM6601 boost output labelled8.5–9.5V powers OLED VPP. External SCL/SDA each4.7k to3.3V and display-side SCL/SDA each another4.7k to3.3V on the same nets: nominal2.35k perline in parallel for the drawn fitted circuit. SH1107 control/configuration and VCOMH/charge-capacitor nets shown; active area14.7×29.42mm is separate from body56×24×8mm.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Observed netlist only; not component coordinates, verified revision, guaranteed voltage thresholds or hardware acceptance."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multiple modules, daisy chain and hub plan",
+      "value": "Shared I2C bus at0x3C. Same-address OLEDs need actual independent buses or channel mux; passive hubs cannot separate them. Two fitted4.7k pullup pairs already contribute nominal2.35k perline before host/other-unit pullups. Check total sink current/capacitance and aggregate58mA documented operating load under the actual display state.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Grove/Qwiic cross-brand boundary",
+      "value": "External I2C pullups are3.3V, while power input is5V. A correctly mapped Grove/JST-SH adapter with suitable separate5V power may share a compatible3.3V I2C bus after full electrical checks; Qwiic3.3V power alone is not a5V substitute.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding-policy",
+      "label": "M5Stack host binding",
+      "value": "Bind to the exact selected host profile and enabled bus/GPIO/UART pins, actual5V/GND supply and signal-voltage domain. PortA/B/C labels are intended classes, not universal pin assignments or blanket compatibility across Core/Stick/Atom/other brands.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-plan",
+      "label": "Behavior implementation boundary",
+      "value": "Future guest model needs SH1107 command/control-byte/addressing/page/reset semantics, framebuffer orientation and the actual active-area calibration. Current glass is inactive; manufacturer1.3arrow artwork is not used as a guest image.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Manufacturer firmware investigation",
+      "value": {
+        "accessoryControllerType": "direct sensor/ADC/driver/display ASIC or transistor circuit; no peripheralMCU image identified",
+        "hostExamples": [],
+        "sourceDriverLinks": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5GFX",
+            "title": "Unit OLED M5GFX Arduino Library"
+          },
+          {
+            "heading": "Arduino",
+            "url": "/en/arduino/projects/unit/unit_oled",
+            "title": "Unit OLED Arduino Tutorial"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "/en/uiflow/blockly/unit/oled",
+            "title": "Unit OLED UiFlow1 Docs"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/oled.html",
+            "title": "Unit OLED UiFlow2 Docs"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Manufacturer host example loaders/Arduino/UIFlow links investigated as references only. No binary downloaded/run, no factory/XiaoZhi/M5Burner host identity invented. Direct peripheral behavior remains unimplemented."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack U119 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_b5f42da4-e340-4d38-a83a-af2d60b0361e.jpg?v=1622420626",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_b5f42da4-e340-4d38-a83a-af2d60b0361e.jpg?v=1622420626",
+      "fetchedAt": "2026-11-26T08:46:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 29438,
+      "sha256": "3851b335a792112855997717c0ebbb7361bb5bacd2ca83e851acaa9c5e761bca"
+    },
+    {
+      "id": "dimensions",
+      "title": "U119 Model Size",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/oled/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/oled/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "fetchedAt": "2026-11-26T08:46:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 504523,
+      "sha256": "9726f63756b63a6330cccbdb1628e3eaac8ccd97a9735790d2e9dec407642eff"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U119 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/oled-unit-1-3-128-64-display",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/oled-unit-1-3-128-64-display",
+      "fetchedAt": "2026-11-26T08:45:59Z",
+      "mediaType": "text/html",
+      "bytes": 709636,
+      "sha256": "058ca0d805f11d539508cf7a63594e4773cbb2a16ffd47ad262b496a439bd809"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U119 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22013,
+      "sha256": "02b411a407167491b4ee4b4f5b55765089c933928ac7d37bee373550de2b9657"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit OLED Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1.pdf",
+      "fetchedAt": "2026-11-26T08:46:49Z",
+      "mediaType": "application/pdf",
+      "bytes": 138849,
+      "sha256": "44502e2514f4fe27cc84f7bf3ebdf08998838ff95ba832aa153b01fcedb3ad1d"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U119 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a406bdca-a8fd-487b-95e7-40651f69ce2c.jpg?v=1622420625",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a406bdca-a8fd-487b-95e7-40651f69ce2c.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 86687,
+      "sha256": "c722d38d0e75090301a479e20e486ed9578f65bc6f3ba846f222c58884b8ad2f"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U119 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_2290a571-d40b-4f1b-82f7-4807a51ccce6.jpg?v=1622420625",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_2290a571-d40b-4f1b-82f7-4807a51ccce6.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 33735,
+      "sha256": "0293fa73caced07373e53704f59497f26af8c323af0a59be3df7eb3652e20c48"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U119 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25765,
+      "sha256": "bd86d87d186ff98548788d2605647c7d910a7194ea6d548e7d97f703526ab97f"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U119 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36221,
+      "sha256": "6f88d3d1b927883b84dc297c3a6bddbadd62f3eb69b3bb1293477b635d399c18"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U119 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1_sch_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1_sch_01.png",
+      "fetchedAt": "2026-11-26T08:46:49Z",
+      "mediaType": "image/jpg",
+      "bytes": 410530,
+      "sha256": "65164012e7d72976a990203d92f0b1d9f6fb52f4a609530d3d80f0e6fc0d8a8d"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U119 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5d293031-2aee-41ad-b5be-1d90dd4c6baf.jpg?v=1622420625",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5d293031-2aee-41ad-b5be-1d90dd4c6baf.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18207,
+      "sha256": "d9948a1b938654818c510a4ec9af31a824540f6a2ee5a6cab31d9f8d01b6c9bd"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U119 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U119",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_OLED",
+      "fetchedAt": "2026-11-26T08:46:07Z",
+      "mediaType": "text/html",
+      "bytes": 137590,
+      "sha256": "f530e4f6881ac80089163da65dbb717c8db70f80ce132cccfe616a0500c78a90"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U119 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U119_Unit_OLED/Structures/Unit_OLED.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U119_Unit_OLED/Structures/Unit_OLED.stl",
+      "fetchedAt": "2026-11-26T08:46:47Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 576084,
+      "sha256": "a218cdb4004e3332ad4c95fb51e27f4730f13a961b3ae021b4935717e06fcb95"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U119 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25765,
+      "sha256": "bd86d87d186ff98548788d2605647c7d910a7194ea6d548e7d97f703526ab97f"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U119 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22013,
+      "sha256": "02b411a407167491b4ee4b4f5b55765089c933928ac7d37bee373550de2b9657"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U119 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+      "fetchedAt": "2026-11-26T08:46:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36221,
+      "sha256": "6f88d3d1b927883b84dc297c3a6bddbadd62f3eb69b3bb1293477b635d399c18"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_b5f42da4-e340-4d38-a83a-af2d60b0361e.jpg?v=1622420626"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/oled/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-oled-u119/dimensions.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+      "localUrl": "./assets/m5stack-unit-oled-u119/reference-photo-5.jpg"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1.pdf",
+      "localUrl": "./assets/m5stack-unit-oled-u119/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a406bdca-a8fd-487b-95e7-40651f69ce2c.jpg?v=1622420625"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_2290a571-d40b-4f1b-82f7-4807a51ccce6.jpg?v=1622420625"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+      "localUrl": "./assets/m5stack-unit-oled-u119/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+      "localUrl": "./assets/m5stack-unit-oled-u119/reference-photo-1.jpg"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-oled-u119/schematic-image.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5d293031-2aee-41ad-b5be-1d90dd4c6baf.jpg?v=1622420625"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U119_Unit_OLED/Structures/Unit_OLED.stl",
+      "localUrl": "./assets/m5stack-unit-oled-u119/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+      "localUrl": "./assets/m5stack-unit-oled-u119/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+      "localUrl": "./assets/m5stack-unit-oled-u119/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+      "localUrl": "./assets/m5stack-unit-oled-u119/reference-photo-1.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Catalog SKU does not identify exact purchased circuit/PCB revision."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "PCB engineering/thickness/layers",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "notes": "本SKU显示板/内部载板仅据本件尺寸图、机壳和可见显示部件约束作显示用估计；这些资料不证明完整PCB轮廓、层叠、走线、真实钻孔或隐藏安装。"
+    },
+    {
+      "id": "connector-pin1",
+      "label": "Physical pin1/mirror/mating fit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "dimensions"
+      ],
+      "notes": "Per-port local orientation/insertion depth not independently certified, no connected cable anchors."
+    },
+    {
+      "id": "host-signal-acceptance",
+      "label": "Guaranteed signal input/output voltage compatibility",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "notes": "Source rail/pullup observed; exact host and chip guaranteed logic ranges still require verified datasheets/route."
+    },
+    {
+      "id": "aggregate-power",
+      "label": "Guaranteed hub/daisy-chain fan-out count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Power sources, wiring/contact ratings, combined pullups/capacitance and simultaneous operating load are not certified."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU native case/source photos/schematic reviewed independently; shared case shape does not inherit protocol or controller.",
+    "Known raised parts remain separate envelopes. U095 photo art is not PCB engineering verification; UNKNOWN remains readable in expanded-back inspection.",
+    "Loose Grove wire and removable screw plug are not silently counted as body geometry or completed standalone accessories.",
+    "Printed original photo characters remain independent of shell recolor. No demo screen framebuffer, emission beam or guest input/output claimed."
+  ]
+}

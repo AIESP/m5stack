@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-audio-player-u197",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-audio-player-u197",
+  "title": "M5Stack U197",
+  "summary": "N9301音频播放器，UART9600控制TF卡中的MP3/WAV，3.5mm立体声输出；外观模型未执行音频或存储协议。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T09:51:46Z",
+  "hardwareRevision": "U197; exact PCB subrevision/internal version unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U197",
+    "roles": [
+      "host-dependent-electronic-accessory"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U197",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-specification",
+      "label": "官方规格原表",
+      "value": [
+        [
+          "Audio decoding chip",
+          "N9301"
+        ],
+        [
+          "Storage interface",
+          "microSD card slot"
+        ],
+        [
+          "Communication method",
+          "UART serial communication. Default baud rate: 9600bps@8N1"
+        ],
+        [
+          "Audio output interface",
+          "3.5mm stereo jack"
+        ],
+        [
+          "Power consumption",
+          "Operating: DC 5.01V@25.17mA; Standby: DC5.01V@7.33mA; Sleep: DC 5.02V@871.24uA"
+        ],
+        [
+          "Product Size",
+          "48.0 x 24.0 x 8.0mm"
+        ],
+        [
+          "Product weight",
+          "6.9g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 9.0mm"
+        ],
+        [
+          "Gross Weight",
+          "12.8g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-pinmap",
+      "label": "官方逐线定义",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.C",
+            "GND",
+            "5V",
+            "UART_RX",
+            "UART_TX"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "storage-domain",
+      "label": "TF/音频与UART边界",
+      "value": "N9301 UART9600 8N1控制MP3/WAV；TF最大32GB FAT16/FAT32，需上电前插卡。板上SPI为N9301私有卡总线，不是Grove暴露SPI；尚无客体/默认卡挂载。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "logic",
+      "label": "电气域",
+      "value": "S_RX/S_TX各串470Ω到N9301，VDDIO为芯片内部域，原理图未给出其精确电压；470Ω不作为电平转换保证。PJ-3423.5mm立体声。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ]
+    },
+    {
+      "id": "geometry-scope",
+      "label": "CAD/照片重建范围",
+      "value": {
+        "native": "ExactSKU native enclosure components[0, 2, 5]; no populatedPCB or supplier connector CAD. Printed-layout duplicates/other-product counterpart exclusions explicit.",
+        "extent": "Native/reconstructed full envelope[24, 48, 8]mm; independent official nominal[24, 48, 8]mm."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad",
+        "front-photo",
+        "official-docs"
+      ],
+      "method": "Exact native assembled components and rigid transforms; source drawing/case scales bound proxy/UV geometry. No whole-file scale-to-bounds.",
+      "uncertainty": "Source-case dimensions retained; no-supplier connector/cell/component geometry roughly±0.8–1.5mm. A06812vs13.3conflict retained. Internal layerstack/hiddenfit unknown."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "出厂/UIFlow/小智调查",
+      "value": "官方页面/示例入口调查；本配件无独立ESP32主控身份，主机Arduino/UIFlow/EasyLoader不冒充配件内部出厂镜像；未找到精确本配件小智映射。芯片内部ROM/固件版本未确定。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_a8e1714b-caf1-4c73-b960-841901169386.webp?v=1766635206",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_a8e1714b-caf1-4c73-b960-841901169386.webp?v=1766635206",
+      "status": "fetched",
+      "sha256": "650d91e5a72feed1fcbdb45c5487bb33baf2ba24f7117b58a142cd5d5610d971",
+      "bytes": 39388,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T09:25:19Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_200979bf-96c3-4fd3-9300-9f45c366414e.webp?v=1766635206",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_200979bf-96c3-4fd3-9300-9f45c366414e.webp?v=1766635206",
+      "status": "fetched",
+      "sha256": "fc5df3d903a7613cecb900b656df3f6d58fe19f970c9bffb6bad53aba008ca72",
+      "bytes": 53328,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T09:25:19Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_4541134d-851d-4e09-8335-9d8274edc2cf.webp?v=1766635206",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_4541134d-851d-4e09-8335-9d8274edc2cf.webp?v=1766635206",
+      "status": "fetched",
+      "sha256": "d817e01e58dbd73d3c7f4c28215e8c8b75d91ecaea5fc6e52961ac02b101171a",
+      "bytes": 15888,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T09:25:19Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ba6bd94e-af93-42c0-8175-9632141999f7.webp?v=1750343822",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ba6bd94e-af93-42c0-8175-9632141999f7.webp?v=1750343822",
+      "status": "fetched",
+      "sha256": "46f377c2d0dc781a30d5ae2b49433fda6aee872a1d4fd8bc20f1f42a1fd00028",
+      "bytes": 68845,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T09:25:16Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U197_Unit_AudioPlayer/Structures/Unit_AudioPlayer.stl",
+      "kind": "manufacturer-cad",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U197_Unit_AudioPlayer/Structures/Unit_AudioPlayer.stl",
+      "status": "fetched",
+      "sha256": "80dd870483abce7138a4c12b5b6ffdf895f09760c9ca6c36437605cd655a3a37",
+      "bytes": 564484,
+      "mediaType": "application/octet-stream",
+      "id": "manufacturer-cad",
+      "title": "M5Stack official manufacturer-cad",
+      "archiveName": "source.stl",
+      "fetchedAt": "2026-11-26T09:25:23Z",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "repository": "m5stack/M5_Hardware"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "M5Stack official cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-26T09:25:23Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/unitaudioplayer.pdf",
+      "kind": "dimension-drawing",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/unitaudioplayer.pdf",
+      "status": "fetched",
+      "sha256": "654579bf820c2fe84fd6d54588585cdb859bd60b4570432732d50560b6f84522",
+      "bytes": 95821,
+      "mediaType": "application/pdf",
+      "id": "dimensions",
+      "title": "M5Stack official dimensions",
+      "archiveName": "dimensions.pdf",
+      "fetchedAt": "2026-11-26T09:25:24Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/U197_unitaudioplayer_page_size_01.png",
+      "kind": "dimension-drawing",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/U197_unitaudioplayer_page_size_01.png",
+      "status": "fetched",
+      "sha256": "e88d02fb388f92133a41bf3b359628f4fce6b7c8fe394c7b7c115e91f05d7f76",
+      "bytes": 273113,
+      "mediaType": "image/jpg",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimensions-0.jpg",
+      "fetchedAt": "2026-11-26T09:25:24Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/Unit_AudioPlayer_U197_page_01.pdf",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/Unit_AudioPlayer_U197_page_01.pdf",
+      "status": "fetched",
+      "sha256": "f5618185c8e4df6379455e730fc911b6d8296df96d25e371a46afef23bd3d192",
+      "bytes": 136708,
+      "mediaType": "application/pdf",
+      "id": "schematic",
+      "title": "M5Stack official schematic",
+      "archiveName": "schematic.pdf",
+      "fetchedAt": "2026-11-26T09:25:23Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/Unit-AudioPlayer-Protocol-EN.pdf",
+      "kind": "protocol",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/Unit-AudioPlayer-Protocol-EN.pdf",
+      "status": "fetched",
+      "sha256": "9bf83aa136595fcb9812ae46d2710d8994be62e9727d8f0fe19bdfb02a50f5ad",
+      "bytes": 263158,
+      "mediaType": "application/pdf",
+      "id": "uart-protocol",
+      "title": "M5Stack official uart-protocol",
+      "archiveName": "uart-protocol.pdf",
+      "fetchedAt": "2026-11-26T09:29:24Z"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U197",
+      "kind": "product-documentation",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_AudioPlayer",
+      "status": "fetched",
+      "sha256": "ffe58974fdea047600d20057fcc256a447c873e8f1ea373635631d5224179145",
+      "bytes": 140195,
+      "mediaType": "text/html",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T09:25:26Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_a8e1714b-caf1-4c73-b960-841901169386.webp?v=1766635206",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_200979bf-96c3-4fd3-9300-9f45c366414e.webp?v=1766635206",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_4541134d-851d-4e09-8335-9d8274edc2cf.webp?v=1766635206",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ba6bd94e-af93-42c0-8175-9632141999f7.webp?v=1750343822",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U197_Unit_AudioPlayer/Structures/Unit_AudioPlayer.stl",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/unitaudioplayer.pdf",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/dimensions.pdf"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/U197_unitaudioplayer_page_size_01.png",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/dimensions-0.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/Unit_AudioPlayer_U197_page_01.pdf",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/schematic.pdf"
+    },
+    {
+      "id": "uart-protocol",
+      "sourceId": "uart-protocol",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1155/Unit-AudioPlayer-Protocol-EN.pdf",
+      "localUrl": "./assets/m5stack-unit-audio-player-u197/uart-protocol.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "板层/隐藏元件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Exact populated PCB/cell-protection layout not established; neutral supported UNKNOWN where applicable."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口pin1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Source logicalpinmaps distinct from3Dmirror/orientation; allanchorsfalse."
+    },
+    {
+      "id": "execution",
+      "label": "客体/电气/实机行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No runtime transport or real hardware validation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "浏览器GPU与同视角1:1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree/CPUchecksseparate; no optical-fit manufacturingclaim."
+    }
+  ],
+  "collectionNotes": [
+    "仅外观/资料；未实现GPIO/I²C/UART/音频/MIDI/指纹/供电或TF传输，零伪输入/发光/播放，所有接口锚点禁连。",
+    "原厂CAD保留原三角形和共同刚体矩阵；PCB/器件/端子重建与真实板级CAD区分。内部板层/精确插合/三维pin1和镜像未知。",
+    "照片印刷面独立裁切、透视校正与透明轮廓；原色/金色/紫透仅改外壳，纸贴/PCB/电池/传感器/插口保持独立材质。",
+    "CPU/实际Three复核不等于浏览器GPU、1:1制造或实机验证。"
+  ]
+}

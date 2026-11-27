@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-gesture-u127",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-gesture-u127",
+  "title": "M5Stack Gesture Unit · U127",
+  "summary": "PAJ7620U2 功能模块；保留精确原生外壳、真实来源印刷与接口/供电边界。未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T10:38:18Z",
+  "hardwareRevision": "U127; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U127",
+    "controller": "PAJ7620U2"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与器件",
+      "value": {
+        "sku": "U127",
+        "chip": "PAJ7620U2"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-interface",
+      "label": "Grove主机侧",
+      "value": {
+        "protocol": "I2C",
+        "addresses": [
+          115
+        ],
+        "pins": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        },
+        "supplyV": 5,
+        "grovePassThrough": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "published-electrical-boundary",
+      "label": "公开图纸电源/信号/隔离边界（非实测）",
+      "value": {
+        "supplyV": 5,
+        "address": 115,
+        "pullups": "R1/R2 each4.7k to+3.3V",
+        "logicRail": "HT7533 U4 ->+3.3V; PAJ VBUS/VDD on+3.3V",
+        "otherRegulatorDrawing": "SPX3819M5-L-3-3 U1/U3 shown on3.3V/VLED net; populated alternative/subrevision not verified",
+        "note": "I2C0x73 endpoint with3.3V pull-ups and documented5V module supply. Adapter pin order, supply headroom, address collision and host logic tolerance require checking; not proof of directQwiic3.3V operation. No gesture recognition or optical response simulated."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "technical-image-12"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "Communication Interface",
+          "I2C @0x73"
+        ],
+        [
+          "Gesture Frequency",
+          "Typical: 120Hz, Max: 240Hz"
+        ],
+        [
+          "Supported Gestures",
+          "9 built-in + support for software algorithm expansion"
+        ],
+        [
+          "Effective Recognition Distance",
+          "5cm-15cm"
+        ],
+        [
+          "Ambient Light Immunity",
+          "<100k Lux"
+        ],
+        [
+          "Communication Interface",
+          "I2C, addr: 0x73"
+        ],
+        [
+          "Operating Current",
+          "2.2mA"
+        ],
+        [
+          "Product Size",
+          "32.0 x 24.0 x 8.0mm"
+        ],
+        [
+          "Product Weight",
+          "4.6g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 9.0mm"
+        ],
+        [
+          "Gross Weight",
+          "10.0g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit Gesture",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Note"
+        ],
+        [
+          "Unit Gesture Test Easyloader",
+          "download",
+          "/"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-software-investigation",
+      "label": "固件/库与示例调查",
+      "value": {
+        "role": "Host-side examples/libraries or test EasyLoader; these accessories have no standalone ESP32 product MCU",
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Stack/blob/master/examples/Unit/GESTURE_PAJ7620U2/GESTURE_PAJ7620U2.ino",
+            "title": "Unit Gesture Test Example with M5Core"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "/en/uiflow/blockly/unit/gesture",
+            "title": "Unit Gesture UiFlow1 Docs"
+          },
+          {
+            "heading": "EasyLoader",
+            "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Gesture/ezLoader-b244c14c-9556-4e26-8a6f-f98f3324c02e.exe",
+            "title": "download"
+          }
+        ],
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmware": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U127",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Gesture",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:39Z",
+      "sha256": "0f09cc9abdc51c9d47a44a6fc7cf14728b2fddaa5b4893d26bbeeaca8b824438",
+      "bytes": 136198,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/unit-gesture-recognition-sensor-paj7620u2",
+      "resolvedUrl": "https://shop.m5stack.com/products/unit-gesture-recognition-sensor-paj7620u2",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:45Z",
+      "sha256": "25843d1eb5a127ae575915ecf0ac81ecef08365907547dec78edae330b3aaef4",
+      "bytes": 718155,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_921981c0-6b60-4d05-aee6-c6a9d50d14b5.jpg?v=1631492598",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_921981c0-6b60-4d05-aee6-c6a9d50d14b5.jpg?v=1631492598",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:49Z",
+      "sha256": "346a83dda42da2b71190d85ed1a6633cc4d334f70b619016a12aa07f315b6553",
+      "bytes": 31674,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_f49a262f-52ff-4b96-ae3c-1a452c1578cb.jpg?v=1631492598",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_f49a262f-52ff-4b96-ae3c-1a452c1578cb.jpg?v=1631492598",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:49Z",
+      "sha256": "2e0716eb345dcc624de9e70fedf21267f94a40085605d2bc9e025b783f1466bb",
+      "bytes": 89254,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_292f8154-a414-49ec-a7d8-468e74379660.jpg?v=1631492598",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_292f8154-a414-49ec-a7d8-468e74379660.jpg?v=1631492598",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:49Z",
+      "sha256": "c4f25490ab5914f434c8d3340a4c77ba12aed18f1f83ff16cf008705330ae155",
+      "bytes": 18308,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_2b2a9e61-cf7c-49fa-950e-4e0272d8d6e1.jpg?v=1631492599",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_2b2a9e61-cf7c-49fa-950e-4e0272d8d6e1.jpg?v=1631492599",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:49Z",
+      "sha256": "d17253faa8f979b194b6bb5638e9eb1e15c000e86a094b89c92426e399576348",
+      "bytes": 36379,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_bb7108cd-97c1-4328-835f-5ddb67a87f8d.jpg?v=1631492599",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_bb7108cd-97c1-4328-835f-5ddb67a87f8d.jpg?v=1631492599",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:53Z",
+      "sha256": "79bf46b1847176f4589d97efc935552361b412fe0667c53c5bf96d0f3e0b295a",
+      "bytes": 27069,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U127-package.webp?v=1768537304",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U127-package.webp?v=1768537304",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:54Z",
+      "sha256": "fc4af3579d89760a1f76d31755003583f9673cf42077a4d0cedc23737454f9b7",
+      "bytes": 50817,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U127_Unit_Gesture/Structures/Unit_Gesture.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U127_Unit_Gesture/Structures/Unit_Gesture.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:55Z",
+      "sha256": "7d0537e1ae32d6536779c42485440db72a94f53c917fd87ff78415706cd8bf12",
+      "bytes": 342284,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "technical-image-12",
+      "title": "technical-image-12",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Gesture/img-023620e1-ce53-412b-a928-eb79681e0af6.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/Gesture/img-023620e1-ce53-412b-a928-eb79681e0af6.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:55Z",
+      "sha256": "4e53962fd154778c4130c0deb103cc3d443ab50cd3fcf6a4a484612fc01bb0a7",
+      "bytes": 91706,
+      "mediaType": "image/webp",
+      "archiveName": "technical-image-12.webp",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-13",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/gesture/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/gesture/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:59Z",
+      "sha256": "a6683ef64ebca6c9a4190258517ad54dbf09fc2dadb7545970ceec9e5c0ab686",
+      "bytes": 463596,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-13.jpg",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:53:55Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "component-datasheet-0",
+      "title": "PAJ7620U2 Datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/gesture/paj7620u2_datasheet.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/gesture/paj7620u2_datasheet.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:58:07Z",
+      "sha256": "743c998246a70fc0c84253e7dd40d8723b77d76c05f27b51108bb2370f9a4089",
+      "bytes": 786286,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-0.pdf",
+      "kind": "component-datasheet",
+      "notes": "Research-local original only; original URL/finalURL/UTC/hash/bytes retained. RawHTML/vendor contacts/social scripts, third-party datasheets and unused package/demo photos are not public mirrors or frozen-plan dependencies."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_921981c0-6b60-4d05-aee6-c6a9d50d14b5.jpg?v=1631492598",
+      "localUrl": "./assets/m5stack-unit-gesture-u127/photo-0.jpg"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_f49a262f-52ff-4b96-ae3c-1a452c1578cb.jpg?v=1631492598",
+      "localUrl": "./assets/m5stack-unit-gesture-u127/photo-1.jpg"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_292f8154-a414-49ec-a7d8-468e74379660.jpg?v=1631492598",
+      "localUrl": "./assets/m5stack-unit-gesture-u127/photo-2.jpg"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_2b2a9e61-cf7c-49fa-950e-4e0272d8d6e1.jpg?v=1631492599",
+      "localUrl": "./assets/m5stack-unit-gesture-u127/photo-3.jpg"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_bb7108cd-97c1-4328-835f-5ddb67a87f8d.jpg?v=1631492599",
+      "localUrl": "./assets/m5stack-unit-gesture-u127/photo-4.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "客体传输与真实输入输出",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only; no firmware execution, modeled protocol response or physical connection acceptance."
+    },
+    {
+      "id": "native-pcb-layout",
+      "label": "原生PCB/器件高度与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Exact official folders contain caseSTL, no boardCAD. TwoU094photo faces establish appearance only; hidden layout/stackup, component heights and per-port mating remain unverified."
+    }
+  ],
+  "collectionNotes": [
+    "Source-backed visual/knowledge only: no guest CAN/TWAI, UART/RS485, PDM, ADC/comparator or I2C gesture route implemented. No power/isolation/optical/acoustic response acceptance.",
+    "Native case CAD is unscaled. Estimated board envelopes, visible component heights, connector hidden moulding/depth and optical/plastic/metal finishes are not manufacturing geometry.",
+    "No browser GPU/mini/iframe or calibrated1:1 aligned photo fit. Source photos are unaligned qualitative references.",
+    "Grove shape does not establish protocol/pin/voltage compatibility. Per-host signals, direction, supply, logic tolerance and driver checks remain necessary; Qwiic3.3V operation is not inferred. No unverified connected anchors or interactive controls.",
+    "I2C0x73 endpoint with3.3V pull-ups and documented5V module supply. Adapter pin order, supply headroom, address collision and host logic tolerance require checking; not proof of directQwiic3.3V operation. No gesture recognition or optical response simulated.",
+    "Only the source-visible dark/green window is represented; hidden optical package, support and PCB layout are omitted/unknown. Do not infer physical photodiode location or gesture recognition from a textured visible face.",
+    "RawHTML/third-party datasheets/unused photos remain research-local with exact acquisition receipts; public frozen inputs are necessary nativeCAD, chosen sourcephotos, officialschematics/dimensions/license and structured manifest. No firmware binary downloaded."
+  ]
+}

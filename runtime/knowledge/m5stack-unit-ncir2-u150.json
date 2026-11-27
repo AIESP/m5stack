@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-ncir2-u150",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-ncir2-u150",
+  "title": "M5Stack Unit NCIR2 · U150",
+  "summary": "STM32处理的MLX90614红外测温Unit，I²C0x5A；声光告警和按键仅保留真实硬件资料。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T11:10:15Z",
+  "hardwareRevision": "U150; exact populatedPCB/internal firmware version unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U150",
+    "roles": [
+      "host-dependent-electronic-accessory"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U150",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-specification",
+      "label": "官方规格原表",
+      "value": [
+        [
+          "MCU",
+          "STM32F030F4P6"
+        ],
+        [
+          "Sensor",
+          "MLX90614ESF-BAA"
+        ],
+        [
+          "Protocol",
+          "I2C @0x5A"
+        ],
+        [
+          "Measured Object Temperature Range",
+          "-70°C ~ 380°C"
+        ],
+        [
+          "Sensor Operating Temperature",
+          "-40°C ~ 125˚C"
+        ],
+        [
+          "Unit Operating Temperature",
+          "0°C ~ 40°C"
+        ],
+        [
+          "Measurement Accuracy",
+          "±0.5°C"
+        ],
+        [
+          "Development Platform",
+          "Arduino, UIFlow"
+        ],
+        [
+          "Product Size",
+          "48.0 x 24.0 x 8.0mm"
+        ],
+        [
+          "Product Weight",
+          "7.3g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 9.0mm"
+        ],
+        [
+          "Gross Weight",
+          "12.8g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-pinmap",
+      "label": "官方逐口逻辑脚位",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.A",
+            "GND",
+            "5V",
+            "SDA",
+            "SCL"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "sensor-protocol",
+      "label": "MCU桥接与温度协议",
+      "value": "STM32F030F4P6处理MLX90614ESF-BAA，Grove是0x5A的NCIR2寄存器协议，不是把MLX90614原生SMBus透明暴露。外部测温-70..380°C、整机工作0..40°C，厂家±0.5°C为规格而非模拟器实测。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "protocol-0"
+      ]
+    },
+    {
+      "id": "power-signals",
+      "label": "供电与上下游总线",
+      "value": "Grove红5V/黑GND/黄SDA/白SCL；SY8089降压3.3V，外部SDA/SCL R5/R6各4.7kΩ到3.3V；MCU内部PA3/PA4另连MLX90614的SCL1/SDA1及4.7kΩ上拉。5V供电不等于5V逻辑，Qwiic整机3.3V供电兼容未证实。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic-pdf-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "configuration",
+      "label": "有来源的扩展与地址",
+      "value": "协议可读按键0x70、声光报警、发射率、温度/芯片温度、配置保存和1..127地址；出厂0x5A。改地址后才可能同I²C总线多只共存，仍要检查上拉/电流和主机脚位。无直通/串级出口。",
+      "basis": "official",
+      "sourceIds": [
+        "protocol-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "internal-repository-conflict",
+      "label": "内部固件来源冲突",
+      "value": "官方精确NCIR2内部仓库已固定commit，但README标题为M5Unit-EXTIO2-Internal-FW，正文链向NCIR2；不能借错标题当EXTIO2硬件或镜像身份。完整tree无BIN/HEX，源码不证明当前硬件装载版本。",
+      "basis": "official",
+      "sourceIds": [
+        "internal-fw-readme",
+        "internal-fw-tree",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "geometry-scope",
+      "label": "CAD/照片重建范围",
+      "value": {
+        "native": "ExactSKU native enclosure components[0, 3] only, no populatedPCB/supplier connector/sensor/motor CAD.",
+        "extent": "Native enclosure plus separately constrained visible components; exact/source approximate scopes retained."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "side-photo",
+        "dimension-image",
+        "manufacturer-cad"
+      ],
+      "method": "Scale1 rigid native preservation where available, independent drawing and exact source-photo constrained components/UV. Full-source conflicts retained.",
+      "uncertainty": "No exact populatedPCB/supplier connector CAD. Small components/profile/hidden supports roughly±.6–1.5mm; 195mm antenna diameter±2mm; stated nominal independent lengths retained. Glass thin-layer stack±.5mm; hidden fit and optical transparency uncalibrated."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_8589f468-78fc-4b94-83c1-c369a5bb871a.jpg?v=1665741409",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_8589f468-78fc-4b94-83c1-c369a5bb871a.jpg?v=1665741409",
+      "sha256": "3f276854fe994188a37e3e3dc7e8e3e15c26d502a37d479a526c6594cea7c6ca",
+      "bytes": 21371,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T10:47:50Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_1dbe1e66-a03a-44a7-827d-189edd87a5ce.jpg?v=1665741411",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_1dbe1e66-a03a-44a7-827d-189edd87a5ce.jpg?v=1665741411",
+      "sha256": "ac1935070e4459e80e285e8b22c82b9b71ab3d841f019063a574a6c726d26597",
+      "bytes": 33971,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T10:47:54Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_44d6c30a-0153-4b8b-9957-31f9b237f85c.jpg?v=1665741409",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_44d6c30a-0153-4b8b-9957-31f9b237f85c.jpg?v=1665741409",
+      "sha256": "571a58e8e8591c5ad6b6c3e17c1f5775b1b52df24ad6f6be786f640272848f75",
+      "bytes": 20878,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T10:47:50Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_92bcc5ce-e545-494e-a398-ca04205e7e46.jpg?v=1665741413",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_92bcc5ce-e545-494e-a398-ca04205e7e46.jpg?v=1665741413",
+      "sha256": "73fe958ab4ea191632a0874c43aaaa06147815d67c7440fc81048b40ef09c967",
+      "bytes": 36220,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T10:47:50Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U150_Unit_NCIR2/Structures/Unit_NCIR2.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U150_Unit_NCIR2/Structures/Unit_NCIR2.stl",
+      "sha256": "ef35cc3e33cf111ce6048a2c59c4f9fb9602be809a2244889f708e150428ed81",
+      "bytes": 1406684,
+      "mediaType": "application/octet-stream",
+      "id": "manufacturer-cad",
+      "title": "M5Stack official manufacturer-cad",
+      "archiveName": "source.stl",
+      "fetchedAt": "2026-11-26T10:47:55Z",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "repository": "m5stack/M5_Hardware"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "M5Stack official cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-26T10:47:55Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2.pdf",
+      "kind": "protocol",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2.pdf",
+      "status": "fetched",
+      "sha256": "b2d3e26c6395b88884dadc884c5a8e3f58b011aaaa366060a7e3e330b69dc6ff",
+      "bytes": 213094,
+      "mediaType": "application/pdf",
+      "id": "schematic-pdf-0",
+      "title": "M5Stack official schematic-pdf-0",
+      "archiveName": "schematic-pdf-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:08Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2_sch_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2_sch_01.png",
+      "status": "fetched",
+      "sha256": "1eadfd123eb931de64ab11a5a30685216be6e2881429ab8774d34936b8b1a294",
+      "bytes": 695302,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-0",
+      "title": "M5Stack official schematic-image-0",
+      "archiveName": "schematic-image-0.png",
+      "fetchedAt": "2026-11-26T10:49:07Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2_sch_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2_sch_01.png",
+      "status": "fetched",
+      "sha256": "1eadfd123eb931de64ab11a5a30685216be6e2881429ab8774d34936b8b1a294",
+      "bytes": 695302,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-1",
+      "title": "M5Stack official schematic-image-1",
+      "archiveName": "schematic-image-1.png",
+      "fetchedAt": "2026-11-26T10:49:07Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/NCIR2/img-2917ac6d-78f5-414a-a3a5-dc3e10b4068a.png",
+      "kind": "wiring-diagram",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/NCIR2/img-2917ac6d-78f5-414a-a3a5-dc3e10b4068a.png",
+      "status": "fetched",
+      "sha256": "06668ce8fed7c0638f7f731a5c40e97144c7fc5371d61a5e87bbf8d046f5e764",
+      "bytes": 331610,
+      "mediaType": "image/png",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimension-image-0.png",
+      "fetchedAt": "2026-11-26T10:49:08Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/STM32F030F4P6.PDF",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/STM32F030F4P6.PDF",
+      "status": "fetched",
+      "sha256": "2cb57cb91b7694e1e0f76b6847aaf4fb3205e7903aa044886d0b3ff7265c8519",
+      "bytes": 1223581,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-0",
+      "title": "M5Stack official chip-datasheet-0",
+      "archiveName": "chip-datasheet-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:10Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90614-Datasheet-Melexis_en.pdf",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90614-Datasheet-Melexis_en.pdf",
+      "status": "fetched",
+      "sha256": "ff2ea63282a631d6f7431b38862bf1920a734db2fc69312ae1473bb802c62118",
+      "bytes": 2864254,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-1",
+      "title": "M5Stack official chip-datasheet-1",
+      "archiveName": "chip-datasheet-1.pdf",
+      "fetchedAt": "2026-11-26T10:49:11Z"
+    },
+    {
+      "kind": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-NCIR2-Internal-FW/git/trees/9966a08aa10bb248a005ba4cc9668db49a5b7be1?recursive=1",
+      "status": "fetched",
+      "sha256": "a4b1ff01fb0242b9892a55b3bff0e198e42ed78d5222b7557ddeb4c88ce3c740",
+      "bytes": 31190,
+      "mediaType": "application/json",
+      "notes": "GitHub connector tree JSON retained UTF8 plus newline; SHA256 describes archived response. Commit/tree resolved with commits API; binaries linked only.",
+      "id": "internal-fw-tree",
+      "title": "M5Stack official internal-fw-tree",
+      "archiveName": "internal-fw-tree.json",
+      "fetchedAt": "2026-11-26T10:52:18Z",
+      "revision": {
+        "commit": "4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0",
+        "repository": "m5stack/M5Unit-NCIR2-Internal-FW"
+      }
+    },
+    {
+      "kind": "internal-firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-NCIR2-Internal-FW/4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0/README.md",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-NCIR2-Internal-FW/4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0/README.md",
+      "sha256": "6b823edeb737aad465f5da5d6ff54d505870e54e25e3bb3112a9f814b124266d",
+      "bytes": 264,
+      "mediaType": "text/plain",
+      "id": "internal-fw-readme",
+      "title": "M5Stack official internal-fw-readme",
+      "archiveName": "internal-fw-README.md",
+      "fetchedAt": "2026-11-26T10:52:22Z",
+      "revision": {
+        "commit": "4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0",
+        "repository": "m5stack/M5Unit-NCIR2-Internal-FW"
+      }
+    },
+    {
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-NCIR2-Internal-FW/4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0/LICENSE",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-NCIR2-Internal-FW/4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0/LICENSE",
+      "sha256": "933b145df9ba4be240ab6c43d39588b2d8cc808f51f0235d240a5c06038cd0ac",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "internal-fw-license",
+      "title": "M5Stack official internal-fw-license",
+      "archiveName": "internal-fw-LICENSE.txt",
+      "fetchedAt": "2026-11-26T10:52:22Z",
+      "revision": {
+        "commit": "4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0",
+        "repository": "m5stack/M5Unit-NCIR2-Internal-FW"
+      }
+    },
+    {
+      "kind": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/739/NCIR-STM32.pdf",
+      "notes": "Unit NCIR2 I2C Protocol",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/739/NCIR-STM32.pdf",
+      "sha256": "a03369ab6916eb810e64356f1c0b7c0b45920417fce9509238f121999d71156d",
+      "bytes": 124155,
+      "mediaType": "application/pdf",
+      "id": "protocol-0",
+      "title": "M5Stack official protocol-0",
+      "archiveName": "protocol-0.pdf",
+      "fetchedAt": "2026-11-26T10:52:30Z"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U150",
+      "kind": "product-documentation",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_NCIR2",
+      "sha256": "c18e1919e8371b7e44b3d0ab46076ddbc968fd6ff73c5dfe8d58fc47e7453a3a",
+      "bytes": 139459,
+      "mediaType": "text/html",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T10:48:01Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_8589f468-78fc-4b94-83c1-c369a5bb871a.jpg?v=1665741409",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_1dbe1e66-a03a-44a7-827d-189edd87a5ce.jpg?v=1665741411",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_44d6c30a-0153-4b8b-9957-31f9b237f85c.jpg?v=1665741409",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_92bcc5ce-e545-494e-a398-ca04205e7e46.jpg?v=1665741413",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U150_Unit_NCIR2/Structures/Unit_NCIR2.stl",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "schematic-pdf-0",
+      "sourceId": "schematic-pdf-0",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2.pdf",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/schematic-pdf-0.pdf"
+    },
+    {
+      "id": "schematic-image-0",
+      "sourceId": "schematic-image-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/schematic-image-0.png"
+    },
+    {
+      "id": "schematic-image-1",
+      "sourceId": "schematic-image-1",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/604/Sch_UNIT-NCIR2_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/schematic-image-1.png"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "wiring-diagram",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/NCIR2/img-2917ac6d-78f5-414a-a3a5-dc3e10b4068a.png",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/dimension-image-0.png"
+    },
+    {
+      "id": "chip-datasheet-0",
+      "sourceId": "chip-datasheet-0",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/STM32F030F4P6.PDF",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/chip-datasheet-0.pdf"
+    },
+    {
+      "id": "chip-datasheet-1",
+      "sourceId": "chip-datasheet-1",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90614-Datasheet-Melexis_en.pdf",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/chip-datasheet-1.pdf"
+    },
+    {
+      "id": "internal-fw-tree",
+      "sourceId": "internal-fw-tree",
+      "role": "official-repository-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-NCIR2-Internal-FW/git/trees/9966a08aa10bb248a005ba4cc9668db49a5b7be1?recursive=1",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/internal-fw-tree.json"
+    },
+    {
+      "id": "internal-fw-readme",
+      "sourceId": "internal-fw-readme",
+      "role": "internal-firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-NCIR2-Internal-FW/4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0/README.md",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/internal-fw-README.md"
+    },
+    {
+      "id": "internal-fw-license",
+      "sourceId": "internal-fw-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-NCIR2-Internal-FW/4e31245a2b8e75c5e488dbbdcf4d129d63ec40a0/LICENSE",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/internal-fw-LICENSE.txt"
+    },
+    {
+      "id": "protocol-0",
+      "sourceId": "protocol-0",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/739/NCIR-STM32.pdf",
+      "localUrl": "./assets/m5stack-unit-ncir2-u150/protocol-0.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "隐藏元件与板层",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supported reverse UNKNOWN on neutral board; exact populatedPCB layout/supplier connector mating not established."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口pin1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Logical source pinmap distinct from physical mirror/orientation; disabled wire anchors."
+    },
+    {
+      "id": "execution",
+      "label": "真实客体与电气行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No runtime electrical/optical/display/RF/motor implementation or hardware validation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "浏览器GPU与同视角1:1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CPU/actualThree review only, no optical/mating manufacturingclaim."
+    }
+  ],
+  "collectionNotes": [
+    "仅外观和有来源的知识，未实现电气/总线/红外/屏幕/射频/电机/音频输出；无伪输入或动画，所有接口锚点禁连。",
+    "精确SKU原厂CAD保持原三角形、共同刚体变换和scale1；照片重建/内部UNKNOWN与真实器件CAD区分。",
+    "印刷照片仅用于独立裁切的静态印字/贴纸；宣传屏幕内容不烘焙成输出。原色/金色/紫透仅改外壳。",
+    "CPU/实际Three检查不等于浏览器GPU、同视角1:1精度、客体行为或实机验证。"
+  ]
+}

@@ -1,0 +1,945 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-roller485-lite-u182lite",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-roller485-lite-u182lite",
+  "title": "M5Stack Roller485 Lite Unit · U182-Lite",
+  "summary": "STM32G431CBU6 / DRV8311 / TLI5012BE1000 功能配件；按精确SKU原生结构或尺寸/原图建立独立外观和接口资料，未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T12:50:32Z",
+  "hardwareRevision": "U182-LITE; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U182-LITE",
+    "controller": "STM32G431CBU6 / DRV8311 / TLI5012BE1000"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与器件身份",
+      "value": {
+        "sku": "U182-LITE",
+        "controller": "STM32G431CBU6 / DRV8311 / TLI5012BE1000"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "grove-interface",
+      "label": "模块侧Grove方向/分组，非通用接线承诺",
+      "value": {
+        "protocol": "I2C+RS485",
+        "addresses": [
+          100
+        ],
+        "black": "GND",
+        "red": "5V, detailedsourcegraph retained",
+        "yellow": "SDA",
+        "white": "SCL",
+        "passThrough": false,
+        "notes": "Neco is active35LEDserialregeneration pluscommonbutton/power; not passiveyellowhub. OtherSKU hasoneexternalGrove endpoint, no topology inferred from internalheaders."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "reference-14",
+        "technical-image-21",
+        "technical-image-22",
+        "component-datasheet-4",
+        "component-datasheet-5"
+      ]
+    },
+    {
+      "id": "electrical-boundaries",
+      "label": "公开原理图/器件资料电气边界，非实测",
+      "value": {
+        "supply": "PWR4856–16V or Grove5V per exactLite documentation; no slip-ring/topGrove. Two active supplies are not automatically approved.",
+        "grove": {
+          "black": "GND",
+          "red": "VEXT_5V",
+          "yellow": "SDA",
+          "white": "SCL",
+          "address": 100
+        },
+        "powerGraph": "J3 pin2PVIN ->LGS5124 buckSYS_5V ->FU3BSMD0805-100-6V ->VEXT_5V/Grove. VEXT_5V ->D4DSK34 ->PVIN. Source networks retained, direction/headroom/backfeed/transient behavior and safe dual-source arbitration unverified.",
+        "logic": "U2SE8533X2-HF providesMCU_VDD3.3V; R8/R9 each5.1k pullI2C toMCU_VDD. SeparateU3 powersOLED3.3V.",
+        "pwr485": {
+          "connector": "HT3.96-4P",
+          "pin1": "GND",
+          "pin2": "PVIN6–16V",
+          "pin3": "B",
+          "pin4": "A",
+          "transceiver": "SIT3088EEUA, nonisolated",
+          "termination": "R16=120ohm acrossA/B, fixed in posted schematic",
+          "bias": "R14/R15 each5.1k bias toMCU_VDD/GND; FU1/FU2 protection inbus lines"
+        },
+        "motor": "D3504 200KV, DRV8311HRRWR, TLI5012BE1000; FOC/current/speed/position, source0.5A continuous/1A shorttermphase withoutforcedcooling; no motion/load/thermal simulation",
+        "oled": "0.66inch64×48 SPI, no framebuffer/guest route",
+        "internalFirmware": "Linked repositoryREADME isSKU U182 with optional slipring; exactLite production image/protocol revision compatibility not established. No downloaded/flashed binary.",
+        "note": "Lite has no slipring output or topLEGO/Grove expansion. The two documented power choices are not a proved isolated source merger, RS485 repeater or passiveI2C hub."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "reference-14",
+        "technical-image-21",
+        "technical-image-22",
+        "component-datasheet-4",
+        "component-datasheet-5"
+      ]
+    },
+    {
+      "id": "dimension-scope",
+      "label": "完整外廓与壳体/套装范围",
+      "value": {
+        "dimensions": {
+          "width": 41,
+          "height": 41,
+          "depth": 40,
+          "unit": "mm",
+          "basis": "native-cad-and-drawing-or-explicit-source-estimates",
+          "sourceId": "dimensions",
+          "scope": "CompleteLite unit with motorØ41 from exactdrawing vs40mm case/table, source-native40.0245case unchanged; optional kitmechanical pieces uninstalled."
+        },
+        "sourceCaseMm": [
+          40.0245,
+          40,
+          15.2
+        ]
+      },
+      "basis": "image-measurement",
+      "uncertainty": "NativeCAD tessellation within0.05mm; independentcomponent/board silhouette heights andcamera mapping +/-1.0mm estimates, exactmanufacturing/opticalfit unverified.",
+      "method": "Native source completebounds and explicit case/drawing/photograph component estimates; complete vsrounded product scopes disclosed, no optical ormanufacturing fit certification.",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "native-source-selection",
+      "label": "固定SKU原生结构选择",
+      "value": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "revision": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "paths": [
+          "Products/U182-Lite_Unit_Roller485-Lite/Structures/Unit_Roller485-Lite.stl"
+        ],
+        "scope": "NecoexternalSTEP is anindependentofficiallinkedfile, notcovered bypinnedrepositoryMIT/license/commit; preserveits ownhash/UTC/sourcepath. Allnativegeometryunscaled."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "cad-0"
+      ]
+    },
+    {
+      "id": "power-net-graph",
+      "label": "Grove/PWR485供电网与双源未确认边界",
+      "value": "J3 pin2PVIN ->LGS5124 buckSYS_5V ->FU3BSMD0805-100-6V ->VEXT_5V/Grove. VEXT_5V ->D4DSK34 ->PVIN. Source networks retained, direction/headroom/backfeed/transient behavior and safe dual-source arbitration unverified.",
+      "basis": "official",
+      "sourceIds": [
+        "reference-14",
+        "technical-image-21",
+        "technical-image-22"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameters"
+        ],
+        [
+          "MCU",
+          "STM32G431CBU6@Cortex-M4, 128KB-Flash, 32KB-SRAM, 170MHz"
+        ],
+        [
+          "Motor Type",
+          "D3504 200KV brushless motor@diameter: 41mm"
+        ],
+        [
+          "Driver Chip",
+          "DRV8311HRRWR"
+        ],
+        [
+          "Angle Sensor",
+          "TLI5012BE1000"
+        ],
+        [
+          "Communication Interfaces",
+          "1x PWR-485 (HT3.96-4P interface) ; 1x I2C (0x64)"
+        ],
+        [
+          "Display",
+          "0.66-inch OLED display, resolution: 64 x 48, SPI communication"
+        ],
+        [
+          "RGB LEDs",
+          "2x WS2812-2020"
+        ],
+        [
+          "Motor Power",
+          "RS-485 (HT3.96-4P interface) power@6-16V; Grove port DC 5V power"
+        ],
+        [
+          "Load",
+          "Load: 50g, Motor speed: 2100rpm, Current: DC 16V/225mA; Load: 200g, Motor speed: 1400rpm, Current: DC 16V/601mA; Load: 500g (maximum load), Motor speed: 560rpm, Current: DC 16V/918mA; No load: DC 16V/78mA"
+        ],
+        [
+          "Standby Current",
+          "Grove port DC 5V power@70mA; RS-485 (HT3.96-4P interface) power DC 16V@32mA"
+        ],
+        [
+          "Noise",
+          "48dB"
+        ],
+        [
+          "Output Torque",
+          "Grove port DC 5V power: 0.021N.m/0.2kgf.cm@current 350mA; RS485 (HT3.96-4P interface) power: 0.065N.m/0.66kgf.cm@current 927mA"
+        ],
+        [
+          "Operating Temperature",
+          "0 ~ 40°C"
+        ],
+        [
+          "Product Size",
+          "40.0 x 40.0 x 40.0mm"
+        ],
+        [
+          "Product Weight",
+          "71.0g"
+        ],
+        [
+          "Package Size",
+          "105.0 x 76.0 x 54.0mm"
+        ],
+        [
+          "Gross Weight",
+          "151.0g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit Roller485-Lite",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-2",
+      "label": "I2C, PWR485, RGB, Button",
+      "value": [
+        [
+          "STM32G431CBU6",
+          "PA15",
+          "PB7",
+          "PC11",
+          "PC10",
+          "PB4",
+          "PB5",
+          "PA12"
+        ],
+        [
+          "I2C",
+          "SYS_I2C_SCL",
+          "SYS_I2C_SDA",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "PWR485",
+          "",
+          "",
+          "RS485_RX",
+          "RS485_TX",
+          "RS485_DIR",
+          "",
+          ""
+        ],
+        [
+          "WS2812C",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "LED_DAT",
+          ""
+        ],
+        [
+          "Button A",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SYS_SW"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-3",
+      "label": "OLED",
+      "value": [
+        [
+          "STM32G431CBU6",
+          "PB15",
+          "PB13",
+          "PB14",
+          "PB11",
+          "PB12"
+        ],
+        [
+          "OLED",
+          "OLED_MOSI",
+          "OLED_SCK",
+          "OLED_DC",
+          "OLED_RST",
+          "OLED_CS"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "software-and-firmware-investigation",
+      "label": "主机示例/内部固件调查，未下载二进制",
+      "value": {
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Unit-Roller",
+            "title": "Unit Roller485 Arduino Library"
+          },
+          {
+            "heading": "Internal Firmware",
+            "url": "https://github.com/m5stack/M5Unit-Roller485-Internal-FW",
+            "title": "Unit Roller485 Internal Firmware"
+          },
+          {
+            "heading": "Communication Protocols",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/Unit_Roller485_I2C_Protocol_V1_20240905.pdf",
+            "title": "Unit Roller485-I2C Protocol PDF"
+          },
+          {
+            "heading": "Communication Protocols",
+            "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/Unit-Roller485-I2C-Protocol-EN.pdf",
+            "title": "Unit Roller485-I2C User Manual PDF"
+          },
+          {
+            "heading": "Communication Protocols",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/Unit_Roller485_RS485_Protocol_V1_20240905.pdf",
+            "title": "Unit Roller485-RS485 Protocol PDF"
+          },
+          {
+            "heading": "Communication Protocols",
+            "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/Unit-Roller485-RS485-Protocol-EN.pdf",
+            "title": "Unit Roller485-RS485 User Manual PDF"
+          }
+        ],
+        "internalReadmeSourceIds": [
+          "internal-firmware-readme"
+        ],
+        "role": "Hostexamples/libraries andSTM32/moduleinternalfirmware. RollerlinkedREADMEisU182withoptionalslipring; exactLiteproductionimage notindependentlyconfirmed. NecoLEDchain has noindependentESP32image; U221isPoE-P4addon; SIM7028internalfirmware notESP32.",
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmwareBinary": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "internal-firmware-readme"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U182-Lite",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Roller485-Lite",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:08Z",
+      "sha256": "8a6d6d88740c7b893e007371385d1069f9a156b776b940cc3c158142c7fb70e4",
+      "bytes": 146271,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/roller485-lite-unit-without-slip-ring-stm32",
+      "resolvedUrl": "https://shop.m5stack.com/products/roller485-lite-unit-without-slip-ring-stm32",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:12Z",
+      "sha256": "7113f03121d58cac8532d69dace32483f1cb7bd6abbbae794e22510b0f90ab50",
+      "bytes": 762054,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_4e837c0a-e3a1-489c-8fa5-afcd71e4791e.webp?v=1726207991",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_4e837c0a-e3a1-489c-8fa5-afcd71e4791e.webp?v=1726207991",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:15Z",
+      "sha256": "77638633f5cb9a56399726192f59cab324bb1130e5121a66c499837aea12e42a",
+      "bytes": 46568,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d96763f6-b54b-404c-938c-6bfe9b5f1354.webp?v=1726207992",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d96763f6-b54b-404c-938c-6bfe9b5f1354.webp?v=1726207992",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:16Z",
+      "sha256": "38777a2f27ed855ba192c95ca15cbe88f57399a4be4f5c66c0308ddfe878fc05",
+      "bytes": 114428,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_095514fe-83fc-44a5-a034-ab282227b8d9.webp?v=1726207992",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_095514fe-83fc-44a5-a034-ab282227b8d9.webp?v=1726207992",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:15Z",
+      "sha256": "aa1d4cf7370abe97f5d86c116b1075a51f4900f69b79d010bb19ae6df6e22260",
+      "bytes": 29956,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_77fe2b21-7e7f-4193-ab82-a97600124005.webp?v=1726207991",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_77fe2b21-7e7f-4193-ab82-a97600124005.webp?v=1726207991",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:15Z",
+      "sha256": "15bf773497d01591f3c9db25737eaf97be625ffc729335ccb3abe3679d5bea53",
+      "bytes": 30236,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4441eca4-2c37-4eb0-9fec-e04c06ed19fa.webp?v=1726207992",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4441eca4-2c37-4eb0-9fec-e04c06ed19fa.webp?v=1726207992",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:19Z",
+      "sha256": "bfec1fbc0a4925ba67ee615820395dec507a66b5cd05324c8f20fefd043c3cca",
+      "bytes": 31712,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_27bb42b6-86a0-4ddc-a480-85025b986100.webp?v=1726207992",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_27bb42b6-86a0-4ddc-a480-85025b986100.webp?v=1726207992",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:19Z",
+      "sha256": "d9160287163d69a8f1e0b2147a0d220ab863b2b67f3b5b539e21ff7a1b6cc3c8",
+      "bytes": 28517,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "title": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3fa7c215-ac16-4349-bbc4-616608b65393.webp?v=1726207991",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3fa7c215-ac16-4349-bbc4-616608b65393.webp?v=1726207991",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:19Z",
+      "sha256": "d8e86728f3d2105e5c6fa22946bbae44f7ca1444a2bd500d7a7560456810a8e6",
+      "bytes": 36001,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-6.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "title": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_c25aa3fb-431a-4880-af3f-34bd462ee778.webp?v=1726207991",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_c25aa3fb-431a-4880-af3f-34bd462ee778.webp?v=1726207991",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:19Z",
+      "sha256": "6937f0e8dcaa76bb2b48b8a6ef7a29ab48f2cb130103ab5dd5267fc509c102dd",
+      "bytes": 40760,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-7.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "title": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2890a615-2ba1-4fe0-a976-63d2cb512737.webp?v=1726207992",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2890a615-2ba1-4fe0-a976-63d2cb512737.webp?v=1726207992",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:22Z",
+      "sha256": "bdffb2b438d3c9bdaee97ee3a3cd3e531b8dc16c9f0caca66ff9c816faf21573",
+      "bytes": 34326,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-8.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-9",
+      "title": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_edabb9e6-e9ae-4453-8a63-68d352c9c5f2.webp?v=1726207992",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_edabb9e6-e9ae-4453-8a63-68d352c9c5f2.webp?v=1726207992",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:22Z",
+      "sha256": "5831518838cbb94d4d3c72fc747955a7f70bae13202564a71c3e64b918d76ff7",
+      "bytes": 29530,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-9.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-10",
+      "title": "photo-10",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_fc65c7c3-8ed6-4b05-aeb4-82b7900e0065.webp?v=1726207992",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_fc65c7c3-8ed6-4b05-aeb4-82b7900e0065.webp?v=1726207992",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:22Z",
+      "sha256": "56efd4963281758b3c9d049bd2afe549d599efd3f1b22085081636d0a20cdc2c",
+      "bytes": 47663,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-10.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-11",
+      "title": "photo-11",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/15_be10755c-5530-4b09-9f61-520f5b9c626f.webp?v=1726207992",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/15_be10755c-5530-4b09-9f61-520f5b9c626f.webp?v=1726207992",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:22Z",
+      "sha256": "10f2618f11ecb94f45a07bb89fc99b0a2a954c6b78c67b574c206560f6734a07",
+      "bytes": 48384,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-11.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-12",
+      "title": "photo-12",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/16_95a1694a-d5cd-4642-9da9-164fef0ddca7.webp?v=1726207991",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/16_95a1694a-d5cd-4642-9da9-164fef0ddca7.webp?v=1726207991",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:26Z",
+      "sha256": "a321a6979150bc5f62a9973c9c5ccf12a7800695b8f62914d92113d2e2d24bb2",
+      "bytes": 62356,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-12.webp",
+      "kind": "product-photo",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U182-Lite_Unit_Roller485-Lite/Structures/Unit_Roller485-Lite.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U182-Lite_Unit_Roller485-Lite/Structures/Unit_Roller485-Lite.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:27Z",
+      "sha256": "fcbfaa9800feed24908a74c915d4f3b8669ae00430231f7aace27be10f587185",
+      "bytes": 873084,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "reference-14",
+      "title": "reference-14",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/sch_Unit-Roller485_V1.0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/sch_Unit-Roller485_V1.0.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:31Z",
+      "sha256": "b4ba7cd1b8dd4696d2853b5ea6d1ea376f8a824b5dcdbca3463abb0f9672a59a",
+      "bytes": 415059,
+      "mediaType": "application/pdf",
+      "archiveName": "reference-14.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "technical-image-21",
+      "title": "technical-image-21",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/sch_Unit-Roller485_V1.0_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/sch_Unit-Roller485_V1.0_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:30Z",
+      "sha256": "41bebec48ae362d7309b836adf0ce660991d74780b2363e1a4abc7f78e83125a",
+      "bytes": 1640123,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-21.png",
+      "kind": "schematic",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "technical-image-22",
+      "title": "technical-image-22",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/sch_Unit-Roller485_V1.0_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/sch_Unit-Roller485_V1.0_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:30Z",
+      "sha256": "41bebec48ae362d7309b836adf0ce660991d74780b2363e1a4abc7f78e83125a",
+      "bytes": 1640123,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-22.png",
+      "kind": "schematic",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-23",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:33Z",
+      "sha256": "443997d6d9d6a1d303edfb7892531c9c838962f692c3085604b63a9115d34873",
+      "bytes": 736022,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-23.jpg",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "technical-image-24",
+      "title": "technical-image-24",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:33Z",
+      "sha256": "b9410bc2bcbb79cf438222af9b2138fb11db22e055ac36b25be42585793095a9",
+      "bytes": 445188,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-24.jpg",
+      "kind": "dimensional-drawing",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "technical-image-25",
+      "title": "technical-image-25",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:33Z",
+      "sha256": "7c3cabf5f5de0fd772d98d51b86b09f51022ee27d2350fd31a6a1eb26cd794e7",
+      "bytes": 560587,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-25.jpg",
+      "kind": "dimensional-drawing",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "technical-image-26",
+      "title": "technical-image-26",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/modelsize_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/modelsize_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:35Z",
+      "sha256": "e3f8ee409fc06d487e4ae316b9270aeb7252c9c15a32a3a341f1d9552c5a22d6",
+      "bytes": 592740,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-26.png",
+      "kind": "dimensional-drawing",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "technical-image-27",
+      "title": "technical-image-27",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:38Z",
+      "sha256": "443997d6d9d6a1d303edfb7892531c9c838962f692c3085604b63a9115d34873",
+      "bytes": 736022,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-27.jpg",
+      "kind": "dimensional-drawing",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "technical-image-28",
+      "title": "technical-image-28",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE2.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:37Z",
+      "sha256": "b9410bc2bcbb79cf438222af9b2138fb11db22e055ac36b25be42585793095a9",
+      "bytes": 445188,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-28.jpg",
+      "kind": "dimensional-drawing",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "technical-image-29",
+      "title": "technical-image-29",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/%E5%B0%BA%E5%AF%B8%E5%9B%BE3.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:38Z",
+      "sha256": "7c3cabf5f5de0fd772d98d51b86b09f51022ee27d2350fd31a6a1eb26cd794e7",
+      "bytes": 560587,
+      "mediaType": "image/jpeg",
+      "archiveName": "technical-image-29.jpg",
+      "kind": "dimensional-drawing",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "technical-image-30",
+      "title": "technical-image-30",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/modelsize_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/modelsize_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:39Z",
+      "sha256": "e3f8ee409fc06d487e4ae316b9270aeb7252c9c15a32a3a341f1d9552c5a22d6",
+      "bytes": 592740,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-30.png",
+      "kind": "dimensional-drawing",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:02:42Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "component-datasheet-4",
+      "title": "Angle Sensor TLI5012BE1000",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/TLI5012BE1000.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/TLI5012BE1000.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:05:54Z",
+      "sha256": "93e1de23e1ee28520309f0f4ecb7db905291ca43956485b1dfaf2936a0a95983",
+      "bytes": 2149228,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-4.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "component-datasheet-5",
+      "title": "Motor Driver DRV8311HRRWR",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/DRV8311HRRWR.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/DRV8311HRRWR.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:05:59Z",
+      "sha256": "87546156972f3a55380cb8a3212f3ee02a2a054b0cb176f396a18cef6681c9df",
+      "bytes": 3034394,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet-5.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "firmware-head",
+      "title": "firmware-head",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-Roller485-Internal-FW/commits/main",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-Roller485-Internal-FW/commits/main",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:11:32Z",
+      "sha256": "4fed205940b99f740aaa9641c351f737ad433cdc072fb54fecf60db53960e67e",
+      "bytes": 5888,
+      "mediaType": "application/json",
+      "archiveName": "firmware-head.json",
+      "kind": "firmware-repository",
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    },
+    {
+      "id": "internal-firmware-readme",
+      "title": "Internal firmware source README at7216b24a264ee406c5c02942a7fe9b3cdaba732b",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Roller485-Internal-FW/7216b24a264ee406c5c02942a7fe9b3cdaba732b/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Roller485-Internal-FW/7216b24a264ee406c5c02942a7fe9b3cdaba732b/README.md",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T12:11:35Z",
+      "sha256": "16a17eda357e833370a14f5ecbeb5b7b28b34d3a32e8578c114ce98aaeac51eb",
+      "bytes": 4406,
+      "mediaType": "text/plain",
+      "archiveName": "internal-firmware-readme.md",
+      "kind": "internal-firmware-source",
+      "revision": {
+        "commit": "7216b24a264ee406c5c02942a7fe9b3cdaba732b",
+        "repository": "https://github.com/m5stack/M5Unit-Roller485-Internal-FW"
+      },
+      "notes": "Original research archive/receipt retainsURL/finalURL/UTC/SHA/bytes. RawHTML/contact/scripts, thirdparty manuals, sourceREADME, duplicate diagrams and unused photos are research-only, not public frozen-plan dependencies or binary firmware mirrors."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_4e837c0a-e3a1-489c-8fa5-afcd71e4791e.webp?v=1726207991",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-0.webp"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d96763f6-b54b-404c-938c-6bfe9b5f1354.webp?v=1726207992",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-1.webp"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_095514fe-83fc-44a5-a034-ab282227b8d9.webp?v=1726207992",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-2.webp"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_77fe2b21-7e7f-4193-ab82-a97600124005.webp?v=1726207991",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-3.webp"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4441eca4-2c37-4eb0-9fec-e04c06ed19fa.webp?v=1726207992",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-4.webp"
+    },
+    {
+      "id": "reference-5",
+      "sourceId": "photo-5",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_27bb42b6-86a0-4ddc-a480-85025b986100.webp?v=1726207992",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-5.webp"
+    },
+    {
+      "id": "reference-6",
+      "sourceId": "photo-6",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3fa7c215-ac16-4349-bbc4-616608b65393.webp?v=1726207991",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-6.webp"
+    },
+    {
+      "id": "reference-7",
+      "sourceId": "photo-7",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_c25aa3fb-431a-4880-af3f-34bd462ee778.webp?v=1726207991",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-7.webp"
+    },
+    {
+      "id": "reference-8",
+      "sourceId": "photo-8",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2890a615-2ba1-4fe0-a976-63d2cb512737.webp?v=1726207992",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-8.webp"
+    },
+    {
+      "id": "reference-9",
+      "sourceId": "photo-9",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_edabb9e6-e9ae-4453-8a63-68d352c9c5f2.webp?v=1726207992",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-9.webp"
+    },
+    {
+      "id": "reference-10",
+      "sourceId": "photo-10",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_fc65c7c3-8ed6-4b05-aeb4-82b7900e0065.webp?v=1726207992",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-10.webp"
+    },
+    {
+      "id": "reference-11",
+      "sourceId": "photo-11",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/15_be10755c-5530-4b09-9f61-520f5b9c626f.webp?v=1726207992",
+      "localUrl": "./assets/m5stack-unit-roller485-lite-u182lite/photo-11.webp"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "本SKU客体路由/输入输出",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only; no protocol, firmware or physicalacceptance."
+    },
+    {
+      "id": "layout-stackup-fit",
+      "label": "PCB电气布局/层叠/隐藏结构与实物插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Neco native3D geometry retained separately; no manufacturingelectricalPCB/stackup accepted. Otherboardenvelopes/hiddenheight remainestimated."
+    }
+  ],
+  "collectionNotes": [
+    "Source-backed visual/knowledge only; this exactSKU guest protocol/input/output andelectricalrouting unavailable. No downloadedfirmware binary, simulatedLED/motor/display/RF animation or network/ranging injection.",
+    "No browserGPU/WebGL, mini/iframe, realhardware or calibrated1:1camera acceptance. ActualThree meshes/UV/matrices exported to independentBlenderCPU; shader/transparentordering/fontdifferences remain.",
+    "Source-native geometry unscaled whereavailable. Explicitestimatedcomponentheights/photo relief/hiddenconnector depth/seating and physicalpin1/mating unverified; no connectedcableanchors or interactivecontrols.",
+    "Lite has no slipring output or topLEGO/Grove expansion. The two documented power choices are not a proved isolated source merger, RS485 repeater or passiveI2C hub.",
+    "CompleteLite unit with motorØ41 from exactdrawing vs40mm case/table, source-native40.0245case unchanged; optional kitmechanical pieces uninstalled.",
+    "NativeSTL contains exactLite shell/back/lightdiffuser plus displaced printduplicates; only assemblyset0/2/5 retained. Motor geometry constrained by sourceØ41/40mmheight, concentric profiles/grooves/bearing/head estimates; no hiddenwindings/magnets/kinematics.",
+    "No slipringoutput/topGrove/topLEGOpiece fromU182 substituted. Uninstalled kitbracket/flange/fasteners remain assemblyresources rather than independentconsumableSKUs; no port-carryingrotatinghead invented.",
+    "NativeAbutton is part of sourceback geometry, sourceblankOLED shown without screenshot.2WS2812 internalchain has no registeredemission or spatialcalibration; no fakeguestdisplay/buttoninput.",
+    "Researchoriginals/rawHTML/thirdpartycomponentPDF/sourceREADME/duplicatehugeimages andacquisitionreceipts remainlocal, publicfrozeninputsonlynecessaryCAD/selectedphotos/schematic/dimensions/license/structuredmanifest."
+  ]
+}

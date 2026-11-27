@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-relay-u023",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "shell-front",
+      "role": "shell",
+      "color": "#eeeeeb",
+      "byteOffset": 0,
+      "vertexCount": 4860,
+      "boundsMm": [
+        [
+          -12.0,
+          -24.0,
+          -0.800000011920929
+        ],
+        [
+          12.0,
+          24.0,
+          5.199999809265137
+        ]
+      ]
+    },
+    {
+      "sourceComponent": 3,
+      "name": "shell-back",
+      "role": "shell",
+      "color": "#eeeeeb",
+      "byteOffset": 116640,
+      "vertexCount": 5664,
+      "boundsMm": [
+        [
+          -12.0,
+          -24.0,
+          -2.799999952316284
+        ],
+        [
+          12.0,
+          24.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "name": "back-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.0,
+          -7.3999999999999995,
+          8.0,
+          20.8
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 252576,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -8.0,
+          -7.400000095367432,
+          -2.825000047683716
+        ],
+        [
+          8.0,
+          20.799999237060547,
+          -2.825000047683716
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5"
+      ],
+      "notes": "Separate thin paper face at measured body recess, with no shell or hole projection."
+    },
+    {
+      "name": "front-contact-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "front-contact-label.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -6.0,
+          17.9,
+          6.0,
+          20.9
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 256320,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -6.0,
+          17.899999618530273,
+          5.025000095367432
+        ],
+        [
+          6.0,
+          20.899999618530273,
+          5.025000095367432
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4",
+        "manufacturer-cad"
+      ],
+      "notes": "Independent source-photograph surface on the actual supporting face. Blue paper fits the native CAD recess; relay marking fits within existing derived package top. XY placement is photo-based, uncalibrated."
+    },
+    {
+      "name": "relay-top-print",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "relay-top-mark.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -7.0,
+          -2.9,
+          7.0,
+          6.1
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 260064,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -7.0,
+          -2.9000000953674316,
+          11.824999809265137
+        ],
+        [
+          7.0,
+          6.099999904632568,
+          11.824999809265137
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4",
+        "dimensions"
+      ],
+      "notes": "Independent source-photograph surface on the actual supporting face. Blue paper fits the native CAD recess; relay marking fits within existing derived package top. XY placement is photo-based, uncalibrated."
+    }
+  ],
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        160
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 1,
+    "note": "Native assembled components0 and3 translated +160mm X. No scaling. Top +Y; input -Y."
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Translated print-layout duplicate; native assembled pair 0/3 retained."
+    },
+    {
+      "index": 2,
+      "reason": "Translated print-layout duplicate; native assembled pair 0/3 retained."
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 48,
+    "depth": 14.6,
+    "unit": "mm",
+    "shellDepth": 8,
+    "officialTableDepth": 8
+  },
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      48,
+      14.6
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-shell",
+        "label": "Front shell",
+        "parts": [
+          "shell-front",
+          "front-contact-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Separate shell along model thickness axis for inspection. The retained assembly transform is exact; hidden disassembly path is not validated. Blue contact paper follows its source-CAD front shell; relay-top printing stays with the fixed relay package."
+      },
+      {
+        "id": "back-shell",
+        "label": "Back shell and label",
+        "parts": [
+          "shell-back",
+          "back-paper",
+          "screw-back"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Back shell, physical label and visible recessed fastener move as a viewing group. Hidden assembly order remains unverified."
+      }
+    ]
+  },
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          18,
+          29,
+          1
+        ],
+        "centerMm": [
+          0,
+          6,
+          2.3
+        ]
+      },
+      "color": "#859188",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1"
+      ],
+      "notes": "Hidden board outline/thickness/placement estimated from shell space; not PCB layout evidence."
+    },
+    {
+      "id": "relay-package",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          15.5,
+          10.5,
+          6.6
+        ],
+        "centerMm": [
+          0,
+          1.6,
+          8.5
+        ]
+      },
+      "color": "#f1a32a",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-4"
+      ],
+      "notes": "Official drawing 15.5mm width,10.5mm height and14.6mm complete depth constrain envelope. Hidden leads and package details unverified."
+    },
+    {
+      "id": "terminal-block",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          12.9,
+          7,
+          6
+        ],
+        "centerMm": [
+          0,
+          10.3,
+          8.2
+        ]
+      },
+      "color": "#ea8726",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-4"
+      ],
+      "notes": "Three-contact terminal envelope uses12.9mm drawing width; height/depth estimated from photo. No electrical load behavior."
+    },
+    {
+      "id": "terminal-screw-0",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.15,
+        "depthMm": 0.25,
+        "centerMm": [
+          -4.0,
+          10.3,
+          11.3
+        ]
+      },
+      "color": "#b2b6ae",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4"
+      ],
+      "notes": "Three visible terminal screw heads; hidden screw lengths unspecified."
+    },
+    {
+      "id": "terminal-slot-0",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          1.7,
+          0.25,
+          0.02
+        ],
+        "centerMm": [
+          -4.0,
+          10.3,
+          11.44
+        ]
+      },
+      "color": "#252824",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4"
+      ],
+      "notes": "Photo/dimension constrained approximation; hidden dimensions unverified."
+    },
+    {
+      "id": "terminal-screw-1",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.15,
+        "depthMm": 0.25,
+        "centerMm": [
+          0,
+          10.3,
+          11.3
+        ]
+      },
+      "color": "#b2b6ae",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4"
+      ],
+      "notes": "Three visible terminal screw heads; hidden screw lengths unspecified."
+    },
+    {
+      "id": "terminal-slot-1",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          1.7,
+          0.25,
+          0.02
+        ],
+        "centerMm": [
+          0,
+          10.3,
+          11.44
+        ]
+      },
+      "color": "#252824",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4"
+      ],
+      "notes": "Photo/dimension constrained approximation; hidden dimensions unverified."
+    },
+    {
+      "id": "terminal-screw-2",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.15,
+        "depthMm": 0.25,
+        "centerMm": [
+          4.0,
+          10.3,
+          11.3
+        ]
+      },
+      "color": "#b2b6ae",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4"
+      ],
+      "notes": "Three visible terminal screw heads; hidden screw lengths unspecified."
+    },
+    {
+      "id": "terminal-slot-2",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          1.7,
+          0.25,
+          0.02
+        ],
+        "centerMm": [
+          4.0,
+          10.3,
+          11.44
+        ]
+      },
+      "color": "#252824",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4"
+      ],
+      "notes": "Photo/dimension constrained approximation; hidden dimensions unverified."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#171a18",
+      "geometry": {
+        "centerMm": [
+          0,
+          -24,
+          2.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "screw-back",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.5,
+        "depthMm": 0.35,
+        "centerMm": [
+          0,
+          -12,
+          -2.62
+        ]
+      },
+      "color": "#b2b6ad",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "dimensions"
+      ],
+      "notes": "One visible back fastener; hidden length/thread unspecified."
+    }
+  ],
+  "derivedSurfaces": [
+    {
+      "name": "back-paper",
+      "sizeMm": [
+        16.0,
+        28.2
+      ],
+      "radiusMm": 0.15,
+      "positionMm": [
+        0,
+        6.7,
+        -2.825
+      ],
+      "side": "back",
+      "role": "label",
+      "sourceIds": [
+        "photo-5"
+      ],
+      "color": "#ffffff",
+      "notes": "Separate thin paper face at measured body recess, with no shell or hole projection.",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.0,
+          -7.3999999999999995,
+          8.0,
+          20.8
+        ],
+        "mode": "decal"
+      }
+    },
+    {
+      "name": "front-contact-paper",
+      "sizeMm": [
+        12,
+        3
+      ],
+      "radiusMm": 0.02,
+      "positionMm": [
+        0,
+        19.4,
+        5.025
+      ],
+      "side": "front",
+      "role": "label",
+      "sourceIds": [
+        "photo-4",
+        "manufacturer-cad"
+      ],
+      "color": "#ffffff",
+      "notes": "Independent source-photograph surface on the actual supporting face. Blue paper fits the native CAD recess; relay marking fits within existing derived package top. XY placement is photo-based, uncalibrated.",
+      "texture": {
+        "file": "front-contact-label.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -6.0,
+          17.9,
+          6.0,
+          20.9
+        ],
+        "mode": "decal"
+      }
+    },
+    {
+      "name": "relay-top-print",
+      "sizeMm": [
+        14,
+        9
+      ],
+      "radiusMm": 0.02,
+      "positionMm": [
+        0,
+        1.6,
+        11.825
+      ],
+      "side": "front",
+      "role": "label",
+      "sourceIds": [
+        "photo-4",
+        "dimensions"
+      ],
+      "color": "#ffffff",
+      "notes": "Independent source-photograph surface on the actual supporting face. Blue paper fits the native CAD recess; relay marking fits within existing derived package top. XY placement is photo-based, uncalibrated.",
+      "texture": {
+        "file": "relay-top-mark.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -7.0,
+          -2.9,
+          7.0,
+          6.1
+        ],
+        "mode": "decal"
+      }
+    }
+  ],
+  "referencePhotos": [
+    {
+      "sourceId": "photo-4",
+      "view": "front",
+      "file": "reference-photo-4.jpg",
+      "sourceSha256": "f3344ebe4eb1fdbdb82ec73520b21aa572ebdd872fcc50ba836ddaca590c7c6d"
+    },
+    {
+      "sourceId": "photo-5",
+      "view": "back",
+      "file": "reference-photo-5.jpg",
+      "sourceSha256": "9f127025fc9d7cc07bae4496d431716c4f99b9c00136bc09175260d2265e6782"
+    },
+    {
+      "sourceId": "photo-3",
+      "view": "oblique",
+      "file": "reference-photo-3.jpg",
+      "sourceSha256": "1011267a2885cbdd193d8917de1609500c052f49e7916b60b18de4f73a638b3f"
+    }
+  ],
+  "textures": [
+    {
+      "sourceId": "photo-5",
+      "file": "label.webp",
+      "cropXYXY": [
+        299,
+        144,
+        492,
+        484
+      ],
+      "notes": "Only the physical printed-paper face; shell, holes and screw excluded. Placement is a photo measurement, not a mechanical fit claim.",
+      "sourceSha256": "9f127025fc9d7cc07bae4496d431716c4f99b9c00136bc09175260d2265e6782",
+      "outputPixels": [
+        193,
+        340
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    },
+    {
+      "sourceId": "photo-4",
+      "file": "front-contact-label.webp",
+      "cropXYXY": [
+        155,
+        194,
+        273,
+        223
+      ],
+      "alphaMask": {
+        "includePolygons": [
+          [
+            [
+              155,
+              194
+            ],
+            [
+              273,
+              194
+            ],
+            [
+              273,
+              223
+            ],
+            [
+              155,
+              223
+            ]
+          ]
+        ]
+      },
+      "notes": "Full physical blue COM/NO/NC rectangular paper only. Original pixels, source shadow/plastic excluded; straight-on crop, no generated characters.",
+      "sourceSha256": "f3344ebe4eb1fdbdb82ec73520b21aa572ebdd872fcc50ba836ddaca590c7c6d",
+      "outputPixels": [
+        118,
+        29
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    },
+    {
+      "sourceId": "photo-4",
+      "file": "relay-top-mark.webp",
+      "cropXYXY": [
+        147,
+        359,
+        284,
+        447
+      ],
+      "alphaMask": {
+        "includePolygons": [
+          [
+            [
+              147,
+              359
+            ],
+            [
+              284,
+              359
+            ],
+            [
+              284,
+              447
+            ],
+            [
+              147,
+              447
+            ]
+          ]
+        ],
+        "excludeRects": [
+          [
+            147,
+            396,
+            156,
+            420
+          ]
+        ]
+      },
+      "notes": "Only the inset planar molded relay top and its real printed mark; excludes package edges, shadows and terminal. Mold-edge/shadow strip at source x147..156,y396..420 is transparent rather than painted onto the cap. It is surface printing, not an extra white paper sticker. Low-resolution original pixels retained without invented text.",
+      "sourceSha256": "f3344ebe4eb1fdbdb82ec73520b21aa572ebdd872fcc50ba836ddaca590c7c6d",
+      "outputPixels": [
+        137,
+        88
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        -100,
+        -90,
+        170
+      ],
+      "span": 62,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -120,
+        65
+      ],
+      "span": 48,
+      "target": [
+        0,
+        -12,
+        2
+      ]
+    }
+  },
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U023_Unit_Relay/Structures/Unit_Relay.stl",
+    "sourceSha256": "eed8682858423d06d6b625e22cf1991401f03ddd4d46ad5904a5f411a436b929",
+    "tessellation": {
+      "step": "OpenCascade 7.8.1.1; absolute deflection0.05mm, angle0.2rad, native solids plus orphan shells/faces; units converted by STEP reader to millimetres",
+      "stl": "Original triangles"
+    },
+    "sourceLicense": "MIT; Copyright (c) 2021 M5Stack; see LICENSE-M5Stack.txt",
+    "photoRights": "Official product photographs copyright M5Stack / named manufacturer. No separate open photo license verified; retained for product reference, not relicensed under project MIT.",
+    "sources": [
+      {
+        "id": "dimensions-pdf",
+        "title": "Relay Datasheet",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/4relay/Datasheet-Realy-HK4100F-DC5V-SHG(1).pdf",
+        "archiveName": "dimensions-pdf.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/4relay/Datasheet-Realy-HK4100F-DC5V-SHG(1).pdf",
+        "fetchedAt": "2026-11-26T06:06:26Z",
+        "mediaType": "application/pdf",
+        "bytes": 449035,
+        "sha256": "437eae58d7f14110bf384f834ec279c17cb714739f6d0698118d31b3f4f00370",
+        "kind": "dimension-drawing"
+      },
+      {
+        "id": "official-shop",
+        "url": "https://shop.m5stack.com/products/mini-3a-relay-unit",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/mini-3a-relay-unit",
+        "fetchedAt": "2026-11-26T06:04:43Z",
+        "mediaType": "text/html",
+        "bytes": 702663,
+        "sha256": "56d9dad2e0e72d35967f688a45bb4a5ade5308ee646b9e96f749a8befe2f95de",
+        "title": "M5Stack U023 official-shop",
+        "kind": "product-page"
+      },
+      {
+        "id": "dimensions",
+        "title": "dimensions",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/relay/model%20size.png",
+        "archiveName": "dimensions.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/relay/model%20size.png",
+        "fetchedAt": "2026-11-26T06:06:27Z",
+        "mediaType": "image/png",
+        "bytes": 56305,
+        "sha256": "6cd191a82515b185efbc6ffe4588db860936b853f37f4bb5ac5280af2bc2fcc4",
+        "kind": "dimension-drawing"
+      },
+      {
+        "id": "photo-6",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_11865c3a-2f78-4c7a-978f-be30bfb29eb6.webp?v=1676450862",
+        "archiveName": "photo-6.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_11865c3a-2f78-4c7a-978f-be30bfb29eb6.webp?v=1676450862",
+        "fetchedAt": "2026-11-26T06:04:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 40488,
+        "sha256": "95bc2b9f2b4efbbc0141afd9e36ed18e4e781d6a805e37e8442866bc1e80004a",
+        "title": "M5Stack U023 photo-6",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-5",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7e02a697-9f90-41d3-823f-08ba8656f012.jpg?v=1676450861",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7e02a697-9f90-41d3-823f-08ba8656f012.jpg?v=1676450861",
+        "fetchedAt": "2026-11-26T06:04:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 24122,
+        "sha256": "9f127025fc9d7cc07bae4496d431716c4f99b9c00136bc09175260d2265e6782",
+        "title": "M5Stack U023 photo-5",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-2",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_3bd7034d-28ec-43c2-a028-9cb6182b8c6c.jpg?v=1676450861",
+        "archiveName": "photo-2.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_3bd7034d-28ec-43c2-a028-9cb6182b8c6c.jpg?v=1676450861",
+        "fetchedAt": "2026-11-26T06:04:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 75605,
+        "sha256": "3424842fa59f81a8755279ec1d2364e4094e001a37ad4ad54f7f03d64e942636",
+        "title": "M5Stack U023 photo-2",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-4",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_6312a581-7632-4d97-8c2b-d2885e068bfb.jpg?v=1676450862",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_6312a581-7632-4d97-8c2b-d2885e068bfb.jpg?v=1676450862",
+        "fetchedAt": "2026-11-26T06:04:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 36753,
+        "sha256": "f3344ebe4eb1fdbdb82ec73520b21aa572ebdd872fcc50ba836ddaca590c7c6d",
+        "title": "M5Stack U023 photo-4",
+        "kind": "product-photo"
+      },
+      {
+        "id": "photo-1",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_27471ce3-288b-4f1e-bcce-8cde1f9be1b1.jpg?v=1676450863",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_27471ce3-288b-4f1e-bcce-8cde1f9be1b1.jpg?v=1676450863",
+        "fetchedAt": "2026-11-26T06:04:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 42104,
+        "sha256": "dc2bbaa34f4dd7bcdb12762e7705d7b0e96d2965ec9c22942dbaff3ae351550c",
+        "title": "M5Stack U023 photo-1",
+        "kind": "product-photo"
+      },
+      {
+        "id": "schematic",
+        "title": "Unit Relay Schematics PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/577/UNIT-RELAY.pdf",
+        "archiveName": "schematic.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/577/UNIT-RELAY.pdf",
+        "fetchedAt": "2026-11-26T06:06:21Z",
+        "mediaType": "application/pdf",
+        "bytes": 60064,
+        "sha256": "bf05690fbb30fc8395cc9c20c7815257ffee425b2af56eb2787805d8c59a9971",
+        "kind": "schematic"
+      },
+      {
+        "id": "cad-license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T06:04:51Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "title": "M5Stack U023 cad-license",
+        "kind": "license"
+      },
+      {
+        "id": "schematic-image",
+        "title": "Preview",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/577/UNIT-RELAY_sch_01.png",
+        "archiveName": "schematic-image.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/577/UNIT-RELAY_sch_01.png",
+        "fetchedAt": "2026-11-26T06:06:25Z",
+        "mediaType": "image/jpg",
+        "bytes": 210977,
+        "sha256": "53a2b49503f4eac2799428e18114bfe7622bd6afed71af9d6288fe4ce8d85e43",
+        "kind": "schematic"
+      },
+      {
+        "id": "photo-3",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_12cfe61f-8f3f-4317-b73e-9e327cfc5c0f.jpg?v=1676450861",
+        "archiveName": "photo-3.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_12cfe61f-8f3f-4317-b73e-9e327cfc5c0f.jpg?v=1676450861",
+        "fetchedAt": "2026-11-26T06:04:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 27163,
+        "sha256": "1011267a2885cbdd193d8917de1609500c052f49e7916b60b18de4f73a638b3f",
+        "title": "M5Stack U023 photo-3",
+        "kind": "product-photo"
+      },
+      {
+        "id": "official-docs",
+        "url": "https://docs.m5stack.com/en/products/sku/U023",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Relay",
+        "fetchedAt": "2026-11-26T06:04:48Z",
+        "mediaType": "text/html",
+        "bytes": 136493,
+        "sha256": "9f0d2177c4b7d2a901c149d5af18bc53bef275ab0de6bb741d77665d8c26332c",
+        "title": "M5Stack U023 official-docs",
+        "kind": "product-page"
+      },
+      {
+        "id": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U023_Unit_Relay/Structures/Unit_Relay.stl",
+        "archiveName": "source.stl",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U023_Unit_Relay/Structures/Unit_Relay.stl",
+        "fetchedAt": "2026-11-26T06:04:51Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 350884,
+        "sha256": "eed8682858423d06d6b625e22cf1991401f03ddd4d46ad5904a5f411a436b929",
+        "title": "M5Stack U023 manufacturer-cad",
+        "kind": "manufacturer-cad",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "StopWatch Port A 黄线 G10 的真实推挽驱动与 Grove 5V 决定理想 COM–NO/NC 接点；支持直接连接或单层 U006，外部负载、电弧、线圈电流和机械延时未建模，未实机验证。",
+    "厂家 STL 只覆盖壳体/结构件，剔除重复打印排版；没有取得板级 CAD，pcb-main 为 UNKNOWN 占位。",
+    "连接器、紧固件及补建器件的隐藏尺寸为照片/图纸约束近似；接口逐针三维方向未完成独立核验，因此不生成已连接线缆。",
+    "同视角数值照片叠图、透明材质/插接和公开工作台交互仍待浏览器验收；不宣称1:1制造精度。",
+    "官方规格表厚8mm与尺寸图完整装配14.6mm不一致；模型保留8mm外壳并按图纸补14.6mm总厚，不能据表格缩放。"
+  ],
+  "artifacts": {
+    "front-contact-label.webp": "987fe794edb66c5fcf2b1d00d335c8ba07f907f0b2abec7cd3ed9c296b44eb21",
+    "label.webp": "1a2674e05328d8badbe721f6a9232f9555bb35c57db64a27770e86a0655f191a",
+    "geometry.bin": "8663c3580aa8286ea2bf44d6cb379a457a61116993c4891bc338ebdaca344bd6",
+    "reference-photo-3.jpg": "1011267a2885cbdd193d8917de1609500c052f49e7916b60b18de4f73a638b3f",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "reference-photo-5.jpg": "9f127025fc9d7cc07bae4496d431716c4f99b9c00136bc09175260d2265e6782",
+    "source.stl": "eed8682858423d06d6b625e22cf1991401f03ddd4d46ad5904a5f411a436b929",
+    "reference-photo-4.jpg": "f3344ebe4eb1fdbdb82ec73520b21aa572ebdd872fcc50ba836ddaca590c7c6d",
+    "relay-top-mark.webp": "5cc4b32d144cea16f07c8aca22e059684cee5dc325cfb928af232199b7fa7d7d",
+    "dimensions-reference.png": "6cd191a82515b185efbc6ffe4588db860936b853f37f4bb5ac5280af2bc2fcc4",
+    "schematic-reference.pdf": "bf05690fbb30fc8395cc9c20c7815257ffee425b2af56eb2787805d8c59a9971"
+  },
+  "supportingAssets": [
+    {
+      "sourceId": "dimensions",
+      "file": "dimensions-reference.png",
+      "sha256": "6cd191a82515b185efbc6ffe4588db860936b853f37f4bb5ac5280af2bc2fcc4"
+    },
+    {
+      "sourceId": "schematic",
+      "file": "schematic-reference.pdf",
+      "sha256": "bf05690fbb30fc8395cc9c20c7815257ffee425b2af56eb2787805d8c59a9971"
+    }
+  ]
+}

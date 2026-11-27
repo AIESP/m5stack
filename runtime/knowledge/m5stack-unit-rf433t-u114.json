@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-rf433t-u114",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-rf433t-u114",
+  "title": "M5Stack RF433T Unit · U114",
+  "summary": "SYN115 功能模块；保留精确外壳、真实印刷与接口/供电边界。未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T09:45:47Z",
+  "hardwareRevision": "U114; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U114",
+    "controller": "SYN115"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与器件",
+      "value": {
+        "sku": "U114",
+        "chip": "SYN115"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-interface",
+      "label": "模块对外接口（单终端）",
+      "value": {
+        "protocol": "GPIO",
+        "addresses": [],
+        "pins": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "RF_TX",
+          "white": "NC"
+        },
+        "supplyV": 5,
+        "passThrough": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "published-electrical-boundary",
+      "label": "图纸电源与信号（非实测）",
+      "value": {
+        "rail": "Official module schematic labels SYN115 VDD as+5V",
+        "input": "SYN115 ASK through R1=22ohm; no separate level shifter/regulator shown",
+        "unused": "White NC",
+        "linkedIcDatasheet": {
+          "document": "SYN113/SYN115 v1.0",
+          "operatingSupplyRangeV": [
+            1.8,
+            3.6
+          ],
+          "absoluteMaximumSupplyV": 5,
+          "askVihMinimumRatioToVdd": 0.8,
+          "askVilMaximumRatioToVdd": 0.2
+        },
+        "sourceConflict": "Module+5V supply wiring conflicts with linked IC normal operating1.8–3.6V; actual chip/subrevision/module implementation not certified.",
+        "note": "Published module schematic uses+5V while linked SYN115v1.0 datasheet specifies operating1.8–3.6V and absolute maximum5V. Preserve this unresolved source/revision conflict; do not treat absolute maximum as a rated operating supply or extrapolate ASK threshold/3.3V compatibility outside the documented IC operating range. GPIO pulse input, not I2C/Qwiic."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "technical-image-12",
+        "component-datasheet"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "Transmitter IC",
+          "SYN115"
+        ],
+        [
+          "Operating Current",
+          "12mA"
+        ],
+        [
+          "Stable Range",
+          "10M"
+        ],
+        [
+          "Output Power",
+          "10dBm"
+        ],
+        [
+          "Antenna Type",
+          "PCB antenna"
+        ],
+        [
+          "Product Size",
+          "48.0 x 24.0 x 8.0mm"
+        ],
+        [
+          "Product Weight",
+          "6.6g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 9.0mm"
+        ],
+        [
+          "Gross Weight",
+          "11.8g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit RF433T",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.B",
+          "GND",
+          "5V",
+          "RF_TX",
+          "NC"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-software-investigation",
+      "label": "固件与示例调查",
+      "value": {
+        "role": "Host-side library/examples or host test EasyLoader; accessory is not a standalone ESP32 MCU product",
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Stack/blob/master/examples/Unit/RF433/RF433.ino",
+            "title": "Unit RF433R T/R Example"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/rf433t.html",
+            "title": "Unit RF433T UiFlow2 Docs"
+          }
+        ],
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmware": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U114",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RF433T",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:38Z",
+      "sha256": "3916fcb0411c55337b9b90c12d43b6664f9280b4265bc863e2603cd270f5a1bb",
+      "bytes": 133629,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Research-local original; exact source URL/UTC/hash/byte receipt retained. Raw HTML/contact/social scripts, third-party datasheets, unneeded package/demo photos and source code are not mirrored or frozen-plan dependencies."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/rf-unit-433mhz-transmitter-syn115",
+      "resolvedUrl": "https://shop.m5stack.com/products/rf-unit-433mhz-transmitter-syn115",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:42Z",
+      "sha256": "faa68d725ae3a7350819947ed38b1e2979429c9f0048cdb1c5f8e89703b58f0c",
+      "bytes": 692770,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Research-local original; exact source URL/UTC/hash/byte receipt retained. Raw HTML/contact/social scripts, third-party datasheets, unneeded package/demo photos and source code are not mirrored or frozen-plan dependencies."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_5af1a0f2-19a1-47ac-89e6-e1abe73ddd59.jpg?v=1621212193",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_5af1a0f2-19a1-47ac-89e6-e1abe73ddd59.jpg?v=1621212193",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:45Z",
+      "sha256": "fc318afaf4ea537e9903ffe6cc61348d99dfbb88d1047fbf7dcead82481895ec",
+      "bytes": 28940,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a02f154a-b1cd-49a6-a72f-4df0d0c9ab51.jpg?v=1621212193",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a02f154a-b1cd-49a6-a72f-4df0d0c9ab51.jpg?v=1621212193",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:45Z",
+      "sha256": "f26e277c121b39298e3120fd51de2cc3ade16d1f1a5f2d70f9a8acbb91ac83d6",
+      "bytes": 71121,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_215e4c2e-c8ec-428c-bd50-e801e14af564.jpg?v=1621212194",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_215e4c2e-c8ec-428c-bd50-e801e14af564.jpg?v=1621212194",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:45Z",
+      "sha256": "fe363e8383ccd746b5aa7ca7ec3b8c1c7f9f543e150c24cfbad9548962c6188d",
+      "bytes": 18012,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_85aee9e9-ea84-4a45-9f47-a114100bed2a.jpg?v=1621212194",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_85aee9e9-ea84-4a45-9f47-a114100bed2a.jpg?v=1621212194",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:45Z",
+      "sha256": "33a948333141dee7aaeab37dab292068a7b90332f3e8460954b4bb804ac4b8a2",
+      "bytes": 21987,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_53509640-8d2b-4fae-81b7-a99187a8ef5b.jpg?v=1621212194",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_53509640-8d2b-4fae-81b7-a99187a8ef5b.jpg?v=1621212194",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:49Z",
+      "sha256": "addbcb45a9193fe5106d83386e32ef492c4367edce017607a146757fd3f48285",
+      "bytes": 20262,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/2_bf20122a-2221-4e6c-a5b8-9c70e78d914d.webp?v=1672208353",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/2_bf20122a-2221-4e6c-a5b8-9c70e78d914d.webp?v=1672208353",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:49Z",
+      "sha256": "e2f1428dff7f57702aec8dd2f28c280d7195aca24995efcbe1b27720983ae725",
+      "bytes": 35384,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Research-local original; exact source URL/UTC/hash/byte receipt retained. Raw HTML/contact/social scripts, third-party datasheets, unneeded package/demo photos and source code are not mirrored or frozen-plan dependencies."
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U114_Unit_RF433T/Structures/Unit_RF433T.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U114_Unit_RF433T/Structures/Unit_RF433T.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:50Z",
+      "sha256": "6ef92787614d8197559fa9f711a61b7c1f49df16db5d872e591d07e845297fc7",
+      "bytes": 379684,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "technical-image-12",
+      "title": "technical-image-12",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rf433_t/rf433_t_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rf433_t/rf433_t_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:50Z",
+      "sha256": "ca06d8335badeb3b72d95eb8533e0a1a9e22d10b3d47a8a6ff969dfdb754940a",
+      "bytes": 72566,
+      "mediaType": "image/webp",
+      "archiveName": "technical-image-12.webp",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-13",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/835/U113_Model_Size.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/835/U113_Model_Size.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:53Z",
+      "sha256": "fdbc801b874ed401d6ce2f3b5d377a6b15dea13c99a685ec0bc787bb91136797",
+      "bytes": 448154,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-13.jpg",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:22:54Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "component-datasheet",
+      "title": "SYN115",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/rf433/C105184_SYN115_2019-08-28.PDF",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/rf433/C105184_SYN115_2019-08-28.PDF",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:29:59Z",
+      "sha256": "b21782d3f801381eecf981ca448857578be5b267d6436174f270e5d45735e1aa",
+      "bytes": 1556082,
+      "mediaType": "application/pdf",
+      "archiveName": "component-datasheet.pdf",
+      "kind": "component-datasheet",
+      "notes": "Research-local original; exact source URL/UTC/hash/byte receipt retained. Raw HTML/contact/social scripts, third-party datasheets, unneeded package/demo photos and source code are not mirrored or frozen-plan dependencies."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_5af1a0f2-19a1-47ac-89e6-e1abe73ddd59.jpg?v=1621212193",
+      "localUrl": "./assets/m5stack-unit-rf433t-u114/photo-0.jpg"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a02f154a-b1cd-49a6-a72f-4df0d0c9ab51.jpg?v=1621212193",
+      "localUrl": "./assets/m5stack-unit-rf433t-u114/photo-1.jpg"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_215e4c2e-c8ec-428c-bd50-e801e14af564.jpg?v=1621212194",
+      "localUrl": "./assets/m5stack-unit-rf433t-u114/photo-2.jpg"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_85aee9e9-ea84-4a45-9f47-a114100bed2a.jpg?v=1621212194",
+      "localUrl": "./assets/m5stack-unit-rf433t-u114/photo-3.jpg"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_53509640-8d2b-4fae-81b7-a99187a8ef5b.jpg?v=1621212194",
+      "localUrl": "./assets/m5stack-unit-rf433t-u114/photo-4.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "客体运行与连接路由",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only; no transport, firmware execution or physical signal acceptance."
+    },
+    {
+      "id": "pcb-layout",
+      "label": "隐藏PCB与逐口配合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Exact official product folder has caseSTL only. Hidden circuit layout, pin1/mating and optical fit remain unverified."
+    }
+  ],
+  "collectionNotes": [
+    "Source-backed visual/knowledge only. No guest GPIO/RMT, ASK/IR/RF/NFC/soil-response, ADC, power routing or sensor behavior implemented.",
+    "Browser GPU/mini/iframe, calibrated1:1 optical fit, real hardware operation and hidden mating/stackup unverified.",
+    "Grove connector shape does not imply I2C/Qwiic interoperability. Supply, signal direction/voltage, host ADC/GPIO tolerance and driver must be checked per exactSKU. Single endpoint; no pass-through or Hub function.",
+    "Native source geometry is unscaled. Socket hidden moulding/registration, optical/metal/plastic finish and internal board envelopes are estimates; no unverified connected anchors or controls.",
+    "Published module schematic uses+5V while linked SYN115v1.0 datasheet specifies operating1.8–3.6V and absolute maximum5V. Preserve this unresolved source/revision conflict; do not treat absolute maximum as a rated operating supply or extrapolate ASK threshold/3.3V compatibility outside the documented IC operating range. GPIO pulse input, not I2C/Qwiic.",
+    "Continuous source front print crosses a native central cap opening using an explicitly estimated0.10mm film. No invented solid plastic backing; adhesive/thickness/span mechanics unverified.",
+    "Raw HTML/third-party datasheets/source code remain research-local with exact source receipts; public assets contain only needed CAD/official images/drawings/license and structured acquisition metadata. No firmware binary downloaded."
+  ]
+}

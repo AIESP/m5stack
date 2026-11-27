@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1",
+  "productId": "m5stack-unit-encoder-u135",
+  "modelSha256": "05e5accbf36e0e31a857d7dd15edfd229aebf47fb3c90bbe32aceb508b24de51",
+  "geometrySha256": "c69bb2551cc9d25e55932dbf7c6c64752620bde97df38c3ddc7dec972efec9ee",
+  "status": "partial",
+  "checks": [
+    {
+      "name": "shell-back native fidelity",
+      "errorMm": 4.76837158203125e-07,
+      "toleranceMm": 0.005,
+      "pass": true
+    },
+    {
+      "name": "shell-front native fidelity",
+      "errorMm": 4.76837158203125e-07,
+      "toleranceMm": 0.005,
+      "pass": true
+    },
+    {
+      "name": "U135 source-observed paper bridges native inspection aperture",
+      "basis": "photo-1 and target drawing",
+      "planeZMm": 0.185,
+      "physicalPaperThickness": "unknown; planar appearance only",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Visual-only source reconstruction. No guest I2C/UART/GPIO/LED/encoder/RF/motor behavior, input mapping or firmware/hardware validation.",
+    "Each exactSKU source retained; source/native units checked independently, native parts rigid only, no scaling. CAD/source-photo approximation is not calibrated1:1 or physical-fit acceptance.",
+    "PCB geometry/stackup/hidden population remain UNKNOWN unless bounded by exact target visible photo; no schematic-derived layout invented.",
+    "Local3D contact1/keying/insertion fit unverified; connected anchors disabled. Source rails/pin names do not establish universal Grove/Qwiic mating.",
+    "Independent labels/PCB/connector/knob/optics/metal remain separate under shell-only appearance. Official photos/derivatives lack a verified separate open license; not relicensed MIT.",
+    "Bundled cable omitted as consumable; necessary connector and visible fastener retained.",
+    "HT7533 supplies3V3;R6/R7 are10k pullups to3V3. MCU readsPA6/A,PA7/B,PA5/button and drives two5V SK6812 fromPA0. These internal signals are not direct host GPIO, and no controller/encoder/LED behavior is installed.",
+    "Target rear photograph shows continuous paper over the native printable inspection aperture. Independent planar source paper atz0.185mm retains that observed bridge; no plastic landing is added and paper thickness/attachment remain unknown."
+  ]
+}

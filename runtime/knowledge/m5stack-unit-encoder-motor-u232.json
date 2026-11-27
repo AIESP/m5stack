@@ -1,0 +1,1893 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-encoder-motor-u232",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-encoder-motor-u232",
+  "title": "EncoderMotor Driver / STM32G031",
+  "summary": "EncoderMotor Driver / STM32G031：有来源静态3D与接口/拓扑知识，客体行为尚未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T15:27:13Z",
+  "hardwareRevision": "U232; actual purchased revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U232"
+  },
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32G031G8U6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Communication Interface",
+      "value": "I2C @ 0x2F, software-configurable (0x08 ~ 0x77)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Motor Driver",
+      "value": "Single-channel DRV8837DSGR H-bridge motor driver",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Motor Load",
+      "value": "Maximum load: DC 5V@1.2A (external input supply DC 6 ~ 12V)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Motor Operating Modes",
+      "value": "PWM speed control, forward/reverse, soft start / soft stop, speed loop, position loop, sleep",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Encoder",
+      "value": "Single-channel AB encoder input, supports 3 ~ 15 PPR",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Encoder Motor Interface",
+      "value": "PH2.0-6P, compatible with 6-wire encoder geared motors / TT geared motors (M+ / M- / GND / 5V / EN_B / EN_A)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Power Supply",
+      "value": "PH2.0-2P external DC power input: DC 6 ~ 12V ; HY2.0-4P Grove power input: DC 5V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Current Detection",
+      "value": "INA199A",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "RGB LED",
+      "value": "1x WS2812C-2020",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Product Size",
+      "value": "32.1 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-11",
+      "label": "Product Weight",
+      "value": "4.8g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-12",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 11.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-13",
+      "label": "Gross Weight",
+      "value": "13.4g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "original-table-1",
+      "label": "HY2.0-4P",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "original-source-table",
+      "notes": "Original table retained, including conflicts/host naming/version date precision; not automatically a simulator map or dated release."
+    },
+    {
+      "id": "original-table-2",
+      "label": "Product Comparison",
+      "value": [
+        [
+          "Product Compare",
+          "Unit EncoderMotor Driver",
+          "Unit 4EncoderMotor Driver"
+        ],
+        [
+          "Communication Interface",
+          "I2C",
+          "I2C"
+        ],
+        [
+          "Channel Count",
+          "1-channel encoder motor",
+          "4-channel encoder motor"
+        ],
+        [
+          "Motor Driver",
+          "DRV8837DSGR",
+          "4x DRV8837DSGR"
+        ],
+        [
+          "Main Controller",
+          "STM32G031G8U6",
+          "STM32F030C8T6"
+        ],
+        [
+          "Encoder Motor Interface",
+          "1x PH2.0-6P",
+          "4x PH2.0-6P"
+        ],
+        [
+          "Power Input",
+          "DC 6 ~ 12V (1x PH2.0-2P)",
+          "DC 6 ~ 12V (2x PH2.0-2P)"
+        ],
+        [
+          "Load Capacity",
+          "DC 5V@1.2A",
+          "Single-channel DC 5V@1.2A"
+        ],
+        [
+          "Current Detection",
+          "INA199",
+          "INA199"
+        ],
+        [
+          "Grove Interface",
+          "1x HY2.0-4P",
+          "2x HY2.0-4P"
+        ],
+        [
+          "Product Positioning",
+          "Single-motor control",
+          "Multi-motor control"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "original-source-table",
+      "notes": "Original table retained, including conflicts/host naming/version date precision; not automatically a simulator map or dated release."
+    },
+    {
+      "id": "includes",
+      "label": "精确官方包装清单",
+      "value": [
+        "1 x Unit EncoderMotor Driver",
+        "1 x HY2.0-4P Grove cable (20cm)",
+        "1 x PH2.0-2P cable (100mm)",
+        "1 x PH2.0-6P cable (100mm)"
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "controller",
+      "label": "精确芯片/功能",
+      "value": "STM32G031G8U6 + DRV8837",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "interface",
+      "label": "实际逻辑接口",
+      "value": {
+        "type": "HY2.0-4P",
+        "protocol": "i2c",
+        "nominalPowerV": 5,
+        "default7BitAddress": "0x2F",
+        "roles": {
+          "black": "GND",
+          "red": "BUS5 bidirectional power boundary",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Logical source signals are not3D local pin1/mirror, mechanical fit or connected cables. All current connection anchors disabled."
+    },
+    {
+      "id": "power",
+      "label": "供电与信号电平",
+      "value": "Grove BUS5→ME6206A33 LDO3.3V，SDA/SCL各4.7k上拉到3.3V。HV PH2输入6–12V→SY8303AIC→VM5，经AON2801/DSS34选择连接BUS5/本地电机电源；非完全隔离。INA199A1/10mΩ测本地电机电流，不能当所有下游总电流。DC_EN PB8控制降压器，不能套U233固件。Features称5V8A与SY8303/单电机1.2A/Grove总负载≤1A边界冲突，尚不宣称整板8A保证。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "topology",
+      "label": "多模块/菊链/Hub连接方案",
+      "value": "单MCU默认0x2F，持久地址08..77；可在供电、电平、上拉、电容/线长和速度满足时与不同地址I2C共享。被动Hub不消除地址冲突；先隔离再改址避免多只同时改。电机6P为H桥M+/M−、GND、BUS5、EN_B、EN_A；HV2P为独立电源，不是I2C菊链或两个独立控制器。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "cross",
+      "label": "跨品牌Grove/Qwiic边界",
+      "value": "I2C信号3.3V与5V供电/可回供分开。Qwiic3.3V电源网不能直接与BUS5相连，须隔离VCC、独立合适电源、精确GND/SDA/SCL接线和电源路径。PH2.0-2/6P与HY2.0-4P节距相近也不能混插；AB编码器5V供电脚不是任意输入电平承诺。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "future",
+      "label": "客体行为实现方案",
+      "value": "需实现精确单路G031寄存器/PWM/方向/AB计数/速度位置环/校准、INA/电压/保护及掉电持久改址。环境电机与AB反馈须独立，通过真实客体I2C协议输出；当前无寄存器应答、电机运动/RGB输出或内部STM32执行。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "geometry-scope",
+      "label": "模型口径",
+      "value": {
+        "completeDisplayMm": {
+          "width": 24,
+          "height": 32.1,
+          "depth": 8,
+          "unit": "mm"
+        },
+        "sourceCaseMm": [
+          24,
+          32.05,
+          8
+        ],
+        "completeness": {
+          "scope": "bounded-source-backed-main-unit-preview",
+          "engineeringFit": "unknown"
+        },
+        "nativeCAD": true,
+        "sourceDecisions": {
+          "nativeVsTable": {
+            "nativeCaseMm": [
+              24,
+              31.97998809814453,
+              7.999999642372131
+            ],
+            "drawingLengthMm": 32.05,
+            "productTableLengthMm": 32.1,
+            "negativeYGroveLipEstimateMm": 0.1,
+            "notes": "Exactnative unscaled; abbreviated/different drawings/table retained separately. Socket lip photo estimate, not engineering tolerance."
+          }
+        }
+      },
+      "sourceIds": [
+        "dimensions-pdf",
+        "photo-front",
+        "photo-back"
+      ],
+      "basis": "official",
+      "notes": "Dimensions/visible photos support display only; hidden PCB engineering, tolerances, manufacturing fit and calibratedphotooverlay remain unverified. Exact nativecases rigid/unscaled; target drawing/photo cases not manufacturer3DCAD."
+    },
+    {
+      "id": "internal-firmware",
+      "label": "精确内部固件源码调查",
+      "value": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe",
+        "folder": "Unit-EncoderMotor-Driver/code/APP",
+        "MCU": "single-channel STM32G031",
+        "sourceVersion": "0x01",
+        "defaultAddress": "0x2F",
+        "persistentRange": "0x08..0x77",
+        "registerLeads": {
+          "PWM": "0x20",
+          "encoder": "0x30",
+          "speed": "0x40",
+          "configs": "0x50..0x5C",
+          "current": "0x90",
+          "voltages": "0xB0/0xB2",
+          "RGB": "0xC0..0xC4",
+          "system": "0xD0..0xD2",
+          "UID": "0xE0..0xEB",
+          "error": "0xFC",
+          "boot": "0xFD",
+          "version": "0xFE",
+          "address": "0xFF"
+        },
+        "executed": false
+      },
+      "sourceIds": [
+        "firmware-tree",
+        "fw-core-inc-main-h",
+        "fw-core-src-i2c-ex-c"
+      ],
+      "basis": "official",
+      "notes": "Repository also contains different four-channelF030; only exactsinglefolder retained. Header/sourceversion does not prove actual purchased unit firmware."
+    },
+    {
+      "id": "direction-pin-conflict",
+      "label": "原背纸与当前源码/图纸差异",
+      "value": {
+        "originalPaperDIR": [
+          "PA11",
+          "PA12"
+        ],
+        "currentSchematicAndCodeDIR": [
+          "PA2",
+          "PA3"
+        ],
+        "currentDCEnable": "PB8",
+        "purchasedRevision": "unknown"
+      },
+      "sourceIds": [
+        "photo-back",
+        "schematic-pdf",
+        "fw-core-inc-main-h"
+      ],
+      "basis": "official",
+      "notes": "Source original printing retained rather than rewritten; not silently merged across revisions."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "该SKU固件/主机示例调查",
+      "value": {
+        "internalSource": "exactSTM32source fetched, notexecuted",
+        "factoryExecutableFetched": false,
+        "guestBackendImplemented": false,
+        "UIFlowAndArduinoReferences": [
+          {
+            "title": "Unit EncoderMotor Driver Arduino Driver Library",
+            "url": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver",
+            "heading": "Arduino",
+            "status": "linked-not-executed"
+          },
+          {
+            "title": "Unit EncoderMotor Driver Arduino Tutorial",
+            "url": "/en/arduino/projects/unit/unit_encoder_motor_driver",
+            "heading": "Arduino",
+            "status": "linked-not-executed"
+          },
+          {
+            "title": "Unit EncoderMotor Driver UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/encoder_motor_driver.html",
+            "heading": "UiFlow2",
+            "status": "linked-not-executed"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No host firmware relabeled as accessory factory image. Foundsource/manual is not a verified executable, M5Burner or Xiaozhi compatible target."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-11",
+      "title": "M5Stack U232 storefront shared photo 11",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_3.webp?v=1794541806",
+      "archiveName": "photo-11.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_3.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65441,
+      "sha256": "01df4bf0ce34bb17ce86ea4fd955044e301eac24fe2b67cb5f05f62a070f1e75"
+    },
+    {
+      "id": "fw-core-src-i2c-ex-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/i2c_ex.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/i2c_ex.c",
+      "archiveName": "fw-Core__Src__i2c_ex.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"1e3645220170b53415b6a9ca9ee336a3fefb4c68\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/i2c_ex.c",
+      "fetchedAt": "2026-11-26T13:43:40Z",
+      "mediaType": "text/plain",
+      "bytes": 6990,
+      "sha256": "e178d6d6b0636ec64ce079f5ad3fe620a958b818b9bc439541e7444584be6954"
+    },
+    {
+      "id": "fw-core-inc-adc-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/adc.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/adc.h",
+      "archiveName": "fw-Core__Inc__adc.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"b31908701d8d5d477e8a4d0242a8731c6f4f6d26\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/adc.h",
+      "fetchedAt": "2026-11-26T13:43:33Z",
+      "mediaType": "text/plain",
+      "bytes": 2183,
+      "sha256": "3a13f8c6c959f5976f414ad6bfefab5d4bd90782ce09ea9808c439f5296e1837"
+    },
+    {
+      "id": "fw-core-inc-i2c-ex-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/i2c_ex.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/i2c_ex.h",
+      "archiveName": "fw-Core__Inc__i2c_ex.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"5fe723c4ade1a2a6a77a52ac44d458763c92e860\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/i2c_ex.h",
+      "fetchedAt": "2026-11-26T13:43:33Z",
+      "mediaType": "text/plain",
+      "bytes": 1796,
+      "sha256": "374b35b8656b4dafb38d53da7c0fb56cad4b7992f093bfbe66f9fcf2e68431dc"
+    },
+    {
+      "id": "fw-core-inc-mymotorencoder-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/mymotorencoder.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/mymotorencoder.h",
+      "archiveName": "fw-Core__Inc__mymotorencoder.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"a28372d7ffb3903afe845f2b3794ef2b1c3ddec8\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/mymotorencoder.h",
+      "fetchedAt": "2026-11-26T13:43:33Z",
+      "mediaType": "text/plain",
+      "bytes": 791,
+      "sha256": "2d3b22864be69409ac0165c11e69a713318e42f780f5ac9b98365cc55b4f1906"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Unit EncoderMotor Driver Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/Unit_EncoderMotor_Driver_model_size.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/Unit_EncoderMotor_Driver_model_size.pdf",
+      "fetchedAt": "2026-11-26T13:39:24Z",
+      "mediaType": "application/pdf",
+      "bytes": 95846,
+      "sha256": "9fdb6aa31f9877d9ae907f05808d13414fed1a742a18b31e7c271659aa0f118b"
+    },
+    {
+      "id": "fw-core-src-power-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/power.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/power.c",
+      "archiveName": "fw-Core__Src__power.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"43c44d1b5b66d0d873eba79b34109d7b55af6ccf\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/power.c",
+      "fetchedAt": "2026-11-26T13:43:40Z",
+      "mediaType": "text/plain",
+      "bytes": 3028,
+      "sha256": "e19df864057b1fa83fdacdb7273d659b29d99628e79c92c8fc5fad29092c1669"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U232 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/encoder-motor-driver-unit-drv8837dsgr",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/encoder-motor-driver-unit-drv8837dsgr",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "text/html",
+      "bytes": 754466,
+      "sha256": "dec6533cbe468907c4b5b84e6a9d7cb1c49503355a223d9e0e3334c9ff10a881"
+    },
+    {
+      "id": "fw-core-inc-power-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/power.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/power.h",
+      "archiveName": "fw-Core__Inc__power.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"3c9768e19c1f60bae6abe015ab184dbc9bfe9442\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/power.h",
+      "fetchedAt": "2026-11-26T13:43:37Z",
+      "mediaType": "text/plain",
+      "bytes": 127,
+      "sha256": "ae2f887c4268d8e88596948a08f5090c6d9a2d98ab204fdc4b5865b46a7fe0f9"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U232 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_12.webp?v=1794541806",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_12.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21944,
+      "sha256": "b341e80a65b52d0cd21ecbd0dbe71309f2f9e500fec1303df648b36d93f5d93c"
+    },
+    {
+      "id": "fw-core-src-pt-task-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/pt_task.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/pt_task.c",
+      "archiveName": "fw-Core__Src__pt_task.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"c691ef5b31ee72d86285dcb24c1fb53a0dbfb134\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/pt_task.c",
+      "fetchedAt": "2026-11-26T13:43:44Z",
+      "mediaType": "text/plain",
+      "bytes": 15866,
+      "sha256": "ed88c1c7ba16518da14b5ac5284fc5b74db708169f85d0d98b3aac47513f8e72"
+    },
+    {
+      "id": "fw-core-src-gpio-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/gpio.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/gpio.c",
+      "archiveName": "fw-Core__Src__gpio.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"2e3a5c13772210a266c22275d0af6b2e39353dd6\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/gpio.c",
+      "fetchedAt": "2026-11-26T13:43:40Z",
+      "mediaType": "text/plain",
+      "bytes": 8811,
+      "sha256": "b74e6289f711af0e49da295aee78b0b8cfd8f9893087d8f70d90a64cbb1ed710"
+    },
+    {
+      "id": "fw-unit-encodermotor-driver-readme-md",
+      "title": "Original product source README Unit-EncoderMotor-Driver/README.md",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/README.md",
+      "archiveName": "fw-Unit-EncoderMotor-Driver__README.md",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/README.md",
+      "fetchedAt": "2026-11-26T13:43:44Z",
+      "mediaType": "text/plain",
+      "bytes": 192,
+      "sha256": "78a7c24eefd0568ef6898a4ac2b8569fa0fbbdcdd081561a7ca3b5285f6cc1f3"
+    },
+    {
+      "id": "dimensions",
+      "title": "U232 Model Size",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/Unit_EncoderMotor_Driver_model_size_page_01.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/Unit_EncoderMotor_Driver_model_size_page_01.png",
+      "fetchedAt": "2026-11-26T13:39:26Z",
+      "mediaType": "image/jpg",
+      "bytes": 375409,
+      "sha256": "5d08d058fcca08b1ea55356d0b7afd2e5cbdbb184f2d9a49493d35004598fddf"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U232 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_5.webp?v=1794541806",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_5.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 74335,
+      "sha256": "0973c6e14f0af0d5be9b133d5db8e0cefafe9e1fef7b702f4e69540fd43e656f"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U232 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_11.webp?v=1794541806",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_11.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20167,
+      "sha256": "ddf3ce306f5d0a000439eaa54a73220192a90f4f8cfe7bb8911a6809f57de60d"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack U232 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_9.webp?v=1794541806",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_9.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 84527,
+      "sha256": "bed234d42a0b92303e4318a7e1e05c06e06209aaa96e0dd09f5b8cafe62d0e69"
+    },
+    {
+      "id": "fw-core-inc-gpio-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/gpio.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/gpio.h",
+      "archiveName": "fw-Core__Inc__gpio.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"780cb1be84844648e2a8f13f8b025a9f949ac9a1\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/gpio.h",
+      "fetchedAt": "2026-11-26T13:43:33Z",
+      "mediaType": "text/plain",
+      "bytes": 1273,
+      "sha256": "8c61e98314d7617f906f4fd7bfb515971eaa924e4107c37ffe0243be3e61bbe6"
+    },
+    {
+      "id": "fw-core-inc-tim-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/tim.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/tim.h",
+      "archiveName": "fw-Core__Inc__tim.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"62b9cb92c844b8a2e9d81ce0b038aee4c96ddd44\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/tim.h",
+      "fetchedAt": "2026-11-26T13:43:37Z",
+      "mediaType": "text/plain",
+      "bytes": 1388,
+      "sha256": "17efa8fc415cfd558ca3e372baea08b09da96b7de7183c309cffbcc6b3e1e056"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U232 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_1.webp?v=1794541806",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_1.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 93199,
+      "sha256": "33ae5ebcf9b9c536631f6ea45b4ed85a31a15f643b363918a4f4661733c67668"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U232 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_7.webp?v=1794541806",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_7.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 61306,
+      "sha256": "0cb4ff5b5ddbde11dbfb48e5e110dff19fb0b18127905fc645276718d2fb5bb7"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U232 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_4.webp?v=1794541806",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_4.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 234330,
+      "sha256": "23c11c8904194b1f6e1953ab53a00ed70bf2ebb954e95972fafbd1aa3a7eb071"
+    },
+    {
+      "id": "fw-core-src-ws2812-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/ws2812.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/ws2812.c",
+      "archiveName": "fw-Core__Src__ws2812.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"980b82d980c55822fef6a403207ad058d1e98bbc\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/ws2812.c",
+      "fetchedAt": "2026-11-26T13:43:44Z",
+      "mediaType": "text/plain",
+      "bytes": 3321,
+      "sha256": "711369460afc804960ec84ca5766540c19489c4b5fb897d78d3f7e8d6b7504ec"
+    },
+    {
+      "id": "fw-core-inc-mymotorbdc-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/mymotorbdc.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/mymotorbdc.h",
+      "archiveName": "fw-Core__Inc__mymotorbdc.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"b1b743b15b44e4bed42d247dc6883c9a42f6dc86\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/mymotorbdc.h",
+      "fetchedAt": "2026-11-26T13:43:33Z",
+      "mediaType": "text/plain",
+      "bytes": 315,
+      "sha256": "9e07877c0e38a0f799ce55ddc49a72d0c9c890b00ccf06f73fcdcb0585d7d63e"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit EncoderMotor Driver Schematic PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/UNIT_EncoderMotor_Driver_SCH_V0.3_20260606_2026_06_23_10_19_51.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/UNIT_EncoderMotor_Driver_SCH_V0.3_20260606_2026_06_23_10_19_51.pdf",
+      "fetchedAt": "2026-11-26T13:39:25Z",
+      "mediaType": "application/pdf",
+      "bytes": 266136,
+      "sha256": "c08acb487d73343a250c0ac79b393b4e74e9065bc497bd574c8618c466065c34"
+    },
+    {
+      "id": "fw-core-src-mymotorbdc-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/mymotorbdc.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/mymotorbdc.c",
+      "archiveName": "fw-Core__Src__mymotorbdc.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"a5badf95f561feb18177a0e301b2003cf71c4689\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/mymotorbdc.c",
+      "fetchedAt": "2026-11-26T13:43:40Z",
+      "mediaType": "text/plain",
+      "bytes": 4001,
+      "sha256": "81845f346066cb37d6bbc62eb638e81199396c2f235ef57da991a1220a300504"
+    },
+    {
+      "id": "fw-readme-md",
+      "title": "Original product source README README.md",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/README.md",
+      "archiveName": "fw-README.md",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/README.md",
+      "fetchedAt": "2026-11-26T13:43:44Z",
+      "mediaType": "text/plain",
+      "bytes": 624,
+      "sha256": "3061c52599e985c4f1fc9bf4547904e981ad2d015fb14ce00fcfcd4c465c8a7d"
+    },
+    {
+      "id": "fw-core-src-tim-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/tim.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/tim.c",
+      "archiveName": "fw-Core__Src__tim.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"01e7744fff1251b9dc93e90e3d23ceee7b70a132\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/tim.c",
+      "fetchedAt": "2026-11-26T13:43:44Z",
+      "mediaType": "text/plain",
+      "bytes": 8160,
+      "sha256": "8b4f976c0ddf400744eeeee4b6c9ccf2db88e1dc67a84f82efc967e67d813ef0"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U232 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_10.webp?v=1794541807",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_10.webp?v=1794541807",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24624,
+      "sha256": "af90ba5f13fd394f40b69b7df8f03d4ec9921cc5f4f2c572f04820fd21974762"
+    },
+    {
+      "id": "fw-core-inc-i2c-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/i2c.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/i2c.h",
+      "archiveName": "fw-Core__Inc__i2c.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"326cb1af05bd67a0ad9d815f7cc3a6ae5dbea096\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/i2c.h",
+      "fetchedAt": "2026-11-26T13:43:33Z",
+      "mediaType": "text/plain",
+      "bytes": 1318,
+      "sha256": "b213fa787ac2e7a27c92a03b4144cf45bd251a8a98148be449052d4a7f4c6391"
+    },
+    {
+      "id": "firmware-ref",
+      "title": "Exact EncoderMotor internal firmware resolved HEAD",
+      "kind": "firmware-revision",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/commits/HEAD",
+      "archiveName": "firmware-ref.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/commits/HEAD",
+      "fetchedAt": "2026-11-26T13:41:37Z",
+      "mediaType": "application/json",
+      "bytes": 10395,
+      "sha256": "18da4dc2645e7790762856d1505c4007462caa83c15cc2f6691010e8bacd0da5",
+      "notes": "Public local source uses the separately hashed archive recipe: Public commit metadata archive: replace public author/committer contact strings only with [public-contact-omitted]; preserve commit/tree identity and remaining raw JSON bytes. Original HTTP acquisition SHA/bytes/UTC and research receipt unchanged; archive SHA/bytes separate. Original acquisition metadata retained losslessly: {\"publicSourceArchive\":{\"archiveBytes\":10351,\"archiveSha256\":\"b0e59e574356f0531f77280fc546cc132edf853ad781ea1307b5e0430a401477\",\"file\":\"firmware-ref.json\",\"method\":\"Public commit metadata archive: replace public author/committer contact strings only with [public-contact-omitted]; preserve commit/tree identity and remaining raw JSON bytes. Original HTTP acquisition SHA/bytes/UTC and research receipt unchanged; archive SHA/bytes separate.\",\"originalBytes\":10395,\"originalSha256\":\"18da4dc2645e7790762856d1505c4007462caa83c15cc2f6691010e8bacd0da5\"}} Original asset metadata retained losslessly: {\"assetId\":\"firmware-ref\",\"fields\":{\"publicSourceArchive\":{\"archiveBytes\":10351,\"archiveSha256\":\"b0e59e574356f0531f77280fc546cc132edf853ad781ea1307b5e0430a401477\",\"file\":\"firmware-ref.json\",\"method\":\"Public commit metadata archive: replace public author/committer contact strings only with [public-contact-omitted]; preserve commit/tree identity and remaining raw JSON bytes. Original HTTP acquisition SHA/bytes/UTC and research receipt unchanged; archive SHA/bytes separate.\",\"originalBytes\":10395,\"originalSha256\":\"18da4dc2645e7790762856d1505c4007462caa83c15cc2f6691010e8bacd0da5\"}}}"
+    },
+    {
+      "id": "fw-core-src-flash-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/flash.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/flash.c",
+      "archiveName": "fw-Core__Src__flash.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"2682cf33b2831988b1adaa96cf84197751481147\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/flash.c",
+      "fetchedAt": "2026-11-26T13:43:37Z",
+      "mediaType": "text/plain",
+      "bytes": 12067,
+      "sha256": "21777e77415e4f7c5d966febbda4461129367ca37f77dc6b235a4c3c7965a852"
+    },
+    {
+      "id": "fw-core-src-main-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/main.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/main.c",
+      "archiveName": "fw-Core__Src__main.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"5345b2448247f4a5ed410f62bb22ef1aba59a20d\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/main.c",
+      "fetchedAt": "2026-11-26T13:43:40Z",
+      "mediaType": "text/plain",
+      "bytes": 17746,
+      "sha256": "7e8a9bc2876ef6a5f200207ed8adfaaf3879864b75a333ef918da577e67984ca"
+    },
+    {
+      "id": "fw-core-src-adc-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/adc.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/adc.c",
+      "archiveName": "fw-Core__Src__adc.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"ce2d88c257253d4e9a94d1bd1751df5fdb798180\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/adc.c",
+      "fetchedAt": "2026-11-26T13:43:37Z",
+      "mediaType": "text/plain",
+      "bytes": 7621,
+      "sha256": "08e422aea999ec44ea6254a3e719255a97b2bea2485fca61c49b0814700fa00a"
+    },
+    {
+      "id": "fw-core-src-i2c-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/i2c.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/i2c.c",
+      "archiveName": "fw-Core__Src__i2c.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"c9f208571187e8dd4067749050bc943e7003866f\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/i2c.c",
+      "fetchedAt": "2026-11-26T13:43:40Z",
+      "mediaType": "text/plain",
+      "bytes": 5168,
+      "sha256": "2257dcaa24b51b21bf010863f4de9037b1550306cd231f2feefc651db304460a"
+    },
+    {
+      "id": "firmware-tree",
+      "title": "Pinned exact EncoderMotor internal firmware tree",
+      "kind": "firmware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/git/trees/df428986c8fd3e9743257e4bd603d693adc262fe?recursive=1",
+      "archiveName": "firmware-tree.json",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/git/trees/df428986c8fd3e9743257e4bd603d693adc262fe?recursive=1",
+      "fetchedAt": "2026-11-26T13:41:42Z",
+      "mediaType": "application/json",
+      "bytes": 195011,
+      "sha256": "8b56ee17c940f76693bec3dc9bc51c63740ede5f3e6c6d2d0f3fa1707b5dee39"
+    },
+    {
+      "id": "fw-core-inc-main-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/main.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/main.h",
+      "archiveName": "fw-Core__Inc__main.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"728954344ca3fe7a0cb983ef25c583090f60a913\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/main.h",
+      "fetchedAt": "2026-11-26T13:43:33Z",
+      "mediaType": "text/plain",
+      "bytes": 5523,
+      "sha256": "5257abf4b683ba4f5d5598d61bbff6b0c612e49573c86a80b304fd12db07f322"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack U232 storefront shared photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_6.webp?v=1794541806",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_6.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 69319,
+      "sha256": "36b2feb2d3527b952bd0c6ef8d197e60ccbac464f69120b13c84d6a56b1fbbf8"
+    },
+    {
+      "id": "fw-core-src-pid-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/pid.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/pid.c",
+      "archiveName": "fw-Core__Src__pid.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"a40c72d28e4aac1b8d56cd1beeca5f156c8707b2\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/pid.c",
+      "fetchedAt": "2026-11-26T13:43:40Z",
+      "mediaType": "text/plain",
+      "bytes": 1110,
+      "sha256": "401ef50d2d19c914ed6521db52a8c93e8ca62a1134bcc2e2c983a93887348c54"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U232 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_8.webp?v=1794541806",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_8.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65965,
+      "sha256": "7721f87ec5060c5d2e5709d9a1b4e8a60076bf33fe19ec81fff8c716ab666fb4"
+    },
+    {
+      "id": "fw-core-inc-pid-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/pid.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/pid.h",
+      "archiveName": "fw-Core__Inc__pid.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"39ebcc2e24fecc6631a66e2e7c36456169441bde\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/pid.h",
+      "fetchedAt": "2026-11-26T13:43:37Z",
+      "mediaType": "text/plain",
+      "bytes": 1053,
+      "sha256": "cb2e60ce8448bcc5376f4cafdd3ca8d9ca6c989282f436643e078e666486a959"
+    },
+    {
+      "id": "fw-core-inc-flash-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/flash.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/flash.h",
+      "archiveName": "fw-Core__Inc__flash.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"ff5985e8bd151f3a39cb0289001f938900f7dfb0\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/flash.h",
+      "fetchedAt": "2026-11-26T13:43:33Z",
+      "mediaType": "text/plain",
+      "bytes": 2944,
+      "sha256": "10d105d71988708034d790d1e22aaa1dc6852b5a17dc001009d72da8d6405fa6"
+    },
+    {
+      "id": "fw-core-src-mymotorencoder-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/mymotorencoder.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/mymotorencoder.c",
+      "archiveName": "fw-Core__Src__mymotorencoder.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"ff0d1ceba79c986bb5d67dc7ab06c90cfde547aa\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/mymotorencoder.c",
+      "fetchedAt": "2026-11-26T13:43:40Z",
+      "mediaType": "text/plain",
+      "bytes": 3038,
+      "sha256": "4e928bda9e9ec899d57f6a912259a6a5b03872e60c5b32a0a2b5fc7a102c4fe9"
+    },
+    {
+      "id": "fw-core-src-sys-utils-c",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Src/sys_utils.c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/sys_utils.c",
+      "archiveName": "fw-Core__Src__sys_utils.c",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"11885c9f5aba1604a15459a2d0347840360a4cc5\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/sys_utils.c",
+      "fetchedAt": "2026-11-26T13:43:44Z",
+      "mediaType": "text/plain",
+      "bytes": 2375,
+      "sha256": "ce39652a3b0ec6abee47c7a1e6d62a73551a575702ae01dac6bed8c149fd2db3"
+    },
+    {
+      "id": "fw-core-inc-pt-task-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/pt_task.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/pt_task.h",
+      "archiveName": "fw-Core__Inc__pt_task.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"96a4d97943901690cb2dff9f993354f7d0ac0555\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/pt_task.h",
+      "fetchedAt": "2026-11-26T13:43:37Z",
+      "mediaType": "text/plain",
+      "bytes": 423,
+      "sha256": "306ac3066806d943e1a31d09ec78d9ee38335dfd0f01a3f5aa254cb3592b221a"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Unit EncoderMotor Driver Internal Firmware",
+      "url": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+      "kind": "firmware-source",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+      "fetchedAt": "2026-11-26T13:39:26Z",
+      "mediaType": "text/html",
+      "bytes": 216710,
+      "sha256": "fdf338ad2c7335a6db82b3fa8b4bf34f800f272a2f2c343c93274998e3a69478"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U232 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/UNIT_EncoderMotor_Driver_SCH_V0.3_20260606_2026_06_23_10_19_51_1.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/UNIT_EncoderMotor_Driver_SCH_V0.3_20260606_2026_06_23_10_19_51_1.png",
+      "fetchedAt": "2026-11-26T13:39:24Z",
+      "mediaType": "image/jpg",
+      "bytes": 66162,
+      "sha256": "b3c825d42b8ce7e0bfb4ec4d25d49a3c254eb7532eb564727195a0fdd0be7f5c"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U232 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U232",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_EncoderMotor_Driver",
+      "fetchedAt": "2026-11-26T13:37:03Z",
+      "mediaType": "text/html",
+      "bytes": 144069,
+      "sha256": "5d8c61ba9cbeea74df71f0bf2f2826bfd8a5db3c445c960768bf4e6e5a890599"
+    },
+    {
+      "id": "fw-core-inc-sys-utils-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/sys_utils.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/sys_utils.h",
+      "archiveName": "fw-Core__Inc__sys_utils.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"f3474891b44df1331603bd4f3b401e038ef3b95c\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/sys_utils.h",
+      "fetchedAt": "2026-11-26T13:43:37Z",
+      "mediaType": "text/plain",
+      "bytes": 1573,
+      "sha256": "f5aa67de49156e17b86279a3f08088b2de4b166c673e51df61866a8155536605"
+    },
+    {
+      "id": "fw-core-inc-ws2812-h",
+      "title": "Exact single-motor source: Unit-EncoderMotor-Driver/code/APP/Core/Inc/ws2812.h",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/ws2812.h",
+      "archiveName": "fw-Core__Inc__ws2812.h",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+        "commit": "df428986c8fd3e9743257e4bd603d693adc262fe"
+      },
+      "notes": "Exact single-channel G031 folder; not four-channel F030. Retrieved, not compiled, executed or flashed. Original acquisition metadata retained losslessly: {\"gitBlobSha\":\"eb7f051d22ada6fb2aac7b6e777e612dd2f0974e\"}",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/ws2812.h",
+      "fetchedAt": "2026-11-26T13:43:37Z",
+      "mediaType": "text/plain",
+      "bytes": 2274,
+      "sha256": "733eb0906f1a24310d03459dcd61f6ac22848d96e11c0c396ffe77aa37a9842f"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U232 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U232_Unit_EncoderMotor_Driver/Structures/Unit_EncoderMotor_Driver.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U232_Unit_EncoderMotor_Driver/Structures/Unit_EncoderMotor_Driver.stl",
+      "fetchedAt": "2026-11-26T13:39:27Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 505284,
+      "sha256": "cfc1fa374db27a3602a0f7afc97784009924183ea4c7fa661039d469b38be590"
+    },
+    {
+      "id": "photo-12",
+      "title": "M5Stack U232 storefront shared photo 12",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_14.webp?v=1794541806",
+      "archiveName": "photo-12.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_14.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 67422,
+      "sha256": "dc976d7430ca1639e328b17c48f0f5b8c9e7a0c04ca8d316615caf34d4bd8484"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U232 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_8.webp?v=1794541806",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_8.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65965,
+      "sha256": "7721f87ec5060c5d2e5709d9a1b4e8a60076bf33fe19ec81fff8c716ab666fb4"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U232 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_9.webp?v=1794541806",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_9.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 84527,
+      "sha256": "bed234d42a0b92303e4318a7e1e05c06e06209aaa96e0dd09f5b8cafe62d0e69"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U232 storefront shared photo 11",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_3.webp?v=1794541806",
+      "archiveName": "photo-11.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_3.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65441,
+      "sha256": "01df4bf0ce34bb17ce86ea4fd955044e301eac24fe2b67cb5f05f62a070f1e75"
+    },
+    {
+      "id": "photo-mouth",
+      "title": "M5Stack U232 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_12.webp?v=1794541806",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_12.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21944,
+      "sha256": "b341e80a65b52d0cd21ecbd0dbe71309f2f9e500fec1303df648b36d93f5d93c"
+    },
+    {
+      "id": "photo-side",
+      "title": "M5Stack U232 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_11.webp?v=1794541806",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_11.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:36:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20167,
+      "sha256": "ddf3ce306f5d0a000439eaa54a73220192a90f4f8cfe7bb8911a6809f57de60d"
+    },
+    {
+      "id": "photo-grove",
+      "title": "M5Stack U232 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_10.webp?v=1794541807",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_10.webp?v=1794541807",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24624,
+      "sha256": "af90ba5f13fd394f40b69b7df8f03d4ec9921cc5f4f2c572f04820fd21974762"
+    },
+    {
+      "id": "photo-opposite",
+      "title": "M5Stack U232 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_7.webp?v=1794541806",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_7.webp?v=1794541806",
+      "fetchedAt": "2026-11-26T13:37:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 61306,
+      "sha256": "0cb4ff5b5ddbde11dbfb48e5e110dff19fb0b18127905fc645276718d2fb5bb7"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-11",
+      "sourceId": "photo-11",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_3.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-11.webp"
+    },
+    {
+      "id": "fw-core-src-i2c-ex-c",
+      "sourceId": "fw-core-src-i2c-ex-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/i2c_ex.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__i2c_ex.c"
+    },
+    {
+      "id": "fw-core-inc-adc-h",
+      "sourceId": "fw-core-inc-adc-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/adc.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__adc.h"
+    },
+    {
+      "id": "fw-core-inc-i2c-ex-h",
+      "sourceId": "fw-core-inc-i2c-ex-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/i2c_ex.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__i2c_ex.h"
+    },
+    {
+      "id": "fw-core-inc-mymotorencoder-h",
+      "sourceId": "fw-core-inc-mymotorencoder-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/mymotorencoder.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__mymotorencoder.h"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/Unit_EncoderMotor_Driver_model_size.pdf",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/dimensions-pdf.pdf"
+    },
+    {
+      "id": "fw-core-src-power-c",
+      "sourceId": "fw-core-src-power-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/power.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__power.c"
+    },
+    {
+      "id": "fw-core-inc-power-h",
+      "sourceId": "fw-core-inc-power-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/power.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__power.h"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_12.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-5.webp"
+    },
+    {
+      "id": "fw-core-src-pt-task-c",
+      "sourceId": "fw-core-src-pt-task-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/pt_task.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__pt_task.c"
+    },
+    {
+      "id": "fw-core-src-gpio-c",
+      "sourceId": "fw-core-src-gpio-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/gpio.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__gpio.c"
+    },
+    {
+      "id": "fw-unit-encodermotor-driver-readme-md",
+      "sourceId": "fw-unit-encodermotor-driver-readme-md",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/README.md",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Unit-EncoderMotor-Driver__README.md"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/Unit_EncoderMotor_Driver_model_size_page_01.png",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/dimensions.png"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_5.webp?v=1794541806"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_11.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_9.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-7.webp"
+    },
+    {
+      "id": "fw-core-inc-gpio-h",
+      "sourceId": "fw-core-inc-gpio-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/gpio.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__gpio.h"
+    },
+    {
+      "id": "fw-core-inc-tim-h",
+      "sourceId": "fw-core-inc-tim-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/tim.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__tim.h"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_1.webp?v=1794541806"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_7.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-9.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_4.webp?v=1794541806"
+    },
+    {
+      "id": "fw-core-src-ws2812-c",
+      "sourceId": "fw-core-src-ws2812-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/ws2812.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__ws2812.c"
+    },
+    {
+      "id": "fw-core-inc-mymotorbdc-h",
+      "sourceId": "fw-core-inc-mymotorbdc-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/mymotorbdc.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__mymotorbdc.h"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/UNIT_EncoderMotor_Driver_SCH_V0.3_20260606_2026_06_23_10_19_51.pdf",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/schematic-pdf.pdf"
+    },
+    {
+      "id": "fw-core-src-mymotorbdc-c",
+      "sourceId": "fw-core-src-mymotorbdc-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/mymotorbdc.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__mymotorbdc.c"
+    },
+    {
+      "id": "fw-readme-md",
+      "sourceId": "fw-readme-md",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/README.md",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-README.md"
+    },
+    {
+      "id": "fw-core-src-tim-c",
+      "sourceId": "fw-core-src-tim-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/tim.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__tim.c"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_10.webp?v=1794541807",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-8.webp"
+    },
+    {
+      "id": "fw-core-inc-i2c-h",
+      "sourceId": "fw-core-inc-i2c-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/i2c.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__i2c.h"
+    },
+    {
+      "id": "firmware-ref",
+      "sourceId": "firmware-ref",
+      "role": "firmware-revision",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/commits/HEAD",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/firmware-ref.json"
+    },
+    {
+      "id": "fw-core-src-flash-c",
+      "sourceId": "fw-core-src-flash-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/flash.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__flash.c"
+    },
+    {
+      "id": "fw-core-src-main-c",
+      "sourceId": "fw-core-src-main-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/main.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__main.c"
+    },
+    {
+      "id": "fw-core-src-adc-c",
+      "sourceId": "fw-core-src-adc-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/adc.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__adc.c"
+    },
+    {
+      "id": "fw-core-src-i2c-c",
+      "sourceId": "fw-core-src-i2c-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/i2c.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__i2c.c"
+    },
+    {
+      "id": "firmware-tree",
+      "sourceId": "firmware-tree",
+      "role": "firmware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/git/trees/df428986c8fd3e9743257e4bd603d693adc262fe?recursive=1",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/firmware-tree.json"
+    },
+    {
+      "id": "fw-core-inc-main-h",
+      "sourceId": "fw-core-inc-main-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/main.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__main.h"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_6.webp?v=1794541806"
+    },
+    {
+      "id": "fw-core-src-pid-c",
+      "sourceId": "fw-core-src-pid-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/pid.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__pid.c"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_8.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-3.webp"
+    },
+    {
+      "id": "fw-core-inc-pid-h",
+      "sourceId": "fw-core-inc-pid-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/pid.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__pid.h"
+    },
+    {
+      "id": "fw-core-inc-flash-h",
+      "sourceId": "fw-core-inc-flash-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/flash.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__flash.h"
+    },
+    {
+      "id": "fw-core-src-mymotorencoder-c",
+      "sourceId": "fw-core-src-mymotorencoder-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/mymotorencoder.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__mymotorencoder.c"
+    },
+    {
+      "id": "fw-core-src-sys-utils-c",
+      "sourceId": "fw-core-src-sys-utils-c",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Src/sys_utils.c",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Src__sys_utils.c"
+    },
+    {
+      "id": "fw-core-inc-pt-task-h",
+      "sourceId": "fw-core-inc-pt-task-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/pt_task.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__pt_task.h"
+    },
+    {
+      "id": "internal-firmware",
+      "sourceId": "internal-firmware",
+      "role": "firmware-source",
+      "url": "https://github.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/internal-firmware.html"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1300/UNIT_EncoderMotor_Driver_SCH_V0.3_20260606_2026_06_23_10_19_51_1.png",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/schematic-image.png"
+    },
+    {
+      "id": "fw-core-inc-sys-utils-h",
+      "sourceId": "fw-core-inc-sys-utils-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/sys_utils.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__sys_utils.h"
+    },
+    {
+      "id": "fw-core-inc-ws2812-h",
+      "sourceId": "fw-core-inc-ws2812-h",
+      "role": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-EncoderMotor-Driver-Internal-FW/df428986c8fd3e9743257e4bd603d693adc262fe/Unit-EncoderMotor-Driver/code/APP/Core/Inc/ws2812.h",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/fw-Core__Inc__ws2812.h"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U232_Unit_EncoderMotor_Driver/Structures/Unit_EncoderMotor_Driver.stl",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/source.stl"
+    },
+    {
+      "id": "photo-12",
+      "sourceId": "photo-12",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_14.webp?v=1794541806"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_8.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_9.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_3.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-11.webp"
+    },
+    {
+      "id": "photo-mouth",
+      "sourceId": "photo-mouth",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_12.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-side",
+      "sourceId": "photo-side",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_11.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-grove",
+      "sourceId": "photo-grove",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_10.webp?v=1794541807",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-8.webp"
+    },
+    {
+      "id": "photo-opposite",
+      "sourceId": "photo-opposite",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U232_Encoder_Motor_Driver_Unit_DRV8837DSGR_7.webp?v=1794541806",
+      "localUrl": "./assets/m5stack-unit-encoder-motor-u232/reference-photo-9.webp"
+    },
+    {
+      "id": "qwiic-spec",
+      "sourceId": "qwiic-spec",
+      "role": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-engineering",
+      "label": "PCB工程/隐藏安装",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions-pdf",
+        "schematic-pdf"
+      ],
+      "notes": "Exact source case and single-channel socket positions constrain display carrier; full PCB outline/drilling/layers/hidden component placement unprovided."
+    },
+    {
+      "id": "physical-pin1",
+      "label": "本地pin1/插合/键槽",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-back"
+      ],
+      "notes": "Logical pin table does not establish every local3D mirror or fit. Connected anchors and cable states disabled."
+    },
+    {
+      "id": "purchased-revision",
+      "label": "实际购板硬件/固件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU/manual/current source does not prove user unit revision or flashedbinary."
+    },
+    {
+      "id": "dynamic-total-load",
+      "label": "动态总负载/总线边界",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "notes": "Host power/level/pullups/capacitance/line/thermal/current transitions not independently measured."
+    },
+    {
+      "id": "browser-hardware",
+      "label": "浏览器/固件/实物验收",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree and CPUqualitative views are not calibratedphoto-fit, browserWebGL/workbench/iframe, guestexecution or hardwareacceptance."
+    }
+  ],
+  "collectionNotes": [
+    "EachSKUindependently checked; electrical net/source tables, visible3D, actualhostrouting, guestbehavior and hardwareacceptance are separate.",
+    "Pure bundled cables/tools/screws excluded as standalone consumables; functional battery/antenna/connector assemblies retained or explicitly missing, never discarded by consumable label.",
+    "All marker notes SKU-specific; original source glyphs/photos preserved; no generated factory text or unsupported guest controls.",
+    "Schema source ID map (original to knowledge; original model-plan/HTTP receipt IDs unchanged): {\"fw-core-inc-i2c_ex-h\":\"fw-core-inc-i2c-ex-h\",\"fw-core-inc-pt_task-h\":\"fw-core-inc-pt-task-h\",\"fw-core-inc-sys_utils-h\":\"fw-core-inc-sys-utils-h\",\"fw-core-src-i2c_ex-c\":\"fw-core-src-i2c-ex-c\",\"fw-core-src-pt_task-c\":\"fw-core-src-pt-task-c\",\"fw-core-src-sys_utils-c\":\"fw-core-src-sys-utils-c\"}"
+  ]
+}

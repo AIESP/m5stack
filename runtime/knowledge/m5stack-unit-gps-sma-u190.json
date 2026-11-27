@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-gps-sma-u190",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-gps-sma-u190",
+  "title": "M5Stack GPS/BDS Unit with SMA Antenna (AT6668) · U190",
+  "summary": "U190 GPS SMA Unit与38×36×13mm天线头的部分外观；随附有源天线固定1m同轴线及线端SMA插头未重建/插合，未还原整根有源天线或GNSS客体链路。",
+  "summarySourceIds": [
+    "scope-docs-20261127"
+  ],
+  "updatedAt": "2026-11-26T16:35:07Z",
+  "hardwareRevision": "U190; exact user subrevision unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U190",
+    "roles": [
+      "host-dependent sensor/key accessory"
+    ],
+    "cadScope": "ExactU190 assembled enclosure only, components[0, 2]; source print-layout copies omitted. No populatedPCB/standardconnector CAD. No exactSMA/antennaCAD; separately sourced geometry."
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/家族文档核验",
+      "value": {
+        "sku": "U190",
+        "documentSkuList": [
+          "U190"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "pin-map",
+      "label": "逐线官方定义",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.C",
+            "GND",
+            "5V",
+            "UART_RX",
+            "UART_TX"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-0",
+      "label": "Communication",
+      "value": "UART communication, default 115200bps@8N1",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-1",
+      "label": "Protocol",
+      "value": "NMEA0183 4.1",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-2",
+      "label": "Power Consumption",
+      "value": "Standby: DC 5V/31.64mA Operating: DC 5V/40.90mA",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-3",
+      "label": "Product Size",
+      "value": "71.4 x 24.0 x 8.0mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-4",
+      "label": "Product Weight",
+      "value": "11.4g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "version-isolation",
+      "label": "芯片/串口与天线",
+      "value": "ATGM336H module usingAT6668chipset,UART1152008N1,NMEA0183v4.1. No legacy9600baud/AT6558facts inherited; activeSMAantenna38x36x13mm with1mcable.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "unit-side-directions",
+      "label": "UART方向",
+      "value": "YellowUART_RX andwhiteUART_TX are Unit-side labels; hostTX→UnitRX, hostRX←UnitTX must be checked perhost and physicalmirror. No GPSinjection/bypass claimed as modeled transport.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "visible-reconstruction",
+      "label": "有界照片/几何重建范围",
+      "value": {
+        "cadScope": "ExactU190 assembled enclosure only, components[0, 2]; source print-layout copies omitted. No populatedPCB/standardconnector CAD. No exactSMA/antennaCAD; separately sourced geometry.",
+        "extentScope": "Module nominal71.4x24x8 including7.4mmSMAprojection beyond64mmnativecase; included antenna38x36x13,1mcable. Twofunctionalbodies displayed with fixedXoffsets(-30,+30),91x71.4x13 is inspectionlayout, not assembledkit dimension. No connectedcoax; cable/reel not new catalogitems."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "side-photo",
+        "official-docs"
+      ],
+      "method": "Exactnativeassembledcomponents retain rigidtransforms; independentnominaldimensions/paperquads/profilephotos constrain remaining geometry. Flexible5m/300LEDsourceinvariants separate from choseninspectionpose.",
+      "uncertainty": "Case/visiblefeatures roughly±0.8–1.5mm, stripcrosssection and packageheight bounds explicitlyinmodelplan/limits; hiddenfit/optics/antenna/switchpositions unverified, not manufacturingtolerance."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "出厂/内部/UIFlow/小智固件调查",
+      "value": "ExternalGNSSAT6668firmwareversion/image not identified in exactofficialUnitdocument; Arduino/UIFlow hostexamples are not modulefactoryimage, noXiaozhimapping established.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "fixed-antenna-coax-partial-scope-20261127",
+      "label": "有源天线固定RF组件未建范围",
+      "value": {
+        "status": "partial",
+        "scope": "gps-unit-body-plus-active-antenna-head-exterior-only",
+        "fullIncludedProductModeled": false,
+        "modeledUnitBodyAndSmaProjection": true,
+        "modeledAntennaHeadExteriorSizeMm": [
+          38,
+          36,
+          13
+        ],
+        "modeledLocalCableGrommet": true,
+        "unmodeledIncludedFunctionalItems": [
+          {
+            "type": "fixed-active-antenna-coax-and-end-sma-plug",
+            "nominalLengthMm": 1000,
+            "coaxGeometryModeled": false,
+            "antennaEndMatingPlugModeled": false,
+            "smaMated": false,
+            "excludedAsConsumable": false
+          }
+        ],
+        "ordinary20cmGroveLead": "connection resource separate; does not erase missingfunctional fixedRFassembly",
+        "rfOrGuestExecutionVerified": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "scope-docs-20261127",
+        "antenna-photo"
+      ],
+      "notes": "Current exactU190 article explicitlylists active externalantenna,SMA,length1m,size38×36×13. Existinggrommet/antennashell is only headexterior, not entirefixedcoax or mating.",
+      "method": "Official included-item evidence compared with retained local model metadata/buffers and source photos. Model coverage is a project finding, not manufacturer proof of simulator support.",
+      "uncertainty": "Project coverage checked against unchanged model buffers; no new physical dimensions, battery chemistry/fit, RFline/plug geometry or electrical acceptance is inferred."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_14e1988c-4aa5-45cd-83f8-8a6ccca2167a.webp?v=1732257752",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_14e1988c-4aa5-45cd-83f8-8a6ccca2167a.webp?v=1732257752",
+      "status": "fetched",
+      "sha256": "80de3489c6fdc476db2cb72b0b84bf398651ad4f3ac5fc88fd1d3e8b2a7fa19a",
+      "bytes": 23155,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T08:34:48Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ee7f52b5-0257-441d-875e-fde93ef9d6d4.webp?v=1732257752",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ee7f52b5-0257-441d-875e-fde93ef9d6d4.webp?v=1732257752",
+      "status": "fetched",
+      "sha256": "69c80697770fec4ea80a5004903cf47053962c994f5ca352c0de00e4c6b0ed44",
+      "bytes": 25827,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T08:34:52Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_5d33c044-ed81-47af-ab78-fda4437f736a.webp?v=1732257752",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_5d33c044-ed81-47af-ab78-fda4437f736a.webp?v=1732257752",
+      "status": "fetched",
+      "sha256": "6f348693f63e4cdc38eec420e018572d569feb3b13555c35dc874335ed57ad50",
+      "bytes": 23197,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T08:34:52Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_3df4aded-e3a1-4f68-8b9c-51f4e967d4e9.webp?v=1732257752",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_3df4aded-e3a1-4f68-8b9c-51f4e967d4e9.webp?v=1732257752",
+      "status": "fetched",
+      "sha256": "4675667b1f07c7a50707671f3bb31967490d0c8626169896ca26b5c1b6cc3e47",
+      "bytes": 39561,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T08:34:48Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U190_Unit_GPS_SMA/Structures/Unit_GPS_SMA.stl",
+      "kind": "manufacturer-cad",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U190_Unit_GPS_SMA/Structures/Unit_GPS_SMA.stl",
+      "status": "fetched",
+      "sha256": "6d93ea1962caf38864027accc041acb990a61e3360581aad16edf30ec294b17f",
+      "bytes": 659284,
+      "mediaType": "application/octet-stream",
+      "id": "manufacturer-cad",
+      "title": "M5Stack official manufacturer-cad",
+      "archiveName": "source.stl",
+      "fetchedAt": "2026-11-26T08:34:53Z",
+      "revision": {
+        "repository": "m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "M5Stack official cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-26T08:34:53Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-GPS%20SMA/MODULE_SIZE.jpg",
+      "kind": "dimension-drawing",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-GPS%20SMA/MODULE_SIZE.jpg",
+      "status": "fetched",
+      "sha256": "9371a9193e6fb8704621c2df12abbfb104ea388c3a1ba808529702f662f22337",
+      "bytes": 471869,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimensions-0.jpg",
+      "fetchedAt": "2026-11-26T08:34:53Z"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U190",
+      "status": "fetched",
+      "sha256": "e1db94bc0d2c075d47c880023790876c902cbe884266499b4ef48e77036413ce",
+      "bytes": 138478,
+      "mediaType": "text/html",
+      "kind": "product-documentation",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T06:04:43Z",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_GPS_SMA",
+      "acquisitionTimestampOriginal": "2026-11-26T06:04:43.181543Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_815cddf3-e721-4187-b824-04b95575f65b.webp?v=1732257752",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_815cddf3-e721-4187-b824-04b95575f65b.webp?v=1732257752",
+      "status": "fetched",
+      "sha256": "c5a4b627974a1aee30a45f3fd503b2582615fcd256b343ea4b82fa2188a16d0c",
+      "bytes": 106710,
+      "mediaType": "image/jpeg",
+      "id": "antenna-photo",
+      "title": "M5Stack official antenna-photo",
+      "archiveName": "reference-antenna-photo.jpg",
+      "fetchedAt": "2026-11-26T08:34:48Z"
+    },
+    {
+      "id": "scope-docs-20261127",
+      "url": "https://docs.m5stack.com/en/unit/Unit_GPS_SMA",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_GPS_SMA",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T16:31:21Z",
+      "sha256": "4e114a9e98589c87719a7093c4d38167f18f3419742277f9887cb7e94632cb98",
+      "bytes": 15963,
+      "mediaType": "application/json",
+      "archiveName": "scope-docs-article.json",
+      "kind": "product-documentation",
+      "title": "M5Stack U190 included-functional-item scope review",
+      "notes": "{\"originalAcquisition\": {\"archiveName\": \"docs-scope.html\", \"bytes\": 138478, \"fetchedAt\": \"2026-11-26T16:31:21Z\", \"id\": \"scope-docs-20261127\", \"kind\": \"product-documentation\", \"mediaType\": \"text/html\", \"resolvedUrl\": \"https://docs.m5stack.com/en/unit/Unit_GPS_SMA\", \"sha256\": \"dd4646d417c679c49d496376f90a0c66658ddc005516992a65b9ae1b713a5c07\", \"status\": \"fetched\", \"title\": \"M5Stack U190 included-functional-item scope review\", \"url\": \"https://docs.m5stack.com/en/unit/Unit_GPS_SMA\"}, \"retention\": \"Product h1 parent complete article only; unrelated navigation/footer removed, no product facts removed.\", \"serializedArticleBytes\": 11956, \"serializedArticleSha256\": \"8b91050b6147d096455160c4fa5648f128fbb064eed80bcf72ce858c6fd8d8c4\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_14e1988c-4aa5-45cd-83f8-8a6ccca2167a.webp?v=1732257752",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ee7f52b5-0257-441d-875e-fde93ef9d6d4.webp?v=1732257752",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_5d33c044-ed81-47af-ab78-fda4437f736a.webp?v=1732257752",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_3df4aded-e3a1-4f68-8b9c-51f4e967d4e9.webp?v=1732257752",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U190_Unit_GPS_SMA/Structures/Unit_GPS_SMA.stl",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-GPS%20SMA/MODULE_SIZE.jpg",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/dimensions-0.jpg"
+    },
+    {
+      "id": "antenna-photo",
+      "sourceId": "antenna-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_815cddf3-e721-4187-b824-04b95575f65b.webp?v=1732257752",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/reference-antenna-photo.jpg"
+    },
+    {
+      "id": "scope-docs-20261127",
+      "sourceId": "scope-docs-20261127",
+      "role": "product-documentation",
+      "url": "https://docs.m5stack.com/en/unit/Unit_GPS_SMA",
+      "localUrl": "./assets/m5stack-unit-gps-sma-u190/scope-docs-article.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "板级布局/隐藏元件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Onlymechanical/photofacegeometry, no populatedPCB CAD. UNKNOWN on actualsupportedreverse."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口3Dpin1/精确插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No connectedsocket untilphysicalview/electricalmaps verified; genericconnectornames not proof."
+    },
+    {
+      "id": "execution",
+      "label": "客体/电气/实机行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Visual-only, no GPIO/UART/LED/optical/GNSS/magnetic execution or hardwarevalidation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "GPU/同视角1:1验收",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree/CPUreceiptseparate, no exactoptical/assemblyfit certification."
+    },
+    {
+      "id": "fixed-rf-line-and-end-plug-20261127",
+      "label": "固定同轴及线端插头完整几何/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "scope-docs-20261127"
+      ],
+      "notes": "No cable route, innercoax, line-endmaleplug mating or RFsupply accepted; preservingheadmodel does not complete fixedfunctionalantenna."
+    }
+  ],
+  "collectionNotes": [
+    "ExactSKUor explicitfamily/variantmapping crosschecked; no silentlegacy/lengthsubstitution.",
+    "Pure wires/adapters/packingreels are resources, not standalonecatalogcompletionitems.",
+    "Visual-only status and choseninspectionpose are projectlimits, not official hardwarecompatibility claims."
+  ]
+}

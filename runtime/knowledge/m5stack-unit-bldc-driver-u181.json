@@ -1,0 +1,487 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-bldc-driver-u181",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-bldc-driver-u181",
+  "title": "M5Stack Unit BLDC Driver · U181",
+  "summary": "机身有限预览；官方随附1只HT3.96-4P功能插头尚未建模（非耗材），仅含已装固定4P座，未还原完整包装套件。 Grove5V供电的STM32/DRV11873三相无刷电机驱动Unit，I²C0x65；未模拟PWM、转速或电机。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T16:14:39Z",
+  "hardwareRevision": "U181; exact populatedPCB/internal firmware version unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U181",
+    "roles": [
+      "host-dependent-electronic-accessory"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U181",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-specification",
+      "label": "官方规格原表",
+      "value": [
+        [
+          "MCU",
+          "STM32G030F6P6"
+        ],
+        [
+          "Motor Driver Chip",
+          "DRV11873PWPR"
+        ],
+        [
+          "Motor Type",
+          "Three-phase sensorless brushless DC (BLDC) motor"
+        ],
+        [
+          "Motor Drive Voltage",
+          "5V (powered via Grove port)"
+        ],
+        [
+          "Communication Port",
+          "I2C Communication @0x65"
+        ],
+        [
+          "Output Load Capacity",
+          "DC 5V@508mA"
+        ],
+        [
+          "Power Consumption",
+          "Standby Current: DC 5V@10.62mAOperating Current: DC 5V@13.20mA"
+        ],
+        [
+          "Operating Temperature",
+          "0 ~ 40°C"
+        ],
+        [
+          "Product Size",
+          "32.0 x 24.0 x 11.3mm"
+        ],
+        [
+          "Product Weight",
+          "6.2g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 12.3mm"
+        ],
+        [
+          "Gross Weight",
+          "13.4g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-pinmap",
+      "label": "官方逐口逻辑脚位",
+      "value": [
+        [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.A",
+            "GND",
+            "5V",
+            "SDA",
+            "SCL"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "motor-output",
+      "label": "电机与供电",
+      "value": "STM32G030F6P6+DRV11873PWPR，Grove5V供三相无感BLDC及主控；厂家输出负载5V@508mA是规格/测试条件，不能认为任意M5主机PortA可直接负担电机启动电流。不能把三相电压当普通GPIO或允许外加6–16V。",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf-0"
+      ]
+    },
+    {
+      "id": "signal-rails",
+      "label": "信号域与端子",
+      "value": "Grove黄SDA/白SCL/红5V/黑GND；R2/R3各3.6kΩ上拉MCU_VDD，D4为BZT52C3V3S及R10 10Ω供电支路。原理图逻辑J2端子1=PHU、2=PHV、3=PHW、4=PCOM；源图逻辑顺序不证明重建端子的本地pin1/镜像。",
+      "basis": "official",
+      "sourceIds": [
+        "schematic-pdf-0",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "motor-registers",
+      "label": "协议与扩展",
+      "value": "默认I²C0x65，V1协议有开/闭环、PWM0..2047、转向、极对数、RPM/PID、保存与地址1..127。转向步骤先设方向、把PWM/RPM置0、再重新设非0；这些是未来实现依据，当前没有电机动力学/转速输出。改地址后可考虑I²C多实例，仍须电源/上拉预算。",
+      "basis": "official",
+      "sourceIds": [
+        "protocol-0"
+      ]
+    },
+    {
+      "id": "geometry-scope",
+      "label": "CAD/照片重建范围",
+      "value": {
+        "native": "ExactSKU native enclosure components[0, 3] only, no populatedPCB/supplier connector/sensor/motor CAD.",
+        "extent": "Exact24x32x8case plus photo/drawing bounded mounted open4Pheader max11.3mm. Included detachablemate is unmodeledconnectionresource; no fullkit/matingclaim."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "side-photo",
+        "dimension-image",
+        "manufacturer-cad"
+      ],
+      "method": "Scale1 rigid native preservation where available, independent drawing and exact source-photo constrained components/UV. Full-source conflicts retained.",
+      "uncertainty": "No exact populatedPCB/supplier connector CAD. Small components/profile/hidden supports roughly±.6–1.5mm; 195mm antenna diameter±2mm; stated nominal independent lengths retained. Glass thin-layer stack±.5mm; hidden fit and optical transparency uncalibrated."
+    },
+    {
+      "id": "included-functional-terminal",
+      "label": "Included loose functional terminal",
+      "value": {
+        "quantity": 1,
+        "type": "HT3.96-4P terminal",
+        "separateFromMainUnit": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Retained exact Includes: module,20cmGrove cable,andoneHT3.96-4Pterminal. Geometry completeness is separate local simulator metadata."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_2b96794f-1837-4b5d-85aa-b7a0ee4ef0e8.webp?v=1712887671",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_2b96794f-1837-4b5d-85aa-b7a0ee4ef0e8.webp?v=1712887671",
+      "sha256": "66085214a9568961e06217adb647523d462101121492c3ef35db00d998142ca1",
+      "bytes": 32002,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:14Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_f34fa5aa-4920-4b0d-a9aa-747354254a24.webp?v=1712887671",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_f34fa5aa-4920-4b0d-a9aa-747354254a24.webp?v=1712887671",
+      "sha256": "09061f17594f8b353cc84aa18634316d66290f14cd103a8d488098a12b5dabaf",
+      "bytes": 31068,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:18Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_0bca31dd-493d-4c20-97cb-8c64aa2cbb0e.webp?v=1712887671",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_0bca31dd-493d-4c20-97cb-8c64aa2cbb0e.webp?v=1712887671",
+      "sha256": "3e763c84d4a145c063a80fa70d66be39ec12a6e20bce6e4f92fb390dad76616d",
+      "bytes": 25915,
+      "mediaType": "image/jpeg",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:14Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6f5d790b-a641-4b70-afeb-1f44c1e1944a.webp?v=1712887649",
+      "kind": "product-photo",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6f5d790b-a641-4b70-afeb-1f44c1e1944a.webp?v=1712887649",
+      "sha256": "28b0fc23cea7c8cba9d4d315d2417c664f3a3c8be79ee0a4783c09a55c6e2715",
+      "bytes": 47914,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg",
+      "fetchedAt": "2026-11-26T10:48:13Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U181_Unit_BLDC_Driver/Structures/Unit_BLDC_Driver.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U181_Unit_BLDC_Driver/Structures/Unit_BLDC_Driver.stl",
+      "sha256": "ea899d2990f0fed24a21d96c1914de163477f0b5e0ffe6e9a5aeab5484d0db72",
+      "bytes": 321684,
+      "mediaType": "application/octet-stream",
+      "id": "manufacturer-cad",
+      "title": "M5Stack official manufacturer-cad",
+      "archiveName": "source.stl",
+      "fetchedAt": "2026-11-26T10:48:22Z",
+      "revision": {
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "repository": "m5stack/M5_Hardware"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "M5Stack official cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-26T10:48:22Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3.pdf",
+      "kind": "protocol",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3.pdf",
+      "status": "fetched",
+      "sha256": "6228f10e071306e0119a1f1e7916922a81c5792c2fc6b08ce94c1d530d4c4983",
+      "bytes": 374572,
+      "mediaType": "application/pdf",
+      "id": "schematic-pdf-0",
+      "title": "M5Stack official schematic-pdf-0",
+      "archiveName": "schematic-pdf-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:19Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3_sch_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3_sch_01.png",
+      "status": "fetched",
+      "sha256": "a778bea573af57d753554f3029fddaefd4d1a1486507b24400603c2fd8fe619e",
+      "bytes": 401562,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-0",
+      "title": "M5Stack official schematic-image-0",
+      "archiveName": "schematic-image-0.png",
+      "fetchedAt": "2026-11-26T10:49:19Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3_sch_01.png",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3_sch_01.png",
+      "status": "fetched",
+      "sha256": "a778bea573af57d753554f3029fddaefd4d1a1486507b24400603c2fd8fe619e",
+      "bytes": 401562,
+      "mediaType": "image/jpg",
+      "id": "schematic-image-1",
+      "title": "M5Stack official schematic-image-1",
+      "archiveName": "schematic-image-1.png",
+      "fetchedAt": "2026-11-26T10:49:18Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-BLDC%20Driver/img-d749b649-9eec-4d72-9cf0-c80a878d4d55.jpg",
+      "kind": "dimension-drawing",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-BLDC%20Driver/img-d749b649-9eec-4d72-9cf0-c80a878d4d55.jpg",
+      "sha256": "7b1dbdac1fa4595940594466f5632e57e567b577b0a05100d5b4be5e8d945296",
+      "bytes": 526651,
+      "mediaType": "image/jpeg",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimension-image-0.jpg",
+      "fetchedAt": "2026-11-26T10:50:07Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-BLDC%20Driver/drv11873.pdf",
+      "kind": "datasheet",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-BLDC%20Driver/drv11873.pdf",
+      "status": "fetched",
+      "sha256": "62d8088f02342f1b755ae8f5d40440a0ecc4ac2dbe04d435be05b23834e007e0",
+      "bytes": 1249901,
+      "mediaType": "application/pdf",
+      "id": "chip-datasheet-0",
+      "title": "M5Stack official chip-datasheet-0",
+      "archiveName": "chip-datasheet-0.pdf",
+      "fetchedAt": "2026-11-26T10:49:20Z"
+    },
+    {
+      "kind": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/772/Unit_BLDC_I2C_Protocol.pdf",
+      "notes": "Unit BLDC Driver I2C Protocol PDF",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/772/Unit_BLDC_I2C_Protocol.pdf",
+      "sha256": "4e41742bf7af08a1ccc681dcf04d458d7465cf92fa958213fe2a5eba3db56b11",
+      "bytes": 46009,
+      "mediaType": "application/pdf",
+      "id": "protocol-0",
+      "title": "M5Stack official protocol-0",
+      "archiveName": "protocol-0.pdf",
+      "fetchedAt": "2026-11-26T10:52:26Z"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/U181",
+      "kind": "product-documentation",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_BLDC_Driver",
+      "sha256": "58f619b362e52e535fcd0baf275cfee2aa52fb9f33d6214daa4f8c687726a148",
+      "bytes": 139187,
+      "mediaType": "text/html",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs.html",
+      "fetchedAt": "2026-11-26T10:48:21Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_2b96794f-1837-4b5d-85aa-b7a0ee4ef0e8.webp?v=1712887671",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_f34fa5aa-4920-4b0d-a9aa-747354254a24.webp?v=1712887671",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_0bca31dd-493d-4c20-97cb-8c64aa2cbb0e.webp?v=1712887671",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6f5d790b-a641-4b70-afeb-1f44c1e1944a.webp?v=1712887649",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U181_Unit_BLDC_Driver/Structures/Unit_BLDC_Driver.stl",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "schematic-pdf-0",
+      "sourceId": "schematic-pdf-0",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3.pdf",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/schematic-pdf-0.pdf"
+    },
+    {
+      "id": "schematic-image-0",
+      "sourceId": "schematic-image-0",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/schematic-image-0.png"
+    },
+    {
+      "id": "schematic-image-1",
+      "sourceId": "schematic-image-1",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/633/Sch_bldc_driver_V1.3_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/schematic-image-1.png"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-BLDC%20Driver/img-d749b649-9eec-4d72-9cf0-c80a878d4d55.jpg",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/dimension-image-0.jpg"
+    },
+    {
+      "id": "chip-datasheet-0",
+      "sourceId": "chip-datasheet-0",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-BLDC%20Driver/drv11873.pdf",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/chip-datasheet-0.pdf"
+    },
+    {
+      "id": "protocol-0",
+      "sourceId": "protocol-0",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/772/Unit_BLDC_I2C_Protocol.pdf",
+      "localUrl": "./assets/m5stack-unit-bldc-driver-u181/protocol-0.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "隐藏元件与板层",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supported reverse UNKNOWN on neutral board; exact populatedPCB layout/supplier connector mating not established."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口pin1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Logical source pinmap distinct from physical mirror/orientation; disabled wire anchors."
+    },
+    {
+      "id": "execution",
+      "label": "真实客体与电气行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No runtime electrical/optical/display/RF/motor implementation or hardware validation."
+    },
+    {
+      "id": "optical-fit",
+      "label": "浏览器GPU与同视角1:1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CPU/actualThree review only, no optical/mating manufacturingclaim."
+    }
+  ],
+  "collectionNotes": [
+    "机身有限预览；官方随附1只HT3.96-4P功能插头尚未建模（非耗材），仅含已装固定4P座，未还原完整包装套件。 Current simulator scope metadata; manufacturer Includes is not evidence of implemented behavior.",
+    "仅外观和有来源的知识，未实现电气/总线/红外/屏幕/射频/电机/音频输出；无伪输入或动画，所有接口锚点禁连。",
+    "精确SKU原厂CAD保持原三角形、共同刚体变换和scale1；照片重建/内部UNKNOWN与真实器件CAD区分。",
+    "印刷照片仅用于独立裁切的静态印字/贴纸；宣传屏幕内容不烘焙成输出。原色/金色/紫透仅改外壳。",
+    "CPU/实际Three检查不等于浏览器GPU、同视角1:1精度、客体行为或实机验证。"
+  ]
+}

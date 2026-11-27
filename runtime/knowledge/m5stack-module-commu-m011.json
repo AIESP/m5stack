@@ -1,0 +1,1092 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-commu-m011",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-commu-m011",
+  "title": "COMMU / MCP2515 + SP3485",
+  "summary": "COMMU / MCP2515 + SP3485：有来源静态3D与接口/拓扑知识，客体行为尚未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T15:27:13Z",
+  "hardwareRevision": "M011; actual purchased revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M011"
+  },
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "Interface",
+      "value": "I2C x2, CAN x1, RS485 x1, TTL x1",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "CAN Controller",
+      "value": "MCP2515-1/SO",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "RS485 Transceiver",
+      "value": "SP3485EN-L/TR",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Material",
+      "value": "Plastic (PC)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Product Weight",
+      "value": "13.5g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Gross Weight",
+      "value": "24g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Product Size",
+      "value": "54.2 x 54.2 x 13.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Package Size",
+      "value": "133.0 x 95.0 x 16.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "original-table-1",
+      "label": "M5-Bus",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          ""
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          ""
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          ""
+        ],
+        [
+          "SPI_MOSI",
+          "7",
+          "8",
+          ""
+        ],
+        [
+          "SPI_MISO",
+          "9",
+          "10",
+          ""
+        ],
+        [
+          "SPI_CLK",
+          "11",
+          "12",
+          ""
+        ],
+        [
+          "UART_TX0",
+          "13",
+          "14",
+          "UART_RX0"
+        ],
+        [
+          "RS485_TX",
+          "15",
+          "16",
+          "RS485_RX"
+        ],
+        [
+          "I2C_SDA",
+          "17",
+          "18",
+          "I2C_SCL"
+        ],
+        [
+          "",
+          "19",
+          "20",
+          ""
+        ],
+        [
+          "CAN_CS",
+          "21",
+          "22",
+          ""
+        ],
+        [
+          "CAN_INT",
+          "23",
+          "24",
+          ""
+        ],
+        [
+          "",
+          "25",
+          "26",
+          ""
+        ],
+        [
+          "",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "",
+          "29",
+          "30",
+          ""
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "original-source-table",
+      "notes": "Original table retained, including conflicts/host naming/version date precision; not automatically a simulator map or dated release."
+    },
+    {
+      "id": "original-table-2",
+      "label": "Easyloader",
+      "value": [
+        [
+          "Easyloader",
+          "Download",
+          "Note"
+        ],
+        [
+          "Module COMMU Example Easyloader with M5Core",
+          "download",
+          "/"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "original-source-table",
+      "notes": "Original table retained, including conflicts/host naming/version date precision; not automatically a simulator map or dated release."
+    },
+    {
+      "id": "includes",
+      "label": "精确官方包装清单",
+      "value": [
+        "1 x Module COMMU"
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "controller",
+      "label": "精确芯片/功能",
+      "value": "MCP2515-1/SO + TJA1051T/3 + SP3485EN",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "interface",
+      "label": "实际逻辑接口",
+      "value": {
+        "type": "M5-Bus-30P",
+        "protocol": "multi",
+        "nominalPowerV": 5,
+        "default7BitAddress": null,
+        "roles": {
+          "MBUS": "host-routed SPI/I2C/UART/5V/3.3V/GND",
+          "I2C": "two red HY4P, same bus17/18",
+          "CAN": "white4P differential CAN",
+          "RS485": "white4P differential A/B",
+          "TTL": "separate5P +5/+3.3/TX/RX/GND"
+        }
+      },
+      "sourceIds": [
+        "schematic-image",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Logical source signals are not3D local pin1/mirror, mechanical fit or connected cables. All current connection anchors disabled."
+    },
+    {
+      "id": "power",
+      "label": "供电与信号电平",
+      "value": "MCP2515与SP3485EN为3.3V；TJA1051T/3 VCC5/VIO3.3。CAN永久120Ω R2跨H/L。RS485 A→3.3V、B→GND各4.7k偏置，无120Ω终端；SS8050自动方向，TX高释放总线、TX低DE高/DI接地驱动0。两I2C红口直接同MBUS17/18、+5/GND，无MUX/MCU/隔离或额外上拉。TTL经22Ω直连，不是RS232电平。",
+      "sourceIds": [
+        "schematic-image",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "topology",
+      "label": "多模块/菊链/Hub连接方案",
+      "value": "SPI MCP2515晶振8MHz，CS/INT与主控差异单独核对；叠多M011共享CS/INT会冲突，非I2C改址消解。CAN/RS485是多点差分总线，电缆/终端/共地/偏置及节点电源分别处理，CAN固定终端仅允许总线两端。两I2C红口为被动同网，不增加GPIO或隔离同址；不得把两个UART输出并接。四组三焊盘/0Ω贴片选择默认UART2→RS485、UART0→TTL，换位需焊接，不是可点跳帽。",
+      "sourceIds": [
+        "schematic-image",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "cross",
+      "label": "跨品牌Grove/Qwiic边界",
+      "value": "外形HY4P不证明协议相同：白色CAN/RS485不兼容Qwiic I2C。两个红I2C口有+5V而Qwiic电源3.3V，需要VCC隔离/独立供电和实际host I2C电平/线序/上拉核对。TTL5P、RS232、RS485、CAN电气各异，不是自动转换Hub。",
+      "sourceIds": [
+        "schematic-image",
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "future",
+      "label": "客体行为实现方案",
+      "value": "需实现精确MCP2515 SPI/8MHz位时序/中断/过滤缓存与CAN总线、独立UART0/2路由及RS485方向电路；精确主机GPIO/冲突必须先配置。当前无SPI/CAN/UART/I2C总线响应或自身MCU固件，不把照片作为执行证据。",
+      "sourceIds": [
+        "schematic-image",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "geometry-scope",
+      "label": "模型口径",
+      "value": {
+        "completeDisplayMm": {
+          "width": 54,
+          "height": 54,
+          "depth": 13.1,
+          "unit": "mm"
+        },
+        "sourceCaseMm": [
+          54,
+          54,
+          6.6
+        ],
+        "completeness": {
+          "scope": "bounded-source-backed-main-unit-preview",
+          "engineeringFit": "unknown"
+        },
+        "nativeCAD": false,
+        "sourceDecisions": {
+          "rejectedCommonReference": {
+            "sourceIds": [
+              "related-module-type-a",
+              "related-module-type-b"
+            ],
+            "reason": "Common PCB references are not exact M011. Target front photo shows a continuous upper board edge where common shallow notches are not established. No common board shell/drilling/layers inherited; displayed chamfered carrier remains UNKNOWN."
+          },
+          "dimensionConflict": {
+            "drawingWholeMm": [
+              54,
+              54,
+              13.1
+            ],
+            "drawingCaseHeightMm": 6.6,
+            "productTableMm": [
+              54.2,
+              54.2,
+              13.0
+            ],
+            "notes": "Unresolved source discrepancy retained. Socket mouths visibly recessed about1.6mm within case edges, so no fictitious protrusions are added to force the product table."
+          }
+        }
+      },
+      "sourceIds": [
+        "dimensions-pdf",
+        "photo-front",
+        "photo-back"
+      ],
+      "basis": "official",
+      "notes": "Dimensions/visible photos support display only; hidden PCB engineering, tolerances, manufacturing fit and calibratedphotooverlay remain unverified. Exact nativecases rigid/unscaled; target drawing/photo cases not manufacturer3DCAD."
+    },
+    {
+      "id": "host-specific-routing",
+      "label": "精确主控引脚差异/冲突",
+      "value": {
+        "Basic": {
+          "bus13": "GPIO3/U1_RXD hostRX0",
+          "bus14": "GPIO1/U1_TXD hostTX0",
+          "bus15": "GPIO16/U2_RXD hostRX2",
+          "bus16": "GPIO17/U2_TXD hostTX2",
+          "CS": "GPIO12",
+          "INT": "GPIO15"
+        },
+        "Core2": {
+          "CS": "GPIO27",
+          "INT": "GPIO2 shared I2S_DOUT",
+          "MBUS_I2C": "GPIO21/22",
+          "GroveA": "GPIO32/33"
+        },
+        "CoreS3": {
+          "CS": "GPIO6",
+          "INT": "GPIO13 shared I2S_DOUT",
+          "MBUS_I2C": "GPIO12/11",
+          "GroveA": "GPIO2/1"
+        },
+        "rawBlockedHostSkus": [
+          "K135"
+        ],
+        "UARTNamingConflict": "generic docs left13UART_TX0/right14UART_RX0 and rawtool14 defineUART_RX0/funcUART_TX contradict exactBasic schematic; preserve source, route by exact host",
+        "autoDisableAudio": false
+      },
+      "sourceIds": [
+        "schematic-image",
+        "compat-product-core-define",
+        "compat-product-module-compatible",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Host-specific source mapping is not execution/fit approval; no inherited Basic GPIO12/15 or invisible audio disable forCore2/S3."
+    },
+    {
+      "id": "package-and-solder-selectors",
+      "label": "器件/选择器边界",
+      "value": {
+        "MCP2515ClockMHz": 8,
+        "CANTransceiver": "TJA1051T/3",
+        "RS485Transceiver": "SP3485EN",
+        "selectors": "Four3pad/0Ω SMT solder groups; no removable jumperheader/cap",
+        "default": "UART2→RS485/UART0→TTL",
+        "TTL": "5P +5/+3.3/TX/RX/GND",
+        "CANFixedTerminationOhm": 120,
+        "RS485BiasOhm": 4700,
+        "RS485TerminationOhm": null
+      },
+      "sourceIds": [
+        "schematic-image",
+        "photo-chip",
+        "photo-back"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-survey",
+      "label": "该SKU固件/主机示例调查",
+      "value": {
+        "internalSource": "No independently programmable accessory MCU established; hostlibraries/examples not accessory factoryimages",
+        "factoryExecutableFetched": false,
+        "guestBackendImplemented": false,
+        "UIFlowAndArduinoReferences": [
+          {
+            "title": "Module COMMU Arduino Quick Start",
+            "url": "/en/arduino/projects/module/module_commu",
+            "heading": "Arduino",
+            "status": "linked-not-executed"
+          },
+          {
+            "title": "Module COMMU Example with M5Core",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Modules/COMMU",
+            "heading": "Arduino",
+            "status": "linked-not-executed"
+          },
+          {
+            "title": "Module Commu UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/commu.html",
+            "heading": "UiFlow2",
+            "status": "linked-not-executed"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No host firmware relabeled as accessory factory image. Foundsource/manual is not a verified executable, M5Burner or Xiaozhi compatible target."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack M011 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4d270e76-0492-4385-854e-309bdb5bffac.jpg?v=1689323052",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4d270e76-0492-4385-854e-309bdb5bffac.jpg?v=1689323052",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 97846,
+      "sha256": "0a1ec9614b611e2935007ae327b25bd790fea2ea5132a885728848f7f5e6c304"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack M011 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_24214473-576c-47ca-82d7-896b2275974d.jpg?v=1689323052",
+      "archiveName": "photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_24214473-576c-47ca-82d7-896b2275974d.jpg?v=1689323052",
+      "fetchedAt": "2026-11-26T13:37:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 63976,
+      "sha256": "cd4c8f4b23cec69658e9e843880e27a487d12a6eb44565ca975fc117cdc70650"
+    },
+    {
+      "id": "compat-product-base-compatible",
+      "title": "Official compatibility tool raw product_base_compatible.json",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "archiveName": "product_base_compatible.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "fetchedAt": "2026-11-26T13:42:52Z",
+      "mediaType": "application/json",
+      "bytes": 15850,
+      "sha256": "1d55f3380b458244701d596affcd4b02f6d24d9324d2ed53d2ccaf4b55334cec"
+    },
+    {
+      "id": "related-module-type-a",
+      "title": "Manufacturer common Module_Type_A (candidate only, exact SKU not established)",
+      "kind": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_A/Structures/Module_Type_A.step",
+      "archiveName": "Module_Type_A.step",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_A/Structures/Module_Type_A.step",
+      "fetchedAt": "2026-11-26T13:46:29Z",
+      "mediaType": "text/plain",
+      "bytes": 44159,
+      "sha256": "acedfb9872fd84b656efb961865e8fe4bca6afd12db4e5d0e67bea79ec9cfcbc"
+    },
+    {
+      "id": "compat-product-core-define",
+      "title": "Official compatibility tool raw product_core_define.json",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "archiveName": "product_core_define.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "fetchedAt": "2026-11-26T13:42:52Z",
+      "mediaType": "application/json",
+      "bytes": 19892,
+      "sha256": "d063eb9871a25f0e5399a1bcb80c3e6e59179fc47b07ac919747e6e67cb7ab4e"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Module COMMU Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/953/module-commu.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/953/module-commu.pdf",
+      "fetchedAt": "2026-11-26T13:39:22Z",
+      "mediaType": "application/pdf",
+      "bytes": 224169,
+      "sha256": "87594888f5cdf9f2cc1d5a4f750ddf219cf395c9b9bfed0e366374285d4bff64"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack M011 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/commu-module",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/commu-module",
+      "fetchedAt": "2026-11-26T13:37:15Z",
+      "mediaType": "text/html",
+      "bytes": 705278,
+      "sha256": "a2baeee3d6fd8cef67bc08a6a5ca1fd303460ef9540c7bb96b47b747274a03de"
+    },
+    {
+      "id": "schematic-image",
+      "title": "M011 Schematics",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/commu/commu_sch_01.webp",
+      "kind": "schematic",
+      "archiveName": "schematic-image.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/commu/commu_sch_01.webp",
+      "fetchedAt": "2026-11-26T13:39:21Z",
+      "mediaType": "image/webp",
+      "bytes": 70286,
+      "sha256": "2b12b55cea9aab280c6c68dbc675cd3f565fa7a9000f3fdbea491d8a0a3dcfb5"
+    },
+    {
+      "id": "dimensions",
+      "title": "M011 Model Size",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/953/module-commu_page_01.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/953/module-commu_page_01.png",
+      "fetchedAt": "2026-11-26T13:39:20Z",
+      "mediaType": "image/jpg",
+      "bytes": 382332,
+      "sha256": "a2e01fab409126dc4d82195e6373d4f879b8bc4ddad4425817e974e47b394243"
+    },
+    {
+      "id": "compat-product-module-compatible",
+      "title": "Official compatibility tool raw product_module_compatible.json",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "archiveName": "product_module_compatible.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "fetchedAt": "2026-11-26T13:42:51Z",
+      "mediaType": "application/json",
+      "bytes": 40341,
+      "sha256": "63b9a6fe1a525acd111b5ffe73ed3fa62b065ba2c5b6e58b344c0addde6ddf34"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack M011 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avWAAtPlAAg6AL0op2A441.JPG?v=1689323053",
+      "archiveName": "photo-6.JPG",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avWAAtPlAAg6AL0op2A441.JPG?v=1689323053",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 132743,
+      "sha256": "ea8dc5700aaa9aa2d9c46f285a4d73ed9cffb358f5da01fcb88603044f37ea42"
+    },
+    {
+      "id": "related-module-type-b",
+      "title": "Manufacturer common Module_Type_B (candidate only, exact SKU not established)",
+      "kind": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_B/Structures/Module_Type_B.step",
+      "archiveName": "Module_Type_B.step",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_B/Structures/Module_Type_B.step",
+      "fetchedAt": "2026-11-26T13:46:29Z",
+      "mediaType": "text/plain",
+      "bytes": 93737,
+      "sha256": "c9d334ef63c54373f0a63668bbb42789534f6fc2d7fd467e8688eb5500fc13aa"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack M011 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_1614e492-7578-4020-b0da-cefc72ca9b7e.jpg?v=1689323053",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_1614e492-7578-4020-b0da-cefc72ca9b7e.jpg?v=1689323053",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 88480,
+      "sha256": "183117ca0bb1e604c74e165007e750236de29f294e3da153072ee7417e7a2f66"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack M011 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfl06auuAcR1RAAoLyQ0w1q8452.JPG?v=1689323053",
+      "archiveName": "photo-4.JPG",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfl06auuAcR1RAAoLyQ0w1q8452.JPG?v=1689323053",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 209657,
+      "sha256": "0998174dcb146c93aa5ce0f2516222b90f99d4b9f854bde3b44b954b1712cc58"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack M011 storefront shared photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M011-package.webp?v=1770280902",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M011-package.webp?v=1770280902",
+      "fetchedAt": "2026-11-26T13:37:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 68097,
+      "sha256": "084c790a79572851979c400f667a8c1f8a35b3f469ce5fd09cc79e13c9d1690a"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack M011 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avSAUZjQABKiYSh3VTY141.JPG?v=1689323053",
+      "archiveName": "photo-5.JPG",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avSAUZjQABKiYSh3VTY141.JPG?v=1689323053",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 373729,
+      "sha256": "549cb1c5022379b48e5738c7fd43f716223c3bfcf4839fc8ceda0b57b0adacfb"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack M011 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/COMMU.jpg?v=1566377183",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/COMMU.jpg?v=1566377183",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 77508,
+      "sha256": "731c141eefa05d8491c83ca092718993ab13bf11deea452b22a47f4300657752"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack M011 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_08228050-83ec-4c3a-8231-e98f5fe32fa3.jpg?v=1689323052",
+      "archiveName": "photo-9.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_08228050-83ec-4c3a-8231-e98f5fe32fa3.jpg?v=1689323052",
+      "fetchedAt": "2026-11-26T13:37:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 113744,
+      "sha256": "2328ac77439a2f6d2ba2dfeb4a04dd2b4b5b09421e5bd8fc2073f514f6d993e0"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack M011 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/HTB1ptdNXOnrK1Rjy1Xcq6yeDVXar.jpg?v=1689323053",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/HTB1ptdNXOnrK1Rjy1Xcq6yeDVXar.jpg?v=1689323053",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 79819,
+      "sha256": "2f1470ccc3424e3ae802977b57b31993acdd8f303f3f9de5a43f620dc37fe668"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack M011 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/M011",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_COMMU",
+      "fetchedAt": "2026-11-26T13:37:19Z",
+      "mediaType": "text/html",
+      "bytes": 130488,
+      "sha256": "386ed749c1efb4ff081eb2a556ca1d62d916fa4ff90fce769182accdc7e42edd"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack M011 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_24214473-576c-47ca-82d7-896b2275974d.jpg?v=1689323052",
+      "archiveName": "photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_24214473-576c-47ca-82d7-896b2275974d.jpg?v=1689323052",
+      "fetchedAt": "2026-11-26T13:37:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 63976,
+      "sha256": "cd4c8f4b23cec69658e9e843880e27a487d12a6eb44565ca975fc117cdc70650"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack M011 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfl06auuAcR1RAAoLyQ0w1q8452.JPG?v=1689323053",
+      "archiveName": "photo-4.JPG",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfl06auuAcR1RAAoLyQ0w1q8452.JPG?v=1689323053",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 209657,
+      "sha256": "0998174dcb146c93aa5ce0f2516222b90f99d4b9f854bde3b44b954b1712cc58"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack M011 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/COMMU.jpg?v=1566377183",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/COMMU.jpg?v=1566377183",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 77508,
+      "sha256": "731c141eefa05d8491c83ca092718993ab13bf11deea452b22a47f4300657752"
+    },
+    {
+      "id": "photo-chip",
+      "title": "M5Stack M011 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avSAUZjQABKiYSh3VTY141.JPG?v=1689323053",
+      "archiveName": "photo-5.JPG",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avSAUZjQABKiYSh3VTY141.JPG?v=1689323053",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 373729,
+      "sha256": "549cb1c5022379b48e5738c7fd43f716223c3bfcf4839fc8ceda0b57b0adacfb"
+    },
+    {
+      "id": "photo-ports",
+      "title": "M5Stack M011 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4d270e76-0492-4385-854e-309bdb5bffac.jpg?v=1689323052",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4d270e76-0492-4385-854e-309bdb5bffac.jpg?v=1689323052",
+      "fetchedAt": "2026-11-26T13:37:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 97846,
+      "sha256": "0a1ec9614b611e2935007ae327b25bd790fea2ea5132a885728848f7f5e6c304"
+    },
+    {
+      "id": "photo-back-extra",
+      "title": "M5Stack M011 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_08228050-83ec-4c3a-8231-e98f5fe32fa3.jpg?v=1689323052",
+      "archiveName": "photo-9.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_08228050-83ec-4c3a-8231-e98f5fe32fa3.jpg?v=1689323052",
+      "fetchedAt": "2026-11-26T13:37:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 113744,
+      "sha256": "2328ac77439a2f6d2ba2dfeb4a04dd2b4b5b09421e5bd8fc2073f514f6d993e0"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "manufacturer-tree",
+      "title": "Complete fixed manufacturer tree, exact M011 absent",
+      "kind": "manufacturer-cad-index",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "archiveName": "manufacturer-tree.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "fetchedAt": "2026-11-26T10:25:27Z",
+      "mediaType": "application/json",
+      "bytes": 244573,
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38",
+      "notes": "Original acquisition metadata retained losslessly: {\"acquisitionTitleOriginal\":\"Complete fixed manufacturer CAD index for exact U166 search\"}"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4d270e76-0492-4385-854e-309bdb5bffac.jpg?v=1689323052",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_24214473-576c-47ca-82d7-896b2275974d.jpg?v=1689323052",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-8.jpg"
+    },
+    {
+      "id": "compat-product-base-compatible",
+      "sourceId": "compat-product-base-compatible",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "localUrl": "./assets/m5stack-module-commu-m011/product_base_compatible.json"
+    },
+    {
+      "id": "related-module-type-a",
+      "sourceId": "related-module-type-a",
+      "role": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_A/Structures/Module_Type_A.step",
+      "localUrl": "./assets/m5stack-module-commu-m011/Module_Type_A.step"
+    },
+    {
+      "id": "compat-product-core-define",
+      "sourceId": "compat-product-core-define",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "localUrl": "./assets/m5stack-module-commu-m011/product_core_define.json"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/953/module-commu.pdf",
+      "localUrl": "./assets/m5stack-module-commu-m011/dimensions-pdf.pdf"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/commu/commu_sch_01.webp",
+      "localUrl": "./assets/m5stack-module-commu-m011/schematic-image.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/953/module-commu_page_01.png",
+      "localUrl": "./assets/m5stack-module-commu-m011/dimensions.png"
+    },
+    {
+      "id": "compat-product-module-compatible",
+      "sourceId": "compat-product-module-compatible",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "localUrl": "./assets/m5stack-module-commu-m011/product_module_compatible.json"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avWAAtPlAAg6AL0op2A441.JPG?v=1689323053"
+    },
+    {
+      "id": "related-module-type-b",
+      "sourceId": "related-module-type-b",
+      "role": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_B/Structures/Module_Type_B.step",
+      "localUrl": "./assets/m5stack-module-commu-m011/Module_Type_B.step"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_1614e492-7578-4020-b0da-cefc72ca9b7e.jpg?v=1689323053"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfl06auuAcR1RAAoLyQ0w1q8452.JPG?v=1689323053",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-4.JPG"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M011-package.webp?v=1770280902"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avSAUZjQABKiYSh3VTY141.JPG?v=1689323053",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-5.JPG"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/COMMU.jpg?v=1566377183",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_08228050-83ec-4c3a-8231-e98f5fe32fa3.jpg?v=1689323052",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-9.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/HTB1ptdNXOnrK1Rjy1Xcq6yeDVXar.jpg?v=1689323053"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_24214473-576c-47ca-82d7-896b2275974d.jpg?v=1689323052",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-8.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfl06auuAcR1RAAoLyQ0w1q8452.JPG?v=1689323053",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-4.JPG"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/COMMU.jpg?v=1566377183",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-chip",
+      "sourceId": "photo-chip",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/rB9kfV06avSAUZjQABKiYSh3VTY141.JPG?v=1689323053",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-5.JPG"
+    },
+    {
+      "id": "photo-ports",
+      "sourceId": "photo-ports",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4d270e76-0492-4385-854e-309bdb5bffac.jpg?v=1689323052",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-back-extra",
+      "sourceId": "photo-back-extra",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_08228050-83ec-4c3a-8231-e98f5fe32fa3.jpg?v=1689323052",
+      "localUrl": "./assets/m5stack-module-commu-m011/reference-photo-9.jpg"
+    },
+    {
+      "id": "manufacturer-tree",
+      "sourceId": "manufacturer-tree",
+      "role": "manufacturer-cad-index",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "localUrl": "./assets/m5stack-module-commu-m011/manufacturer-tree.json"
+    },
+    {
+      "id": "qwiic-spec",
+      "sourceId": "qwiic-spec",
+      "role": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-engineering",
+      "label": "PCB工程/隐藏安装",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions-pdf",
+        "schematic-image"
+      ],
+      "notes": "M011actual whitefront/greenback photographs support visible package positions and continuous edge; commonBnotches rejected. Full layer/routing, tiny package profiles and hidden mounts unknown."
+    },
+    {
+      "id": "physical-pin1",
+      "label": "本地pin1/插合/键槽",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-back"
+      ],
+      "notes": "Logical pin table does not establish every local3D mirror or fit. Connected anchors and cable states disabled."
+    },
+    {
+      "id": "purchased-revision",
+      "label": "实际购板硬件/固件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU/manual/current source does not prove user unit revision or flashedbinary."
+    },
+    {
+      "id": "dynamic-total-load",
+      "label": "动态总负载/总线边界",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "notes": "Host power/level/pullups/capacitance/line/thermal/current transitions not independently measured."
+    },
+    {
+      "id": "browser-hardware",
+      "label": "浏览器/固件/实物验收",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree and CPUqualitative views are not calibratedphoto-fit, browserWebGL/workbench/iframe, guestexecution or hardwareacceptance."
+    }
+  ],
+  "collectionNotes": [
+    "EachSKUindependently checked; electrical net/source tables, visible3D, actualhostrouting, guestbehavior and hardwareacceptance are separate.",
+    "Pure bundled cables/tools/screws excluded as standalone consumables; functional battery/antenna/connector assemblies retained or explicitly missing, never discarded by consumable label.",
+    "All marker notes SKU-specific; original source glyphs/photos preserved; no generated factory text or unsupported guest controls.",
+    "Schema source ID map (original to knowledge; original model-plan/HTTP receipt IDs unchanged): {\"compat-product_base_compatible\":\"compat-product-base-compatible\",\"compat-product_core_define\":\"compat-product-core-define\",\"compat-product_module_compatible\":\"compat-product-module-compatible\",\"related-module_type_a\":\"related-module-type-a\",\"related-module_type_b\":\"related-module-type-b\"}"
+  ]
+}

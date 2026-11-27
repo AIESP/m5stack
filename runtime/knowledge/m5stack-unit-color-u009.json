@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-color-u009",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-color-u009",
+  "title": "Unit Color / TCS3472",
+  "summary": "Unit Color / TCS3472，Grove I²C 传感器单元；当前为有来源外观预览，客体传感器行为尚未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T07:28:39Z",
+  "hardwareRevision": "U009; manufacturer CAD revision fixed, purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U009"
+  },
+  "facts": [
+    {
+      "id": "sensor-identity",
+      "label": "Exact SKU sensing/reader IC",
+      "value": "TCS3472",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "IC Model",
+      "value": "TCS3472",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "ADC Resolution",
+      "value": "16 bits per channel",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Programmable Gain",
+      "value": "1x / 4x / 16x / 60x",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Communication Interface",
+      "value": "I2C @0x29",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Product Size",
+      "value": "32.0 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Product Weight",
+      "value": "4.2g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 9.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Gross Weight",
+      "value": "10.0g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "grove-table-1",
+      "label": "Official per-wire interface table",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "i2c-address",
+      "label": "Documented 7-bit I²C address",
+      "value": 41,
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Source fact metadata retained verbatim: {\"hex\":\"0x29\"}."
+    },
+    {
+      "id": "grove-supply",
+      "label": "Documented Grove supply",
+      "value": 5,
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "unit": "V",
+      "notes": "Board connector supply, not a declaration of sensor silicon VDD or accepted host logic voltage."
+    },
+    {
+      "id": "native-shell-size",
+      "label": "Manufacturer shell assembled envelope",
+      "value": [
+        24,
+        32,
+        8
+      ],
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "basis": "cad-measurement",
+      "unit": "mm",
+      "method": "Retain native assembled shell pair and original triangles, rigid matrixRows only. See model-plan.json and verification.json. No fit/scale to reference."
+    },
+    {
+      "id": "single-port",
+      "label": "Exposed bus sockets",
+      "value": 1,
+      "sourceIds": [
+        "photo-1",
+        "photo-3"
+      ],
+      "basis": "image-measurement",
+      "method": "Inspect exact product front/back/oblique photos; one exposed Grove port, no downstream output socket seen.",
+      "uncertainty": "Hidden test pads and internal service connectors are not counted; external observed geometry only."
+    },
+    {
+      "id": "schematic-observation",
+      "label": "Observed official schematic circuit",
+      "value": "HT7533 3.3V regulator; R3/R4 4.7k pull-ups from SDA/SCL to3.3V; no MOSFET level translation shown. Two white0603 LEDs are supplied from VCC through1k resistors.",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official",
+      "notes": "Literal drawing observation, not PCB placement or a verification of the user hardware revision."
+    },
+    {
+      "id": "cross-brand-connection-plan",
+      "label": "Cross-brand Grove / Qwiic planning boundary",
+      "value": "Conditional adapter planning only: map named GND/power/SDA/SCL, not wire colors; Qwiic uses JST-SH1mm and3.3V power/logic, whereas the Unit documents HY2.0 and5V power. Never assume a passive cable supplies the required voltage or translates signals. The drawing indicates3.3V bus pull-ups, but5V module supply/LED drive remains separate. A mechanical adapter and verified separated power map are still required; no native3.3V power guarantee.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Peripheral firmware / host examples investigation",
+      "value": {
+        "status": "No independently flashable accessory MCU/image documented for this sensor/reader. Official host-side Arduino/UIFlow and EasyLoader links are documentation/example entries; not standalone accessory factory firmware. No exact accessory XiaoZhi or M5Burner image identified on this product page.",
+        "linkedResources": [
+          {
+            "title": "Unit Color Arduino Library",
+            "url": "https://github.com/adafruit/Adafruit_TCS34725",
+            "status": "linked"
+          },
+          {
+            "title": "Unit Color UiFlow1 Docs",
+            "url": "https://docs.m5stack.com/en/uiflow/blockly/unit/color",
+            "status": "linked"
+          },
+          {
+            "title": "Unit Color UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/color.html",
+            "status": "linked"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No binary downloaded, run, or mirrored. Host example provenance does not prove emulator peripheral support."
+    },
+    {
+      "id": "simulation-support",
+      "label": "Implemented platform support",
+      "value": "visual-only: source-backed local mesh/texture preview and inspection groups. No guest I²C register engine, driver response, power routing, insertion or sensor environment input implemented.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Board revision owned by the user cannot be inferred from SKU."
+    },
+    {
+      "id": "pcb-layout",
+      "label": "PCB layout and hidden component placement",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "notes": "Fixed manufacturer directory contains shell STL only; no PCB/Gerber/Footprints/board assembly CAD obtained. Estimated cavity board carries UNKNOWN."
+    },
+    {
+      "id": "port-pin1-3d",
+      "label": "Individual socket physical pin1 direction",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ],
+      "notes": "Named wire table is verified; mating view/pin1 mirror/hidden insertion depth not independently proven, so no connected cable."
+    },
+    {
+      "id": "current-budget",
+      "label": "Full board current budget",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Chip consumption or sensing table is not whole-board worst-case supply current; multi-module power budget unverified."
+    },
+    {
+      "id": "host-routes",
+      "label": "Per-host exact GPIO and rail control",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Requires exact host revision, actual chosen port, configurable I²C GPIO, onboard bus collisions and switched-rail review. No automatic family-wide host claim."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimensions",
+      "title": "image",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/COLOR/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/COLOR/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "fetchedAt": "2026-11-26T07:15:23Z",
+      "mediaType": "image/jpeg",
+      "bytes": 466971,
+      "sha256": "4b627c79d949d31da660204f8ba4f6c8c986bfa8682667eff3217af9cb3b354d"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U009 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/color-unit",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/color-unit",
+      "fetchedAt": "2026-11-26T07:14:07Z",
+      "mediaType": "text/html",
+      "bytes": 702697,
+      "sha256": "642b6e6ae7009485756961e4f005207f8335ca16052278ee17937536ced820cb"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U009 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U009.webp?v=1770187618",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U009.webp?v=1770187618",
+      "fetchedAt": "2026-11-26T07:14:11Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36906,
+      "sha256": "403202b0b3a6ae012d8f1359b96fdbd5d7e402da4c4d936c6c30be181cf1718a"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U009 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_3a18b934-9777-4f03-8396-3fb58c6a6706.jpg?v=1770187618",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_3a18b934-9777-4f03-8396-3fb58c6a6706.jpg?v=1770187618",
+      "fetchedAt": "2026-11-26T07:14:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18206,
+      "sha256": "e9dff071f47bdd5bbdbb4b7e60c30d7eaa26558f17d4b7539e12681604a29b33"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U009 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_01bae8de-bdad-4b10-8aaa-8a501d10241a.jpg?v=1652238321",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_01bae8de-bdad-4b10-8aaa-8a501d10241a.jpg?v=1652238321",
+      "fetchedAt": "2026-11-26T07:14:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 66849,
+      "sha256": "b1e7a39da072e9e748ff62fafb4a89470d0724aeafa4f7211a5d1e190e518990"
+    },
+    {
+      "id": "datasheet-1",
+      "title": "Datasheet-TCS3472",
+      "kind": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/TCS3472_en.pdf",
+      "archiveName": "datasheet-1.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/TCS3472_en.pdf",
+      "fetchedAt": "2026-11-26T07:15:19Z",
+      "mediaType": "application/pdf",
+      "bytes": 1136061,
+      "sha256": "9bb515dc4ee35dabb57161ef81cac28e06e8b79fae0cdbf85f1c087d703be7b6"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U009 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_36cb2fbc-0c70-4a50-9918-e33a9f3508d6.jpg?v=1770187618",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_36cb2fbc-0c70-4a50-9918-e33a9f3508d6.jpg?v=1770187618",
+      "fetchedAt": "2026-11-26T07:14:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28034,
+      "sha256": "c2b54bf94015fc4baddda482badcd8a87d07830fb0bea990bebc13735087efa2"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U009 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b21d2bfa-380a-4b6f-8b34-5e136b783578.webp?v=1770187618",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b21d2bfa-380a-4b6f-8b34-5e136b783578.webp?v=1770187618",
+      "fetchedAt": "2026-11-26T07:14:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 59831,
+      "sha256": "e09b6c68e785fa996154f036393ff2b8095fff8b01d3219c8f25519e100a3d56"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U009 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac3cd492-69c6-47c5-9618-7d98aac89524.jpg?v=1590366202",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac3cd492-69c6-47c5-9618-7d98aac89524.jpg?v=1590366202",
+      "fetchedAt": "2026-11-26T07:14:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34490,
+      "sha256": "b274bbe59d5ac09fd1dbf30a93feecbb249c993e556dd9df086583d280892221"
+    },
+    {
+      "id": "schematic",
+      "title": "Unit Color Schematics PDF",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/707/U009-UNIT_COLOR-SCHE.pdf",
+      "archiveName": "schematic.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/707/U009-UNIT_COLOR-SCHE.pdf",
+      "fetchedAt": "2026-11-26T07:15:22Z",
+      "mediaType": "application/pdf",
+      "bytes": 156908,
+      "sha256": "bb81350d869b9e76ae4db5649db856725cf65c42b3c7c294dbd2bbf6e411f886"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:18Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "schematic-image",
+      "title": "Preview",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/707/U009-UNIT_COLOR-SCHE_page_01.png",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/707/U009-UNIT_COLOR-SCHE_page_01.png",
+      "fetchedAt": "2026-11-26T07:15:22Z",
+      "mediaType": "image/jpg",
+      "bytes": 412424,
+      "sha256": "01245e56e695e1d7de3713bbacf1d9c6a82c2f45883eade6631eeef22dfefe02"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U009 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U009",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Color",
+      "fetchedAt": "2026-11-26T07:14:07Z",
+      "mediaType": "text/html",
+      "bytes": 137131,
+      "sha256": "e4e620d76c1747c3cea539094317159370a73a60769d3103a9188b549403cdd0"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "M5Stack U009 native CAD Unit_Color.stl",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U009_Unit_Color/Structures/Unit_Color.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U009_Unit_Color/Structures/Unit_Color.stl",
+      "fetchedAt": "2026-11-26T07:15:18Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 349084,
+      "sha256": "f8988a9951e56ef5d3594ab69dc16cdc48c19f186b9c2b30eb9234e94beb10f0"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/COLOR/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-color-u009/dimensions-reference.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U009.webp?v=1770187618"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_3a18b934-9777-4f03-8396-3fb58c6a6706.jpg?v=1770187618"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_01bae8de-bdad-4b10-8aaa-8a501d10241a.jpg?v=1652238321"
+    },
+    {
+      "id": "datasheet-1",
+      "sourceId": "datasheet-1",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/TCS3472_en.pdf"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_36cb2fbc-0c70-4a50-9918-e33a9f3508d6.jpg?v=1770187618",
+      "localUrl": "./assets/m5stack-unit-color-u009/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b21d2bfa-380a-4b6f-8b34-5e136b783578.webp?v=1770187618",
+      "localUrl": "./assets/m5stack-unit-color-u009/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac3cd492-69c6-47c5-9618-7d98aac89524.jpg?v=1590366202",
+      "localUrl": "./assets/m5stack-unit-color-u009/reference-photo-1.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/707/U009-UNIT_COLOR-SCHE.pdf"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/707/U009-UNIT_COLOR-SCHE_page_01.png",
+      "localUrl": "./assets/m5stack-unit-color-u009/schematic-reference.png"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U009_Unit_Color/Structures/Unit_Color.stl",
+      "localUrl": "./assets/m5stack-unit-color-u009/source.stl"
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU pages and native CAD retained independently; no sibling firmware/runtime alias.",
+    "Full original official page/PDF downloads are source receipts; committed reference photographs and textures remain manufacturer copyright, not relicensed under MIT.",
+    "ColorU009 and ToFU010 collide at0x29 on one passive bus. Hub fan-out does not isolate addresses; separate true mux channels must also be selected one at a time.",
+    "One Grove socket means no direct physical output daisy chain. Shared-bus fan-out requires a real passive hub; logical I²C mux branches differ from MCU expanders.",
+    "No implemented guest protocol is claimed by preview, metadata or offline render."
+  ]
+}

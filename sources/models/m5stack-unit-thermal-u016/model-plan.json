@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-thermal-u016",
+  "sku": "U016",
+  "title": "Thermal / MLX90640",
+  "kind": "thermal",
+  "dimensions": {
+    "width": 24,
+    "height": 32,
+    "depth": 8.6,
+    "unit": "mm"
+  },
+  "nativeCad": {
+    "sourceId": "manufacturer-cad",
+    "matrixRows": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        472.0688171386719
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -269.2234802246094
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        8.000016212463379
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 1,
+    "selectedComponents": [
+      {
+        "index": 0,
+        "name": "shell-front"
+      },
+      {
+        "index": 3,
+        "name": "shell-back"
+      }
+    ]
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Native separated print-layout duplicate; not another installed part."
+    },
+    {
+      "index": 2,
+      "reason": "Native separated print-layout duplicate; not another installed part."
+    }
+  ],
+  "retainedInputs": {
+    "source.stl": "df58b3db5e61ec45f7f202071f00375d07be2d1dbdc57a23681231247d9f3b34",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "dimensions.jpg": "a6e7eed3d8406d7d85d7e32142f273a08df08a2d4e3266cbfbd232d953faba7b",
+    "schematic-image.png": "18b13428c26c9d3c3155d47aca8f0dface250362abdaf1ee7f726acbf96ad966",
+    "schematic-pdf.pdf": "437347e46af501f6bb738543436464786ad37a6e984d45e6e2f67df44398c77e",
+    "sensor-datasheet.pdf": "6985079e9f5009e16dc2912a0c8b573ff2f28ba0e3cbb52cbb36c4e8a18d09c0",
+    "reference-photo-4.jpg": "8cda8e8904c8855cb438c0965889e4f3c7f45b00607a7dd6497634edad90682d",
+    "reference-photo-5.jpg": "f42cd33a2c7ebdab74ec13001ccb0775097f8f52f6c5b580bd3d309260a24121",
+    "reference-photo-1.jpg": "e975b1a04e443efe71aacaa84fcb805a13b38c7a60fdb368a7382685fc0023ea"
+  },
+  "textures": [
+    {
+      "file": "back-paper.webp",
+      "sourceId": "photo-back",
+      "sourceFile": "reference-photo-5.jpg",
+      "quadXY": [
+        [
+          274,
+          192
+        ],
+        [
+          524,
+          192
+        ],
+        [
+          524,
+          384
+        ],
+        [
+          274,
+          384
+        ]
+      ],
+      "outputPixels": [
+        750,
+        576
+      ],
+      "radiusPx": 8
+    },
+    {
+      "file": "thermal-window-photo.webp",
+      "sourceId": "photo-front",
+      "sourceFile": "reference-photo-4.jpg",
+      "quadXY": [
+        [
+          166,
+          272
+        ],
+        [
+          258,
+          272
+        ],
+        [
+          258,
+          364
+        ],
+        [
+          166,
+          364
+        ]
+      ],
+      "outputPixels": [
+        360,
+        360
+      ],
+      "radiusPx": 1,
+      "shape": "ellipse"
+    }
+  ],
+  "geometryRecipes": [
+    {
+      "id": "thermal-visible-rim",
+      "geometry": {
+        "type": "cylinder",
+        "radiusMm": 4.42,
+        "heightMm": 0.8,
+        "centerMm": [
+          0,
+          8,
+          7.8
+        ],
+        "rotationDegrees": [
+          0,
+          0,
+          0
+        ]
+      },
+      "role": "optics",
+      "color": "#5a5f6a",
+      "sourceIds": [
+        "dimensions",
+        "photo-front"
+      ],
+      "notes": "Source drawingφ9 visible optical package position; hidden metal can/lead lengths not invented."
+    },
+    {
+      "id": "thermal-passive-window",
+      "geometry": {
+        "type": "cylinder",
+        "radiusMm": 3.85,
+        "heightMm": 0.13,
+        "centerMm": [
+          0,
+          8,
+          8.265
+        ],
+        "rotationDegrees": [
+          0,
+          0,
+          0
+        ]
+      },
+      "role": "optics",
+      "color": "#263039",
+      "sourceIds": [
+        "photo-front",
+        "dimensions"
+      ],
+      "notes": "Passive unpowered optical face; no thermal frame or false heat-map output.",
+      "material": {
+        "roughness": 0.28,
+        "metalness": 0.15
+      }
+    },
+    {
+      "id": "fastener-back-head",
+      "geometry": {
+        "type": "cylinder",
+        "radiusMm": 1.6,
+        "heightMm": 0.6,
+        "centerMm": [
+          0,
+          -4.0,
+          0.4
+        ],
+        "rotationDegrees": [
+          0,
+          0,
+          0
+        ],
+        "cuts": [
+          {
+            "type": "plate",
+            "outlineMm": [
+              [
+                0.73,
+                0.0
+              ],
+              [
+                0.365,
+                0.632199
+              ],
+              [
+                -0.365,
+                0.632199
+              ],
+              [
+                -0.73,
+                0.0
+              ],
+              [
+                -0.365,
+                -0.632199
+              ],
+              [
+                0.365,
+                -0.632199
+              ]
+            ],
+            "depthMm": 0.45,
+            "centerMm": [
+              0,
+              -4.0,
+              0.12
+            ]
+          }
+        ]
+      },
+      "role": "metal",
+      "color": "#a6aca3",
+      "sourceIds": [
+        "photo-back",
+        "manufacturer-cad"
+      ],
+      "notes": "Source-visible recessed head only; shaft/thread/hidden mounting and actual teardown order unknown."
+    },
+    {
+      "id": "grove-rear-footprint-envelope",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          10.2,
+          3.2,
+          3
+        ],
+        "centerMm": [
+          0,
+          -9.45,
+          4.3
+        ],
+        "radiusMm": 0.1
+      },
+      "role": "connector",
+      "color": "#bc263a",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Photo-visible lower rear connector envelope; hidden bend/footprint not manufacturing verified."
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          21.4,
+          28.4,
+          1
+        ],
+        "centerMm": [
+          0,
+          0,
+          2.3
+        ],
+        "shape": "polygon",
+        "outlineMm": [
+          [
+            -10.7,
+            14.2
+          ],
+          [
+            10.7,
+            14.2
+          ],
+          [
+            10.7,
+            -0.5
+          ],
+          [
+            4.5,
+            -0.5
+          ],
+          [
+            4.5,
+            -7.5
+          ],
+          [
+            10.7,
+            -7.5
+          ],
+          [
+            10.7,
+            -14.2
+          ],
+          [
+            -10.7,
+            -14.2
+          ],
+          [
+            -10.7,
+            -7.5
+          ],
+          [
+            -4.5,
+            -7.5
+          ],
+          [
+            -4.5,
+            -0.5
+          ],
+          [
+            -10.7,
+            -0.5
+          ]
+        ],
+        "holesMm": [
+          [
+            [
+              2.85,
+              -4.0
+            ],
+            [
+              2.825618,
+              -3.628
+            ],
+            [
+              2.752889,
+              -3.262366
+            ],
+            [
+              2.633057,
+              -2.909352
+            ],
+            [
+              2.468172,
+              -2.575
+            ],
+            [
+              2.261057,
+              -2.26503
+            ],
+            [
+              2.015254,
+              -1.984746
+            ],
+            [
+              1.73497,
+              -1.738943
+            ],
+            [
+              1.425,
+              -1.531828
+            ],
+            [
+              1.090648,
+              -1.366943
+            ],
+            [
+              0.737634,
+              -1.247111
+            ],
+            [
+              0.372,
+              -1.174382
+            ],
+            [
+              0.0,
+              -1.15
+            ],
+            [
+              -0.372,
+              -1.174382
+            ],
+            [
+              -0.737634,
+              -1.247111
+            ],
+            [
+              -1.090648,
+              -1.366943
+            ],
+            [
+              -1.425,
+              -1.531828
+            ],
+            [
+              -1.73497,
+              -1.738943
+            ],
+            [
+              -2.015254,
+              -1.984746
+            ],
+            [
+              -2.261057,
+              -2.26503
+            ],
+            [
+              -2.468172,
+              -2.575
+            ],
+            [
+              -2.633057,
+              -2.909352
+            ],
+            [
+              -2.752889,
+              -3.262366
+            ],
+            [
+              -2.825618,
+              -3.628
+            ],
+            [
+              -2.85,
+              -4.0
+            ],
+            [
+              -2.825618,
+              -4.372
+            ],
+            [
+              -2.752889,
+              -4.737634
+            ],
+            [
+              -2.633057,
+              -5.090648
+            ],
+            [
+              -2.468172,
+              -5.425
+            ],
+            [
+              -2.261057,
+              -5.73497
+            ],
+            [
+              -2.015254,
+              -6.015254
+            ],
+            [
+              -1.73497,
+              -6.261057
+            ],
+            [
+              -1.425,
+              -6.468172
+            ],
+            [
+              -1.090648,
+              -6.633057
+            ],
+            [
+              -0.737634,
+              -6.752889
+            ],
+            [
+              -0.372,
+              -6.825618
+            ],
+            [
+              -0.0,
+              -6.85
+            ],
+            [
+              0.372,
+              -6.825618
+            ],
+            [
+              0.737634,
+              -6.752889
+            ],
+            [
+              1.090648,
+              -6.633057
+            ],
+            [
+              1.425,
+              -6.468172
+            ],
+            [
+              1.73497,
+              -6.261057
+            ],
+            [
+              2.015254,
+              -6.015254
+            ],
+            [
+              2.261057,
+              -5.73497
+            ],
+            [
+              2.468172,
+              -5.425
+            ],
+            [
+              2.633057,
+              -5.090648
+            ],
+            [
+              2.752889,
+              -4.737634
+            ],
+            [
+              2.825618,
+              -4.372
+            ]
+          ]
+        ],
+        "labelSide": "both",
+        "labelSizeMm": [
+          14,
+          4
+        ],
+        "labelOffsetMm": [
+          0,
+          7
+        ]
+      },
+      "color": "#7e8a80",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad",
+        "photo-back"
+      ],
+      "notes": "UNKNOWN internal board envelope only; side/central clearance preserves source case mounting paths, not verified PCB routing/notches/drilling."
+    },
+    {
+      "id": "thermal-window-photo",
+      "kind": "label",
+      "texture": "thermal-window-photo.webp",
+      "geometry": {
+        "sizeMm": [
+          8.7,
+          8.7
+        ],
+        "centerMm": [
+          0,
+          8,
+          8.345
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "Original source optical face appearance, no generated sensor heatmap or guest output."
+    },
+    {
+      "id": "grove-1",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#bc263a",
+      "housingVariant": "open-roof",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          0,
+          -16.0,
+          6.0
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-front",
+        "photo-oblique",
+        "dimensions"
+      ],
+      "notes": "Nominal2mm pitch, open cavity/four contacts. Localpin1/mirror and hidden mating depth unknown; cable disabled."
+    }
+  ],
+  "surfacePatches": [
+    {
+      "id": "back-paper",
+      "texture": "back-paper.webp",
+      "boundsMm": [
+        -8.2,
+        0.5,
+        8.2,
+        13.1
+      ],
+      "side": "back",
+      "supportPart": "shell-back",
+      "sourceIds": [
+        "photo-back",
+        "manufacturer-cad"
+      ],
+      "supportZRangeMm": [
+        -0.01,
+        0.5
+      ]
+    }
+  ],
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      32,
+      8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-cover",
+        "label": "Exact native front / source paper",
+        "parts": [
+          "shell-front"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          18
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-front"
+        ],
+        "notes": "Viewing separation only; source native front and its paper remain together. Board/optics/shaft/nativecap and soldered ports fixed, not verified mechanical disassembly."
+      },
+      {
+        "id": "back-cover",
+        "label": "Exact native back / paper / visible head",
+        "parts": [
+          "shell-back",
+          "fastener-back-head",
+          "back-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -24
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-back"
+        ],
+        "notes": "Viewing separation only; paper/visiblehead follow cover. Hidden shaft/teardown unknown; fixed board/sensor/ports rigid."
+      }
+    ]
+  },
+  "referencePhotos": [
+    {
+      "sourceId": "photo-front",
+      "file": "reference-photo-4.jpg",
+      "view": "front"
+    },
+    {
+      "sourceId": "photo-back",
+      "file": "reference-photo-5.jpg",
+      "view": "back"
+    },
+    {
+      "sourceId": "photo-oblique",
+      "file": "reference-photo-1.jpg",
+      "view": "oblique"
+    }
+  ],
+  "connectorAnchors": [
+    {
+      "id": "grove-1",
+      "type": "HY2.0-4P",
+      "centerMm": [
+        0,
+        -16.0,
+        6.0
+      ],
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "outwardNormal": [
+        0,
+        -1,
+        0
+      ],
+      "pin1Orientation": "unknown",
+      "allowConnections": false,
+      "sourceIds": [
+        "dimensions",
+        "photo-oblique"
+      ],
+      "basis": "image-measurement"
+    }
+  ],
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceLicense": "Manufacturer native CAD MIT; LICENSE-M5Stack.txt retained. U166 independent drawing/photo reconstruction, not factory CAD.",
+    "photoRights": "Official photos retain manufacturer copyright; no separately verified open redistribution license. Not relicensed under projectMIT.",
+    "sourceArchives": {},
+    "sourceScope": "Exact SKU inspected independently, no controller/protocol/geometry inherited by family identity. Native components unit rigid; visible source-estimates and unknown engineering explicit.",
+    "sources": [
+      {
+        "id": "photo-7",
+        "title": "M5Stack U016 storefront shared photo 7",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_35b8166a-2656-4edd-b836-d0850e65c99f.jpg?v=1676450683",
+        "archiveName": "photo-7.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_35b8166a-2656-4edd-b836-d0850e65c99f.jpg?v=1676450683",
+        "fetchedAt": "2026-11-26T10:00:20Z",
+        "mediaType": "image/jpeg",
+        "bytes": 77301,
+        "sha256": "fce93fc6c046bd245c41f82f077db2ef7005ccde0f34b2eb95fd72b24e5ac6d0"
+      },
+      {
+        "id": "dimensions",
+        "title": "U016 Model Size",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/thermal/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+        "kind": "dimension-drawing",
+        "archiveName": "dimensions.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/thermal/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+        "fetchedAt": "2026-11-26T10:05:10Z",
+        "mediaType": "image/jpeg",
+        "bytes": 504787,
+        "sha256": "a6e7eed3d8406d7d85d7e32142f273a08df08a2d4e3266cbfbd232d953faba7b"
+      },
+      {
+        "id": "official-shop",
+        "title": "M5Stack U016 official storefront",
+        "kind": "product-page",
+        "url": "https://shop.m5stack.com/products/thermal-camera",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/thermal-camera",
+        "fetchedAt": "2026-11-26T10:00:17Z",
+        "mediaType": "text/html",
+        "bytes": 670286,
+        "sha256": "c75cd51de62ea92c5c4f6fc85e1e713214eb80f47d2dabdf6409baabb8ea6595"
+      },
+      {
+        "id": "photo-5",
+        "title": "M5Stack U016 storefront shared photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+        "fetchedAt": "2026-11-26T10:00:19Z",
+        "mediaType": "image/jpeg",
+        "bytes": 34380,
+        "sha256": "f42cd33a2c7ebdab74ec13001ccb0775097f8f52f6c5b580bd3d309260a24121"
+      },
+      {
+        "id": "schematic-pdf",
+        "title": "Unit Thermal Schematics PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE.pdf",
+        "kind": "schematic",
+        "archiveName": "schematic-pdf.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE.pdf",
+        "fetchedAt": "2026-11-26T10:05:09Z",
+        "mediaType": "application/pdf",
+        "bytes": 111105,
+        "sha256": "437347e46af501f6bb738543436464786ad37a6e984d45e6e2f67df44398c77e"
+      },
+      {
+        "id": "photo-2",
+        "title": "M5Stack U016 storefront shared photo 2",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a33cab50-117a-4339-b79d-a796158cb4d9.jpg?v=1676450683",
+        "archiveName": "photo-2.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a33cab50-117a-4339-b79d-a796158cb4d9.jpg?v=1676450683",
+        "fetchedAt": "2026-11-26T10:00:16Z",
+        "mediaType": "image/jpeg",
+        "bytes": 70540,
+        "sha256": "7f9e319bcee0e8807b075a1cca4c06632d79cbd927d896f227273c8eadaee421"
+      },
+      {
+        "id": "photo-8",
+        "title": "M5Stack U016 storefront shared photo 8",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U016-package.webp?v=1768537849",
+        "archiveName": "photo-8.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U016-package.webp?v=1768537849",
+        "fetchedAt": "2026-11-26T10:00:20Z",
+        "mediaType": "image/jpeg",
+        "bytes": 50913,
+        "sha256": "3e8487f8c993f7cfc061da2c1be61725c7aa41ec3422f2d79c122ae42a66f1ec"
+      },
+      {
+        "id": "photo-6",
+        "title": "M5Stack U016 storefront shared photo 6",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_c5bf8745-2550-43af-8562-2f5166ae7655.jpg?v=1676450684",
+        "archiveName": "photo-6.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_c5bf8745-2550-43af-8562-2f5166ae7655.jpg?v=1676450684",
+        "fetchedAt": "2026-11-26T10:00:19Z",
+        "mediaType": "image/jpeg",
+        "bytes": 77600,
+        "sha256": "bdd8e5128dd8de33ebc90351d38db5965c2ad9001aa338308d4365a97d061c0c"
+      },
+      {
+        "id": "photo-4",
+        "title": "M5Stack U016 storefront shared photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+        "fetchedAt": "2026-11-26T10:00:20Z",
+        "mediaType": "image/jpeg",
+        "bytes": 31145,
+        "sha256": "8cda8e8904c8855cb438c0965889e4f3c7f45b00607a7dd6497634edad90682d"
+      },
+      {
+        "id": "photo-1",
+        "title": "M5Stack U016 storefront shared photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+        "fetchedAt": "2026-11-26T10:00:16Z",
+        "mediaType": "image/jpeg",
+        "bytes": 32875,
+        "sha256": "e975b1a04e443efe71aacaa84fcb805a13b38c7a60fdb368a7382685fc0023ea"
+      },
+      {
+        "id": "schematic-image",
+        "title": "U016 Schematics",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE_page_01.png",
+        "kind": "schematic",
+        "archiveName": "schematic-image.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/708/U016-UNIT_THERMAL-SCHE_page_01.png",
+        "fetchedAt": "2026-11-26T10:05:08Z",
+        "mediaType": "image/jpg",
+        "bytes": 378876,
+        "sha256": "18b13428c26c9d3c3155d47aca8f0dface250362abdaf1ee7f726acbf96ad966"
+      },
+      {
+        "id": "photo-3",
+        "title": "M5Stack U016 storefront shared photo 3",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_da61404e-59a2-4ba6-88bc-b23dcb59fc24.jpg?v=1676450684",
+        "archiveName": "photo-3.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_da61404e-59a2-4ba6-88bc-b23dcb59fc24.jpg?v=1676450684",
+        "fetchedAt": "2026-11-26T10:00:19Z",
+        "mediaType": "image/jpeg",
+        "bytes": 17332,
+        "sha256": "c3f9fcc9ad4e8bb378dee6401cd74fd52b919a768953461c973e6035aa35d48a"
+      },
+      {
+        "id": "official-docs",
+        "title": "M5Stack U016 official docs",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/products/sku/U016",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Thermal",
+        "fetchedAt": "2026-11-26T10:00:22Z",
+        "mediaType": "text/html",
+        "bytes": 139400,
+        "sha256": "71a8d8a28b538f6332b44cef4706c98657e07702abbb41ffbad422fb67e5eee3"
+      },
+      {
+        "id": "sensor-datasheet",
+        "title": "sensor-datasheet linked by exact official SKU docs",
+        "kind": "datasheet",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90640-Datasheet-Melexis_en.pdf",
+        "archiveName": "sensor-datasheet.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/hat/MLX90640-Datasheet-Melexis_en.pdf",
+        "fetchedAt": "2026-11-26T10:21:29Z",
+        "mediaType": "application/pdf",
+        "bytes": 2937265,
+        "sha256": "6985079e9f5009e16dc2912a0c8b573ff2f28ba0e3cbb52cbb36c4e8a18d09c0"
+      },
+      {
+        "id": "manufacturer-cad",
+        "title": "Exact U016 official shell STL",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U016_Unit_Thermal/Structures/Unit_Thermal.stl",
+        "archiveName": "source.stl",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U016_Unit_Thermal/Structures/Unit_Thermal.stl",
+        "fetchedAt": "2026-11-26T10:05:07Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 330684,
+        "sha256": "df58b3db5e61ec45f7f202071f00375d07be2d1dbdc57a23681231247d9f3b34"
+      },
+      {
+        "id": "cad-license",
+        "title": "M5Stack hardware CAD MIT license",
+        "kind": "license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T07:15:11Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+      },
+      {
+        "id": "photo-front",
+        "title": "M5Stack U016 storefront shared photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_35c0621c-2674-4b40-8967-ad434e286d49.jpg?v=1676450683",
+        "fetchedAt": "2026-11-26T10:00:20Z",
+        "mediaType": "image/jpeg",
+        "bytes": 31145,
+        "sha256": "8cda8e8904c8855cb438c0965889e4f3c7f45b00607a7dd6497634edad90682d"
+      },
+      {
+        "id": "photo-back",
+        "title": "M5Stack U016 storefront shared photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_252ae102-8954-4434-988f-3fd1152b1e0c.jpg?v=1676450683",
+        "fetchedAt": "2026-11-26T10:00:19Z",
+        "mediaType": "image/jpeg",
+        "bytes": 34380,
+        "sha256": "f42cd33a2c7ebdab74ec13001ccb0775097f8f52f6c5b580bd3d309260a24121"
+      },
+      {
+        "id": "photo-oblique",
+        "title": "M5Stack U016 storefront shared photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_09ce5e47-b036-48d3-94e0-63cf00f0ebf0.jpg?v=1676450682",
+        "fetchedAt": "2026-11-26T10:00:16Z",
+        "mediaType": "image/jpeg",
+        "bytes": 32875,
+        "sha256": "e975b1a04e443efe71aacaa84fcb805a13b38c7a60fdb368a7382685fc0023ea"
+      }
+    ]
+  },
+  "limitations": [
+    "仅来源知识和静态3D；没有客体寄存器/时序、固件执行、输入刺激/输出或实机验证。",
+    "四件精确SKU厂家STL保持原三角形/刚性变换/毫米单位，打印副本不当组件；U166无精确CAD，单独按图纸与照片建裸板/玻璃/接口。",
+    "PCB工程、层叠和隐藏安装未知；U130照片板形/可见部件、U166图纸1mm板厚与照片外观不等于工程CAD。UNKNOWN作者注记与厂家贴纸分离。",
+    "接口逻辑脚位按精确SKU原理图记录；局部物理pin1/镜像/插合与实际主机电气安全未认证，不开放线缆或已连接锚点。",
+    "CPU定性视图和实际Three检查只验证显示/装配边界；同角度数值拟合、浏览器/工作台/iframe、固件和硬件待验收。"
+  ],
+  "reproducer": {
+    "file": "tools/rebuild-accessory-batch26.py",
+    "sha256": "33c1038cb23b5c5864281016b6a51f1eb74ac0b5a5ca0aa3d2d0f5bd89d4e7c7",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "trimesh": "5.2.0",
+      "Pillow": "13.0.0",
+      "cadquery": "2.7.0",
+      "OpenCV": "4.12.0.88",
+      "Shapely": "2.1.2"
+    }
+  }
+}

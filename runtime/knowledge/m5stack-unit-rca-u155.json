@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-rca-u155",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-rca-u155",
+  "title": "RCA Passive A/V Switch",
+  "summary": "RCA Passive A/V Switch功能配件；有来源静态3D与接口知识，未实现客体行为。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T11:50:29Z",
+  "hardwareRevision": "U155; purchased circuit/firmware revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U155"
+  },
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "Interface",
+      "value": "RCA female",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Switch",
+      "value": "Internal dual-channel switching",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Product Size",
+      "value": "36.4 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Product Weight",
+      "value": "5.4g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 9.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Gross Weight",
+      "value": "10.9g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit RCA",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.B",
+          "GND",
+          "5V",
+          "AIN-2",
+          "AIN-1"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "controller",
+      "label": "Exact SKU circuit",
+      "value": "Passive SPDT + RCA",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "external-interface",
+      "label": "Connector logical roles",
+      "value": {
+        "protocol": "analog-switch",
+        "nominalPowerPinV": 5,
+        "powerPinUsed": false,
+        "default7BitAddress": null,
+        "roles": {
+          "black": "GND",
+          "red": "NC (5V label)",
+          "yellow": "AIN-2 (IO1)",
+          "white": "AIN-1 (IO2)"
+        }
+      },
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Nominal red-wire voltage is separate from signal voltage. Physical3Dpin1/mirror/matingfit unknown; anchors disabled."
+    },
+    {
+      "id": "exact-circuit-observation",
+      "label": "精确SKU电路观察",
+      "value": "纯被动板：J1的5V脚未接。SPDT选择IO1或IO2，经标为L2/4.7R的串联件接RCA SIG，R1=75Ω对AGND，AGND经R2=0Ω接GND。参考字母L不证明电感单位，保留图上4.7R。无编解码器、ADC、DAC或有源缓冲；红线5V标签不等于整板需要5V。",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "topology-plan",
+      "label": "多模块/菊链/Hub方案",
+      "value": "一个RCA通道选择两个Grove模拟脚之一，不是同时两路/立体声/分离视频转换。并联Hub会并联75Ω负载或多个模拟源，不能独立寻址；需要真实模拟开关/缓冲/独立引脚。实际主机引脚可能仅输入或没有DAC，需核对可驱动阻抗、电流、波形/带宽、接收端终端及公共地。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "跨品牌电气边界",
+      "value": "Qwiic I²C不是模拟音视频，机械适配不能转换；即使红色电源脚未用，75Ω负载也不能接到任意I²C/数字输出并声称兼容。其他品牌RCA按中心SIG/外壳GND、幅度/终端和主机电气逐项核对。",
+      "sourceIds": [
+        "schematic-pdf",
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "future-behavior",
+      "label": "行为实现边界",
+      "value": "后续需选定物理开关位置、GPIO/DAC/I²S等实际主机输出路由及音视频采样/时序；该被动板本身不生成帧或音频。当前开关和中空RCA座仅静态外观，没有可点输入或客体AV输出。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "精确主机绑定",
+      "value": "按所选Core/Stick/Atom/其他品牌精确型号、已实现控制器、端口GPIO/电压/上拉/电源流向绑定；示例不是运行验证，不合并主机所有内外总线，不以家族名继承兼容。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "geometry-scope",
+      "label": "完整装配与商品规格口径",
+      "value": {
+        "completeModelMm": {
+          "width": 24,
+          "height": 36.4,
+          "depth": 14.7,
+          "unit": "mm"
+        },
+        "referenceCaseOrTableMm": [
+          24,
+          32,
+          8
+        ],
+        "nativeCad": "Fixed exact SKU native case, rigid originaltriangles",
+        "scope": "Original nominal case/table dimensions separately recorded in knowledge; complete dimensions include source-drawn protrusions/ears, not scale-normalized."
+      },
+      "sourceIds": [
+        "dimensions",
+        "photo-front"
+      ],
+      "basis": "official",
+      "notes": "A045-B full ears40mm, Fan shaft adds2.6mm, RCA full depth14.7mm per source drawing; raw manufacturer table facts preserved above. Derived outline/tolerances not metrology acceptance."
+    },
+    {
+      "id": "passive-power-and-load",
+      "label": "供电与负载边界",
+      "value": {
+        "redPowerPinConnected": false,
+        "shuntOhms": 75,
+        "AGNDToGND0Ohms": true,
+        "seriesComponentAsDrawn": "L2,4.7R",
+        "codec": false
+      },
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "An external75ohm receiver adds load to the drawn75ohm shunt. Actualdrive requirement depends on route/waveform and externaltermination, not just connectorfit."
+    },
+    {
+      "id": "host-firmware-links",
+      "label": "主机示例调查",
+      "value": {
+        "references": [
+          {
+            "title": "Unit RCA Test Example",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/RCA",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          },
+          {
+            "title": "Unit RCA UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/rca.html",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          }
+        ],
+        "accessoryGuestBehaviorImplemented": false
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Reference links only, no host/flash-target identity or firmware execution claimed. DirectLED/motor/passiveASIC Units have no discoveredperipheralMCUimage; Zigbeeinternalmoduleimageunknown."
+    },
+    {
+      "id": "source-observation-case-vs-complete-depth",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "case-vs-complete-depth",
+        "sourceIds": [
+          "official-docs",
+          "dimensions"
+        ],
+        "notes": "Producttable8mm is nativecase depth; wholeunitdrawing explicitly14.7mm includingraisedjack. Model retains14.7, not compressedto8."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack U155 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_83cf76f8-9288-4ef1-bb7e-d72f7b15879f.jpg?v=1766635462",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_83cf76f8-9288-4ef1-bb7e-d72f7b15879f.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25445,
+      "sha256": "67cda17fdb682fef6b03da2c99df9aad53a4dd60d2876f5a514fe62a63368ad0"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack U155 storefront shared photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/13_6bc2b78c-3e31-42d5-aee9-420ab0b4e67d.jpg?v=1669948375",
+      "archiveName": "photo-10.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/13_6bc2b78c-3e31-42d5-aee9-420ab0b4e67d.jpg?v=1669948375",
+      "fetchedAt": "2026-11-26T10:44:10Z",
+      "mediaType": "image/jpeg",
+      "bytes": 35875,
+      "sha256": "e97a7697441088d224944398a076ca20b718d62f02e8bc4739fd3e0a62aaf5e8"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U155 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_93b0207d-da13-4c79-8cb5-96ada8da522f.jpg?v=1669948374",
+      "archiveName": "photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_93b0207d-da13-4c79-8cb5-96ada8da522f.jpg?v=1669948374",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37005,
+      "sha256": "356bd4c1939b97a94f306e92467b9272091a84ed64743b7ffb91708ceb948f03"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U155 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/rca-audio-video-composite-unit",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/rca-audio-video-composite-unit",
+      "fetchedAt": "2026-11-26T10:44:04Z",
+      "mediaType": "text/html",
+      "bytes": 686577,
+      "sha256": "4a0ae9a1c7580222329b1f445d34c43d3788c23025b79d2b26967691cdc7823a"
+    },
+    {
+      "id": "dimensions",
+      "title": "U155 Model Size",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/RCA/img-35ebdaa2-f972-46ac-b132-8cbf2438c5d7.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/RCA/img-35ebdaa2-f972-46ac-b132-8cbf2438c5d7.png",
+      "fetchedAt": "2026-11-26T10:45:33Z",
+      "mediaType": "image/png",
+      "bytes": 372742,
+      "sha256": "7510f1b2d070bf98848790badc41cb43a0d2ce4605fe75605ce19717962c5df5"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U155 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_b2725fe1-c9db-432d-a5e4-c19dc2c67f20.jpg?v=1766635462",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_b2725fe1-c9db-432d-a5e4-c19dc2c67f20.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25126,
+      "sha256": "845ff96728ac37c3a587b7afb46a7aa7e771373a24525f5c4ec7dadf98b1298b"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit RCA Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/609/SCH_UNIT_RCA.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/609/SCH_UNIT_RCA.pdf",
+      "fetchedAt": "2026-11-26T10:45:29Z",
+      "mediaType": "application/pdf",
+      "bytes": 25312,
+      "sha256": "6e134b0a32ea4955f8fd2b46085ec862abbcc07940dd1dd8433b2e91059bce72"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U155 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_872b280f-31d9-462a-8d7a-2d412d048fa0.jpg?v=1766635462",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_872b280f-31d9-462a-8d7a-2d412d048fa0.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 105083,
+      "sha256": "51f40df205aef1cb128717e6ead38a307ad5681d590a31bc12dd9bda455bb68b"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U155 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_177689ad-94d1-4c51-9932-2b8fa07f0104.jpg?v=1766635462",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_177689ad-94d1-4c51-9932-2b8fa07f0104.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31669,
+      "sha256": "11979e2791c7fdbdb6a7c2e61fa885cb277de40b89eabe805d1a5ea91799e4f8"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U155 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_8d55737e-c1e4-415c-aba8-cc55bd0a6a59.jpg?v=1766635462",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_8d55737e-c1e4-415c-aba8-cc55bd0a6a59.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31187,
+      "sha256": "cc396221a47d7205cc63f89e5409afe1e4a3b7eb7246f00715c0c903db6c92df"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U155 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e07ec943-5c9e-482b-abe6-bc65637b0277.jpg?v=1669948375",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e07ec943-5c9e-482b-abe6-bc65637b0277.jpg?v=1669948375",
+      "fetchedAt": "2026-11-26T10:44:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 39168,
+      "sha256": "9a8ad46051985bd7cf7b00ee008f657d7a0db2a0f3a00f230b5a84b7e6d42389"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U155 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_96a8b1a4-b431-45e2-b0bf-4c835b5f633d.jpg?v=1669948373",
+      "archiveName": "photo-9.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_96a8b1a4-b431-45e2-b0bf-4c835b5f633d.jpg?v=1669948373",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 49395,
+      "sha256": "4b1dcb739a213f3abd6bb068cfe9628229123b25e3c74715e8f3644806bf7ae7"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U155 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/609/SCH_UNIT_RCA_sch_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/609/SCH_UNIT_RCA_sch_01.png",
+      "fetchedAt": "2026-11-26T10:45:28Z",
+      "mediaType": "image/jpg",
+      "bytes": 193197,
+      "sha256": "559a74e5c55a67027d446228793c534b237d8402a4551b432015bc1bfa2cb00a"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U155 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_698f9390-6f6f-4fe3-bd44-9a99cfd0542b.jpg?v=1766635462",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_698f9390-6f6f-4fe3-bd44-9a99cfd0542b.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24144,
+      "sha256": "6eb17fbeefe064bc6b31a69df90fffba4f46dbdd02b5b6d180cdfd97a724b02e"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U155 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U155",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RCA",
+      "fetchedAt": "2026-11-26T10:44:09Z",
+      "mediaType": "text/html",
+      "bytes": 137700,
+      "sha256": "e5ae56f0b36841d6fa6f6d717310a6587b133bbdbdc0b38ce6a5b74fdfefefa0"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U155 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U155_Unit_RCA/Structures/Unit_RCA.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U155_Unit_RCA/Structures/Unit_RCA.stl",
+      "fetchedAt": "2026-11-26T10:45:29Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 321684,
+      "sha256": "82616e77c8980f785fb69b6df22d0d99c9c78868d086c7907738042e2a97deef"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U155 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_83cf76f8-9288-4ef1-bb7e-d72f7b15879f.jpg?v=1766635462",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_83cf76f8-9288-4ef1-bb7e-d72f7b15879f.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25445,
+      "sha256": "67cda17fdb682fef6b03da2c99df9aad53a4dd60d2876f5a514fe62a63368ad0"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U155 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_b2725fe1-c9db-432d-a5e4-c19dc2c67f20.jpg?v=1766635462",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_b2725fe1-c9db-432d-a5e4-c19dc2c67f20.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25126,
+      "sha256": "845ff96728ac37c3a587b7afb46a7aa7e771373a24525f5c4ec7dadf98b1298b"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U155 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_698f9390-6f6f-4fe3-bd44-9a99cfd0542b.jpg?v=1766635462",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_698f9390-6f6f-4fe3-bd44-9a99cfd0542b.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24144,
+      "sha256": "6eb17fbeefe064bc6b31a69df90fffba4f46dbdd02b5b6d180cdfd97a724b02e"
+    },
+    {
+      "id": "photo-board-front",
+      "title": "M5Stack U155 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_96a8b1a4-b431-45e2-b0bf-4c835b5f633d.jpg?v=1669948373",
+      "archiveName": "photo-9.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_96a8b1a4-b431-45e2-b0bf-4c835b5f633d.jpg?v=1669948373",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 49395,
+      "sha256": "4b1dcb739a213f3abd6bb068cfe9628229123b25e3c74715e8f3644806bf7ae7"
+    },
+    {
+      "id": "photo-port",
+      "title": "M5Stack U155 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_177689ad-94d1-4c51-9932-2b8fa07f0104.jpg?v=1766635462",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_177689ad-94d1-4c51-9932-2b8fa07f0104.jpg?v=1766635462",
+      "fetchedAt": "2026-11-26T10:44:07Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31669,
+      "sha256": "11979e2791c7fdbdb6a7c2e61fa885cb277de40b89eabe805d1a5ea91799e4f8"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_83cf76f8-9288-4ef1-bb7e-d72f7b15879f.jpg?v=1766635462",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/13_6bc2b78c-3e31-42d5-aee9-420ab0b4e67d.jpg?v=1669948375"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_93b0207d-da13-4c79-8cb5-96ada8da522f.jpg?v=1669948374"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/RCA/img-35ebdaa2-f972-46ac-b132-8cbf2438c5d7.png",
+      "localUrl": "./assets/m5stack-unit-rca-u155/dimensions.png"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_b2725fe1-c9db-432d-a5e4-c19dc2c67f20.jpg?v=1766635462",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-5.jpg"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/609/SCH_UNIT_RCA.pdf",
+      "localUrl": "./assets/m5stack-unit-rca-u155/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_872b280f-31d9-462a-8d7a-2d412d048fa0.jpg?v=1766635462"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_177689ad-94d1-4c51-9932-2b8fa07f0104.jpg?v=1766635462",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_8d55737e-c1e4-415c-aba8-cc55bd0a6a59.jpg?v=1766635462"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e07ec943-5c9e-482b-abe6-bc65637b0277.jpg?v=1669948375"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_96a8b1a4-b431-45e2-b0bf-4c835b5f633d.jpg?v=1669948373",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-9.jpg"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/609/SCH_UNIT_RCA_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-rca-u155/schematic-image.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_698f9390-6f6f-4fe3-bd44-9a99cfd0542b.jpg?v=1766635462",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-3.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U155_Unit_RCA/Structures/Unit_RCA.stl",
+      "localUrl": "./assets/m5stack-unit-rca-u155/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_83cf76f8-9288-4ef1-bb7e-d72f7b15879f.jpg?v=1766635462",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_b2725fe1-c9db-432d-a5e4-c19dc2c67f20.jpg?v=1766635462",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_698f9390-6f6f-4fe3-bd44-9a99cfd0542b.jpg?v=1766635462",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-board-front",
+      "sourceId": "photo-board-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_96a8b1a4-b431-45e2-b0bf-4c835b5f633d.jpg?v=1669948373",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-9.jpg"
+    },
+    {
+      "id": "photo-port",
+      "sourceId": "photo-port",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_177689ad-94d1-4c51-9932-2b8fa07f0104.jpg?v=1766635462",
+      "localUrl": "./assets/m5stack-unit-rca-u155/reference-photo-6.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "purchased-revision",
+      "label": "Purchasedhardware/firmwareversion",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CatalogSKUdoesnotidentifyuserownedboard/firmwarerevision."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "PCBstack/routing/hiddenmounting",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "schematic-pdf"
+      ],
+      "notes": "本SKU正面照片仅提供可见板面与部件外观的局部依据；载板厚度/轮廓为显示用估计，不能据此确认完整PCB层叠、走线、真实钻孔或隐藏安装。"
+    },
+    {
+      "id": "physical-pin1",
+      "label": "Localphysicalpin1/mirror/mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-back"
+      ],
+      "notes": "Known logicalsignalsdonotcertifyalllocal3Dpinorientations; anchorsdisabled."
+    },
+    {
+      "id": "fan-out-limit",
+      "label": "Guaranteedmultimodulefanout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Hostsource/pullups/capacitance/load/transients/contact/cable/thermalconditionsnotguaranteed."
+    },
+    {
+      "id": "browser-hardware",
+      "label": "Browser/firmware/hardwareacceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CPUqualitative+actualThreeresultsnotbrowserWebGL/iframe/physicalhardwareproof."
+    }
+  ],
+  "collectionNotes": [
+    "Source complete nominal envelopes distinguish abbreviatedcatalog/case sizes; no scalingnativeCADtohideprotrusions.",
+    "ExactSKUdocs prose/tables/photographs/schematic reviewed, unknownengineeringnotborrowedfromfamily.",
+    "No guestcontrols/output/framebuffer/RF or connectedanchors. Stockbody photographs used; optionaldiffuser/loosepropellers/longantenna geometry gaps disclosed."
+  ]
+}

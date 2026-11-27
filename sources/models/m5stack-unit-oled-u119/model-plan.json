@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-oled-u119",
+  "sku": "U119",
+  "title": "OLED / SH1107",
+  "kind": "oled",
+  "dimensions": {
+    "width": 24,
+    "height": 56,
+    "depth": 8,
+    "unit": "mm"
+  },
+  "nativeCad": {
+    "sourceId": "manufacturer-cad",
+    "matrixRows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        30.763001441955566
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -27.518330112099648
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        8.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 1,
+    "selectedComponents": [
+      {
+        "index": 2,
+        "name": "shell-front"
+      },
+      {
+        "index": 0,
+        "name": "shell-back"
+      }
+    ]
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Native separated print-layout duplicate, not another installed part."
+    },
+    {
+      "index": 3,
+      "reason": "Native separated print-layout duplicate, not another installed part."
+    }
+  ],
+  "retainedInputs": {
+    "source.stl": "a218cdb4004e3332ad4c95fb51e27f4730f13a961b3ae021b4935717e06fcb95",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "dimensions.jpg": "9726f63756b63a6330cccbdb1628e3eaac8ccd97a9735790d2e9dec407642eff",
+    "schematic-image.png": "65164012e7d72976a990203d92f0b1d9f6fb52f4a609530d3d80f0e6fc0d8a8d",
+    "schematic-pdf.pdf": "44502e2514f4fe27cc84f7bf3ebdf08998838ff95ba832aa153b01fcedb3ad1d",
+    "reference-photo-4.jpg": "bd86d87d186ff98548788d2605647c7d910a7194ea6d548e7d97f703526ab97f",
+    "reference-photo-5.jpg": "02b411a407167491b4ee4b4f5b55765089c933928ac7d37bee373550de2b9657",
+    "reference-photo-1.jpg": "6f88d3d1b927883b84dc297c3a6bddbadd62f3eb69b3bb1293477b635d399c18"
+  },
+  "textures": [
+    {
+      "file": "back-paper.webp",
+      "sourceId": "photo-back",
+      "sourceFile": "reference-photo-5.jpg",
+      "quadXY": [
+        [
+          304,
+          166
+        ],
+        [
+          491,
+          166
+        ],
+        [
+          491,
+          506
+        ],
+        [
+          304,
+          506
+        ]
+      ],
+      "outputPixels": [
+        561,
+        1020
+      ],
+      "radiusPx": 45
+    }
+  ],
+  "geometryRecipes": [
+    {
+      "id": "oled-glass-inactive",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          17.1,
+          32.5,
+          0.5
+        ],
+        "centerMm": [
+          0,
+          8.15,
+          7.6
+        ],
+        "radiusMm": 0.12
+      },
+      "role": "optics",
+      "color": "#101715",
+      "sourceIds": [
+        "dimensions",
+        "photo-front"
+      ],
+      "notes": "Inactive glass behind actual native aperture; factory1.3arrow photo not used as guest framebuffer. Exact removable film presence unverified.",
+      "material": {
+        "roughness": 0.23,
+        "metalness": 0.05
+      }
+    },
+    {
+      "id": "oled-inactive-active-area",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          14.7,
+          29.42,
+          0.005
+        ],
+        "centerMm": [
+          0,
+          8.15,
+          7.8575
+        ],
+        "radiusMm": 0
+      },
+      "role": "optics",
+      "color": "#0a100e",
+      "sourceIds": [
+        "official-docs",
+        "photo-front"
+      ],
+      "notes": "Manufacturer active area14.7×29.42mm; passive black surface only. SH1107 memory/output not simulated.",
+      "material": {
+        "roughness": 0.18,
+        "metalness": 0.05
+      }
+    },
+    {
+      "id": "fastener-back-head",
+      "geometry": {
+        "type": "cylinder",
+        "radiusMm": 1.6,
+        "heightMm": 0.6,
+        "centerMm": [
+          0,
+          -16.0,
+          0.4
+        ],
+        "rotationDegrees": [
+          0,
+          0,
+          0
+        ],
+        "cuts": [
+          {
+            "type": "plate",
+            "outlineMm": [
+              [
+                0.73,
+                0.0
+              ],
+              [
+                0.365,
+                0.632199
+              ],
+              [
+                -0.365,
+                0.632199
+              ],
+              [
+                -0.73,
+                0.0
+              ],
+              [
+                -0.365,
+                -0.632199
+              ],
+              [
+                0.365,
+                -0.632199
+              ]
+            ],
+            "depthMm": 0.45,
+            "centerMm": [
+              0,
+              -16.0,
+              0.12
+            ]
+          }
+        ]
+      },
+      "role": "metal",
+      "color": "#a6aca3",
+      "sourceIds": [
+        "photo-back",
+        "manufacturer-cad"
+      ],
+      "notes": "Visible recessed hexagonal screw-head envelope only. Native recess constrains position; exact head/shaft/thread and actual teardown order not verified."
+    },
+    {
+      "id": "grove-rear-footprint-envelope",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          10.2,
+          3.2,
+          3.0
+        ],
+        "centerMm": [
+          0,
+          -21.45,
+          4.3
+        ],
+        "radiusMm": 0.1
+      },
+      "role": "connector",
+      "color": "#bc263a",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Lower rear housing footprint envelope, approximately3.2mm beyond standard visible-cavity helper. Target photo constrains presence; hidden rear roof/lead bends and depth±1.5mm remain estimates. Not manufacturing-fit CAD."
+    },
+    {
+      "id": "grove-visible-tail-0",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.5,
+          0.8,
+          0.18
+        ],
+        "centerMm": [
+          -3,
+          -19.5,
+          2.89
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#adb1a1",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Estimated solder-tail envelope, not validated PCB footprint or circuit routing."
+    },
+    {
+      "id": "grove-visible-tail-1",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.5,
+          0.8,
+          0.18
+        ],
+        "centerMm": [
+          -1,
+          -19.5,
+          2.89
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#adb1a1",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Estimated solder-tail envelope, not validated PCB footprint or circuit routing."
+    },
+    {
+      "id": "grove-visible-tail-2",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.5,
+          0.8,
+          0.18
+        ],
+        "centerMm": [
+          1,
+          -19.5,
+          2.89
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#adb1a1",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Estimated solder-tail envelope, not validated PCB footprint or circuit routing."
+    },
+    {
+      "id": "grove-visible-tail-3",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.5,
+          0.8,
+          0.18
+        ],
+        "centerMm": [
+          3,
+          -19.5,
+          2.89
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#adb1a1",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Estimated solder-tail envelope, not validated PCB footprint or circuit routing."
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          21.4,
+          52.4,
+          1
+        ],
+        "centerMm": [
+          0,
+          0,
+          2.3
+        ],
+        "shape": "polygon",
+        "outlineMm": [
+          [
+            -10.7,
+            26.2
+          ],
+          [
+            10.7,
+            26.2
+          ],
+          [
+            10.7,
+            -12.5
+          ],
+          [
+            4.5,
+            -12.5
+          ],
+          [
+            4.5,
+            -19.5
+          ],
+          [
+            10.7,
+            -19.5
+          ],
+          [
+            10.7,
+            -26.2
+          ],
+          [
+            -10.7,
+            -26.2
+          ],
+          [
+            -10.7,
+            -19.5
+          ],
+          [
+            -4.5,
+            -19.5
+          ],
+          [
+            -4.5,
+            -12.5
+          ],
+          [
+            -10.7,
+            -12.5
+          ]
+        ],
+        "holesMm": [
+          [
+            [
+              2.85,
+              -16.0
+            ],
+            [
+              2.825618,
+              -15.628
+            ],
+            [
+              2.752889,
+              -15.262366
+            ],
+            [
+              2.633057,
+              -14.909352
+            ],
+            [
+              2.468172,
+              -14.575
+            ],
+            [
+              2.261057,
+              -14.26503
+            ],
+            [
+              2.015254,
+              -13.984746
+            ],
+            [
+              1.73497,
+              -13.738943
+            ],
+            [
+              1.425,
+              -13.531828
+            ],
+            [
+              1.090648,
+              -13.366943
+            ],
+            [
+              0.737634,
+              -13.247111
+            ],
+            [
+              0.372,
+              -13.174382
+            ],
+            [
+              0.0,
+              -13.15
+            ],
+            [
+              -0.372,
+              -13.174382
+            ],
+            [
+              -0.737634,
+              -13.247111
+            ],
+            [
+              -1.090648,
+              -13.366943
+            ],
+            [
+              -1.425,
+              -13.531828
+            ],
+            [
+              -1.73497,
+              -13.738943
+            ],
+            [
+              -2.015254,
+              -13.984746
+            ],
+            [
+              -2.261057,
+              -14.26503
+            ],
+            [
+              -2.468172,
+              -14.575
+            ],
+            [
+              -2.633057,
+              -14.909352
+            ],
+            [
+              -2.752889,
+              -15.262366
+            ],
+            [
+              -2.825618,
+              -15.628
+            ],
+            [
+              -2.85,
+              -16.0
+            ],
+            [
+              -2.825618,
+              -16.372
+            ],
+            [
+              -2.752889,
+              -16.737634
+            ],
+            [
+              -2.633057,
+              -17.090648
+            ],
+            [
+              -2.468172,
+              -17.425
+            ],
+            [
+              -2.261057,
+              -17.73497
+            ],
+            [
+              -2.015254,
+              -18.015254
+            ],
+            [
+              -1.73497,
+              -18.261057
+            ],
+            [
+              -1.425,
+              -18.468172
+            ],
+            [
+              -1.090648,
+              -18.633057
+            ],
+            [
+              -0.737634,
+              -18.752889
+            ],
+            [
+              -0.372,
+              -18.825618
+            ],
+            [
+              -0.0,
+              -18.85
+            ],
+            [
+              0.372,
+              -18.825618
+            ],
+            [
+              0.737634,
+              -18.752889
+            ],
+            [
+              1.090648,
+              -18.633057
+            ],
+            [
+              1.425,
+              -18.468172
+            ],
+            [
+              1.73497,
+              -18.261057
+            ],
+            [
+              2.015254,
+              -18.015254
+            ],
+            [
+              2.261057,
+              -17.73497
+            ],
+            [
+              2.468172,
+              -17.425
+            ],
+            [
+              2.633057,
+              -17.090648
+            ],
+            [
+              2.752889,
+              -16.737634
+            ],
+            [
+              2.825618,
+              -16.372
+            ]
+          ]
+        ],
+        "labelSide": "both",
+        "labelSizeMm": [
+          14,
+          4
+        ],
+        "labelOffsetMm": [
+          0,
+          10
+        ]
+      },
+      "color": "#7e8a80",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad",
+        "photo-back"
+      ],
+      "notes": "UNKNOWN estimated board envelope only; open side exclusions and central clearance preserve case mounting voids, not verified PCB notches/drilling. No routing or component placement invented."
+    },
+    {
+      "id": "grove-1",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#bc263a",
+      "housingVariant": "open-roof",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          0,
+          -28.0,
+          5.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-front",
+        "photo-oblique",
+        "dimensions"
+      ],
+      "notes": "10mm mouth width/5.2mm height from exact size drawing, nominal2mm pitch. Cavity/hidden rear/mating fit estimated; physicalpin1 mirror unknown, cable disabled."
+    }
+  ],
+  "surfacePatches": [
+    {
+      "id": "back-paper",
+      "texture": "back-paper.webp",
+      "boundsMm": [
+        -10.2,
+        -11.7,
+        10.2,
+        26.1
+      ],
+      "side": "back",
+      "supportPart": "shell-back",
+      "sourceIds": [
+        "photo-back",
+        "manufacturer-cad"
+      ],
+      "supportZRangeMm": [
+        -0.01,
+        0.5
+      ],
+      "photoSupportedBridgePlaneZMm": 0.185
+    }
+  ],
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      56,
+      8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-cover",
+        "label": "Native front and printed surfaces",
+        "parts": [
+          "shell-front"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          18
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-front"
+        ],
+        "notes": "Viewing separation only; source native shell and printed surfaces remain together. Board/soldered ports/optics stay fixed; hidden mounting not verified."
+      },
+      {
+        "id": "back-cover",
+        "label": "Native back / printed surfaces / visible screw",
+        "parts": [
+          "shell-back",
+          "fastener-back-head",
+          "back-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -28
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-back"
+        ],
+        "notes": "Viewing separation only; back paper and visible head follow back cover. Actual fastener shaft/teardown is unknown; board and soldered sockets remain one fixed assembly."
+      }
+    ]
+  },
+  "referencePhotos": [
+    {
+      "sourceId": "photo-front",
+      "file": "reference-photo-4.jpg",
+      "view": "front"
+    },
+    {
+      "sourceId": "photo-back",
+      "file": "reference-photo-5.jpg",
+      "view": "back"
+    },
+    {
+      "sourceId": "photo-oblique",
+      "file": "reference-photo-1.jpg",
+      "view": "oblique"
+    }
+  ],
+  "connectorAnchors": [
+    {
+      "id": "grove-1",
+      "type": "HY2.0-4P",
+      "centerMm": [
+        0,
+        -28.0,
+        5.4
+      ],
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "outwardNormal": [
+        0,
+        -1,
+        0
+      ],
+      "pin1Orientation": "unknown",
+      "allowConnections": false,
+      "sourceIds": [
+        "dimensions",
+        "photo-oblique"
+      ],
+      "basis": "image-measurement"
+    }
+  ],
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceLicense": "Manufacturer native CAD MIT; LICENSE-M5Stack.txt retained.",
+    "photoRights": "Official photos remain manufacturer copyright; no separately verified open photo redistribution license. Not relicensed under projectMIT.",
+    "sourceScope": "Exact SKU native case only; PCB/photo envelopes and visible package estimates independent, no controller/logic inherited from shell similarity.",
+    "sources": [
+      {
+        "id": "photo-7",
+        "title": "M5Stack U119 storefront shared photo 7",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_b5f42da4-e340-4d38-a83a-af2d60b0361e.jpg?v=1622420626",
+        "archiveName": "photo-7.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_b5f42da4-e340-4d38-a83a-af2d60b0361e.jpg?v=1622420626",
+        "fetchedAt": "2026-11-26T08:46:06Z",
+        "mediaType": "image/jpeg",
+        "bytes": 29438,
+        "sha256": "3851b335a792112855997717c0ebbb7361bb5bacd2ca83e851acaa9c5e761bca"
+      },
+      {
+        "id": "dimensions",
+        "title": "U119 Model Size",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/oled/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+        "kind": "dimension-drawing",
+        "archiveName": "dimensions.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/oled/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+        "fetchedAt": "2026-11-26T08:46:48Z",
+        "mediaType": "image/jpeg",
+        "bytes": 504523,
+        "sha256": "9726f63756b63a6330cccbdb1628e3eaac8ccd97a9735790d2e9dec407642eff"
+      },
+      {
+        "id": "official-shop",
+        "title": "M5Stack U119 official storefront",
+        "kind": "product-page",
+        "url": "https://shop.m5stack.com/products/oled-unit-1-3-128-64-display",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/oled-unit-1-3-128-64-display",
+        "fetchedAt": "2026-11-26T08:45:59Z",
+        "mediaType": "text/html",
+        "bytes": 709636,
+        "sha256": "058ca0d805f11d539508cf7a63594e4773cbb2a16ffd47ad262b496a439bd809"
+      },
+      {
+        "id": "photo-5",
+        "title": "M5Stack U119 storefront shared photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:06Z",
+        "mediaType": "image/jpeg",
+        "bytes": 22013,
+        "sha256": "02b411a407167491b4ee4b4f5b55765089c933928ac7d37bee373550de2b9657"
+      },
+      {
+        "id": "schematic-pdf",
+        "title": "Unit OLED Schematics PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1.pdf",
+        "kind": "schematic",
+        "archiveName": "schematic-pdf.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1.pdf",
+        "fetchedAt": "2026-11-26T08:46:49Z",
+        "mediaType": "application/pdf",
+        "bytes": 138849,
+        "sha256": "44502e2514f4fe27cc84f7bf3ebdf08998838ff95ba832aa153b01fcedb3ad1d"
+      },
+      {
+        "id": "photo-2",
+        "title": "M5Stack U119 storefront shared photo 2",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a406bdca-a8fd-487b-95e7-40651f69ce2c.jpg?v=1622420625",
+        "archiveName": "photo-2.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_a406bdca-a8fd-487b-95e7-40651f69ce2c.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:02Z",
+        "mediaType": "image/jpeg",
+        "bytes": 86687,
+        "sha256": "c722d38d0e75090301a479e20e486ed9578f65bc6f3ba846f222c58884b8ad2f"
+      },
+      {
+        "id": "photo-6",
+        "title": "M5Stack U119 storefront shared photo 6",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_2290a571-d40b-4f1b-82f7-4807a51ccce6.jpg?v=1622420625",
+        "archiveName": "photo-6.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_2290a571-d40b-4f1b-82f7-4807a51ccce6.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:06Z",
+        "mediaType": "image/jpeg",
+        "bytes": 33735,
+        "sha256": "0293fa73caced07373e53704f59497f26af8c323af0a59be3df7eb3652e20c48"
+      },
+      {
+        "id": "photo-4",
+        "title": "M5Stack U119 storefront shared photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:06Z",
+        "mediaType": "image/jpeg",
+        "bytes": 25765,
+        "sha256": "bd86d87d186ff98548788d2605647c7d910a7194ea6d548e7d97f703526ab97f"
+      },
+      {
+        "id": "photo-1",
+        "title": "M5Stack U119 storefront shared photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:02Z",
+        "mediaType": "image/jpeg",
+        "bytes": 36221,
+        "sha256": "6f88d3d1b927883b84dc297c3a6bddbadd62f3eb69b3bb1293477b635d399c18"
+      },
+      {
+        "id": "schematic-image",
+        "title": "U119 Schematics",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1_sch_01.png",
+        "kind": "schematic",
+        "archiveName": "schematic-image.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/594/Sch_UNIT_OLED_v1.1_sch_01.png",
+        "fetchedAt": "2026-11-26T08:46:49Z",
+        "mediaType": "image/jpg",
+        "bytes": 410530,
+        "sha256": "65164012e7d72976a990203d92f0b1d9f6fb52f4a609530d3d80f0e6fc0d8a8d"
+      },
+      {
+        "id": "photo-3",
+        "title": "M5Stack U119 storefront shared photo 3",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5d293031-2aee-41ad-b5be-1d90dd4c6baf.jpg?v=1622420625",
+        "archiveName": "photo-3.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5d293031-2aee-41ad-b5be-1d90dd4c6baf.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:02Z",
+        "mediaType": "image/jpeg",
+        "bytes": 18207,
+        "sha256": "d9948a1b938654818c510a4ec9af31a824540f6a2ee5a6cab31d9f8d01b6c9bd"
+      },
+      {
+        "id": "official-docs",
+        "title": "M5Stack U119 official docs",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/products/sku/U119",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_OLED",
+        "fetchedAt": "2026-11-26T08:46:07Z",
+        "mediaType": "text/html",
+        "bytes": 137590,
+        "sha256": "f530e4f6881ac80089163da65dbb717c8db70f80ce132cccfe616a0500c78a90"
+      },
+      {
+        "id": "manufacturer-cad",
+        "title": "Exact U119 official shell STL",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U119_Unit_OLED/Structures/Unit_OLED.stl",
+        "archiveName": "source.stl",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U119_Unit_OLED/Structures/Unit_OLED.stl",
+        "fetchedAt": "2026-11-26T08:46:47Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 576084,
+        "sha256": "a218cdb4004e3332ad4c95fb51e27f4730f13a961b3ae021b4935717e06fcb95"
+      },
+      {
+        "id": "cad-license",
+        "title": "M5Stack hardware CAD MIT license",
+        "kind": "license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T07:15:11Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+      },
+      {
+        "id": "photo-front",
+        "title": "M5Stack U119 storefront shared photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_2cdb0e94-8a48-4aae-ae83-ba47a0ecd5e1.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:06Z",
+        "mediaType": "image/jpeg",
+        "bytes": 25765,
+        "sha256": "bd86d87d186ff98548788d2605647c7d910a7194ea6d548e7d97f703526ab97f"
+      },
+      {
+        "id": "photo-back",
+        "title": "M5Stack U119 storefront shared photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_517227e4-b7ab-42d0-a153-cf93f531d0e9.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:06Z",
+        "mediaType": "image/jpeg",
+        "bytes": 22013,
+        "sha256": "02b411a407167491b4ee4b4f5b55765089c933928ac7d37bee373550de2b9657"
+      },
+      {
+        "id": "photo-oblique",
+        "title": "M5Stack U119 storefront shared photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_4465b526-ed15-4465-a4ef-a51d18619dce.jpg?v=1622420625",
+        "fetchedAt": "2026-11-26T08:46:02Z",
+        "mediaType": "image/jpeg",
+        "bytes": 36221,
+        "sha256": "6f88d3d1b927883b84dc297c3a6bddbadd62f3eb69b3bb1293477b635d399c18"
+      }
+    ]
+  },
+  "limitations": [
+    "仅来源知识和静态3D：没有外设寄存器/时序、主机固件执行、输入刺激/输出或实机验证。",
+    "精确SKU厂家STL仅为壳体，保持原三角形/刚性变换/毫米单位；打印排版副本不当真实组件。",
+    "PCB工程/层叠/安装高度未证实；U095为照片外观和估算板形厚度，其余为UNKNOWN包络，不能当真实PCB钻孔/布局。",
+    "Grove/3.96端口局部pin1、镜像、隐藏插合深度及电气安全未逐项证实，禁用连接线和已连接锚点。",
+    "CPU视图和实际Three检查只验证显示边界；浏览器/工作台/iframe、数值照片拟合及物理硬件待验收。",
+    "预览为未点亮玻璃和14.7×29.42mm区域；工厂照片1.3箭头字样的保护膜属性未证实，未当客体帧缓冲。"
+  ],
+  "reproducer": {
+    "file": "tools/rebuild-accessory-batch21.py",
+    "sha256": "c3936a0fe46e383073f7a12eb185c12f83249e3a41131ffd6c151ec37847ed2f",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "trimesh": "5.2.0",
+      "Pillow": "13.0.0",
+      "cadquery": "2.7.0",
+      "OpenCV": "4.12.0.88",
+      "Shapely": "2.1.2"
+    }
+  }
+}

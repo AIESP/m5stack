@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-servo2-m014b",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-servo2-m014b",
+  "title": "M5Stack Module Servo2 · M014-B",
+  "summary": "PCA9685 16 路舵机控制模块，逻辑与舵机电源分离；I²C 地址可设 0x40–0x47，默认 ALL_CALL 0x70 也占用同一总线地址。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T07:05:16Z",
+  "hardwareRevision": "M014-B; board subrevision unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M014-B",
+    "family": "For Stack",
+    "modelScope": "No exact-SKU 3D asset found in audited official tree; explicit photo/drawing reconstruction, not manufacturer CAD."
+  },
+  "facts": [
+    {
+      "id": "sku",
+      "label": "具体型号",
+      "value": "M014-B",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "官方规格尺寸",
+      "value": {
+        "width": 54.2,
+        "height": 54.2,
+        "depth": 19.7,
+        "unit": "mm"
+      },
+      "unit": "mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "drawing-envelope",
+      "label": "尺寸图平面尺寸",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "unit": "mm"
+      },
+      "unit": "mm",
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ]
+    },
+    {
+      "id": "spec-0",
+      "label": "PWM Controller",
+      "value": "PCA9685",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-1",
+      "label": "PWM Resolution",
+      "value": "12-bit (4096 steps)",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-2",
+      "label": "Servo Channels",
+      "value": "16 channels, 2 groups of 8",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-3",
+      "label": "Communication Interface",
+      "value": "I2C @0x40 (default) ~ 0x47",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-4",
+      "label": "External Power Input",
+      "value": "DC 6 ~ 12V",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-5",
+      "label": "External Power Connector",
+      "value": "XT60",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-6",
+      "label": "Servo Output Voltage",
+      "value": "5V",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-7",
+      "label": "Dual-Group Load Capacity",
+      "value": "5V/3.5A per group, 35W maximum total",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-8",
+      "label": "Maximum Single-Group Load",
+      "value": "5V/5A, 25W maximum",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-9",
+      "label": "Battery Base Load Capacity",
+      "value": "Up to 5V/2A",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-10",
+      "label": "Power Indicators",
+      "value": "2 x Green LEDs",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-11",
+      "label": "Product Size",
+      "value": "54.2 x 54.2 x 19.7mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-12",
+      "label": "Product Weight",
+      "value": "28.0g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-13",
+      "label": "Package Size",
+      "value": "135.0 x 95.0 x 20.5mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "spec-14",
+      "label": "Gross Weight",
+      "value": "60.0g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "connection-plan",
+      "label": "连接与电源方案",
+      "value": {
+        "controller": "PCA9685",
+        "channels": 16,
+        "resolutionBits": 12,
+        "defaultAddress": "0x40",
+        "addressRange": [
+          "0x40",
+          "0x47"
+        ],
+        "allCallDefault": "0x70 enabled",
+        "disableAllCall": "MODE1 register 0x00 bit0=0",
+        "mBusSignals": {
+          "17": "SDA",
+          "18": "SCL",
+          "12": "3V3",
+          "28": "5V",
+          "25": "HPWR",
+          "26": "HPWR",
+          "29": "HPWR"
+        },
+        "power": {
+          "logicV": 3.3,
+          "externalXT60V": [
+            6,
+            12
+          ],
+          "servoOutputsV": 5,
+          "independentGroups": 2,
+          "channelsPerGroup": 8,
+          "groupSimultaneousA": 3.5,
+          "singleGroupMaxA": 5,
+          "batteryBaseMaxA": 2
+        },
+        "hostPowerDirection": "For PMIC hosts such as Core2/CoreS3 initialize cfg.output_power=false according to official docs; no arbitrary rail paralleling"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "独立固件调查",
+      "value": "This SKU is passive/prototype wiring or fixed-function PCA9685 hardware, not a standalone ESP32. No separately executable factory/UIFlow/Xiaozhi image is required or asserted. Official host driver/examples are references, not accessory firmware images.",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_9a462d0e-4354-4608-9518-5b9d37349cee.jpg?v=1603067297",
+      "archiveName": "reference-front-photo.jpg",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_9a462d0e-4354-4608-9518-5b9d37349cee.jpg?v=1603067297",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:26:20Z",
+      "sha256": "19b847b60292f1382e26dc1503b921fec746d91926e76fa20a1bb2d7c3de0ffc",
+      "bytes": 67898,
+      "mediaType": "image/jpeg",
+      "id": "front-photo",
+      "title": "front-photo · official M5Stack source"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_a978259e-d0b5-4c26-b552-7bdf86d1ad8e.jpg?v=1603067297",
+      "archiveName": "reference-back-photo.jpg",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_a978259e-d0b5-4c26-b552-7bdf86d1ad8e.jpg?v=1603067297",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:26:20Z",
+      "sha256": "3e00318d99f20cb66c51f92370ee4b10051ef2971b701aafb6cd2de79db1d1ac",
+      "bytes": 68885,
+      "mediaType": "image/jpeg",
+      "id": "back-photo",
+      "title": "back-photo · official M5Stack source"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_8dbb667c-d7c5-42bb-8662-9b0cd9001623.jpg?v=1603067297",
+      "archiveName": "reference-oblique-photo.jpg",
+      "kind": "product-photo",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_8dbb667c-d7c5-42bb-8662-9b0cd9001623.jpg?v=1603067297",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:26:20Z",
+      "sha256": "0666003354a10d5d81531141fd97a2e03fc86939874bbd5b5d8e1e6af7110458",
+      "bytes": 50507,
+      "mediaType": "image/jpeg",
+      "id": "oblique-photo",
+      "title": "oblique-photo · official M5Stack source"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/servo2.pdf",
+      "archiveName": "dimensions.pdf",
+      "kind": "dimension-drawing",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/servo2.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:26:24Z",
+      "sha256": "861331dfa1a16f180a7dd5378588344bbf4cc17b483808c5054ca88c5ab916f5",
+      "bytes": 72160,
+      "mediaType": "application/pdf",
+      "id": "dimensions",
+      "title": "dimensions · official M5Stack source"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/servo2_page_01.png",
+      "archiveName": "dimensions-0.jpg",
+      "kind": "dimension-drawing",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/servo2_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:26:25Z",
+      "sha256": "7b60f0a6e0eb5983d758d0175ee65a2c52183df2d6b31072412fccdea5867a6b",
+      "bytes": 558926,
+      "mediaType": "image/jpg",
+      "id": "dimension-image-0",
+      "title": "dimension-image-0 · official M5Stack source"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/M014-B_Module13.2_Servo2_Sche.pdf",
+      "archiveName": "schematic.pdf",
+      "kind": "schematic",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/M014-B_Module13.2_Servo2_Sche.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:26:24Z",
+      "sha256": "f12f45d9b74340270f69f48318ea7f637d94e070b89dc38ce7988ed1f4cec26e",
+      "bytes": 267006,
+      "mediaType": "application/pdf",
+      "id": "schematic",
+      "title": "schematic · official M5Stack source"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:26:24Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "cad-license",
+      "title": "cad-license · official M5Stack source"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M014-B",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:04:08Z",
+      "mediaType": "text/html",
+      "bytes": 139630,
+      "sha256": "9ebf86e6ede7bc76fc9072a6cfe171a84d8ef79695f87ee73c77f2160553ae4d",
+      "kind": "product-documentation",
+      "id": "official-docs",
+      "title": "official-docs · official M5Stack source",
+      "archiveName": "official-docs.html",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_Servo2",
+      "acquisitionTimestampOriginal": "2026-11-26T06:04:08.438098Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_9a462d0e-4354-4608-9518-5b9d37349cee.jpg?v=1603067297",
+      "localUrl": "./assets/m5stack-module-servo2-m014b/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_a978259e-d0b5-4c26-b552-7bdf86d1ad8e.jpg?v=1603067297",
+      "localUrl": "./assets/m5stack-module-servo2-m014b/reference-back-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_8dbb667c-d7c5-42bb-8662-9b0cd9001623.jpg?v=1603067297",
+      "localUrl": "./assets/m5stack-module-servo2-m014b/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/servo2.pdf",
+      "localUrl": "./assets/m5stack-module-servo2-m014b/dimensions.pdf"
+    },
+    {
+      "id": "dimension-image-0",
+      "sourceId": "dimension-image-0",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/servo2_page_01.png",
+      "localUrl": "./assets/m5stack-module-servo2-m014b/dimensions-0.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/965/M014-B_Module13.2_Servo2_Sche.pdf",
+      "localUrl": "./assets/m5stack-module-servo2-m014b/schematic.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "revision",
+      "label": "用户硬件版次",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU identity is known; user-owned subrevision is not inferred."
+    },
+    {
+      "id": "pin1-3d",
+      "label": "逐口三维 pin1 与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Electrical pin names and physical local-X order are separate; hidden depth, pin1 and mating clearance are not fully validated."
+    },
+    {
+      "id": "pcb-populated-3d",
+      "label": "完整元件三维/隐藏配线",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "A source-backed mechanical outline and photo appearance are retained. UNKNOWN is visible on reverse; not a fully populated PCB assembly."
+    },
+    {
+      "id": "runtime",
+      "label": "客体驱动与实机验证",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No additional guest bus route or peripheral behavior is implemented; no hardware test claimed."
+    },
+    {
+      "id": "photo-overlap",
+      "label": "同视角 GPU 叠图",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Reference view/homography retained; numeric scene/photo overlay remains pending."
+    }
+  ],
+  "collectionNotes": [
+    "Official specifications, drawing dimensions, CAD geometry and platform execution support are separate evidence boundaries.",
+    "Photos retain publisher rights; manufacturer CAD license is retained separately.",
+    "No arbitrary Core-family connection, installed loose kit part, default driver or electrical route is inferred from shape."
+  ]
+}

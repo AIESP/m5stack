@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-laser-tx-u066",
+  "sku": "U066",
+  "title": "Laser TX",
+  "kind": "laser",
+  "dimensions": {
+    "width": 24,
+    "height": 32,
+    "depth": 8,
+    "unit": "mm"
+  },
+  "nativeCad": {
+    "sourceId": "manufacturer-cad",
+    "matrixRows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -441.2688293457031
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -313.2234802246094
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        23.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 1,
+    "selectedComponents": [
+      {
+        "index": 0,
+        "name": "shell-front"
+      },
+      {
+        "index": 3,
+        "name": "shell-back"
+      }
+    ]
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Native separated print-layout duplicate, not another installed part."
+    },
+    {
+      "index": 2,
+      "reason": "Native separated print-layout duplicate, not another installed part."
+    }
+  ],
+  "retainedInputs": {
+    "source.stl": "8813adc77f4b54b93dc3d961357c4f807ae26a50e6a02b0fab39f1c21ed5d9b0",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "dimensions.png": "87cf777e0b52ed3831f71f07fb35192ba1a3867a63c765f041c3445cbd1fb9cf",
+    "schematic-image.webp": "a2a1ef4141450840929d166ca32d336be0b9995dce1df353c64d5e776320c2c6",
+    "reference-photo-4.jpg": "bb4093e277a29172d6ceaf0c87e79e436410d3e68e94d0ddf4d3b8eaa56ecfdd",
+    "reference-photo-5.jpg": "4c936b310e38af1e8c316668810999e8f0294ec78cbf1636fa0c36b6ce9a0f5b",
+    "reference-photo-1.jpg": "af305a7e3fe7246fd590320fa8ff8ab5d50473227079426259de757da1393d41"
+  },
+  "textures": [
+    {
+      "file": "front-paper.webp",
+      "sourceId": "photo-front",
+      "sourceFile": "reference-photo-4.jpg",
+      "quadXY": [
+        [
+          129,
+          259
+        ],
+        [
+          325,
+          260
+        ],
+        [
+          323,
+          395
+        ],
+        [
+          128,
+          398
+        ]
+      ],
+      "outputPixels": [
+        588,
+        411
+      ],
+      "radiusPx": 30
+    },
+    {
+      "file": "back-paper.webp",
+      "sourceId": "photo-back",
+      "sourceFile": "reference-photo-5.jpg",
+      "quadXY": [
+        [
+          280,
+          199
+        ],
+        [
+          525,
+          199
+        ],
+        [
+          525,
+          383
+        ],
+        [
+          280,
+          383
+        ]
+      ],
+      "outputPixels": [
+        735,
+        552
+      ],
+      "radiusPx": 5
+    }
+  ],
+  "geometryRecipes": [
+    {
+      "id": "laser-dark-aperture",
+      "geometry": {
+        "type": "cylinder",
+        "radiusMm": 1.38,
+        "heightMm": 0.35,
+        "centerMm": [
+          0,
+          15.7,
+          4
+        ],
+        "rotationDegrees": [
+          90,
+          0,
+          0
+        ]
+      },
+      "role": "optics",
+      "color": "#253128",
+      "sourceIds": [
+        "dimensions",
+        "photo-oblique"
+      ],
+      "notes": "Only visible dark termination behind nativeφ3aperture at4mm. Hidden laser barrel/PCB mounting unknown; no emitted beam or GPIO behavior."
+    },
+    {
+      "id": "fastener-back-head",
+      "geometry": {
+        "type": "cylinder",
+        "radiusMm": 1.6,
+        "heightMm": 0.6,
+        "centerMm": [
+          0,
+          -4.0,
+          0.4
+        ],
+        "rotationDegrees": [
+          0,
+          0,
+          0
+        ],
+        "cuts": [
+          {
+            "type": "plate",
+            "outlineMm": [
+              [
+                0.73,
+                0.0
+              ],
+              [
+                0.365,
+                0.632199
+              ],
+              [
+                -0.365,
+                0.632199
+              ],
+              [
+                -0.73,
+                0.0
+              ],
+              [
+                -0.365,
+                -0.632199
+              ],
+              [
+                0.365,
+                -0.632199
+              ]
+            ],
+            "depthMm": 0.45,
+            "centerMm": [
+              0,
+              -4.0,
+              0.12
+            ]
+          }
+        ]
+      },
+      "role": "metal",
+      "color": "#a6aca3",
+      "sourceIds": [
+        "photo-back",
+        "manufacturer-cad"
+      ],
+      "notes": "Visible recessed hexagonal screw-head envelope only. Native recess constrains position; exact head/shaft/thread and actual teardown order not verified."
+    },
+    {
+      "id": "grove-rear-footprint-envelope",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          10.2,
+          3.2,
+          3.0
+        ],
+        "centerMm": [
+          0,
+          -9.45,
+          4.3
+        ],
+        "radiusMm": 0.1
+      },
+      "role": "connector",
+      "color": "#161b18",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Lower rear housing footprint envelope, approximately3.2mm beyond standard visible-cavity helper. Target photo constrains presence; hidden rear roof/lead bends and depth±1.5mm remain estimates. Not manufacturing-fit CAD."
+    },
+    {
+      "id": "grove-visible-tail-0",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.5,
+          0.8,
+          0.18
+        ],
+        "centerMm": [
+          -3,
+          -7.5,
+          2.89
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#adb1a1",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Estimated solder-tail envelope, not validated PCB footprint or circuit routing."
+    },
+    {
+      "id": "grove-visible-tail-1",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.5,
+          0.8,
+          0.18
+        ],
+        "centerMm": [
+          -1,
+          -7.5,
+          2.89
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#adb1a1",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Estimated solder-tail envelope, not validated PCB footprint or circuit routing."
+    },
+    {
+      "id": "grove-visible-tail-2",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.5,
+          0.8,
+          0.18
+        ],
+        "centerMm": [
+          1,
+          -7.5,
+          2.89
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#adb1a1",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Estimated solder-tail envelope, not validated PCB footprint or circuit routing."
+    },
+    {
+      "id": "grove-visible-tail-3",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.5,
+          0.8,
+          0.18
+        ],
+        "centerMm": [
+          3,
+          -7.5,
+          2.89
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#adb1a1",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Estimated solder-tail envelope, not validated PCB footprint or circuit routing."
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          21.4,
+          28.4,
+          1
+        ],
+        "centerMm": [
+          0,
+          0,
+          2.3
+        ],
+        "shape": "polygon",
+        "outlineMm": [
+          [
+            -10.7,
+            14.2
+          ],
+          [
+            10.7,
+            14.2
+          ],
+          [
+            10.7,
+            -0.5
+          ],
+          [
+            4.5,
+            -0.5
+          ],
+          [
+            4.5,
+            -7.5
+          ],
+          [
+            10.7,
+            -7.5
+          ],
+          [
+            10.7,
+            -14.2
+          ],
+          [
+            -10.7,
+            -14.2
+          ],
+          [
+            -10.7,
+            -7.5
+          ],
+          [
+            -4.5,
+            -7.5
+          ],
+          [
+            -4.5,
+            -0.5
+          ],
+          [
+            -10.7,
+            -0.5
+          ]
+        ],
+        "holesMm": [
+          [
+            [
+              2.85,
+              -4.0
+            ],
+            [
+              2.825618,
+              -3.628
+            ],
+            [
+              2.752889,
+              -3.262366
+            ],
+            [
+              2.633057,
+              -2.909352
+            ],
+            [
+              2.468172,
+              -2.575
+            ],
+            [
+              2.261057,
+              -2.26503
+            ],
+            [
+              2.015254,
+              -1.984746
+            ],
+            [
+              1.73497,
+              -1.738943
+            ],
+            [
+              1.425,
+              -1.531828
+            ],
+            [
+              1.090648,
+              -1.366943
+            ],
+            [
+              0.737634,
+              -1.247111
+            ],
+            [
+              0.372,
+              -1.174382
+            ],
+            [
+              0.0,
+              -1.15
+            ],
+            [
+              -0.372,
+              -1.174382
+            ],
+            [
+              -0.737634,
+              -1.247111
+            ],
+            [
+              -1.090648,
+              -1.366943
+            ],
+            [
+              -1.425,
+              -1.531828
+            ],
+            [
+              -1.73497,
+              -1.738943
+            ],
+            [
+              -2.015254,
+              -1.984746
+            ],
+            [
+              -2.261057,
+              -2.26503
+            ],
+            [
+              -2.468172,
+              -2.575
+            ],
+            [
+              -2.633057,
+              -2.909352
+            ],
+            [
+              -2.752889,
+              -3.262366
+            ],
+            [
+              -2.825618,
+              -3.628
+            ],
+            [
+              -2.85,
+              -4.0
+            ],
+            [
+              -2.825618,
+              -4.372
+            ],
+            [
+              -2.752889,
+              -4.737634
+            ],
+            [
+              -2.633057,
+              -5.090648
+            ],
+            [
+              -2.468172,
+              -5.425
+            ],
+            [
+              -2.261057,
+              -5.73497
+            ],
+            [
+              -2.015254,
+              -6.015254
+            ],
+            [
+              -1.73497,
+              -6.261057
+            ],
+            [
+              -1.425,
+              -6.468172
+            ],
+            [
+              -1.090648,
+              -6.633057
+            ],
+            [
+              -0.737634,
+              -6.752889
+            ],
+            [
+              -0.372,
+              -6.825618
+            ],
+            [
+              -0.0,
+              -6.85
+            ],
+            [
+              0.372,
+              -6.825618
+            ],
+            [
+              0.737634,
+              -6.752889
+            ],
+            [
+              1.090648,
+              -6.633057
+            ],
+            [
+              1.425,
+              -6.468172
+            ],
+            [
+              1.73497,
+              -6.261057
+            ],
+            [
+              2.015254,
+              -6.015254
+            ],
+            [
+              2.261057,
+              -5.73497
+            ],
+            [
+              2.468172,
+              -5.425
+            ],
+            [
+              2.633057,
+              -5.090648
+            ],
+            [
+              2.752889,
+              -4.737634
+            ],
+            [
+              2.825618,
+              -4.372
+            ]
+          ]
+        ],
+        "labelSide": "both",
+        "labelSizeMm": [
+          14,
+          4
+        ],
+        "labelOffsetMm": [
+          0,
+          7
+        ]
+      },
+      "color": "#7e8a80",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad",
+        "photo-back"
+      ],
+      "notes": "UNKNOWN estimated board envelope only; open side exclusions and central clearance preserve case mounting voids, not verified PCB notches/drilling. No routing or component placement invented."
+    },
+    {
+      "id": "grove-1",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#161b18",
+      "housingVariant": "open-roof",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          0,
+          -16.0,
+          5.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-front",
+        "photo-oblique",
+        "dimensions"
+      ],
+      "notes": "10mm mouth width/5.2mm height from exact size drawing, nominal2mm pitch. Cavity/hidden rear/mating fit estimated; physicalpin1 mirror unknown, cable disabled."
+    }
+  ],
+  "surfacePatches": [
+    {
+      "id": "front-paper",
+      "texture": "front-paper.webp",
+      "boundsMm": [
+        -10,
+        0.1,
+        10,
+        14
+      ],
+      "side": "front",
+      "supportPart": "shell-front",
+      "sourceIds": [
+        "photo-front",
+        "manufacturer-cad"
+      ],
+      "supportZRangeMm": [
+        7.7,
+        8.05
+      ],
+      "photoSupportedBridgePlaneZMm": 7.815
+    },
+    {
+      "id": "back-paper",
+      "texture": "back-paper.webp",
+      "boundsMm": [
+        -8.1,
+        1.0,
+        8.1,
+        13.3
+      ],
+      "side": "back",
+      "supportPart": "shell-back",
+      "sourceIds": [
+        "photo-back",
+        "manufacturer-cad"
+      ],
+      "supportZRangeMm": [
+        -0.01,
+        0.5
+      ]
+    }
+  ],
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      32,
+      8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-cover",
+        "label": "Native front and printed surfaces",
+        "parts": [
+          "shell-front",
+          "front-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          18
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-front"
+        ],
+        "notes": "Viewing separation only; source native shell and printed surfaces remain together. Board/soldered ports/optics stay fixed; hidden mounting not verified."
+      },
+      {
+        "id": "back-cover",
+        "label": "Native back / printed surfaces / visible screw",
+        "parts": [
+          "shell-back",
+          "fastener-back-head",
+          "back-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -24
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-back"
+        ],
+        "notes": "Viewing separation only; back paper and visible head follow back cover. Actual fastener shaft/teardown is unknown; board and soldered sockets remain one fixed assembly."
+      }
+    ]
+  },
+  "referencePhotos": [
+    {
+      "sourceId": "photo-front",
+      "file": "reference-photo-4.jpg",
+      "view": "front"
+    },
+    {
+      "sourceId": "photo-back",
+      "file": "reference-photo-5.jpg",
+      "view": "back"
+    },
+    {
+      "sourceId": "photo-oblique",
+      "file": "reference-photo-1.jpg",
+      "view": "oblique"
+    }
+  ],
+  "connectorAnchors": [
+    {
+      "id": "grove-1",
+      "type": "HY2.0-4P",
+      "centerMm": [
+        0,
+        -16.0,
+        5.4
+      ],
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "outwardNormal": [
+        0,
+        -1,
+        0
+      ],
+      "pin1Orientation": "unknown",
+      "allowConnections": false,
+      "sourceIds": [
+        "dimensions",
+        "photo-oblique"
+      ],
+      "basis": "image-measurement"
+    }
+  ],
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceLicense": "Manufacturer native CAD MIT; LICENSE-M5Stack.txt retained.",
+    "photoRights": "Official photos remain manufacturer copyright; no separately verified open photo redistribution license. Not relicensed under projectMIT.",
+    "sourceScope": "Exact SKU native case only; PCB/photo envelopes and visible package estimates independent, no controller/logic inherited from shell similarity.",
+    "sources": [
+      {
+        "id": "official-shop",
+        "title": "M5Stack U066 official storefront",
+        "kind": "product-page",
+        "url": "https://shop.m5stack.com/products/laser-tx-unit",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/laser-tx-unit",
+        "fetchedAt": "2026-11-26T08:45:53Z",
+        "mediaType": "text/html",
+        "bytes": 691331,
+        "sha256": "67be8577a8a2c556a606692ccd444442c6c7f4e16ae2ca108ee8a2abbaaa6def"
+      },
+      {
+        "id": "schematic-image",
+        "title": "U066 Schematics",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/laser-tx/laser-tx_sch_01.webp",
+        "kind": "schematic",
+        "archiveName": "schematic-image.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/laser-tx/laser-tx_sch_01.webp",
+        "fetchedAt": "2026-11-26T08:46:50Z",
+        "mediaType": "image/webp",
+        "bytes": 16820,
+        "sha256": "a2a1ef4141450840929d166ca32d336be0b9995dce1df353c64d5e776320c2c6"
+      },
+      {
+        "id": "dimensions",
+        "title": "U066 Model Size",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/843/U065_Model_Size_sch_01.png",
+        "kind": "dimension-drawing",
+        "archiveName": "dimensions.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/843/U065_Model_Size_sch_01.png",
+        "fetchedAt": "2026-11-26T08:46:45Z",
+        "mediaType": "image/jpg",
+        "bytes": 364778,
+        "sha256": "87cf777e0b52ed3831f71f07fb35192ba1a3867a63c765f041c3445cbd1fb9cf"
+      },
+      {
+        "id": "photo-6",
+        "title": "M5Stack U066 storefront shared photo 6",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U066-package.webp?v=1766570593",
+        "archiveName": "photo-6.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U066-package.webp?v=1766570593",
+        "fetchedAt": "2026-11-26T08:45:55Z",
+        "mediaType": "image/jpeg",
+        "bytes": 49350,
+        "sha256": "80745412116ee697e483b9b8f2a77d70d64714a537d7c783dc14a39c929f53e0"
+      },
+      {
+        "id": "photo-5",
+        "title": "M5Stack U066 storefront shared photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+        "fetchedAt": "2026-11-26T08:45:52Z",
+        "mediaType": "image/jpeg",
+        "bytes": 27595,
+        "sha256": "4c936b310e38af1e8c316668810999e8f0294ec78cbf1636fa0c36b6ce9a0f5b"
+      },
+      {
+        "id": "photo-2",
+        "title": "M5Stack U066 storefront shared photo 2",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_8c7ef388-09a4-4f45-9013-dddb4f6e0b46.jpg?v=1652239573",
+        "archiveName": "photo-2.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_8c7ef388-09a4-4f45-9013-dddb4f6e0b46.jpg?v=1652239573",
+        "fetchedAt": "2026-11-26T08:45:52Z",
+        "mediaType": "image/jpeg",
+        "bytes": 75274,
+        "sha256": "dbe8242f5dbca61ac2f4ae82af4ba6ac6625d3ecba5dc47e11a8dfc470bd890e"
+      },
+      {
+        "id": "photo-4",
+        "title": "M5Stack U066 storefront shared photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+        "fetchedAt": "2026-11-26T08:45:52Z",
+        "mediaType": "image/jpeg",
+        "bytes": 30147,
+        "sha256": "bb4093e277a29172d6ceaf0c87e79e436410d3e68e94d0ddf4d3b8eaa56ecfdd"
+      },
+      {
+        "id": "photo-1",
+        "title": "M5Stack U066 storefront shared photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+        "fetchedAt": "2026-11-26T08:45:52Z",
+        "mediaType": "image/jpeg",
+        "bytes": 39683,
+        "sha256": "af305a7e3fe7246fd590320fa8ff8ab5d50473227079426259de757da1393d41"
+      },
+      {
+        "id": "photo-3",
+        "title": "M5Stack U066 storefront shared photo 3",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_a61888af-aab5-430f-8291-5b488264cc07.jpg?v=1652239573",
+        "archiveName": "photo-3.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_a61888af-aab5-430f-8291-5b488264cc07.jpg?v=1652239573",
+        "fetchedAt": "2026-11-26T08:45:52Z",
+        "mediaType": "image/jpeg",
+        "bytes": 20223,
+        "sha256": "e8bda744bb881f223c3db1e779a9563b773f3ab36d348c5090930ba9f1a919c0"
+      },
+      {
+        "id": "official-docs",
+        "title": "M5Stack U066 official docs",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/products/sku/U066",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Laser_TX",
+        "fetchedAt": "2026-11-26T08:45:55Z",
+        "mediaType": "text/html",
+        "bytes": 134674,
+        "sha256": "97c845cf2a7fef816b39e3c77f715051b1c24b042ab21dac3eb9107143d72710"
+      },
+      {
+        "id": "manufacturer-cad",
+        "title": "Exact U066 official shell STL",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U066_Unit_Laser_TX/Structures/Unit_Laser_TX.stl",
+        "archiveName": "source.stl",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U066_Unit_Laser_TX/Structures/Unit_Laser_TX.stl",
+        "fetchedAt": "2026-11-26T08:46:47Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 355684,
+        "sha256": "8813adc77f4b54b93dc3d961357c4f807ae26a50e6a02b0fab39f1c21ed5d9b0"
+      },
+      {
+        "id": "cad-license",
+        "title": "M5Stack hardware CAD MIT license",
+        "kind": "license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T07:15:11Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+      },
+      {
+        "id": "photo-front",
+        "title": "M5Stack U066 storefront shared photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_4e304e40-a29e-45c6-b417-b99d2ab87367.jpg?v=1652239573",
+        "fetchedAt": "2026-11-26T08:45:52Z",
+        "mediaType": "image/jpeg",
+        "bytes": 30147,
+        "sha256": "bb4093e277a29172d6ceaf0c87e79e436410d3e68e94d0ddf4d3b8eaa56ecfdd"
+      },
+      {
+        "id": "photo-back",
+        "title": "M5Stack U066 storefront shared photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_e7f32224-15cc-4bda-b05c-b24803a477a8.jpg?v=1652239573",
+        "fetchedAt": "2026-11-26T08:45:52Z",
+        "mediaType": "image/jpeg",
+        "bytes": 27595,
+        "sha256": "4c936b310e38af1e8c316668810999e8f0294ec78cbf1636fa0c36b6ce9a0f5b"
+      },
+      {
+        "id": "photo-oblique",
+        "title": "M5Stack U066 storefront shared photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e0ebd3ce-6df7-4c03-8297-e8c7d41c42c0.jpg?v=1598833635",
+        "fetchedAt": "2026-11-26T08:45:52Z",
+        "mediaType": "image/jpeg",
+        "bytes": 39683,
+        "sha256": "af305a7e3fe7246fd590320fa8ff8ab5d50473227079426259de757da1393d41"
+      }
+    ]
+  },
+  "limitations": [
+    "仅来源知识和静态3D：没有外设寄存器/时序、主机固件执行、输入刺激/输出或实机验证。",
+    "精确SKU厂家STL仅为壳体，保持原三角形/刚性变换/毫米单位；打印排版副本不当真实组件。",
+    "PCB工程/层叠/安装高度未证实；U095为照片外观和估算板形厚度，其余为UNKNOWN包络，不能当真实PCB钻孔/布局。",
+    "Grove/3.96端口局部pin1、镜像、隐藏插合深度及电气安全未逐项证实，禁用连接线和已连接锚点。",
+    "CPU视图和实际Three检查只验证显示边界；浏览器/工作台/iframe、数值照片拟合及物理硬件待验收。"
+  ],
+  "reproducer": {
+    "file": "tools/rebuild-accessory-batch21.py",
+    "sha256": "c3936a0fe46e383073f7a12eb185c12f83249e3a41131ffd6c151ec37847ed2f",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "trimesh": "5.2.0",
+      "Pillow": "13.0.0",
+      "cadquery": "2.7.0",
+      "OpenCV": "4.12.0.88",
+      "Shapely": "2.1.2"
+    }
+  }
+}

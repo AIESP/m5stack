@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-accel-u056",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-accel-u056",
+  "title": "Unit Accel / ADXL345",
+  "summary": "Unit Accel / ADXL345，Grove I²C 传感器单元；当前为有来源外观预览，客体传感器行为尚未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T07:28:39Z",
+  "hardwareRevision": "U056; manufacturer CAD revision fixed, purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U056"
+  },
+  "facts": [
+    {
+      "id": "sensor-identity",
+      "label": "Exact SKU sensing/reader IC",
+      "value": "ADXL345",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Measurement Range",
+      "value": "±16g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Communication Interface",
+      "value": "I2C Communication @ 0x53",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Resolution",
+      "value": "Fixed-resolution mode: 10 bits at all ranges.; Full-resolution mode: 10, 11, 12, and 13 bits at ±2, ±4, ±8, and ±16 g, respectively.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Scale Factor (Typical)",
+      "value": "Fixed-resolution mode: 3.9, 7.8, 15.6, and 31.2 mg/LSB at ±2, ±4, ±8, and ±16 g, respectively.; Full-resolution mode: approximately 3.9 mg/LSB at all ranges.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Power Consumption",
+      "value": "VS = 2.5 V (typical), as low as 23 µA in measurement mode, 0.1 µA in standby mode",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "I/O Voltage Range",
+      "value": "1.7V ~ Vs",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Operating Temperature",
+      "value": "−40°C ~ +85°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Product Size",
+      "value": "32.0 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Product Weight",
+      "value": "4.7g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 9.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Gross Weight",
+      "value": "9.4g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "grove-table-1",
+      "label": "Official per-wire interface table",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "i2c-address",
+      "label": "Documented 7-bit I²C address",
+      "value": 83,
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Source fact metadata retained verbatim: {\"hex\":\"0x53\"}."
+    },
+    {
+      "id": "grove-supply",
+      "label": "Documented Grove supply",
+      "value": 5,
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "unit": "V",
+      "notes": "Board connector supply, not a declaration of sensor silicon VDD or accepted host logic voltage."
+    },
+    {
+      "id": "native-shell-size",
+      "label": "Manufacturer shell assembled envelope",
+      "value": [
+        24,
+        32,
+        8
+      ],
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "basis": "cad-measurement",
+      "unit": "mm",
+      "method": "Retain native assembled shell pair and original triangles, rigid matrixRows only. See model-plan.json and verification.json. No fit/scale to reference."
+    },
+    {
+      "id": "single-port",
+      "label": "Exposed bus sockets",
+      "value": 1,
+      "sourceIds": [
+        "photo-1",
+        "photo-3"
+      ],
+      "basis": "image-measurement",
+      "method": "Inspect exact product front/back/oblique photos; one exposed Grove port, no downstream output socket seen.",
+      "uncertainty": "Hidden test pads and internal service connectors are not counted; external observed geometry only."
+    },
+    {
+      "id": "schematic-observation",
+      "label": "Observed official schematic circuit",
+      "value": "HT7533 3.3V regulator; AO3400A MOSFET stages on SDA/SCL; R5/R6 4.7k external-side pull-ups to VCC, R1/R2 4.7k sensor-side pull-ups to3.3V. VCC is the Grove5V rail in the documented cable.",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official",
+      "notes": "Literal drawing observation, not PCB placement or a verification of the user hardware revision."
+    },
+    {
+      "id": "cross-brand-connection-plan",
+      "label": "Cross-brand Grove / Qwiic planning boundary",
+      "value": "Conditional adapter planning only: map named GND/power/SDA/SCL, not wire colors; Qwiic uses JST-SH1mm and3.3V power/logic, whereas the Unit documents HY2.0 and5V power. Never assume a passive cable supplies the required voltage or translates signals. This schematic pulls the external bus to the board5V supply; require reviewed rail isolation and bidirectional level shifting before3.3V-only Qwiic. Direct compatibility is not established.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Peripheral firmware / host examples investigation",
+      "value": {
+        "status": "No independently flashable accessory MCU/image documented for this sensor/reader. Official host-side Arduino/UIFlow and EasyLoader links are documentation/example entries; not standalone accessory factory firmware. No exact accessory XiaoZhi or M5Burner image identified on this product page.",
+        "linkedResources": [
+          {
+            "title": "Unit Accel Arduino Driver Library",
+            "url": "https://github.com/jakalada/Arduino-ADXL345",
+            "status": "linked"
+          },
+          {
+            "title": "Unit Accel Example with M5Core",
+            "url": "https://github.com/m5stack/M5Stack/blob/29d6715385be4ca3609e95cc16dc6ba0bb42516e/examples/Unit/ACCEL_ADXL345/ACCEL_ADXL345.ino",
+            "status": "linked"
+          },
+          {
+            "title": "Unit Accel Example with M5StickC",
+            "url": "https://github.com/m5stack/M5StickC/blob/202fddddf05d878381f3b4d5bfa6b6e70031a290/examples/Unit/ACCEL_ADXL345/ACCEL_ADXL345.ino",
+            "status": "linked"
+          },
+          {
+            "title": "Unit Accel Example with M5Core2",
+            "url": "https://github.com/m5stack/M5Core2/blob/ede1d33798e6bfa1117a7a346176ed9d24e54178/examples/Unit/ACCEL_ADXL345/ACCEL_ADXL345.ino",
+            "status": "linked"
+          },
+          {
+            "title": "Unit Accel UiFlow1 Docs",
+            "url": "https://docs.m5stack.com/en/uiflow/blockly/unit/accel",
+            "status": "linked"
+          },
+          {
+            "title": "Unit Accel UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/accel.html",
+            "status": "linked"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Unit/EasyLoader_ACCEL.exe",
+            "status": "linked"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No binary downloaded, run, or mirrored. Host example provenance does not prove emulator peripheral support."
+    },
+    {
+      "id": "simulation-support",
+      "label": "Implemented platform support",
+      "value": "visual-only: source-backed local mesh/texture preview and inspection groups. No guest I²C register engine, driver response, power routing, insertion or sensor environment input implemented.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "source-observation-published-mass-difference",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "published-mass-difference",
+        "sourceIds": [
+          "official-docs",
+          "official-shop"
+        ],
+        "notes": "Docs vs storefront mass differ:4.7g vs4.1g forU056;5.9g vs6.0g forU031-B. Preserve both, do not infer a board revision from mass."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "official-shop"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Board revision owned by the user cannot be inferred from SKU."
+    },
+    {
+      "id": "pcb-layout",
+      "label": "PCB layout and hidden component placement",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "notes": "Fixed manufacturer directory contains shell STL only; no PCB/Gerber/Footprints/board assembly CAD obtained. Estimated cavity board carries UNKNOWN."
+    },
+    {
+      "id": "port-pin1-3d",
+      "label": "Individual socket physical pin1 direction",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ],
+      "notes": "Named wire table is verified; mating view/pin1 mirror/hidden insertion depth not independently proven, so no connected cable."
+    },
+    {
+      "id": "current-budget",
+      "label": "Full board current budget",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Chip consumption or sensing table is not whole-board worst-case supply current; multi-module power budget unverified."
+    },
+    {
+      "id": "host-routes",
+      "label": "Per-host exact GPIO and rail control",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Requires exact host revision, actual chosen port, configurable I²C GPIO, onboard bus collisions and switched-rail review. No automatic family-wide host claim."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "dimensions",
+      "title": "module size",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/accel/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/accel/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "fetchedAt": "2026-11-26T07:15:16Z",
+      "mediaType": "image/jpeg",
+      "bytes": 472562,
+      "sha256": "e749d4158272a2c050a2ead49ed72402b301bf7f259353fbbc39c81c3033a6be"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U056 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/3-axis-digital-accelerometer-unit-adxl345",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/3-axis-digital-accelerometer-unit-adxl345",
+      "fetchedAt": "2026-11-26T07:13:58Z",
+      "mediaType": "text/html",
+      "bytes": 706593,
+      "sha256": "f8c86a119a2c7cc5516ca51fc5546749dbc65845310f638b69654f386f99d7d9"
+    },
+    {
+      "id": "schematic-image",
+      "title": "schematic-image",
+      "kind": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/accel/accel_sch_01.webp",
+      "archiveName": "schematic-image.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/accel/accel_sch_01.webp",
+      "fetchedAt": "2026-11-26T07:15:13Z",
+      "mediaType": "image/webp",
+      "bytes": 27478,
+      "sha256": "17fb043a577760d8da3d2ea4b19bf6702e27df7a5ed7cbb9fc5415344753c8ef"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U056 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/accel_03.webp?v=1766559518",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/accel_03.webp?v=1766559518",
+      "fetchedAt": "2026-11-26T07:14:06Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36109,
+      "sha256": "3e360cf3e840d983d64b5c78ab6bbd820758764ca5b9d81e7e70c5337b226949"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U056 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_300df0f9-c5cd-492c-af6b-054989cf179e.jpg?v=1680225777",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_300df0f9-c5cd-492c-af6b-054989cf179e.jpg?v=1680225777",
+      "fetchedAt": "2026-11-26T07:14:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28557,
+      "sha256": "85e3861147e846d21c1bfe6575e1514fa4d6598052d0c59330e0e71a249848c0"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U056 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_db9350b8-be99-4464-9727-41ce0e5f4b65.jpg?v=1680225792",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_db9350b8-be99-4464-9727-41ce0e5f4b65.jpg?v=1680225792",
+      "fetchedAt": "2026-11-26T07:14:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 71927,
+      "sha256": "dc9e969177f138600dbb8fcca321ee925bf3e669dc0499724ed4abfdb7c74bc3"
+    },
+    {
+      "id": "datasheet-1",
+      "title": "ADXL345",
+      "kind": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/ADXL345_en.pdf",
+      "archiveName": "datasheet-1.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/ADXL345_en.pdf",
+      "fetchedAt": "2026-11-26T07:15:12Z",
+      "mediaType": "application/pdf",
+      "bytes": 875736,
+      "sha256": "889e63f7503a0115054f9cbc5bdcdf175e549dabb629fa688167cb4dcbf80c74"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U056 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c45c62d7-d1ef-4a0a-8263-462f8fe21ba6.jpg?v=1680225792",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c45c62d7-d1ef-4a0a-8263-462f8fe21ba6.jpg?v=1680225792",
+      "fetchedAt": "2026-11-26T07:14:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31717,
+      "sha256": "ebcfea900891c5fc68e4c806eebc9234b7842598804193c60aadc1a9f7a624ad"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U056 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d201e1bf-8729-4200-b844-3f309ff23a6f.jpg?v=1680225792",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d201e1bf-8729-4200-b844-3f309ff23a6f.jpg?v=1680225792",
+      "fetchedAt": "2026-11-26T07:14:01Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40872,
+      "sha256": "20e810ac19f095b3704f7435990bfb1db54ffb1c8c15d533a7e0505c026361e0"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U056 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5728086d-38d4-4984-8e00-4716eba3f5ab.jpg?v=1680225792",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5728086d-38d4-4984-8e00-4716eba3f5ab.jpg?v=1680225792",
+      "fetchedAt": "2026-11-26T07:14:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25275,
+      "sha256": "1158ac523b461e376f2c0828ba0ef3a07ee3fb9ea01d8b812455b70682927cd7"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U056 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U056",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Accel",
+      "fetchedAt": "2026-11-26T07:14:04Z",
+      "mediaType": "text/html",
+      "bytes": 135782,
+      "sha256": "24264cf6d07653bdc5b353c1f67fad147c6fe392deacf03d40a3677980f659aa"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "M5Stack U056 native CAD Unit_Accel.stl",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U056_Unit_Accel/Structures/Unit_Accel.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U056_Unit_Accel/Structures/Unit_Accel.stl",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 349084,
+      "sha256": "f026bee644e3136e7fe5533423ebbdbcfcb61d6ae8021def1976d45bd0ab721b"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/accel/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-accel-u056/dimensions-reference.jpg"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/accel/accel_sch_01.webp",
+      "localUrl": "./assets/m5stack-unit-accel-u056/schematic-reference.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/accel_03.webp?v=1766559518"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_300df0f9-c5cd-492c-af6b-054989cf179e.jpg?v=1680225777",
+      "localUrl": "./assets/m5stack-unit-accel-u056/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_db9350b8-be99-4464-9727-41ce0e5f4b65.jpg?v=1680225792"
+    },
+    {
+      "id": "datasheet-1",
+      "sourceId": "datasheet-1",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/ADXL345_en.pdf"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c45c62d7-d1ef-4a0a-8263-462f8fe21ba6.jpg?v=1680225792",
+      "localUrl": "./assets/m5stack-unit-accel-u056/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d201e1bf-8729-4200-b844-3f309ff23a6f.jpg?v=1680225792"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_5728086d-38d4-4984-8e00-4716eba3f5ab.jpg?v=1680225792",
+      "localUrl": "./assets/m5stack-unit-accel-u056/reference-photo-3.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U056_Unit_Accel/Structures/Unit_Accel.stl",
+      "localUrl": "./assets/m5stack-unit-accel-u056/source.stl"
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU pages and native CAD retained independently; no sibling firmware/runtime alias.",
+    "Full original official page/PDF downloads are source receipts; committed reference photographs and textures remain manufacturer copyright, not relicensed under MIT.",
+    "ColorU009 and ToFU010 collide at0x29 on one passive bus. Hub fan-out does not isolate addresses; separate true mux channels must also be selected one at a time.",
+    "One Grove socket means no direct physical output daisy chain. Shared-bus fan-out requires a real passive hub; logical I²C mux branches differ from MCU expanders.",
+    "No implemented guest protocol is claimed by preview, metadata or offline render."
+  ]
+}

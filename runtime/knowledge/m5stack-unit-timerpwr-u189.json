@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-timerpwr-u189",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-timerpwr-u189",
+  "title": "M5Stack TimerPWR Unit · U189",
+  "summary": "必须外接锂电；USB只充电，不能直接向Grove供电。TimerPWR主体有限预览，无定时供电行为。",
+  "summarySourceIds": [
+    "docs",
+    "schematic"
+  ],
+  "updatedAt": "2026-11-26T12:50:43Z",
+  "hardwareRevision": "U189; userboard/firmware/physical revision unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U189",
+    "family": "Unit"
+  },
+  "facts": [
+    {
+      "id": "hardware",
+      "label": "Exact target devices",
+      "value": [
+        "STM32G031G8U6",
+        "INA3221",
+        "LGS4056H",
+        "SY7088"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "interface",
+      "label": "Exact target protocol and circuit",
+      "value": {
+        "protocol": "I2C0x56 RTC battery-backed controlled5V Grovepower supply",
+        "grove": {
+          "count": 1,
+          "pins": [
+            "GND",
+            "5V_OUTPUT",
+            "SDA",
+            "SCL"
+          ],
+          "powerV": 5,
+          "signalPullupV": 3.3,
+          "pullupsOhm": 10000,
+          "direction": "source/output from attachedbattery"
+        },
+        "circuit": {
+          "usb": "TypeC5V input6V2A fuse, LGS4056H charging330mA; USB cannotdirectlypowerGrove. Battery mustbeattached.",
+          "battery": "1.25mm2P3.7V nominalLiPo, docs3.7–4.2V; Q1LP3218DT1G/R4 .05ohm monitoring toVBAT_OUT; no batteryincluded/modelbuilt.",
+          "boost": "MT9700 PWR_HOLD fromVBAT_OUT toVBAT, SY7088 boost to5V_OUT/GROVE5V throughR23 .05ohm. Notpassive5Vwire fromUSB.",
+          "rails": "ME6206A33 RTC3V3 alwaysbattery-derived; AW35122FDR gatedSYS3V3 forINA3221/hostI2Cpullups; OLEDindependentgatedBL_VBAT/TPS61040 internal9V rail.",
+          "monitor": "INA3221 oninternalI2C2 PA11/PA12; hostI2C1 PB6/PB7 is distinct, INAaddress not exposedasparallelGrove endpoint.",
+          "current": "Output dependsbatterycapacity/discharge:1400mAh1C4.96V800mA,500mAh1C4.97V700mA,110mAh1C5.03V400mA; notuniversal800mArating. Standby36.67uAat4.2V.",
+          "display": "InternalSPI64x48OLED andtwosidebuttons; no framebuffer/liveRTC/input behavior."
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "mass",
+      "label": "Documentation mass",
+      "value": 7.5,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "host-default-address",
+      "label": "Hostdefaultaddress",
+      "value": 86,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "U189 official documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/U189",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_TimerPWR",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:26Z",
+      "mediaType": "text/html",
+      "bytes": 142756,
+      "sha256": "81b3d0eb4e1387bf8b197abbdc22bfe5121ced5be37fdcdb24f01a9fd2d6db80",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Raw HTML archive is research-local, not publicly mirrored or needed by frozen geometry rebuild. Original archiveName/URL/UTC/SHA/bytes identify unchanged acquired HTTP bytes, not a public local URL. documentation-evidence.json is an independently hashed derived complete-product-article excerpt, not HTTP bytes. Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"docs.html\"}."
+    },
+    {
+      "id": "shop",
+      "title": "U189 official product",
+      "url": "https://shop.m5stack.com/products/timer-power-unit-with-oled-display-ina3221.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/timer-power-unit-with-oled-display-ina3221.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:29Z",
+      "mediaType": "text/javascript",
+      "bytes": 20305,
+      "sha256": "d2c339ba57451ee71e087666cccb4980c20337e8da9fb71fce2e7a73f8c90f04",
+      "archiveName": "shop.json",
+      "kind": "shop-product",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"shop.json\"}."
+    },
+    {
+      "id": "photo-0",
+      "title": "U189 official photo 0",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/4.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/4.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:34Z",
+      "mediaType": "image/webp",
+      "bytes": 82448,
+      "sha256": "2542fd0bb5c49917a4252dcd7b6243baffcd7e2b654b09c1fba6f679f95d934c",
+      "archiveName": "reference-photo-0.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-0.webp\"}."
+    },
+    {
+      "id": "photo-1",
+      "title": "U189 official photo 1",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/11.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/11.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:34Z",
+      "mediaType": "image/webp",
+      "bytes": 24206,
+      "sha256": "7f83700854d423899f3a444cec30feb811fc213208a287420bfd238228c14798",
+      "archiveName": "reference-photo-1.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-1.webp\"}."
+    },
+    {
+      "id": "photo-2",
+      "title": "U189 official photo 2",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/13.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/13.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:34Z",
+      "mediaType": "image/webp",
+      "bytes": 24890,
+      "sha256": "6ac07f00eba011f039fc0c85cc59b8bc009b919e56c6f0b4867efef1869eca6c",
+      "archiveName": "reference-photo-2.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-2.webp\"}."
+    },
+    {
+      "id": "photo-3",
+      "title": "U189 official photo 3",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/5.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/5.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:34Z",
+      "mediaType": "image/webp",
+      "bytes": 37288,
+      "sha256": "e29d1cb0c4da685cc1f5e7af7da1928fa4f0d70a6320401024da09c10dc87db4",
+      "archiveName": "reference-photo-3.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-3.webp\"}."
+    },
+    {
+      "id": "photo-4",
+      "title": "U189 official photo 4",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/6.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/6.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:38Z",
+      "mediaType": "image/webp",
+      "bytes": 20302,
+      "sha256": "32f2c46e32b51bcce24f7a33644c789c4c50d0a71110dd81f035c3d72645a8ce",
+      "archiveName": "reference-photo-4.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-4.webp\"}."
+    },
+    {
+      "id": "photo-5",
+      "title": "U189 official photo 5",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/7.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/7.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:38Z",
+      "mediaType": "image/webp",
+      "bytes": 7756,
+      "sha256": "ea47c58f129bc88d0c1c1c8f03ff57428f27ad702a58d00c21aef0a877cc0677",
+      "archiveName": "reference-photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-5.webp\"}."
+    },
+    {
+      "id": "photo-6",
+      "title": "U189 official photo 6",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/8.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/8.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:38Z",
+      "mediaType": "image/webp",
+      "bytes": 5616,
+      "sha256": "9b1c8943c9b3a00d0a19641e58406dc30fb418e4609165d29af0fa97b0e494dd",
+      "archiveName": "reference-photo-6.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-6.webp\"}."
+    },
+    {
+      "id": "photo-7",
+      "title": "U189 official photo 7",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/9.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/9.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:38Z",
+      "mediaType": "image/webp",
+      "bytes": 11022,
+      "sha256": "4a6e9f91375436e030ff6c0b12ed0defa1585c65641872f92150bfbd3e66e87d",
+      "archiveName": "reference-photo-7.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-7.webp\"}."
+    },
+    {
+      "id": "photo-8",
+      "title": "U189 official photo 8",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/12.webp",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/12.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:42Z",
+      "mediaType": "image/webp",
+      "bytes": 28490,
+      "sha256": "e1c8d36db1872632bbb53abd42443fec3741fd2489a0ad829ab7f7fdce55e062",
+      "archiveName": "reference-photo-8.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-8.webp\"}."
+    },
+    {
+      "id": "schematic",
+      "title": "U189 official schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/780/U189_SCH_UNIT_TimerPwr_V1.0_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/780/U189_SCH_UNIT_TimerPwr_V1.0_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:44:42Z",
+      "mediaType": "image/jpg",
+      "bytes": 7248256,
+      "sha256": "c03d86b36fe8e7841a39f0069e3bc5312a697a9035d13f6dbf32978fb2a0ef4b",
+      "archiveName": "schematic.png",
+      "kind": "schematic",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"schematic.png\"}."
+    },
+    {
+      "id": "dimensions",
+      "title": "U189 official dimensions",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:44:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 570056,
+      "sha256": "3f4cf1d13664fd0bbe15f4322e92f5e41e0f5a8bddf3f421c4cda831ae4e6f80",
+      "archiveName": "dimensions.jpg",
+      "kind": "dimension-drawing",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"dimensions.jpg\"}."
+    },
+    {
+      "id": "protocol-image",
+      "title": "U189 official protocol-image",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/%E5%8D%8F%E8%AE%AE.png",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/%E5%8D%8F%E8%AE%AE.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:44:51Z",
+      "mediaType": "image/png",
+      "bytes": 143134,
+      "sha256": "476247a51dc150e64c1a173a7f207997e22cc70fc72b6867a88cade82c81ddf0",
+      "archiveName": "protocol-image.png",
+      "kind": "protocol",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"protocol-image.png\"}."
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "U189 official schematic-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/780/U189_SCH_UNIT_TimerPwr_V1.0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/780/U189_SCH_UNIT_TimerPwr_V1.0.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:44:55Z",
+      "mediaType": "application/pdf",
+      "bytes": 80737,
+      "sha256": "d8b5c5b54f988730b4ec9d86cb9bb95b37a316b46ec9d49a0ad5565833dfadee",
+      "archiveName": "schematic-pdf.pdf",
+      "kind": "schematic",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"schematic-pdf.pdf\"}."
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "U189 manufacturer exactSKU-path native structure",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U189_Unit_TimerPWR/Structures/Unit_TimerPWR.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U189_Unit_TimerPWR/Structures/Unit_TimerPWR.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T10:39:18Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 560484,
+      "sha256": "95adc98187f92947a5abdf87b47f0417f4a62658a57f452d7812cf0f66de77c9",
+      "archiveName": "source.stl",
+      "kind": "mechanical-cad",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"source.stl\",\"commit\":\"18de3bb3087ea617c38642ba3eedd10dc9f17cbf\",\"repoPath\":\"Products/U189_Unit_TimerPWR/Structures/Unit_TimerPWR.stl\"}."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-26T16:50:07Z",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "id": "cad-license",
+      "title": "M5_Hardware MIT license",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"license.txt\"}."
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-TimerPWR/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "HiddenPCBstackup/layout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Partialcarrierand actualUNKNOWNdiagnostic, sourcevisiblecomponents only."
+    },
+    {
+      "id": "local-pin-fit",
+      "label": "Local3D contact1/keyfit/insertion",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "No connectedanchors; sourcedelectricalnets notphysicalmating."
+    },
+    {
+      "id": "guest-behavior",
+      "label": "Guest firmware/physicalbehavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Source-backed visual-only adaptation."
+    },
+    {
+      "id": "cross-brand-power",
+      "label": "Cross-brand/aggregatepower acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "5VGrove power never implies Qwiic3V3safe; hostlogic, powerdirection, pullups/limits and address conflicts must bechecked perport."
+    }
+  ],
+  "collectionNotes": [
+    "Batteryrequired; charge-onlyUSB cannotdirectlypowerGrove. Battery notincluded/reconstructed. Outputcapacity dependsbattery; no host5Vbackfeed/powerarbitration simulation.",
+    "Source-backed visual-only: no guestI2C/CAN/GPIO/temperature/RTC/power-switch/encoder/motor/LED/OLED behavior, inputbinding or connectedanchors.",
+    "ExactSKU native sourcepieces retained atscale1 with rigidmm transform; duplicateprint copies omitted. NativeSTL hasno units; independenttarget dimensions/photos establishmm interpretation.",
+    "Unknown truePCBoutline/layers/stackup/harness/hiddenassembly/contacts remain partialestimate and carry actualUNKNOWNsurface annotation. Visible features do not establish sourcePCB CAD.",
+    "All connector cavities/keys/pin1/insertiondepth and contactheights are source-photo estimates, not mechanicalmating acceptance. No universalGrove/Qwiic powering or bus topology acceptance.",
+    "Shellappearance affects only nativecase pieces; paper/connector/metal/unlitdisplay/board retain independent material. Officialphoto/derivative reuse hasno verified separate openlicense; not relicensed asMIT.",
+    "CPU/actualThree/offline byte checks do not establish browser/WebGL, firmware/hardware behavior, calibratedphoto or1:1 acceptance.",
+    "Bundled purecable/loose mechanical consumables excluded standalone; fittedfunctional sockets/required mount hardware retained.",
+    "Unscalednative40.0113x24x11mm, rigidRz-90plusshift to24x40x11. Paper nativefront10.8/rear0.2, trueLCD/harnessheight unknown.",
+    "ExampleOLEDUI masked; two side buttons are sourcegeometry only with no hostinput. Host56 is distinct from internalINA3221I2C2.",
+    "PartialUNKNOWNcarrier stops behindGrove rearwall atY−15mm; priorunmeasuredrectangleintrudedinto actualcavity andwasrejectedbyall-solid/4contactraychecks. This is a partialcarrierestimate, not truePCBoutline/layers or an inventedPCBcutout."
+  ]
+}

@@ -1,0 +1,936 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-battery-m120",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-battery-m120",
+  "title": "Module13.2 Battery / 1500mAh",
+  "summary": "Module13.2 Battery / 1500mAh：有来源静态3D与接口/拓扑知识，客体行为尚未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T15:27:13Z",
+  "hardwareRevision": "M120; actual purchased revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M120"
+  },
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "Nominal Capacity",
+      "value": "1500mAh (0.2C)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Nominal Voltage",
+      "value": "3.7V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Charging Voltage",
+      "value": "4.2V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Discharge Cutoff",
+      "value": "3.0V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Charging Current",
+      "value": "Standard charging: 0.2C (300mA); Fast charging: 0.8C (1200mA)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Max Charge / Discharge Current",
+      "value": "0.8C (1200mA)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Internal Resistance",
+      "value": "≤150mΩ",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Cycle Life",
+      "value": "≥300",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Operating Temperature",
+      "value": "Charging: 5℃ ~ 45℃; Discharging: -10℃ ~ 55℃",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Product Size",
+      "value": "54.0 x 54.0 x 19.7mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Product Weight",
+      "value": "43.3g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-11",
+      "label": "Package Size",
+      "value": "132.0 x 95.0 x 20.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-12",
+      "label": "Gross Weight",
+      "value": "63.7g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "includes",
+      "label": "精确官方包装清单",
+      "value": [
+        "1 x Module13.2 Battery"
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "controller",
+      "label": "精确芯片/功能",
+      "value": "Protected 3.7V 1500mAh lithium pack; Seiko protection board (exact IC unknown)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "interface",
+      "label": "实际逻辑接口",
+      "value": {
+        "type": "M5-Bus-30P",
+        "protocol": "power",
+        "nominalPowerV": 3.7,
+        "default7BitAddress": null,
+        "roles": {
+          "BAT": "physical bus30, battery network",
+          "GND": "bus1/3/5; full pass-through not inferred"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Logical source signals are not3D local pin1/mirror, mechanical fit or connected cables. All current connection anchors disabled."
+    },
+    {
+      "id": "power",
+      "label": "供电与信号电平",
+      "value": "官方1500mAh/3.7V，充电终止4.2V、放电终止3.0V，最大1200mA、标准充电300mA、快充1200mA；Seiko保护板防过充过放。未证实本模块有充电器。BAT30与GND1/3/5由精确兼容工具模板标出，其他排针的传递/内部电路不可按机械存在自动推断。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "topology",
+      "label": "多模块/菊链/Hub连接方案",
+      "value": "厂家说明可叠多电池但仅条件性兼容；必须按精确主机BAT脚、充电控制/反灌保护、各包电压和接触电阻处理。不能自动理想并联任意锂电包、简单乘容量或同时充放电。官方Basic实验以M5GO Bottom内电池移除/RGB最大作条件，791mA充110min/330mA放265min不是通用SOC曲线。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "cross",
+      "label": "跨品牌Grove/Qwiic边界",
+      "value": "是M5Stack排针电源模块而非Grove/Qwiic传感器，无I2C地址。BAT3.7V不能直接当Grove5V或Qwiic3.3V，跨品牌须独立合适保护/稳压和机械电气适配。当前原兼容工具明确禁止C145/K145；不能按全部54mm壳或主控家族通用。",
+      "sourceIds": [
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "future",
+      "label": "客体行为实现方案",
+      "value": "需实现保护阈值/滞回、内阻/负载/充电器边界和有来源的电池电量模型；动态输入电压/电流/SOC与UI标签分开。不凭1500mAh字符串硬编码电压/SOC或创建不存在的MCU固件。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Circuit/source interpretation is separate from implemented behavior, real transport and hardware verification."
+    },
+    {
+      "id": "geometry-scope",
+      "label": "模型口径",
+      "value": {
+        "completeDisplayMm": {
+          "width": 54,
+          "height": 54,
+          "depth": 19.7,
+          "unit": "mm"
+        },
+        "sourceCaseMm": [
+          54,
+          54,
+          13.2
+        ],
+        "completeness": {
+          "scope": "bounded-source-backed-main-unit-preview",
+          "engineeringFit": "unknown"
+        },
+        "nativeCAD": false,
+        "sourceDecisions": {
+          "commonOutlineExtractions": [
+            {
+              "sourceFile": "Module_Type_A.step",
+              "sourceSha256": "acedfb9872fd84b656efb961865e8fe4bca6afd12db4e5d0e67bea79ec9cfcbc",
+              "outlineMm": [
+                [
+                  -25.0,
+                  -22.948999
+                ],
+                [
+                  -23.0,
+                  -24.948999
+                ],
+                [
+                  23.0,
+                  -24.948999
+                ],
+                [
+                  25.0,
+                  -22.948999
+                ],
+                [
+                  25.0,
+                  23.051001
+                ],
+                [
+                  23.0,
+                  25.051001
+                ],
+                [
+                  16.551001,
+                  25.051001
+                ],
+                [
+                  16.0,
+                  24.5
+                ],
+                [
+                  16.0,
+                  22.5
+                ],
+                [
+                  12.0,
+                  22.5
+                ],
+                [
+                  12.0,
+                  24.5
+                ],
+                [
+                  11.449,
+                  25.051001
+                ],
+                [
+                  -23.0,
+                  25.051001
+                ],
+                [
+                  -25.0,
+                  23.051001
+                ]
+              ],
+              "basis": "common-manufacturer-outline-reference-not-exact-target-PCB",
+              "notes": "Only outer profile reused as display reference after exact target visible notch comparison. Target holes, layer/routing and hidden mounting unverified; independent UNKNOWN carrier."
+            }
+          ],
+          "partialCommonCad": {
+            "sourceId": "related-module-type-a",
+            "scope": "Outer display-carrier profile only; target-photo +X notch matches. Target drilling, layer/routing and hidden mounting are not established by common reference.",
+            "targetPcbEngineering": "unknown"
+          },
+          "packEnvelopeEstimate": {
+            "xyMm": [
+              30,
+              48
+            ],
+            "thicknessMm": 10,
+            "thicknessUncertaintyMm": 2,
+            "sourceIds": [
+              "photo-back",
+              "photo-oblique",
+              "dimensions-pdf"
+            ],
+            "method": "Source visible wrapped pack relative to known54mm case, multiple orthogonal/oblique photos. Imprint is not used to infer hidden cell count or precise thickness."
+          }
+        }
+      },
+      "sourceIds": [
+        "dimensions-pdf",
+        "photo-front",
+        "photo-back"
+      ],
+      "basis": "official",
+      "notes": "Dimensions/visible photos support display only; hidden PCB engineering, tolerances, manufacturing fit and calibratedphotooverlay remain unverified. Exact nativecases rigid/unscaled; target drawing/photo cases not manufacturer3DCAD."
+    },
+    {
+      "id": "host-blacklist-and-lab-conditions",
+      "label": "主控黑名单/厂家条件实验",
+      "value": {
+        "rawCompatibilityTemplate": "BAT",
+        "blockedHostSkus": [
+          "C145",
+          "K145"
+        ],
+        "batteryPins": "BAT30/GND1,3,5",
+        "labHost": "Basic with M5GO Bottom battery removed, RGB at max",
+        "charge": {
+          "averageCurrentMa": 791,
+          "timeMin": 110
+        },
+        "discharge": {
+          "averageCurrentMa": 330,
+          "timeMin": 265
+        },
+        "packMark": "FLY503048-152P 3.7V1500mAh5.55Wh; not used to infer hidden cell count or exact thickness"
+      },
+      "sourceIds": [
+        "compat-product-module-compatible",
+        "official-docs",
+        "photo-back"
+      ],
+      "basis": "official",
+      "notes": "Official conditions are not a generic discharge/SOC model or guarantee for arbitrary stacks."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "该SKU固件/主机示例调查",
+      "value": {
+        "internalSource": "No independently programmable accessory MCU established; hostlibraries/examples not accessory factoryimages",
+        "factoryExecutableFetched": false,
+        "guestBackendImplemented": false,
+        "UIFlowAndArduinoReferences": []
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "No host firmware relabeled as accessory factory image. Foundsource/manual is not a verified executable, M5Burner or Xiaozhi compatible target."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack M120 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_d9d6f6fe-5455-4338-b48d-9d685b6da56d.jpg?v=1651230448",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_d9d6f6fe-5455-4338-b48d-9d685b6da56d.jpg?v=1651230448",
+      "fetchedAt": "2026-11-26T13:37:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 68764,
+      "sha256": "4f4f77daa193ba6832a3fdeeb920b11f6de802758d4899c621b831cb0d714e21"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack M120 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_d8921ec5-c259-4ce5-9108-609532d5bc94.jpg?v=1651230448",
+      "archiveName": "photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_d8921ec5-c259-4ce5-9108-609532d5bc94.jpg?v=1651230448",
+      "fetchedAt": "2026-11-26T13:37:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 80080,
+      "sha256": "d48b6384dbcefdc648ab43fb5ba5260613b7eb1d8340635f43ccd9b4e5a55931"
+    },
+    {
+      "id": "compat-product-base-compatible",
+      "title": "Official compatibility tool raw product_base_compatible.json",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "archiveName": "product_base_compatible.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "fetchedAt": "2026-11-26T13:42:51Z",
+      "mediaType": "application/json",
+      "bytes": 15850,
+      "sha256": "1d55f3380b458244701d596affcd4b02f6d24d9324d2ed53d2ccaf4b55334cec"
+    },
+    {
+      "id": "related-module-type-a",
+      "title": "Manufacturer common Module_Type_A (candidate only, exact SKU not established)",
+      "kind": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_A/Structures/Module_Type_A.step",
+      "archiveName": "Module_Type_A.step",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_A/Structures/Module_Type_A.step",
+      "fetchedAt": "2026-11-26T13:46:29Z",
+      "mediaType": "text/plain",
+      "bytes": 44159,
+      "sha256": "acedfb9872fd84b656efb961865e8fe4bca6afd12db4e5d0e67bea79ec9cfcbc"
+    },
+    {
+      "id": "compat-product-core-define",
+      "title": "Official compatibility tool raw product_core_define.json",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "archiveName": "product_core_define.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "fetchedAt": "2026-11-26T13:42:49Z",
+      "mediaType": "application/json",
+      "bytes": 19892,
+      "sha256": "d063eb9871a25f0e5399a1bcb80c3e6e59179fc47b07ac919747e6e67cb7ab4e"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Module13.2 Battery Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/980/132battery.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/980/132battery.pdf",
+      "fetchedAt": "2026-11-26T13:39:22Z",
+      "mediaType": "application/pdf",
+      "bytes": 73496,
+      "sha256": "46adb15e2dde2b89c9d9d466da6d51b4bea3e0d6ed9037f46ba53245c62811ab"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack M120 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/battery-module-13-2-1500mah",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/battery-module-13-2-1500mah",
+      "fetchedAt": "2026-11-26T13:37:10Z",
+      "mediaType": "text/html",
+      "bytes": 706074,
+      "sha256": "5015990928942b1df7aafebcbbe98b8a75e7ed6c2ca26b0e0856aabbe3aeaff4"
+    },
+    {
+      "id": "dimensions",
+      "title": "M120 Model Size",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/980/132battery_page_01.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/980/132battery_page_01.png",
+      "fetchedAt": "2026-11-26T13:39:22Z",
+      "mediaType": "image/jpg",
+      "bytes": 307500,
+      "sha256": "b2abb318433e9a348114be8597711e2392b3996817ebf372b97d04332f4720d5"
+    },
+    {
+      "id": "compat-product-module-compatible",
+      "title": "Official compatibility tool raw product_module_compatible.json",
+      "kind": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "archiveName": "product_module_compatible.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "fetchedAt": "2026-11-26T13:42:50Z",
+      "mediaType": "application/json",
+      "bytes": 40341,
+      "sha256": "63b9a6fe1a525acd111b5ffe73ed3fa62b065ba2c5b6e58b344c0addde6ddf34"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack M120 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/08.jpg?v=1651230448",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/08.jpg?v=1651230448",
+      "fetchedAt": "2026-11-26T13:37:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 66469,
+      "sha256": "77bb258707c0a6a78fb33550a7d3ee8fe4e7dc4140a55205921f76b78e128091"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack M120 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M120-package.webp?v=1772679753",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M120-package.webp?v=1772679753",
+      "fetchedAt": "2026-11-26T13:37:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 55555,
+      "sha256": "d4d1b0659a7cf7673762bf324ee1513e7c3fd210388263437d11c0cf0fa365db"
+    },
+    {
+      "id": "related-module-type-b",
+      "title": "Manufacturer common Module_Type_B (candidate only, exact SKU not established)",
+      "kind": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_B/Structures/Module_Type_B.step",
+      "archiveName": "Module_Type_B.step",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_B/Structures/Module_Type_B.step",
+      "fetchedAt": "2026-11-26T13:46:29Z",
+      "mediaType": "text/plain",
+      "bytes": 93737,
+      "sha256": "c9d334ef63c54373f0a63668bbb42789534f6fc2d7fd467e8688eb5500fc13aa"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack M120 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c521f6b0-7938-417f-b29d-4d4c8fcbf9f0.jpg?v=1651224501",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c521f6b0-7938-417f-b29d-4d4c8fcbf9f0.jpg?v=1651224501",
+      "fetchedAt": "2026-11-26T13:37:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 102343,
+      "sha256": "dab279ba9c5ecd607969a849aad4f1f420625ab37961f7df3d6647df91df788c"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack M120 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_5d8dbf3b-b53a-458c-816c-cbdc6a1a0548.jpg?v=1651230448",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_5d8dbf3b-b53a-458c-816c-cbdc6a1a0548.jpg?v=1651230448",
+      "fetchedAt": "2026-11-26T13:37:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 51540,
+      "sha256": "60b5a2b37a78bd7c19dee032367e1f9137ac8d92a208ada9da7efe2ca7fa09d3"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack M120 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_0b782101-807a-470d-9c5a-ce98edf50d4f.jpg?v=1651224500",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_0b782101-807a-470d-9c5a-ce98edf50d4f.jpg?v=1651224500",
+      "fetchedAt": "2026-11-26T13:37:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36087,
+      "sha256": "b8e33d6e84275375ea018fd1dc4837d372bce1da8d918cacf2dd1156b3873742"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack M120 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_02373e11-64e7-4f8c-8f45-20910586958f.jpg?v=1651224501",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_02373e11-64e7-4f8c-8f45-20910586958f.jpg?v=1651224501",
+      "fetchedAt": "2026-11-26T13:37:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 71726,
+      "sha256": "dd63fce10590d60e94af0ac8f1aca39f8fa08bea7e45c38c41b097fac5e17530"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack M120 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_91290bf6-98bd-42f4-b3ff-6948d3c56c39.jpg?v=1651224500",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_91290bf6-98bd-42f4-b3ff-6948d3c56c39.jpg?v=1651224500",
+      "fetchedAt": "2026-11-26T13:37:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65243,
+      "sha256": "3d60c819ce21bb45fd9516cbec09e36b640300657733377ea24e3c70982f1397"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack M120 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/M120",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_Battery",
+      "fetchedAt": "2026-11-26T13:37:15Z",
+      "mediaType": "text/html",
+      "bytes": 129153,
+      "sha256": "d39eb3cda5a59b8cf8379b5163aeb8fd5fefdab88b78e5df70ad38a6ea2c785f"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack M120 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_d9d6f6fe-5455-4338-b48d-9d685b6da56d.jpg?v=1651230448",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_d9d6f6fe-5455-4338-b48d-9d685b6da56d.jpg?v=1651230448",
+      "fetchedAt": "2026-11-26T13:37:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 68764,
+      "sha256": "4f4f77daa193ba6832a3fdeeb920b11f6de802758d4899c621b831cb0d714e21"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack M120 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_d8921ec5-c259-4ce5-9108-609532d5bc94.jpg?v=1651230448",
+      "archiveName": "photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_d8921ec5-c259-4ce5-9108-609532d5bc94.jpg?v=1651230448",
+      "fetchedAt": "2026-11-26T13:37:13Z",
+      "mediaType": "image/jpeg",
+      "bytes": 80080,
+      "sha256": "d48b6384dbcefdc648ab43fb5ba5260613b7eb1d8340635f43ccd9b4e5a55931"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack M120 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_91290bf6-98bd-42f4-b3ff-6948d3c56c39.jpg?v=1651224500",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_91290bf6-98bd-42f4-b3ff-6948d3c56c39.jpg?v=1651224500",
+      "fetchedAt": "2026-11-26T13:37:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65243,
+      "sha256": "3d60c819ce21bb45fd9516cbec09e36b640300657733377ea24e3c70982f1397"
+    },
+    {
+      "id": "photo-side",
+      "title": "M5Stack M120 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_0b782101-807a-470d-9c5a-ce98edf50d4f.jpg?v=1651224500",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_0b782101-807a-470d-9c5a-ce98edf50d4f.jpg?v=1651224500",
+      "fetchedAt": "2026-11-26T13:37:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36087,
+      "sha256": "b8e33d6e84275375ea018fd1dc4837d372bce1da8d918cacf2dd1156b3873742"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "manufacturer-tree",
+      "title": "Complete fixed manufacturer tree, exact M120 absent",
+      "kind": "manufacturer-cad-index",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "archiveName": "manufacturer-tree.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "fetchedAt": "2026-11-26T10:25:27Z",
+      "mediaType": "application/json",
+      "bytes": 244573,
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38",
+      "notes": "Original acquisition metadata retained losslessly: {\"acquisitionTitleOriginal\":\"Complete fixed manufacturer CAD index for exact U166 search\"}"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_d9d6f6fe-5455-4338-b48d-9d685b6da56d.jpg?v=1651230448",
+      "localUrl": "./assets/m5stack-module-battery-m120/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_d8921ec5-c259-4ce5-9108-609532d5bc94.jpg?v=1651230448",
+      "localUrl": "./assets/m5stack-module-battery-m120/reference-photo-8.jpg"
+    },
+    {
+      "id": "compat-product-base-compatible",
+      "sourceId": "compat-product-base-compatible",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "localUrl": "./assets/m5stack-module-battery-m120/product_base_compatible.json"
+    },
+    {
+      "id": "related-module-type-a",
+      "sourceId": "related-module-type-a",
+      "role": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_A/Structures/Module_Type_A.step",
+      "localUrl": "./assets/m5stack-module-battery-m120/Module_Type_A.step"
+    },
+    {
+      "id": "compat-product-core-define",
+      "sourceId": "compat-product-core-define",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "localUrl": "./assets/m5stack-module-battery-m120/product_core_define.json"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/980/132battery.pdf",
+      "localUrl": "./assets/m5stack-module-battery-m120/dimensions-pdf.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/980/132battery_page_01.png",
+      "localUrl": "./assets/m5stack-module-battery-m120/dimensions.png"
+    },
+    {
+      "id": "compat-product-module-compatible",
+      "sourceId": "compat-product-module-compatible",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "localUrl": "./assets/m5stack-module-battery-m120/product_module_compatible.json"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/08.jpg?v=1651230448"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M120-package.webp?v=1772679753"
+    },
+    {
+      "id": "related-module-type-b",
+      "sourceId": "related-module-type-b",
+      "role": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Common/Module_Type_B/Structures/Module_Type_B.step",
+      "localUrl": "./assets/m5stack-module-battery-m120/Module_Type_B.step"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_c521f6b0-7938-417f-b29d-4d4c8fcbf9f0.jpg?v=1651224501"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_5d8dbf3b-b53a-458c-816c-cbdc6a1a0548.jpg?v=1651230448"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_0b782101-807a-470d-9c5a-ce98edf50d4f.jpg?v=1651224500",
+      "localUrl": "./assets/m5stack-module-battery-m120/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_02373e11-64e7-4f8c-8f45-20910586958f.jpg?v=1651224501"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_91290bf6-98bd-42f4-b3ff-6948d3c56c39.jpg?v=1651224500",
+      "localUrl": "./assets/m5stack-module-battery-m120/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_d9d6f6fe-5455-4338-b48d-9d685b6da56d.jpg?v=1651230448",
+      "localUrl": "./assets/m5stack-module-battery-m120/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_d8921ec5-c259-4ce5-9108-609532d5bc94.jpg?v=1651230448",
+      "localUrl": "./assets/m5stack-module-battery-m120/reference-photo-8.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_91290bf6-98bd-42f4-b3ff-6948d3c56c39.jpg?v=1651224500",
+      "localUrl": "./assets/m5stack-module-battery-m120/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-side",
+      "sourceId": "photo-side",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_0b782101-807a-470d-9c5a-ce98edf50d4f.jpg?v=1651224500",
+      "localUrl": "./assets/m5stack-module-battery-m120/reference-photo-4.jpg"
+    },
+    {
+      "id": "manufacturer-tree",
+      "sourceId": "manufacturer-tree",
+      "role": "manufacturer-cad-index",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "localUrl": "./assets/m5stack-module-battery-m120/manufacturer-tree.json"
+    },
+    {
+      "id": "qwiic-spec",
+      "sourceId": "qwiic-spec",
+      "role": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-engineering",
+      "label": "PCB工程/隐藏安装",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions-pdf",
+        "official-docs"
+      ],
+      "notes": "CommonA outer profile is only partial reference after target notch comparison. M120target drilling/layers/protectionPCB/cellcount and pack depth engineering unknown;10±2mm is explicit photo estimate."
+    },
+    {
+      "id": "physical-pin1",
+      "label": "本地pin1/插合/键槽",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-back"
+      ],
+      "notes": "Logical pin table does not establish every local3D mirror or fit. Connected anchors and cable states disabled."
+    },
+    {
+      "id": "purchased-revision",
+      "label": "实际购板硬件/固件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU/manual/current source does not prove user unit revision or flashedbinary."
+    },
+    {
+      "id": "dynamic-total-load",
+      "label": "动态总负载/总线边界",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Host power/level/pullups/capacitance/line/thermal/current transitions not independently measured."
+    },
+    {
+      "id": "browser-hardware",
+      "label": "浏览器/固件/实物验收",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ActualThree and CPUqualitative views are not calibratedphoto-fit, browserWebGL/workbench/iframe, guestexecution or hardwareacceptance."
+    }
+  ],
+  "collectionNotes": [
+    "EachSKUindependently checked; electrical net/source tables, visible3D, actualhostrouting, guestbehavior and hardwareacceptance are separate.",
+    "Pure bundled cables/tools/screws excluded as standalone consumables; functional battery/antenna/connector assemblies retained or explicitly missing, never discarded by consumable label.",
+    "All marker notes SKU-specific; original source glyphs/photos preserved; no generated factory text or unsupported guest controls.",
+    "Schema source ID map (original to knowledge; original model-plan/HTTP receipt IDs unchanged): {\"compat-product_base_compatible\":\"compat-product-base-compatible\",\"compat-product_core_define\":\"compat-product-core-define\",\"compat-product_module_compatible\":\"compat-product-module-compatible\",\"related-module_type_a\":\"related-module-type-a\",\"related-module_type_b\":\"related-module-type-b\"}"
+  ]
+}

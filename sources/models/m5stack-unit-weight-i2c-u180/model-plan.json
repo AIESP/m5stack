@@ -1,0 +1,1997 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-weight-i2c-u180",
+  "sku": "U180",
+  "title": "Weight I2C / STM32F030 + HX711",
+  "kind": "weight",
+  "dimensions": {
+    "width": 24,
+    "height": 32,
+    "depth": 11.3,
+    "unit": "mm"
+  },
+  "referenceDimensions": {
+    "caseMm": [
+      24,
+      32,
+      8
+    ],
+    "scope": "Raw product table separately preserved. Complete stock-body envelope includes evidenced fitted connector protrusions; optional functional antennas separately declared missing. NativeCAD never scaled to abbreviated catalog."
+  },
+  "nativeCad": {
+    "sourceId": "manufacturer-cad",
+    "matrixRows": [
+      [
+        -1,
+        0,
+        0,
+        -529.268798828125
+      ],
+      [
+        0,
+        1,
+        0,
+        -225.22348022460938
+      ],
+      [
+        0,
+        0,
+        -1,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "scale": 1,
+    "selectedComponents": [
+      {
+        "index": 0,
+        "name": "shell-front",
+        "color": "#eeeeeb"
+      },
+      {
+        "index": 3,
+        "name": "shell-back",
+        "color": "#eeeeeb"
+      }
+    ]
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Alternate separated native print-layout duplicate; not assembled."
+    },
+    {
+      "index": 2,
+      "reason": "Alternate separated native print-layout duplicate; not assembled."
+    },
+    {
+      "id": "functional-ht396-4p-plug",
+      "name": "Included HT3.96-4P screw terminal mating plug",
+      "kind": "functional-component",
+      "role": "Detachable four-pole screw terminal mating plug",
+      "listedAsIncluded": true,
+      "excludedAsConsumable": false,
+      "geometryStatus": "unavailable",
+      "dimensionsMm": null,
+      "assemblyPose": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-2",
+        "photo-9"
+      ],
+      "reason": "Official Includes explicitly lists 1 x HT3.96-4P; target bundle photographs show the separate orange screw plug. Nominal family pitch does not establish body depth, screw bore, hidden clip or assembled insertion depth. Not discarded as a cable, consumable or separate-SKU policy."
+    }
+  ],
+  "retainedInputs": {
+    "source.stl": "35fc1597feba75b538b5ab141cb29ec1b94c52f946e28ccb6586d235c1961d36",
+    "dimensions.jpg": "3102189890b4ce1e329fba40bb6535a67aa37a6206682e7bf3c1fb0f3dbfc23f",
+    "schematic-image.png": "cd4c9919b9b3b317f9d0db70941eff24a939254f29ba380220037ddcd94f1fac",
+    "schematic-pdf.pdf": "6f71917464606ba2056bc7678af9b9efb41eea33d5cecdb36b716961034c2101",
+    "protocol-manual.pdf": "d391017a32b3a5f04b7368de6ea2a05762714903d43e0536c5fed7604f9dab2f",
+    "firmware-ref.json": "e27dbb6c7b6363b4944e6cc3eedfdaee2d923d2304bf0ec6ad896ca2e1b0353e",
+    "firmware-tree.json": "842dfa10dc24b6b2a30b9900c896bf6c8a0dbb35d6c5bd71c08c795c284972f0",
+    "firmware-license.txt": "586c63f9e73c61acfab50adfb63f067d90a63729d6f339d1ee981db08976ff0f",
+    "protocol-ref.json": "a42c92319b4f095fbbfd4fa38293e2d6d1eb47aadf2f1c4e6b195c6d3594fa88",
+    "fw-Core__Src__i2c_ex.c": "b1bf34e6cd5eb39227a900a75a8e9483c29437261e29b55cc3267de0d93c3f9d",
+    "fw-Core__Inc__i2c_ex.h": "4c2562ceb898308078989695e0fafec00c2202bacd8807d549296955be4ad3d4",
+    "fw-Core__Src__gpio.c": "72ac6705498108f1633f69199f93559a61f3242490764791bc222fd43d024ac9",
+    "fw-Core__Src__flash.c": "8e7aa985d1732650635b70cf15ff084a494b4b2f2c342b016b2eb03bcbc728fb",
+    "fw-Core__Src__main.c": "e52fbca8fd641c7618bad5d74a4247d6004016e96ed74649934ab2ebf867f4f3",
+    "fw-Core__Src__i2c.c": "0da3ae321a8f246d1bc32b657c3fd45eed05c5834b1003517780576939041273",
+    "fw-Core__Inc__main.h": "46cf6245b7c59192207f8f13eb13a3b50e102b322409932f77fad052b1aadf58",
+    "fw-Core__Src__sk6812.c": "33dd660a20885db5ac700fdd304cbad9821e7b011a8a4d80ab22b2e9795c3bf6",
+    "reference-photo-7.webp": "474260f1b5e1cbe9ca033765ca065eadbdb8562ed4d9bc322ebe5fdb4acbf2fc",
+    "reference-photo-3.webp": "464de2456b45cd27fc8f83c39fb72a44ea17dbbc51d349a3e2c6ef2957e37b4f",
+    "reference-photo-8.webp": "ea6050b5dba148021f1089c7e1c5e94f2315cde4aec0280ff72a8aa377dfc12d",
+    "reference-photo-6.webp": "aeb17ec714e4a3ff366d7ffca19c5a67314c04e021c0a2a9d44949db75b79c66",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+  },
+  "sourceArchives": {
+    "fw-core-src-i2c_ex-c": {
+      "file": "fw-Core__Src__i2c_ex.c",
+      "originalSha256": "f629f6a9d49aa94985a90ffdc2e2c00a2b9dd44d5cf2ea44f7ad6f310ee63450",
+      "originalBytes": 6391,
+      "archiveSha256": "b1bf34e6cd5eb39227a900a75a8e9483c29437261e29b55cc3267de0d93c3f9d",
+      "archiveBytes": 6342,
+      "method": "Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate."
+    },
+    "fw-core-src-flash-c": {
+      "file": "fw-Core__Src__flash.c",
+      "originalSha256": "9b123054ba0d981c6c82bc5a810ca86bfc12702e0ed74a39ee193b85e3abff1c",
+      "originalBytes": 6587,
+      "archiveSha256": "8e7aa985d1732650635b70cf15ff084a494b4b2f2c342b016b2eb03bcbc728fb",
+      "archiveBytes": 6401,
+      "method": "Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate."
+    },
+    "fw-core-src-main-c": {
+      "file": "fw-Core__Src__main.c",
+      "originalSha256": "16baccbde467333688805c64bb419466d0e34adb15022001ddd94f9466e2ce1c",
+      "originalBytes": 18752,
+      "archiveSha256": "e52fbca8fd641c7618bad5d74a4247d6004016e96ed74649934ab2ebf867f4f3",
+      "archiveBytes": 18632,
+      "method": "Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate."
+    },
+    "fw-core-src-sk6812-c": {
+      "file": "fw-Core__Src__sk6812.c",
+      "originalSha256": "7bf22557762576695c78c89a8b1b129805d9710a64594ce782d82cef22bae2a6",
+      "originalBytes": 3288,
+      "archiveSha256": "33dd660a20885db5ac700fdd304cbad9821e7b011a8a4d80ab22b2e9795c3bf6",
+      "archiveBytes": 3285,
+      "method": "Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate."
+    }
+  },
+  "textures": [
+    {
+      "file": "front-t-paper.webp",
+      "sourceId": "photo-front",
+      "sourceFile": "reference-photo-7.webp",
+      "quadXY": [
+        [
+          286,
+          319
+        ],
+        [
+          522,
+          319
+        ],
+        [
+          522,
+          481
+        ],
+        [
+          286,
+          481
+        ]
+      ],
+      "outputPixels": [
+        944,
+        648
+      ],
+      "radiusPx": 1,
+      "alphaPolygonPixels": [
+        [
+          0,
+          0
+        ],
+        [
+          944,
+          0
+        ],
+        [
+          944,
+          444
+        ],
+        [
+          712,
+          444
+        ],
+        [
+          712,
+          648
+        ],
+        [
+          216,
+          648
+        ],
+        [
+          216,
+          444
+        ],
+        [
+          0,
+          444
+        ]
+      ]
+    },
+    {
+      "file": "front-debug-paper.webp",
+      "sourceId": "photo-front",
+      "sourceFile": "reference-photo-7.webp",
+      "quadXY": [
+        [
+          329,
+          492
+        ],
+        [
+          476,
+          492
+        ],
+        [
+          476,
+          526
+        ],
+        [
+          329,
+          526
+        ]
+      ],
+      "outputPixels": [
+        588,
+        136
+      ],
+      "radiusPx": 1
+    },
+    {
+      "file": "back-paper.webp",
+      "sourceId": "photo-back",
+      "sourceFile": "reference-photo-3.webp",
+      "quadXY": [
+        [
+          277,
+          205
+        ],
+        [
+          519,
+          205
+        ],
+        [
+          519,
+          387
+        ],
+        [
+          277,
+          387
+        ]
+      ],
+      "outputPixels": [
+        726,
+        546
+      ],
+      "radiusPx": 5
+    },
+    {
+      "file": "terminal-actual-top.webp",
+      "sourceId": "photo-front",
+      "sourceFile": "reference-photo-7.webp",
+      "quadXY": [
+        [
+          286,
+          168
+        ],
+        [
+          515,
+          168
+        ],
+        [
+          515,
+          315
+        ],
+        [
+          286,
+          315
+        ]
+      ],
+      "outputPixels": [
+        916,
+        588
+      ],
+      "radiusPx": 1,
+      "excludeSourcePolygons": [
+        [
+          [
+            294,
+            285
+          ],
+          [
+            337,
+            285
+          ],
+          [
+            337,
+            305
+          ],
+          [
+            294,
+            305
+          ]
+        ],
+        [
+          [
+            351,
+            285
+          ],
+          [
+            392,
+            285
+          ],
+          [
+            392,
+            305
+          ],
+          [
+            351,
+            305
+          ]
+        ],
+        [
+          [
+            408,
+            285
+          ],
+          [
+            448,
+            285
+          ],
+          [
+            448,
+            305
+          ],
+          [
+            408,
+            305
+          ]
+        ],
+        [
+          [
+            464,
+            285
+          ],
+          [
+            506,
+            285
+          ],
+          [
+            506,
+            305
+          ],
+          [
+            464,
+            305
+          ]
+        ]
+      ]
+    }
+  ],
+  "geometryTemplates": {},
+  "geometryRecipes": [
+    {
+      "id": "back-visible-head",
+      "geometry": {
+        "type": "cylinder",
+        "radiusMm": 1.9,
+        "heightMm": 0.6,
+        "centerMm": [
+          0,
+          -4,
+          0.4
+        ],
+        "rotationDegrees": [
+          0,
+          0,
+          0
+        ],
+        "cuts": [
+          {
+            "type": "plate",
+            "outlineMm": [
+              [
+                0.855,
+                0.0
+              ],
+              [
+                0.4275,
+                0.740452
+              ],
+              [
+                -0.4275,
+                0.740452
+              ],
+              [
+                -0.855,
+                0.0
+              ],
+              [
+                -0.4275,
+                -0.740452
+              ],
+              [
+                0.4275,
+                -0.740452
+              ]
+            ],
+            "depthMm": 0.45,
+            "centerMm": [
+              0,
+              -4,
+              0.12
+            ]
+          }
+        ]
+      },
+      "role": "metal",
+      "color": "#a5aba2",
+      "sourceIds": [
+        "photo-back",
+        "dimensions"
+      ],
+      "notes": "Only source-visible recessed head. No guessed shaft/thread/fastener order."
+    },
+    {
+      "id": "terminal-fixed-4p",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          16,
+          10.2,
+          7.15
+        ],
+        "centerMm": [
+          0,
+          10.9,
+          7.475
+        ],
+        "radiusMm": 0.12,
+        "cuts": [
+          {
+            "type": "box",
+            "sizeMm": [
+              14.4,
+              8.3,
+              4.2
+            ],
+            "centerMm": [
+              0,
+              12.1,
+              7.6
+            ],
+            "radiusMm": 0
+          },
+          {
+            "type": "box",
+            "sizeMm": [
+              2.8,
+              1.35,
+              2.4
+            ],
+            "centerMm": [
+              -5.94,
+              7.4,
+              10.2
+            ],
+            "radiusMm": 0
+          },
+          {
+            "type": "box",
+            "sizeMm": [
+              2.8,
+              1.35,
+              2.4
+            ],
+            "centerMm": [
+              -1.98,
+              7.4,
+              10.2
+            ],
+            "radiusMm": 0
+          },
+          {
+            "type": "box",
+            "sizeMm": [
+              2.8,
+              1.35,
+              2.4
+            ],
+            "centerMm": [
+              1.98,
+              7.4,
+              10.2
+            ],
+            "radiusMm": 0
+          },
+          {
+            "type": "box",
+            "sizeMm": [
+              2.8,
+              1.35,
+              2.4
+            ],
+            "centerMm": [
+              5.94,
+              7.4,
+              10.2
+            ],
+            "radiusMm": 0
+          },
+          {
+            "type": "cylinder",
+            "radiusMm": 1.7,
+            "heightMm": 8.4,
+            "centerMm": [
+              -5.94,
+              12,
+              6.1
+            ],
+            "rotationDegrees": [
+              90,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radiusMm": 1.7,
+            "heightMm": 8.4,
+            "centerMm": [
+              -1.98,
+              12,
+              6.1
+            ],
+            "rotationDegrees": [
+              90,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radiusMm": 1.7,
+            "heightMm": 8.4,
+            "centerMm": [
+              1.98,
+              12,
+              6.1
+            ],
+            "rotationDegrees": [
+              90,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radiusMm": 1.7,
+            "heightMm": 8.4,
+            "centerMm": [
+              5.94,
+              12,
+              6.1
+            ],
+            "rotationDegrees": [
+              90,
+              0,
+              0
+            ]
+          }
+        ],
+        "unions": [
+          {
+            "type": "box",
+            "sizeMm": [
+              16,
+              0.8,
+              0.25
+            ],
+            "centerMm": [
+              0,
+              15.6,
+              11.175
+            ],
+            "radiusMm": 0
+          }
+        ]
+      },
+      "role": "connector",
+      "color": "#f3a459",
+      "sourceIds": [
+        "dimensions",
+        "photo-port",
+        "photo-front"
+      ],
+      "notes": "Fixed original4P carrier only; exact drawing16mmwide/top11.3, photo10.2mm depthY5.8..16. Open mating cavity, four scalloped floor channels/top inspection holes and actual faint mould mark. Walls/hidden fit remain estimates; loose screw plug not installed.",
+      "texture": {
+        "file": "terminal-actual-top.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -8,
+          5.8,
+          8,
+          16
+        ],
+        "mode": "decal",
+        "minNormalZ": 0.9
+      }
+    },
+    {
+      "id": "terminal-metal-0",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.75,
+          5,
+          0.75
+        ],
+        "centerMm": [
+          -5.94,
+          13,
+          7.2
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#b7ac79",
+      "sourceIds": [
+        "dimensions",
+        "photo-port"
+      ],
+      "notes": "Four nominalHT3.96 contacts; actual bend/insert and physicalpin1/mating uncertified."
+    },
+    {
+      "id": "terminal-tip-0",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.75,
+          0.1,
+          0.75
+        ],
+        "centerMm": [
+          -5.94,
+          15.55,
+          7.2
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#d1d0c4",
+      "sourceIds": [
+        "photo-port"
+      ],
+      "notes": "Source-visible silver cut end, no plug or virtual wire."
+    },
+    {
+      "id": "terminal-metal-1",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.75,
+          5,
+          0.75
+        ],
+        "centerMm": [
+          -1.98,
+          13,
+          7.2
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#b7ac79",
+      "sourceIds": [
+        "dimensions",
+        "photo-port"
+      ],
+      "notes": "Four nominalHT3.96 contacts; actual bend/insert and physicalpin1/mating uncertified."
+    },
+    {
+      "id": "terminal-tip-1",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.75,
+          0.1,
+          0.75
+        ],
+        "centerMm": [
+          -1.98,
+          15.55,
+          7.2
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#d1d0c4",
+      "sourceIds": [
+        "photo-port"
+      ],
+      "notes": "Source-visible silver cut end, no plug or virtual wire."
+    },
+    {
+      "id": "terminal-metal-2",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.75,
+          5,
+          0.75
+        ],
+        "centerMm": [
+          1.98,
+          13,
+          7.2
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#b7ac79",
+      "sourceIds": [
+        "dimensions",
+        "photo-port"
+      ],
+      "notes": "Four nominalHT3.96 contacts; actual bend/insert and physicalpin1/mating uncertified."
+    },
+    {
+      "id": "terminal-tip-2",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.75,
+          0.1,
+          0.75
+        ],
+        "centerMm": [
+          1.98,
+          15.55,
+          7.2
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#d1d0c4",
+      "sourceIds": [
+        "photo-port"
+      ],
+      "notes": "Source-visible silver cut end, no plug or virtual wire."
+    },
+    {
+      "id": "terminal-metal-3",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.75,
+          5,
+          0.75
+        ],
+        "centerMm": [
+          5.94,
+          13,
+          7.2
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#b7ac79",
+      "sourceIds": [
+        "dimensions",
+        "photo-port"
+      ],
+      "notes": "Four nominalHT3.96 contacts; actual bend/insert and physicalpin1/mating uncertified."
+    },
+    {
+      "id": "terminal-tip-3",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          0.75,
+          0.1,
+          0.75
+        ],
+        "centerMm": [
+          5.94,
+          15.55,
+          7.2
+        ],
+        "radiusMm": 0
+      },
+      "role": "metal",
+      "color": "#d1d0c4",
+      "sourceIds": [
+        "photo-port"
+      ],
+      "notes": "Source-visible silver cut end, no plug or virtual wire."
+    },
+    {
+      "id": "grove-rear-envelope",
+      "geometry": {
+        "type": "box",
+        "sizeMm": [
+          10.2,
+          3.2,
+          3
+        ],
+        "centerMm": [
+          0,
+          -9.45,
+          4.3
+        ],
+        "radiusMm": 0.1
+      },
+      "role": "connector",
+      "color": "#a62c3f",
+      "sourceIds": [
+        "photo-oblique"
+      ],
+      "notes": "Only photo-constrained rear envelope; solder bends/hidden attachment unknown."
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          21.4,
+          28.4,
+          1
+        ],
+        "centerMm": [
+          0,
+          0,
+          3.4
+        ],
+        "shape": "polygon",
+        "outlineMm": [
+          [
+            -10.7,
+            14.2
+          ],
+          [
+            10.7,
+            14.2
+          ],
+          [
+            10.7,
+            -0.5
+          ],
+          [
+            4.5,
+            -0.5
+          ],
+          [
+            4.5,
+            -7.5
+          ],
+          [
+            10.7,
+            -7.5
+          ],
+          [
+            10.7,
+            -14.2
+          ],
+          [
+            -10.7,
+            -14.2
+          ],
+          [
+            -10.7,
+            -7.5
+          ],
+          [
+            -4.5,
+            -7.5
+          ],
+          [
+            -4.5,
+            -0.5
+          ],
+          [
+            -10.7,
+            -0.5
+          ]
+        ],
+        "holesMm": [
+          [
+            [
+              2.85,
+              -4.0
+            ],
+            [
+              2.836276,
+              -3.720651
+            ],
+            [
+              2.795238,
+              -3.443993
+            ],
+            [
+              2.72728,
+              -3.172689
+            ],
+            [
+              2.633057,
+              -2.909352
+            ],
+            [
+              2.513476,
+              -2.656519
+            ],
+            [
+              2.369688,
+              -2.416625
+            ],
+            [
+              2.20308,
+              -2.191979
+            ],
+            [
+              2.015254,
+              -1.984746
+            ],
+            [
+              1.808021,
+              -1.79692
+            ],
+            [
+              1.583375,
+              -1.630312
+            ],
+            [
+              1.343481,
+              -1.486524
+            ],
+            [
+              1.090648,
+              -1.366943
+            ],
+            [
+              0.827311,
+              -1.27272
+            ],
+            [
+              0.556007,
+              -1.204762
+            ],
+            [
+              0.279349,
+              -1.163724
+            ],
+            [
+              0.0,
+              -1.15
+            ],
+            [
+              -0.279349,
+              -1.163724
+            ],
+            [
+              -0.556007,
+              -1.204762
+            ],
+            [
+              -0.827311,
+              -1.27272
+            ],
+            [
+              -1.090648,
+              -1.366943
+            ],
+            [
+              -1.343481,
+              -1.486524
+            ],
+            [
+              -1.583375,
+              -1.630312
+            ],
+            [
+              -1.808021,
+              -1.79692
+            ],
+            [
+              -2.015254,
+              -1.984746
+            ],
+            [
+              -2.20308,
+              -2.191979
+            ],
+            [
+              -2.369688,
+              -2.416625
+            ],
+            [
+              -2.513476,
+              -2.656519
+            ],
+            [
+              -2.633057,
+              -2.909352
+            ],
+            [
+              -2.72728,
+              -3.172689
+            ],
+            [
+              -2.795238,
+              -3.443993
+            ],
+            [
+              -2.836276,
+              -3.720651
+            ],
+            [
+              -2.85,
+              -4.0
+            ],
+            [
+              -2.836276,
+              -4.279349
+            ],
+            [
+              -2.795238,
+              -4.556007
+            ],
+            [
+              -2.72728,
+              -4.827311
+            ],
+            [
+              -2.633057,
+              -5.090648
+            ],
+            [
+              -2.513476,
+              -5.343481
+            ],
+            [
+              -2.369688,
+              -5.583375
+            ],
+            [
+              -2.20308,
+              -5.808021
+            ],
+            [
+              -2.015254,
+              -6.015254
+            ],
+            [
+              -1.808021,
+              -6.20308
+            ],
+            [
+              -1.583375,
+              -6.369688
+            ],
+            [
+              -1.343481,
+              -6.513476
+            ],
+            [
+              -1.090648,
+              -6.633057
+            ],
+            [
+              -0.827311,
+              -6.72728
+            ],
+            [
+              -0.556007,
+              -6.795238
+            ],
+            [
+              -0.279349,
+              -6.836276
+            ],
+            [
+              -0.0,
+              -6.85
+            ],
+            [
+              0.279349,
+              -6.836276
+            ],
+            [
+              0.556007,
+              -6.795238
+            ],
+            [
+              0.827311,
+              -6.72728
+            ],
+            [
+              1.090648,
+              -6.633057
+            ],
+            [
+              1.343481,
+              -6.513476
+            ],
+            [
+              1.583375,
+              -6.369688
+            ],
+            [
+              1.808021,
+              -6.20308
+            ],
+            [
+              2.015254,
+              -6.015254
+            ],
+            [
+              2.20308,
+              -5.808021
+            ],
+            [
+              2.369688,
+              -5.583375
+            ],
+            [
+              2.513476,
+              -5.343481
+            ],
+            [
+              2.633057,
+              -5.090648
+            ],
+            [
+              2.72728,
+              -4.827311
+            ],
+            [
+              2.795238,
+              -4.556007
+            ],
+            [
+              2.836276,
+              -4.279349
+            ]
+          ]
+        ],
+        "labelSide": "both",
+        "labelSizeMm": [
+          14,
+          4
+        ],
+        "labelOffsetMm": [
+          0,
+          7
+        ]
+      },
+      "color": "#7e8a80",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "notes": "UNKNOWN internal carrier envelope. Source housing/mount clearance and visible component positions constrain display only, not real PCB outline/drilling/layers/hidden mounting."
+    },
+    {
+      "id": "grove-1",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#a62c3f",
+      "housingVariant": "open-roof",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          0,
+          -16,
+          5.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-front",
+        "photo-back",
+        "photo-oblique",
+        "dimensions"
+      ],
+      "notes": "Single I2C Grove source10×5.2 cavity, standard2mm pitch. Red5V separate3.3V pullups; localphysicalpin1/fit unknown, no connected cable."
+    }
+  ],
+  "surfacePatches": [
+    {
+      "id": "front-t-paper",
+      "texture": "front-t-paper.webp",
+      "boundsMm": [
+        -8.2,
+        -5.2,
+        8.2,
+        6.05
+      ],
+      "side": "front",
+      "supportPart": "shell-front",
+      "supportZRangeMm": [
+        7.7,
+        8.05
+      ],
+      "sourceIds": [
+        "photo-front",
+        "manufacturer-cad"
+      ],
+      "photoSupportedBridgePlaneZMm": 8.015
+    },
+    {
+      "id": "front-debug-paper",
+      "texture": "front-debug-paper.webp",
+      "boundsMm": [
+        -5.1,
+        -8.25,
+        5.1,
+        -5.89
+      ],
+      "side": "front",
+      "supportPart": "shell-front",
+      "supportZRangeMm": [
+        7.7,
+        8.05
+      ],
+      "sourceIds": [
+        "photo-front",
+        "manufacturer-cad"
+      ]
+    },
+    {
+      "id": "back-paper",
+      "texture": "back-paper.webp",
+      "boundsMm": [
+        -8.2,
+        0.8,
+        8.2,
+        13.1
+      ],
+      "side": "back",
+      "supportPart": "shell-back",
+      "supportZRangeMm": [
+        -0.01,
+        0.5
+      ],
+      "sourceIds": [
+        "photo-back",
+        "manufacturer-cad"
+      ]
+    }
+  ],
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      32,
+      8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-cover",
+        "label": "Source-backed front case and original paper",
+        "parts": [
+          "shell-front",
+          "front-t-paper",
+          "front-debug-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          24
+        ],
+        "sourceIds": [
+          "photo-front",
+          "manufacturer-cad"
+        ],
+        "notes": "Viewing separation only; electrical/metal/optics/board/ports stay rigid. Hidden fasteners/joints/actual teardown not certified."
+      },
+      {
+        "id": "back-cover",
+        "label": "Source-backed back case and original paper",
+        "parts": [
+          "shell-back",
+          "back-paper",
+          "back-visible-head"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -24
+        ],
+        "sourceIds": [
+          "photo-back",
+          "manufacturer-cad"
+        ],
+        "notes": "Viewing separation only. Recessed visible heads follow case where photographed; no invented fastener where absent."
+      }
+    ]
+  },
+  "referencePhotos": [
+    {
+      "sourceId": "photo-front",
+      "file": "reference-photo-7.webp",
+      "view": "front"
+    },
+    {
+      "sourceId": "photo-back",
+      "file": "reference-photo-3.webp",
+      "view": "back"
+    },
+    {
+      "sourceId": "photo-oblique",
+      "file": "reference-photo-8.webp",
+      "view": "oblique"
+    }
+  ],
+  "connectorAnchors": [
+    {
+      "id": "grove-1",
+      "type": "HY2.0-4P",
+      "centerMm": [
+        0,
+        -16,
+        5.4
+      ],
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "outwardNormal": [
+        0,
+        -1,
+        0
+      ],
+      "roofNormal": [
+        0,
+        0,
+        1
+      ],
+      "pin1Orientation": "unknown",
+      "allowConnections": false,
+      "sourceIds": [
+        "photo-front",
+        "photo-back",
+        "photo-oblique",
+        "dimensions"
+      ],
+      "basis": "image-measurement"
+    }
+  ],
+  "mountClearanceLocationsMm": [
+    [
+      -8,
+      -4.0
+    ],
+    [
+      8,
+      -4.0
+    ]
+  ],
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceLicense": "Manufacturer native CAD MIT retained. U223 exact target2D/photo reconstruction, not relatedU165 CAD reuse. Firmware source licenses separately retained; official photos/PDFs remain their authors copyright, not relicensed.",
+    "sources": [
+      {
+        "id": "fw-core-src-i2c_ex-c",
+        "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/i2c_ex.c",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c_ex.c",
+        "archiveName": "fw-Core__Src__i2c_ex.c",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "gitBlobSha": "be75d80c8a7a2197bcd4239722e938d3897e4f37",
+        "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed.",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c_ex.c",
+        "fetchedAt": "2026-11-26T12:05:27Z",
+        "mediaType": "text/plain",
+        "bytes": 6391,
+        "sha256": "f629f6a9d49aa94985a90ffdc2e2c00a2b9dd44d5cf2ea44f7ad6f310ee63450"
+      },
+      {
+        "id": "protocol-manual",
+        "title": "Unit Weight-I2C I2C Protocol v3",
+        "kind": "protocol-manual",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-WeightI2C/f80e52331c0f5e0e49658e273fe55ce2dd62a959/docs/Unit_Weight_I2C_Protocol.pdf",
+        "archiveName": "protocol-manual.pdf",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-WeightI2C",
+          "commit": "f80e52331c0f5e0e49658e273fe55ce2dd62a959"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-WeightI2C/f80e52331c0f5e0e49658e273fe55ce2dd62a959/docs/Unit_Weight_I2C_Protocol.pdf",
+        "fetchedAt": "2026-11-26T12:30:53Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 48565,
+        "sha256": "d391017a32b3a5f04b7368de6ea2a05762714903d43e0536c5fed7604f9dab2f"
+      },
+      {
+        "id": "firmware-license",
+        "title": "M5Unit-Miniscale-Internal-FW repository license",
+        "kind": "source-license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/LICENSE",
+        "archiveName": "firmware-license.txt",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/LICENSE",
+        "fetchedAt": "2026-11-26T12:05:32Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "586c63f9e73c61acfab50adfb63f067d90a63729d6f339d1ee981db08976ff0f"
+      },
+      {
+        "id": "fw-core-inc-i2c_ex-h",
+        "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Inc/i2c_ex.h",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/i2c_ex.h",
+        "archiveName": "fw-Core__Inc__i2c_ex.h",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "gitBlobSha": "0c5a4cd0a9d8e65abd520007aa524d210b3b7bf1",
+        "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed.",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/i2c_ex.h",
+        "fetchedAt": "2026-11-26T12:05:27Z",
+        "mediaType": "text/plain",
+        "bytes": 1271,
+        "sha256": "4c2562ceb898308078989695e0fafec00c2202bacd8807d549296955be4ad3d4"
+      },
+      {
+        "id": "dimensions",
+        "title": "U180 Model Size",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-Weight%20I2C/img-c48c5579-3111-4266-8f9b-9e748e4bccef.jpg",
+        "kind": "dimension-drawing",
+        "archiveName": "dimensions.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/Unit-Weight%20I2C/img-c48c5579-3111-4266-8f9b-9e748e4bccef.jpg",
+        "fetchedAt": "2026-11-26T11:59:31Z",
+        "mediaType": "image/jpeg",
+        "bytes": 539328,
+        "sha256": "3102189890b4ce1e329fba40bb6535a67aa37a6206682e7bf3c1fb0f3dbfc23f"
+      },
+      {
+        "id": "official-shop",
+        "title": "M5Stack U180 official storefront",
+        "kind": "product-page",
+        "url": "https://shop.m5stack.com/products/weight-i2c-unit-hx711",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/weight-i2c-unit-hx711",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "text/html",
+        "bytes": 689944,
+        "sha256": "2ed8723a934805c3a6af3635140ac5bc402b196d89e630bd066e1fc5ba63896f"
+      },
+      {
+        "id": "photo-5",
+        "title": "M5Stack U180 storefront shared photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_dc937f8b-fd7a-4db6-9fe5-218df2b353eb.webp?v=1706848460",
+        "archiveName": "photo-5.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_dc937f8b-fd7a-4db6-9fe5-218df2b353eb.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "image/jpeg",
+        "bytes": 30548,
+        "sha256": "7a5507a59594ca52c3e2e25cbc000e8c5465075ecc1405f1bdca8eb4adf9e3a3"
+      },
+      {
+        "id": "fw-core-src-gpio-c",
+        "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/gpio.c",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/gpio.c",
+        "archiveName": "fw-Core__Src__gpio.c",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "gitBlobSha": "fd023c8185e1342f8919811ab4fff50530f88b6f",
+        "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed.",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/gpio.c",
+        "fetchedAt": "2026-11-26T12:05:27Z",
+        "mediaType": "text/plain",
+        "bytes": 3303,
+        "sha256": "72ac6705498108f1633f69199f93559a61f3242490764791bc222fd43d024ac9"
+      },
+      {
+        "id": "photo-4",
+        "title": "M5Stack U180 storefront shared photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_46a4cdb1-861a-4deb-ac74-3a6650a5f019.webp?v=1706848460",
+        "archiveName": "photo-4.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_46a4cdb1-861a-4deb-ac74-3a6650a5f019.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "image/jpeg",
+        "bytes": 21403,
+        "sha256": "88b09397224df627681ad1b54c1c5fd983de16ff40c7ce8d14f18ecb10506031"
+      },
+      {
+        "id": "photo-6",
+        "title": "M5Stack U180 storefront shared photo 6",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+        "archiveName": "photo-6.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "image/jpeg",
+        "bytes": 22130,
+        "sha256": "aeb17ec714e4a3ff366d7ffca19c5a67314c04e021c0a2a9d44949db75b79c66"
+      },
+      {
+        "id": "photo-7",
+        "title": "M5Stack U180 storefront shared photo 7",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+        "archiveName": "photo-7.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:17Z",
+        "mediaType": "image/jpeg",
+        "bytes": 30721,
+        "sha256": "474260f1b5e1cbe9ca033765ca065eadbdb8562ed4d9bc322ebe5fdb4acbf2fc"
+      },
+      {
+        "id": "photo-1",
+        "title": "M5Stack U180 storefront shared photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_4da9fac9-979d-4995-bf73-241d2a4f59f2.webp?v=1706848460",
+        "archiveName": "photo-1.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_4da9fac9-979d-4995-bf73-241d2a4f59f2.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "image/jpeg",
+        "bytes": 47112,
+        "sha256": "501c86ba1316c45fa3687023249bb483f03af90e690c5573136c8aa864876fdf"
+      },
+      {
+        "id": "photo-9",
+        "title": "M5Stack U180 storefront shared photo 9",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_ea65f59f-5c04-4e0a-8ada-ce26a15729dd.webp?v=1706848460",
+        "archiveName": "photo-9.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_ea65f59f-5c04-4e0a-8ada-ce26a15729dd.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:17Z",
+        "mediaType": "image/jpeg",
+        "bytes": 37891,
+        "sha256": "2632b940d36662af7d8e73d362ac383ba97066cec59b9d054e68471de028cd56"
+      },
+      {
+        "id": "photo-2",
+        "title": "M5Stack U180 storefront shared photo 2",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_41527b0f-0870-4707-b5f3-2a3ab80c9c4a.webp?v=1706848460",
+        "archiveName": "photo-2.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_41527b0f-0870-4707-b5f3-2a3ab80c9c4a.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "image/jpeg",
+        "bytes": 99975,
+        "sha256": "c1163e82095b4edf0e643915b87a27bc6ff5782aac7a089eff47af51475ed5c3"
+      },
+      {
+        "id": "schematic-pdf",
+        "title": "Unit Weight-I2C Schematics PDF",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C.pdf",
+        "kind": "schematic",
+        "archiveName": "schematic-pdf.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C.pdf",
+        "fetchedAt": "2026-11-26T11:59:28Z",
+        "mediaType": "application/pdf",
+        "bytes": 73427,
+        "sha256": "6f71917464606ba2056bc7678af9b9efb41eea33d5cecdb36b716961034c2101"
+      },
+      {
+        "id": "protocol-ref",
+        "title": "Official WeightI2C protocol repository reference snapshot",
+        "kind": "firmware-revision",
+        "url": "https://api.github.com/repos/m5stack/M5Unit-WeightI2C/git/ref/heads/main",
+        "archiveName": "protocol-ref.json",
+        "status": "fetched",
+        "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-WeightI2C/git/ref/heads/main",
+        "fetchedAt": "2026-11-26T12:30:49Z",
+        "mediaType": "application/json",
+        "bytes": 346,
+        "sha256": "a42c92319b4f095fbbfd4fa38293e2d6d1eb47aadf2f1c4e6b195c6d3594fa88"
+      },
+      {
+        "id": "photo-8",
+        "title": "M5Stack U180 storefront shared photo 8",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+        "archiveName": "photo-8.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:17Z",
+        "mediaType": "image/jpeg",
+        "bytes": 30928,
+        "sha256": "ea6050b5dba148021f1089c7e1c5e94f2315cde4aec0280ff72a8aa377dfc12d"
+      },
+      {
+        "id": "firmware-ref",
+        "title": "M5Unit-Miniscale-Internal-FW main reference snapshot",
+        "kind": "firmware-revision",
+        "url": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/ref/heads/main",
+        "archiveName": "firmware-ref.json",
+        "status": "fetched",
+        "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/ref/heads/main",
+        "fetchedAt": "2026-11-26T12:03:26Z",
+        "mediaType": "application/json",
+        "bytes": 370,
+        "sha256": "e27dbb6c7b6363b4944e6cc3eedfdaee2d923d2304bf0ec6ad896ca2e1b0353e"
+      },
+      {
+        "id": "fw-core-src-flash-c",
+        "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/flash.c",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/flash.c",
+        "archiveName": "fw-Core__Src__flash.c",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "gitBlobSha": "890bdddaf73a4915481f86c08069126d987cc95c",
+        "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed.",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/flash.c",
+        "fetchedAt": "2026-11-26T12:05:27Z",
+        "mediaType": "text/plain",
+        "bytes": 6587,
+        "sha256": "9b123054ba0d981c6c82bc5a810ca86bfc12702e0ed74a39ee193b85e3abff1c"
+      },
+      {
+        "id": "fw-core-src-main-c",
+        "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/main.c",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/main.c",
+        "archiveName": "fw-Core__Src__main.c",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "gitBlobSha": "5d659d15b752d0812522ae45a091bb46e86b687c",
+        "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed.",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/main.c",
+        "fetchedAt": "2026-11-26T12:05:28Z",
+        "mediaType": "text/plain",
+        "bytes": 18752,
+        "sha256": "16baccbde467333688805c64bb419466d0e34adb15022001ddd94f9466e2ce1c"
+      },
+      {
+        "id": "fw-core-src-i2c-c",
+        "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/i2c.c",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c.c",
+        "archiveName": "fw-Core__Src__i2c.c",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "gitBlobSha": "894bfb8e6ab49f2b02cc4a290ad1e0433c276369",
+        "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed.",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/i2c.c",
+        "fetchedAt": "2026-11-26T12:05:27Z",
+        "mediaType": "text/plain",
+        "bytes": 2843,
+        "sha256": "0da3ae321a8f246d1bc32b657c3fd45eed05c5834b1003517780576939041273"
+      },
+      {
+        "id": "firmware-tree",
+        "title": "M5Unit-Miniscale-Internal-FW fixed complete source tree",
+        "kind": "firmware-source-index",
+        "url": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/trees/683ce3ed15f67c41714eeb7c38083bbd75a94729?recursive=1",
+        "archiveName": "firmware-tree.json",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://api.github.com/repos/m5stack/M5Unit-Miniscale-Internal-FW/git/trees/683ce3ed15f67c41714eeb7c38083bbd75a94729?recursive=1",
+        "fetchedAt": "2026-11-26T12:03:29Z",
+        "mediaType": "application/json",
+        "bytes": 764151,
+        "sha256": "842dfa10dc24b6b2a30b9900c896bf6c8a0dbb35d6c5bd71c08c795c284972f0"
+      },
+      {
+        "id": "fw-core-inc-main-h",
+        "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Inc/main.h",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/main.h",
+        "archiveName": "fw-Core__Inc__main.h",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "gitBlobSha": "8f7f941d132479df4cad205883ed88c42e9eeca4",
+        "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed.",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Inc/main.h",
+        "fetchedAt": "2026-11-26T12:05:27Z",
+        "mediaType": "text/plain",
+        "bytes": 2544,
+        "sha256": "46cf6245b7c59192207f8f13eb13a3b50e102b322409932f77fad052b1aadf58"
+      },
+      {
+        "id": "photo-3",
+        "title": "M5Stack U180 storefront shared photo 3",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+        "archiveName": "photo-3.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "image/jpeg",
+        "bytes": 29463,
+        "sha256": "464de2456b45cd27fc8f83c39fb72a44ea17dbbc51d349a3e2c6ef2957e37b4f"
+      },
+      {
+        "id": "fw-core-src-sk6812-c",
+        "title": "Exact SKU internal source: weight-i2c-code/weight-i2c/Core/Src/sk6812.c",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/sk6812.c",
+        "archiveName": "fw-Core__Src__sk6812.c",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW",
+          "commit": "683ce3ed15f67c41714eeb7c38083bbd75a94729"
+        },
+        "gitBlobSha": "d996646da3a5f7e8e970de374c9f2da77f17b623",
+        "notes": "Retrieved exact product folder; not built, flashed or executed. Source is a behavior lead, no guest backend claimed.",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-Miniscale-Internal-FW/683ce3ed15f67c41714eeb7c38083bbd75a94729/weight-i2c-code/weight-i2c/Core/Src/sk6812.c",
+        "fetchedAt": "2026-11-26T12:05:27Z",
+        "mediaType": "text/plain",
+        "bytes": 3288,
+        "sha256": "7bf22557762576695c78c89a8b1b129805d9710a64594ce782d82cef22bae2a6"
+      },
+      {
+        "id": "internal-firmware",
+        "title": "Unit Weight-I2C Internal Firmware",
+        "url": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW/tree/main/weight-i2c-code",
+        "kind": "firmware-source",
+        "archiveName": "internal-firmware.html",
+        "status": "fetched",
+        "resolvedUrl": "https://github.com/m5stack/M5Unit-Miniscale-Internal-FW/tree/main/weight-i2c-code",
+        "fetchedAt": "2026-11-26T11:59:29Z",
+        "mediaType": "text/html",
+        "bytes": 162704,
+        "sha256": "e8ba09dc9a0561b89b172fae734382ed3f8ab663291f12dfcbb7147022477b3b"
+      },
+      {
+        "id": "schematic-image",
+        "title": "U180 Schematics",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C_sch_01.png",
+        "kind": "schematic",
+        "archiveName": "schematic-image.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/632/SCH_UNIT_WEIGHT_I2C_sch_01.png",
+        "fetchedAt": "2026-11-26T11:59:29Z",
+        "mediaType": "image/jpg",
+        "bytes": 504301,
+        "sha256": "cd4c9919b9b3b317f9d0db70941eff24a939254f29ba380220037ddcd94f1fac"
+      },
+      {
+        "id": "official-docs",
+        "title": "M5Stack U180 official docs",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/products/sku/U180",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Weight-I2C",
+        "fetchedAt": "2026-11-26T11:58:19Z",
+        "mediaType": "text/html",
+        "bytes": 140890,
+        "sha256": "21cb5a14a2baf01a63dc3fd562ad38ca8430e4c0a607acedd7c059ee386f501e"
+      },
+      {
+        "id": "manufacturer-cad",
+        "title": "Exact U180 official shell STL",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U180_Unit_Weight-I2C/Structures/Unit_Weight-I2C.stl",
+        "archiveName": "source.stl",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U180_Unit_Weight-I2C/Structures/Unit_Weight-I2C.stl",
+        "fetchedAt": "2026-11-26T11:59:33Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 910284,
+        "sha256": "35fc1597feba75b538b5ab141cb29ec1b94c52f946e28ccb6586d235c1961d36"
+      },
+      {
+        "id": "photo-front",
+        "title": "M5Stack U180 storefront shared photo 7",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+        "archiveName": "photo-7.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_b8cc12c8-5d27-4ea8-8ba0-f3b0369aa9ad.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:17Z",
+        "mediaType": "image/jpeg",
+        "bytes": 30721,
+        "sha256": "474260f1b5e1cbe9ca033765ca065eadbdb8562ed4d9bc322ebe5fdb4acbf2fc"
+      },
+      {
+        "id": "photo-back",
+        "title": "M5Stack U180 storefront shared photo 3",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+        "archiveName": "photo-3.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_47927846-6881-467d-ba9e-b2fc39f98325.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "image/jpeg",
+        "bytes": 29463,
+        "sha256": "464de2456b45cd27fc8f83c39fb72a44ea17dbbc51d349a3e2c6ef2957e37b4f"
+      },
+      {
+        "id": "photo-oblique",
+        "title": "M5Stack U180 storefront shared photo 8",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+        "archiveName": "photo-8.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_210382b3-30cf-46d7-b1df-b2361202f647.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:17Z",
+        "mediaType": "image/jpeg",
+        "bytes": 30928,
+        "sha256": "ea6050b5dba148021f1089c7e1c5e94f2315cde4aec0280ff72a8aa377dfc12d"
+      },
+      {
+        "id": "photo-port",
+        "title": "M5Stack U180 storefront shared photo 6",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+        "archiveName": "photo-6.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_ec47cc0e-e7a7-4589-9404-e84c695ec5ef.webp?v=1706848460",
+        "fetchedAt": "2026-11-26T11:58:13Z",
+        "mediaType": "image/jpeg",
+        "bytes": 22130,
+        "sha256": "aeb17ec714e4a3ff366d7ffca19c5a67314c04e021c0a2a9d44949db75b79c66"
+      },
+      {
+        "id": "cad-license",
+        "title": "M5Stack hardware CAD MIT license",
+        "kind": "license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T07:15:11Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+      }
+    ],
+    "sourceArchives": {
+      "fw-core-src-i2c_ex-c": {
+        "file": "fw-Core__Src__i2c_ex.c",
+        "originalSha256": "f629f6a9d49aa94985a90ffdc2e2c00a2b9dd44d5cf2ea44f7ad6f310ee63450",
+        "originalBytes": 6391,
+        "archiveSha256": "b1bf34e6cd5eb39227a900a75a8e9483c29437261e29b55cc3267de0d93c3f9d",
+        "archiveBytes": 6342,
+        "method": "Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate."
+      },
+      "fw-core-src-flash-c": {
+        "file": "fw-Core__Src__flash.c",
+        "originalSha256": "9b123054ba0d981c6c82bc5a810ca86bfc12702e0ed74a39ee193b85e3abff1c",
+        "originalBytes": 6587,
+        "archiveSha256": "8e7aa985d1732650635b70cf15ff084a494b4b2f2c342b016b2eb03bcbc728fb",
+        "archiveBytes": 6401,
+        "method": "Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate."
+      },
+      "fw-core-src-main-c": {
+        "file": "fw-Core__Src__main.c",
+        "originalSha256": "16baccbde467333688805c64bb419466d0e34adb15022001ddd94f9466e2ce1c",
+        "originalBytes": 18752,
+        "archiveSha256": "e52fbca8fd641c7618bad5d74a4247d6004016e96ed74649934ab2ebf867f4f3",
+        "archiveBytes": 18632,
+        "method": "Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate."
+      },
+      "fw-core-src-sk6812-c": {
+        "file": "fw-Core__Src__sk6812.c",
+        "originalSha256": "7bf22557762576695c78c89a8b1b129805d9710a64594ce782d82cef22bae2a6",
+        "originalBytes": 3288,
+        "archiveSha256": "33dd660a20885db5ac700fdd304cbad9821e7b011a8a4d80ab22b2e9795c3bf6",
+        "archiveBytes": 3285,
+        "method": "Exact public C/header bytes retain code tokens and original encoding; normalize CR/LF to LF, strip ASCII trailing space/tab/CR, one final newline. Original acquisition bytes/receipt unchanged in research; derivative hash is separate."
+      }
+    },
+    "failedAcquisitions": [],
+    "sourceScope": "ExactSKU schematic/docs/photos/dimensions and pinned exact firmware folder; no family circuit or manufacturing fit inheritance."
+  },
+  "limitations": [
+    "机身有限预览；官方随附 HT3.96-4P 功能螺钉插头尚未建模（非耗材），当前仅展示已装固定4P座，完整包装产品3D尚未完成。",
+    "U180为STM32F030+HX711的I2C桥，不能把原始HX711时钟/数据协议套到Grove；源固件v4/协议v3、负重量及校准/滤波另列知识。",
+    "默认照片的固定4P端子座，不含松散螺丝插头；外部桥式传感器未随模型虚构。复用源码中的RGB例程不证明本SKU存在RGB器件。",
+    "静态有来源3D及接口知识；未实现客体寄存器/固件执行、电机/舵机/RGB/称重、GNSS/蜂窝/LoRa射频输出或硬件验证。",
+    "四件精确SKU原生STL保留毫米/刚性变换/原三角形；U223以目标SKU原厂多视矢量尺寸图与实照独立重建可见壳，非原厂3D CAD，隐藏内壁/安装仍为估计。",
+    "PCB工程层叠/真实轮廓/隐藏安装未证实；UNKNOWN是独立作者注记，不能由外壳或局部照片推导完整PCB。",
+    "逻辑pinmap不证明所有局部3D针序/镜像/插合与主控电气路由；已连接锚点、线缆及未实现输入/输出均禁用。",
+    "CPU定性/实际Three不替代浏览器WebGL/工作台/iframe、同角度校准照片拟合、客体固件或实物验收。"
+  ],
+  "reproducer": {
+    "file": "tools/rebuild-accessory-batch36.py",
+    "sha256": "3ccbd353415003ee835bee1339906d4bce62e1cd11431b65ddec1edc46c3d331",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "trimesh": "5.2.0",
+      "Pillow": "13.0.0",
+      "cadquery": "2.7.0",
+      "OpenCV": "4.12.0.88",
+      "Shapely": "2.1.2",
+      "PyMuPDF": "1.26.6"
+    }
+  },
+  "modelCompleteness": {
+    "status": "partial",
+    "scope": "main-unit-with-installed-fixed-terminal-carrier-only",
+    "fullIncludedProductModeled": false,
+    "missingFunctionalComponents": [
+      {
+        "id": "functional-ht396-4p-plug",
+        "name": "Included HT3.96-4P screw terminal mating plug",
+        "kind": "functional-component",
+        "role": "Detachable four-pole screw terminal mating plug",
+        "listedAsIncluded": true,
+        "excludedAsConsumable": false,
+        "geometryStatus": "unavailable",
+        "dimensionsMm": null,
+        "assemblyPose": "unknown",
+        "sourceIds": [
+          "official-docs",
+          "photo-2",
+          "photo-9"
+        ],
+        "reason": "Official Includes explicitly lists 1 x HT3.96-4P; target bundle photographs show the separate orange screw plug. Nominal family pitch does not establish body depth, screw bore, hidden clip or assembled insertion depth. Not discarded as a cable, consumable or separate-SKU policy."
+      }
+    ],
+    "sourceIds": [
+      "official-docs",
+      "photo-2",
+      "photo-9"
+    ],
+    "notes": "机身有限预览；官方随附 HT3.96-4P 功能螺钉插头尚未建模（非耗材），当前仅展示已装固定4P座，完整包装产品3D尚未完成。"
+  },
+  "omittedFunctionalComponents": [
+    {
+      "id": "functional-ht396-4p-plug",
+      "name": "Included HT3.96-4P screw terminal mating plug",
+      "kind": "functional-component",
+      "role": "Detachable four-pole screw terminal mating plug",
+      "listedAsIncluded": true,
+      "excludedAsConsumable": false,
+      "geometryStatus": "unavailable",
+      "dimensionsMm": null,
+      "assemblyPose": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-2",
+        "photo-9"
+      ],
+      "reason": "Official Includes explicitly lists 1 x HT3.96-4P; target bundle photographs show the separate orange screw plug. Nominal family pitch does not establish body depth, screw bore, hidden clip or assembled insertion depth. Not discarded as a cable, consumable or separate-SKU policy."
+    }
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-zigbee-u110",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-zigbee-u110",
+  "title": "Zigbee / DRF1609H CC2630",
+  "summary": "未装天线机身有限预览，附送功能SMA天线尚未建模（非耗材）。Zigbee / DRF1609H CC2630功能配件；有来源静态3D与接口知识，未实现客体行为。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T12:25:42Z",
+  "hardwareRevision": "U110; purchased circuit/firmware revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U110"
+  },
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "CC2630F128",
+      "value": "ARM Cortex-M3 32-bit",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Communication Method",
+      "value": "UART 38400bps 8N1 (default)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Communication Range",
+      "value": "1 km (open area)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Operating Frequency",
+      "value": "2.4 GHz (2405MHz-2480MHz, 5MHz steps)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Net Weight",
+      "value": "24g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Gross Weight",
+      "value": "50g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Product Size",
+      "value": "71.5 x 24 x 8mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Package Size",
+      "value": "136 x 92 x 10mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit ZigBee",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.C",
+          "GND",
+          "5V",
+          "UART_RX",
+          "UART_TX"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Notes"
+        ],
+        [
+          "Unit ZigBee P2P Chat Room Example with M5Core",
+          "download",
+          "/"
+        ],
+        [
+          "Unit ZigBee Coordinator Example with M5Core",
+          "download",
+          "/"
+        ],
+        [
+          "Unit ZigBee End Device Example with M5Core",
+          "download",
+          "/"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "controller",
+      "label": "Exact SKU circuit",
+      "value": "DRF1609H / TI CC2630F128",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "external-interface",
+      "label": "Connector logical roles",
+      "value": {
+        "protocol": "uart",
+        "nominalPowerPinV": 5,
+        "powerPinUsed": true,
+        "default7BitAddress": null,
+        "roles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "UART_RX (module input ← host TX)",
+          "white": "UART_TX (module output → host RX)"
+        }
+      },
+      "sourceIds": [
+        "schematic-image",
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Nominal red-wire voltage is separate from signal voltage. Physical3Dpin1/mirror/matingfit unknown; anchors disabled."
+    },
+    {
+      "id": "exact-circuit-observation",
+      "label": "精确SKU电路观察",
+      "value": "SPX3819M5-L-3-3将Grove5V转为3.3V；DRF1609H的TX(G_TXD)直连J1主机RX脚/白线，模块RX(G_RXD)直连J1主机TX脚/黄线，无电平转换。S1 KEY接地、RESET_N有10k上拉；LED_STA经1k驱动绿色LED，LED_DAT/TMS/TCK未用。案例金属窗是RF连接器双面可见部分，不是已映射按钮。",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "topology-plan",
+      "label": "多模块/菊链/Hub方案",
+      "value": "UART默认38400 8N1；多个模块需独立已实现UART/路由，不能经被动Hub并联TX输出。无线自组网是多个独立UART节点共享的RF/PAN拓扑，不是Grove菊链。手册区分Coordinator/Router/EndDevice、频道/PAN/地址/透明或广播/P2P模式及配置状态；不能仅按模型距离连线生成消息。",
+      "sourceIds": [
+        "schematic-image",
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "跨品牌电气边界",
+      "value": "Grove5V只表示电源，UART直接为模块3.3V域。其他品牌须交叉连接hostTX→模块RX、hostRX←模块TX并核对阈值和共地。Qwiic I²C不能被动转为UART/Zigbee；RS232/RS485/USB等手册型号不能套到DRF1609H接口。",
+      "sourceIds": [
+        "schematic-image",
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "future-behavior",
+      "label": "行为实现边界",
+      "value": "后续须选择明确DRF固件版次并实现二进制INS配置、透明/定址/广播帧、重启/持久化、角色/PAN/频道及RF共享环境。尚未取得或运行内部CC2630镜像；PC工具MSI/EasyLoader属于主机工具，不是配件固件。当前没有无线传播、组网、UART响应或内部ARM执行。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "精确主机绑定",
+      "value": "按所选Core/Stick/Atom/其他品牌精确型号、已实现控制器、端口GPIO/电压/上拉/电源流向绑定；示例不是运行验证，不合并主机所有内外总线，不以家族名继承兼容。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "geometry-scope",
+      "label": "完整装配与商品规格口径",
+      "value": {
+        "completeModelMm": {
+          "width": 24,
+          "height": 71.5,
+          "depth": 8,
+          "unit": "mm"
+        },
+        "referenceCaseOrTableMm": [
+          24,
+          64,
+          8
+        ],
+        "nativeCad": "Fixed exact SKU native case, rigid originaltriangles",
+        "scope": "Original nominal case/table dimensions separately recorded in knowledge; complete dimensions include source-drawn protrusions/ears, not scale-normalized."
+      },
+      "sourceIds": [
+        "dimensions",
+        "photo-front"
+      ],
+      "basis": "official",
+      "notes": "A045-B full ears40mm, Fan shaft adds2.6mm, RCA full depth14.7mm per source drawing; raw manufacturer table facts preserved above. Derived outline/tolerances not metrology acceptance."
+    },
+    {
+      "id": "module-firmware-investigation",
+      "label": "内部模块/固件调查",
+      "value": {
+        "module": "DRF1609H",
+        "chip": "CC2630F128",
+        "manualVersionScope": "MultipleV7.x releases",
+        "configurationLeads": {
+          "INS01": "connect",
+          "INS02": "reboot",
+          "INS03_INS04": "V7.0/7.1 legacy read/write",
+          "INS05_INS06": "V7.2/7.3+ read/write",
+          "INS07": "locate",
+          "shortAddressP2P": "0xFD,length,2byte destination,up to92databytes;mode dependent"
+        },
+        "quickGuideFactoryLead": {
+          "role": "Router",
+          "PAN": "0x2A01",
+          "channel": 20,
+          "frequencyMHz": 2450,
+          "uart": "38400 8N1"
+        },
+        "execution": "No internalimage/source/hostbinary downloaded,flashedor executed"
+      },
+      "sourceIds": [
+        "module-manual",
+        "pc-tool-guide"
+      ],
+      "basis": "official",
+      "notes": "Not a genericATmodem or raw802.15.4 bytebridge. Currentuserfirmware/PAN/address/configunknown; all manualvariants and historicaldefaults not automatically inherited."
+    },
+    {
+      "id": "module-power-burst",
+      "label": "模块手册供电线索",
+      "value": {
+        "moduleSupplyV": 3.3,
+        "averageMa": 25,
+        "standbyMa": 18,
+        "receiveMa": 20,
+        "transmitMa": 200,
+        "recommendedSupplyGreaterThanMa": 300
+      },
+      "sourceIds": [
+        "module-manual"
+      ],
+      "basis": "official",
+      "notes": "DRF1609Hmanualdata, not wholeGroveunitmeasurement. LDO/statusLED/antenna/duty/boardrevision addconditions. Docs sleep5uA doesnot mean whole poweredunit5uA."
+    },
+    {
+      "id": "chip-architecture",
+      "label": "芯片架构范围",
+      "value": {
+        "main": "ARM Cortex-M3 up to48MHz",
+        "sensorController": "Autonomous16bitarchitecture",
+        "flashKb": 128
+      },
+      "sourceIds": [
+        "chip-datasheet"
+      ],
+      "basis": "official",
+      "notes": "Do not turn marketingDualARM wording into twoCortex-M3guestcores. No internalARMexecutionbackend linked for this accessory."
+    },
+    {
+      "id": "host-firmware-links",
+      "label": "主机示例调查",
+      "value": {
+        "references": [
+          {
+            "title": "Unit ZigBee P2P Chat Room Example",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/Zigbee_CC2630/P2P_TEST",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          },
+          {
+            "title": "Unit ZigBee P2P Rssi Test Example",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/Zigbee_CC2630/RSSI_TEST",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          },
+          {
+            "title": "Unit ZigBee UiFlow2 Docs",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/zigbee.html",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_Zigbee_P2P_CHATROOM.exe",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_Zigbee_RSSI_Coordinator.exe",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_Zigbee_RSSI_EndDevice.exe",
+            "role": "host-example-or-tool-reference",
+            "status": "linked-not-downloaded"
+          }
+        ],
+        "accessoryGuestBehaviorImplemented": false
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Reference links only, no host/flash-target identity or firmware execution claimed. DirectLED/motor/passiveASIC Units have no discoveredperipheralMCUimage; Zigbeeinternalmoduleimageunknown."
+    },
+    {
+      "id": "source-observation-manual-multi-version-scope",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "manual-multi-version-scope",
+        "sourceIds": [
+          "official-docs",
+          "module-manual",
+          "pc-tool-guide"
+        ],
+        "notes": "Modulemanualfrequencyrow2460MHz vsquickguidefactorychannel20/2450MHz are sourcecontexts, not certified currentunitconfig. ManualscoverDRFserialRS232/RS485/USB/RJ45variants; U110schematicDRF1609HUARTonly. Distance1km/route200levels are manufacturerclaims, no RFhardwaretest."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "module-manual",
+        "pc-tool-guide"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "pc-tool-guide",
+      "title": "Official linked module PC tool guide, not host firmware",
+      "kind": "protocol-manual",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_PCTool_Guide.pdf",
+      "archiveName": "pc-tool-guide.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_PCTool_Guide.pdf",
+      "fetchedAt": "2026-11-26T10:50:48Z",
+      "mediaType": "application/pdf",
+      "bytes": 321144,
+      "sha256": "91144c1ca56d7603264c9490749c92f807a8098224f4f77f590910297c198bd9"
+    },
+    {
+      "id": "module-manual",
+      "title": "Official linked DRF1609H module user manual",
+      "kind": "protocol-manual",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf",
+      "archiveName": "module-manual.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf",
+      "fetchedAt": "2026-11-26T10:50:49Z",
+      "mediaType": "application/pdf",
+      "bytes": 14506976,
+      "sha256": "97fb8e75b2cf2e82d335d0281f71a9db2df5c9bd88342bed1add29aa81eaaa5c"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U110 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/zigbee-unit-cc2630f128-with-antenna",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/zigbee-unit-cc2630f128-with-antenna",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "text/html",
+      "bytes": 702943,
+      "sha256": "f9257c553cccc8d3779684393ea4311917e8e4b4cbde60ccc7a9c96e33e09ef3"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U110 Schematics",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/zigbee/zigbee_sch_01.webp",
+      "kind": "schematic",
+      "archiveName": "schematic-image.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/zigbee/zigbee_sch_01.webp",
+      "fetchedAt": "2026-11-26T10:45:29Z",
+      "mediaType": "image/webp",
+      "bytes": 98642,
+      "sha256": "38688ae749cceb8974a0bf2432c7a112d5990f897a0720ced4708fd3da14377e"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U110 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/zigbee_03.webp?v=1766648964",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/zigbee_03.webp?v=1766648964",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40935,
+      "sha256": "3c267b26c9511e26224944ad33f4363d24d3ecc5c7a851a6f14d24b0e7cc08cf"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U110 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_65646be0-2f85-482b-9662-ceb40cf4101f.jpg?v=1618791798",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_65646be0-2f85-482b-9662-ceb40cf4101f.jpg?v=1618791798",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25495,
+      "sha256": "0ea4e12817ab4c8a4e7dd16dcec35780ce7d0517e5a63b703f949d94d59572b1"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U110 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_856c0116-fbf7-4238-836e-39fde7ffc5c4.jpg?v=1618791797",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_856c0116-fbf7-4238-836e-39fde7ffc5c4.jpg?v=1618791797",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 84929,
+      "sha256": "17777ea8b7af3389aad610be85a51c24b500890dd52a686da63513bd8015dde9"
+    },
+    {
+      "id": "chip-datasheet",
+      "title": "TI CC2630 datasheet linked by exact U110 docs",
+      "kind": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf",
+      "archiveName": "chip-datasheet.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf",
+      "fetchedAt": "2026-11-26T10:50:48Z",
+      "mediaType": "application/pdf",
+      "bytes": 4533499,
+      "sha256": "2e39a20fc2bae11b2f819bf2889baef4b36b59ed5a67e86188cd432a91151cf7"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U110 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fe516cde-33b7-4790-9127-1210ddfdf302.jpg?v=1618791797",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fe516cde-33b7-4790-9127-1210ddfdf302.jpg?v=1618791797",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31842,
+      "sha256": "af177ac03789bbc72dfe8b746661f1ebe90e705ca24e9ae419eee2a80ef0a019"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U110 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_86dc2a9c-66c9-4718-80f9-fd2767d6c447.jpg?v=1618791797",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_86dc2a9c-66c9-4718-80f9-fd2767d6c447.jpg?v=1618791797",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 38686,
+      "sha256": "c896f67296160d614fb06f27ee9f1e4caea689d3b111957b8d52eccb6cfd2915"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U110 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_51305761-8a5a-4012-8b8e-ed20f7d55425.jpg?v=1618791797",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_51305761-8a5a-4012-8b8e-ed20f7d55425.jpg?v=1618791797",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27057,
+      "sha256": "03d26c76e89dee2b133a0cb19b861b9ce0eeaf2a6e162eb78e9e3ced795ee31f"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U110 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U110",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_ZigBee",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "text/html",
+      "bytes": 134620,
+      "sha256": "a67065c02a44b0acb3ed68549f2b14d79e5f45388413ac0ca21441366850db2c"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U110 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U110_Unit_ZigBee/Structures/Unit_ZigBee.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U110_Unit_ZigBee/Structures/Unit_ZigBee.stl",
+      "fetchedAt": "2026-11-26T10:45:29Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 659284,
+      "sha256": "6d93ea1962caf38864027accc041acb990a61e3360581aad16edf30ec294b17f"
+    },
+    {
+      "id": "dimensions",
+      "title": "U110 nominal size from exact official product page",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U110",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_ZigBee",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "text/html",
+      "bytes": 134620,
+      "sha256": "a67065c02a44b0acb3ed68549f2b14d79e5f45388413ac0ca21441366850db2c",
+      "notes": "No separate dimension drawing linked. Nominal product size is from product prose/table; native case measured independently. Source acquisition metadata retained verbatim: {\"acquisitionSourceIdOriginal\":\"official-docs\"}."
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U110 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fe516cde-33b7-4790-9127-1210ddfdf302.jpg?v=1618791797",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fe516cde-33b7-4790-9127-1210ddfdf302.jpg?v=1618791797",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31842,
+      "sha256": "af177ac03789bbc72dfe8b746661f1ebe90e705ca24e9ae419eee2a80ef0a019"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U110 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_65646be0-2f85-482b-9662-ceb40cf4101f.jpg?v=1618791798",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_65646be0-2f85-482b-9662-ceb40cf4101f.jpg?v=1618791798",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25495,
+      "sha256": "0ea4e12817ab4c8a4e7dd16dcec35780ce7d0517e5a63b703f949d94d59572b1"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U110 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_51305761-8a5a-4012-8b8e-ed20f7d55425.jpg?v=1618791797",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_51305761-8a5a-4012-8b8e-ed20f7d55425.jpg?v=1618791797",
+      "fetchedAt": "2026-11-26T10:44:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27057,
+      "sha256": "03d26c76e89dee2b133a0cb19b861b9ce0eeaf2a6e162eb78e9e3ced795ee31f"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "pc-tool-guide",
+      "sourceId": "pc-tool-guide",
+      "role": "protocol-manual",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_PCTool_Guide.pdf",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/pc-tool-guide.pdf"
+    },
+    {
+      "id": "module-manual",
+      "sourceId": "module-manual",
+      "role": "protocol-manual",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/module-manual.pdf"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/zigbee/zigbee_sch_01.webp",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/schematic-image.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/zigbee_03.webp?v=1766648964"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_65646be0-2f85-482b-9662-ceb40cf4101f.jpg?v=1618791798",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_856c0116-fbf7-4238-836e-39fde7ffc5c4.jpg?v=1618791797"
+    },
+    {
+      "id": "chip-datasheet",
+      "sourceId": "chip-datasheet",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/chip-datasheet.pdf"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fe516cde-33b7-4790-9127-1210ddfdf302.jpg?v=1618791797",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_86dc2a9c-66c9-4718-80f9-fd2767d6c447.jpg?v=1618791797"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_51305761-8a5a-4012-8b8e-ed20f7d55425.jpg?v=1618791797",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/reference-photo-3.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U110_Unit_ZigBee/Structures/Unit_ZigBee.stl",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_fe516cde-33b7-4790-9127-1210ddfdf302.jpg?v=1618791797",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_65646be0-2f85-482b-9662-ceb40cf4101f.jpg?v=1618791798",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_51305761-8a5a-4012-8b8e-ed20f7d55425.jpg?v=1618791797",
+      "localUrl": "./assets/m5stack-unit-zigbee-u110/reference-photo-3.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "purchased-revision",
+      "label": "Purchasedhardware/firmwareversion",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CatalogSKUdoesnotidentifyuserownedboard/firmwarerevision."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "PCBstack/routing/hiddenmounting",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "schematic-image"
+      ],
+      "notes": "本SKU内部载板仅由机壳、安装孔避让及可见RF/Grove位置约束为显示用估计；完整PCB轮廓、层叠、走线、真实钻孔与隐藏安装未知。"
+    },
+    {
+      "id": "physical-pin1",
+      "label": "Localphysicalpin1/mirror/mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-back"
+      ],
+      "notes": "Known logicalsignalsdonotcertifyalllocal3Dpinorientations; anchorsdisabled."
+    },
+    {
+      "id": "fan-out-limit",
+      "label": "Guaranteedmultimodulefanout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Hostsource/pullups/capacitance/load/transients/contact/cable/thermalconditionsnotguaranteed."
+    },
+    {
+      "id": "browser-hardware",
+      "label": "Browser/firmware/hardwareacceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "CPUqualitative+actualThreeresultsnotbrowserWebGL/iframe/physicalhardwareproof."
+    }
+  ],
+  "collectionNotes": [
+    "Source complete nominal envelopes distinguish abbreviatedcatalog/case sizes; no scalingnativeCADtohideprotrusions.",
+    "ExactSKUdocs prose/tables/photographs/schematic reviewed, unknownengineeringnotborrowedfromfamily.",
+    "No guestcontrols/output/framebuffer/RF or connectedanchors. Stockbody photographs used; optionaldiffuser/loosepropellers/longantenna geometry gaps disclosed.",
+    "Record metadata retained verbatim: {\"modelCompleteness\":{\"fullIncludedProductModeled\":false,\"missingFunctionalComponents\":[{\"assemblyPose\":\"unknown\",\"dimensionsMm\":null,\"excludedAsConsumable\":false,\"geometryStatus\":\"unavailable\",\"id\":\"functional-antenna\",\"kind\":\"functional-component\",\"listedAsIncluded\":true,\"name\":\"Bundled external SMA Zigbee antenna\",\"reason\":\"未装天线机身有限预览，附送功能SMA天线尚未建模（非耗材）。预览仅含机身及已装SMA座；附送天线的精确尺寸、转轴和装配姿态尚未确认，完整包装功能产品未完成3D建模。\",\"role\":\"RF antenna\",\"sourceIds\":[\"official-docs\",\"photo-2\"]}],\"notes\":\"Unfitted main unit bounded preview only; no antenna geometry/RF/network or assembled antenna fit is modeled. Bundled antenna is functional, not a consumable exclusion.\",\"scope\":\"main-unit-and-fitted-sma-bulkhead-only\",\"sourceIds\":[\"official-docs\",\"photo-2\"],\"status\":\"partial\"}}."
+  ]
+}

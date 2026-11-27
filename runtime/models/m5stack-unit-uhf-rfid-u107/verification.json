@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "productId": "m5stack-unit-uhf-rfid-u107",
+  "modelSha256": "7aac8c28775f54409ccb8b0d8190569fa7e550a4e44499bba19403d4cf3d5b09",
+  "geometrySha256": "cbcfc7c43fa840f63b54a0602cc9cdf76ef6eeeb40cac8df5c490c2b1c1abaf2",
+  "status": "partial",
+  "checks": [
+    {
+      "name": "shell-back native fidelity",
+      "errorMm": 9.5367431640625e-07,
+      "toleranceMm": 0.005,
+      "pass": true
+    },
+    {
+      "name": "shell-front native fidelity",
+      "errorMm": 9.5367431640625e-07,
+      "toleranceMm": 0.005,
+      "pass": true
+    },
+    {
+      "name": "front-ink.webp existing native support",
+      "sampleCount": 34,
+      "planeZMm": 11.5,
+      "measuredMm": [
+        11.5,
+        11.5
+      ],
+      "errorMm": 0.0,
+      "toleranceMm": 0.005,
+      "pass": true
+    },
+    {
+      "name": "rear-paper.webp existing native support",
+      "sampleCount": 529,
+      "planeZMm": 0.2,
+      "measuredMm": [
+        0.2,
+        0.2
+      ],
+      "errorMm": 0.0,
+      "toleranceMm": 0.005,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Visual-only source reconstruction. No guest I2C/UART/GPIO/LED/encoder/RF/motor behavior, input mapping or firmware/hardware validation.",
+    "Each exactSKU source retained; source/native units checked independently, native parts rigid only, no scaling. CAD/source-photo approximation is not calibrated1:1 or physical-fit acceptance.",
+    "PCB geometry/stackup/hidden population remain UNKNOWN unless bounded by exact target visible photo; no schematic-derived layout invented.",
+    "Local3D contact1/keying/insertion fit unverified; connected anchors disabled. Source rails/pin names do not establish universal Grove/Qwiic mating.",
+    "Independent labels/PCB/connector/knob/optics/metal remain separate under shell-only appearance. Official photos/derivatives lack a verified separate open license; not relicensed MIT.",
+    "Bundled cable omitted as consumable; necessary connector and visible fastener retained.",
+    "Docs yellowUART_RX/whiteUART_TX are host-facing signal names; schematic routes J1RX to moduleTXD and J1TX to moduleRXD. Logic high voltage, aggregate current, hidden PCB and antenna geometry are unverified. Not an I2C device, Qwiic or Chain forwarding node."
+  ]
+}

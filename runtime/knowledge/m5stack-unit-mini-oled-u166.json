@@ -1,0 +1,877 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-mini-oled-u166",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-mini-oled-u166",
+  "title": "Mini OLED / SSD1315",
+  "summary": "Mini OLED / SSD1315功能Unit；当前为有来源外观预览和接口知识，客体外设行为未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T10:36:14Z",
+  "hardwareRevision": "U166; purchased circuit revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U166"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact SKU circuit / controller",
+      "value": "SSD1315",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Screen Size",
+      "value": "0.42-inch OLED",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Resolution",
+      "value": "72 x 40",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Operating Voltage",
+      "value": "3.3V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Control Chip",
+      "value": "SSD1315",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Display Color",
+      "value": "White",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Display Area",
+      "value": "9.196 x 5.18mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Pixel Pitch",
+      "value": "0.128 x 0.13mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Operating Temperature",
+      "value": "0 ~ 40°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Viewing Angle",
+      "value": "Full viewing angle",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Product Size",
+      "value": "25.8 x 12.0 x 6.8mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Product Weight",
+      "value": "2.2g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-11",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 7.8mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-12",
+      "label": "Gross Weight",
+      "value": "5.4g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit Mini OLED",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-interface",
+      "label": "Grove roles",
+      "value": {
+        "protocol": "i2c",
+        "powerV": 5,
+        "default7BitAddress": "0x3C",
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Logical colour roles from exact docs/schematic. Port colour does not prove protocol, local3Dpin1/mirror, host GPIO assignment or accepted voltage."
+    },
+    {
+      "id": "exact-schematic-observation",
+      "label": "Exact SKU netlist observation",
+      "value": "BothHY2.0J1/J2 directly shareGND,+5V,SDA,SCL; they are passive parallel bus extension, not activeChain nodes or isolatedchannels. HT7533 makes3.3V forSSD1315; R1/R2 each4.7k pullup to3.3V. FPC16contacts and chargepumpcapacitors feeddisplay, not an additional hostport. External5V label and internal3.3V table refer to distinct supplydomains.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Observed source circuit, not verified purchased-board revision, component coordinates, guaranteed host thresholds or runtime behavior."
+    },
+    {
+      "id": "mini-oled-mechanical-sources",
+      "label": "Mechanical source bounds",
+      "value": {
+        "wholeDrawingMm": [
+          25.8,
+          12,
+          6.75
+        ],
+        "roundedTableMm": [
+          25.8,
+          12,
+          6.8
+        ],
+        "substrateDrawingThicknessMm": 1,
+        "glassDrawingEnvelopeMm": [
+          12,
+          11,
+          1.4
+        ],
+        "linkedPanelDatasheetMm": [
+          12,
+          11,
+          1.25
+        ],
+        "activeAreaMm": [
+          9.196,
+          5.18
+        ],
+        "sourceSearch": "CompletefixedM5_Hardwaretree18de3bb3,noU166/MiniOLEDnativeCAD"
+      },
+      "sourceIds": [
+        "dimensions",
+        "display-datasheet",
+        "official-docs",
+        "photo-board-back"
+      ],
+      "basis": "official",
+      "notes": "Reconstruction follows whole-unitdrawing glassenvelope1.4mm; linkedWisevisionN042-7240TSWPG01-H16revA lists1.25mmpanel. Revision/film/adhesivestackrelationship unresolved, not a scaling claim or hidden support model."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multi-module / daisy-chain / hub plan",
+      "value": "J1/J2 的 GND/5V/SDA/SCL 并联在同一默认0x3C总线上；第二只0x3C屏会冲突，除非使用实际独立总线、通道复用或已验证地址修改。它不是 ChainBUS、自动节点发现或缓冲 Hub。每板增加4.7k上拉，须累计电容、负载和电源流向；两口5V相连，不能任意注入双电源。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Cross-brand electrical boundary",
+      "value": "外部 Grove 5V经 HT7533 得到内部3.3V，I²C上拉也为3.3V。完成精确脚位/电气检查后可作为跨品牌信号接入候选，但独立5V须与 Qwiic 3.3V电源网隔离，再核对地/信号或使用合适有源桥。规格表3.3V不证明四线 Qwiic 电源可驱动整板。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding-policy",
+      "label": "Host binding policy",
+      "value": "按精确主机型号、已实现控制器、端口 GPIO、信号/上拉和电源路由绑定。官方示例只提供线索，没有固件执行证明；不按品牌继承，不合并主机所有内外总线。",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-plan",
+      "label": "Guest behavior boundary",
+      "value": "后续需实现 SSD1315 控制字节/命令、72×40与控制器列偏移、复位/电荷泵和白色像素输出。当前为未点亮玻璃，没有客体帧缓冲或厂家演示画面。PCB、玻璃、排线和焊接口保持固定；查看时只分开背贴。",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Firmware investigation",
+      "value": {
+        "internalController": "DirectASIC/analogue/transceiver circuit, no MCU firmware target identified",
+        "hostExamples": [
+          {
+            "heading": "Arduino",
+            "url": "/en/arduino/projects/unit/unit_minioled",
+            "title": "Unit Mini OLED Arduino Tutorial"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "/en/uiflow/blockly/unit/mini_oled",
+            "title": "Unit Mini OLED UiFlow1 Docs"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/minioled.html",
+            "title": "Unit Mini OLED UiFlow2 Docs"
+          }
+        ],
+        "execution": "No host/accessory binary downloaded,flashedor run; no guest behavior implemented"
+      },
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Manufacturer hostloaders/examples are referencesonly; never substitutehostfirmwareforaccessoryidentity."
+    },
+    {
+      "id": "source-observation-power-and-glass-source-scope",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "power-and-glass-source-scope",
+        "sourceIds": [
+          "official-docs",
+          "schematic-pdf",
+          "dimensions",
+          "display-datasheet"
+        ],
+        "notes": "3.3Vtable vs5VGroveresolvedasinternal3.3VrailfromHT7533. Drawing6.75/table6.8roundingkept. Glass1.4wholeunitdrawingvs1.25panelspecificationdifference retained; exact shippedfilm/adhesivestack unknown."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf",
+        "dimensions",
+        "display-datasheet"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-11",
+      "title": "M5Stack U166 storefront shared photo 11",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U166-package.webp?v=1766630760",
+      "archiveName": "photo-11.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U166-package.webp?v=1766630760",
+      "fetchedAt": "2026-11-26T10:00:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43140,
+      "sha256": "aaa625d6d0257bf0b33a18c6084959d108787cb39f767f8233ffea7222a7adbe"
+    },
+    {
+      "id": "dimensions",
+      "title": "U166 Model Size",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/MiniOLED%20Unit/img-bd4c16f8-05f0-41d7-98a6-45d6405658ef.jpg",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/MiniOLED%20Unit/img-bd4c16f8-05f0-41d7-98a6-45d6405658ef.jpg",
+      "fetchedAt": "2026-11-26T10:15:54Z",
+      "mediaType": "image/jpeg",
+      "bytes": 406648,
+      "sha256": "2bc616562f18cc3396c39def8059f3d6e2a46594d5f72c09e6d16512435ad75e"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U166 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/mini-oled-unit-0-42-72x40-display",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/mini-oled-unit-0-42-72x40-display",
+      "fetchedAt": "2026-11-26T10:00:23Z",
+      "mediaType": "text/html",
+      "bytes": 699499,
+      "sha256": "9663edd835943cd365b8187573735deb116a3d772b0078d73d7f219661a311f0"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U166 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2ac487a8-7265-4ee5-a666-dfda5cbbb657.webp?v=1690512822",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2ac487a8-7265-4ee5-a666-dfda5cbbb657.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28742,
+      "sha256": "e7688a57ec52a4533d11207df8e17a10f9f92a80e9d08770a689aa94b10cf265"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U166 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_983d6496-5f30-4457-9b82-0aa611ea7ebc.webp?v=1690512822",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_983d6496-5f30-4457-9b82-0aa611ea7ebc.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24958,
+      "sha256": "a68fd558f792a988a59ed48636db9df6cb0002710512d4a30b4b19543cc8babf"
+    },
+    {
+      "id": "manufacturer-tree",
+      "title": "Complete fixed manufacturer CAD index for exact U166 search",
+      "kind": "manufacturer-cad-index",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "archiveName": "manufacturer-tree.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "fetchedAt": "2026-11-26T10:25:27Z",
+      "mediaType": "application/json",
+      "bytes": 244573,
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U166 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_263f374e-22e8-45e0-b945-a3f2ed7716d9.webp?v=1690512822",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_263f374e-22e8-45e0-b945-a3f2ed7716d9.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28288,
+      "sha256": "4a5294325257909c1695b9d32a91b82e75b032f0c628996fcfaea31a6cf0cd20"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack U166 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_df059bd0-f9cc-4428-84f5-a2114b0a5dde.webp?v=1690512822",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_df059bd0-f9cc-4428-84f5-a2114b0a5dde.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40531,
+      "sha256": "eb627470e78550f4d846490aae11fc161fa2884ad5cf64e06e2eee92ba918be3"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U166 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_9bb18140-7d35-4e5c-8c28-791b24eb5409.webp?v=1690423994",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_9bb18140-7d35-4e5c-8c28-791b24eb5409.webp?v=1690423994",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43068,
+      "sha256": "ea09ca70f32e391b97ccfac2e980d502fd7a3742626e4288a933f4b2efdb8500"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U166 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_7ecc2dcf-0d03-4ca1-9a2c-1d230673c19b.webp?v=1766630767",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_7ecc2dcf-0d03-4ca1-9a2c-1d230673c19b.webp?v=1766630767",
+      "fetchedAt": "2026-11-26T10:00:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43938,
+      "sha256": "6a04b66baf82347d48adb30f709ad6a58ac216c7c4e4fd16718d035806bc4cde"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U166 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_c2fc36fa-eb89-43b3-b092-296f1809d19c.webp?v=1690512822",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_c2fc36fa-eb89-43b3-b092-296f1809d19c.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 97550,
+      "sha256": "49e58c46b710c13da5d6649fe53cb2ae6c1edccc0e1b50635115fd5e9df83244"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit Mini OLED Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/621/Sch_UNIT-MiniOLED.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/621/Sch_UNIT-MiniOLED.pdf",
+      "fetchedAt": "2026-11-26T10:05:08Z",
+      "mediaType": "application/pdf",
+      "bytes": 112382,
+      "sha256": "1c85db39298a57d9b25f7ec817b8f2d5b87fe4d1542e224c9b3a3c950f5f9f08"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U166 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_d4b6a2e6-27b3-43cf-9bfe-bfb75b77b491.webp?v=1766630767",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_d4b6a2e6-27b3-43cf-9bfe-bfb75b77b491.webp?v=1766630767",
+      "fetchedAt": "2026-11-26T10:00:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22247,
+      "sha256": "6ff08e9516f448f5f155b61b6d279854a961fbe136977ac7bc9471155dd82ef8"
+    },
+    {
+      "id": "display-datasheet",
+      "title": "display-datasheet linked by exact official SKU docs",
+      "kind": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/MiniOLED%20UNIT/0.42%20OLED.PDF",
+      "archiveName": "display-datasheet.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/MiniOLED%20UNIT/0.42%20OLED.PDF",
+      "fetchedAt": "2026-11-26T10:21:28Z",
+      "mediaType": "application/pdf",
+      "bytes": 3590631,
+      "sha256": "681d16e71f36c8a720bbe04bdd37a88415535421185a7ec0047d65e2aee0a149"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack U166 storefront shared photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_1f83941b-6297-46dd-a2c5-cf1c07c15b43.webp?v=1690512822",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_1f83941b-6297-46dd-a2c5-cf1c07c15b43.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 44238,
+      "sha256": "9b1e299144225a5b433f633e0a076e8fb13c641fc42c429c3b1883eab7e60499"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U166 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_77aae404-a441-4daa-9346-6fe5cbebee28.webp?v=1690512822",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_77aae404-a441-4daa-9346-6fe5cbebee28.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 26463,
+      "sha256": "5dcd3d3b4e36951e59b378030c8da776e08b5012fa0beca7a0c9b7972b05022b"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U166 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/621/Sch_UNIT-MiniOLED_sch_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/621/Sch_UNIT-MiniOLED_sch_01.png",
+      "fetchedAt": "2026-11-26T10:05:13Z",
+      "mediaType": "image/jpg",
+      "bytes": 419804,
+      "sha256": "7a4c500b581dcf041742059170ccf86aa553afc4f86db4dc648e29a9daf93908"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U166 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U166",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Mini_OLED",
+      "fetchedAt": "2026-11-26T10:00:26Z",
+      "mediaType": "text/html",
+      "bytes": 134895,
+      "sha256": "91088966af52f1e17b415b122a8f040464b40dd791a123a8b3a30ad89c34f448"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U166 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2ac487a8-7265-4ee5-a666-dfda5cbbb657.webp?v=1690512822",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2ac487a8-7265-4ee5-a666-dfda5cbbb657.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28742,
+      "sha256": "e7688a57ec52a4533d11207df8e17a10f9f92a80e9d08770a689aa94b10cf265"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U166 storefront shared photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_1f83941b-6297-46dd-a2c5-cf1c07c15b43.webp?v=1690512822",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_1f83941b-6297-46dd-a2c5-cf1c07c15b43.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 44238,
+      "sha256": "9b1e299144225a5b433f633e0a076e8fb13c641fc42c429c3b1883eab7e60499"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U166 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_9bb18140-7d35-4e5c-8c28-791b24eb5409.webp?v=1690423994",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_9bb18140-7d35-4e5c-8c28-791b24eb5409.webp?v=1690423994",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43068,
+      "sha256": "ea09ca70f32e391b97ccfac2e980d502fd7a3742626e4288a933f4b2efdb8500"
+    },
+    {
+      "id": "photo-board-front",
+      "title": "M5Stack U166 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_df059bd0-f9cc-4428-84f5-a2114b0a5dde.webp?v=1690512822",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_df059bd0-f9cc-4428-84f5-a2114b0a5dde.webp?v=1690512822",
+      "fetchedAt": "2026-11-26T10:00:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40531,
+      "sha256": "eb627470e78550f4d846490aae11fc161fa2884ad5cf64e06e2eee92ba918be3"
+    },
+    {
+      "id": "photo-board-back",
+      "title": "M5Stack U166 storefront shared photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_7ecc2dcf-0d03-4ca1-9a2c-1d230673c19b.webp?v=1766630767",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_7ecc2dcf-0d03-4ca1-9a2c-1d230673c19b.webp?v=1766630767",
+      "fetchedAt": "2026-11-26T10:00:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43938,
+      "sha256": "6a04b66baf82347d48adb30f709ad6a58ac216c7c4e4fd16718d035806bc4cde"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-11",
+      "sourceId": "photo-11",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U166-package.webp?v=1766630760"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/MiniOLED%20Unit/img-bd4c16f8-05f0-41d7-98a6-45d6405658ef.jpg",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/dimensions.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2ac487a8-7265-4ee5-a666-dfda5cbbb657.webp?v=1690512822",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_983d6496-5f30-4457-9b82-0aa611ea7ebc.webp?v=1690512822"
+    },
+    {
+      "id": "manufacturer-tree",
+      "sourceId": "manufacturer-tree",
+      "role": "manufacturer-cad-index",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/manufacturer-tree.json"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_263f374e-22e8-45e0-b945-a3f2ed7716d9.webp?v=1690512822"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_df059bd0-f9cc-4428-84f5-a2114b0a5dde.webp?v=1690512822",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_9bb18140-7d35-4e5c-8c28-791b24eb5409.webp?v=1690423994",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_7ecc2dcf-0d03-4ca1-9a2c-1d230673c19b.webp?v=1766630767",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-9.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_c2fc36fa-eb89-43b3-b092-296f1809d19c.webp?v=1690512822"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/621/Sch_UNIT-MiniOLED.pdf",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_d4b6a2e6-27b3-43cf-9bfe-bfb75b77b491.webp?v=1766630767"
+    },
+    {
+      "id": "display-datasheet",
+      "sourceId": "display-datasheet",
+      "role": "datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/MiniOLED%20UNIT/0.42%20OLED.PDF",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/display-datasheet.pdf"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_1f83941b-6297-46dd-a2c5-cf1c07c15b43.webp?v=1690512822",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-10.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_77aae404-a441-4daa-9346-6fe5cbebee28.webp?v=1690512822"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/621/Sch_UNIT-MiniOLED_sch_01.png",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/schematic-image.png"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2ac487a8-7265-4ee5-a666-dfda5cbbb657.webp?v=1690512822",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_1f83941b-6297-46dd-a2c5-cf1c07c15b43.webp?v=1690512822",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-10.webp"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_9bb18140-7d35-4e5c-8c28-791b24eb5409.webp?v=1690423994",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-board-front",
+      "sourceId": "photo-board-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_df059bd0-f9cc-4428-84f5-a2114b0a5dde.webp?v=1690512822",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-board-back",
+      "sourceId": "photo-board-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_7ecc2dcf-0d03-4ca1-9a2c-1d230673c19b.webp?v=1766630767",
+      "localUrl": "./assets/m5stack-unit-mini-oled-u166/reference-photo-9.webp"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "Purchased hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ExactpurchasedPCB/circuitrevisionnotknownfromcatalogSKU."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "Board engineering/stack/hidden mounting",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "photo-back"
+      ],
+      "notes": "本SKU尺寸图已明确标称1mm板厚；该厚度与可见板面外观不能证明完整PCB层叠、走线、材料、真实钻孔公差或隐藏安装。"
+    },
+    {
+      "id": "connector-pin1",
+      "label": "Physical local pin1/mirror/fit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "dimensions"
+      ],
+      "notes": "Logicalrolesknown;per-port3Dmirror/hiddeninsertiondepthnotcertified,no connectedanchors."
+    },
+    {
+      "id": "host-electrical-acceptance",
+      "label": "Exact host electrical acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "notes": "Supplies/pullups areobserved;selectedhostpinlimits,powerrouteandtotalbusloadneedseparateverification."
+    },
+    {
+      "id": "aggregate-fanout",
+      "label": "Guaranteed fan-out",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No blanketchainlength/power/contact/capacitanceguarantee fromconnectorfamily."
+    }
+  ],
+  "collectionNotes": [
+    "Every exact SKU docs prose/tables/photos/drawing/schematic reviewed; no protocol or circuit inherited from shared shell.",
+    "Source raised packages/opticalfaces/nativeknob remain separate, printablelabels isolated from shellcolour. UNKNOWN is authorannotation, not manufacturerprinting.",
+    "No loosecables/screwmates counted as body or completeditems. U166fixeddisplay/FPC isnot falsely exploded.",
+    "No guest inputs, connectedanchors, framebuffer, emittedlightor runningperipheralfirmware claimed."
+  ]
+}

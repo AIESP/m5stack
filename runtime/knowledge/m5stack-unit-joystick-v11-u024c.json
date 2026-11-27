@@ -1,0 +1,512 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-joystick-v11-u024c",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-joystick-v11-u024c",
+  "title": "M5Stack Joystick Unit v1.1 · U024-C",
+  "summary": "MEGA8A in docs; ATMEGA328 on linked schematic 功能配件；精确SKU原生外壳、来源印刷/可见组件与接口供电边界。未实现本SKU客体路由。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T11:53:31Z",
+  "hardwareRevision": "U024-C; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U024-C",
+    "controller": "MEGA8A in docs; ATMEGA328 on linked schematic"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/区域与器件资料",
+      "value": {
+        "sku": "U024-C",
+        "controller": "MEGA8A in docs; ATMEGA328 on linked schematic"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "grove-interface",
+      "label": "模块侧Grove信号/方向",
+      "value": {
+        "protocol": "I2C",
+        "addresses": [
+          82
+        ],
+        "black": "GND",
+        "red": "5V input",
+        "yellow": "SDA",
+        "white": "SCL",
+        "passThrough": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "electrical-boundaries",
+      "label": "公开模块/图纸电气边界，非实测",
+      "value": {
+        "supplyV": 5,
+        "address": 82,
+        "identityConflict": "ExactSKU docs/backprint sayMEGA8A; linked official schematic namesATMEGA328. Production revision/actualMCU unresolved; do not borrow a different chip threshold.",
+        "signals": {
+          "yellow": "SDA",
+          "white": "SCL"
+        },
+        "schematic": "R7/R8=470ohm series onSCL/SDA, not pull-ups; VCC fromGrove, no regulator or explicit bus pull-up shown. J2/J3 drawn, only one externalGrove confirmed in product photos.",
+        "logic": "I2C pull-up rail and actualMCU thresholds not verified for this exact revision; do not auto-approve3.3/5V host mixing",
+        "protocol": "Documentation read atI2C0x52 returns3bytes: X0–255,Y0–255,button0/1",
+        "note": "One physical externalI2C endpoint, not a confirmed two-port hub. X/Y/button are documented sensor inputs; no interactive joystick, guest ADC/state or firmware response implemented."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "reference-7",
+        "technical-image-10",
+        "technical-image-11"
+      ]
+    },
+    {
+      "id": "native-source-selection",
+      "label": "固定SKU结构文件选择",
+      "value": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "paths": [
+          "Products/U024-C_Unit_Joystick_v1.1/Structures/Unit_Joystick_v1.1.stl"
+        ],
+        "nativeCaseMm": [
+          24,
+          48,
+          8
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "cad-0"
+      ]
+    },
+    {
+      "id": "drawing-control-overhang",
+      "label": "图纸罩体直径与产品表宽度差异",
+      "value": {
+        "unit": "mm",
+        "drawingDomeDiameter": 25,
+        "publishedProductWidth": 24,
+        "interpretation": "Drawing control overhang exceeds24mm case/product-table width. Display preserves25mm dome instead of shrinking it; actual manufacturing dimensions/fit unverified."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "Main MCU",
+          "MEGA8A"
+        ],
+        [
+          "Communication Interface",
+          "I2C Communication @0x52"
+        ],
+        [
+          "X/Y axis output",
+          "0-255"
+        ],
+        [
+          "Z axis button output",
+          "0/1"
+        ],
+        [
+          "Product Size",
+          "48.0 x 24.0 x 32.0mm"
+        ],
+        [
+          "Product Weight",
+          "11.0g"
+        ],
+        [
+          "Package Size",
+          "138.0 x 93.0 x 25.0mm"
+        ],
+        [
+          "Gross Weight",
+          "27.0g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "Unit Joystick v1.1",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-2",
+      "label": "Protocol",
+      "value": [
+        [
+          "REG",
+          "len",
+          "description",
+          "return values"
+        ],
+        [
+          "0x52",
+          "3",
+          "Read joystick status",
+          "[0] X VALUE; [1] Y VALUE; [2] BTN STATUS"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-3",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Notes"
+        ],
+        [
+          "Unit Joystick v1.1 Test Easyloader",
+          "download",
+          "/"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "software-and-firmware-investigation",
+      "label": "官方程序/内部固件调查",
+      "value": {
+        "role": "Grove host examples/libraries/test EasyLoader; U024-C/LoRaWAN/UWB have internal MCU/proprietary module firmware, but no standalone ESP32 accessory runtime/default target is established",
+        "links": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/JOYSTICK",
+            "title": "Unit Joystick v1.1 Get Value Example"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "/en/uiflow/blockly/unit/joystick",
+            "title": "Unit Joystick v1.1 UiFlow1 Docs"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/joystick.html",
+            "title": "Unit Joystick v1.1 UiFlow2 Docs"
+          },
+          {
+            "heading": "EasyLoader",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/UNIT/For%20M5Core/EasyLoader_Joystick_UNIT_With_M5Core.exe",
+            "title": "download"
+          }
+        ],
+        "defaultAccessoryFirmware": null,
+        "downloadedFirmwareBinary": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U024-C",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Joystick_v1.1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:14Z",
+      "sha256": "c2c4090adcb468cc424d46477d56c287e9dfc7d001e0fc8026937177a4c4339b",
+      "bytes": 137566,
+      "mediaType": "text/html",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/i2c-joystick-unit-v1-1-mega8a",
+      "resolvedUrl": "https://shop.m5stack.com/products/i2c-joystick-unit-v1-1-mega8a",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:18Z",
+      "sha256": "ef6c096b75cfdfd750eda64b97a6005393c84c90b26a4d50cd173e7e6826cc91",
+      "bytes": 683118,
+      "mediaType": "text/html",
+      "archiveName": "shop.html",
+      "kind": "product-page",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "photo-0",
+      "title": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d862f2fe-25c2-4bc1-be52-601d3cc3e706.jpg?v=1650009541",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d862f2fe-25c2-4bc1-be52-601d3cc3e706.jpg?v=1650009541",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:23Z",
+      "sha256": "69ee6f012843beb84de5484dadb3f27b051a731bf7499b5e229a206631ed0339",
+      "bytes": 39243,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-0.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_a45f7464-d5c3-4500-83e5-cb05bed48666.jpg?v=1650009540",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_a45f7464-d5c3-4500-83e5-cb05bed48666.jpg?v=1650009540",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:23Z",
+      "sha256": "78ce5ffe30e211f4d9d11f8c2780c6086355e8faf33490119fb06170d2b20fdd",
+      "bytes": 86152,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-1.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5f7b1c56-7817-4714-abc7-cdf7c268c540.jpg?v=1650009540",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5f7b1c56-7817-4714-abc7-cdf7c268c540.jpg?v=1650009540",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:23Z",
+      "sha256": "e5cbb04925cba72bca5d31b4bd5d9b299cbaab9fb2d7e2e82879464884dcfa51",
+      "bytes": 22453,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-2.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_ad29c086-a311-4d91-b8b3-002678326dfe.jpg?v=1650009541",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_ad29c086-a311-4d91-b8b3-002678326dfe.jpg?v=1650009541",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:23Z",
+      "sha256": "ddc8d48e298f8a65aa77b23a6c11bcebf45ce2f1e95bb5c2a1950cda78921560",
+      "bytes": 37132,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_7bd51bd1-a66a-4b47-b2ae-180bbce353dd.jpg?v=1650009540",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_7bd51bd1-a66a-4b47-b2ae-180bbce353dd.jpg?v=1650009540",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:27Z",
+      "sha256": "541bd925b38ad62330e9b7587125c753ee925cfde697494a3e5c1cf178046827",
+      "bytes": 33848,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-4.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U024-C-package.webp?v=1766632492",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U024-C-package.webp?v=1766632492",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:27Z",
+      "sha256": "b0678158e8f56313c1d2497a408324106cddf750a5d7039f393e64874288fb48",
+      "bytes": 48095,
+      "mediaType": "image/jpeg",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "cad-0",
+      "title": "cad-0",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U024-C_Unit_Joystick_v1.1/Structures/Unit_Joystick_v1.1.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U024-C_Unit_Joystick_v1.1/Structures/Unit_Joystick_v1.1.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:28Z",
+      "sha256": "678e41ec7d38a7886eac9280fb732c6b9f00fed10e10b8f7483f5b4abcecfa84",
+      "bytes": 349084,
+      "mediaType": "application/octet-stream",
+      "archiveName": "cad-0.stl",
+      "kind": "manufacturer-cad"
+    },
+    {
+      "id": "reference-7",
+      "title": "reference-7",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/799/U024-C_UNIT_JOYSTICK_SCHE.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/799/U024-C_UNIT_JOYSTICK_SCHE.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:29Z",
+      "sha256": "0f43c335abb91724babd2e307961b800fcf28057088dfc84485ced85f767ee3c",
+      "bytes": 59457,
+      "mediaType": "application/pdf",
+      "archiveName": "reference-7.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "technical-image-10",
+      "title": "technical-image-10",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/799/U024-C_UNIT_JOYSTICK_SCHE_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/799/U024-C_UNIT_JOYSTICK_SCHE_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:29Z",
+      "sha256": "d0e504b66d0f12e38e9fe9a41fdffb1763d843b5c8358d0f3844f99a10126157",
+      "bytes": 563267,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-10.png",
+      "kind": "schematic",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "technical-image-11",
+      "title": "technical-image-11",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/799/U024-C_UNIT_JOYSTICK_SCHE_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/799/U024-C_UNIT_JOYSTICK_SCHE_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:29Z",
+      "sha256": "d0e504b66d0f12e38e9fe9a41fdffb1763d843b5c8358d0f3844f99a10126157",
+      "bytes": 563267,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-11.png",
+      "kind": "schematic",
+      "notes": "Original research archive with URL/finalURL/UTC/hash/bytes. RawHTML/vendor contacts/social scripts, third-party component manuals, duplicate giant schematic rasters and unused images are not public frozen-plan dependencies or firmware mirrors."
+    },
+    {
+      "id": "dimensions",
+      "title": "technical-image-12",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/799/U024-C_Model_Size.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/799/U024-C_Model_Size.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:33Z",
+      "sha256": "d49382277f3d0a02c9389752879fb8f1a9d03a8e63355782ce9a934ef95eff02",
+      "bytes": 451315,
+      "mediaType": "image/jpg",
+      "archiveName": "technical-image-12.png",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "cad-license",
+      "title": "cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:23:33Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-0",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_d862f2fe-25c2-4bc1-be52-601d3cc3e706.jpg?v=1650009541",
+      "localUrl": "./assets/m5stack-unit-joystick-v11-u024c/photo-0.jpg"
+    },
+    {
+      "id": "reference-1",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_a45f7464-d5c3-4500-83e5-cb05bed48666.jpg?v=1650009540",
+      "localUrl": "./assets/m5stack-unit-joystick-v11-u024c/photo-1.jpg"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5f7b1c56-7817-4714-abc7-cdf7c268c540.jpg?v=1650009540",
+      "localUrl": "./assets/m5stack-unit-joystick-v11-u024c/photo-2.jpg"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_ad29c086-a311-4d91-b8b3-002678326dfe.jpg?v=1650009541",
+      "localUrl": "./assets/m5stack-unit-joystick-v11-u024c/photo-3.jpg"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_7bd51bd1-a66a-4b47-b2ae-180bbce353dd.jpg?v=1650009540",
+      "localUrl": "./assets/m5stack-unit-joystick-v11-u024c/photo-4.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "本SKU客体输入输出/电气路由",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual-only, no physical or guest behavior acceptance."
+    },
+    {
+      "id": "board-layout-fit-revision",
+      "label": "PCB布局/层叠/隐藏高度/插合与版次",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "CaseCAD and photographed appearance do not establish manufacturing PCB or actual mating/revision compatibility."
+    }
+  ],
+  "collectionNotes": [
+    "Source-backed visual/knowledge only, no implemented guest route/input/output for this SKU. No firmware binary downloaded or preview animation substituted for behavior.",
+    "Native structure geometry is unscaled. Board layout/stackup, component heights, hidden connector moulding/depth and actual mechanical/electrical mating unverified; all derived positions/geometry are explicit estimates.",
+    "No browser GPU/WebGL, mini/iframe, real hardware or calibrated1:1 camera registration acceptance. Independent CPU photos are unaligned qualitative references.",
+    "Grove shape does not prove electrical compatibility, supply headroom, signals/directions or host pin matrix. No unverified connected cable anchors or interactive controls.",
+    "One physical externalI2C endpoint, not a confirmed two-port hub. X/Y/button are documented sensor inputs; no interactive joystick, guest ADC/state or firmware response implemented.",
+    "Official product table gives24mm width; independent model drawing labels25mm lower dome, retained at25mm with24mm native case. Complete model target25×48×32mm discloses this source dimension difference rather than shrinking the control.",
+    "Gimbal body/curved dome, rounded concave thumb cap and side pot reproduce source-visible profiles only. Heights/fillets, hollow moulding, actual center/force/travel and MCU revision remain unverified. No joystick hotspot or fabricatedADC/I2C update.",
+    "RawHTML/duplicate huge rasters/third-party datasheets/unused photos remain research-local with originalURL/finalURL/UTC/hash/bytes; public frozen inputs are necessary selected nativeCAD/photos/schematics/dimensions/license and structured manifest. No firmware binary."
+  ]
+}

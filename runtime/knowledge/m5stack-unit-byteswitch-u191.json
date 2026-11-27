@@ -1,0 +1,828 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-byteswitch-u191",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-byteswitch-u191",
+  "title": "Byte Switch8",
+  "summary": "Byte Switch8，I²C输入控制模块；当前仅静态3D与资料适配。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T08:35:20Z",
+  "hardwareRevision": "U191; exact purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U191"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact-SKU declared controller",
+      "value": "STM32G031G8U6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32G031G8U6, 32-bit ARM Cortex-M0+ core, 64 MHz",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Toggle Switch",
+      "value": "8 independent toggle switches (DPDT)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "RGB LED",
+      "value": "WS2812C-2020 (9 pcs)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Interface",
+      "value": "I2C @0x46",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Grove Port",
+      "value": "2 (I2C bus cascading expansion)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Standby Power",
+      "value": "DC 5V@9.03mA",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Operating Temp",
+      "value": "0 ~ 40°C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Product Size",
+      "value": "88.0 x 24.0 x 19.6mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Product Weight",
+      "value": "12.2g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Package Size",
+      "value": "170.0 x 120.0 x 20.6mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Gross Weight",
+      "value": "29.3g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit ByteSwitch",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "STM32",
+      "value": [
+        [
+          "STM32",
+          "PA0",
+          "PA1",
+          "PA5",
+          "PA6",
+          "PA7",
+          "PA15",
+          "PB3",
+          "PA8",
+          "PB5"
+        ],
+        [
+          "KEY",
+          "SW_K0",
+          "SW_K1",
+          "SW_K2",
+          "SW_K3",
+          "SW_K4",
+          "SW_K5",
+          "SW_K6",
+          "SW_K7",
+          "RGB"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-port",
+      "label": "External interface",
+      "value": {
+        "protocol": "I2C",
+        "default7BitAddress": "0x46",
+        "powerV": 5,
+        "ports": 2,
+        "connector": "HY2.0-4P",
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "schematic-observation",
+      "label": "Exact-SKU circuit observation",
+      "value": "ME6206A33XG3.3V regulator;4.7k SDA/SCL pullups to3.3V; J1/J2 through0-ohm links to shared I2C nets.8DPDT switches use one logical input each, MCU PA0,PA1,PA5,PA6,PA7,PA15,PB3,PA8;9WS2812C-2020 powered3.3V, dataPB5. Schematic reserves A0/A1 routing mode for UART Chain, but the documented product/driver transport is I2C; no active UART capability inferred.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Schematic netlist is not physical layout or proof of user-owned board revision."
+    },
+    {
+      "id": "i2c-address-plan",
+      "label": "Documented address configuration",
+      "value": "Manufacturer protocol includes an address-setting field. Distinct default addresses in this batch can coexist; same-model defaults must be individually readdressed using applicable firmware or isolated behind an I2C mux. Never send an address-write broadcast while same-address nodes are all active.",
+      "sourceIds": [
+        "protocol-manual"
+      ],
+      "basis": "official",
+      "notes": "Address field exact byte/register, valid range and persistence must match the exact firmware version; no guest register behavior implemented."
+    },
+    {
+      "id": "internal-firmware-investigation",
+      "label": "Exact official internal firmware research",
+      "value": {
+        "repository": "https://github.com/m5stack/M5Unit-ByteSwitch-Internal-FW",
+        "commitObservedInFetchedGitHubPage": "ecc1b0c1dd710882a27c24f0264832bb2fb3648d",
+        "readmeSource": "https://raw.githubusercontent.com/m5stack/M5Unit-ByteSwitch-Internal-FW/ecc1b0c1dd710882a27c24f0264832bb2fb3648d/README.md",
+        "images": [],
+        "status": "official source repository and pinned README found; image applicability not validated"
+      },
+      "sourceIds": [
+        "official-docs",
+        "internal-readme"
+      ],
+      "basis": "official",
+      "notes": "Internal STM32 accessory firmware is separate from ESP32 host firmware. API tree lookup returned403 and is retained as a failed receipt; HTML/README fallback succeeded. No factory image downloaded/executed, no XiaoZhi host identity invented."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multi-module / hub plan",
+      "value": "Two sockets are a passive continuation of the same I2C SDA/SCL/5V/GND nets, not independent buses. Shared bus address/pullup/capacitance and power budget apply to every chained node; ordinary Grove hub fans out the same nets. Isolate same-address devices with PCA9548A channels or readdress one at a time.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Cross-brand compatibility",
+      "value": "HY2.0 Grove and Qwiic JST-SH are mechanically different. This product requires5V power. Exact schematic shows3.3V signal pullups; a correctly wired adapter with separate5V power may share a compatible3.3V I2C bus after full pullup/logic checks. Qwiic3.3V power alone is not a5V substitute. Other-brand Grove also needs explicit pin roles, voltage and I2C protocol; never use analog/digital/UART Grove merely because it fits.",
+      "sourceIds": [
+        "official-docs",
+        "qwiic-spec",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding",
+      "label": "M5Stack host compatibility policy",
+      "value": "Require an actual selected host profile with resolved I2C SDA/SCL pins and5V/GND route. Use exact Core/Core2/CoreS3/Stick/Atom external-port records rather than inheriting all M5Stack products. A UART/GPIO port with the same shell is not automatically compatible. None of these accessories is itself an ESP32 host/controller kit.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-boundary",
+      "label": "Implemented scope",
+      "value": "Source knowledge, static part materials, source-backed geometry and safe inspection only. No I2C guest execution, EEPROM/address writes, input dispatch, RGB output mapping or connected cable anchors.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "source-observation-reserved-mode",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "reserved-mode",
+        "sourceIds": [
+          "official-docs",
+          "schematic-pdf"
+        ],
+        "notes": "Schematic has UART Chain mode=A0=A1=1 reserve; docs identify I2C and shared ByteButton Arduino driver. Do not turn the two connectors into supported active UART ports."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-11",
+      "title": "M5Stack U191 official photo 11",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/15_69410c4d-cf28-46e6-8230-7eea3e169949.webp?v=1736490722",
+      "archiveName": "photo-11.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/15_69410c4d-cf28-46e6-8230-7eea3e169949.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 45533,
+      "sha256": "31f1ad9ad7b318ee3338df8e937cd698522da329583fc253293593d92e688b76"
+    },
+    {
+      "id": "protocol-manual",
+      "title": "Unit ByteSwitch I2C Protocol PDF",
+      "kind": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/Byte_Switch_protocol.pdf",
+      "archiveName": "protocol-manual.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/Byte_Switch_protocol.pdf",
+      "fetchedAt": "2026-11-26T08:30:14Z",
+      "mediaType": "application/pdf",
+      "bytes": 52563,
+      "sha256": "32ddd1d7d12ae98a527b4aaf65bec165f9ce484b7381f349cc6e5be6f4172e37"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U191 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/byte-switch-unit-with-8x-switches-stm32g031",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/byte-switch-unit-with-8x-switches-stm32g031",
+      "fetchedAt": "2026-11-26T08:10:41Z",
+      "mediaType": "text/html",
+      "bytes": 712421,
+      "sha256": "efa0d1feb6bf9e59ddbf23f114cea96f0d9bb604bd0bd9b1912a8336be8fe315"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U191 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_ea101e49-d2fb-4093-a495-dc7c7a907ad8.webp?v=1736490723",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_ea101e49-d2fb-4093-a495-dc7c7a907ad8.webp?v=1736490723",
+      "fetchedAt": "2026-11-26T08:10:42Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31758,
+      "sha256": "e502ff3b64ab821f4a2f2e97d7e5f5728bb6b96bf88a41556364118c4374be27"
+    },
+    {
+      "id": "dimensions",
+      "title": "U191 Model Size",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20ByteSwitch/model%20size.png",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20ByteSwitch/model%20size.png",
+      "fetchedAt": "2026-11-26T08:11:45Z",
+      "mediaType": "image/png",
+      "bytes": 64686,
+      "sha256": "ee3e2cc03f7a9dd7c0600f4725e5214f14897f266e8f892b8bd42ee765e7c07d"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U191 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_d84c9605-c764-48ee-9ff2-3d2e3b8d6fc7.webp?v=1736490722",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_d84c9605-c764-48ee-9ff2-3d2e3b8d6fc7.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:42Z",
+      "mediaType": "image/jpeg",
+      "bytes": 16375,
+      "sha256": "c9f0e27baeac50a6da6247f17c33bfd6d31b697c64bcc989975ba86a5bf389e1"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U191 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_da4c588e-0118-41cb-903f-00011f6cbf29.webp?v=1736490722",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_da4c588e-0118-41cb-903f-00011f6cbf29.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:42Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30066,
+      "sha256": "56d11a6889ee653fc8ad059d9e90fddc4840be0a0e8ecc3cc0448a6d315406fc"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack U191 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_59fd9d5c-a0fe-4a70-8534-a5a4d0ba44da.webp?v=1736490722",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_59fd9d5c-a0fe-4a70-8534-a5a4d0ba44da.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:42Z",
+      "mediaType": "image/jpeg",
+      "bytes": 29747,
+      "sha256": "210cac4b707302d6041f6d56e347508640c29e134814f50ee9200befbdcc45e4"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U191 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_d57add0c-cf30-49d2-a88f-925e92a106f4.webp?v=1736490722",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_d57add0c-cf30-49d2-a88f-925e92a106f4.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:41Z",
+      "mediaType": "image/jpeg",
+      "bytes": 48785,
+      "sha256": "26d36435f45c12827c0e81634c9f8b4ce63b22be0fb023a562f9b49f62f1e183"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U191 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_39123b8c-6f9d-467e-9447-28dbcf9b607a.webp?v=1736490722",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_39123b8c-6f9d-467e-9447-28dbcf9b607a.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 33778,
+      "sha256": "a7ae85c237f03329c6612a953d27c11515c3a30b46d1f2d44f530297ee6af40a"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U191 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4a57e17c-effd-4402-84c5-2bae90419647.webp?v=1736490722",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4a57e17c-effd-4402-84c5-2bae90419647.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:42Z",
+      "mediaType": "image/jpeg",
+      "bytes": 114201,
+      "sha256": "780c7d00a16ed4f6a257c335580b87aaa811b62baff7bd6162b7c8533f351ece"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Unit ByteSwitch Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/SCH_Unit-ByteSwitch_V1.0.pdf",
+      "kind": "schematic",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/SCH_Unit-ByteSwitch_V1.0.pdf",
+      "fetchedAt": "2026-11-26T08:11:38Z",
+      "mediaType": "application/pdf",
+      "bytes": 91754,
+      "sha256": "9ebf269e73617b99e7537e96627617d7632e8765d1b121911332e5df559e8fb4"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U191 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_3490e36a-0fe4-41e4-a96b-32029bfda212.webp?v=1736490722",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_3490e36a-0fe4-41e4-a96b-32029bfda212.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 17282,
+      "sha256": "5b20930d4f5e9c2234dfbb703be7075c60cd2a6c845e02634a93ee4c1df28e22"
+    },
+    {
+      "id": "internal-readme",
+      "title": "Official exact-SKU internal peripheral firmware README pinned commit",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ByteSwitch-Internal-FW/ecc1b0c1dd710882a27c24f0264832bb2fb3648d/README.md",
+      "archiveName": "internal-readme.md",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-ByteSwitch-Internal-FW/ecc1b0c1dd710882a27c24f0264832bb2fb3648d/README.md",
+      "fetchedAt": "2026-11-26T08:32:05Z",
+      "mediaType": "text/plain",
+      "bytes": 37,
+      "sha256": "83e4ae04374cb479f9ede25a0e0287348e9254fc843d21ae5cc40d3dac7eb58c"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack U191 official photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_7c60a354-282d-4dc4-ba65-74c52461ea94.webp?v=1736490723",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_7c60a354-282d-4dc4-ba65-74c52461ea94.webp?v=1736490723",
+      "fetchedAt": "2026-11-26T08:10:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37833,
+      "sha256": "bde564e04e0484934dfe81f25b8c37f9ddc33aa5b31429318bba54a3e41c4b04"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U191 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b9765921-4f04-42a6-b197-097f20ef3654.webp?v=1736490722",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b9765921-4f04-42a6-b197-097f20ef3654.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:42Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30138,
+      "sha256": "bbfa960974ab4f3ce2ab8367e1cf05e845da1a34bc3cf81e3f5d3d5830808f66"
+    },
+    {
+      "id": "internal-firmware-tree",
+      "title": "Official peripheral internal firmware fixed tree",
+      "kind": "firmware-source",
+      "url": "https://api.github.com/repos/m5stack/M5Unit-ByteSwitch-Internal-FW/git/trees/HEAD?recursive=1",
+      "status": "failed",
+      "attemptedAt": "2026-11-26T08:30:13Z",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Unit ByteSwitch Internal Firmware",
+      "url": "https://github.com/m5stack/M5Unit-ByteSwitch-Internal-FW",
+      "kind": "firmware-source",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Unit-ByteSwitch-Internal-FW",
+      "fetchedAt": "2026-11-26T08:11:42Z",
+      "mediaType": "text/html",
+      "bytes": 200991,
+      "sha256": "d00262c24a8a6f402c76a2ab14065be3728df3ee1d7ff8c1b88e86482ba118e5"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U191 Schematics",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/SCH_Unit-ByteSwitch_V1.0_page_01.png",
+      "kind": "schematic",
+      "archiveName": "schematic-image.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/SCH_Unit-ByteSwitch_V1.0_page_01.png",
+      "fetchedAt": "2026-11-26T08:11:44Z",
+      "mediaType": "image/jpg",
+      "bytes": 1317430,
+      "sha256": "07888ba382237d2623c21eb5a9491c709b770967b4ca497fe05ed496a85b2c45"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U191 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U191",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_ByteSwitch",
+      "fetchedAt": "2026-11-26T08:10:43Z",
+      "mediaType": "text/html",
+      "bytes": 138573,
+      "sha256": "0321c8e6eb760a80e994e80c4e4b576f6ae3c0608e657b833bb6ded3b52e94cb"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U191 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U191_Unit_ByteSwitch/Structures/Unit_ByteSwitch.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U191_Unit_ByteSwitch/Structures/Unit_ByteSwitch.stl",
+      "fetchedAt": "2026-11-26T08:11:41Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 1350884,
+      "sha256": "b9e0ddde7b7c831fab7420910915a702e676ac085b8f68c525ccb9a9bcfd29f6"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U191 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_da4c588e-0118-41cb-903f-00011f6cbf29.webp?v=1736490722",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_da4c588e-0118-41cb-903f-00011f6cbf29.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:42Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30066,
+      "sha256": "56d11a6889ee653fc8ad059d9e90fddc4840be0a0e8ecc3cc0448a6d315406fc"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U191 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_39123b8c-6f9d-467e-9447-28dbcf9b607a.webp?v=1736490722",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_39123b8c-6f9d-467e-9447-28dbcf9b607a.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 33778,
+      "sha256": "a7ae85c237f03329c6612a953d27c11515c3a30b46d1f2d44f530297ee6af40a"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U191 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_d57add0c-cf30-49d2-a88f-925e92a106f4.webp?v=1736490722",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_d57add0c-cf30-49d2-a88f-925e92a106f4.webp?v=1736490722",
+      "fetchedAt": "2026-11-26T08:10:41Z",
+      "mediaType": "image/jpeg",
+      "bytes": 48785,
+      "sha256": "26d36435f45c12827c0e81634c9f8b4ce63b22be0fb023a562f9b49f62f1e183"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-11",
+      "sourceId": "photo-11",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/15_69410c4d-cf28-46e6-8230-7eea3e169949.webp?v=1736490722"
+    },
+    {
+      "id": "protocol-manual",
+      "sourceId": "protocol-manual",
+      "role": "protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/Byte_Switch_protocol.pdf",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/protocol-manual.pdf"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_ea101e49-d2fb-4093-a495-dc7c7a907ad8.webp?v=1736490723"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20ByteSwitch/model%20size.png",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/dimensions.png"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_d84c9605-c764-48ee-9ff2-3d2e3b8d6fc7.webp?v=1736490722"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_da4c588e-0118-41cb-903f-00011f6cbf29.webp?v=1736490722",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_59fd9d5c-a0fe-4a70-8534-a5a4d0ba44da.webp?v=1736490722"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_d57add0c-cf30-49d2-a88f-925e92a106f4.webp?v=1736490722",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_39123b8c-6f9d-467e-9447-28dbcf9b607a.webp?v=1736490722",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/reference-photo-9.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_4a57e17c-effd-4402-84c5-2bae90419647.webp?v=1736490722"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/SCH_Unit-ByteSwitch_V1.0.pdf",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_3490e36a-0fe4-41e4-a96b-32029bfda212.webp?v=1736490722"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/14_7c60a354-282d-4dc4-ba65-74c52461ea94.webp?v=1736490723"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b9765921-4f04-42a6-b197-097f20ef3654.webp?v=1736490722"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/820/SCH_Unit-ByteSwitch_V1.0_page_01.png"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U191_Unit_ByteSwitch/Structures/Unit_ByteSwitch.stl",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_da4c588e-0118-41cb-903f-00011f6cbf29.webp?v=1736490722",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_39123b8c-6f9d-467e-9447-28dbcf9b607a.webp?v=1736490722",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/reference-photo-9.webp"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_d57add0c-cf30-49d2-a88f-925e92a106f4.webp?v=1736490722",
+      "localUrl": "./assets/m5stack-unit-byteswitch-u191/reference-photo-1.webp"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned board revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU not exact purchased board revision/firmware."
+    },
+    {
+      "id": "board-layout",
+      "label": "PCB engineering/layout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "No exact board CAD/PcbDoc/Gerber/placement source. Photographed appearances do not prove thickness/layers/routing or package footprint."
+    },
+    {
+      "id": "pin1-pose",
+      "label": "Physical pin1 / mirrored 3D pose",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front"
+      ],
+      "notes": "Mouth axis is photo-derived; four-pin local orientation and insertion fit unverified, cables disabled."
+    },
+    {
+      "id": "safe-chain-count",
+      "label": "Guaranteed fan-out / node count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Supply/wire/contact limits and combined pullups/capacitance not proven. No arbitrary chain-length claim."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU photos and circuit reviewed independently even when native STL cases are byte-identical.",
+    "Static mechanical controls are not advertised as implemented guest inputs.",
+    "Original printed art remains independent from recolorable plastic/metal/PCB.",
+    "Manufacturer internal MCU firmware is separate from M5Stack host firmware and requires exact target/revision applicability."
+  ]
+}

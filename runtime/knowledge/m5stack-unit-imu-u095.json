@@ -1,0 +1,721 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-imu-u095",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-imu-u095",
+  "title": "Mini IMU / MPU6886",
+  "summary": "Mini IMU / MPU6886功能Unit；当前为有来源外观预览与连接知识，客体外设行为未实现。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-26T09:21:04Z",
+  "hardwareRevision": "U095; exact purchased-board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U095"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact-SKU circuit / controller",
+      "value": "MPU6886",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "Communication Interface",
+      "value": "I2C @0x68",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Accelerometer Range",
+      "value": "±2g, ±4g, ±8g, or ±16g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Accelerometer Noise",
+      "value": "100 μg/√Hz",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Gyroscope Range",
+      "value": "±250, ±500, ±1000, or ±2000 degrees per second",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Gyroscope Error",
+      "value": "1%",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Gyroscope Noise",
+      "value": "±4 mdps/√Hz",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Product Size",
+      "value": "24.0 x 24.0 x 8.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Product Weight",
+      "value": "3.2g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 9.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Gross Weight",
+      "value": "6.6g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Unit Mini IMU",
+      "value": [
+        [
+          "HY2.0-4P",
+          "Black",
+          "Red",
+          "Yellow",
+          "White"
+        ],
+        [
+          "PORT.A",
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "EasyLoader",
+      "value": [
+        [
+          "Easyloader",
+          "Download Link",
+          "Notes"
+        ],
+        [
+          "Unit Mini IMU Test Easyloader",
+          "download",
+          "/"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-interface",
+      "label": "Grove interface",
+      "value": {
+        "protocol": "i2c",
+        "powerV": 5,
+        "default7BitAddress": "0x68",
+        "wireRoles": {
+          "black": "GND",
+          "red": "5V",
+          "yellow": "SDA",
+          "white": "SCL"
+        }
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "5V power specification is not proof of accepted host signal voltage; no physical3Dpin1/cable certification."
+    },
+    {
+      "id": "exact-schematic-observation",
+      "label": "Exact-SKU electrical observation",
+      "value": "HT7533 makes3.3V sensor rail. External Grove SDA/SCL each4.7k to5V, BSS138 pair separates internalI2C_SDA/I2C_SCL, each with4.7k to3.3V. MPU6886 AD0 has4.7k pulldown, alternate pullupR5NC; CS tied3.3V. INT/FSYNC not exposed through the four-wire Grove port.",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "basis": "official",
+      "notes": "Observed netlist only; not component coordinates, verified revision, guaranteed voltage thresholds or hardware acceptance."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Multiple modules, daisy chain and hub plan",
+      "value": "Shared I2C bus at0x68. Same-address nodes require separate resolved host buses, mux channels, or an independently verified board-address modification. A matching address inside a host is a conflict only if it shares the actual resolved bus; do not merge all internal/external I2C buses by brand. Grove external pullups are5V, requiring explicit compatible voltage domain/level translation for3.3V-only peers.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Grove/Qwiic cross-brand boundary",
+      "value": "Qwiic3.3V I2C supply/pullups are not directly compatible with this drawn5V external pullup domain. HY2.0/JST-SH mechanical adapter alone is insufficient; exact pin mapping plus5V power and a verified active level interface or documented pullup modification are needed.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-binding-policy",
+      "label": "M5Stack host binding",
+      "value": "Bind to the exact selected host profile and enabled bus/GPIO/UART pins, actual5V/GND supply and signal-voltage domain. PortA/B/C labels are intended classes, not universal pin assignments or blanket compatibility across Core/Stick/Atom/other brands.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "simulation-plan",
+      "label": "Behavior implementation boundary",
+      "value": "Future model needs MPU6886 identity/register/reset map, signed6-axis data/scales, sample timing and external module pose/stimulus. Physical board motion is not inferred from changing host model orientation. None is implemented.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "Manufacturer firmware investigation",
+      "value": {
+        "accessoryControllerType": "direct sensor/ADC/driver/display ASIC or transistor circuit; no peripheralMCU image identified",
+        "hostExamples": [
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/UNIT/For%20M5Core/EasyLoader_IMU_UNIT_With_M5Core.exe",
+            "heading": "EasyLoader",
+            "role": "host-example-loader-reference",
+            "status": "linked-not-downloaded",
+            "applicability": "Exact supported host/flash target must be verified; not internal accessory firmware"
+          }
+        ],
+        "sourceDriverLinks": [
+          {
+            "heading": "Arduino",
+            "url": "https://github.com/m5stack/M5-ProductExampleCodes/tree/master/Unit/IMU_Unit",
+            "title": "Unit Mini IMU Test Example"
+          },
+          {
+            "heading": "UiFlow1",
+            "url": "/en/uiflow/blockly/unit/imu",
+            "title": "Unit Mini IMU UiFlow1 Docs"
+          },
+          {
+            "heading": "UiFlow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/unit/imu.html",
+            "title": "Unit Mini IMU UiFlow2 Docs"
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ],
+      "basis": "official",
+      "notes": "Manufacturer host example loaders/Arduino/UIFlow links investigated as references only. No binary downloaded/run, no factory/XiaoZhi/M5Burner host identity invented. Direct peripheral behavior remains unimplemented."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-7",
+      "title": "M5Stack U095 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_de7e5801-3b75-44ed-b3fe-2cd292e666fb.jpg?v=1652237266",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_de7e5801-3b75-44ed-b3fe-2cd292e666fb.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31032,
+      "sha256": "94cddfa7c37bbf411a51d238546562cbb41a3c0b443fd5ba450a6894ae1a13e5"
+    },
+    {
+      "id": "dimensions",
+      "title": "U095 Model Size",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/imu/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "kind": "dimension-drawing",
+      "archiveName": "dimensions.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/imu/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "fetchedAt": "2026-11-26T08:46:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 462603,
+      "sha256": "31b0ad365228504643b4378124707848a1ea0f38df3f58736c0cb262b2d9ec07"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U095 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/6-axis-imu-unitmpu6886",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/6-axis-imu-unitmpu6886",
+      "fetchedAt": "2026-11-26T08:45:47Z",
+      "mediaType": "text/html",
+      "bytes": 699933,
+      "sha256": "66c553e1ceecfcfb31a1930113e6aa853e3d5e88b5033a633f4b8f2f2d07ee41"
+    },
+    {
+      "id": "schematic-image",
+      "title": "U095 Schematics",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/imu/imu_sch_01.webp",
+      "kind": "schematic",
+      "archiveName": "schematic-image.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/imu/imu_sch_01.webp",
+      "fetchedAt": "2026-11-26T08:46:43Z",
+      "mediaType": "image/webp",
+      "bytes": 19552,
+      "sha256": "26acfd387f3b35736bcbbb7a8bba7a53941bd0ae7103a014be5becb5885cc69b"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U095 storefront shared photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d653d232-b81c-439d-b65c-04a7907a7f91.jpg?v=1652237266",
+      "archiveName": "photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d653d232-b81c-439d-b65c-04a7907a7f91.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20946,
+      "sha256": "4ed7c8861ff45d7a4dff2d9ee28ac5cb599a7f1fbcdfb1db93b20220f7b293cf"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U095 storefront shared photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_d475ed0c-6f6d-4aa5-b0b4-65777b8b1c07.jpg?v=1652237266",
+      "archiveName": "photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_d475ed0c-6f6d-4aa5-b0b4-65777b8b1c07.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 69067,
+      "sha256": "632f15919e749d35b393a5d8f528f4882e8e404dd1401a27c52cae39a141975f"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U095 storefront shared photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U095-package.webp?v=1766558860",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U095-package.webp?v=1766558860",
+      "fetchedAt": "2026-11-26T08:45:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 50739,
+      "sha256": "2f97428d86294b7fb7ce6a4072b2b51aa02698cbc8b5842eaa321acf648cd5d8"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U095 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_bb3f0d27-e252-4f48-b0be-5f7f755589f7.jpg?v=1652237266",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_bb3f0d27-e252-4f48-b0be-5f7f755589f7.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 35223,
+      "sha256": "b4f0d1f30ca88fadd84a7d3c19f0a3fe8acfd4310e1e003a9c5c93166df10dd3"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U095 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3db4627d-7179-476e-a149-83e2415204c1.jpg?v=1652237266",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3db4627d-7179-476e-a149-83e2415204c1.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18164,
+      "sha256": "3c1a14d12d289e4c89f13a05d6d12276b4929cb9a5e01f5238a79db1ef67a953"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U095 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac59ba26-ff54-43c2-86cc-ec1a63ef5ec7.jpg?v=1600043395",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac59ba26-ff54-43c2-86cc-ec1a63ef5ec7.jpg?v=1600043395",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36889,
+      "sha256": "d99a5b9398c32f6717c7f243e8b374424982e4ef97eb2c29d30eb09dbc8a75ad"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U095 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b4e6971d-48ac-4613-8ff3-acc920a3295a.jpg?v=1652237266",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b4e6971d-48ac-4613-8ff3-acc920a3295a.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31993,
+      "sha256": "195e255e368662949ed60bba3d3f68e380df534111e744a5b5bbf916fd1cbac0"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U095 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U095",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Mini_IMU",
+      "fetchedAt": "2026-11-26T08:45:50Z",
+      "mediaType": "text/html",
+      "bytes": 135057,
+      "sha256": "fa3c3a4b883fb88a250eb38236c6c4907e4664a442c54abba4f5ee28c11d859c"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "Exact U095 official shell STL",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U095_Unit_Mini_IMU/Structures/Unit_Mini_IMU.stl",
+      "archiveName": "source.stl",
+      "revision": {
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+      },
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U095_Unit_Mini_IMU/Structures/Unit_Mini_IMU.stl",
+      "fetchedAt": "2026-11-26T08:46:42Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 417884,
+      "sha256": "56f309d901d5f071efb3dafbbfdbc2bcaa6c4430455fd3be5a41dc581a04d027"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U095 storefront shared photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b4e6971d-48ac-4613-8ff3-acc920a3295a.jpg?v=1652237266",
+      "archiveName": "photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b4e6971d-48ac-4613-8ff3-acc920a3295a.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31993,
+      "sha256": "195e255e368662949ed60bba3d3f68e380df534111e744a5b5bbf916fd1cbac0"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U095 storefront shared photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3db4627d-7179-476e-a149-83e2415204c1.jpg?v=1652237266",
+      "archiveName": "photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3db4627d-7179-476e-a149-83e2415204c1.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18164,
+      "sha256": "3c1a14d12d289e4c89f13a05d6d12276b4929cb9a5e01f5238a79db1ef67a953"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U095 storefront shared photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac59ba26-ff54-43c2-86cc-ec1a63ef5ec7.jpg?v=1600043395",
+      "archiveName": "photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac59ba26-ff54-43c2-86cc-ec1a63ef5ec7.jpg?v=1600043395",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36889,
+      "sha256": "d99a5b9398c32f6717c7f243e8b374424982e4ef97eb2c29d30eb09dbc8a75ad"
+    },
+    {
+      "id": "photo-board-front",
+      "title": "M5Stack U095 storefront shared photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_bb3f0d27-e252-4f48-b0be-5f7f755589f7.jpg?v=1652237266",
+      "archiveName": "photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_bb3f0d27-e252-4f48-b0be-5f7f755589f7.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 35223,
+      "sha256": "b4f0d1f30ca88fadd84a7d3c19f0a3fe8acfd4310e1e003a9c5c93166df10dd3"
+    },
+    {
+      "id": "photo-board-back",
+      "title": "M5Stack U095 storefront shared photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_de7e5801-3b75-44ed-b3fe-2cd292e666fb.jpg?v=1652237266",
+      "archiveName": "photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_de7e5801-3b75-44ed-b3fe-2cd292e666fb.jpg?v=1652237266",
+      "fetchedAt": "2026-11-26T08:45:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 31032,
+      "sha256": "94cddfa7c37bbf411a51d238546562cbb41a3c0b443fd5ba450a6894ae1a13e5"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_de7e5801-3b75-44ed-b3fe-2cd292e666fb.jpg?v=1652237266",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-7.jpg"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/imu/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-unit-imu-u095/dimensions.jpg"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/imu/imu_sch_01.webp",
+      "localUrl": "./assets/m5stack-unit-imu-u095/schematic-image.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d653d232-b81c-439d-b65c-04a7907a7f91.jpg?v=1652237266"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_d475ed0c-6f6d-4aa5-b0b4-65777b8b1c07.jpg?v=1652237266"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U095-package.webp?v=1766558860"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_bb3f0d27-e252-4f48-b0be-5f7f755589f7.jpg?v=1652237266",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3db4627d-7179-476e-a149-83e2415204c1.jpg?v=1652237266",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac59ba26-ff54-43c2-86cc-ec1a63ef5ec7.jpg?v=1600043395",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b4e6971d-48ac-4613-8ff3-acc920a3295a.jpg?v=1652237266",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-3.jpg"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U095_Unit_Mini_IMU/Structures/Unit_Mini_IMU.stl",
+      "localUrl": "./assets/m5stack-unit-imu-u095/source.stl"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_b4e6971d-48ac-4613-8ff3-acc920a3295a.jpg?v=1652237266",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_3db4627d-7179-476e-a149-83e2415204c1.jpg?v=1652237266",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ac59ba26-ff54-43c2-86cc-ec1a63ef5ec7.jpg?v=1600043395",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-board-front",
+      "sourceId": "photo-board-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_bb3f0d27-e252-4f48-b0be-5f7f755589f7.jpg?v=1652237266",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-board-back",
+      "sourceId": "photo-board-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_de7e5801-3b75-44ed-b3fe-2cd292e666fb.jpg?v=1652237266",
+      "localUrl": "./assets/m5stack-unit-imu-u095/reference-photo-7.jpg"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Catalog SKU does not identify exact purchased circuit/PCB revision."
+    },
+    {
+      "id": "pcb-engineering",
+      "label": "PCB engineering/thickness/layers",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "notes": "本SKU实照约束可见板面外观与显示用估计多边形；照片和机壳资料不证明完整PCB轮廓/层叠、走线、真实钻孔公差或隐藏安装。"
+    },
+    {
+      "id": "connector-pin1",
+      "label": "Physical pin1/mirror/mating fit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "dimensions"
+      ],
+      "notes": "Per-port local orientation/insertion depth not independently certified, no connected cable anchors."
+    },
+    {
+      "id": "host-signal-acceptance",
+      "label": "Guaranteed signal input/output voltage compatibility",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-image"
+      ],
+      "notes": "Source rail/pullup observed; exact host and chip guaranteed logic ranges still require verified datasheets/route."
+    },
+    {
+      "id": "aggregate-power",
+      "label": "Guaranteed hub/daisy-chain fan-out count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Power sources, wiring/contact ratings, combined pullups/capacitance and simultaneous operating load are not certified."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU native case/source photos/schematic reviewed independently; shared case shape does not inherit protocol or controller.",
+    "Known raised parts remain separate envelopes. U095 photo art is not PCB engineering verification; UNKNOWN remains readable in expanded-back inspection.",
+    "Loose Grove wire and removable screw plug are not silently counted as body geometry or completed standalone accessories.",
+    "Printed original photo characters remain independent of shell recolor. No demo screen framebuffer, emission beam or guest input/output claimed."
+  ]
+}

@@ -1,0 +1,707 @@
+{
+  "sourceId": "manufacturer-cad",
+  "title": "I2C Hub 1 to 6 Expansion Unit v2.1 with DIP Switch (PCA9548A)",
+  "summary": "PCA9548A 地址选择与多路I²C分支扩展器，六个输出不是六个独立主机 GPIO。",
+  "hardwareRevision": "v2.1 U040-B-V21",
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "shell-back",
+      "role": "shell",
+      "color": "#eeeeda"
+    },
+    {
+      "sourceComponent": 2,
+      "name": "shell-front",
+      "role": "shell",
+      "color": "#eeeeda"
+    }
+  ],
+  "matrixRows": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      80
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "assemblyNotes": "Retain native assembled shell components 0 and 2; translate +80 mm in X only. No scaling. Top is +Y; input mouth is -Y.",
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Translated duplicate print-layout copy; the already assembled parts 0 and 2 are retained."
+    },
+    {
+      "index": 3,
+      "reason": "Translated duplicate print-layout copy; the already assembled parts 0 and 2 are retained."
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 48,
+    "depth": 10.8,
+    "unit": "mm",
+    "shellDepth": 8
+  },
+  "targets": [
+    {
+      "name": "native-shell-width",
+      "axis": 0,
+      "valueMm": 24,
+      "toleranceMm": 0.06
+    },
+    {
+      "name": "native-shell-depth",
+      "axis": 2,
+      "valueMm": 8,
+      "toleranceMm": 0.06
+    },
+    {
+      "name": "native-shell-length",
+      "axis": 1,
+      "valueMm": 48,
+      "toleranceMm": 0.06
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "pcb-photo-face",
+      "sizeMm": [
+        20.4,
+        29.4
+      ],
+      "radiusMm": 0.15,
+      "positionMm": [
+        0,
+        7,
+        2.915
+      ],
+      "role": "pcb",
+      "color": "#762231",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Photo-constrained board face; masked independent raised components.",
+      "texture": {
+        "file": "pcb-face.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -10.2,
+          -7.7,
+          10.2,
+          21.7
+        ],
+        "mode": "decal"
+      }
+    },
+    {
+      "name": "back-paper",
+      "sizeMm": [
+        17.3,
+        29.8
+      ],
+      "radiusMm": 0.15,
+      "positionMm": [
+        0,
+        6.5,
+        -2.825
+      ],
+      "side": "back",
+      "role": "label",
+      "sourceIds": [
+        "photo-5"
+      ],
+      "color": "#ffffff",
+      "notes": "Separate thin paper face at measured body recess, with no shell or hole projection.",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.65,
+          -8.4,
+          8.65,
+          21.4
+        ],
+        "mode": "decal"
+      }
+    }
+  ],
+  "textureSources": [
+    {
+      "sourceId": "photo-3",
+      "file": "pcb-face.webp",
+      "cropXYXY": [
+        294,
+        182,
+        509,
+        488
+      ],
+      "alphaMask": {
+        "includePolygons": [
+          [
+            [
+              294,
+              182
+            ],
+            [
+              509,
+              182
+            ],
+            [
+              509,
+              488
+            ],
+            [
+              294,
+              488
+            ]
+          ]
+        ],
+        "excludeRects": [
+          [
+            294,
+            182,
+            510,
+            253
+          ],
+          [
+            290,
+            252,
+            352,
+            488
+          ],
+          [
+            451,
+            252,
+            511,
+            488
+          ],
+          [
+            365,
+            313,
+            429,
+            465
+          ]
+        ]
+      },
+      "notes": "Only visible board plane; separate sockets/chips are excluded. Photographic color and silkscreen are not PCB CAD or measured layout."
+    },
+    {
+      "sourceId": "photo-5",
+      "file": "label.webp",
+      "cropXYXY": [
+        210,
+        171,
+        505,
+        469
+      ],
+      "notes": "Only the physical printed-paper face; shell, holes and screw excluded. Placement is a photo measurement, not a mechanical fit claim.",
+      "perspectiveQuad": [
+        [
+          214,
+          232
+        ],
+        [
+          361,
+          173
+        ],
+        [
+          502,
+          398
+        ],
+        [
+          349,
+          466
+        ]
+      ],
+      "rectifiedPixels": [
+        340,
+        600
+      ]
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          20.4,
+          29.4,
+          1
+        ],
+        "centerMm": [
+          0,
+          7.0,
+          2.4
+        ],
+        "labelSide": "back"
+      },
+      "color": "#762231",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3",
+        "dimensions"
+      ],
+      "notes": "Outline, thickness and position are inferred from visible board/window; front photograph is known appearance only, reverse/layout/layers remain UNKNOWN."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#971c3b",
+      "geometry": {
+        "centerMm": [
+          0,
+          -24,
+          2.6
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-0",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#89152d",
+      "geometry": {
+        "centerMm": [
+          7.6,
+          -0.1,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-1",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#89152d",
+      "geometry": {
+        "centerMm": [
+          7.6,
+          10.2,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-2",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#89152d",
+      "geometry": {
+        "centerMm": [
+          5.0,
+          18.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-3",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#89152d",
+      "geometry": {
+        "centerMm": [
+          -5.0,
+          18.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-4",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#89152d",
+      "geometry": {
+        "centerMm": [
+          -7.6,
+          10.2,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "port-5",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#89152d",
+      "geometry": {
+        "centerMm": [
+          -7.6,
+          -0.1,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Individual mouth/rotation are photo-constrained estimates. Pin1 orientation and hidden insertion depth are unverified; no connected cable is shown."
+    },
+    {
+      "id": "controller-package",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          4.8,
+          7.8,
+          1.0
+        ],
+        "centerMm": [
+          0,
+          3.8,
+          3.4
+        ]
+      },
+      "color": "#202624",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Visible controller package envelope estimated from source photo; hidden pad/lead geometry is unknown."
+    },
+    {
+      "id": "address-dip",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          4.6,
+          4.5,
+          2.0
+        ],
+        "centerMm": [
+          0.7,
+          -3.1,
+          3.9
+        ]
+      },
+      "color": "#161d1b",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Three-position DIP visible in this SKU v2.1. Package dimensions and lever travel are estimated."
+    },
+    {
+      "id": "dip-switch-0",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          1.2,
+          0.65,
+          0.4
+        ],
+        "centerMm": [
+          0.5,
+          -1.8,
+          5.1
+        ]
+      },
+      "color": "#e8e6c5",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Photo/dimension constrained approximation; hidden dimensions unverified."
+    },
+    {
+      "id": "dip-switch-1",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          1.2,
+          0.65,
+          0.4
+        ],
+        "centerMm": [
+          0.5,
+          -3.05,
+          5.1
+        ]
+      },
+      "color": "#e8e6c5",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Photo/dimension constrained approximation; hidden dimensions unverified."
+    },
+    {
+      "id": "dip-switch-2",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          1.2,
+          0.65,
+          0.4
+        ],
+        "centerMm": [
+          0.5,
+          -4.3,
+          5.1
+        ]
+      },
+      "color": "#e8e6c5",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-3"
+      ],
+      "notes": "Photo/dimension constrained approximation; hidden dimensions unverified."
+    },
+    {
+      "id": "screw-back",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.5,
+        "depthMm": 0.35,
+        "centerMm": [
+          0,
+          -12,
+          -2.62
+        ]
+      },
+      "color": "#b2b6ad",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "dimensions"
+      ],
+      "notes": "One visible back fastener; hidden length, thread and socket depth remain unknown."
+    }
+  ],
+  "photos": [
+    {
+      "sourceId": "photo-3",
+      "view": "front"
+    },
+    {
+      "sourceId": "photo-5",
+      "view": "back"
+    },
+    {
+      "sourceId": "photo-6",
+      "view": "oblique"
+    }
+  ],
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      48,
+      10.8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-shell",
+        "label": "Front shell",
+        "parts": [
+          "shell-front"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Separate shell along model thickness axis for inspection. The retained assembly transform is exact; hidden disassembly path is not validated."
+      },
+      {
+        "id": "back-shell",
+        "label": "Back shell and label",
+        "parts": [
+          "shell-back",
+          "back-paper",
+          "screw-back"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Back shell, physical label and visible recessed fastener move as a viewing group. Hidden assembly order remains unverified."
+      }
+    ]
+  },
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 56,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        -100,
+        -90,
+        170
+      ],
+      "span": 62,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -120,
+        65
+      ],
+      "span": 48,
+      "target": [
+        0,
+        -12,
+        2
+      ]
+    }
+  },
+  "limitations": [
+    "仅完成来源可追溯的外观模型与连接方案；未实现客体 GPIO/I²C/UART 器件行为，未实机验证。",
+    "厂家 STL 只覆盖壳体/结构件，剔除重复打印排版；没有取得板级 CAD，pcb-main 为 UNKNOWN 占位。",
+    "连接器、紧固件及补建器件的隐藏尺寸为照片/图纸约束近似；接口逐针三维方向未完成独立核验，因此不生成已连接线缆。",
+    "同视角数值照片叠图、透明材质/插接和公开工作台交互仍待浏览器验收；不宣称1:1制造精度。"
+  ],
+  "facts": [],
+  "supportingAssets": [
+    {
+      "sourceId": "dimensions",
+      "file": "dimensions-reference.jpg"
+    }
+  ]
+}

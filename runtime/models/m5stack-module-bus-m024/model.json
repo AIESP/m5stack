@@ -1,0 +1,1512 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-bus-m024",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "name": "frame-body",
+      "role": "shell",
+      "color": "#b8c5bf",
+      "byteOffset": 0,
+      "vertexCount": 3900,
+      "boundsMm": [
+        [
+          -26.999999000000003,
+          -27.0,
+          1.000001475404133e-06
+        ],
+        [
+          27.0,
+          27.0,
+          6.600000858306885
+        ]
+      ],
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "related-frame-cad"
+      ],
+      "notes": "Source STL is the M001 frame, reused only as a separately disclosed related-SKU frame with same 54x54x6.6 envelope; not exact M024 CAD. Native units retained as millimetres; rigid rotation/translation only."
+    },
+    {
+      "name": "pcb-front-photo",
+      "role": "pcb",
+      "color": "#ffffff",
+      "byteOffset": 93600,
+      "vertexCount": 24,
+      "boundsMm": [
+        [
+          -25.0,
+          -25.0,
+          6.216
+        ],
+        [
+          25.0,
+          25.0,
+          6.216
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo"
+      ],
+      "notes": "Known exposed board/silkscreen appearance only. Masked separate connectors, screw heads and physical apertures.",
+      "texture": {
+        "file": "pcb-front.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -25,
+          -25,
+          25,
+          25
+        ],
+        "mode": "decal"
+      }
+    },
+    {
+      "name": "mbus-front-polymer",
+      "role": "pcb",
+      "color": "#202626",
+      "byteOffset": 94176,
+      "vertexCount": 1080,
+      "boundsMm": [
+        [
+          16.555,
+          -19.005000000000003,
+          6.200000000000001
+        ],
+        [
+          21.545,
+          19.005000000000003,
+          8.4
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "dimensions"
+      ],
+      "notes": "Photo/drawing-constrained 2x15, 2.54mm pitch. Pin1/end ordering and gender-specific insertion fit not verified; no connected stack is rendered."
+    },
+    {
+      "name": "mbus-front-pins",
+      "role": "pcb",
+      "color": "#bdbda7",
+      "byteOffset": 120096,
+      "vertexCount": 1080,
+      "boundsMm": [
+        [
+          17.48,
+          -18.080000000000002,
+          8.399999999999999
+        ],
+        [
+          20.62,
+          18.080000000000002,
+          13.0
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "dimensions"
+      ],
+      "notes": "Thirty visible pin envelopes, estimated 0.60mm square; exposed length constrained by overall drawing. Hidden plating/contacts are unknown."
+    },
+    {
+      "name": "mbus-back-socket",
+      "role": "pcb",
+      "color": "#202626",
+      "byteOffset": 146016,
+      "vertexCount": 8640,
+      "boundsMm": [
+        [
+          16.630000000000003,
+          -18.93,
+          0.1999999999999993
+        ],
+        [
+          21.47,
+          18.93,
+          4.6
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "back-photo",
+        "dimensions"
+      ],
+      "notes": "Thirty hollow rear socket cells at the same 2.54mm lattice; hidden contact shape is approximate. Does not create extra host GPIO."
+    },
+    {
+      "name": "mbus-back-contacts",
+      "role": "pcb",
+      "color": "#b6a16b",
+      "byteOffset": 353376,
+      "vertexCount": 8640,
+      "boundsMm": [
+        [
+          17.26,
+          -18.3,
+          0.19999999999999965
+        ],
+        [
+          20.84,
+          18.3,
+          0.49999999999999967
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "back-photo",
+        "dimensions"
+      ],
+      "notes": "Source-photo/drawing constrained geometry; exact hidden dimensions and manufacturing fit not verified."
+    },
+    {
+      "name": "board-fasteners",
+      "role": "pcb",
+      "color": "#b8b9b3",
+      "byteOffset": 560736,
+      "vertexCount": 2304,
+      "boundsMm": [
+        [
+          -19.5,
+          -23.5,
+          6.245
+        ],
+        [
+          19.5,
+          23.5,
+          6.795000000000001
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "official-docs"
+      ],
+      "notes": "Four photo-confirmed fastener heads. M032 nominal M2x5 source supports short shaft; other SKU hidden length/thread remain unknown."
+    }
+  ],
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          50,
+          50,
+          1.6
+        ],
+        "centerMm": [
+          0,
+          0,
+          5.4
+        ],
+        "shape": "polygon",
+        "outlineMm": [
+          [
+            -23,
+            -25
+          ],
+          [
+            23,
+            -25
+          ],
+          [
+            25,
+            -23
+          ],
+          [
+            25,
+            23
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            -23,
+            25
+          ],
+          [
+            -25,
+            23
+          ],
+          [
+            -25,
+            -23
+          ]
+        ],
+        "holesMm": [
+          [
+            [
+              -20.4,
+              -22.0
+            ],
+            [
+              -20.45451867793749,
+              -21.585889527835967
+            ],
+            [
+              -20.6143593539449,
+              -21.2
+            ],
+            [
+              -20.868629150101523,
+              -20.868629150101523
+            ],
+            [
+              -21.2,
+              -20.6143593539449
+            ],
+            [
+              -21.585889527835967,
+              -20.45451867793749
+            ],
+            [
+              -22.0,
+              -20.4
+            ],
+            [
+              -22.414110472164033,
+              -20.45451867793749
+            ],
+            [
+              -22.8,
+              -20.6143593539449
+            ],
+            [
+              -23.131370849898477,
+              -20.868629150101523
+            ],
+            [
+              -23.3856406460551,
+              -21.2
+            ],
+            [
+              -23.54548132206251,
+              -21.585889527835967
+            ],
+            [
+              -23.6,
+              -22.0
+            ],
+            [
+              -23.54548132206251,
+              -22.414110472164033
+            ],
+            [
+              -23.3856406460551,
+              -22.8
+            ],
+            [
+              -23.131370849898477,
+              -23.131370849898474
+            ],
+            [
+              -22.8,
+              -23.3856406460551
+            ],
+            [
+              -22.414110472164033,
+              -23.54548132206251
+            ],
+            [
+              -22.0,
+              -23.6
+            ],
+            [
+              -21.585889527835967,
+              -23.54548132206251
+            ],
+            [
+              -21.200000000000003,
+              -23.3856406460551
+            ],
+            [
+              -20.868629150101523,
+              -23.131370849898477
+            ],
+            [
+              -20.6143593539449,
+              -22.8
+            ],
+            [
+              -20.45451867793749,
+              -22.414110472164033
+            ]
+          ],
+          [
+            [
+              -20.4,
+              22.0
+            ],
+            [
+              -20.45451867793749,
+              22.414110472164033
+            ],
+            [
+              -20.6143593539449,
+              22.8
+            ],
+            [
+              -20.868629150101523,
+              23.131370849898477
+            ],
+            [
+              -21.2,
+              23.3856406460551
+            ],
+            [
+              -21.585889527835967,
+              23.54548132206251
+            ],
+            [
+              -22.0,
+              23.6
+            ],
+            [
+              -22.414110472164033,
+              23.54548132206251
+            ],
+            [
+              -22.8,
+              23.3856406460551
+            ],
+            [
+              -23.131370849898477,
+              23.131370849898477
+            ],
+            [
+              -23.3856406460551,
+              22.8
+            ],
+            [
+              -23.54548132206251,
+              22.414110472164033
+            ],
+            [
+              -23.6,
+              22.0
+            ],
+            [
+              -23.54548132206251,
+              21.585889527835967
+            ],
+            [
+              -23.3856406460551,
+              21.2
+            ],
+            [
+              -23.131370849898477,
+              20.868629150101526
+            ],
+            [
+              -22.8,
+              20.6143593539449
+            ],
+            [
+              -22.414110472164033,
+              20.45451867793749
+            ],
+            [
+              -22.0,
+              20.4
+            ],
+            [
+              -21.585889527835967,
+              20.45451867793749
+            ],
+            [
+              -21.200000000000003,
+              20.6143593539449
+            ],
+            [
+              -20.868629150101523,
+              20.868629150101523
+            ],
+            [
+              -20.6143593539449,
+              21.2
+            ],
+            [
+              -20.45451867793749,
+              21.585889527835967
+            ]
+          ],
+          [
+            [
+              23.6,
+              -22.0
+            ],
+            [
+              23.54548132206251,
+              -21.585889527835967
+            ],
+            [
+              23.3856406460551,
+              -21.2
+            ],
+            [
+              23.131370849898477,
+              -20.868629150101523
+            ],
+            [
+              22.8,
+              -20.6143593539449
+            ],
+            [
+              22.414110472164033,
+              -20.45451867793749
+            ],
+            [
+              22.0,
+              -20.4
+            ],
+            [
+              21.585889527835967,
+              -20.45451867793749
+            ],
+            [
+              21.2,
+              -20.6143593539449
+            ],
+            [
+              20.868629150101523,
+              -20.868629150101523
+            ],
+            [
+              20.6143593539449,
+              -21.2
+            ],
+            [
+              20.45451867793749,
+              -21.585889527835967
+            ],
+            [
+              20.4,
+              -22.0
+            ],
+            [
+              20.45451867793749,
+              -22.414110472164033
+            ],
+            [
+              20.6143593539449,
+              -22.8
+            ],
+            [
+              20.868629150101523,
+              -23.131370849898474
+            ],
+            [
+              21.2,
+              -23.3856406460551
+            ],
+            [
+              21.585889527835967,
+              -23.54548132206251
+            ],
+            [
+              22.0,
+              -23.6
+            ],
+            [
+              22.414110472164033,
+              -23.54548132206251
+            ],
+            [
+              22.799999999999997,
+              -23.3856406460551
+            ],
+            [
+              23.131370849898477,
+              -23.131370849898477
+            ],
+            [
+              23.3856406460551,
+              -22.8
+            ],
+            [
+              23.54548132206251,
+              -22.414110472164033
+            ]
+          ],
+          [
+            [
+              23.6,
+              22.0
+            ],
+            [
+              23.54548132206251,
+              22.414110472164033
+            ],
+            [
+              23.3856406460551,
+              22.8
+            ],
+            [
+              23.131370849898477,
+              23.131370849898477
+            ],
+            [
+              22.8,
+              23.3856406460551
+            ],
+            [
+              22.414110472164033,
+              23.54548132206251
+            ],
+            [
+              22.0,
+              23.6
+            ],
+            [
+              21.585889527835967,
+              23.54548132206251
+            ],
+            [
+              21.2,
+              23.3856406460551
+            ],
+            [
+              20.868629150101523,
+              23.131370849898477
+            ],
+            [
+              20.6143593539449,
+              22.8
+            ],
+            [
+              20.45451867793749,
+              22.414110472164033
+            ],
+            [
+              20.4,
+              22.0
+            ],
+            [
+              20.45451867793749,
+              21.585889527835967
+            ],
+            [
+              20.6143593539449,
+              21.2
+            ],
+            [
+              20.868629150101523,
+              20.868629150101526
+            ],
+            [
+              21.2,
+              20.6143593539449
+            ],
+            [
+              21.585889527835967,
+              20.45451867793749
+            ],
+            [
+              22.0,
+              20.4
+            ],
+            [
+              22.414110472164033,
+              20.45451867793749
+            ],
+            [
+              22.799999999999997,
+              20.6143593539449
+            ],
+            [
+              23.131370849898477,
+              20.868629150101523
+            ],
+            [
+              23.3856406460551,
+              21.2
+            ],
+            [
+              23.54548132206251,
+              21.585889527835967
+            ]
+          ],
+          [
+            [
+              -16.9,
+              -22.0
+            ],
+            [
+              -16.937481591082026,
+              -21.715299050387227
+            ],
+            [
+              -17.047372055837116,
+              -21.45
+            ],
+            [
+              -17.2221825406948,
+              -21.2221825406948
+            ],
+            [
+              -17.45,
+              -21.04737205583712
+            ],
+            [
+              -17.715299050387227,
+              -20.937481591082026
+            ],
+            [
+              -18.0,
+              -20.9
+            ],
+            [
+              -18.284700949612773,
+              -20.937481591082026
+            ],
+            [
+              -18.55,
+              -21.047372055837116
+            ],
+            [
+              -18.7778174593052,
+              -21.2221825406948
+            ],
+            [
+              -18.95262794416288,
+              -21.45
+            ],
+            [
+              -19.062518408917974,
+              -21.715299050387227
+            ],
+            [
+              -19.1,
+              -22.0
+            ],
+            [
+              -19.062518408917974,
+              -22.284700949612773
+            ],
+            [
+              -18.952627944162884,
+              -22.55
+            ],
+            [
+              -18.777817459305204,
+              -22.7778174593052
+            ],
+            [
+              -18.55,
+              -22.95262794416288
+            ],
+            [
+              -18.284700949612773,
+              -23.062518408917974
+            ],
+            [
+              -18.0,
+              -23.1
+            ],
+            [
+              -17.715299050387227,
+              -23.062518408917974
+            ],
+            [
+              -17.45,
+              -22.952627944162884
+            ],
+            [
+              -17.2221825406948,
+              -22.777817459305204
+            ],
+            [
+              -17.04737205583712,
+              -22.55
+            ],
+            [
+              -16.937481591082026,
+              -22.284700949612773
+            ]
+          ],
+          [
+            [
+              -16.9,
+              22.0
+            ],
+            [
+              -16.937481591082026,
+              22.284700949612773
+            ],
+            [
+              -17.047372055837116,
+              22.55
+            ],
+            [
+              -17.2221825406948,
+              22.7778174593052
+            ],
+            [
+              -17.45,
+              22.95262794416288
+            ],
+            [
+              -17.715299050387227,
+              23.062518408917974
+            ],
+            [
+              -18.0,
+              23.1
+            ],
+            [
+              -18.284700949612773,
+              23.062518408917974
+            ],
+            [
+              -18.55,
+              22.952627944162884
+            ],
+            [
+              -18.7778174593052,
+              22.7778174593052
+            ],
+            [
+              -18.95262794416288,
+              22.55
+            ],
+            [
+              -19.062518408917974,
+              22.284700949612773
+            ],
+            [
+              -19.1,
+              22.0
+            ],
+            [
+              -19.062518408917974,
+              21.715299050387227
+            ],
+            [
+              -18.952627944162884,
+              21.45
+            ],
+            [
+              -18.777817459305204,
+              21.2221825406948
+            ],
+            [
+              -18.55,
+              21.04737205583712
+            ],
+            [
+              -18.284700949612773,
+              20.937481591082026
+            ],
+            [
+              -18.0,
+              20.9
+            ],
+            [
+              -17.715299050387227,
+              20.937481591082026
+            ],
+            [
+              -17.45,
+              21.047372055837116
+            ],
+            [
+              -17.2221825406948,
+              21.222182540694796
+            ],
+            [
+              -17.04737205583712,
+              21.45
+            ],
+            [
+              -16.937481591082026,
+              21.715299050387227
+            ]
+          ],
+          [
+            [
+              19.1,
+              -22.0
+            ],
+            [
+              19.062518408917974,
+              -21.715299050387227
+            ],
+            [
+              18.952627944162884,
+              -21.45
+            ],
+            [
+              18.7778174593052,
+              -21.2221825406948
+            ],
+            [
+              18.55,
+              -21.04737205583712
+            ],
+            [
+              18.284700949612773,
+              -20.937481591082026
+            ],
+            [
+              18.0,
+              -20.9
+            ],
+            [
+              17.715299050387227,
+              -20.937481591082026
+            ],
+            [
+              17.45,
+              -21.047372055837116
+            ],
+            [
+              17.2221825406948,
+              -21.2221825406948
+            ],
+            [
+              17.04737205583712,
+              -21.45
+            ],
+            [
+              16.937481591082026,
+              -21.715299050387227
+            ],
+            [
+              16.9,
+              -22.0
+            ],
+            [
+              16.937481591082026,
+              -22.284700949612773
+            ],
+            [
+              17.047372055837116,
+              -22.55
+            ],
+            [
+              17.222182540694796,
+              -22.7778174593052
+            ],
+            [
+              17.45,
+              -22.95262794416288
+            ],
+            [
+              17.715299050387227,
+              -23.062518408917974
+            ],
+            [
+              18.0,
+              -23.1
+            ],
+            [
+              18.284700949612773,
+              -23.062518408917974
+            ],
+            [
+              18.55,
+              -22.952627944162884
+            ],
+            [
+              18.7778174593052,
+              -22.777817459305204
+            ],
+            [
+              18.95262794416288,
+              -22.55
+            ],
+            [
+              19.062518408917974,
+              -22.284700949612773
+            ]
+          ],
+          [
+            [
+              19.1,
+              22.0
+            ],
+            [
+              19.062518408917974,
+              22.284700949612773
+            ],
+            [
+              18.952627944162884,
+              22.55
+            ],
+            [
+              18.7778174593052,
+              22.7778174593052
+            ],
+            [
+              18.55,
+              22.95262794416288
+            ],
+            [
+              18.284700949612773,
+              23.062518408917974
+            ],
+            [
+              18.0,
+              23.1
+            ],
+            [
+              17.715299050387227,
+              23.062518408917974
+            ],
+            [
+              17.45,
+              22.952627944162884
+            ],
+            [
+              17.2221825406948,
+              22.7778174593052
+            ],
+            [
+              17.04737205583712,
+              22.55
+            ],
+            [
+              16.937481591082026,
+              22.284700949612773
+            ],
+            [
+              16.9,
+              22.0
+            ],
+            [
+              16.937481591082026,
+              21.715299050387227
+            ],
+            [
+              17.047372055837116,
+              21.45
+            ],
+            [
+              17.222182540694796,
+              21.2221825406948
+            ],
+            [
+              17.45,
+              21.04737205583712
+            ],
+            [
+              17.715299050387227,
+              20.937481591082026
+            ],
+            [
+              18.0,
+              20.9
+            ],
+            [
+              18.284700949612773,
+              20.937481591082026
+            ],
+            [
+              18.55,
+              21.047372055837116
+            ],
+            [
+              18.7778174593052,
+              21.222182540694796
+            ],
+            [
+              18.95262794416288,
+              21.45
+            ],
+            [
+              19.062518408917974,
+              21.715299050387227
+            ]
+          ]
+        ],
+        "labelSide": "back",
+        "labelSizeMm": [
+          18,
+          4
+        ],
+        "labelOffsetMm": [
+          0,
+          0
+        ]
+      },
+      "color": "#31865b",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "dimensions"
+      ],
+      "notes": "Photo/drawing-constrained mechanical PCB envelope and mounting holes. Prototype pad perforations, hidden layers, solder details and populated component geometry are not reproduced; reverse remains UNKNOWN."
+    }
+  ],
+  "dimensions": {
+    "width": 54,
+    "height": 54,
+    "depth": 13,
+    "unit": "mm"
+  },
+  "presentation": {
+    "bodySizeMm": [
+      54,
+      54,
+      13
+    ],
+    "inspectionGroups": [
+      {
+        "id": "case-separation",
+        "label": "Frame inspection",
+        "parts": [
+          "frame-body"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -22
+        ],
+        "sourceIds": [
+          "dimensions",
+          "front-photo"
+        ],
+        "notes": "Viewing separation along thickness only; board, headers, contacts and port anchors remain one rigid PCB assembly. Hidden removal sequence and snap fit are not certified."
+      }
+    ]
+  },
+  "connectorAnchors": [
+    {
+      "id": "mbus-front",
+      "type": "M-BUS-2x15",
+      "centerMm": [
+        19.05,
+        0,
+        13
+      ],
+      "outwardNormal": [
+        0,
+        0,
+        1
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "dimensions"
+      ],
+      "allowConnections": false,
+      "notes": "Mating plane estimate; individual pin1 orientation and per-host pin map remain unverified."
+    },
+    {
+      "id": "mbus-back",
+      "type": "M-BUS-2x15",
+      "centerMm": [
+        19.05,
+        0,
+        0.1999999999999993
+      ],
+      "outwardNormal": [
+        0,
+        0,
+        -1
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "back-photo",
+        "dimensions"
+      ],
+      "allowConnections": false,
+      "notes": "Rear socket-mouth envelope estimate; no universal Core-series stack acceptance."
+    },
+    {
+      "id": "optional-side-breakout",
+      "type": "2.54mm-2x15-90deg",
+      "centerMm": [
+        -27,
+        0,
+        3.3
+      ],
+      "outwardNormal": [
+        -1,
+        0,
+        0
+      ],
+      "allowConnections": false,
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "back-photo"
+      ],
+      "notes": "Supplied loose 90-degree header is uninstalled; grating must be cut and pins soldered by user. No installed connector or cable is fabricated."
+    }
+  ],
+  "referencePhotos": [
+    {
+      "sourceId": "front-photo",
+      "view": "front",
+      "file": "reference-front-photo.jpg",
+      "sourceSha256": "aeac1ee17b4a46e5e30160ec16871981a9508104d85e0ff469ffed0227ee9f0a",
+      "status": "reference-only; numeric same-camera overlap pending"
+    },
+    {
+      "sourceId": "back-photo",
+      "view": "back",
+      "file": "reference-back-photo.jpg",
+      "sourceSha256": "eb8c16e9dcf1b410ce084bbc658ca067c7ab0f65bbc72832c65d9979e0d8d95d",
+      "status": "reference-only; numeric same-camera overlap pending"
+    },
+    {
+      "sourceId": "oblique-photo",
+      "view": "oblique",
+      "file": "reference-oblique-photo.jpg",
+      "sourceSha256": "002e5d4c33f25fad4b84d0d06d8e675c7ad8d3ed38d2d2fa335b24553bd8ec4d",
+      "status": "reference-only; numeric same-camera overlap pending"
+    }
+  ],
+  "textures": [
+    {
+      "sourceId": "front-photo",
+      "sourceFile": "reference-front-photo.jpg",
+      "file": "pcb-front.webp",
+      "sourceSha256": "aeac1ee17b4a46e5e30160ec16871981a9508104d85e0ff469ffed0227ee9f0a",
+      "perspectiveQuad": [
+        [
+          154,
+          157
+        ],
+        [
+          637,
+          155
+        ],
+        [
+          641,
+          639
+        ],
+        [
+          153,
+          640
+        ]
+      ],
+      "homographyOriginalPixelsToRectifiedPixels": [
+        [
+          1.5977838350623688,
+          0.0033080410663816505,
+          -246.57807304702672
+        ],
+        [
+          0.006670503922229459,
+          1.6109266972183482,
+          -253.942749067304
+        ],
+        [
+          4.437033677408732e-06,
+          2.149249086021511e-05,
+          1.0
+        ]
+      ],
+      "outputPixels": [
+        768,
+        768
+      ],
+      "physicalBoundsMm": [
+        -25,
+        -25,
+        25,
+        25
+      ],
+      "exclusions": {
+        "rectsMm": [
+          [
+            15.4,
+            -20.5,
+            23.3,
+            20.5
+          ]
+        ],
+        "circlesMm": [
+          [
+            -18,
+            -22,
+            1.7
+          ],
+          [
+            -18,
+            22,
+            1.7
+          ],
+          [
+            18,
+            -22,
+            1.7
+          ],
+          [
+            18,
+            22,
+            1.7
+          ]
+        ],
+        "mountingAndScrewHolesMm": [
+          [
+            -22,
+            -22,
+            1.6
+          ],
+          [
+            -22,
+            22,
+            1.6
+          ],
+          [
+            22,
+            -22,
+            1.6
+          ],
+          [
+            22,
+            22,
+            1.6
+          ],
+          [
+            -18,
+            -22,
+            1.1
+          ],
+          [
+            -18,
+            22,
+            1.1
+          ],
+          [
+            18,
+            -22,
+            1.1
+          ],
+          [
+            18,
+            22,
+            1.1
+          ]
+        ]
+      },
+      "method": "Original official photograph rectified with explicit board-plane corners; no generated text; raised header, fasteners and visible apertures masked before a separate coplanar photo face. Prototype pad holes are photographic appearance, not drilled geometry."
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        260
+      ],
+      "span": 64,
+      "target": [
+        0,
+        0,
+        6.2
+      ]
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -260
+      ],
+      "span": 64,
+      "target": [
+        0,
+        0,
+        5
+      ]
+    },
+    "oblique": {
+      "position": [
+        -100,
+        -100,
+        170
+      ],
+      "span": 76,
+      "target": [
+        0,
+        0,
+        6
+      ]
+    }
+  },
+  "sourceTransform": {
+    "nativeCad": {
+      "file": "source.stl",
+      "component": 0,
+      "matrixRows": [
+        [
+          1,
+          0,
+          0,
+          -27
+        ],
+        [
+          0,
+          0,
+          -1,
+          431.04791259765625
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "sourceId": "related-frame-cad",
+      "notes": "Source STL is the M001 frame, reused only as a separately disclosed related-SKU frame with same 54x54x6.6 envelope; not exact M024 CAD. Native units retained as millimetres; rigid rotation/translation only."
+    },
+    "scale": 1,
+    "note": "Only declared rigid transforms; derived components are independently source-constrained approximations, not homogeneous scaling."
+  },
+  "provenance": {
+    "sources": [
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c1cb0c32-9319-45d2-8376-b916b18e9e2e.jpg?v=1770284993",
+        "archiveName": "reference-front-photo.jpg",
+        "kind": "product-photo",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c1cb0c32-9319-45d2-8376-b916b18e9e2e.jpg?v=1770284993",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T06:25:53Z",
+        "sha256": "aeac1ee17b4a46e5e30160ec16871981a9508104d85e0ff469ffed0227ee9f0a",
+        "bytes": 102242,
+        "mediaType": "image/jpeg",
+        "id": "front-photo",
+        "title": "front-photo · official M5Stack source"
+      },
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_1a028ef2-7a36-4ec7-8f6f-8133dd6312bd.jpg?v=1770284993",
+        "archiveName": "reference-back-photo.jpg",
+        "kind": "product-photo",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_1a028ef2-7a36-4ec7-8f6f-8133dd6312bd.jpg?v=1770284993",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T06:25:53Z",
+        "sha256": "eb8c16e9dcf1b410ce084bbc658ca067c7ab0f65bbc72832c65d9979e0d8d95d",
+        "bytes": 117334,
+        "mediaType": "image/jpeg",
+        "id": "back-photo",
+        "title": "back-photo · official M5Stack source"
+      },
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_5adbd89e-1710-4ca9-a824-bcb9c8eaae4d.jpg?v=1770284993",
+        "archiveName": "reference-oblique-photo.jpg",
+        "kind": "product-photo",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_5adbd89e-1710-4ca9-a824-bcb9c8eaae4d.jpg?v=1770284993",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T06:25:53Z",
+        "sha256": "002e5d4c33f25fad4b84d0d06d8e675c7ad8d3ed38d2d2fa335b24553bd8ec4d",
+        "bytes": 71254,
+        "mediaType": "image/jpeg",
+        "id": "oblique-photo",
+        "title": "oblique-photo · official M5Stack source"
+      },
+      {
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/984/bus.pdf",
+        "archiveName": "dimensions.pdf",
+        "kind": "dimension-drawing",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/984/bus.pdf",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T06:25:59Z",
+        "sha256": "fd8f49de83fd9a3119e47121da3e971bdd9146f7e998278da06e3227f3bcc484",
+        "bytes": 82072,
+        "mediaType": "application/pdf",
+        "id": "dimensions",
+        "title": "dimensions · official M5Stack source"
+      },
+      {
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/984/bus_page_01.png",
+        "archiveName": "dimensions-0.jpg",
+        "kind": "dimension-drawing",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/984/bus_page_01.png",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T06:25:59Z",
+        "sha256": "8f29ee09db3f9fd7ccee522bfeb46e292690096cb728525eeb50e9b93f608e18",
+        "bytes": 331269,
+        "mediaType": "image/jpg",
+        "id": "dimension-image-0",
+        "title": "dimension-image-0 · official M5Stack source"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "kind": "license",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T06:25:57Z",
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "bytes": 1063,
+        "mediaType": "text/plain",
+        "id": "cad-license",
+        "title": "cad-license · official M5Stack source"
+      },
+      {
+        "url": "https://docs.m5stack.com/en/products/sku/M024",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T06:04:09.249683Z",
+        "mediaType": "text/html",
+        "bytes": 128781,
+        "sha256": "7fd3e01db6b5882ddd423e167435c2c72cb100f7199a3dbef4b765f7917acc1b",
+        "kind": "product-documentation",
+        "id": "official-docs",
+        "title": "official-docs · official M5Stack source",
+        "archiveName": "official-docs.html",
+        "resolvedUrl": "https://docs.m5stack.com/en/module/Module_Bus"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/M001_Module_Proto/Structures/Module_Proto_Board.stl",
+        "archiveName": "source.stl",
+        "kind": "manufacturer-cad",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/M001_Module_Proto/Structures/Module_Proto_Board.stl",
+        "status": "fetched",
+        "fetchedAt": "2026-11-26T06:26:12Z",
+        "sha256": "a8a3d8d8902235cce22b31db1c63812b5c1fe53c3be29f5491fdaf6c3debbed4",
+        "bytes": 65084,
+        "mediaType": "application/octet-stream",
+        "id": "related-frame-cad",
+        "title": "related-frame-cad · official M5Stack source",
+        "revision": {
+          "repository": "m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        },
+        "notes": "Source STL is the M001 frame, reused only as a separately disclosed related-SKU frame with same 54x54x6.6 envelope; not exact M024 CAD."
+      }
+    ],
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "cadScope": "Source STL is the M001 frame, reused only as a separately disclosed related-SKU frame with same 54x54x6.6 envelope; not exact M024 CAD. Native units retained as millimetres; rigid rotation/translation only.",
+    "sourceLicense": "Manufacturer CAD frame: MIT, Copyright M5Stack, retained license; generated derived geometry follows project license. Reference photographs retain M5Stack rights.",
+    "photoRights": "Official M5Stack photographs. Separate photo redistribution license not established; used as reference/texture, not relicensed under project MIT."
+  },
+  "limitations": [
+    "仅完成外观预览、接口资料与连接方案；未实现本配件的客体 GPIO/I²C 寄存器、模拟电路或驱动，不提供伪输入，未实机验证。",
+    "M-BUS 外形不代表 Core/GO/Fire/Core2/CoreS3 等主机任意兼容；逐针信号、GPIO 能力、供电方向、堆叠占用和机械间隙须按具体主机及开关配置核对。",
+    "PCB 正面采用该 SKU 官方照片校正，背面 UNKNOWN 保留；没有把照片外观当作完整板级 3D CAD。原型焊盘/小过孔为照片细节，未全部几何钻孔。",
+    "连接器隐藏尺寸、栅栏/内壁和紧固件不完整，位置依据照片/尺寸图近似；每个口都保留局部锚点记录，三维 pin1 未核实，因此不显示接通的线缆或堆叠。",
+    "实际查看器 Three.js 装配尺寸、静态 hash/schema 与数值 CAD 保真单独记录；同视角 GPU 叠图及原色/金色/紫透浏览器验收仍待完成，不宣称 1:1 制造精度。",
+    "未取得 M024 精确 STL；当前使用明确标注的 M001 相关型号原厂框体，M024 板面和引出位置另据本型号照片重建。附送直角排针处于未安装状态。"
+  ],
+  "artifacts": {
+    "PHOTO-RIGHTS.txt": "dde144b450a9309246ec9515dc1937556bd62e63315b5ef4bbdc2fae04be6f4a",
+    "geometry.bin": "5f5ffff983381ed82914cfe9ff53d30db5975210a2d20f805083c186391beb38",
+    "dimensions-0.jpg": "8f29ee09db3f9fd7ccee522bfeb46e292690096cb728525eeb50e9b93f608e18",
+    "pcb-front.webp": "aab9a2ce44dd2ee2516be2ab0740c714d655bf819d050105f3f296f193fa005a",
+    "reference-oblique-photo.jpg": "002e5d4c33f25fad4b84d0d06d8e675c7ad8d3ed38d2d2fa335b24553bd8ec4d",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "source.stl": "a8a3d8d8902235cce22b31db1c63812b5c1fe53c3be29f5491fdaf6c3debbed4",
+    "reference-front-photo.jpg": "aeac1ee17b4a46e5e30160ec16871981a9508104d85e0ff469ffed0227ee9f0a",
+    "dimensions.pdf": "fd8f49de83fd9a3119e47121da3e971bdd9146f7e998278da06e3227f3bcc484",
+    "reference-back-photo.jpg": "eb8c16e9dcf1b410ce084bbc658ca067c7ab0f65bbc72832c65d9979e0d8d95d"
+  }
+}

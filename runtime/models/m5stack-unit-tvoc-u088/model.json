@@ -1,0 +1,770 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-tvoc-u088",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "name": "shell-front",
+      "sourceComponent": 0,
+      "role": "shell",
+      "color": "#eeeeeb",
+      "byteOffset": 0,
+      "vertexCount": 5358,
+      "boundsMm": [
+        [
+          -12.000000381469725,
+          -12.000000000000036,
+          -2.000000476837158
+        ],
+        [
+          12.000001525878908,
+          12.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "name": "shell-back",
+      "sourceComponent": 3,
+      "role": "shell",
+      "color": "#eeeeeb",
+      "byteOffset": 128592,
+      "vertexCount": 7968,
+      "boundsMm": [
+        [
+          -12.000000381469725,
+          -11.999999999999844,
+          -4.0
+        ],
+        [
+          12.000001525878908,
+          12.0,
+          -0.40000009536743164
+        ]
+      ]
+    },
+    {
+      "name": "front-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "front-paper.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -9.0,
+          4.1,
+          9.0,
+          7.0
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 319824,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -9.0,
+          4.099999904632568,
+          3.825000047683716
+        ],
+        [
+          9.0,
+          7.0,
+          3.825000047683716
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-4",
+        "manufacturer-cad"
+      ],
+      "notes": "Independent physical printed-paper surface. Original manufacturer pixels; no plastic, fastener or hole projection. Photo-derived placement, not calibrated mechanical accuracy."
+    },
+    {
+      "name": "back-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "back-paper.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.15,
+          4.9,
+          8.15,
+          9.1
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 323568,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -8.149999618530273,
+          4.900000095367432,
+          -3.825000047683716
+        ],
+        [
+          8.149999618530273,
+          9.100000381469727,
+          -3.825000047683716
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "manufacturer-cad"
+      ],
+      "notes": "Independent physical printed-paper surface. Original manufacturer pixels; no plastic, fastener or hole projection. Photo-derived placement, not calibrated mechanical accuracy."
+    }
+  ],
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -26.4
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -12.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scale": 1,
+    "note": "Native assembled shell pair retained at unit scale; only rigid transform shown in matrixRows. Additional separated print-layout duplicates omitted. Top +Y, Grove opening -Y, front +Z."
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Separated printing duplicate; native assembled pair retained."
+    },
+    {
+      "index": 2,
+      "reason": "Separated printing duplicate; native assembled pair retained."
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 24,
+    "depth": 8,
+    "unit": "mm"
+  },
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      24,
+      8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-shell",
+        "label": "Front shell / paper",
+        "parts": [
+          "shell-front",
+          "front-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-1"
+        ],
+        "notes": "Viewing separation along thickness axis, not a validated disassembly sequence. Paper follows its physical shell/frame."
+      },
+      {
+        "id": "back-shell",
+        "label": "Back shell / paper / fastener",
+        "parts": [
+          "shell-back",
+          "screw-back",
+          "back-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -14
+        ],
+        "sourceIds": [
+          "manufacturer-cad",
+          "photo-5"
+        ],
+        "notes": "Back paper and its visible recessed screw follow the shell. PCB and soldered Grove remain rigid at assembly origin."
+      }
+    ]
+  },
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          18,
+          18.0,
+          1
+        ],
+        "centerMm": [
+          0,
+          1.0,
+          0
+        ],
+        "shape": "polygon",
+        "outlineMm": [
+          [
+            -9,
+            9.0
+          ],
+          [
+            9,
+            9.0
+          ],
+          [
+            9,
+            2.5
+          ],
+          [
+            5,
+            2.5
+          ],
+          [
+            5,
+            -9.0
+          ],
+          [
+            -5,
+            -9.0
+          ],
+          [
+            -5,
+            2.5
+          ],
+          [
+            -9,
+            2.5
+          ]
+        ],
+        "holesMm": [],
+        "labelSide": "back",
+        "labelSizeMm": [
+          15,
+          3.8
+        ],
+        "labelOffsetMm": [
+          0,
+          5.0
+        ]
+      },
+      "color": "#859188",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad",
+        "dimensions",
+        "photo-1"
+      ],
+      "notes": "UNKNOWN: shell-cavity-constrained estimated outline,1mm thickness and board level. No board CAD, routing or hidden package positions. Not a verified PCB silhouette. Narrow stem avoids Lego holes; physical board may differ."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#cb2345",
+      "housingVariant": "open-roof",
+      "geometry": {
+        "centerMm": [
+          0,
+          -12.0,
+          0.4
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "photo-4",
+        "official-docs"
+      ],
+      "allowConnections": false,
+      "notes": "Photo-constrained mouth and orientation; generic visual housing, not exact manufacturer connector CAD. Per-pin physical left/right and insertion depth not independently verified; no cable."
+    },
+    {
+      "id": "screw-back",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.5,
+        "depthMm": 0.35,
+        "centerMm": [
+          0,
+          0.0,
+          -2.62
+        ]
+      },
+      "color": "#b2b6ad",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "dimensions"
+      ],
+      "notes": "One visible recessed back fastener. Head size/depth approximate; hidden screw/thread not invented."
+    }
+  ],
+  "derivedSurfaces": [
+    {
+      "name": "front-paper",
+      "sizeMm": [
+        18,
+        2.9
+      ],
+      "radiusMm": 0.06,
+      "positionMm": [
+        0,
+        5.55,
+        3.825
+      ],
+      "side": "front",
+      "role": "label",
+      "sourceIds": [
+        "photo-4",
+        "manufacturer-cad"
+      ],
+      "color": "#ffffff",
+      "notes": "Independent physical printed-paper surface. Original manufacturer pixels; no plastic, fastener or hole projection. Photo-derived placement, not calibrated mechanical accuracy.",
+      "texture": {
+        "file": "front-paper.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -9.0,
+          4.1,
+          9.0,
+          7.0
+        ],
+        "mode": "decal"
+      }
+    },
+    {
+      "name": "back-paper",
+      "sizeMm": [
+        16.3,
+        4.2
+      ],
+      "radiusMm": 0.06,
+      "positionMm": [
+        0,
+        7,
+        -3.825
+      ],
+      "side": "back",
+      "role": "label",
+      "sourceIds": [
+        "photo-5",
+        "manufacturer-cad"
+      ],
+      "color": "#ffffff",
+      "notes": "Independent physical printed-paper surface. Original manufacturer pixels; no plastic, fastener or hole projection. Photo-derived placement, not calibrated mechanical accuracy.",
+      "texture": {
+        "file": "back-paper.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8.15,
+          4.9,
+          8.15,
+          9.1
+        ],
+        "mode": "decal"
+      }
+    }
+  ],
+  "referencePhotos": [
+    {
+      "sourceId": "photo-4",
+      "view": "front",
+      "file": "reference-photo-4.jpg",
+      "sourceSha256": "5b50897d84819e9ea8fa6ff63ae04b0f932d65f365788c47931e1b0d8701c8e5"
+    },
+    {
+      "sourceId": "photo-5",
+      "view": "back",
+      "file": "reference-photo-5.jpg",
+      "sourceSha256": "142b958249b93cd25814ec97d23519e49646e42770fde260373df62bffb9a571"
+    },
+    {
+      "sourceId": "photo-3",
+      "view": "oblique",
+      "file": "reference-photo-3.jpg",
+      "sourceSha256": "f5bc95c27629d710e6b8a3f24d750f6b8189cb387c3039eb49fba9d1d47aa45b"
+    }
+  ],
+  "textures": [
+    {
+      "sourceId": "photo-4",
+      "file": "front-paper.webp",
+      "notes": "Only source photograph paper boundary retained. Deterministic crop/alpha; no shell/holes/screws or generated text.",
+      "cropXYXY": [
+        149,
+        328,
+        329,
+        357
+      ],
+      "alphaMask": {
+        "includeRoundedRects": [
+          {
+            "xyxy": [
+              149,
+              328,
+              329,
+              357
+            ],
+            "radiusPx": 2
+          }
+        ]
+      },
+      "sourceSha256": "5b50897d84819e9ea8fa6ff63ae04b0f932d65f365788c47931e1b0d8701c8e5",
+      "outputPixels": [
+        180,
+        29
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    },
+    {
+      "sourceId": "photo-5",
+      "file": "back-paper.webp",
+      "notes": "Only source photograph paper boundary retained. Deterministic crop/alpha; no shell/holes/screws or generated text.",
+      "cropXYXY": [
+        267,
+        254,
+        527,
+        322
+      ],
+      "alphaMask": {
+        "includeRoundedRects": [
+          {
+            "xyxy": [
+              267,
+              254,
+              527,
+              322
+            ],
+            "radiusPx": 2
+          }
+        ]
+      },
+      "sourceSha256": "142b958249b93cd25814ec97d23519e49646e42770fde260373df62bffb9a571",
+      "outputPixels": [
+        260,
+        68
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 36,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 36,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        -100,
+        -90,
+        170
+      ],
+      "span": 36,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -120,
+        65
+      ],
+      "span": 36,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+    "sourceUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U088_Unit_Mini_TVOC_eCO2/Structures/Unit_Mini_TVOCeCO2.stl",
+    "sourceSha256": "81e52ba8442293518c47cce8205814272bbf4f25856ca2260ef9cfb73cfcc320",
+    "tessellation": {
+      "step": "OpenCascade 7.8.1.1; absolute deflection0.05mm, angle0.2rad, native solids plus orphan shells/faces; units converted by STEP reader to millimetres",
+      "stl": "Original triangles"
+    },
+    "sourceLicense": "MIT; Copyright (c) 2021 M5Stack; see LICENSE-M5Stack.txt",
+    "photoRights": "Official product photographs copyright M5Stack / named manufacturer. No separate open photo license verified; retained for product reference, not relicensed under project MIT.",
+    "sources": [
+      {
+        "id": "dimensions",
+        "title": "dimensions",
+        "kind": "dimension-drawing",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/tvoc/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+        "archiveName": "dimensions.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/tvoc/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+        "fetchedAt": "2026-11-26T07:15:14Z",
+        "mediaType": "image/jpeg",
+        "bytes": 472359,
+        "sha256": "f325a2e06246acb311a0fd71b8b1c5c02866a5b76e6cccf768b2ebcdad455020"
+      },
+      {
+        "id": "official-shop",
+        "title": "M5Stack U088 official storefront",
+        "kind": "product-page",
+        "url": "https://shop.m5stack.com/products/tvoc-eco2-gas-unit-sgp30",
+        "archiveName": "official-shop.html",
+        "status": "fetched",
+        "resolvedUrl": "https://shop.m5stack.com/products/tvoc-eco2-gas-unit-sgp30",
+        "fetchedAt": "2026-11-26T07:13:58Z",
+        "mediaType": "text/html",
+        "bytes": 709818,
+        "sha256": "8ae1267694ccd7190bfe28499ff40348f8f04137e1fba9625dafd6d48aa22e6f"
+      },
+      {
+        "id": "schematic-image",
+        "title": "schematic-image",
+        "kind": "schematic",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/tvoc/tvoc_sch_01.webp",
+        "archiveName": "schematic-image.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/tvoc/tvoc_sch_01.webp",
+        "fetchedAt": "2026-11-26T07:15:13Z",
+        "mediaType": "image/webp",
+        "bytes": 31740,
+        "sha256": "e3e857fea653e05cdf1e8ea35a56fd112ec09adc9c5041462b186a8d0a9367eb"
+      },
+      {
+        "id": "photo-7",
+        "title": "M5Stack U088 official photo 7",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c5b17803-2bfd-4361-bc40-f693560e74a3.webp?v=1676451112",
+        "archiveName": "photo-7.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c5b17803-2bfd-4361-bc40-f693560e74a3.webp?v=1676451112",
+        "fetchedAt": "2026-11-26T07:14:02Z",
+        "mediaType": "image/jpeg",
+        "bytes": 35733,
+        "sha256": "7eebcbf3484d02f7594262b8e89160033de9adac11bc86efe0abbf6abb23d1bf"
+      },
+      {
+        "id": "photo-5",
+        "title": "M5Stack U088 official photo 5",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_36dcd0fd-58a3-43e4-a885-41ea96561d6d.jpg?v=1676451112",
+        "archiveName": "photo-5.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_36dcd0fd-58a3-43e4-a885-41ea96561d6d.jpg?v=1676451112",
+        "fetchedAt": "2026-11-26T07:13:57Z",
+        "mediaType": "image/jpeg",
+        "bytes": 20978,
+        "sha256": "142b958249b93cd25814ec97d23519e49646e42770fde260373df62bffb9a571"
+      },
+      {
+        "id": "photo-2",
+        "title": "M5Stack U088 official photo 2",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_08bce529-95cf-491a-96a8-127146f459db.jpg?v=1676451113",
+        "archiveName": "photo-2.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_08bce529-95cf-491a-96a8-127146f459db.jpg?v=1676451113",
+        "fetchedAt": "2026-11-26T07:13:57Z",
+        "mediaType": "image/jpeg",
+        "bytes": 68246,
+        "sha256": "52c9107b0090688466958471b74fdc1a3ad8c790f308dfaf0acbc84c13891aa8"
+      },
+      {
+        "id": "photo-6",
+        "title": "M5Stack U088 official photo 6",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_5050c733-0c97-41eb-bd93-71b8ad9d794c.jpg?v=1676451112",
+        "archiveName": "photo-6.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_5050c733-0c97-41eb-bd93-71b8ad9d794c.jpg?v=1676451112",
+        "fetchedAt": "2026-11-26T07:14:01Z",
+        "mediaType": "image/jpeg",
+        "bytes": 18386,
+        "sha256": "c8f1724098a3b6e8922e56eb51b23af24f1bdad21c1fc9f784bbadb4f8d54da7"
+      },
+      {
+        "id": "datasheet-1",
+        "title": "SGP30",
+        "kind": "datasheet",
+        "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/Sensirion_Gas_Sensors_SGP30_Datasheet.pdf",
+        "archiveName": "datasheet-1.pdf",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/Sensirion_Gas_Sensors_SGP30_Datasheet.pdf",
+        "fetchedAt": "2026-11-26T07:15:13Z",
+        "mediaType": "application/pdf",
+        "bytes": 1104590,
+        "sha256": "b62e5a4e8e142afbbe6d1621b2d3b2909ad4494623399d3bbae89a0c42af9ce0"
+      },
+      {
+        "id": "photo-4",
+        "title": "M5Stack U088 official photo 4",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_15a0cbc3-c1c9-48a5-bcd9-59aabbeb0e95.jpg?v=1676451113",
+        "archiveName": "photo-4.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_15a0cbc3-c1c9-48a5-bcd9-59aabbeb0e95.jpg?v=1676451113",
+        "fetchedAt": "2026-11-26T07:13:57Z",
+        "mediaType": "image/jpeg",
+        "bytes": 28408,
+        "sha256": "5b50897d84819e9ea8fa6ff63ae04b0f932d65f365788c47931e1b0d8701c8e5"
+      },
+      {
+        "id": "photo-1",
+        "title": "M5Stack U088 official photo 1",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_396ff532-f0ac-4eee-b102-cbc9afdd97c9.jpg?v=1598833693",
+        "archiveName": "photo-1.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_396ff532-f0ac-4eee-b102-cbc9afdd97c9.jpg?v=1598833693",
+        "fetchedAt": "2026-11-26T07:13:57Z",
+        "mediaType": "image/jpeg",
+        "bytes": 35856,
+        "sha256": "f05fdc03507ea8c9caee3784c6e168226012aeff9b8538b1b444b8df736e0bc5"
+      },
+      {
+        "id": "cad-license",
+        "title": "M5Stack hardware CAD MIT license",
+        "kind": "license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "fetchedAt": "2026-11-26T07:15:11Z",
+        "mediaType": "text/plain",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+      },
+      {
+        "id": "photo-3",
+        "title": "M5Stack U088 official photo 3",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_93c86078-37ef-4ffd-bdfb-62e288a51f66.jpg?v=1676451113",
+        "archiveName": "photo-3.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_93c86078-37ef-4ffd-bdfb-62e288a51f66.jpg?v=1676451113",
+        "fetchedAt": "2026-11-26T07:13:57Z",
+        "mediaType": "image/jpeg",
+        "bytes": 17966,
+        "sha256": "f5bc95c27629d710e6b8a3f24d750f6b8189cb387c3039eb49fba9d1d47aa45b"
+      },
+      {
+        "id": "official-docs",
+        "title": "M5Stack U088 official docs",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/products/sku/U088",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Mini_TVOC_eCO2",
+        "fetchedAt": "2026-11-26T07:14:00Z",
+        "mediaType": "text/html",
+        "bytes": 135514,
+        "sha256": "aa767fb2b513856bb2b373125bbd64ec38bb882940a6482fd1c76c808342cf24"
+      },
+      {
+        "id": "manufacturer-cad",
+        "title": "M5Stack U088 native CAD Unit_Mini_TVOCeCO2.stl",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U088_Unit_Mini_TVOC_eCO2/Structures/Unit_Mini_TVOCeCO2.stl",
+        "archiveName": "source.stl",
+        "revision": {
+          "repository": "https://github.com/m5stack/M5_Hardware",
+          "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
+        },
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U088_Unit_Mini_TVOC_eCO2/Structures/Unit_Mini_TVOCeCO2.stl",
+        "fetchedAt": "2026-11-26T07:15:11Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 444284,
+        "sha256": "81e52ba8442293518c47cce8205814272bbf4f25856ca2260ef9cfb73cfcc320"
+      }
+    ]
+  },
+  "limitations": [
+    "精确 SKU 厂家 STL 仅提供壳体；未取得板级 CAD/布局，pcb-main 为 UNKNOWN 占位。",
+    "连接器及可见紧固件按官方照片约束近似；隐藏长度、材料与公差未知。",
+    "接口口沿与朝向为照片约束估算；没有逐针三维 pin1 镜像证据，不显示已连接线缆。",
+    "仅外观与知识适配；未实现客体 I²C 器件行为，未实机验证。",
+    "离线 Three 装配和 CPU 材质复核单独记录；浏览器照片对齐及工作台/iframe 交互尚未验收，不宣称 1:1 制造精度。"
+  ],
+  "artifacts": {
+    "geometry.bin": "697872a030301ef399634d4f2e3cb08a289ffc599135e2f0aab9ef6cdb216e23",
+    "reference-photo-3.jpg": "f5bc95c27629d710e6b8a3f24d750f6b8189cb387c3039eb49fba9d1d47aa45b",
+    "front-paper.webp": "764cf0b52b1bcd4b86cbca54b02022286dd9afa6f1ce6d1266652017f3382d1b",
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "reference-photo-5.jpg": "142b958249b93cd25814ec97d23519e49646e42770fde260373df62bffb9a571",
+    "source.stl": "81e52ba8442293518c47cce8205814272bbf4f25856ca2260ef9cfb73cfcc320",
+    "back-paper.webp": "f5d06cf07b1873558d041f38a0d5ff33aba510b5a838a484493505344a98f2ae",
+    "reference-photo-4.jpg": "5b50897d84819e9ea8fa6ff63ae04b0f932d65f365788c47931e1b0d8701c8e5",
+    "dimensions-reference.jpg": "f325a2e06246acb311a0fd71b8b1c5c02866a5b76e6cccf768b2ebcdad455020",
+    "schematic-reference.webp": "e3e857fea653e05cdf1e8ea35a56fd112ec09adc9c5041462b186a8d0a9367eb"
+  },
+  "supportingAssets": [
+    {
+      "sourceId": "dimensions",
+      "file": "dimensions-reference.jpg",
+      "sha256": "f325a2e06246acb311a0fd71b8b1c5c02866a5b76e6cccf768b2ebcdad455020"
+    },
+    {
+      "sourceId": "schematic-image",
+      "file": "schematic-reference.webp",
+      "sha256": "e3e857fea653e05cdf1e8ea35a56fd112ec09adc9c5041462b186a8d0a9367eb"
+    }
+  ]
+}
