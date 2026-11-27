@@ -1,0 +1,931 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-comx-nbiot-m031-b",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-comx-nbiot-m031-b",
+  "title": "M5Stack Module COMX NBIoT · M031-B",
+  "summary": "主体有限预览，随附功能天线及隐藏同轴路线未建模。COM.X NB-IoT模块采用SIM7020G，UART 115200，5–12V直流输入。主板白色印字面以自身照片校正，子板为有界UNKNOWN近似；没有无线、电源或GPIO路由模拟。",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-11-27T13:32:35Z",
+  "hardwareRevision": "Unspecified supplied revision; exactSKU documentation/schematic version kept separately",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M031-B",
+    "family": "module",
+    "sourceProposal": "052"
+  },
+  "facts": [
+    {
+      "id": "exact-sku",
+      "label": "ExactSKU and named parts",
+      "value": {
+        "manufacturer": "M5Stack",
+        "sku": "M031-B",
+        "components": [
+          "SIM7020G",
+          "JW5033H",
+          "2xSS54"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "source-envelope",
+      "label": "Official stated envelope",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "depth": 13.2
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "mm",
+      "notes": "Sourceproduct/body scope; not detached-resource inspection layout or inferred complete maleheader dimension."
+    },
+    {
+      "id": "target-interface",
+      "label": "interface",
+      "value": "COM.X NB-IoT exactM031-B, UART115200 and centerpositiveDC5521 5–12V. M-BUS stack geometry does not establish compatibility with every host.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-topology",
+      "label": "topology",
+      "value": "ModuleRXroute G17/G0/G13;TXrouteG16/G5/G15. FirePSRAM conflicts G16/G17. MultipleDIPclosures joinGPIOs; no UARTmultidrop/I2C hub/Grovebus. NB-IoT wireless network is separate from physicalstacking.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-electrical",
+      "label": "electrical",
+      "value": "DC5–12V→JW5033H5.4V;SPDT selects rawDC or5.4V daughterVIN, not logicvoltage. SS54 D1/D2 anti-parallel5.4V↔host5V have diode drop, not isolation/idealOR/sourcearbitration.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-numbering",
+      "label": "numbering",
+      "value": "ExactM031-B base schematic reviewed independently from M031-Z, not cross-inherited. SIMcard1.8/3.0V rows are not UART logic thresholds. Endpointlocalpin1/key/insertion unknown.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "linked-pdf-1"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-conflict",
+      "label": "conflict",
+      "value": "Official13.2mm body callout does not prove19.7mm fullheader; maleextension is ownphoto estimate. Daughter32.5x36.5 and package pose are bounded estimates, not boardCAD. Sourcehero with sample identifiers is not publicretained; moduleprinting omitted rather than fabricated.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "dimensions",
+        "photo-4"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "source-includes",
+      "label": "Official Includes",
+      "value": [
+        "1module",
+        "1SMA antenna"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "mbus-source-position",
+      "label": "Own-source Mbus visual datum",
+      "value": {
+        "centerXMm": 19.05,
+        "nominalPitchMm": 2.54,
+        "measuredSourceCenterXMm": 19.074655725648256,
+        "sourceToleranceMm": 0.2
+      },
+      "unit": "mm",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "mbus-guide"
+      ],
+      "method": "Independent exactSKU vector/PNG54mm drawing projection or M148 own44mm mounting-hole/solder-foot datum; elevated tips excluded from PCB base calibration. Official guide establishes2x15P@2.54, without universal hostsignal/mating acceptance.",
+      "uncertainty": "Drawing simplification/photo/lens/height parallax bounded separately; source interval and actualThree checks retained. Former shared20.9 location rejected; localpin1/key/insertion remain unknown."
+    },
+    {
+      "id": "bounded-model-geometry",
+      "label": "Source-bounded reconstruction",
+      "value": {
+        "previewDimensions": {
+          "width": 54,
+          "height": 63,
+          "depth": 19.7,
+          "unit": "mm",
+          "sourceId": "dimensions"
+        },
+        "measurement": {
+          "headCalibration": {
+            "sourceId": "photo-4",
+            "sourceSha256": "6cc6fc3e1fddddfe446551e02ad50e5a19b245bba8642ea1e16d15f042f09d7f",
+            "sourceHeadPixels": [
+              [
+                1305,
+                1014
+              ],
+              [
+                2433,
+                603
+              ],
+              [
+                3089,
+                1789
+              ],
+              [
+                1905,
+                2255
+              ]
+            ],
+            "worldHeadCentersMm": [
+              [
+                -18,
+                22
+              ],
+              [
+                18,
+                22
+              ],
+              [
+                18,
+                -22
+              ],
+              [
+                -18,
+                -22
+              ]
+            ],
+            "method": "New manual headcentres in1600px sourcepreview, mapped to4444px original;36x44mm pitch from targetPDF.",
+            "uncertainty": "Head selection±6sourcepx; camera/lens/noncoplanarity unknown, not1:1.",
+            "sourcePixelToWorldHomography": [
+              [
+                0.027982925592739266,
+                -0.014504156635239946,
+                -40.78516711569793
+              ],
+              [
+                -0.012337565435353423,
+                -0.0326017270088115,
+                72.34993013544567
+              ],
+              [
+                -9.49653589417286e-07,
+                5.462258427141714e-05,
+                1.0
+              ]
+            ]
+          },
+          "photoHoleMeasurements": [
+            {
+              "method": "Fresh connectedcomponents in18px/mm homography, explicit4 roundholeROIs; not text/solderpads.",
+              "threshold": "gray<75",
+              "areaRange": [
+                400,
+                1500
+              ],
+              "widthHeightRange": [
+                20,
+                45
+              ],
+              "holes": [
+                {
+                  "sourcePixel": [
+                    1908.648444642822,
+                    1902.462433234373
+                  ],
+                  "centerMm": [
+                    -13.5823852863102,
+                    -11.996776640121348
+                  ],
+                  "radiusMm": 0.8
+                },
+                {
+                  "sourcePixel": [
+                    2266.2599562671426,
+                    1804.1890511672564
+                  ],
+                  "centerMm": [
+                    -3.2258597883597893,
+                    -13.161177248677246
+                  ],
+                  "radiusMm": 0.9
+                },
+                {
+                  "sourcePixel": [
+                    1951.2743717342082,
+                    1988.9826964285205
+                  ],
+                  "centerMm": [
+                    -13.580998665904326,
+                    -14.969696969696972
+                  ],
+                  "radiusMm": 0.8
+                },
+                {
+                  "sourcePixel": [
+                    2402.482029241752,
+                    2069.564868102497
+                  ],
+                  "centerMm": [
+                    -3.2175925925925934,
+                    -22.292989417989418
+                  ],
+                  "radiusMm": 0.9
+                }
+              ]
+            }
+          ],
+          "holes": [
+            {
+              "sourcePixel": [
+                1908.648444642822,
+                1902.462433234373
+              ],
+              "centerMm": [
+                -13.5823852863102,
+                -11.996776640121348
+              ],
+              "radiusMm": 0.8
+            },
+            {
+              "sourcePixel": [
+                2266.2599562671426,
+                1804.1890511672564
+              ],
+              "centerMm": [
+                -3.2258597883597893,
+                -13.161177248677246
+              ],
+              "radiusMm": 0.9
+            },
+            {
+              "sourcePixel": [
+                1951.2743717342082,
+                1988.9826964285205
+              ],
+              "centerMm": [
+                -13.580998665904326,
+                -14.969696969696972
+              ],
+              "radiusMm": 0.8
+            },
+            {
+              "sourcePixel": [
+                2402.482029241752,
+                2069.564868102497
+              ],
+              "centerMm": [
+                -3.2175925925925934,
+                -22.292989417989418
+              ],
+              "radiusMm": 0.9
+            }
+          ],
+          "independentMbusPosition": {
+            "sku": "M031-B",
+            "id": "m5stack-module-comx-nbiot-m031-b",
+            "sourceId": "dimensions",
+            "sourceSha256": "2290a740d4736447f1d752e58006b47034a100e41135c15b6745b812b33be4b2",
+            "method": "Own drawing30 isolated solid pin marks and three independent scanlines across54mm case.",
+            "sourcePinCentersPixels": [
+              [
+                2541.4663212435235,
+                1679.5
+              ],
+              [
+                2590.5,
+                1679.5336787564768
+              ],
+              [
+                2541.5,
+                1729.0
+              ],
+              [
+                2590.5,
+                1729.0
+              ],
+              [
+                2541.5,
+                1778.0
+              ],
+              [
+                2590.5,
+                1778.0
+              ],
+              [
+                2541.4663212435235,
+                1827.5
+              ],
+              [
+                2590.5,
+                1827.4663212435232
+              ],
+              [
+                2541.4663212435235,
+                1876.5
+              ],
+              [
+                2590.483116883117,
+                1876.516883116883
+              ],
+              [
+                2541.483204134367,
+                1925.5167958656332
+              ],
+              [
+                2590.5,
+                1925.5336787564768
+              ],
+              [
+                2541.5,
+                1975.0
+              ],
+              [
+                2590.5,
+                1975.0
+              ],
+              [
+                2541.456852791878,
+                2024.3680203045685
+              ],
+              [
+                2590.5,
+                2024.3350253807107
+              ],
+              [
+                2541.4663212435235,
+                2073.5
+              ],
+              [
+                2590.5,
+                2073.4663212435235
+              ],
+              [
+                2541.4663212435235,
+                2122.5
+              ],
+              [
+                2590.5,
+                2122.5336787564765
+              ],
+              [
+                2541.4732824427483,
+                2171.648854961832
+              ],
+              [
+                2590.5,
+                2171.6649746192893
+              ],
+              [
+                2541.5,
+                2221.0
+              ],
+              [
+                2590.5,
+                2221.0
+              ],
+              [
+                2541.483204134367,
+                2270.483204134367
+              ],
+              [
+                2590.5,
+                2270.4663212435235
+              ],
+              [
+                2541.4663212435235,
+                2319.5
+              ],
+              [
+                2590.5,
+                2319.5
+              ],
+              [
+                2541.4663212435235,
+                2368.5
+              ],
+              [
+                2590.5,
+                2368.5336787564765
+              ]
+            ],
+            "caseBoundaryScanlinesY": [
+              1950,
+              2020,
+              2080
+            ],
+            "caseBoundaryPixels": [
+              [
+                1659.0,
+                2722.0
+              ],
+              [
+                1659.0,
+                2722.0
+              ],
+              [
+                1659.0,
+                2722.0
+              ]
+            ],
+            "caseSizeMm": 54,
+            "measuredCenterXMm": 19.074655725648256,
+            "acceptedCenterXMm": 19.05,
+            "toleranceMm": 0.2,
+            "scope": "Original PNG line width and simplified mark shape bound measurement, not a fabricated boardCAD. Oblique photo4 tips excluded as noncoplanar."
+          }
+        },
+        "nativeCadObtained": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "docs",
+        "dimensions"
+      ],
+      "method": "Own exactSKU gallery/dimension derivation and fresh source measurements; every-input/code identity in modelplan. Runtime Box3/CPU acceptance recorded separately.",
+      "uncertainty": "PCBoutline/layers/hiddengeometry unknown; photo/depth/profile estimates and camera/color uncalibrated, no1:1fit."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "M031-B official exact-SKU documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/M031-B",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_COMX_NBIoT",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:41Z",
+      "mediaType": "text/html",
+      "bytes": 137367,
+      "sha256": "defe900a671f86610b9c75d30f35fcd509061cb4a7d7b5fbd65a0405e4ff61a8",
+      "archiveName": "docs.html",
+      "kind": "product-doc"
+    },
+    {
+      "id": "photo-0",
+      "title": "M031-B current official gallery 0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_nb-iot/comx_nb-iot_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_nb-iot/comx_nb-iot_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:48Z",
+      "mediaType": "image/webp",
+      "bytes": 102200,
+      "sha256": "b7ff21c668e967a49bca1f8fbecc749c9493bda03dba2c12e83e35e18b536800",
+      "archiveName": "photo-0.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "M031-B current official gallery 1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_nb-iot/comx_nb-iot_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_nb-iot/comx_nb-iot_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:55Z",
+      "mediaType": "image/webp",
+      "bytes": 74628,
+      "sha256": "804960ac86917e327bfe02f2d9f383d5e34584cf6113d7a63a265e9e3cb2e721",
+      "archiveName": "photo-1.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "M031-B current official gallery 2",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/944/M031-Bpackage-ZHENG.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/944/M031-Bpackage-ZHENG.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:03Z",
+      "mediaType": "image/jpg",
+      "bytes": 224027,
+      "sha256": "cecca759c423b0f7f4de05a6c1e59bc7be9ec0e1b7d1f3b813a8a8d8c8d221ad",
+      "archiveName": "photo-2.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "M031-B current official gallery 3",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/944/M031-Bpackage-FAN.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/944/M031-Bpackage-FAN.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:09Z",
+      "mediaType": "image/jpg",
+      "bytes": 165350,
+      "sha256": "54fe623067fdc5024189c4321c50f07cdcf7629ab867e507c9cb2b1bee92afea",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "M031-B current official gallery 4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/944/M031-B-weight.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/944/M031-B-weight.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:17Z",
+      "mediaType": "image/jpg",
+      "bytes": 7911813,
+      "sha256": "6cc6fc3e1fddddfe446551e02ad50e5a19b245bba8642ea1e16d15f042f09d7f",
+      "archiveName": "photo-4.png",
+      "kind": "product-photo"
+    },
+    {
+      "id": "schematic",
+      "title": "M031-B schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_nb-iot/comx_nb-iot_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_nb-iot/comx_nb-iot_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:24Z",
+      "mediaType": "image/webp",
+      "bytes": 127394,
+      "sha256": "7ac95076a5be6f11c33d7a67e2f609c3571bb469f4ff2de9bad10749f482a9da",
+      "archiveName": "schematic.webp",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions",
+      "title": "M031-B dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:29Z",
+      "mediaType": "image/jpg",
+      "bytes": 349551,
+      "sha256": "2290a740d4736447f1d752e58006b47034a100e41135c15b6745b812b33be4b2",
+      "archiveName": "dimensions.png",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "linked-pdf-0",
+      "title": "M031-B Module COMX NBIoT Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:33Z",
+      "mediaType": "application/pdf",
+      "bytes": 76245,
+      "sha256": "33c2783874ce4393f86514decd3a001ea0d66ea453d6ca1452c8b91ac9824b20",
+      "archiveName": "linked-pdf-0.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-1",
+      "title": "M031-B SIM7020 Series datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020_Series_SPEC_20201104.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020_Series_SPEC_20201104.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:40Z",
+      "mediaType": "application/pdf",
+      "bytes": 410844,
+      "sha256": "57a8a86d7b40f83367d9876377fb1e1f99c498a56fb6e08e86524ec6718ae84a",
+      "archiveName": "linked-pdf-1.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-2",
+      "title": "M031-B SIM7020 Series_Ayla_Application Note_V1.03",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_Ayla_Application%20Note_V1.03.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_Ayla_Application%20Note_V1.03.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:46Z",
+      "mediaType": "application/pdf",
+      "bytes": 378038,
+      "sha256": "ca08cab5b2ddb08d3f48b27d4c6cc3018eb4fbe0babe01f4879802105bd22a15",
+      "archiveName": "linked-pdf-2.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-3",
+      "title": "M031-B SIM7020 Series_CTBURST_Application Note_V1.01",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_CTBURST_Application%20Note_V1.01.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_CTBURST_Application%20Note_V1.01.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:52Z",
+      "mediaType": "application/pdf",
+      "bytes": 333228,
+      "sha256": "f83de50ef1b6f641d5134f4873ad8c6f539fe6168d0e86eb9db475cbdbc15333",
+      "archiveName": "linked-pdf-3.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-4",
+      "title": "M031-B SIM7020 Series_CoAP_Application Note_V1.03",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_CoAP_Application%20Note_V1.03.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_CoAP_Application%20Note_V1.03.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:56Z",
+      "mediaType": "application/pdf",
+      "bytes": 333733,
+      "sha256": "24835149ec1241c93f47237c85402153a46f2f2a8cc4e9a839d3eb171a62119b",
+      "archiveName": "linked-pdf-4.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-5",
+      "title": "M031-B SIM7020 Series_EAT_Environment & Compilation & Burning Guide_V1.02.",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_EAT_Environment%20%26amp%3B%20Compilation%20%26amp%3B%20Burning%20Guide_V1.02.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_EAT_Environment%20%26amp%3B%20Compilation%20%26amp%3B%20Burning%20Guide_V1.02.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:02Z",
+      "mediaType": "application/pdf",
+      "bytes": 1116989,
+      "sha256": "d2bab307e4bf69da0bced4957a2be8c2279893feb61bc2e1c176fb194816d40d",
+      "archiveName": "linked-pdf-5.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-6",
+      "title": "M031-B SIM7020 Series_FOTA_Application_Note_V1.02",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_FOTA_Application_Note_V1.02.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_FOTA_Application_Note_V1.02.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:06Z",
+      "mediaType": "application/pdf",
+      "bytes": 579718,
+      "sha256": "c4ba95c2fd2cfda63251e9e6ea37c4eb0f7054aeb6a88dca5e99b3ecca48cc2a",
+      "archiveName": "linked-pdf-6.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-7",
+      "title": "M031-B SIM7020 Series_HTTP(S)_Application Note_V1.04",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_HTTP(S)_Application%20Note_V1.04.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_HTTP(S)_Application%20Note_V1.04.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:10Z",
+      "mediaType": "application/pdf",
+      "bytes": 362191,
+      "sha256": "7f8cc480fa21b7644fc624668ab418449cff835a436ff26ee8630e743d7ef641",
+      "archiveName": "linked-pdf-7.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-8",
+      "title": "M031-B SIM7020 Series_LWM2M_Application Note_V1.03",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_LWM2M_Application%20Note_V1.03.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_LWM2M_Application%20Note_V1.03.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:17Z",
+      "mediaType": "application/pdf",
+      "bytes": 336005,
+      "sha256": "f969b825d1fddf8fb670ca74b1f48dcd6347ef4d081595814efb833134bd86cb",
+      "archiveName": "linked-pdf-8.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-9",
+      "title": "M031-B SIM7020 Series_Low Power Mode_Application Note_V1.05",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_Low%20Power%20Mode_Application%20Note_V1.05.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_Low%20Power%20Mode_Application%20Note_V1.05.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:24Z",
+      "mediaType": "application/pdf",
+      "bytes": 530148,
+      "sha256": "f1bd373f6e94248ddf06d61493e5da851b64418f1b6b9f93c2e05b7048134496",
+      "archiveName": "linked-pdf-9.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-10",
+      "title": "M031-B SIM7020 Series_MQTT(S)_Application Note_V1.05",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_MQTT(S)_Application%20Note_V1.05.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_MQTT(S)_Application%20Note_V1.05.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:33Z",
+      "mediaType": "application/pdf",
+      "bytes": 455827,
+      "sha256": "1d4bbbaf6c5542daab3cb1d5c7f4180cda5333571eddddb4daa068cb47331edc",
+      "archiveName": "linked-pdf-10.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-11",
+      "title": "M031-B SIM7020 Series_NVRAM_Application Note_V1.02",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_NVRAM_Application%20Note_V1.02.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_NVRAM_Application%20Note_V1.02.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:39Z",
+      "mediaType": "application/pdf",
+      "bytes": 309788,
+      "sha256": "66e625ee8cde9aed29d90da73ed6e4111ed61a79709faf92c308c558d3810de7",
+      "archiveName": "linked-pdf-11.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-12",
+      "title": "M031-B SIM7020 Series_SAT_Application Note_V1.01",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_SAT_Application%20Note_V1.01.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_SAT_Application%20Note_V1.01.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:46Z",
+      "mediaType": "application/pdf",
+      "bytes": 630264,
+      "sha256": "fbdaa1e9add8902fe5b2ef88e56356b4f18b8bf463ad92d64634d1d2305bfd22",
+      "archiveName": "linked-pdf-12.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-13",
+      "title": "M031-B SIM7020 Series_SNTP_Application Note_V1.03",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_SNTP_Application%20Note_V1.03.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_SNTP_Application%20Note_V1.03.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:53Z",
+      "mediaType": "application/pdf",
+      "bytes": 382024,
+      "sha256": "83525b9db7f62340326d1018815f5f81412bf9a6af7a925d434092b2e1a379b5",
+      "archiveName": "linked-pdf-13.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-14",
+      "title": "M031-B SIM7020 Series_TCPIP_Application Note_V1.04",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_TCPIP_Application%20Note_V1.04.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_TCPIP_Application%20Note_V1.04.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:32:00Z",
+      "mediaType": "application/pdf",
+      "bytes": 513384,
+      "sha256": "9f3614131b25a421168376ca1473435a6734c2d786f97bc72d3efae97276cc6a",
+      "archiveName": "linked-pdf-14.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "linked-pdf-15",
+      "title": "M031-B SIM7020 Series_AT Command Manual_V1.05",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_AT%20Command%20Manual_V1.05.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/nbiot/SIM7020%20Series_AT%20Command%20Manual_V1.05.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:32:07Z",
+      "mediaType": "application/pdf",
+      "bytes": 2218533,
+      "sha256": "1059fa721a66142f1c2786a5aac4d23461c824d954a70ec2d18f97a4cd49d9a6",
+      "archiveName": "linked-pdf-15.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "mbus-guide",
+      "title": "Official M5-Bus interface guide:2x15P@2.54mm, fixedpower and host-specific GPIO",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:32:35Z",
+      "mediaType": "application/pdf",
+      "bytes": 83658,
+      "sha256": "24d3fb44e593c0d874aef4316d747ad8b0bf76d772ff3e5d138396650291bb3b",
+      "archiveName": "mbus-interface-guide.pdf",
+      "kind": "interface-guide"
+    }
+  ],
+  "assets": [
+    {
+      "id": "retained-docs-excerpt",
+      "sourceId": "docs",
+      "role": "independently-derived-product-excerpt",
+      "url": "https://docs.m5stack.com/en/products/sku/M031-B",
+      "localUrl": "./assets/m5stack-module-comx-nbiot-m031-b/docs-excerpt.json"
+    },
+    {
+      "id": "retained-photo-1",
+      "sourceId": "photo-1",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_nb-iot/comx_nb-iot_02.webp",
+      "localUrl": "./assets/m5stack-module-comx-nbiot-m031-b/reference-photo-1.webp"
+    },
+    {
+      "id": "retained-photo-4",
+      "sourceId": "photo-4",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/944/M031-B-weight.png",
+      "localUrl": "./assets/m5stack-module-comx-nbiot-m031-b/reference-photo-4.png"
+    },
+    {
+      "id": "retained-schematic",
+      "sourceId": "schematic",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_nb-iot/comx_nb-iot_sch_01.webp",
+      "localUrl": "./assets/m5stack-module-comx-nbiot-m031-b/schematic.webp"
+    },
+    {
+      "id": "retained-dimensions",
+      "sourceId": "dimensions",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX_page_01.png",
+      "localUrl": "./assets/m5stack-module-comx-nbiot-m031-b/dimensions.png"
+    },
+    {
+      "id": "retained-linked-pdf-0",
+      "sourceId": "linked-pdf-0",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX.pdf",
+      "localUrl": "./assets/m5stack-module-comx-nbiot-m031-b/linked-pdf-0.pdf"
+    },
+    {
+      "id": "retained-mbus-guide",
+      "sourceId": "mbus-guide",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "localUrl": "./assets/m5stack-module-comx-nbiot-m031-b/mbus-interface-guide.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "True PCB layout/stackup/hidden components",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "local-pin1-mating",
+      "label": "Local3D pin1/key/insertion and physical/electrical mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "actual-shipped-firmware",
+      "label": "Actual supplied firmware/factory image identity and behavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "physical-validation",
+      "label": "Real hardware/assembly/optics/thermal validation",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "external-antenna",
+      "label": "Missing functional component: external-antenna",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Included functional antenna has no recovered exact geometry; prominent body-only partial preview. Functional, not excluded as consumable."
+    },
+    {
+      "id": "hidden-coax-route",
+      "label": "Missing functional component: hidden-coax-route",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Exact target installed coax pose/termination not recovered; no invented RF path. Functional, not excluded as consumable."
+    }
+  ],
+  "collectionNotes": [
+    "Platform support: visual-only; no guest protocol/power/radio/motor/LED/audio/firmware/physicalmating acceptance.",
+    "主体有限预览，随附功能天线及隐藏同轴路线未建模。 Both are functional/nonconsumable gaps, not counted as loosewires excluded. Mainboard/daughterUNKNOWN retained, no fakeRFroute or modem behavior.",
+    "sourceProposal 052 retained after coldrestart; original local source/CPU artifacts were lost. All current source acquisitions/models/evidence are new, not historical hash acceptance.",
+    "OriginalHTTP HTML and sampleidentifier raw images private; public excerpt/redaction has its ownsha/derivation in modelplan. Manufacturer photos/PDFs have no separately verified open license; not relicensedMIT.",
+    "No browser/WebGL/guest/runtime/physical1:1 acceptance inferred from model source count or static/CPU tests.",
+    "Factory/UIFlow/Xiaozhi investigation: exactSKU documentation/software reference consulted. Accessory behavior and any fixed shipped factoryimage remain unverified; no invented firmware/default or downloadable binary."
+  ]
+}

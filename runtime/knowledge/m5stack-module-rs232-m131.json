@@ -1,0 +1,596 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-rs232-m131",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-rs232-m131",
+  "title": "M5Stack Module13.2 RS232M · M131",
+  "summary": "隔离RS232 DB9公头模块及随附HT3.96-4P插头分离展示；RS232与主机TTL电平不互代。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-27T11:56:03Z",
+  "hardwareRevision": "M131; exactinternalPCB revision/componenttolerances unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M131",
+    "roles": [
+      "host-dependent-stack-accessory",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "exact-sku",
+      "label": "精确SKU",
+      "value": "M131",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-tables",
+      "label": "官方原始规格/针表",
+      "value": [
+        [
+          [
+            "Specification",
+            "Parameter"
+          ],
+          [
+            "RS232",
+            "TD301D232H"
+          ],
+          [
+            "DC-DC Isolation",
+            "F0505S-2WR3"
+          ],
+          [
+            "Communication Speed",
+            "Up to 115200bps"
+          ],
+          [
+            "Communication Method",
+            "DB9 male interface, supports full-duplex communication, interface conversion between RS232 and TTL/CMOS logic level signals"
+          ],
+          [
+            "Operating Temperature",
+            "0-40°"
+          ],
+          [
+            "DC Power Input Voltage",
+            "9-24V"
+          ],
+          [
+            "DC Power Port",
+            "Input: DC 9–24V, compatible with DC5521 (5.5 × 2.1 mm) plug, center positive"
+          ],
+          [
+            "Product Size",
+            "63.0 x 54.0 x 19.7mm"
+          ],
+          [
+            "Product Weight",
+            "31.4g"
+          ],
+          [
+            "Package Size",
+            "95.0 x 66.0 x 26.0mm"
+          ],
+          [
+            "Gross Weight",
+            "54.2g"
+          ]
+        ],
+        [
+          [
+            "PIN",
+            "LEFT",
+            "RIGHT",
+            "PIN"
+          ],
+          [
+            "GND",
+            "1",
+            "2",
+            "RS232_TX"
+          ],
+          [
+            "GND",
+            "3",
+            "4",
+            ""
+          ],
+          [
+            "GND",
+            "5",
+            "6",
+            ""
+          ],
+          [
+            "",
+            "7",
+            "8",
+            ""
+          ],
+          [
+            "",
+            "9",
+            "10",
+            ""
+          ],
+          [
+            "",
+            "11",
+            "12",
+            ""
+          ],
+          [
+            "RS232_TX",
+            "13",
+            "14",
+            "RS232_RX"
+          ],
+          [
+            "RS232_TX",
+            "15",
+            "16",
+            "RS232_RX"
+          ],
+          [
+            "",
+            "17",
+            "18",
+            ""
+          ],
+          [
+            "",
+            "19",
+            "20",
+            ""
+          ],
+          [
+            "RS232_RX",
+            "21",
+            "22",
+            "RS232_TX"
+          ],
+          [
+            "RS232_RX",
+            "23",
+            "24",
+            "RS232_RX"
+          ],
+          [
+            "HPWR",
+            "25",
+            "26",
+            "RS232_TX"
+          ],
+          [
+            "HPWR",
+            "27",
+            "28",
+            "5V"
+          ],
+          [
+            "HPWR",
+            "29",
+            "30",
+            ""
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-includes",
+      "label": "官方随附件",
+      "value": "1 × Module13.2 RS232M 1 x HT3.96-4P terminal",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "model-coverage",
+      "label": "本次模型范围",
+      "value": {
+        "status": "partial",
+        "scope": "source-visible module and explicitly listed included-resource exteriors; hiddenlayout/contact/mating unknown",
+        "fullIncludedProductModeled": false,
+        "noBehaviorImplemented": true,
+        "includedTerminalQuantity": 1,
+        "modeledTerminalQuantity": 1,
+        "plugContactsAndFitVerified": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "front-photo",
+        "back-photo",
+        "included-resources-photo",
+        "dimension-image"
+      ],
+      "method": "Compare newlyreviewed officialsourcephotos/dimensions with explicitgeneratedpart/resource recipe; projectcoverage finding, not manufacturerstatement of simulator support.",
+      "uncertainty": "ExacthiddenPCB/layout/contact/fit not recovered; each visibleenvelope photoapprox±0.5–1.5mm, detachedlayout not officialkitdimension."
+    },
+    {
+      "id": "hardware-scope",
+      "label": "接口/电源边界",
+      "value": {
+        "isolator": "TD301D232H",
+        "powerIsolation": "F0505S-2WR3",
+        "RS232": "DB9male,115200bpsmax;notTTL/Grove",
+        "dcInputV": [
+          9,
+          24
+        ],
+        "dcBarrel": "5521 centerpositive",
+        "HT4P": "RS232R/T,9–24V,ISO_GND",
+        "hostExample": "M5Core RX16/TX17 at115200; switchsettingmustmatch, not allCore routing"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic-image"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f4eb3fd6-884c-46be-8b84-a5cc76b8105a.webp?v=1679631237",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f4eb3fd6-884c-46be-8b84-a5cc76b8105a.webp?v=1679631237",
+      "kind": "product-photo",
+      "status": "fetched",
+      "mediaType": "image/jpeg",
+      "sha256": "5845350fce16cad9299fa2b8cc205b6246deabbcb57e86b643b9333ae53346e6",
+      "bytes": 80807,
+      "fetchedAt": "2026-11-27T11:21:54Z",
+      "id": "front-photo",
+      "title": "M5Stack official front-photo",
+      "archiveName": "reference-front-photo.jpg"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_df7df330-9f41-4b56-8822-c275b67ccbdf.webp?v=1679631236",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_df7df330-9f41-4b56-8822-c275b67ccbdf.webp?v=1679631236",
+      "kind": "product-photo",
+      "status": "fetched",
+      "mediaType": "image/jpeg",
+      "sha256": "15395a669d6d432c21b31949e30f90e3123bab9065f35283258dc1c716ffcf66",
+      "bytes": 69082,
+      "fetchedAt": "2026-11-27T11:21:54Z",
+      "id": "back-photo",
+      "title": "M5Stack official back-photo",
+      "archiveName": "reference-back-photo.jpg"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_de68d869-58fc-4c5c-a68b-0ceea2453ed8.webp?v=1679631236",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_de68d869-58fc-4c5c-a68b-0ceea2453ed8.webp?v=1679631236",
+      "kind": "product-photo",
+      "status": "fetched",
+      "mediaType": "image/jpeg",
+      "sha256": "72d561e3b007996b29e88686e3213cb9ec92a265287930ae0e0a0d3bb502dc90",
+      "bytes": 32355,
+      "fetchedAt": "2026-11-27T11:21:54Z",
+      "id": "side-photo",
+      "title": "M5Stack official side-photo",
+      "archiveName": "reference-side-photo.jpg"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_92e97279-24dc-4b37-ba81-b8217661d0c8.webp?v=1679631235",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_92e97279-24dc-4b37-ba81-b8217661d0c8.webp?v=1679631235",
+      "kind": "product-photo",
+      "status": "fetched",
+      "mediaType": "image/jpeg",
+      "sha256": "ce82cdfe1c39bddb1005c2bb62eaf63e681f24c763c93672c6411a37c669701a",
+      "bytes": 86714,
+      "fetchedAt": "2026-11-27T11:21:48Z",
+      "id": "oblique-photo",
+      "title": "M5Stack official oblique-photo",
+      "archiveName": "reference-oblique-photo.jpg"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_6f0aee48-fb9a-443c-aafc-ab793be3b9e1.webp?v=1679631236",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_6f0aee48-fb9a-443c-aafc-ab793be3b9e1.webp?v=1679631236",
+      "kind": "product-photo",
+      "status": "fetched",
+      "mediaType": "image/jpeg",
+      "sha256": "8aa053063103532fe983d5301f2f3e82239cfc720813617216520db54bd5bbf4",
+      "bytes": 113019,
+      "fetchedAt": "2026-11-27T11:21:52Z",
+      "id": "included-resources-photo",
+      "title": "M5Stack official included-resources-photo",
+      "archiveName": "reference-included-resources-photo.jpg"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_e23c6746-7397-45c4-b95d-9bf28be16fa1.webp?v=1679631238",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_e23c6746-7397-45c4-b95d-9bf28be16fa1.webp?v=1679631238",
+      "kind": "product-photo",
+      "status": "fetched",
+      "mediaType": "image/jpeg",
+      "sha256": "3dd6b7bf6da11648a653af8199e10f55ca8b62f9a5529a8591f85e3b2ad9fd7b",
+      "bytes": 40173,
+      "fetchedAt": "2026-11-27T11:21:55Z",
+      "id": "power-side-photo",
+      "title": "M5Stack official power-side-photo",
+      "archiveName": "reference-power-side-photo.jpg"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7392018a-0e44-4830-9fd2-f83045cbc63e.webp?v=1679631237",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7392018a-0e44-4830-9fd2-f83045cbc63e.webp?v=1679631237",
+      "kind": "product-photo",
+      "status": "fetched",
+      "mediaType": "image/jpeg",
+      "sha256": "832ce21a5309ea3320bd6a976c3a014d4b389c772c21b0991dc73e331ae02102",
+      "bytes": 35731,
+      "fetchedAt": "2026-11-27T11:21:54Z",
+      "id": "db9-front-photo",
+      "title": "M5Stack official db9-front-photo",
+      "archiveName": "reference-db9-front-photo.jpg"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/987/M130-M131-232moudle_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/987/M130-M131-232moudle_page_01.png",
+      "kind": "documentation-image",
+      "status": "fetched",
+      "mediaType": "image/jpg",
+      "sha256": "814ae91ae6aba0c5ae8cd41bf01859669e4ef4e7abb6f32858b3d1b439e50e88",
+      "bytes": 761234,
+      "fetchedAt": "2026-11-27T11:22:07Z",
+      "id": "dimension-image",
+      "title": "M5Stack official dimension-image",
+      "archiveName": "dimension-image.png"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/558/Sch_Module_13.2_RS232M_V1.0_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/558/Sch_Module_13.2_RS232M_V1.0_sch_01.png",
+      "kind": "documentation-image",
+      "status": "fetched",
+      "mediaType": "image/jpg",
+      "sha256": "d5aa90af83e8c095902a8d6cbf5b6da1c4ff72bc404ada293f064e8aca98e7c0",
+      "bytes": 806457,
+      "fetchedAt": "2026-11-27T11:22:07Z",
+      "id": "schematic-image",
+      "title": "M5Stack official schematic-image",
+      "archiveName": "schematic-image.png"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/M130%20RS232%20Module%2013.2/F0505S-2WR3.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/M130%20RS232%20Module%2013.2/F0505S-2WR3.pdf",
+      "kind": "technical-document",
+      "status": "fetched",
+      "mediaType": "application/pdf",
+      "sha256": "dbb7a0ecdbb726bd6c10a101895129fea7ca1375b50a570a777db9a468738487",
+      "bytes": 1505620,
+      "fetchedAt": "2026-11-27T11:22:06Z",
+      "id": "technical-datasheets0",
+      "title": "M5Stack official technical-datasheets0",
+      "archiveName": "datasheets0.pdf"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/M130%20RS232%20Module%2013.2/TD301D232H.PDF",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/M130%20RS232%20Module%2013.2/TD301D232H.PDF",
+      "kind": "technical-document",
+      "status": "fetched",
+      "mediaType": "application/pdf",
+      "sha256": "f182e7bbae97616ce420983a14918d2ec2e23e713ff5c8e65be85d46e1b897c4",
+      "bytes": 626982,
+      "fetchedAt": "2026-11-27T11:22:06Z",
+      "id": "technical-datasheets1",
+      "title": "M5Stack official technical-datasheets1",
+      "archiveName": "datasheets1.pdf"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/987/M130-M131-232moudle.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/987/M130-M131-232moudle.pdf",
+      "kind": "technical-document",
+      "status": "fetched",
+      "mediaType": "application/pdf",
+      "sha256": "1fd173617bedce17681fa586de36e67f7dc17d690b64da0a0b47bfc2a42f2f8e",
+      "bytes": 145315,
+      "fetchedAt": "2026-11-27T11:22:07Z",
+      "id": "technical-dimensionpdf0",
+      "title": "M5Stack official technical-dimensionpdf0",
+      "archiveName": "dimensionPdf0.pdf"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/558/Sch_Module_13.2_RS232M_V1.0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/558/Sch_Module_13.2_RS232M_V1.0.pdf",
+      "kind": "technical-document",
+      "status": "fetched",
+      "mediaType": "application/pdf",
+      "sha256": "048f9d9e2efb1a6465860b9a3ce45c35bb628a928241c3fa6324c4a2f75d72dc",
+      "bytes": 99959,
+      "fetchedAt": "2026-11-27T11:22:07Z",
+      "id": "technical-schematicpdf0",
+      "title": "M5Stack official technical-schematicpdf0",
+      "archiveName": "schematicPdf0.pdf"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M131",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_RS232M",
+      "kind": "product-documentation-extract",
+      "status": "fetched",
+      "mediaType": "application/json",
+      "sha256": "a3b5fd8a206902ee3a2066989a601ab36c654a2c1e488019b96a2562710c87e5",
+      "bytes": 3464,
+      "fetchedAt": "2026-11-27T11:20:26Z",
+      "id": "official-docs",
+      "title": "M5Stack official official-docs",
+      "archiveName": "official-docs-extract.json",
+      "notes": "{\"rawAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M131\", \"archiveName\": \"official-docs.html\", \"kind\": \"product-documentation\", \"attemptedAt\": \"2026-11-27T11:20:17Z\", \"status\": \"fetched\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_RS232M\", \"fetchedAt\": \"2026-11-27T11:20:26Z\", \"bytes\": 137322, \"sha256\": \"a78879af9a809f62bec786140cc6c6644b3e8858f7b860eebe07bceb1446799a\", \"mediaType\": \"text/html\"}, \"method\": \"Retain exactSKU tables/includes/technical links only; generic footer/contact/comments omitted.\"}"
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/98f478a296bf1cd28f1adf86e13a711c9ebe02fa?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/98f478a296bf1cd28f1adf86e13a711c9ebe02fa?recursive=1",
+      "kind": "repository-index-extract",
+      "status": "fetched",
+      "mediaType": "application/json",
+      "sha256": "51c7d2a6d6503bfa0403f44b00ed8b84bd2a86d568c9b27c165a70ae95cf53c3",
+      "bytes": 380,
+      "fetchedAt": "2026-11-27T11:22:38Z",
+      "id": "cad-search",
+      "title": "M5Stack official cad-search",
+      "archiveName": "cad-search.json",
+      "notes": "{\"rawAcquisition\": {\"id\": \"official-hardware-tree\", \"url\": \"https://api.github.com/repos/m5stack/M5_Hardware/git/trees/98f478a296bf1cd28f1adf86e13a711c9ebe02fa?recursive=1\", \"archiveName\": \"hardware-tree.json\", \"kind\": \"repository-index\", \"attemptedAt\": \"2026-11-27T11:22:31Z\", \"status\": \"fetched\", \"resolvedUrl\": \"https://api.github.com/repos/m5stack/M5_Hardware/git/trees/98f478a296bf1cd28f1adf86e13a711c9ebe02fa?recursive=1\", \"fetchedAt\": \"2026-11-27T11:22:38Z\", \"bytes\": 246017, \"sha256\": \"4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107\", \"mediaType\": \"application/json\"}, \"method\": \"Exact SKU directory and associatedKiCad/STEP identity search in completefixed officialtree. No absence claim for allhistoricalrepositories.\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f4eb3fd6-884c-46be-8b84-a5cc76b8105a.webp?v=1679631237",
+      "localUrl": "./assets/m5stack-module-rs232-m131/reference-front-photo.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_df7df330-9f41-4b56-8822-c275b67ccbdf.webp?v=1679631236",
+      "localUrl": "./assets/m5stack-module-rs232-m131/reference-back-photo.jpg"
+    },
+    {
+      "id": "side-photo",
+      "sourceId": "side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_de68d869-58fc-4c5c-a68b-0ceea2453ed8.webp?v=1679631236",
+      "localUrl": "./assets/m5stack-module-rs232-m131/reference-side-photo.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_92e97279-24dc-4b37-ba81-b8217661d0c8.webp?v=1679631235",
+      "localUrl": "./assets/m5stack-module-rs232-m131/reference-oblique-photo.jpg"
+    },
+    {
+      "id": "included-resources-photo",
+      "sourceId": "included-resources-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_6f0aee48-fb9a-443c-aafc-ab793be3b9e1.webp?v=1679631236",
+      "localUrl": "./assets/m5stack-module-rs232-m131/reference-included-resources-photo.jpg"
+    },
+    {
+      "id": "power-side-photo",
+      "sourceId": "power-side-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_e23c6746-7397-45c4-b95d-9bf28be16fa1.webp?v=1679631238",
+      "localUrl": "./assets/m5stack-module-rs232-m131/reference-power-side-photo.jpg"
+    },
+    {
+      "id": "db9-front-photo",
+      "sourceId": "db9-front-photo",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7392018a-0e44-4830-9fd2-f83045cbc63e.webp?v=1679631237",
+      "localUrl": "./assets/m5stack-module-rs232-m131/reference-db9-front-photo.jpg"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "documentation-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/987/M130-M131-232moudle_page_01.png",
+      "localUrl": "./assets/m5stack-module-rs232-m131/dimension-image.png"
+    },
+    {
+      "id": "schematic-image",
+      "sourceId": "schematic-image",
+      "role": "documentation-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/558/Sch_Module_13.2_RS232M_V1.0_sch_01.png",
+      "localUrl": "./assets/m5stack-module-rs232-m131/schematic-image.png"
+    },
+    {
+      "id": "technical-datasheets0",
+      "sourceId": "technical-datasheets0",
+      "role": "technical-document",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/M130%20RS232%20Module%2013.2/F0505S-2WR3.pdf",
+      "localUrl": "./assets/m5stack-module-rs232-m131/datasheets0.pdf"
+    },
+    {
+      "id": "technical-datasheets1",
+      "sourceId": "technical-datasheets1",
+      "role": "technical-document",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/M130%20RS232%20Module%2013.2/TD301D232H.PDF",
+      "localUrl": "./assets/m5stack-module-rs232-m131/datasheets1.pdf"
+    },
+    {
+      "id": "technical-dimensionpdf0",
+      "sourceId": "technical-dimensionpdf0",
+      "role": "technical-document",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/987/M130-M131-232moudle.pdf",
+      "localUrl": "./assets/m5stack-module-rs232-m131/dimensionPdf0.pdf"
+    },
+    {
+      "id": "technical-schematicpdf0",
+      "sourceId": "technical-schematicpdf0",
+      "role": "technical-document",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/558/Sch_Module_13.2_RS232M_V1.0.pdf",
+      "localUrl": "./assets/m5stack-module-rs232-m131/schematicPdf0.pdf"
+    },
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "product-documentation-extract",
+      "url": "https://docs.m5stack.com/en/products/sku/M131",
+      "localUrl": "./assets/m5stack-module-rs232-m131/official-docs-extract.json"
+    },
+    {
+      "id": "cad-search",
+      "sourceId": "cad-search",
+      "role": "repository-index-extract",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/98f478a296bf1cd28f1adf86e13a711c9ebe02fa?recursive=1",
+      "localUrl": "./assets/m5stack-module-rs232-m131/cad-search.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-pcb",
+      "label": "隐藏PCB与尺寸",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SupportedUNKNOWN on reverse; knownfrontphoto is not populatedlayout/heights/routing CAD."
+    },
+    {
+      "id": "pin1-fit",
+      "label": "逐口针序与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Logicalsource netmaps do not provephysicalmirror/pin1/connectorfit."
+    },
+    {
+      "id": "runtime",
+      "label": "模拟行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No newguest IO,RF,motor/display/audio/measurement output or hardwarevalidation."
+    },
+    {
+      "id": "gpu-photo-fit",
+      "label": "GPU与同视角精度",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "FreshCPU andactualThree only; no browserGPU/manufacturing1:1claim."
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：本型号尺寸/照片有界外观；隐藏PCB布局、器件高度、接触件及插合未知，所有锚点禁连，无客体行为或伪输入。",
+    "原厂固定完整树与KiCad目录无本SKU CAD/footprint；不借相近Unit/Kit/旧版几何冒充精确型号。",
+    "原色/金色/紫透仅改外壳，PCB/金属/插头/纸贴保持独立；CPU/实际Three不代表GPU、同视角1:1制造精度或实机验证。"
+  ]
+}

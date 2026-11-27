@@ -1,0 +1,738 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-rgb-u003",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-rgb-u003",
+  "title": "M5Stack Unit RGB · U003",
+  "summary": "包含三个 SK6812 RGB LED 的灯光模块，可用串行数据控制。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-11-27T12:31:41Z",
+  "hardwareRevision": "U003; electrical model follows official V1.0 schematic (2018-04-18); user hardware revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U003",
+    "directory": "U003_Unit_RGB",
+    "family": "Unit RGB"
+  },
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "LED Model",
+      "value": "SK6812 (3535)",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Operating Voltage",
+      "value": "DC 5V",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "LED Grayscale Adjustment",
+      "value": "256 Levels",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Product Size",
+      "value": "32.0 x 24.0 x 8.0mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Product Weight",
+      "value": "4.7g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 9.0mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Gross Weight",
+      "value": "10.0g",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "table-1",
+      "label": "Unit RGB",
+      "value": {
+        "rows": [
+          [
+            "HY2.0-4P",
+            "Black",
+            "Red",
+            "Yellow",
+            "White"
+          ],
+          [
+            "PORT.B",
+            "GND",
+            "5V",
+            "LED Signal",
+            "NC"
+          ]
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "pinmap"
+    },
+    {
+      "id": "dimensions-mm",
+      "label": "外形尺寸",
+      "group": "mechanical",
+      "value": {
+        "width": 24,
+        "height": 32,
+        "depth": 8
+      },
+      "unit": "mm",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "connector-pinmap",
+      "label": "Grove 线序",
+      "group": "interface",
+      "value": {
+        "black": "GND",
+        "red": "5V",
+        "yellow": "SK6812 data input",
+        "white": "NC"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "颜色对应逻辑端子；背面照片由左到右为白/黄/红/黑，转换到模型正视为黑/红/黄/白。RGB 的串级原理图与表格见冲突记录。"
+    },
+    {
+      "id": "mounting-holes",
+      "label": "安装孔",
+      "group": "mechanical",
+      "value": {
+        "count": 2,
+        "diameter": 5,
+        "centerSpacing": 16
+      },
+      "unit": "mm",
+      "basis": "official",
+      "sourceIds": [
+        "photo-14"
+      ]
+    },
+    {
+      "id": "connector-placement",
+      "label": "插口锚点",
+      "group": "mechanical",
+      "value": {
+        "mouthMm": [
+          0,
+          -16,
+          0.6
+        ],
+        "outwardNormal": [
+          0,
+          -1,
+          0
+        ],
+        "pinOrder": [
+          "gnd",
+          "vcc",
+          "signal1",
+          "signal2"
+        ],
+        "housingColor": "black"
+      },
+      "unit": "mm",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "photo-3",
+        "photo-4",
+        "manufacturer-cad"
+      ],
+      "method": "Rigid manufacturer STL assembly, mouth at 32 mm body end; inspect front/back mirror and black housing in official photos.",
+      "uncertainty": "Socket center z and hidden mating depth are estimates; no socket manufacturing CAD."
+    },
+    {
+      "id": "rgb-chain",
+      "label": "灯珠与串级接口",
+      "group": "electrical",
+      "value": {
+        "chip": "SK6812",
+        "package": "3535",
+        "count": 3,
+        "supplyV": 5,
+        "grayscaleLevels": 256
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-12"
+      ],
+      "notes": "官网表格白线为 NC，但原理图 DI 网连接两端白线；首端黄线串入三颗灯珠、末端黄线串出。输出插座朝向未独立核实，禁止显示已连接线缆。"
+    },
+    {
+      "id": "legacy-a-visual-review",
+      "label": "既有 U003 外观复审范围",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "legacy-a-front-photo",
+        "legacy-a-back-photo",
+        "legacy-a-oblique-photo",
+        "legacy-a-dimension-image",
+        "legacy-a-manufacturer-cad-current"
+      ],
+      "value": {
+        "nativeGeometry": "Existing4402nativefacets independentlymatchedrawSTL; no componentreordering/nativebuffer changes.",
+        "currentCadSourceEqualsPublished": true,
+        "presentationOnly": "Explicit sourcebased front/rear inspectiongroups andsupported UNKNOWN label; PCB/sockets stayfixed.",
+        "behaviorModelIdPreserved": "sk6812-u003",
+        "upstreamAnchorPreserved": true,
+        "outputAnchorEnabled": false,
+        "newGuestOrElectricalClaims": false,
+        "ordinaryGroveCable": "Excludedasordinaryconsumable peruserscope, no newSKU.",
+        "visibleHeadRefinement": {
+          "headVisibleDiameterMm": 3.1,
+          "diameterUncertaintyMm": 0.4,
+          "capDetailDepthMm": 0.05,
+          "capDepthUncertaintyMm": 0.03,
+          "crossArmHalfLengthMm": 0.8,
+          "crossWidthMm": 0.3,
+          "crossAngleDegrees": 25,
+          "angleUncertaintyDegrees": 20,
+          "existingHeadCylinderPresent": true,
+          "nativeBuffersAndExistingHeadIdPreserved": true,
+          "hiddenShaftThreadMm": null
+        }
+      },
+      "method": "Fresh exactSKUphotos/drawing and currentfixedofficialCAD comparedwith retainednativegeometry; actualThree/CPUvalidation receipts separate.",
+      "uncertainty": "PCBoutline/layout hidden, socketmolding depth approximate, left-to-right3LED visualgrouping not independentlyphysicalchaincalibrated; no GPU/sameview1:1/hardwareclaim."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "kind": "product-page",
+      "title": "Official Unit Rgb",
+      "url": "https://docs.m5stack.com/en/unit/Unit_RGB",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RGB",
+      "fetchedAt": "2026-10-26T23:50:52Z",
+      "bytes": 132171,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "76e454b33548ba6cdcd2c8edd86714bb8bb6a9dc240bf209bd6ac03505fbda2c"
+    },
+    {
+      "id": "photo-0",
+      "kind": "product-photo",
+      "title": "Unit RGB image 0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_01.webp",
+      "archiveName": "photo-0.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_01.webp",
+      "fetchedAt": "2026-10-26T23:50:53Z",
+      "bytes": 88126,
+      "mediaType": "image/webp",
+      "sha256": "ec1d8c4127965ae9909459bc6661892c74e7d9233e6e273822102816498602c3"
+    },
+    {
+      "id": "photo-1",
+      "kind": "product-photo",
+      "title": "Unit RGB image 1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_02.webp",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_02.webp",
+      "fetchedAt": "2026-10-26T23:50:53Z",
+      "bytes": 35986,
+      "mediaType": "image/webp",
+      "sha256": "b08f866a6add31e7365f8a14fde214ce1fa3efb14bb53986d78274da26447115"
+    },
+    {
+      "id": "photo-3",
+      "kind": "product-photo",
+      "title": "Unit RGB image 3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_05.webp",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_05.webp",
+      "fetchedAt": "2026-10-26T23:50:53Z",
+      "bytes": 28116,
+      "mediaType": "image/webp",
+      "sha256": "7823ff01f3a5f9d40b169a31f2baf0aaaf11807c9d36e0890853aa0ddf74f45a"
+    },
+    {
+      "id": "photo-4",
+      "kind": "product-photo",
+      "title": "Unit RGB image 4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_06.webp",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_06.webp",
+      "fetchedAt": "2026-10-26T23:50:53Z",
+      "bytes": 49560,
+      "mediaType": "image/webp",
+      "sha256": "1cb920a4cf4fbb8e8c6b9ed78a07d6451894be8c4a9a5c3151f5f598405cc18a"
+    },
+    {
+      "id": "photo-12",
+      "kind": "schematic",
+      "title": "Schematics image 12",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png",
+      "archiveName": "photo-12.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png",
+      "fetchedAt": "2026-10-26T23:50:54Z",
+      "bytes": 366737,
+      "mediaType": "image/jpg",
+      "sha256": "e295890e167567c6eafc62f1e2fec8199d7c5a70f958ee20a3d318a713cdca81"
+    },
+    {
+      "id": "photo-13",
+      "kind": "schematic",
+      "title": "Schematics image 13",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png",
+      "archiveName": "photo-13.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png",
+      "fetchedAt": "2026-10-26T23:50:54Z",
+      "bytes": 366737,
+      "mediaType": "image/jpg",
+      "sha256": "e295890e167567c6eafc62f1e2fec8199d7c5a70f958ee20a3d318a713cdca81"
+    },
+    {
+      "id": "photo-14",
+      "kind": "dimension-drawing",
+      "title": "Model Size image 14",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003_Model_Size_sch_01.png",
+      "archiveName": "photo-14.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003_Model_Size_sch_01.png",
+      "fetchedAt": "2026-10-26T23:50:54Z",
+      "bytes": 326552,
+      "mediaType": "image/jpg",
+      "sha256": "9da7e3710688ba87336fc01942c86f91ce24ae56c58f1b11865acb28e7a6e7ae"
+    },
+    {
+      "id": "manufacturer-cad",
+      "kind": "manufacturer-cad",
+      "title": "Official U003 STL",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U003_Unit_RGB/Structures/Unit_RGB.stl",
+      "archiveName": "source.stl",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U003_Unit_RGB/Structures/Unit_RGB.stl",
+      "fetchedAt": "2026-10-26T23:50:54Z",
+      "bytes": 440284,
+      "mediaType": "application/octet-stream",
+      "sha256": "a0babc26f6d915fc15ff9c7683873d8c9c3d911c65fd367897c566e6a3203bcd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-26T16:50:07Z",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "id": "cad-license",
+      "title": "M5_Hardware MIT license",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "license.txt"
+    },
+    {
+      "id": "rgb-docs",
+      "url": "https://docs.m5stack.com/en/unit/Unit_RGB",
+      "kind": "product-page",
+      "title": "U003 官方产品资料",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RGB",
+      "mediaType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-10-27T08:35:35Z",
+      "bytes": 132171,
+      "sha256": "76e454b33548ba6cdcd2c8edd86714bb8bb6a9dc240bf209bd6ac03505fbda2c",
+      "status": "fetched",
+      "archiveName": "rgb-docs"
+    },
+    {
+      "id": "rgb-schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE.pdf",
+      "kind": "schematic",
+      "title": "U003 V1.0 原理图",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE.pdf",
+      "mediaType": "application/pdf",
+      "fetchedAt": "2026-10-27T08:35:36Z",
+      "bytes": 104834,
+      "sha256": "bd8b046e1b0539f9b3e228ee68b94c7e7a6c2eab86e5560d960f60dc2b4ac68a",
+      "status": "fetched",
+      "archiveName": "rgb-schematic"
+    },
+    {
+      "id": "rgb-schematic-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png",
+      "kind": "schematic",
+      "title": "U003 V1.0 原理图图像",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png",
+      "mediaType": "image/jpg",
+      "fetchedAt": "2026-10-27T08:35:36Z",
+      "bytes": 366737,
+      "sha256": "e295890e167567c6eafc62f1e2fec8199d7c5a70f958ee20a3d318a713cdca81",
+      "status": "fetched",
+      "archiveName": "rgb-schematic-image"
+    },
+    {
+      "id": "rgb-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5CoreS3/49580074f79832a9929b6b58c28aa7db1b01f7d3/examples/Unit/Unit_RGB_U003/Unit_RGB_U003.ino",
+      "kind": "driver-source",
+      "title": "M5CoreS3 U003 官方示例",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5CoreS3/49580074f79832a9929b6b58c28aa7db1b01f7d3/examples/Unit/Unit_RGB_U003/Unit_RGB_U003.ino",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-27T08:35:37Z",
+      "bytes": 1848,
+      "sha256": "1c8b1e77937376414329d3fe86b9350494c0579711b3b3d7eb81712940816be6",
+      "status": "fetched",
+      "archiveName": "rgb-example"
+    },
+    {
+      "id": "stopwatch-schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1242/C152-SCH_Stopwatch_PRJ_Main_VA_20251201_2026_04_24_17_46_22.pdf",
+      "kind": "schematic",
+      "title": "StopWatch Port A 接线",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1242/C152-SCH_Stopwatch_PRJ_Main_VA_20251201_2026_04_24_17_46_22.pdf",
+      "mediaType": "application/pdf",
+      "fetchedAt": "2026-10-27T08:35:37Z",
+      "bytes": 1480402,
+      "sha256": "8d4755c341f966a6191f9f16a7a45c558a99749a5e39a30d0513f86a5e10ef80",
+      "status": "fetched",
+      "archiveName": "stopwatch-schematic"
+    },
+    {
+      "id": "pmic-datasheet",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1207/M5PM1_Datasheet_EN.pdf",
+      "kind": "datasheet",
+      "title": "M5PM1 数据手册",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1207/M5PM1_Datasheet_EN.pdf",
+      "mediaType": "application/pdf",
+      "fetchedAt": "2026-10-27T08:35:37Z",
+      "bytes": 814731,
+      "sha256": "c6daffd0ab89d8de50c0a19f35f94321bc6c9511ad017dd242a3e765d88a96b6",
+      "status": "fetched",
+      "archiveName": "pmic-datasheet"
+    },
+    {
+      "id": "sk6812-datasheet",
+      "url": "https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf",
+      "resolvedUrl": "https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf",
+      "mediaType": "application/pdf",
+      "fetchedAt": "2026-10-27T08:49:36Z",
+      "bytes": 451375,
+      "sha256": "6ef959baa1ec3ab761bf8a64a5b4ab385419b1b3d3209053a88acc8ef21bd04a",
+      "status": "fetched",
+      "kind": "datasheet",
+      "title": "LED COLOR SK6812 protocol family datasheet (not a confirmed U003 3535 batch BOM)",
+      "archiveName": "sk6812-datasheet"
+    },
+    {
+      "id": "idf-led-timings",
+      "url": "https://raw.githubusercontent.com/espressif/idf-extra-components/master/led_strip/include/led_strip_types.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/espressif/idf-extra-components/master/led_strip/include/led_strip_types.h",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-27T08:49:37Z",
+      "bytes": 5241,
+      "sha256": "18fa8b9d558782df0c8a980ddd38b02d5fd1705801d86e1be1902e385d15e26a",
+      "status": "fetched",
+      "kind": "driver-source",
+      "title": "Espressif led_strip timing configuration types",
+      "archiveName": "idf-led-timings"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_06.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_06.webp",
+      "kind": "documentation-image",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:05:07Z",
+      "sha256": "1cb920a4cf4fbb8e8c6b9ed78a07d6451894be8c4a9a5c3151f5f598405cc18a",
+      "bytes": 49560,
+      "mediaType": "image/webp",
+      "id": "legacy-a-front-photo",
+      "title": "Fresh exactU003 front-photo",
+      "archiveName": "reference-photo-4.webp",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_02.webp",
+      "kind": "documentation-image",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:04:59Z",
+      "sha256": "b08f866a6add31e7365f8a14fde214ce1fa3efb14bb53986d78274da26447115",
+      "bytes": 35986,
+      "mediaType": "image/webp",
+      "id": "legacy-a-back-photo",
+      "title": "Fresh exactU003 back-photo",
+      "archiveName": "reference-photo-1.webp",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_05.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_05.webp",
+      "kind": "documentation-image",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:05:06Z",
+      "sha256": "7823ff01f3a5f9d40b169a31f2baf0aaaf11807c9d36e0890853aa0ddf74f45a",
+      "bytes": 28116,
+      "mediaType": "image/webp",
+      "id": "legacy-a-oblique-photo",
+      "title": "Fresh exactU003 oblique-photo",
+      "archiveName": "reference-photo-3.webp",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_01.webp",
+      "kind": "documentation-image",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:04:59Z",
+      "sha256": "ec1d8c4127965ae9909459bc6661892c74e7d9233e6e273822102816498602c3",
+      "bytes": 88126,
+      "mediaType": "image/webp",
+      "id": "legacy-a-included-resources-photo",
+      "title": "Fresh exactU003 included-resources-photo",
+      "archiveName": "reference-photo-0.webp",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png",
+      "kind": "documentation-image",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:05:09Z",
+      "sha256": "e295890e167567c6eafc62f1e2fec8199d7c5a70f958ee20a3d318a713cdca81",
+      "bytes": 366737,
+      "mediaType": "image/jpg",
+      "id": "legacy-a-schematic-image",
+      "title": "Fresh exactU003 schematic-image",
+      "archiveName": "reference-photo-13.png",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003_Model_Size_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003_Model_Size_sch_01.png",
+      "kind": "documentation-image",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:05:09Z",
+      "sha256": "9da7e3710688ba87336fc01942c86f91ce24ae56c58f1b11865acb28e7a6e7ae",
+      "bytes": 326552,
+      "mediaType": "image/jpg",
+      "id": "legacy-a-dimension-image",
+      "title": "Fresh exactU003 dimension-image",
+      "archiveName": "reference-photo-14.png",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U003_Unit_RGB/Structures/Unit_RGB.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U003_Unit_RGB/Structures/Unit_RGB.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:04:59Z",
+      "sha256": "a0babc26f6d915fc15ff9c7683873d8c9c3d911c65fd367897c566e6a3203bcd",
+      "bytes": 440284,
+      "mediaType": "application/octet-stream",
+      "id": "legacy-a-manufacturer-cad",
+      "title": "Fresh exactU003 manufacturer-cad",
+      "archiveName": "source.stl",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U003_Unit_RGB/Structures/Unit_RGB.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U003_Unit_RGB/Structures/Unit_RGB.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:06:48Z",
+      "sha256": "a0babc26f6d915fc15ff9c7683873d8c9c3d911c65fd367897c566e6a3203bcd",
+      "bytes": 440284,
+      "mediaType": "application/octet-stream",
+      "id": "legacy-a-manufacturer-cad-current",
+      "title": "Fresh exactU003 manufacturer-cad-current",
+      "archiveName": "source.stl",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:04:59Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "legacy-a-cad-license",
+      "title": "Fresh exactU003 cad-license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:06:48Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "mediaType": "text/plain",
+      "id": "legacy-a-cad-license-current",
+      "title": "Fresh exactU003 cad-license-current",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "notes": "Freshly acquired bytes equal retainedartifact; old source receipts preserved, not replaced."
+    },
+    {
+      "id": "legacy-a-official-docs",
+      "title": "Fresh U003 exactSKU technicalextract",
+      "kind": "product-documentation-extract",
+      "url": "https://docs.m5stack.com/en/unit/Unit_RGB",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_RGB",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T12:04:53Z",
+      "archiveName": "legacy-a-official-docs.json",
+      "sha256": "cbccedb395a554ce8d139af733d56d94639967cc15acef4ac88afc6c320510f4",
+      "bytes": 2013,
+      "mediaType": "application/json",
+      "notes": "{\"rawAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/unit/Unit_RGB\", \"archiveName\": \"official-docs.html\", \"kind\": \"product-documentation\", \"attemptedAt\": \"2026-11-27T12:04:43Z\", \"status\": \"fetched\", \"resolvedUrl\": \"https://docs.m5stack.com/en/unit/Unit_RGB\", \"fetchedAt\": \"2026-11-27T12:04:53Z\", \"bytes\": 136254, \"sha256\": \"a8e547a4a34ca37aef48176e3056c58f9ccc190fa4b37ff3c215f93c61164cbe\", \"mediaType\": \"text/html\"}, \"redaction\": \"Sharedfooter/contact omitted; exactSKU tables/includes/technicallinks retained.\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_01.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_02.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_05.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/rgb/rgb_06.webp"
+    },
+    {
+      "id": "photo-12",
+      "sourceId": "photo-12",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png"
+    },
+    {
+      "id": "photo-13",
+      "sourceId": "photo-13",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003-UNIT_RGB-SCHE_page_01.png"
+    },
+    {
+      "id": "photo-14",
+      "sourceId": "photo-14",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/760/U003_Model_Size_sch_01.png"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U003_Unit_RGB/Structures/Unit_RGB.stl",
+      "localUrl": "./assets/m5stack-unit-rgb-u003/source.stl"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "user-hardware-revision",
+      "label": "User hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Catalog identity does not infer the revision owned by the user."
+    },
+    {
+      "id": "pcb-layout",
+      "label": "PCB physical layout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "notes": "No complete populated PCB layout or Gerber verified in the audited files. A manufacturer mechanical board outline, when present, does not establish every component or copper trace. Unknown internals remain a neutral UNKNOWN placeholder."
+    },
+    {
+      "id": "chain-hole-order",
+      "label": "灯珠链序与外观灯孔位置",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "rgb-schematic",
+        "manufacturer-cad"
+      ],
+      "notes": "原理图确认 J2.2→LED3→LED2→LED1→J1.2；没有已装配PCB坐标，3D由左至右显示链序0/1/2仅为临时展示约定。"
+    }
+  ],
+  "collectionNotes": [
+    "当前 U006 路径支持最多八层的软件上限，主机和器件仍限已实现的精确型号；共享信号或 I²C 地址争用会拒绝。两层三只 Hub 的 StopWatch GPIO、继电器及回放已用实际客体验证；其他深度和协议不继承该验证。线路阻抗、总功耗与实物均未验证。",
+    "Specification and pin-map rows preserve factual parameters from the exact documented product, not sibling SKUs.",
+    "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
+    "Model import does not establish CPU/board/peripheral firmware support.",
+    "The official M5_Hardware product directory publishes shell STL only; searched files are recorded in the source audit. No PCB layout or Gerber was found there.",
+    "A separate component datasheet was not linked by the audited product page; schematic and dimension-image links are retained.",
+    "Partial runtime supports only U003 input on StopWatch Port A. No software GPIO waveform, daisy-chain or optical/electrical hardware calibration.",
+    "外观模型 JSON 与重建计划保留原始入库快照；当前运行路径及验证边界以目录和 docs/platform/unit-hub-runtime.md 为准。几何、纹理和插口方位未因路径扩展改变。"
+  ]
+}

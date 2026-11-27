@@ -1,0 +1,991 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-base-m5go-bottom2-v13-a014-c-v13",
+  "kind": "accessory",
+  "catalogId": "m5stack-base-m5go-bottom2-v13-a014-c-v13",
+  "title": "M5Stack Base M5GO Bottom2 v1.3 · A014-C-V13",
+  "summary": "仅适配Core2系列的M5GO Bottom2 v1.3底座，BMI270、PDM麦克风、十颗SK6812和500mAh电池。原位电池、六外盲孔及四中央盲孔依据本版本资料；隐藏深度为有界估计，没有充电、传感或灯光行为。",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-11-27T13:32:35Z",
+  "hardwareRevision": "v1.3 (A014-C-V13)",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A014-C-V13",
+    "family": "base",
+    "sourceProposal": "057"
+  },
+  "facts": [
+    {
+      "id": "exact-sku",
+      "label": "ExactSKU and named parts",
+      "value": {
+        "manufacturer": "M5Stack",
+        "sku": "A014-C-V13",
+        "components": [
+          "BMI270",
+          "LMD4020T261-OAC23",
+          "TP4057",
+          "10xSK6812"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "source-envelope",
+      "label": "Official stated envelope",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "depth": 15
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "mm",
+      "notes": "Sourceproduct/body scope; not detached-resource inspection layout or inferred complete maleheader dimension."
+    },
+    {
+      "id": "target-interface",
+      "label": "interface",
+      "value": "Core2-only v1.3 M-BUS base,2HY2.0-4P ports and fourcontactpogo. PortB GND/5V/G26/G36;PortC GND/5V/G14/G13. G36 inputonly.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-topology",
+      "label": "topology",
+      "value": "Two Groveports expose different host GPIOs; they are not an I2C hub. BMI270/pogo share hostG21/G22 with4.7k3V3pullups;default0x68(SDOground). Different Core/Bottom2/CoreS3 pinmaps cannot be substituted.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-electrical",
+      "label": "electrical",
+      "value": "PDM microphone dataG34/clockG0;10SK6812 chainG25 throughSS8550 network. PhysicalLEDpositions and guest behavior uncalibrated. PogoVIN→TP4057 PROG2k;BATdirecthostBAT, no boost/sourcearbitration claim.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-numbering",
+      "label": "numbering",
+      "value": "Connector source numbering is not a verified mating view. HY2.0-4P port5V/GPIO does not match Qwiic1mm3V3 I2C; crossbrand cableadapter alone does not establish electrical compatibility.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-conflict",
+      "label": "conflict",
+      "value": "Linked UMW TP4057 datasheet declares nominal4.24V and500mA with2kPROG. Actual populated maker/accuracy/hostPMIC powerinteraction unknown. Source blackroundcovers are not openmagnetpockets; hidden magnet/material geometry unknown.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf",
+        "charger-datasheet"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "source-includes",
+      "label": "Official Includes",
+      "value": [
+        "1basev1.3",
+        "2M3x16",
+        "2M3x18",
+        "1hexkey2.5mm"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "mbus-source-position",
+      "label": "Own-source Mbus visual datum",
+      "value": {
+        "centerXMm": 19.05,
+        "nominalPitchMm": 2.54,
+        "measuredSourceCenterXMm": 19.060002081411916,
+        "sourceToleranceMm": 0.2
+      },
+      "unit": "mm",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions-pdf",
+        "mbus-guide"
+      ],
+      "method": "Independent exactSKU vector/PNG54mm drawing projection or M148 own44mm mounting-hole/solder-foot datum; elevated tips excluded from PCB base calibration. Official guide establishes2x15P@2.54, without universal hostsignal/mating acceptance.",
+      "uncertainty": "Drawing simplification/photo/lens/height parallax bounded separately; source interval and actualThree checks retained. Former shared20.9 location rejected; localpin1/key/insertion remain unknown."
+    },
+    {
+      "id": "bounded-model-geometry",
+      "label": "Source-bounded reconstruction",
+      "value": {
+        "previewDimensions": {
+          "width": 54,
+          "height": 54,
+          "depth": 15,
+          "unit": "mm",
+          "sourceId": "dimensions"
+        },
+        "measurement": {
+          "independentDrawingProjection": {
+            "sourceSha256": "8709911b9e5f346162bb39147eda7cc920250d2f51c0a8b18473949b897432aa",
+            "roiPdfPt": [
+              201,
+              69,
+              356,
+              113
+            ],
+            "sourceControlPointBoundsPt": [
+              [
+                202.00778198242188,
+                70.128662109375
+              ],
+              [
+                355.0786437988281,
+                112.64834594726562
+              ]
+            ],
+            "measuredProjectionHeightMm": 15.0,
+            "historicalCalloutMm": 15,
+            "differenceMm": 0.0,
+            "scope": "M1487.6omitsactualmaleheader; otherssourcefullverticalspan",
+            "notManufacturingFit": true
+          },
+          "holes": [],
+          "independentMbusPosition": {
+            "sku": "A014-C-V13",
+            "id": "m5stack-base-m5go-bottom2-v13-a014-c-v13",
+            "sourceId": "dimensions-pdf",
+            "sourceSha256": "8709911b9e5f346162bb39147eda7cc920250d2f51c0a8b18473949b897432aa",
+            "method": "Own complete visible repeated Mbus pin-block projection envelope in vector product drawing; independent54mm case span, not model-derived image.",
+            "caseSpanPdfPt": [
+              202.00778198242188,
+              355.0786437988281
+            ],
+            "caseSizeMm": 54,
+            "headerRoiPdfPt": [
+              324,
+              244,
+              341,
+              357
+            ],
+            "selectedSourceSegments": [
+              [
+                325.4849548339844,
+                246.86859130859375,
+                327.4692077636719,
+                248.56936645507812
+              ],
+              [
+                325.4849548339844,
+                353.16778564453125,
+                327.4692077636719,
+                354.86859130859375
+              ],
+              [
+                325.4849548339844,
+                254.068603515625,
+                327.4692077636719,
+                255.76937866210938
+              ],
+              [
+                325.4849548339844,
+                261.2685852050781,
+                327.4692077636719,
+                262.9693908691406
+              ],
+              [
+                325.4849548339844,
+                345.9678039550781,
+                327.4692077636719,
+                347.6685791015625
+              ],
+              [
+                337.6739196777344,
+                252.3677978515625,
+                339.6581726074219,
+                254.068603515625
+              ],
+              [
+                325.4849548339844,
+                268.4685974121094,
+                327.4692077636719,
+                270.16937255859375
+              ],
+              [
+                337.6739196777344,
+                259.56781005859375,
+                339.6581726074219,
+                261.2685852050781
+              ],
+              [
+                325.4849548339844,
+                338.7677917480469,
+                327.4692077636719,
+                340.4685974121094
+              ],
+              [
+                337.6739196777344,
+                347.6685791015625,
+                339.6581726074219,
+                349.369384765625
+              ],
+              [
+                325.4849548339844,
+                275.6685791015625,
+                327.4692077636719,
+                277.369384765625
+              ],
+              [
+                337.6739196777344,
+                266.7677917480469,
+                339.6581726074219,
+                268.4685974121094
+              ],
+              [
+                325.4849548339844,
+                331.56781005859375,
+                327.4692077636719,
+                333.2685852050781
+              ],
+              [
+                337.6739196777344,
+                340.4685974121094,
+                339.6581726074219,
+                342.16937255859375
+              ],
+              [
+                325.4849548339844,
+                324.3677978515625,
+                327.4692077636719,
+                326.068603515625
+              ],
+              [
+                337.6739196777344,
+                333.2685852050781,
+                339.6581726074219,
+                334.9693908691406
+              ],
+              [
+                325.4849548339844,
+                282.86859130859375,
+                327.4692077636719,
+                284.5693664550781
+              ],
+              [
+                337.6739196777344,
+                273.9678039550781,
+                339.6581726074219,
+                275.6685791015625
+              ],
+              [
+                325.4849548339844,
+                317.1678161621094,
+                327.4692077636719,
+                318.86859130859375
+              ],
+              [
+                337.6739196777344,
+                326.068603515625,
+                339.6581726074219,
+                327.7693786621094
+              ],
+              [
+                325.4849548339844,
+                290.068603515625,
+                327.4692077636719,
+                291.7693786621094
+              ],
+              [
+                337.6739196777344,
+                281.1678161621094,
+                339.6581726074219,
+                282.86859130859375
+              ],
+              [
+                325.4849548339844,
+                297.2685852050781,
+                327.4692077636719,
+                298.9693908691406
+              ],
+              [
+                337.6739196777344,
+                288.3677978515625,
+                339.6581726074219,
+                290.068603515625
+              ],
+              [
+                325.4849548339844,
+                309.9678039550781,
+                327.4692077636719,
+                311.6685791015625
+              ],
+              [
+                337.6739196777344,
+                318.86859130859375,
+                339.6581726074219,
+                320.5693664550781
+              ],
+              [
+                325.4849548339844,
+                304.4685974121094,
+                327.4692077636719,
+                306.16937255859375
+              ],
+              [
+                337.6739196777344,
+                295.56781005859375,
+                339.6581726074219,
+                297.2685852050781
+              ],
+              [
+                325.4849548339844,
+                302.7677917480469,
+                327.4692077636719,
+                304.4685974121094
+              ],
+              [
+                337.6739196777344,
+                311.6685791015625,
+                339.6581726074219,
+                313.369384765625
+              ],
+              [
+                325.4849548339844,
+                295.56781005859375,
+                327.4692077636719,
+                297.2685852050781
+              ],
+              [
+                337.6739196777344,
+                304.4685974121094,
+                339.6581726074219,
+                306.16937255859375
+              ],
+              [
+                325.4849548339844,
+                311.6685791015625,
+                327.4692077636719,
+                313.369384765625
+              ],
+              [
+                337.6739196777344,
+                302.7677917480469,
+                339.6581726074219,
+                304.4685974121094
+              ],
+              [
+                325.4849548339844,
+                288.3677978515625,
+                327.4692077636719,
+                290.068603515625
+              ],
+              [
+                337.6739196777344,
+                297.2685852050781,
+                339.6581726074219,
+                298.9693908691406
+              ],
+              [
+                325.4849548339844,
+                318.86859130859375,
+                327.4692077636719,
+                320.5693664550781
+              ],
+              [
+                337.6739196777344,
+                309.9678039550781,
+                339.6581726074219,
+                311.6685791015625
+              ],
+              [
+                325.4849548339844,
+                326.068603515625,
+                327.4692077636719,
+                327.7693786621094
+              ],
+              [
+                337.6739196777344,
+                317.1678161621094,
+                339.6581726074219,
+                318.86859130859375
+              ],
+              [
+                325.4849548339844,
+                281.1678161621094,
+                327.4692077636719,
+                282.86859130859375
+              ],
+              [
+                337.6739196777344,
+                290.068603515625,
+                339.6581726074219,
+                291.7693786621094
+              ],
+              [
+                325.4849548339844,
+                333.2685852050781,
+                327.4692077636719,
+                334.9693908691406
+              ],
+              [
+                337.6739196777344,
+                324.3677978515625,
+                339.6581726074219,
+                326.068603515625
+              ],
+              [
+                325.4849548339844,
+                273.9678039550781,
+                327.4692077636719,
+                275.6685791015625
+              ],
+              [
+                337.6739196777344,
+                282.86859130859375,
+                339.6581726074219,
+                284.5693664550781
+              ],
+              [
+                325.4849548339844,
+                266.7677917480469,
+                327.4692077636719,
+                268.4685974121094
+              ],
+              [
+                337.6739196777344,
+                275.6685791015625,
+                339.6581726074219,
+                277.369384765625
+              ],
+              [
+                325.4849548339844,
+                340.4685974121094,
+                327.4692077636719,
+                342.16937255859375
+              ],
+              [
+                337.6739196777344,
+                331.56781005859375,
+                339.6581726074219,
+                333.2685852050781
+              ],
+              [
+                325.4849548339844,
+                259.56781005859375,
+                327.4692077636719,
+                261.2685852050781
+              ],
+              [
+                337.6739196777344,
+                268.4685974121094,
+                339.6581726074219,
+                270.16937255859375
+              ],
+              [
+                325.4849548339844,
+                347.6685791015625,
+                327.4692077636719,
+                349.369384765625
+              ],
+              [
+                337.6739196777344,
+                338.7677917480469,
+                339.6581726074219,
+                340.4685974121094
+              ],
+              [
+                337.6739196777344,
+                345.9678039550781,
+                339.6581726074219,
+                347.6685791015625
+              ],
+              [
+                325.4849548339844,
+                252.3677978515625,
+                327.4692077636719,
+                254.068603515625
+              ],
+              [
+                337.6739196777344,
+                261.2685852050781,
+                339.6581726074219,
+                262.9693908691406
+              ],
+              [
+                337.6739196777344,
+                353.16778564453125,
+                339.6581726074219,
+                354.86859130859375
+              ],
+              [
+                337.6739196777344,
+                254.068603515625,
+                339.6581726074219,
+                255.76937866210938
+              ],
+              [
+                337.6739196777344,
+                246.86859130859375,
+                339.6581726074219,
+                248.56936645507812
+              ]
+            ],
+            "headerEnvelopeXPdfPt": [
+              325.4849548339844,
+              339.6581726074219
+            ],
+            "measuredCenterXMm": 19.060002081411916,
+            "acceptedCenterXMm": 19.05,
+            "toleranceMm": 0.2,
+            "scope": "Drawing projection/model geometry is not manufacturing metrology; keep official2.54 pitch separately from fine simplified drawn bevels."
+          }
+        },
+        "nativeCadObtained": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "docs",
+        "dimensions"
+      ],
+      "method": "Own exactSKU gallery/dimension derivation and fresh source measurements; every-input/code identity in modelplan. Runtime Box3/CPU acceptance recorded separately.",
+      "uncertainty": "PCBoutline/layers/hiddengeometry unknown; photo/depth/profile estimates and camera/color uncalibrated, no1:1fit."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "A014-C-V13 official exact-SKU documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/A014-C-V13",
+      "resolvedUrl": "https://docs.m5stack.com/en/base/Base_M5GO_Bottom2_v1.3",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:42Z",
+      "mediaType": "text/html",
+      "bytes": 139464,
+      "sha256": "5e2fd0d187d3cbb850edb1e43ac8293827706fc631d2f9dba7c6234777bc165e",
+      "archiveName": "docs.html",
+      "kind": "product-doc"
+    },
+    {
+      "id": "shop",
+      "title": "A014-C-V13 exact product listing",
+      "url": "https://shop.m5stack.com/products/m5go-battery-bottom2-for-core2-only-v1-3.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/m5go-battery-bottom2-for-core2-only-v1-3.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:46Z",
+      "mediaType": "text/javascript",
+      "bytes": 18615,
+      "sha256": "3a2ca15d9a46c35bc074f645d7cb6d218e178ca2331c491cb59f0fa986424a38",
+      "archiveName": "shop.json",
+      "kind": "shop-product"
+    },
+    {
+      "id": "photo-0",
+      "title": "A014-C-V13 current official gallery 0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_01.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:52Z",
+      "mediaType": "image/webp",
+      "bytes": 218392,
+      "sha256": "42386086514467a279010b10bdc841225bdb28f67efb1b155bd52a54d959c4aa",
+      "archiveName": "photo-0.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "A014-C-V13 current official gallery 1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_02.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:57Z",
+      "mediaType": "image/webp",
+      "bytes": 111246,
+      "sha256": "2b19961956fb79aaf0cfce0a9baf6c50ccec701e0d1bc44d5111845752bbc917",
+      "archiveName": "photo-1.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "A014-C-V13 current official gallery 2",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_03.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:01Z",
+      "mediaType": "image/webp",
+      "bytes": 102602,
+      "sha256": "badb164d31fe4c38f912e873a879485415dc06ba2dee2946be235af29676d802",
+      "archiveName": "photo-2.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "A014-C-V13 current official gallery 3",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_04.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_04.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:06Z",
+      "mediaType": "image/webp",
+      "bytes": 83436,
+      "sha256": "6717939399116565c061b22f76093db7a35cfb26af6b9d3b4d5f44fc3448bac7",
+      "archiveName": "photo-3.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "A014-C-V13 current official gallery 4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_05.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_05.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:11Z",
+      "mediaType": "image/webp",
+      "bytes": 98622,
+      "sha256": "dd2b64832721fa1a91cd619cac2593ff030440633ab758e459e86c22edce3567",
+      "archiveName": "photo-4.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "A014-C-V13 current official gallery 5",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_06.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_06.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:17Z",
+      "mediaType": "image/webp",
+      "bytes": 41012,
+      "sha256": "9353110ce5261a430a8daa5dcafe48cd9955a30303a09b8dadd886a5946e1365",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "title": "A014-C-V13 current official gallery 6",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_07.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_07.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:21Z",
+      "mediaType": "image/webp",
+      "bytes": 44608,
+      "sha256": "0ee17f1404e4f0c7fb22bdf529f13de450293ce2aa0837103926e8f44b91d707",
+      "archiveName": "photo-6.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "title": "A014-C-V13 current official gallery 7",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_08.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_08.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:27Z",
+      "mediaType": "image/webp",
+      "bytes": 37062,
+      "sha256": "aa9c489657fed9a34f836b65752baa8430523275677001f43cd19963bb1973d8",
+      "archiveName": "photo-7.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "title": "A014-C-V13 current official gallery 8",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_09.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_09.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:31Z",
+      "mediaType": "image/webp",
+      "bytes": 55078,
+      "sha256": "6311363b2ebc3b276ae865149caea86ed6eaf26f3e07ef40d81c058124bb7659",
+      "archiveName": "photo-8.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-9",
+      "title": "A014-C-V13 current official gallery 9",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_weight.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_weight.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:36Z",
+      "mediaType": "image/jpg",
+      "bytes": 128565,
+      "sha256": "05242b8219c84b64e717b148e9df16532a7b671292ec404372035b0a70d08190",
+      "archiveName": "photo-9.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "schematic",
+      "title": "A014-C-V13 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/SCH_M5GO_Bottom2_SCH_Main_V1.31_2026_03_16_10_32_04_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/SCH_M5GO_Bottom2_SCH_Main_V1.31_2026_03_16_10_32_04_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:41Z",
+      "mediaType": "image/jpg",
+      "bytes": 1044976,
+      "sha256": "332b93b787b976cf93080ec6799f34395781165be0dd2608f7108287c7a7221b",
+      "archiveName": "schematic.png",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions",
+      "title": "A014-C-V13 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_model_size_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_model_size_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:47Z",
+      "mediaType": "image/jpg",
+      "bytes": 659448,
+      "sha256": "afb95d767fbd7c2d9c66bdbe145055e59f153e651d5e5f5775619a14808a7681",
+      "archiveName": "dimensions.png",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "A014-C-V13 schematic-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/SCH_M5GO-Bottom2_SCH_Main_V1.31_2026_03_16_10_32_04.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/SCH_M5GO-Bottom2_SCH_Main_V1.31_2026_03_16_10_32_04.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:52Z",
+      "mediaType": "application/pdf",
+      "bytes": 156971,
+      "sha256": "3763ab7883b2b2b0908c182aeeff385a653fd80707f2d07b1119aa7ddee10e6d",
+      "archiveName": "schematic-pdf.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "A014-C-V13 dimensions-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_model_size.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_model_size.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:56Z",
+      "mediaType": "application/pdf",
+      "bytes": 64856,
+      "sha256": "8709911b9e5f346162bb39147eda7cc920250d2f51c0a8b18473949b897432aa",
+      "archiveName": "dimensions-pdf.pdf",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "charger-datasheet",
+      "title": "A014-C-V13 charger-datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/base/M5GO%20BATT%20Bottom3/7EEA633644BAFD22D2FBC132F5380171.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/base/M5GO%20BATT%20Bottom3/7EEA633644BAFD22D2FBC132F5380171.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:02Z",
+      "mediaType": "application/pdf",
+      "bytes": 628098,
+      "sha256": "3034b3e25587451be176ca68b6c0b6a38d036fb8827214f256d36d3fe5a8cc05",
+      "archiveName": "charger-datasheet.pdf",
+      "kind": "component-datasheet"
+    },
+    {
+      "id": "mic-datasheet",
+      "title": "A014-C-V13 mic-datasheet",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/LMD4020T261-OAC23_Datasheet.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/LMD4020T261-OAC23_Datasheet.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:08Z",
+      "mediaType": "application/pdf",
+      "bytes": 914393,
+      "sha256": "069caa5b5392d04fd3fb1f4f80351f048fa822a2528927eae8c8f3d5562529c2",
+      "archiveName": "mic-datasheet.pdf",
+      "kind": "component-datasheet"
+    },
+    {
+      "id": "linked-pdf-0",
+      "title": "A014-C-V13 BMI270",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/core/K128%20CoreS3/BMI270.PDF",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/core/K128%20CoreS3/BMI270.PDF",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:13Z",
+      "mediaType": "application/pdf",
+      "bytes": 3830973,
+      "sha256": "3ab915ed1d81d0eaa5ff1d1aed62b2b491260c9d59afbf79bb23fb477e015612",
+      "archiveName": "linked-pdf-0.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "mbus-guide",
+      "title": "Official M5-Bus interface guide:2x15P@2.54mm, fixedpower and host-specific GPIO",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:32:35Z",
+      "mediaType": "application/pdf",
+      "bytes": 83658,
+      "sha256": "24d3fb44e593c0d874aef4316d747ad8b0bf76d772ff3e5d138396650291bb3b",
+      "archiveName": "mbus-interface-guide.pdf",
+      "kind": "interface-guide"
+    }
+  ],
+  "assets": [
+    {
+      "id": "retained-docs-excerpt",
+      "sourceId": "docs",
+      "role": "independently-derived-product-excerpt",
+      "url": "https://docs.m5stack.com/en/products/sku/A014-C-V13",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/docs-excerpt.json"
+    },
+    {
+      "id": "retained-photo-1",
+      "sourceId": "photo-1",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_02.webp",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/reference-photo-1.webp"
+    },
+    {
+      "id": "retained-photo-3",
+      "sourceId": "photo-3",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_04.webp",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/reference-photo-3.webp"
+    },
+    {
+      "id": "retained-photo-4",
+      "sourceId": "photo-4",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_05.webp",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/reference-photo-4.webp"
+    },
+    {
+      "id": "retained-photo-5",
+      "sourceId": "photo-5",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_06.webp",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/reference-photo-5.webp"
+    },
+    {
+      "id": "retained-photo-6",
+      "sourceId": "photo-6",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_07.webp",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/reference-photo-6.webp"
+    },
+    {
+      "id": "retained-photo-7",
+      "sourceId": "photo-7",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_08.webp",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/reference-photo-7.webp"
+    },
+    {
+      "id": "retained-photo-8",
+      "sourceId": "photo-8",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_main_pictures_09.webp",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/reference-photo-8.webp"
+    },
+    {
+      "id": "retained-photo-9",
+      "sourceId": "photo-9",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_weight.jpg",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/reference-photo-9.jpg"
+    },
+    {
+      "id": "retained-schematic",
+      "sourceId": "schematic",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/SCH_M5GO_Bottom2_SCH_Main_V1.31_2026_03_16_10_32_04_page_01.png",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/schematic.png"
+    },
+    {
+      "id": "retained-dimensions",
+      "sourceId": "dimensions",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_model_size_page_01.png",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/dimensions.png"
+    },
+    {
+      "id": "retained-schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/SCH_M5GO-Bottom2_SCH_Main_V1.31_2026_03_16_10_32_04.pdf",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/schematic-pdf.pdf"
+    },
+    {
+      "id": "retained-dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1227/A014-C-V13_Base_M5GO_Bottom2_v1.3_model_size.pdf",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/dimensions-pdf.pdf"
+    },
+    {
+      "id": "retained-mbus-guide",
+      "sourceId": "mbus-guide",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-v13-a014-c-v13/mbus-interface-guide.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "True PCB layout/stackup/hidden components",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ]
+    },
+    {
+      "id": "local-pin1-mating",
+      "label": "Local3D pin1/key/insertion and physical/electrical mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ]
+    },
+    {
+      "id": "actual-shipped-firmware",
+      "label": "Actual supplied firmware/factory image identity and behavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ]
+    },
+    {
+      "id": "physical-validation",
+      "label": "Real hardware/assembly/optics/thermal validation",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ]
+    }
+  ],
+  "collectionNotes": [
+    "Platform support: visual-only; no guest protocol/power/radio/motor/LED/audio/firmware/physicalmating acceptance.",
+    "Installed battery uses602535code/photo25x35x6±0.8mm. Sixouter/fourcentral BLIND wells have explicit estimateddepths constrained outside the battery. Fourblackcaps, brass/silverinserts and floorfixedchargingends retained; only looseM3screws/hexkey omitted as consumables.",
+    "sourceProposal 057 retained after coldrestart; original local source/CPU artifacts were lost. All current source acquisitions/models/evidence are new, not historical hash acceptance.",
+    "OriginalHTTP HTML and sampleidentifier raw images private; public excerpt/redaction has its ownsha/derivation in modelplan. Manufacturer photos/PDFs have no separately verified open license; not relicensedMIT.",
+    "No browser/WebGL/guest/runtime/physical1:1 acceptance inferred from model source count or static/CPU tests.",
+    "Factory/UIFlow/Xiaozhi investigation: exactSKU documentation/software reference consulted. Accessory behavior and any fixed shipped factoryimage remain unverified; no invented firmware/default or downloadable binary."
+  ]
+}

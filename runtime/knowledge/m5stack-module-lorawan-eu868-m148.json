@@ -1,0 +1,959 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-lorawan-eu868-m148",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-lorawan-eu868-m148",
+  "title": "M5Stack Module LoRaWAN-EU868 · M148",
+  "summary": "EU868 LoRaWAN模块，RAK3172-8-SM-I及STM32WLE5，UART AT通信。天线采用独立未插合查看布局。公开派生照片仅遮样例唯一标识，品牌、认证和白纸边界保留。板级内部及插合未知，没有无线模拟。",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-11-27T13:32:35Z",
+  "hardwareRevision": "Unspecified supplied revision; exactSKU documentation/schematic version kept separately",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M148",
+    "family": "module",
+    "sourceProposal": "057"
+  },
+  "facts": [
+    {
+      "id": "exact-sku",
+      "label": "ExactSKU and named parts",
+      "value": {
+        "manufacturer": "M5Stack",
+        "sku": "M148",
+        "components": [
+          "RAK3172-8-SM-I",
+          "STM32WLE5",
+          "LP5907_3.3V"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "source-envelope",
+      "label": "Official stated envelope",
+      "value": {
+        "width": 54,
+        "height": 63.6,
+        "depth": 7.6
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "mm",
+      "notes": "Sourceproduct/body scope; not detached-resource inspection layout or inferred complete maleheader dimension."
+    },
+    {
+      "id": "target-interface",
+      "label": "interface",
+      "value": "M-BUS and SMA; 115200bps AT UART; EU868863–870MHz. Radio network topology is not a cabled UART daisychain.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-topology",
+      "label": "topology",
+      "value": "TXDIP1..6 selects G1/G17/G15/G12/G0/G3;RXDIP7..10 G16/G13/G34/G35;RST11..12 G13/G25. ModuleTX/RX perspective,22ohm series resistors. Multipleclosures join GPIOs; no passive multidrop or hub safety.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-electrical",
+      "label": "electrical",
+      "value": "Host5V→LP5907→radio3V3. Linked RAK operating supply2.0–3.6V, not5V logic tolerance. BUS_3V3 andBAT unconnected; separate VCC/HPWR net not inferred as5Vinput.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf",
+        "radio-datasheet"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-numbering",
+      "label": "numbering",
+      "value": "Current exact target schematic MBUS docnumbering retained; endpoint-local3D pin1/key/mating still unknown.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "target-conflict",
+      "label": "conflict",
+      "value": "Linked component/manual URL contains UnitLoRaWAN-CN470 family name, but exactM148 is EU868. Do not inherit CN470frequency or relatedU184CAD. Own7.6mm drawing excludes modeled maleheader tip; additional5.5mm is ownphoto estimate.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf",
+        "dimensions",
+        "photo-7"
+      ],
+      "notes": "Primary-source facts and explicit circuit-review deductions; not a manufacturer statement of platform behavior, physical fit or universal compatibility."
+    },
+    {
+      "id": "source-includes",
+      "label": "Official Includes",
+      "value": [
+        "1module",
+        "1rubberduck antenna198x13"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "mbus-source-position",
+      "label": "Own-source Mbus visual datum",
+      "value": {
+        "centerXMm": 19.05,
+        "nominalPitchMm": 2.54,
+        "measuredSourceCenterXMm": 19.295684814453125,
+        "sourceToleranceMm": 0.35
+      },
+      "unit": "mm",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-7",
+        "mbus-guide"
+      ],
+      "method": "Independent exactSKU vector/PNG54mm drawing projection or M148 own44mm mounting-hole/solder-foot datum; elevated tips excluded from PCB base calibration. Official guide establishes2x15P@2.54, without universal hostsignal/mating acceptance.",
+      "uncertainty": "Drawing simplification/photo/lens/height parallax bounded separately; source interval and actualThree checks retained. Former shared20.9 location rejected; localpin1/key/insertion remain unknown."
+    },
+    {
+      "id": "bounded-model-geometry",
+      "label": "Source-bounded reconstruction",
+      "value": {
+        "previewDimensions": {
+          "width": 83,
+          "height": 198,
+          "depth": 13.1,
+          "unit": "mm",
+          "basis": "computed inspection layout with separate unmated functional resources",
+          "officialSourceId": null
+        },
+        "measurement": {
+          "photoHoleMeasurements": [
+            {
+              "sourceSha256": "eaae169eb452b526f0b5f0ddc8ccac99ae9ce0d74f1abe018bfb84fc6d38fe98",
+              "holes": [
+                {
+                  "sourcePixel": [
+                    603.3412969283277,
+                    867.4846416382253
+                  ],
+                  "centerMm": [
+                    0.7194863054951101,
+                    -23.074998497224893
+                  ],
+                  "radiusMm": 0.55
+                },
+                {
+                  "sourcePixel": [
+                    632.8645833333334,
+                    867.4652777777778
+                  ],
+                  "centerMm": [
+                    3.2660447656637577,
+                    -23.073331158947607
+                  ],
+                  "radiusMm": 0.55
+                },
+                {
+                  "sourcePixel": [
+                    662.3031358885017,
+                    867.439024390244
+                  ],
+                  "centerMm": [
+                    5.805294428999766,
+                    -23.071070593289118
+                  ],
+                  "radiusMm": 0.55
+                },
+                {
+                  "sourcePixel": [
+                    691.903448275862,
+                    867.2896551724137
+                  ],
+                  "centerMm": [
+                    8.358496836740068,
+                    -23.0582090559417
+                  ],
+                  "radiusMm": 0.55
+                },
+                {
+                  "sourcePixel": [
+                    721.3010380622837,
+                    867.2975778546713
+                  ],
+                  "centerMm": [
+                    10.894213218453126,
+                    -23.058891243846457
+                  ],
+                  "radiusMm": 0.55
+                },
+                {
+                  "sourcePixel": [
+                    750.4817708333334,
+                    867.1536458333334
+                  ],
+                  "centerMm": [
+                    13.41122439710828,
+                    -23.046497879973924
+                  ],
+                  "radiusMm": 0.55
+                }
+              ],
+              "sourcePixelToWorldHomography": [
+                [
+                  0.0862559277864429,
+                  -6.411460366247474e-18,
+                  -51.32227703293352
+                ],
+                [
+                  -4.2093763966830575e-18,
+                  -0.08610567514677105,
+                  51.62035225048924
+                ],
+                [
+                  -1.913352907583208e-19,
+                  -0.0,
+                  1.0
+                ]
+              ],
+              "opencv": "4.12.0",
+              "status": "NEW reacquiredsource measurement, not restoredhistoricalreceipt"
+            }
+          ],
+          "independentDrawingProjection": {
+            "sourceSha256": "70e11f2b55da8e0ad56d482ff9611beac47d1c20d20de1f9b0d989c51cd69053",
+            "roiPdfPt": [
+              273,
+              70,
+              429,
+              93
+            ],
+            "sourceControlPointBoundsPt": [
+              [
+                274.46466064453125,
+                70.98370361328125
+              ],
+              [
+                427.5355224609375,
+                92.52703857421875
+              ]
+            ],
+            "measuredProjectionHeightMm": 7.600010048195451,
+            "historicalCalloutMm": 7.6,
+            "differenceMm": 1.0048195451695108e-05,
+            "scope": "M1487.6omitsactualmaleheader; otherssourcefullverticalspan",
+            "notManufacturingFit": true
+          },
+          "holes": [
+            {
+              "sourcePixel": [
+                603.3412969283277,
+                867.4846416382253
+              ],
+              "centerMm": [
+                0.7194863054951101,
+                -23.074998497224893
+              ],
+              "radiusMm": 0.55
+            },
+            {
+              "sourcePixel": [
+                632.8645833333334,
+                867.4652777777778
+              ],
+              "centerMm": [
+                3.2660447656637577,
+                -23.073331158947607
+              ],
+              "radiusMm": 0.55
+            },
+            {
+              "sourcePixel": [
+                662.3031358885017,
+                867.439024390244
+              ],
+              "centerMm": [
+                5.805294428999766,
+                -23.071070593289118
+              ],
+              "radiusMm": 0.55
+            },
+            {
+              "sourcePixel": [
+                691.903448275862,
+                867.2896551724137
+              ],
+              "centerMm": [
+                8.358496836740068,
+                -23.0582090559417
+              ],
+              "radiusMm": 0.55
+            },
+            {
+              "sourcePixel": [
+                721.3010380622837,
+                867.2975778546713
+              ],
+              "centerMm": [
+                10.894213218453126,
+                -23.058891243846457
+              ],
+              "radiusMm": 0.55
+            },
+            {
+              "sourcePixel": [
+                750.4817708333334,
+                867.1536458333334
+              ],
+              "centerMm": [
+                13.41122439710828,
+                -23.046497879973924
+              ],
+              "radiusMm": 0.55
+            }
+          ],
+          "independentMbusPosition": {
+            "sku": "M148",
+            "id": "m5stack-module-lorawan-eu868-m148",
+            "sourceId": "photo-7",
+            "sourceSha256": "eaae169eb452b526f0b5f0ddc8ccac99ae9ce0d74f1abe018bfb84fc6d38fe98",
+            "method": "Own actual44x44mm outer mount bores, manually inspected PCB-level solder-foot centers in five paired rows. Elevated silver pin tips808/837px are excluded from base datum because of height parallax.",
+            "sourceMountHoleCentersPixels": [
+              [
+                337.7566223144531,
+                342.2592468261719
+              ],
+              [
+                848.532470703125,
+                343.4934997558594
+              ],
+              [
+                847.7198486328125,
+                853.5479736328125
+              ],
+              [
+                337.1643371582031,
+                854.4345703125
+              ]
+            ],
+            "worldMountCentersMm": [
+              [
+                -22.0,
+                22.0
+              ],
+              [
+                22.0,
+                22.0
+              ],
+              [
+                22.0,
+                -22.0
+              ],
+              [
+                -22.0,
+                -22.0
+              ]
+            ],
+            "sourcePixelToWorldHomography": [
+              [
+                0.08570477126276975,
+                0.00011786650638582707,
+                -50.92115136785035
+              ],
+              [
+                2.9070104607015803e-05,
+                -0.08562944549511708,
+                51.2311073091619
+              ],
+              [
+                -8.081883273447443e-06,
+                -8.619173462893441e-07,
+                1.0
+              ]
+            ],
+            "manualSolderFootCentersPixels": [
+              [
+                782.0,
+                390.0
+              ],
+              [
+                852.0,
+                390.0
+              ],
+              [
+                782.0,
+                480.0
+              ],
+              [
+                852.0,
+                480.0
+              ],
+              [
+                781.5,
+                600.0
+              ],
+              [
+                852.0,
+                600.0
+              ],
+              [
+                781.5,
+                719.0
+              ],
+              [
+                852.0,
+                719.0
+              ],
+              [
+                781.5,
+                809.0
+              ],
+              [
+                852.0,
+                809.0
+              ]
+            ],
+            "solderFootWorldCentersMm": [
+              [
+                16.254138946533203,
+                17.9780216217041
+              ],
+              [
+                22.30637550354004,
+                17.99031639099121
+              ],
+              [
+                16.26608657836914,
+                10.220528602600098
+              ],
+              [
+                22.318805694580078,
+                10.228403091430664
+              ],
+              [
+                16.23880958557129,
+                -0.12469375133514404
+              ],
+              [
+                22.33538055419922,
+                -0.12270060181617737
+              ],
+              [
+                16.254610061645508,
+                -10.385778427124023
+              ],
+              [
+                22.351821899414062,
+                -10.389676094055176
+              ],
+              [
+                16.266563415527344,
+                -18.14767074584961
+              ],
+              [
+                22.3642578125,
+                -18.156024932861328
+              ]
+            ],
+            "measuredCenterXMm": 19.295684814453125,
+            "acceptedCenterXMm": 19.05,
+            "toleranceMm": 0.35,
+            "scope": "Photo-bounded center interval includes19.05; pick±2px, solderfoot asymmetry, lens and head/PCB depth differences remain. Own older M148 drawing lacks Mbus and is not used to prove header position. No borrowedSKU position/mating claim."
+          }
+        },
+        "nativeCadObtained": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "docs",
+        "dimensions"
+      ],
+      "method": "Own exactSKU gallery/dimension derivation and fresh source measurements; every-input/code identity in modelplan. Runtime Box3/CPU acceptance recorded separately.",
+      "uncertainty": "PCBoutline/layers/hiddengeometry unknown; photo/depth/profile estimates and camera/color uncalibrated, no1:1fit."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "M148 official exact-SKU documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/M148",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_LoRaWAN-EU868",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:41Z",
+      "mediaType": "text/html",
+      "bytes": 138574,
+      "sha256": "f76b0beb596e691184d07a59a0e140753ebac56dec20af8bf08bc6cf390ea449",
+      "archiveName": "docs.html",
+      "kind": "product-doc"
+    },
+    {
+      "id": "shop",
+      "title": "M148 exact product listing",
+      "url": "https://shop.m5stack.com/products/m5stack-lorawan-eu868-module-stm32wle5.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/m5stack-lorawan-eu868-module-stm32wle5.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:45Z",
+      "mediaType": "text/javascript",
+      "bytes": 19077,
+      "sha256": "9bddc53d15030f16fc011200a24ec9d2a799499a84c1b68d12765146bc7dfde7",
+      "archiveName": "shop.json",
+      "kind": "shop-product"
+    },
+    {
+      "id": "photo-0",
+      "title": "M148 current official gallery 0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:51Z",
+      "mediaType": "image/jpg",
+      "bytes": 195866,
+      "sha256": "cba31211cc7ae235adfbc0304a0fa931b05f5667348a341ce495469674dad63b",
+      "archiveName": "photo-0.png",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "M148 current official gallery 1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_02.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:29:56Z",
+      "mediaType": "image/webp",
+      "bytes": 136704,
+      "sha256": "fd5acb611db3e81a0fbd799f5d2764a2723576f94acab71e638742c41e4301d1",
+      "archiveName": "photo-1.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "title": "M148 current official gallery 2",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_03.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:00Z",
+      "mediaType": "image/webp",
+      "bytes": 46000,
+      "sha256": "955db60d24125cec4bbd6a3458879765a8452715ffa28342c52dc28908901cca",
+      "archiveName": "photo-2.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "M148 current official gallery 3",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_04.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_04.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:06Z",
+      "mediaType": "image/webp",
+      "bytes": 151812,
+      "sha256": "cabc39db4b0f48abf055ec895b26d64119877fb0fc4c4e2fed1492d35f4fc48f",
+      "archiveName": "photo-3.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "title": "M148 current official gallery 4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_05.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_05.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:11Z",
+      "mediaType": "image/webp",
+      "bytes": 41218,
+      "sha256": "7dba230582af3cc093130ac07593f8157e73a315d7b68385bdf2d597dff8e638",
+      "archiveName": "photo-4.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "title": "M148 current official gallery 5",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_06.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_06.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:18Z",
+      "mediaType": "image/webp",
+      "bytes": 63238,
+      "sha256": "1b8225b131bad7252c7f4935ca07ba12bd5f19676e512f091a974cb41c7c8cd5",
+      "archiveName": "photo-5.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "title": "M148 current official gallery 6",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_07.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_07.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:23Z",
+      "mediaType": "image/webp",
+      "bytes": 39908,
+      "sha256": "95e5e3131ad93ad6718861a45a316f7e3e96153f66a71383761d8421335bae53",
+      "archiveName": "photo-6.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "title": "M148 current official gallery 7",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_08.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_08.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:28Z",
+      "mediaType": "image/webp",
+      "bytes": 72008,
+      "sha256": "eaae169eb452b526f0b5f0ddc8ccac99ae9ce0d74f1abe018bfb84fc6d38fe98",
+      "archiveName": "photo-7.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "title": "M148 current official gallery 8",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_09.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_09.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:32Z",
+      "mediaType": "image/webp",
+      "bytes": 87308,
+      "sha256": "e8486fc9a6a1101c2099f3e9bdf32c403d6039e978c86471cd76eb9337b05887",
+      "archiveName": "photo-8.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-9",
+      "title": "M148 current official gallery 9",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_10.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_10.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:37Z",
+      "mediaType": "image/webp",
+      "bytes": 17260,
+      "sha256": "28c87e5a897edbfd72ac27520eaa6226e66bf20fac9cd8c30d04c6040a222ddf",
+      "archiveName": "photo-9.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-10",
+      "title": "M148 current official gallery 10",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_11.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_11.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:42Z",
+      "mediaType": "image/webp",
+      "bytes": 30006,
+      "sha256": "1745c95097b15fe88fc6769c5d25d1ebab5b3f6beb261123a1d4144d1562d2fc",
+      "archiveName": "photo-10.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-11",
+      "title": "M148 current official gallery 11",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_12.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_12.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:47Z",
+      "mediaType": "image/webp",
+      "bytes": 21320,
+      "sha256": "3932eff728be258485c0b287aa6345beb840cd8939555de2fd4ffc827c2f394d",
+      "archiveName": "photo-11.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-12",
+      "title": "M148 current official gallery 12",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_13.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_13.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:51Z",
+      "mediaType": "image/webp",
+      "bytes": 23844,
+      "sha256": "c2f4ff8b01fc2fea16ec3e39669d39200ba34f2e6260502a4d78ef913225e4ee",
+      "archiveName": "photo-12.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-13",
+      "title": "M148 current official gallery 13",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_14.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_14.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:30:58Z",
+      "mediaType": "image/webp",
+      "bytes": 35112,
+      "sha256": "18d1415a6a92a58f604f0771d6bb151ef06d2608cbc03293352203ba8fc7d8f9",
+      "archiveName": "photo-13.webp",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-14",
+      "title": "M148 current official gallery 14",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-weight.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-weight.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:07Z",
+      "mediaType": "image/jpg",
+      "bytes": 127382,
+      "sha256": "7d83b6f8bdf29cdf68418a8e2cd8e67da01a8d2f03c7a3f7c7df023756f13b38",
+      "archiveName": "photo-14.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "schematic",
+      "title": "M148 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/SCH_LoRaWAN868_HW1.0_2026_04_20_16_29_29_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/SCH_LoRaWAN868_HW1.0_2026_04_20_16_29_29_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:11Z",
+      "mediaType": "image/jpg",
+      "bytes": 695264,
+      "sha256": "4e46330743c14ea4a19441741bee84678fd842d410c5ae23e91e9c22bd14ef37",
+      "archiveName": "schematic.png",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions",
+      "title": "M148 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/m148-module-lorawan-eu868-model-size_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/m148-module-lorawan-eu868-model-size_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:17Z",
+      "mediaType": "image/jpg",
+      "bytes": 388793,
+      "sha256": "001187e66cdec901dd62112d0769aeefd1124ca8dd884d913f7d8b26fdddb6fe",
+      "archiveName": "dimensions.png",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "M148 schematic-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/SCH_LoRaWAN868_HW1.0_2026_04_20_16_29_29.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/SCH_LoRaWAN868_HW1.0_2026_04_20_16_29_29.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:22Z",
+      "mediaType": "application/pdf",
+      "bytes": 177098,
+      "sha256": "9d657ddfa1ea8eb652e5ed10ab18e73dca29c7b6f8aeef9b926f6b24584968fb",
+      "archiveName": "schematic-pdf.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "M148 dimensions-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/m148-module-lorawan-eu868-model-size.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/m148-module-lorawan-eu868-model-size.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:26Z",
+      "mediaType": "application/pdf",
+      "bytes": 58272,
+      "sha256": "70e11f2b55da8e0ad56d482ff9611beac47d1c20d20de1f9b0d989c51cd69053",
+      "archiveName": "dimensions-pdf.pdf",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "radio-datasheet",
+      "title": "M148 radio-datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/data%20sheet.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/data%20sheet.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:31Z",
+      "mediaType": "application/pdf",
+      "bytes": 3191294,
+      "sha256": "5bffe744c05b25bfeb24ebe5608b93856aba1d5667c0f0c8d50abad787c1bea6",
+      "archiveName": "radio-datasheet.pdf",
+      "kind": "component-datasheet"
+    },
+    {
+      "id": "linked-pdf-0",
+      "title": "M148 Module LoRaWAN-EU868 AT Command Manual",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/AT%20command%20manual.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit%20LoRaWAN-CN470/AT%20command%20manual.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:31:35Z",
+      "mediaType": "application/pdf",
+      "bytes": 3765937,
+      "sha256": "bdb797579e4d27327f9628b8c0cb65c291908666be3b3a779ea5e1e9fa33d222",
+      "archiveName": "linked-pdf-0.pdf",
+      "kind": "manufacturer-document"
+    },
+    {
+      "id": "mbus-guide",
+      "title": "Official M5-Bus interface guide:2x15P@2.54mm, fixedpower and host-specific GPIO",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:32:35Z",
+      "mediaType": "application/pdf",
+      "bytes": 83658,
+      "sha256": "24d3fb44e593c0d874aef4316d747ad8b0bf76d772ff3e5d138396650291bb3b",
+      "archiveName": "mbus-interface-guide.pdf",
+      "kind": "interface-guide"
+    }
+  ],
+  "assets": [
+    {
+      "id": "retained-docs-excerpt",
+      "sourceId": "docs",
+      "role": "independently-derived-product-excerpt",
+      "url": "https://docs.m5stack.com/en/products/sku/M148",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/docs-excerpt.json"
+    },
+    {
+      "id": "retained-photo-7",
+      "sourceId": "photo-7",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_08.webp",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/reference-photo-7.webp"
+    },
+    {
+      "id": "retained-photo-8",
+      "sourceId": "photo-8",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_09.webp",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/reference-photo-8.webp"
+    },
+    {
+      "id": "retained-photo-10",
+      "sourceId": "photo-10",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_11.webp",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/reference-photo-10.webp"
+    },
+    {
+      "id": "retained-photo-11",
+      "sourceId": "photo-11",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_12.webp",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/reference-photo-11.webp"
+    },
+    {
+      "id": "retained-photo-12",
+      "sourceId": "photo-12",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_13.webp",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/reference-photo-12.webp"
+    },
+    {
+      "id": "retained-photo-13",
+      "sourceId": "photo-13",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/M148-Module-LoRaWAN-EU868-main-pictures_14.webp",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/reference-photo-13.webp"
+    },
+    {
+      "id": "retained-schematic",
+      "sourceId": "schematic",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/SCH_LoRaWAN868_HW1.0_2026_04_20_16_29_29_page_01.png",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/schematic.png"
+    },
+    {
+      "id": "retained-dimensions",
+      "sourceId": "dimensions",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/m148-module-lorawan-eu868-model-size_page_01.png",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/dimensions.png"
+    },
+    {
+      "id": "retained-schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/SCH_LoRaWAN868_HW1.0_2026_04_20_16_29_29.pdf",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/schematic-pdf.pdf"
+    },
+    {
+      "id": "retained-dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1235/m148-module-lorawan-eu868-model-size.pdf",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/dimensions-pdf.pdf"
+    },
+    {
+      "id": "retained-mbus-guide",
+      "sourceId": "mbus-guide",
+      "role": "necessary-target-source-or-disclosed-redaction",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/learn/interface/mbus.pdf",
+      "localUrl": "./assets/m5stack-module-lorawan-eu868-m148/mbus-interface-guide.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "True PCB layout/stackup/hidden components",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ]
+    },
+    {
+      "id": "local-pin1-mating",
+      "label": "Local3D pin1/key/insertion and physical/electrical mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ]
+    },
+    {
+      "id": "actual-shipped-firmware",
+      "label": "Actual supplied firmware/factory image identity and behavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ]
+    },
+    {
+      "id": "physical-validation",
+      "label": "Real hardware/assembly/optics/thermal validation",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic-pdf"
+      ]
+    },
+    {
+      "id": "radio-pale-face-material",
+      "label": "Material identity of source-visible pale RF-module face",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-8",
+        "radio-datasheet"
+      ],
+      "notes": "Pale L-shaped face with dark manufacturer/model/certification printing is visible; paper/coating/surface-treatment/finish composition not identified. Full original sourceRGB retained by observedboundary alpha on existingcanface, no addedthickness/landing."
+    }
+  ],
+  "collectionNotes": [
+    "Platform support: visual-only; no guest protocol/power/radio/motor/LED/audio/firmware/physicalmating acceptance.",
+    "Included198x13 rubberduck functional antenna retained as independent unmated resource. Profile/taper/hinge estimate±1.5mm, hiddenradiator unknown. Only publicphoto8 uniqueDevEUI/QR redacted; RAK/model/certification and paperoutline retained.",
+    "sourceProposal 057 retained after coldrestart; original local source/CPU artifacts were lost. All current source acquisitions/models/evidence are new, not historical hash acceptance.",
+    "OriginalHTTP HTML and sampleidentifier raw images private; public excerpt/redaction has its ownsha/derivation in modelplan. Manufacturer photos/PDFs have no separately verified open license; not relicensedMIT.",
+    "No browser/WebGL/guest/runtime/physical1:1 acceptance inferred from model source count or static/CPU tests.",
+    "Factory/UIFlow/Xiaozhi investigation: exactSKU documentation/software reference consulted. Accessory behavior and any fixed shipped factoryimage remain unverified; no invented firmware/default or downloadable binary."
+  ]
+}

@@ -1,0 +1,2998 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-base-aaa-a122",
+  "kind": "accessory",
+  "catalogId": "m5stack-base-aaa-a122",
+  "title": "Base AAA Battery Holder",
+  "summary": "Base AAA Battery Holder：有来源静态3D、接口与拓扑知识，客体行为尚未实现。",
+  "summarySourceIds": [
+    "official-docs",
+    "dimensions"
+  ],
+  "updatedAt": "2026-11-27T11:55:44Z",
+  "hardwareRevision": "A122; purchased revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A122",
+    "controllerHostIncluded": false
+  },
+  "facts": [
+    {
+      "id": "spec-0-0",
+      "label": "Product Size",
+      "value": [
+        "54.0 x 54.0 x 21.0mm"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Product Weight",
+      "value": [
+        "30.0g"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Package Size",
+      "value": [
+        "80.0 x 55.0 x 28.0mm"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Gross Weight",
+      "value": [
+        "51.2g"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "specification"
+    },
+    {
+      "id": "original-table-1",
+      "label": "M5-Bus",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          "NC"
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          "PORT.B"
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          "RST"
+        ],
+        [
+          "NC",
+          "7",
+          "8",
+          "NC"
+        ],
+        [
+          "NC",
+          "9",
+          "10",
+          "PORT.B"
+        ],
+        [
+          "NC",
+          "11",
+          "12",
+          "3V3"
+        ],
+        [
+          "NC",
+          "13",
+          "14",
+          "NC"
+        ],
+        [
+          "UART_RX",
+          "15",
+          "16",
+          "UART_TX"
+        ],
+        [
+          "I2C_SDA",
+          "17",
+          "18",
+          "I2C_SCL"
+        ],
+        [
+          "NC",
+          "19",
+          "20",
+          "NC"
+        ],
+        [
+          "PIN",
+          "21",
+          "22",
+          "PIN"
+        ],
+        [
+          "NC",
+          "23",
+          "24",
+          "PIN"
+        ],
+        [
+          "HPWR",
+          "25",
+          "26",
+          "PIN"
+        ],
+        [
+          "HPWR",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "HPWR",
+          "29",
+          "30",
+          "BAT"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "original-source-table"
+    },
+    {
+      "id": "original-includes",
+      "label": "Exact official Includes list",
+      "value": [
+        "Includes",
+        "1 x Base AAA",
+        "1 x Hex Key L-Shape 1.5mm (For M2 Screw)"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "included-product-scope"
+    },
+    {
+      "id": "power-path",
+      "label": "Power path",
+      "value": {
+        "input": "4xAAA dry cells or external BAT/GND12P",
+        "regulator": "MP1470 nominal6V to4V",
+        "hostOutput": "MBUS30BAT",
+        "switch": "physical power isolation of drycell path",
+        "batteriesIncluded": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "electrical-interface-topology"
+    },
+    {
+      "id": "ports-hosts",
+      "label": "Host-specific ports",
+      "value": {
+        "Basic": {
+          "PortB": [
+            "G26",
+            "G36"
+          ],
+          "PortC": [
+            "G17",
+            "G16"
+          ]
+        },
+        "printedCore2": {
+          "RX": "G13",
+          "TX": "G14"
+        },
+        "ADC35": "solder-link default open; do not assume battery sensing active"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-front",
+        "photo-6",
+        "doc-linked-1"
+      ],
+      "group": "electrical-interface-topology"
+    },
+    {
+      "id": "source-conflicts",
+      "label": "Exact source conflicts",
+      "value": {
+        "size": "raw specification21mm versus own dimension drawing22.5mm; drawing used for body including header, conflict preserved",
+        "i2cHeader": "SCH_Base_AAA_V1.0 printed M-BUS header text places G21/SDA at18 and G22/SCL at17, while current product table/official compatibility data say17SDA/18SCL. Do not certify localpin1 or auto-connect from text alone; trace current physical revision nets."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "doc-linked-1",
+        "dimensions",
+        "compat-product-base-compatible"
+      ],
+      "group": "electrical-interface-topology"
+    },
+    {
+      "id": "topology",
+      "label": "Expansion topology",
+      "value": {
+        "base": "one host-facing30P male; no independent accessory CPU or newGPIO",
+        "12P": "same physical nets exposed, not a hub/mux/expander",
+        "multipleModules": "only source-supported mechanical stack and unused host pins; common bus contention/current/height checks required",
+        "portSharing": "I2C may share legal distinct addresses only when routed as I2C; UART drivers/GPIO outputs cannot be blindly paralleled",
+        "supply": "do not parallel independent battery/external sources without explicit power-path design"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "compat-product-base-compatible"
+      ],
+      "group": "electrical-interface-topology"
+    },
+    {
+      "id": "official-compatibility-record",
+      "label": "Exact SKU tool record/template chain and host pin definitions",
+      "value": {
+        "rawRecord": {
+          "bus": {
+            "4": {
+              "define": "PORT.B",
+              "func": "PORT.B"
+            },
+            "10": {
+              "define": "PORT.B",
+              "func": "PORT.B"
+            },
+            "15": {
+              "define": "PORT.C",
+              "func": "PORT.C"
+            },
+            "16": {
+              "define": "PORT.C",
+              "func": "PORT.C"
+            },
+            "6": {
+              "define": "RST",
+              "func": "RST"
+            },
+            "17": {
+              "define": "I2C_SDA",
+              "func": "I2C_SDA"
+            },
+            "18": {
+              "define": "I2C_SCL",
+              "func": "I2C_SCL"
+            },
+            "21": {
+              "define": "PIN"
+            },
+            "22": {
+              "define": "PIN"
+            },
+            "24": {
+              "define": "PIN"
+            },
+            "26": {
+              "define": "PIN"
+            },
+            "30": {
+              "define": "BAT",
+              "func": "BAT"
+            }
+          },
+          "incompatible": [
+            "K135"
+          ]
+        },
+        "resolvedRecord": {
+          "bus": {
+            "4": {
+              "define": "PORT.B",
+              "func": "PORT.B"
+            },
+            "10": {
+              "define": "PORT.B",
+              "func": "PORT.B"
+            },
+            "15": {
+              "define": "PORT.C",
+              "func": "PORT.C"
+            },
+            "16": {
+              "define": "PORT.C",
+              "func": "PORT.C"
+            },
+            "6": {
+              "define": "RST",
+              "func": "RST"
+            },
+            "17": {
+              "define": "I2C_SDA",
+              "func": "I2C_SDA"
+            },
+            "18": {
+              "define": "I2C_SCL",
+              "func": "I2C_SCL"
+            },
+            "21": {
+              "define": "PIN"
+            },
+            "22": {
+              "define": "PIN"
+            },
+            "24": {
+              "define": "PIN"
+            },
+            "26": {
+              "define": "PIN"
+            },
+            "30": {
+              "define": "BAT",
+              "func": "BAT"
+            }
+          },
+          "incompatible": [
+            "K135"
+          ]
+        },
+        "templateChain": [
+          "A122"
+        ],
+        "hostDefinitions": [
+          {
+            "sku": "K128",
+            "templateChain": [
+              "K128",
+              "CORES3"
+            ],
+            "bus": {
+              "2": {
+                "define": "G10",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G8"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G37",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G5"
+              },
+              "9": {
+                "define": "G35",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G9"
+              },
+              "11": {
+                "define": "G36",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G44/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G43/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G18/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G17/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G12/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G11/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G2/PA_SDA",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "G1/PA_SCL",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "G6"
+              },
+              "22": {
+                "define": "G7"
+              },
+              "23": {
+                "define": "G13/I2S_DOUT",
+                "func": "I2S_DOUT",
+                "used": "true"
+              },
+              "24": {
+                "define": "G0/I2S_LRCK",
+                "func": "I2S_LRCK",
+                "used": "true"
+              },
+              "26": {
+                "define": "G14/I2S_DIN",
+                "func": "I2S_DIN",
+                "used": "true"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G1",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G2",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G8"
+                },
+                "2": {
+                  "define": "G9"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G18",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G17",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K128-SE",
+            "templateChain": [
+              "K128-SE",
+              "CORES3"
+            ],
+            "bus": {
+              "2": {
+                "define": "G10",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G8"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G37",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G5"
+              },
+              "9": {
+                "define": "G35",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G9"
+              },
+              "11": {
+                "define": "G36",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G44/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G43/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G18/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G17/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G12/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G11/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G2/PA_SDA",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "G1/PA_SCL",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "G6"
+              },
+              "22": {
+                "define": "G7"
+              },
+              "23": {
+                "define": "G13/I2S_DOUT",
+                "func": "I2S_DOUT",
+                "used": "true"
+              },
+              "24": {
+                "define": "G0/I2S_LRCK",
+                "func": "I2S_LRCK",
+                "used": "true"
+              },
+              "26": {
+                "define": "G14/I2S_DIN",
+                "func": "I2S_DIN",
+                "used": "true"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G1",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G2",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G8"
+                },
+                "2": {
+                  "define": "G9"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G18",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G17",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K128-Lite",
+            "templateChain": [
+              "K128-Lite",
+              "CORES3"
+            ],
+            "bus": {
+              "2": {
+                "define": "G10",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G8"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G37",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G5"
+              },
+              "9": {
+                "define": "G35",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G9"
+              },
+              "11": {
+                "define": "G36",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G44/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G43/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G18/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G17/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G12/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G11/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G2/PA_SDA",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "G1/PA_SCL",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "G6"
+              },
+              "22": {
+                "define": "G7"
+              },
+              "23": {
+                "define": "G13/I2S_DOUT",
+                "func": "I2S_DOUT",
+                "used": "true"
+              },
+              "24": {
+                "define": "G0/I2S_LRCK",
+                "func": "I2S_LRCK",
+                "used": "true"
+              },
+              "26": {
+                "define": "G14/I2S_DIN",
+                "func": "I2S_DIN",
+                "used": "true"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G1",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G2",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G8"
+                },
+                "2": {
+                  "define": "G9"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G18",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G17",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "C156",
+            "templateChain": [
+              "C156",
+              "CORES3"
+            ],
+            "bus": {
+              "2": {
+                "define": "G10",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G8"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G37",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G5"
+              },
+              "9": {
+                "define": "G35",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G9"
+              },
+              "11": {
+                "define": "G36",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G44/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G43/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G18/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G17/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G12/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G11/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G2/PA_SDA",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "G1/PA_SCL",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "G6"
+              },
+              "22": {
+                "define": "G7"
+              },
+              "23": {
+                "define": "G13/I2S_DOUT",
+                "func": "I2S_DOUT",
+                "used": "true"
+              },
+              "24": {
+                "define": "G0/I2S_LRCK",
+                "func": "I2S_LRCK",
+                "used": "true"
+              },
+              "26": {
+                "define": "G14/I2S_DIN",
+                "func": "I2S_DIN",
+                "used": "true"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G1",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G2",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G8"
+                },
+                "2": {
+                  "define": "G9"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G18",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G17",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K010-V11",
+            "templateChain": [
+              "K010-V11",
+              "CORE2"
+            ],
+            "bus": {
+              "2": {
+                "define": "G35",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G36",
+                "func": "ADC"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G23",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G25",
+                "func": "DAC"
+              },
+              "9": {
+                "define": "G38",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G26",
+                "func": "DAC"
+              },
+              "11": {
+                "define": "G18",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G3/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G1/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G13/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G14/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G21/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G22/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G32/PA_SDA",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "G33/PA_SCL",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "G27"
+              },
+              "22": {
+                "define": "G19"
+              },
+              "23": {
+                "define": "G2/I2S_DOUT",
+                "func": "I2S_DOUT",
+                "used": "true"
+              },
+              "24": {
+                "define": "G0/I2S_LRCK",
+                "func": "I2S_LRCK",
+                "used": "true"
+              },
+              "26": {
+                "define": "G34/I2S_DIN",
+                "func": "I2S_DIN",
+                "used": "true"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G33",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G32",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G36",
+                  "func": "ADC"
+                },
+                "2": {
+                  "define": "G26",
+                  "func": "DAC"
+                },
+                "incompatible": [
+                  "I2C",
+                  "U131"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G13",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G14",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K034",
+            "templateChain": [
+              "K034",
+              "CORE2"
+            ],
+            "bus": {
+              "2": {
+                "define": "G35",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G36",
+                "func": "ADC"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G23",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G25",
+                "func": "DAC"
+              },
+              "9": {
+                "define": "G38",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G26",
+                "func": "DAC"
+              },
+              "11": {
+                "define": "G18",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G3/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G1/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G13/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G14/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G21/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G22/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G32/PA_SDA",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "G33/PA_SCL",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "G27"
+              },
+              "22": {
+                "define": "G19"
+              },
+              "23": {
+                "define": "G2/I2S_DOUT",
+                "func": "I2S_DOUT",
+                "used": "true"
+              },
+              "24": {
+                "define": "G0/I2S_LRCK",
+                "func": "I2S_LRCK",
+                "used": "true"
+              },
+              "26": {
+                "define": "G34/I2S_DIN",
+                "func": "I2S_DIN",
+                "used": "true"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G33",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G32",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G36",
+                  "func": "ADC"
+                },
+                "2": {
+                  "define": "G26",
+                  "func": "DAC"
+                },
+                "incompatible": [
+                  "I2C",
+                  "U131"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G13",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G14",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K001-V27",
+            "templateChain": [
+              "K001-V27",
+              "CORE1"
+            ],
+            "bus": {
+              "2": {
+                "define": "G35",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G36",
+                "func": "ADC"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G23",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G25/SPK",
+                "func": "DAC"
+              },
+              "9": {
+                "define": "G19",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G26",
+                "func": "DAC"
+              },
+              "11": {
+                "define": "G18",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G3/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G1/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G16/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G17/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G21/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G22/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G2"
+              },
+              "20": {
+                "define": "G5"
+              },
+              "21": {
+                "define": "G12"
+              },
+              "22": {
+                "define": "G13"
+              },
+              "23": {
+                "define": "G15"
+              },
+              "24": {
+                "define": "G0"
+              },
+              "26": {
+                "define": "G34"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G22",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G21",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G36",
+                  "func": "ADC"
+                },
+                "2": {
+                  "define": "G26",
+                  "func": "DAC"
+                },
+                "incompatible": [
+                  "I2C",
+                  "U131",
+                  "GND_5V_DIN_DIN"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G16",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G17",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K006-V27",
+            "templateChain": [
+              "K006-V27",
+              "CORE1"
+            ],
+            "bus": {
+              "2": {
+                "define": "G35",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G36",
+                "func": "ADC"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G23",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G25/SPK",
+                "func": "DAC"
+              },
+              "9": {
+                "define": "G19",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G26",
+                "func": "DAC"
+              },
+              "11": {
+                "define": "G18",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G3/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G1/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G16/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G17/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G21/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G22/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G2"
+              },
+              "20": {
+                "define": "G5"
+              },
+              "21": {
+                "define": "G12"
+              },
+              "22": {
+                "define": "G13"
+              },
+              "23": {
+                "define": "G15"
+              },
+              "24": {
+                "define": "G0"
+              },
+              "26": {
+                "define": "G34"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G22",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G21",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G36",
+                  "func": "ADC"
+                },
+                "2": {
+                  "define": "G26",
+                  "func": "DAC"
+                },
+                "incompatible": [
+                  "I2C",
+                  "U131",
+                  "GND_5V_DIN_DIN"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G16",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G17",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K007-V27",
+            "templateChain": [
+              "K007-V27",
+              "CORE1"
+            ],
+            "bus": {
+              "2": {
+                "define": "G35",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G36",
+                "func": "ADC"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G23",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G25/SPK",
+                "func": "DAC"
+              },
+              "9": {
+                "define": "G19",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G26",
+                "func": "DAC"
+              },
+              "11": {
+                "define": "G18",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G3/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G1/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G16/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G17/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G21/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G22/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G2"
+              },
+              "20": {
+                "define": "G5"
+              },
+              "21": {
+                "define": "G12"
+              },
+              "22": {
+                "define": "G13"
+              },
+              "23": {
+                "define": "G15"
+              },
+              "24": {
+                "define": "G0"
+              },
+              "26": {
+                "define": "G34"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G22",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G21",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G36",
+                  "func": "ADC"
+                },
+                "2": {
+                  "define": "G26",
+                  "func": "DAC"
+                },
+                "incompatible": [
+                  "I2C",
+                  "U131",
+                  "GND_5V_DIN_DIN"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G16",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G17",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K010-AWS",
+            "templateChain": [
+              "K010-AWS",
+              "CORE2"
+            ],
+            "bus": {
+              "2": {
+                "define": "G35",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G36",
+                "func": "ADC"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G23",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G25",
+                "func": "DAC"
+              },
+              "9": {
+                "define": "G38",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G26",
+                "func": "DAC"
+              },
+              "11": {
+                "define": "G18",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G3/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G1/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G13/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G14/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G21/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G22/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G32/PA_SDA",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "G33/PA_SCL",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "G27"
+              },
+              "22": {
+                "define": "G19"
+              },
+              "23": {
+                "define": "G2/I2S_DOUT",
+                "func": "I2S_DOUT",
+                "used": "true"
+              },
+              "24": {
+                "define": "G0/I2S_LRCK",
+                "func": "I2S_LRCK",
+                "used": "true"
+              },
+              "26": {
+                "define": "G34/I2S_DIN",
+                "func": "I2S_DIN",
+                "used": "true"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G33",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G32",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              },
+              {
+                "alias": "PORT.B",
+                "1": {
+                  "define": "G36",
+                  "func": "ADC"
+                },
+                "2": {
+                  "define": "G26",
+                  "func": "DAC"
+                },
+                "incompatible": [
+                  "I2C",
+                  "U131"
+                ]
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "G13",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "G14",
+                  "func": "UART_TX"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "C145/K145",
+            "templateChain": [
+              "C145/K145"
+            ],
+            "bus": {
+              "2": {
+                "define": "G16"
+              },
+              "4": {
+                "define": "G17",
+                "func": "PB_IN"
+              },
+              "6": {
+                "define": "RST/EN",
+                "func": "RST/EN"
+              },
+              "7": {
+                "define": "G18",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G45",
+                "func": "DAC"
+              },
+              "9": {
+                "define": "G19",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G52",
+                "func": "PB_OUT"
+              },
+              "11": {
+                "define": "G5",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "G38/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G37/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G7/PC_RX",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G6/PC_TX",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G31/In_SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G32/In_SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G3"
+              },
+              "20": {
+                "define": "G4"
+              },
+              "21": {
+                "define": "G2"
+              },
+              "22": {
+                "define": "G48"
+              },
+              "23": {
+                "define": "G47"
+              },
+              "24": {
+                "define": "G35"
+              },
+              "26": {
+                "define": "G51"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G54",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G53",
+                  "func": "I2C_SDA"
+                },
+                "incompatible": [
+                  "GND_5V_AIN_AIN"
+                ]
+              }
+            ],
+            "accessoryBlacklisted": false
+          },
+          {
+            "sku": "K135",
+            "templateChain": [
+              "K135"
+            ],
+            "bus": {
+              "2": {
+                "define": "PA0"
+              },
+              "4": {
+                "define": "PD3",
+                "func": "PB_IN"
+              },
+              "6": {
+                "define": "AXP-PWR"
+              },
+              "7": {
+                "define": "PE11",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "PB13"
+              },
+              "9": {
+                "define": "PE13",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "PE9"
+              },
+              "11": {
+                "define": "PB4",
+                "func": "SPI_CLK"
+              },
+              "13": {
+                "define": "PH8",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "PF11",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "DS-USB1-N",
+                "func": "USB-N",
+                "used": "true"
+              },
+              "16": {
+                "define": "DS-USB1-P",
+                "func": "USB-P",
+                "used": "true"
+              },
+              "17": {
+                "define": "PE8/SDA1",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "PB8/SCL1",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "PG9/SDA2",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "PF2/SCL2",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "PA6"
+              },
+              "22": {
+                "define": "PB10"
+              },
+              "23": {
+                "define": "PA5"
+              },
+              "24": {
+                "define": "PC13"
+              },
+              "26": {
+                "define": "PA1"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "PA11",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "PF3",
+                  "func": "I2C_SDA"
+                }
+              },
+              {
+                "alias": "PORT.C",
+                "1": {
+                  "define": "PC6",
+                  "func": "UART_RX"
+                },
+                "2": {
+                  "define": "PC7",
+                  "func": "UART_TX"
+                }
+              }
+            ],
+            "accessoryBlacklisted": true
+          },
+          {
+            "sku": "C158",
+            "templateChain": [
+              "C158"
+            ],
+            "bus": {
+              "2": {
+                "define": "G3",
+                "func": "ADC"
+              },
+              "4": {
+                "define": "G4",
+                "func": "ADC"
+              },
+              "6": {
+                "define": "ESP_EN",
+                "func": "EN"
+              },
+              "7": {
+                "define": "G27",
+                "func": "SPI_MOSI"
+              },
+              "8": {
+                "define": "G5",
+                "func": "DAC"
+              },
+              "9": {
+                "define": "G26",
+                "func": "SPI_MISO"
+              },
+              "10": {
+                "define": "G6",
+                "func": "DAC"
+              },
+              "11": {
+                "define": "G25",
+                "func": "SCK"
+              },
+              "12": {
+                "define": "M5BUS_3V3_L0"
+              },
+              "13": {
+                "define": "G10/RXD0",
+                "func": "UART_RX"
+              },
+              "14": {
+                "define": "G11/TXD0",
+                "func": "UART_TX"
+              },
+              "15": {
+                "define": "G7/RXD2",
+                "func": "UART_RX"
+              },
+              "16": {
+                "define": "G8/TXD2",
+                "func": "UART_TX"
+              },
+              "17": {
+                "define": "G0/SDA",
+                "func": "I2C_SDA"
+              },
+              "18": {
+                "define": "G1/SCL",
+                "func": "I2C_SCL"
+              },
+              "19": {
+                "define": "G0/SDA",
+                "func": "I2C_SDA"
+              },
+              "20": {
+                "define": "G1/SCL",
+                "func": "I2C_SCL"
+              },
+              "21": {
+                "define": "G23",
+                "func": "GPIO"
+              },
+              "22": {
+                "define": "G22",
+                "func": "GPIO"
+              },
+              "23": {
+                "define": "G24",
+                "func": "GPIO"
+              },
+              "24": {
+                "define": "G9",
+                "func": "BOOT"
+              },
+              "25": {
+                "define": "NC"
+              },
+              "26": {
+                "define": "G29",
+                "func": "GPIO"
+              },
+              "27": {
+                "define": "NC"
+              },
+              "28": {
+                "define": "5V_INOUT"
+              },
+              "29": {
+                "define": "NC"
+              },
+              "30": {
+                "define": "BAT"
+              }
+            },
+            "grove": [
+              {
+                "alias": "PORT.A",
+                "1": {
+                  "define": "G1",
+                  "func": "I2C_SCL"
+                },
+                "2": {
+                  "define": "G0",
+                  "func": "I2C_SDA"
+                }
+              }
+            ],
+            "accessoryBlacklisted": false
+          }
+        ],
+        "policy": "Source records are route constraints, not universal mechanical/electrical or firmware compatibility. MissingA180 record staysunknown. Source used flags and blacklists preserved."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "compat-product-base-compatible",
+        "compat-product-module-compatible",
+        "compat-product-core-define"
+      ],
+      "group": "host-compatibility"
+    },
+    {
+      "id": "cross-brand-compatibility",
+      "label": "Cross-brand Grove/Qwiic compatibility policy",
+      "value": {
+        "GroveB/C": "4P shape does not determine protocol; these source PortB GPIO/PortC UART routes are not QwiicI2C",
+        "GroveI2C": "Only actual sameI2C signals may share: verify legal address/pullups/open-drain logic/current/power separately; passive hub creates noGPIO or address translation",
+        "Qwiic": "SparkFun requires same4pin connector style and3.3V with board-level translation for other voltages. HY2.0Grove and JST-SH1.0 are mechanically different; a cable does not level shift or remap protocols",
+        "policy": "No generic connected cable or all-brand claim; mapped adapter, verified pin order and voltage/logic compatibility required"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "qwiic-spec"
+      ],
+      "group": "cross-brand-policy",
+      "notes": "Engineering inference from exact target signals and official Qwiic electrical requirements; not a tested adapter or guest connection."
+    },
+    {
+      "id": "visible-geometry-scope",
+      "label": "Source and modeled scope",
+      "value": {
+        "nominalMm": {
+          "width": 54,
+          "height": 54,
+          "depth": 22.5,
+          "unit": "mm"
+        },
+        "nativeCad": {
+          "sourceId": null,
+          "matrixRows": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "scale": 1,
+          "selectedComponents": [],
+          "search": {
+            "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+            "treeFile": "manufacturer-tree.json",
+            "treeSha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38",
+            "sku": "A122",
+            "entries": 996,
+            "truncated": false,
+            "exactTargetCompleteCad": false,
+            "documentLinkedStructure": false,
+            "notes": "Manufacturer complete pinned tree reviewed. Four older exact target SKUs have no suitable native full CAD; A180 documentation explicitly links related K151 structural files, not full electrical assembly.",
+            "exactPaths": []
+          }
+        },
+        "completeness": null,
+        "omittedComponents": [],
+        "boardEnvelopeStatus": "UNKNOWN engineering; source photos constrain visible appearance only",
+        "photoTransforms": "Frozen model-plan.json records exact source quad/output/UV/alpha and per-part placement",
+        "functionalSimulation": "unavailable; no implemented guest behavior"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-front",
+        "photo-back",
+        "manufacturer-tree"
+      ],
+      "group": "geometry",
+      "method": "Exact manufacturer dimensions plus target photos; separate source-native rigid transforms and explicit per-part data-only reconstruction recipe. Actual Three assembly bound separately to current model hash.",
+      "uncertainty": "Display envelopes/hidden component height and pose estimated. Native scale1; no physical manufacturing fit or calibrated1:1photo match. A180externalYprojection estimate+/-0.6mm only."
+    },
+    {
+      "id": "factory-firmware-investigation",
+      "label": "Factory/UIFlow/Xiaozhi source investigation",
+      "value": {
+        "accessoryFirmware": "No standalone accessory CPU factory image for this passive/power/analog base.",
+        "officialDocLinks": [
+          {
+            "heading": "Schematics",
+            "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/SCH_Base_AAA_V1.0.pdf",
+            "title": "Base AAA Schematics PDF"
+          },
+          {
+            "heading": "Model Size",
+            "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+            "title": "Base AAA Model Size PDF"
+          }
+        ],
+        "fixedSources": [],
+        "UIFlowAndXiaozhi": "Only exact official doc mappings retained as links. Generic support/family SDK does not establish exact accessory factory identity, Xiaozhi image or guest compatibility.",
+        "runtimeSupport": "No accessory firmware/MCU execution claimed"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "group": "firmware-source-scope"
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "manufacturer-license",
+      "title": "M5_Hardware source license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "kind": "license",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-27T11:22:44Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "notes": "Lossless source metadata: {\"archiveIdentityNote\": \"fetchedAt/SHA/bytes/archiveName identify original raw HTTP acquisition. localUrl may identify explicitly separate product-article/code derivative with own SHA. Do not compare derivative SHA to original raw HTTP SHA.\", \"publicArchiveDerivative\": {\"bytes\": 1064, \"file\": \"LICENSE-M5Stack.txt\", \"method\": \"Public-source derivative normalizes line endings/trailing whitespace and replaces public-contact strings; acquisition identity unchanged\", \"originalBytes\": 1063, \"originalHttpSha256\": \"44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea\", \"sha256\": \"2076614535b2a8ea22d46dc9c5469a924e1a726e9d81a7cb2723a5e9833fe7a3\"}}"
+    },
+    {
+      "id": "doc-linked-1",
+      "title": "Base AAA Schematics PDF — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/SCH_Base_AAA_V1.0.pdf",
+      "kind": "schematic",
+      "archiveName": "linked-1-SCH_Base_AAA_V1.0.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/SCH_Base_AAA_V1.0.pdf",
+      "fetchedAt": "2026-11-27T11:21:14Z",
+      "mediaType": "application/pdf",
+      "bytes": 105285,
+      "sha256": "4862ace2bb2fe5654a06f560d21c8456447fbb6987f4d9f543950cfe52bb7b64"
+    },
+    {
+      "id": "doc-linked-10",
+      "title": "Preview — A122",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_08.webp",
+      "kind": "product-image",
+      "archiveName": "linked-10-base_aaa_08.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_08.webp",
+      "fetchedAt": "2026-11-27T11:21:26Z",
+      "mediaType": "image/webp",
+      "bytes": 28040,
+      "sha256": "21ade8800f67943b46d0b3679c7cc9e9712ac4e5a4f4aed700526b9d6fb21d96"
+    },
+    {
+      "id": "doc-linked-11",
+      "title": "Soldering Tips — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/Base_AAA_1.jpg",
+      "kind": "product-image",
+      "archiveName": "linked-11-Base_AAA_1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/Base_AAA_1.jpg",
+      "fetchedAt": "2026-11-27T11:21:27Z",
+      "mediaType": "image/jpg",
+      "bytes": 64585,
+      "sha256": "fa557d370ca044b7fbd83e9fd5535d579565b618ffd3033ada0019796a3eb3b6"
+    },
+    {
+      "id": "doc-linked-12",
+      "title": "Soldering Tips — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/Base_AAA_2.jpg",
+      "kind": "product-image",
+      "archiveName": "linked-12-Base_AAA_2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/Base_AAA_2.jpg",
+      "fetchedAt": "2026-11-27T11:21:27Z",
+      "mediaType": "image/jpg",
+      "bytes": 61966,
+      "sha256": "1f5aada009d69f284597e1291fc0849983b598582b18197c0a504b4531c9aee5"
+    },
+    {
+      "id": "doc-linked-13",
+      "title": "Preview — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/SCH_Base_AAA_V1.0_sch_01.png",
+      "kind": "schematic",
+      "archiveName": "linked-13-SCH_Base_AAA_V1.0_sch_01.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/SCH_Base_AAA_V1.0_sch_01.png",
+      "fetchedAt": "2026-11-27T11:21:28Z",
+      "mediaType": "image/jpg",
+      "bytes": 682108,
+      "sha256": "23a1c26120c242a6ed711a03afc7fa1b1db2a3b42bbdcbeefd8620c6c193fdd2"
+    },
+    {
+      "id": "doc-linked-14",
+      "title": "Model Size — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122_page_01.png",
+      "kind": "dimension-drawing",
+      "archiveName": "linked-14-base-aaa_v2-A122_page_01.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122_page_01.png",
+      "fetchedAt": "2026-11-27T11:21:28Z",
+      "mediaType": "image/jpg",
+      "bytes": 432002,
+      "sha256": "94240b93dfb13a3ddd5571515eb2508614bcdefa1630b9e4308b3c8570845836"
+    },
+    {
+      "id": "doc-linked-2",
+      "title": "Base AAA Model Size PDF — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "linked-2-base-aaa_v2-A122.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "fetchedAt": "2026-11-27T11:21:14Z",
+      "mediaType": "application/pdf",
+      "bytes": 114725,
+      "sha256": "fa54c696261a4a0202a46c5371ee5f71837c1de1a2c61a289bb70c2d35b8038e"
+    },
+    {
+      "id": "doc-linked-3",
+      "title": "Preview — A122",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_01.webp",
+      "kind": "product-image",
+      "archiveName": "linked-3-base_aaa_01.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_01.webp",
+      "fetchedAt": "2026-11-27T11:21:15Z",
+      "mediaType": "image/webp",
+      "bytes": 93228,
+      "sha256": "3d17a5a587b5c15b3c8e31f7e81ea97f05bd0d3911d20a3d15104283be9d19c2"
+    },
+    {
+      "id": "doc-linked-4",
+      "title": "Preview — A122",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_02.webp",
+      "kind": "product-image",
+      "archiveName": "linked-4-base_aaa_02.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_02.webp",
+      "fetchedAt": "2026-11-27T11:21:15Z",
+      "mediaType": "image/webp",
+      "bytes": 35332,
+      "sha256": "82933860c752cc0e08f07be6e27a975f1cd47c3aaeb90690c4c1f7890f6fcc69"
+    },
+    {
+      "id": "doc-linked-5",
+      "title": "Preview — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/A122-package.jpg",
+      "kind": "product-image",
+      "archiveName": "linked-5-A122-package.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/A122-package.jpg",
+      "fetchedAt": "2026-11-27T11:21:20Z",
+      "mediaType": "image/jpg",
+      "bytes": 109132,
+      "sha256": "cc1b52946838dbc4a60a79d00eb81ebee678b96d36c5682c4f444e2c45a5a203"
+    },
+    {
+      "id": "doc-linked-6",
+      "title": "Preview — A122",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_04.webp",
+      "kind": "product-image",
+      "archiveName": "linked-6-base_aaa_04.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_04.webp",
+      "fetchedAt": "2026-11-27T11:21:20Z",
+      "mediaType": "image/webp",
+      "bytes": 32876,
+      "sha256": "2383f439cd52abf43ffd9e531213f59d2c140b6036ec55072d074c668f182418"
+    },
+    {
+      "id": "doc-linked-7",
+      "title": "Preview — A122",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_05.webp",
+      "kind": "product-image",
+      "archiveName": "linked-7-base_aaa_05.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_05.webp",
+      "fetchedAt": "2026-11-27T11:21:20Z",
+      "mediaType": "image/webp",
+      "bytes": 43352,
+      "sha256": "2522dd2fd7f20b3e8eef5eddaae5064ff2a3c7580b984fc24249b0a2f06d26d1"
+    },
+    {
+      "id": "doc-linked-8",
+      "title": "Preview — A122",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_06.webp",
+      "kind": "product-image",
+      "archiveName": "linked-8-base_aaa_06.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_06.webp",
+      "fetchedAt": "2026-11-27T11:21:20Z",
+      "mediaType": "image/webp",
+      "bytes": 59294,
+      "sha256": "783818586ad173f886a7b41f0a7060a810d6ab1861304f3d685986b5b9e83a55"
+    },
+    {
+      "id": "doc-linked-9",
+      "title": "Preview — A122",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_07.webp",
+      "kind": "product-image",
+      "archiveName": "linked-9-base_aaa_07.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_07.webp",
+      "fetchedAt": "2026-11-27T11:21:26Z",
+      "mediaType": "image/webp",
+      "bytes": 27330,
+      "sha256": "2d7c782438891d4903f037df6d94c898e669b8dd574b96ab36890a592635533e"
+    },
+    {
+      "id": "manufacturer-tree",
+      "title": "Complete pinned M5_Hardware tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "kind": "manufacturer-tree",
+      "archiveName": "manufacturer-tree.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "fetchedAt": "2026-11-27T11:22:38Z",
+      "mediaType": "application/json",
+      "bytes": 244573,
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack official exact SKU A122",
+      "url": "https://docs.m5stack.com/en/products/sku/A122",
+      "kind": "official-docs",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/base/Base_AAA",
+      "fetchedAt": "2026-11-27T11:20:44Z",
+      "mediaType": "text/html",
+      "bytes": 136179,
+      "sha256": "8a19c30974cf6cf76be3bece9437a0ec4bcba84923ad2ec4fb3adf068e84a451",
+      "notes": "Lossless source metadata: {\"archiveIdentityNote\": \"fetchedAt/SHA/bytes/archiveName identify original raw HTTP acquisition. localUrl may identify explicitly separate product-article/code derivative with own SHA. Do not compare derivative SHA to original raw HTTP SHA.\", \"publicArchiveDerivative\": {\"file\": \"official-docs-excerpt.json\", \"method\": \"product article extraction, separate derived archive, original HTTP receipt unchanged\", \"originalBytes\": 136179, \"originalHttpSha256\": \"8a19c30974cf6cf76be3bece9437a0ec4bcba84923ad2ec4fb3adf068e84a451\", \"sha256\": \"05ad68509fd8b053bd1368e9ad1b8fa79169c8154d36278a9f2a9a5181fd9ac5\"}}"
+    },
+    {
+      "id": "compat-product-base-compatible",
+      "title": "Official compatibility data product_base_compatible.json",
+      "url": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "kind": "compatibility-data",
+      "archiveName": "product_base_compatible.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "fetchedAt": "2026-11-27T11:22:51Z",
+      "mediaType": "application/json",
+      "bytes": 15850,
+      "sha256": "1d55f3380b458244701d596affcd4b02f6d24d9324d2ed53d2ccaf4b55334cec",
+      "notes": "Lossless source metadata: {\"acquisitionReceiptIdOriginal\": \"compat-product_base_compatible\"}"
+    },
+    {
+      "id": "compat-product-core-define",
+      "title": "Official compatibility data product_core_define.json",
+      "url": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "kind": "compatibility-data",
+      "archiveName": "product_core_define.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "fetchedAt": "2026-11-27T11:23:01Z",
+      "mediaType": "application/json",
+      "bytes": 19892,
+      "sha256": "d063eb9871a25f0e5399a1bcb80c3e6e59179fc47b07ac919747e6e67cb7ab4e",
+      "notes": "Lossless source metadata: {\"acquisitionReceiptIdOriginal\": \"compat-product_core_define\"}"
+    },
+    {
+      "id": "compat-product-module-compatible",
+      "title": "Official compatibility data product_module_compatible.json",
+      "url": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "kind": "compatibility-data",
+      "archiveName": "product_module_compatible.json",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "fetchedAt": "2026-11-27T11:22:56Z",
+      "mediaType": "application/json",
+      "bytes": 40341,
+      "sha256": "63b9a6fe1a525acd111b5ffe73ed3fa62b065ba2c5b6e58b344c0addde6ddf34",
+      "notes": "Lossless source metadata: {\"acquisitionReceiptIdOriginal\": \"compat-product_module_compatible\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "A122 official product photograph 1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba19cb58-cf68-4346-b53f-cefaf6b6459f.jpg?v=1660288972",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba19cb58-cf68-4346-b53f-cefaf6b6459f.jpg?v=1660288972",
+      "fetchedAt": "2026-11-27T11:22:38Z",
+      "mediaType": "image/jpeg",
+      "bytes": 62293,
+      "sha256": "cd97537d3923662f9853deb39a0b22da41ed3faa4608f617434edbe515a6dba6"
+    },
+    {
+      "id": "photo-10",
+      "title": "A122 official product photograph 10",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_4189041f-e84a-4fea-b0c4-9125ce494c3e.jpg?v=1660288973",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-10.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_4189041f-e84a-4fea-b0c4-9125ce494c3e.jpg?v=1660288973",
+      "fetchedAt": "2026-11-27T11:22:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28844,
+      "sha256": "6a825535f2fa3ff5b62694a624599b0771fe2e414a9778d7797f89564f0078bb"
+    },
+    {
+      "id": "photo-2",
+      "title": "A122 official product photograph 2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_077ac6dd-c243-4713-aebc-5668d96dc4cd.jpg?v=1660288972",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_077ac6dd-c243-4713-aebc-5668d96dc4cd.jpg?v=1660288972",
+      "fetchedAt": "2026-11-27T11:22:38Z",
+      "mediaType": "image/jpeg",
+      "bytes": 117858,
+      "sha256": "d0202037428e596732c1bde03644dcc972e5f491f42406968cc5e57abe198e36"
+    },
+    {
+      "id": "photo-3",
+      "title": "A122 official product photograph 3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_8bb8ac64-1161-4c13-83d3-783d1be2a632.jpg?v=1660288973",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_8bb8ac64-1161-4c13-83d3-783d1be2a632.jpg?v=1660288973",
+      "fetchedAt": "2026-11-27T11:22:38Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36167,
+      "sha256": "4113c135891fd07608b93827662eebbe23da40412d9e9d1fd97ec5b532a6e8fe"
+    },
+    {
+      "id": "photo-4",
+      "title": "A122 official product photograph 4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7a6f88ee-88ba-44ec-8150-0616d001340e.jpg?v=1660288972",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7a6f88ee-88ba-44ec-8150-0616d001340e.jpg?v=1660288972",
+      "fetchedAt": "2026-11-27T11:22:38Z",
+      "mediaType": "image/jpeg",
+      "bytes": 47187,
+      "sha256": "7033da92540449378c7596358559fd3b71df9415ba937a234c7e49b94e18d1ca"
+    },
+    {
+      "id": "photo-5",
+      "title": "A122 official product photograph 5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_1c971cf4-54c1-4bb2-b423-e3f01c5de691.jpg?v=1660288972",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_1c971cf4-54c1-4bb2-b423-e3f01c5de691.jpg?v=1660288972",
+      "fetchedAt": "2026-11-27T11:22:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28611,
+      "sha256": "7122d2aa26e7531347dc11c7b2ec57c3cfc8ff9ab69a36bb35816041a5ccf290"
+    },
+    {
+      "id": "photo-6",
+      "title": "A122 official product photograph 6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_11846c44-7cd4-464b-a7d1-473c44a45466.jpg?v=1660288972",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_11846c44-7cd4-464b-a7d1-473c44a45466.jpg?v=1660288972",
+      "fetchedAt": "2026-11-27T11:22:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 28718,
+      "sha256": "27a7d14aae5c22a6e6212b596d5f2186e048941d723af556f5d6d9b5a9c8a6be"
+    },
+    {
+      "id": "photo-7",
+      "title": "A122 official product photograph 7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2652658c-96a2-4972-b85a-ec68d7846834.jpg?v=1660288973",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2652658c-96a2-4972-b85a-ec68d7846834.jpg?v=1660288973",
+      "fetchedAt": "2026-11-27T11:22:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 58804,
+      "sha256": "6eaa71a225c6d6350e845ab5b7565565f8769d6611315ad7cf6c97cfc424ff6b"
+    },
+    {
+      "id": "photo-8",
+      "title": "A122 official product photograph 8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c1a2aa68-4140-470d-b736-ba3be9f81f27.jpg?v=1660288972",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c1a2aa68-4140-470d-b736-ba3be9f81f27.jpg?v=1660288972",
+      "fetchedAt": "2026-11-27T11:22:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 44737,
+      "sha256": "eae5f5b07ec814478665fc45572551e07ce5d93f83a8dfc415a36f94373d426e"
+    },
+    {
+      "id": "photo-9",
+      "title": "A122 official product photograph 9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_889045c7-aa7a-45ed-b430-d1f2e94a280b.jpg?v=1660288973",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-9.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_889045c7-aa7a-45ed-b430-d1f2e94a280b.jpg?v=1660288973",
+      "fetchedAt": "2026-11-27T11:22:50Z",
+      "mediaType": "image/jpeg",
+      "bytes": 49002,
+      "sha256": "2467e2775eb28f575414dca847dd7bcea1fd41ad2c51561e9bb0d19fb0f28335"
+    },
+    {
+      "id": "product-page",
+      "title": "Official M5Stack storefront product JSON A122",
+      "url": "https://shop.m5stack.com/products/base-aaa-battery-holder.json",
+      "kind": "product-page",
+      "archiveName": "shop-product.json",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/base-aaa-battery-holder.json",
+      "fetchedAt": "2026-11-27T11:22:31Z",
+      "mediaType": "application/json",
+      "bytes": 12590,
+      "sha256": "b40771f8353c7619b1ed22aff59f6b28819d1ccd2cd831e0f351656b65be85a9"
+    },
+    {
+      "id": "photo-front",
+      "title": "A122 official product photograph 7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2652658c-96a2-4972-b85a-ec68d7846834.jpg?v=1660288973",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2652658c-96a2-4972-b85a-ec68d7846834.jpg?v=1660288973",
+      "fetchedAt": "2026-11-27T11:22:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 58804,
+      "sha256": "6eaa71a225c6d6350e845ab5b7565565f8769d6611315ad7cf6c97cfc424ff6b",
+      "notes": "Source alias of same exact acquired bytes; not a second HTTP request. Lossless source metadata: {\"acquisitionIdOriginal\": \"photo-7\"}"
+    },
+    {
+      "id": "photo-back",
+      "title": "A122 official product photograph 8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c1a2aa68-4140-470d-b736-ba3be9f81f27.jpg?v=1660288972",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-8.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c1a2aa68-4140-470d-b736-ba3be9f81f27.jpg?v=1660288972",
+      "fetchedAt": "2026-11-27T11:22:44Z",
+      "mediaType": "image/jpeg",
+      "bytes": 44737,
+      "sha256": "eae5f5b07ec814478665fc45572551e07ce5d93f83a8dfc415a36f94373d426e",
+      "notes": "Source alias of same exact acquired bytes; not a second HTTP request. Lossless source metadata: {\"acquisitionIdOriginal\": \"photo-8\"}"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "A122 official product photograph 1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba19cb58-cf68-4346-b53f-cefaf6b6459f.jpg?v=1660288972",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba19cb58-cf68-4346-b53f-cefaf6b6459f.jpg?v=1660288972",
+      "fetchedAt": "2026-11-27T11:22:38Z",
+      "mediaType": "image/jpeg",
+      "bytes": 62293,
+      "sha256": "cd97537d3923662f9853deb39a0b22da41ed3faa4608f617434edbe515a6dba6",
+      "notes": "Source alias of same exact acquired bytes; not a second HTTP request. Lossless source metadata: {\"acquisitionIdOriginal\": \"photo-1\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "Base AAA Model Size PDF — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "linked-2-base-aaa_v2-A122.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "fetchedAt": "2026-11-27T11:21:14Z",
+      "mediaType": "application/pdf",
+      "bytes": 114725,
+      "sha256": "fa54c696261a4a0202a46c5371ee5f71837c1de1a2c61a289bb70c2d35b8038e",
+      "notes": "Source alias of same exact acquired bytes; not a second HTTP request. Lossless source metadata: {\"acquisitionIdOriginal\": \"doc-linked-2\"}"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Base AAA Model Size PDF — A122",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "kind": "dimension-drawing",
+      "archiveName": "linked-2-base-aaa_v2-A122.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "fetchedAt": "2026-11-27T11:21:14Z",
+      "mediaType": "application/pdf",
+      "bytes": 114725,
+      "sha256": "fa54c696261a4a0202a46c5371ee5f71837c1de1a2c61a289bb70c2d35b8038e",
+      "notes": "Source alias of same exact acquired bytes; not a second HTTP request. Lossless source metadata: {\"acquisitionIdOriginal\": \"doc-linked-2\"}"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic official electrical/mechanical requirements",
+      "url": "https://www.sparkfun.com/qwiic",
+      "kind": "interface-standard",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-27T11:38:39Z",
+      "mediaType": "text/html",
+      "bytes": 963221,
+      "sha256": "1aed5f984c398c2df9ca0dfba29802595985bffad4fc89ac0706718d091a29bf",
+      "notes": "Local archive is a separate technical excerpt at web/platform/assets/m5-accessory-batch46-shared/qwiic-requirements-excerpt.json SHA256=e870cbcfd740d0037d5369f7093d967181e9ab0016e7c06b5b4292809b5f7a6d; original HTTP SHA/bytes/time remain this source receipt."
+    }
+  ],
+  "assets": [
+    {
+      "id": "archive-manufacturer-license",
+      "sourceId": "manufacturer-license",
+      "role": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "localUrl": "./assets/m5stack-base-aaa-a122/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "archive-doc-linked-1",
+      "sourceId": "doc-linked-1",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/SCH_Base_AAA_V1.0.pdf",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-1-SCH_Base_AAA_V1.0.pdf"
+    },
+    {
+      "id": "archive-doc-linked-10",
+      "sourceId": "doc-linked-10",
+      "role": "product-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_08.webp",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-10-base_aaa_08.webp"
+    },
+    {
+      "id": "archive-doc-linked-11",
+      "sourceId": "doc-linked-11",
+      "role": "product-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/Base_AAA_1.jpg",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-11-Base_AAA_1.jpg"
+    },
+    {
+      "id": "archive-doc-linked-12",
+      "sourceId": "doc-linked-12",
+      "role": "product-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/Base_AAA_2.jpg",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-12-Base_AAA_2.jpg"
+    },
+    {
+      "id": "archive-doc-linked-13",
+      "sourceId": "doc-linked-13",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/SCH_Base_AAA_V1.0_sch_01.png",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-13-SCH_Base_AAA_V1.0_sch_01.png"
+    },
+    {
+      "id": "archive-doc-linked-14",
+      "sourceId": "doc-linked-14",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122_page_01.png",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-14-base-aaa_v2-A122_page_01.png"
+    },
+    {
+      "id": "archive-doc-linked-2",
+      "sourceId": "doc-linked-2",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-2-base-aaa_v2-A122.pdf"
+    },
+    {
+      "id": "archive-doc-linked-3",
+      "sourceId": "doc-linked-3",
+      "role": "product-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_01.webp",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-3-base_aaa_01.webp"
+    },
+    {
+      "id": "archive-doc-linked-4",
+      "sourceId": "doc-linked-4",
+      "role": "product-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_02.webp",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-4-base_aaa_02.webp"
+    },
+    {
+      "id": "archive-doc-linked-5",
+      "sourceId": "doc-linked-5",
+      "role": "product-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/A122-package.jpg",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-5-A122-package.jpg"
+    },
+    {
+      "id": "archive-doc-linked-6",
+      "sourceId": "doc-linked-6",
+      "role": "product-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_04.webp",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-6-base_aaa_04.webp"
+    },
+    {
+      "id": "archive-doc-linked-7",
+      "sourceId": "doc-linked-7",
+      "role": "product-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_05.webp",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-7-base_aaa_05.webp"
+    },
+    {
+      "id": "archive-doc-linked-8",
+      "sourceId": "doc-linked-8",
+      "role": "product-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_06.webp",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-8-base_aaa_06.webp"
+    },
+    {
+      "id": "archive-doc-linked-9",
+      "sourceId": "doc-linked-9",
+      "role": "product-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/base_aaa/base_aaa_07.webp",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-9-base_aaa_07.webp"
+    },
+    {
+      "id": "archive-manufacturer-tree",
+      "sourceId": "manufacturer-tree",
+      "role": "manufacturer-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "localUrl": "./assets/m5stack-base-aaa-a122/manufacturer-tree.json"
+    },
+    {
+      "id": "archive-official-docs",
+      "sourceId": "official-docs",
+      "role": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/A122",
+      "localUrl": "./assets/m5stack-base-aaa-a122/official-docs-excerpt.json"
+    },
+    {
+      "id": "archive-compat-product-base-compatible",
+      "sourceId": "compat-product-base-compatible",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_base_compatible.json",
+      "localUrl": "./assets/m5stack-base-aaa-a122/product_base_compatible.json"
+    },
+    {
+      "id": "archive-compat-product-core-define",
+      "sourceId": "compat-product-core-define",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "localUrl": "./assets/m5stack-base-aaa-a122/product_core_define.json"
+    },
+    {
+      "id": "archive-compat-product-module-compatible",
+      "sourceId": "compat-product-module-compatible",
+      "role": "compatibility-data",
+      "url": "https://docs.m5stack.com/compatible/product_module_compatible.json",
+      "localUrl": "./assets/m5stack-base-aaa-a122/product_module_compatible.json"
+    },
+    {
+      "id": "archive-photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba19cb58-cf68-4346-b53f-cefaf6b6459f.jpg?v=1660288972",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-1.jpg"
+    },
+    {
+      "id": "archive-photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_4189041f-e84a-4fea-b0c4-9125ce494c3e.jpg?v=1660288973",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-10.jpg"
+    },
+    {
+      "id": "archive-photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_077ac6dd-c243-4713-aebc-5668d96dc4cd.jpg?v=1660288972",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-2.jpg"
+    },
+    {
+      "id": "archive-photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_8bb8ac64-1161-4c13-83d3-783d1be2a632.jpg?v=1660288973",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-3.jpg"
+    },
+    {
+      "id": "archive-photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_7a6f88ee-88ba-44ec-8150-0616d001340e.jpg?v=1660288972",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-4.jpg"
+    },
+    {
+      "id": "archive-photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_1c971cf4-54c1-4bb2-b423-e3f01c5de691.jpg?v=1660288972",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-5.jpg"
+    },
+    {
+      "id": "archive-photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_11846c44-7cd4-464b-a7d1-473c44a45466.jpg?v=1660288972",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-6.jpg"
+    },
+    {
+      "id": "archive-photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2652658c-96a2-4972-b85a-ec68d7846834.jpg?v=1660288973",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-7.jpg"
+    },
+    {
+      "id": "archive-photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c1a2aa68-4140-470d-b736-ba3be9f81f27.jpg?v=1660288972",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-8.jpg"
+    },
+    {
+      "id": "archive-photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_889045c7-aa7a-45ed-b430-d1f2e94a280b.jpg?v=1660288973",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-9.jpg"
+    },
+    {
+      "id": "archive-product-page",
+      "sourceId": "product-page",
+      "role": "product-page",
+      "url": "https://shop.m5stack.com/products/base-aaa-battery-holder.json",
+      "localUrl": "./assets/m5stack-base-aaa-a122/shop-product.json"
+    },
+    {
+      "id": "archive-photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2652658c-96a2-4972-b85a-ec68d7846834.jpg?v=1660288973",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-7.jpg"
+    },
+    {
+      "id": "archive-photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c1a2aa68-4140-470d-b736-ba3be9f81f27.jpg?v=1660288972",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-8.jpg"
+    },
+    {
+      "id": "archive-photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_ba19cb58-cf68-4346-b53f-cefaf6b6459f.jpg?v=1660288972",
+      "localUrl": "./assets/m5stack-base-aaa-a122/reference-photo-1.jpg"
+    },
+    {
+      "id": "archive-dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-2-base-aaa_v2-A122.pdf"
+    },
+    {
+      "id": "archive-dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/533/base-aaa_v2-A122.pdf",
+      "localUrl": "./assets/m5stack-base-aaa-a122/linked-2-base-aaa_v2-A122.pdf"
+    },
+    {
+      "id": "archive-qwiic-spec",
+      "sourceId": "qwiic-spec",
+      "role": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "localUrl": "./assets/m5-accessory-batch46-shared/qwiic-requirements-excerpt.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-engineering",
+      "label": "Full PCB engineering",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-back",
+        "dimensions"
+      ],
+      "notes": "Only own source-visible board envelope is estimated.1mm display thickness/hidden routing and exact drill map remain unknown; red panel geometry/appearance does not establish internal engineering."
+    },
+    {
+      "id": "physical-pin1-and-fit",
+      "label": "Per-port physical pin1, mirrored mating and fit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-front",
+        "photo-back",
+        "dimensions"
+      ],
+      "notes": "No connected anchors/cables. Electrical net tables alone do not certify each socket local pin1/fit."
+    },
+    {
+      "id": "purchased-revision",
+      "label": "Actual purchased hardware revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKU/document versions retained independently; no physical unit verified."
+    },
+    {
+      "id": "browser-and-hardware",
+      "label": "BrowserWebGL,1:1photo fit and physical/guest acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "CPU actualThree geometry checks are separate from browser/guest/hardware verification."
+    }
+  ],
+  "collectionNotes": [
+    "Fresh source acquisition after lost unpublished checkpoint; no historical artifact/CPU hash reused.",
+    "Models are visual-only. Electrical/topology/firmware source facts do not implement or certify guest behavior.",
+    "Original HTTP source receipts remain exact; public product-article/code derivatives have separately declared SHA/bytes and are never passed off as original raw HTTP.",
+    "Pure loose screws/keys/extension cables are not separate consumable SKUs; included functional batteries/servos/antenna remain required partial gaps."
+  ]
+}
