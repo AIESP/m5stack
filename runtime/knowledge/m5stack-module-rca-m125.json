@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-rca-m125",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-rca-m125",
+  "title": "M5Stack RCA Module13.2 · M125",
+  "summary": "PCM5102 / MP1584 功能配件，主机不随附。独立外观与接口知识；客体路由尚未实现。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0"
+  ],
+  "updatedAt": "2026-11-27T14:07:27Z",
+  "hardwareRevision": "M125; exact production subrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M125",
+    "controller": "PCM5102 / MP1584"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与身份",
+      "value": {
+        "sku": "M125",
+        "controller": "PCM5102 / MP1584",
+        "hostIncluded": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "electrical-boundaries",
+      "label": "独立供电/逻辑/信号与来源冲突",
+      "value": {
+        "dac": "PCM5102 stereo I2S, not I2C amplifier",
+        "coreI2S": {
+          "BCK": 13,
+          "DIN": 15,
+          "LRCK": 0
+        },
+        "core2I2S": {
+          "BCK": 19,
+          "DIN": 2,
+          "LRCK": 0
+        },
+        "cvbs": "S1 GPIO25/26, L2 label4.7R not4.7k,75RtoAGND. Composite CVBS not Y/C.",
+        "power": "DC9–24V MP1584buck5V, BL8075LDO3V3 suppliesPCM5102.",
+        "grovePortC": {
+          "schematicJ1Pins": {
+            "1": "RX",
+            "2": "TX",
+            "3": "VCC_5V",
+            "4": "GND"
+          },
+          "classicHostNets": {
+            "TX": 17,
+            "RX": 16
+          },
+          "function": "Manufacturer documented hostUART breakout. It is not an independentI2C endpoint or MCUexpander/Hub. Future hostGPIO repurposing requires implementedrouting and verifiedvoltage/pin1; no directQwiic compatibility approved.",
+          "physicalFrame": "Schematic symbol pinlabels alone do not establish the3D socketfront/plugwireview. No matinganchor or colorwire routing approved."
+        },
+        "sourceNumberingConventions": {
+          "currentDocsMbus": {
+            "BCK": 22,
+            "DIN": 23,
+            "LRCK": 24,
+            "GND": [
+              1,
+              3,
+              5
+            ],
+            "5V": 28
+          },
+          "linkedSchematicJ3": {
+            "BCK": "pin21/G13",
+            "DIN": "pin24/G15",
+            "LRCK": "pin23/G0",
+            "GND": [
+              2,
+              4,
+              6
+            ],
+            "VCC_5V": 27
+          },
+          "boundary": "Each adjacent pair has opposite odd/even labeling between currentdocs grid and linkedSCH symbol. Preserve both sourceframes; GPIO13/15/0 currentprintedCore mapping agrees with SCHnetlabels. Do not infer physicalpin1/cable/mating or silentlyrenumber by one view."
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "aux-image-1",
+        "reference-0",
+        "reference-2",
+        "reference-3",
+        "reference-4",
+        "photo-5",
+        "photo-6"
+      ]
+    },
+    {
+      "id": "dimension-scope",
+      "label": "主机身与未连接检查布局",
+      "value": {
+        "primary": [
+          59.2,
+          54,
+          19.7
+        ],
+        "case": [
+          54,
+          54,
+          13.2
+        ],
+        "modelScope": "Complete primary module source scope; visible component geometry estimated, no exact mechanical fit.",
+        "hiddenGeometry": "Explicit estimates; no manufacturing PCB/layout/fit."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "reference-1"
+      ],
+      "method": "Reviewed exactSKU dimensions/photos, separately calculated full actualThree layout.",
+      "uncertainty": "+/-0.8mm visibleposes,+/-1.5mm hiddenheights; DMX3pinboard+/-3mm; no1:1camera/physicalfit."
+    },
+    {
+      "id": "native-cad-investigation",
+      "label": "固定完整树/精确型号/结构链接与footprint调查",
+      "value": {
+        "revision": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+        "candidatePaths": [],
+        "review": {
+          "repositoryRevision": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf",
+          "completeTreeEntries": 996,
+          "truncated": false,
+          "matchedPaths": [
+            "Products/U155_Unit_RCA/Structures/Unit_RCA.stl"
+          ],
+          "finding": "DifferentSKU U155UnitRCA only; no exactModuleM125/nativeassembly/embeddedfootprint linked from current exactdocs. No unrelatedCADused.",
+          "sourceIds": [
+            "hardware-tree",
+            "official-docs"
+          ]
+        },
+        "usedNativeProductionGeometry": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "hardware-tree"
+      ]
+    },
+    {
+      "id": "mbus-visible-pose-audit",
+      "label": "上下排M-Bus可见位置与未知插合边界",
+      "value": {
+        "upperCenterXmm": 19.05,
+        "upperObservedSourcePlaneXmm": 19.167430877685547,
+        "upperSourcePlaneDisplayFitToleranceMm": 0.8,
+        "lowerCenterXmm": 20.1,
+        "lowerMeasurement": {
+          "sourceId": "photo-6",
+          "sourceSha256": "96d0e031904fb915de238ac01286b41bfdd10b3d45434e43f11483f74b126ba4",
+          "sampleCount": 30,
+          "originalColumnMeanPx": [
+            [
+              207.5429289391063,
+              400.6197557751368
+            ],
+            [
+              183.6058874365398,
+              400.5673860016044
+            ]
+          ],
+          "projectedColumnMeansMm": [
+            18.831409327189128,
+            21.435098139444985
+          ],
+          "projectedCenterXmm": 20.133253733317055,
+          "sourcePlaneXYDisplayFitToleranceMm": 0.2,
+          "physicalCameraCalibration": "unknown; lowerface is not coplanar with source4hole reference, so projectedXY is not certifiedphysicalXYZ.",
+          "nominalContactPitchMm": 2.54,
+          "pitchBasis": "Nominaldisplay grid, measured sourcepitch/height/parallax differs; not a manufacturing tolerance.",
+          "bodyHeightEstimateMm": 5.4,
+          "bodyHeightUncertaintyMm": 1,
+          "bodyTop": "Estimated ownPCB underside, nogap",
+          "bodyFaceZmm": 7.8,
+          "hiddenContactRear": "Estimated ending flush at PCBunderside; no inferred electricalconnection.",
+          "componentPartNumber": "unknown; no generic supplier component accepted as exactSKU",
+          "referenceRoles": {
+            "ownBackPhoto": "visibleXYwell/body fit",
+            "ownModelSize": "caseenvelope/referencehole pitch only; lower socket itself not drawn"
+          },
+          "derivedMeasurementFile": "docs/platform/research/accessory-batch54-mbus-source-register.json",
+          "derivedMeasurementSha256": "b74a1123fdb7b3367dd65c0b313d9e2ac5cab4366feae89052bf0522adbc5615"
+        },
+        "rejectedLowerCenterXmm": 21.6,
+        "sourcePlaneDisplayFitToleranceMm": 0.2,
+        "parallaxSensitivityScenario": {
+          "assumption": "Illustrative weak-perspective local pitch rescale to nominal display2.54mm only; not actual camera calibration or a certified physical bound.",
+          "observedProjectedPitchMm": 2.6036888122558572,
+          "rescaledCenterXmm": 19.640774366702654,
+          "visualScenarioBracketMm": [
+            19.440774366702655,
+            20.333253733317054
+          ]
+        },
+        "physicalPin1AndMating": "unknown; anchors disabled; upper/lower visible seat offsets do not prove a pin/contact path"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-5",
+        "reference-1",
+        "photo-6"
+      ],
+      "method": "Own original pixel metal/well centroids remeasured independently through frozen four-hole reference homography. Visible lowerbody seats estimated flush below own PCB with explicitly bounded height. Wrong21.6 rejected, not retained under wider tolerance.",
+      "uncertainty": "Projected source-plane display coordinates only: elevated/socket faces are not coplanar with referenceholes. Camera/parallax/hidden tails/partnumber/stacking and electrical connection remain unknown. Bodyheight bounds are visual estimates, not manufacturer dimensions."
+    },
+    {
+      "id": "official-table-0",
+      "label": "Specifications",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "Stereo Audio DAC Chip",
+          "PCM5102APWR"
+        ],
+        [
+          "Interface",
+          "RCA female socket"
+        ],
+        [
+          "Channel",
+          "1 CVBS video output interface (switchable between GPIO25 and GPIO26)"
+        ],
+        [
+          "Output Signal",
+          "Audio and video (also supports 3.5mm headphone jack output)"
+        ],
+        [
+          "DC-DC",
+          "MP1584EN"
+        ],
+        [
+          "DC Power Port",
+          "Input: DC 9–24V, compatible with DC5521 (5.5 × 2.1 mm) plug, center positive"
+        ],
+        [
+          "Stereo Audio DAC Chip",
+          "PCM5102APWR"
+        ],
+        [
+          "Product Size",
+          "54.0 x 54.0 x 13.2mm"
+        ],
+        [
+          "Product Weight",
+          "22.6g"
+        ],
+        [
+          "Package Size",
+          "134.0 x 95.0 x 20.0mm"
+        ],
+        [
+          "Gross Weight",
+          "42.2g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-table-1",
+      "label": "M5-Bus",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          ""
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          ""
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          ""
+        ],
+        [
+          "",
+          "7",
+          "8",
+          "VIDEO_SIG"
+        ],
+        [
+          "",
+          "9",
+          "10",
+          "VIDEO_SIG"
+        ],
+        [
+          "",
+          "11",
+          "12",
+          ""
+        ],
+        [
+          "",
+          "13",
+          "14",
+          ""
+        ],
+        [
+          "PORT.C",
+          "15",
+          "16",
+          "PORT.C"
+        ],
+        [
+          "",
+          "17",
+          "18",
+          ""
+        ],
+        [
+          "",
+          "19",
+          "20",
+          ""
+        ],
+        [
+          "",
+          "21",
+          "22",
+          "BCK"
+        ],
+        [
+          "DIN",
+          "23",
+          "24",
+          "LRCK"
+        ],
+        [
+          "HPWR",
+          "25",
+          "26",
+          ""
+        ],
+        [
+          "HPWR",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "HPWR",
+          "29",
+          "30",
+          "BAT"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "software-and-firmware-investigation",
+      "label": "具体配件官方软件与内部固件调查",
+      "value": {
+        "links": [
+          {
+            "url": "https://github.com/m5stack/M5Stack/tree/master/examples/Unit/RCA",
+            "label": "Module13.2 RCA Example with M5Core",
+            "heading": "Arduino"
+          },
+          {
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/module/Module13.2_RCA.pdf",
+            "label": "PDF",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/uiflow/m5burner/intro",
+            "label": "M5Burner",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/guide/ezdata2/getting_started",
+            "label": "EzData 2.0",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/guide/tools/easyloader_packer",
+            "label": "EasyLoader Packer",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/guide/tools/vlw_font_creator",
+            "label": "VLW Font Creator",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/download",
+            "label": "Device USB Driver",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/products",
+            "label": "Product Documents",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/uiflow/uiflow_web",
+            "label": "UiFlow1",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/uiflow2/uiflow_web",
+            "label": "UiFlow2",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/arduino/arduino_ide",
+            "label": "Arduino",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/esp_idf/esp_idf",
+            "label": "ESP-IDF",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/compute/overview",
+            "label": "Linux & Edge AI",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/stackflow/overview",
+            "label": "StackFlow AI",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/homeassistant/overview",
+            "label": "Home Assistant",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/guide/overview",
+            "label": "Product Guides",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/certification",
+            "label": "Product Certifications",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/product_i2c_addr",
+            "label": "I2C Table",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/products_selector/m5core_compare",
+            "label": "Product Selector",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://github.com/m5stack/M5_Hardware",
+            "label": "Hardware Design Files",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/history",
+            "label": "Release History",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/compatible_stack",
+            "label": "Stack Compatibility",
+            "heading": "UiFlow2"
+          },
+          {
+            "url": "https://docs.m5stack.com/en/guide/basics/stack_screw_length",
+            "label": "Stack Screw Length",
+            "heading": "UiFlow2"
+          }
+        ],
+        "role": "Hostexamples/moduleinternalfirmware references, not a new ESP32host or verified factoryimage. No downloaded firmwarebinary/guestroute.",
+        "defaultAccessoryFirmware": null
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M125",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_RCA",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:32:59Z",
+      "mediaType": "text/html",
+      "bytes": 135391,
+      "sha256": "6b861a61fb19d3b76515477d3086621bfb0f6ccbad8ae56ead63e0edab98e00e",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Original/receipt retained in caller research cache with originalURL/finalURL/UTC/SHA/bytes; rawHTML and thirdparty manuals/internalFWsource are research-only, not firmware binaries or frozen geometry dependencies."
+    },
+    {
+      "id": "docs-photo-0",
+      "title": "photo-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-047dda32-31a1-4ce6-a6d4-910aa511caa5.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA%20Module%2013.2/img-047dda32-31a1-4ce6-a6d4-910aa511caa5.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:33:06Z",
+      "mediaType": "image/webp",
+      "bytes": 96706,
+      "sha256": "d185f295b28ae79c4af4f7fc40fd821e91f5cd1ac953c235e1aa20f2fea47b8d",
+      "archiveName": "photo-0.webp",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "docs-photo-1",
+      "title": "photo-1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-b61871cb-84ef-443c-938e-cb74fb64c83a.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA%20Module%2013.2/img-b61871cb-84ef-443c-938e-cb74fb64c83a.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:33:13Z",
+      "mediaType": "image/webp",
+      "bytes": 73134,
+      "sha256": "b59dd2297f30016f29af7ef78453d2f70e27fbd19c66c2411d161cd07c4fc34c",
+      "archiveName": "photo-1.webp",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "aux-image-0",
+      "title": "photo-2",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/985/M125-package.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/985/M125-package.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:33:20Z",
+      "mediaType": "image/jpg",
+      "bytes": 116933,
+      "sha256": "732ad49ea9913dd0496d0be8cc25ca70f70f7b34a68edf3031bcba24cb6ee03d",
+      "archiveName": "aux-image-0.jpg",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "docs-photo-2",
+      "title": "photo-3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-95d097e0-acc0-4905-a1aa-12a654d495b3.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA%20Module%2013.2/img-95d097e0-acc0-4905-a1aa-12a654d495b3.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:33:28Z",
+      "mediaType": "image/webp",
+      "bytes": 73134,
+      "sha256": "b59dd2297f30016f29af7ef78453d2f70e27fbd19c66c2411d161cd07c4fc34c",
+      "archiveName": "photo-2.webp",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "docs-photo-3",
+      "title": "photo-4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-28b6ae0d-eb10-448d-82dd-1e1077d5798e.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA%20Module%2013.2/img-28b6ae0d-eb10-448d-82dd-1e1077d5798e.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:33:35Z",
+      "mediaType": "image/webp",
+      "bytes": 38246,
+      "sha256": "999dfe3aa9af9c350f43237a5ed3039d3a7fef07183899331dcfe7c5323454a7",
+      "archiveName": "photo-3.webp",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "docs-photo-4",
+      "title": "photo-5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-27594f4c-8cd3-4dd9-a50f-8f43dc33dc4e.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA%20Module%2013.2/img-27594f4c-8cd3-4dd9-a50f-8f43dc33dc4e.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:33:42Z",
+      "mediaType": "image/webp",
+      "bytes": 35658,
+      "sha256": "b091c43f1926b6ad72acb9e09da55d86a3f798c323bc88e5fdcec9d62219b90b",
+      "archiveName": "photo-4.webp",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "docs-photo-5",
+      "title": "photo-6",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-037a2e12-a60a-4f4c-868e-9cdbfc8c9235.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA%20Module%2013.2/img-037a2e12-a60a-4f4c-868e-9cdbfc8c9235.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:33:51Z",
+      "mediaType": "image/webp",
+      "bytes": 68648,
+      "sha256": "8611f83af6d9d148b0957b01e409050410249757abd8e7a0d0063af3ab033490",
+      "archiveName": "photo-5.webp",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "docs-photo-6",
+      "title": "photo-7",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-8407d8f0-1c26-416d-a334-f5aea37b18e8.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA%20Module%2013.2/img-8407d8f0-1c26-416d-a334-f5aea37b18e8.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:33:59Z",
+      "mediaType": "image/webp",
+      "bytes": 83748,
+      "sha256": "20f7ada3710973cc748555c4a89a3ecf3ed8c611d94ff82d34d357ebe7fe4654",
+      "archiveName": "photo-6.webp",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "aux-image-1",
+      "title": "photo-8",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/552/SCH_Module_RCA_V1.0_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/552/SCH_Module_RCA_V1.0_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:34:06Z",
+      "mediaType": "image/jpg",
+      "bytes": 814693,
+      "sha256": "3161ea60c4286cbeaa95c580d5b9f32fafc7864418cc15ebe18b2f72416394dc",
+      "archiveName": "aux-image-1.png",
+      "kind": "schematic"
+    },
+    {
+      "id": "official-shop",
+      "title": "official-shop",
+      "url": "https://shop.m5stack.com/products/rca-audio-video-composite-module-13-2.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/rca-audio-video-composite-module-13-2.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:40:33Z",
+      "mediaType": "application/json",
+      "bytes": 12753,
+      "sha256": "9f6a0f8bb932f8c6877a1b8a7db4da4a1c31bd7d58b05e713e815c10850d5088",
+      "archiveName": "shop-product.json",
+      "kind": "product-doc",
+      "notes": "Original/receipt retained in caller research cache with originalURL/finalURL/UTC/SHA/bytes; rawHTML and thirdparty manuals/internalFWsource are research-only, not firmware binaries or frozen geometry dependencies."
+    },
+    {
+      "id": "shop-photo-0",
+      "title": "shop-photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e3be1b28-7c35-4821-8b21-b6fc51c7ad1e.jpg?v=1670578798",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e3be1b28-7c35-4821-8b21-b6fc51c7ad1e.jpg?v=1670578798",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:40:39Z",
+      "mediaType": "image/jpeg",
+      "bytes": 75071,
+      "sha256": "92d9bc8d2a11fe98e186ad7ad170b3b5b7a6b8e72ebdea6ef50db8c49fe824ee",
+      "archiveName": "shop-photo-0.jpg",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "shop-photo-1",
+      "title": "shop-photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_19179236-aa22-4b14-b5b8-737f3ab597ad.jpg?v=1670578801",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_19179236-aa22-4b14-b5b8-737f3ab597ad.jpg?v=1670578801",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:40:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 121483,
+      "sha256": "c800ea5195a9ae3238074f65b1804240c237c702ad52849789badd46d6f52f0e",
+      "archiveName": "shop-photo-1.jpg",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "shop-photo-2",
+      "title": "shop-photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_1911d27d-3606-43fa-b6a0-540a9be00025.jpg?v=1670578800",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_1911d27d-3606-43fa-b6a0-540a9be00025.jpg?v=1670578800",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 72785,
+      "sha256": "9584487e4053c85dffabde68b21d1afc08c7d22713441300787cdf72ac4c8894",
+      "archiveName": "shop-photo-2.jpg",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "shop-photo-3",
+      "title": "shop-photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_cc544e0a-8ff7-4bb5-842b-a3528cb797c4.jpg?v=1670578798",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_cc544e0a-8ff7-4bb5-842b-a3528cb797c4.jpg?v=1670578798",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:10Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41202,
+      "sha256": "41cbd52bce469f105e55f601175cae2d2a238322283318a3ce922107ed3be80e",
+      "archiveName": "shop-photo-3.jpg",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "shop-photo-4",
+      "title": "shop-photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_cca6cf59-d781-4f68-af7d-6da465f06a04.jpg?v=1670578798",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_cca6cf59-d781-4f68-af7d-6da465f06a04.jpg?v=1670578798",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:22Z",
+      "mediaType": "image/jpeg",
+      "bytes": 35268,
+      "sha256": "aaae0f25d51d6e79bcd97c843f3f1648d80d2ef78881fdc629bae5c8ec32f71f",
+      "archiveName": "shop-photo-4.jpg",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "shop-photo-5",
+      "title": "shop-photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_e9a83866-7b05-44b2-9e63-06ca0ccaf663.jpg?v=1670578800",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_e9a83866-7b05-44b2-9e63-06ca0ccaf663.jpg?v=1670578800",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 72634,
+      "sha256": "97b67f6b07a8af032915f747188e1728a8780fa281bd1005b85ecb939ea67463",
+      "archiveName": "shop-photo-5.jpg",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "shop-photo-6",
+      "title": "shop-photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_5e1d1ca2-7b31-49e2-9531-8e0715df8197.jpg?v=1670578799",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_5e1d1ca2-7b31-49e2-9531-8e0715df8197.jpg?v=1670578799",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:34Z",
+      "mediaType": "image/jpeg",
+      "bytes": 86747,
+      "sha256": "96d0e031904fb915de238ac01286b41bfdd10b3d45434e43f11483f74b126ba4",
+      "archiveName": "shop-photo-6.jpg",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "shop-photo-7",
+      "title": "shop-photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M125-package.webp?v=1772614742",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M125-package.webp?v=1772614742",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 63489,
+      "sha256": "573a0235b6919927ed59027754ded24cb7a40ce012aa0e8d9bfd10bda780cf7a",
+      "archiveName": "shop-photo-7.webp",
+      "kind": "manufacturer-photo"
+    },
+    {
+      "id": "reference-0",
+      "title": "Module13.2 RCA Schematics PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/552/SCH_Module_RCA_V1.0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/552/SCH_Module_RCA_V1.0.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:34:13Z",
+      "mediaType": "application/pdf",
+      "bytes": 214191,
+      "sha256": "246c3b105c9073d2a5009a2cd384fe3dab27287ef9976d3f2f34395e4dbb4945",
+      "archiveName": "reference-0.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "reference-1",
+      "title": "Module13.2 RCA Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/985/M125-rcamoudle.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/985/M125-rcamoudle.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:34:20Z",
+      "mediaType": "application/pdf",
+      "bytes": 307152,
+      "sha256": "0a1f27d8b54ab01858aebd05f24cea796a3b4f1254cddba1b00f2ec753ff116c",
+      "archiveName": "reference-1.pdf",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "reference-2",
+      "title": "MP1584EN_LF_Z",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/RCA%20Module%2013.2/MP1584EN_LF_Z.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/RCA%20Module%2013.2/MP1584EN_LF_Z.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:34:28Z",
+      "mediaType": "application/pdf",
+      "bytes": 788618,
+      "sha256": "4a0bb5b53b7787d7a68acd0b91f913a736e8b728a100e55cd0ba9a23c33d81b8",
+      "archiveName": "reference-2.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original/receipt retained in caller research cache with originalURL/finalURL/UTC/SHA/bytes; rawHTML and thirdparty manuals/internalFWsource are research-only, not firmware binaries or frozen geometry dependencies."
+    },
+    {
+      "id": "reference-3",
+      "title": "PCM5102APWR",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/RCA%20Module%2013.2/PCM5102APWR.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/RCA%20Module%2013.2/PCM5102APWR.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:34:35Z",
+      "mediaType": "application/pdf",
+      "bytes": 1982464,
+      "sha256": "80582e8e6a48ad660c703761e0e0441672052302214d5461c44f625c9c11c743",
+      "archiveName": "reference-3.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original/receipt retained in caller research cache with originalURL/finalURL/UTC/SHA/bytes; rawHTML and thirdparty manuals/internalFWsource are research-only, not firmware binaries or frozen geometry dependencies."
+    },
+    {
+      "id": "reference-4",
+      "title": "PDF",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/module/Module13.2_RCA.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/module/Module13.2_RCA.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:34:42Z",
+      "mediaType": "application/pdf",
+      "bytes": 6068329,
+      "sha256": "c50edd168c8e3b3ea67068b9fca03527b5677ef154755e05509e6749fa525b51",
+      "archiveName": "reference-4.pdf",
+      "kind": "component-datasheet",
+      "notes": "Original/receipt retained in caller research cache with originalURL/finalURL/UTC/SHA/bytes; rawHTML and thirdparty manuals/internalFWsource are research-only, not firmware binaries or frozen geometry dependencies."
+    },
+    {
+      "id": "technical-image-0",
+      "title": "technical-image-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/985/M125-rcamoudle_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/985/M125-rcamoudle_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:37:57Z",
+      "mediaType": "image/jpg",
+      "bytes": 795525,
+      "sha256": "7ae38f4aeb54ec2cc6af5afcf46a1b4e424277bd5774ecdbc484456730d6bfad",
+      "archiveName": "technical-image-0.png",
+      "kind": "dimensional-drawing"
+    },
+    {
+      "id": "hardware-tree",
+      "title": "hardware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/18de3bb3087ea617c38642ba3eedd10dc9f17cbf?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:36:55Z",
+      "mediaType": "application/json",
+      "bytes": 244573,
+      "sha256": "7d0a68ee391b9ca701c121913caa84a80b5bc9c683c08b56a00a56faad4d6b38",
+      "archiveName": "hardware-tree.json",
+      "kind": "repository-tree"
+    },
+    {
+      "id": "license",
+      "title": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:36:59Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "kind": "license"
+    },
+    {
+      "id": "photo-0",
+      "title": "shop-photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e3be1b28-7c35-4821-8b21-b6fc51c7ad1e.jpg?v=1670578798",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e3be1b28-7c35-4821-8b21-b6fc51c7ad1e.jpg?v=1670578798",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:40:39Z",
+      "mediaType": "image/jpeg",
+      "bytes": 75071,
+      "sha256": "92d9bc8d2a11fe98e186ad7ad170b3b5b7a6b8e72ebdea6ef50db8c49fe824ee",
+      "archiveName": "shop-photo-0.jpg",
+      "kind": "manufacturer-photo",
+      "notes": "Reviewed model source alias to shop-photo-0; original source URL/time/SHA/bytes unchanged. No gallery-order inference."
+    },
+    {
+      "id": "photo-1",
+      "title": "shop-photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_19179236-aa22-4b14-b5b8-737f3ab597ad.jpg?v=1670578801",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_19179236-aa22-4b14-b5b8-737f3ab597ad.jpg?v=1670578801",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:40:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 121483,
+      "sha256": "c800ea5195a9ae3238074f65b1804240c237c702ad52849789badd46d6f52f0e",
+      "archiveName": "shop-photo-1.jpg",
+      "kind": "manufacturer-photo",
+      "notes": "Reviewed model source alias to shop-photo-1; original source URL/time/SHA/bytes unchanged. No gallery-order inference."
+    },
+    {
+      "id": "photo-2",
+      "title": "shop-photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_1911d27d-3606-43fa-b6a0-540a9be00025.jpg?v=1670578800",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_1911d27d-3606-43fa-b6a0-540a9be00025.jpg?v=1670578800",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:03Z",
+      "mediaType": "image/jpeg",
+      "bytes": 72785,
+      "sha256": "9584487e4053c85dffabde68b21d1afc08c7d22713441300787cdf72ac4c8894",
+      "archiveName": "shop-photo-2.jpg",
+      "kind": "manufacturer-photo",
+      "notes": "Reviewed model source alias to shop-photo-2; original source URL/time/SHA/bytes unchanged. No gallery-order inference."
+    },
+    {
+      "id": "photo-3",
+      "title": "shop-photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_cc544e0a-8ff7-4bb5-842b-a3528cb797c4.jpg?v=1670578798",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_cc544e0a-8ff7-4bb5-842b-a3528cb797c4.jpg?v=1670578798",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:10Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41202,
+      "sha256": "41cbd52bce469f105e55f601175cae2d2a238322283318a3ce922107ed3be80e",
+      "archiveName": "shop-photo-3.jpg",
+      "kind": "manufacturer-photo",
+      "notes": "Reviewed model source alias to shop-photo-3; original source URL/time/SHA/bytes unchanged. No gallery-order inference."
+    },
+    {
+      "id": "photo-4",
+      "title": "shop-photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_cca6cf59-d781-4f68-af7d-6da465f06a04.jpg?v=1670578798",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_cca6cf59-d781-4f68-af7d-6da465f06a04.jpg?v=1670578798",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:22Z",
+      "mediaType": "image/jpeg",
+      "bytes": 35268,
+      "sha256": "aaae0f25d51d6e79bcd97c843f3f1648d80d2ef78881fdc629bae5c8ec32f71f",
+      "archiveName": "shop-photo-4.jpg",
+      "kind": "manufacturer-photo",
+      "notes": "Reviewed model source alias to shop-photo-4; original source URL/time/SHA/bytes unchanged. No gallery-order inference."
+    },
+    {
+      "id": "photo-5",
+      "title": "shop-photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_e9a83866-7b05-44b2-9e63-06ca0ccaf663.jpg?v=1670578800",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_e9a83866-7b05-44b2-9e63-06ca0ccaf663.jpg?v=1670578800",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:29Z",
+      "mediaType": "image/jpeg",
+      "bytes": 72634,
+      "sha256": "97b67f6b07a8af032915f747188e1728a8780fa281bd1005b85ecb939ea67463",
+      "archiveName": "shop-photo-5.jpg",
+      "kind": "manufacturer-photo",
+      "notes": "Reviewed model source alias to shop-photo-5; original source URL/time/SHA/bytes unchanged. No gallery-order inference."
+    },
+    {
+      "id": "photo-6",
+      "title": "shop-photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_5e1d1ca2-7b31-49e2-9531-8e0715df8197.jpg?v=1670578799",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_5e1d1ca2-7b31-49e2-9531-8e0715df8197.jpg?v=1670578799",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:34Z",
+      "mediaType": "image/jpeg",
+      "bytes": 86747,
+      "sha256": "96d0e031904fb915de238ac01286b41bfdd10b3d45434e43f11483f74b126ba4",
+      "archiveName": "shop-photo-6.jpg",
+      "kind": "manufacturer-photo",
+      "notes": "Reviewed model source alias to shop-photo-6; original source URL/time/SHA/bytes unchanged. No gallery-order inference."
+    },
+    {
+      "id": "photo-7",
+      "title": "shop-photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M125-package.webp?v=1772614742",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M125-package.webp?v=1772614742",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T11:41:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 63489,
+      "sha256": "573a0235b6919927ed59027754ded24cb7a40ce012aa0e8d9bfd10bda780cf7a",
+      "archiveName": "shop-photo-7.webp",
+      "kind": "manufacturer-photo",
+      "notes": "Reviewed model source alias to shop-photo-7; original source URL/time/SHA/bytes unchanged. No gallery-order inference."
+    }
+  ],
+  "assets": [
+    {
+      "id": "reference-1",
+      "sourceId": "docs-photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-047dda32-31a1-4ce6-a6d4-910aa511caa5.webp",
+      "localUrl": "./assets/m5stack-module-rca-m125/photo-0.webp"
+    },
+    {
+      "id": "reference-2",
+      "sourceId": "docs-photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-b61871cb-84ef-443c-938e-cb74fb64c83a.webp",
+      "localUrl": "./assets/m5stack-module-rca-m125/photo-1.webp"
+    },
+    {
+      "id": "reference-3",
+      "sourceId": "aux-image-0",
+      "role": "manufacturer-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/985/M125-package.jpg",
+      "localUrl": "./assets/m5stack-module-rca-m125/aux-image-0.jpg"
+    },
+    {
+      "id": "reference-4",
+      "sourceId": "docs-photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-95d097e0-acc0-4905-a1aa-12a654d495b3.webp",
+      "localUrl": "./assets/m5stack-module-rca-m125/photo-2.webp"
+    },
+    {
+      "id": "reference-5",
+      "sourceId": "docs-photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-28b6ae0d-eb10-448d-82dd-1e1077d5798e.webp",
+      "localUrl": "./assets/m5stack-module-rca-m125/photo-3.webp"
+    },
+    {
+      "id": "reference-6",
+      "sourceId": "docs-photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-27594f4c-8cd3-4dd9-a50f-8f43dc33dc4e.webp",
+      "localUrl": "./assets/m5stack-module-rca-m125/photo-4.webp"
+    },
+    {
+      "id": "reference-7",
+      "sourceId": "docs-photo-5",
+      "role": "manufacturer-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-037a2e12-a60a-4f4c-868e-9cdbfc8c9235.webp",
+      "localUrl": "./assets/m5stack-module-rca-m125/photo-5.webp"
+    },
+    {
+      "id": "reference-8",
+      "sourceId": "docs-photo-6",
+      "role": "manufacturer-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/RCA Module 13.2/img-8407d8f0-1c26-416d-a334-f5aea37b18e8.webp",
+      "localUrl": "./assets/m5stack-module-rca-m125/photo-6.webp"
+    },
+    {
+      "id": "reference-11",
+      "sourceId": "shop-photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e3be1b28-7c35-4821-8b21-b6fc51c7ad1e.jpg?v=1670578798",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-0.jpg"
+    },
+    {
+      "id": "reference-12",
+      "sourceId": "shop-photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_19179236-aa22-4b14-b5b8-737f3ab597ad.jpg?v=1670578801",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-1.jpg"
+    },
+    {
+      "id": "reference-13",
+      "sourceId": "shop-photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_1911d27d-3606-43fa-b6a0-540a9be00025.jpg?v=1670578800",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-2.jpg"
+    },
+    {
+      "id": "reference-14",
+      "sourceId": "shop-photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_cc544e0a-8ff7-4bb5-842b-a3528cb797c4.jpg?v=1670578798",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-3.jpg"
+    },
+    {
+      "id": "reference-15",
+      "sourceId": "shop-photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_cca6cf59-d781-4f68-af7d-6da465f06a04.jpg?v=1670578798",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-4.jpg"
+    },
+    {
+      "id": "reference-16",
+      "sourceId": "shop-photo-5",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_e9a83866-7b05-44b2-9e63-06ca0ccaf663.jpg?v=1670578800",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-5.jpg"
+    },
+    {
+      "id": "reference-17",
+      "sourceId": "shop-photo-6",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_5e1d1ca2-7b31-49e2-9531-8e0715df8197.jpg?v=1670578799",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-6.jpg"
+    },
+    {
+      "id": "reference-18",
+      "sourceId": "shop-photo-7",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M125-package.webp?v=1772614742",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-7.webp"
+    },
+    {
+      "id": "reference-27",
+      "sourceId": "photo-0",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_e3be1b28-7c35-4821-8b21-b6fc51c7ad1e.jpg?v=1670578798",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-0.jpg"
+    },
+    {
+      "id": "reference-28",
+      "sourceId": "photo-1",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_19179236-aa22-4b14-b5b8-737f3ab597ad.jpg?v=1670578801",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-1.jpg"
+    },
+    {
+      "id": "reference-29",
+      "sourceId": "photo-2",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_1911d27d-3606-43fa-b6a0-540a9be00025.jpg?v=1670578800",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-2.jpg"
+    },
+    {
+      "id": "reference-30",
+      "sourceId": "photo-3",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_cc544e0a-8ff7-4bb5-842b-a3528cb797c4.jpg?v=1670578798",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-3.jpg"
+    },
+    {
+      "id": "reference-31",
+      "sourceId": "photo-4",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_cca6cf59-d781-4f68-af7d-6da465f06a04.jpg?v=1670578798",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-4.jpg"
+    },
+    {
+      "id": "reference-32",
+      "sourceId": "photo-5",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_e9a83866-7b05-44b2-9e63-06ca0ccaf663.jpg?v=1670578800",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-5.jpg"
+    },
+    {
+      "id": "reference-33",
+      "sourceId": "photo-6",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_5e1d1ca2-7b31-49e2-9531-8e0715df8197.jpg?v=1670578799",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-6.jpg"
+    },
+    {
+      "id": "reference-34",
+      "sourceId": "photo-7",
+      "role": "manufacturer-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M125-package.webp?v=1772614742",
+      "localUrl": "./assets/m5stack-module-rca-m125/shop-photo-7.webp"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "guest-route",
+      "label": "客体路由/协议/输入输出",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Visual/knowledge only; no implemented guest protocol or automaticphysicalmating."
+    },
+    {
+      "id": "layout-stackup-fit",
+      "label": "PCB工程/隐藏尺寸/物理pin1与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "No electricalPCB/layout/stackup/mating accepted; source images do not establish hiddengeometry."
+    },
+    {
+      "id": "power-source-combination",
+      "label": "多电源、回供与叠层负载预算",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "Multiple powered host/module/DC sources, backfeed/isolation and total loaded5V/3V3 rail budgets are not implemented or approved for any stacked combination. Review each source net/diode/fuse and host limits before permitting sourcecombining; a nominalvoltage label alone is insufficient."
+    }
+  ],
+  "collectionNotes": [
+    "独立外观与接口资料；本SKU客体协议/输入输出/自动插合尚未实现。",
+    "Geometry uses exactSKU photographs/dimensions and explicit estimates. WholeSKU nativeCAD not found within reviewed pinnedtree/docs/footprint investigation; no unrelatedUnit/CAD substitution.",
+    "Original/gold/transparentpurple case materials are separate from paper/sockets/contacts/PCB/components. PCBUNKNOWN is geometry status, not physicalsilkscreen.",
+    "No browser/GPU/WebGL/iframe, physicalhardware/mating, calibrated1:1camera, optical/thermal/RF or guest acceptance."
+  ]
+}
