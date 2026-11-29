@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs-20261126"
   ],
-  "updatedAt": "2026-11-26T09:59:49Z",
+  "updatedAt": "2026-11-29T03:00:00Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -1043,6 +1043,201 @@
         "official-docs-20261126"
       ],
       "group": "support"
+    },
+    {
+      "id": "tab5-usb-ports",
+      "label": "USB Ports (J8 Type-C, J10 Type-A Host, J6 USB Ext.Port 1.25mm-4P)",
+      "value": {
+        "usbC": {
+          "designator": "J8",
+          "location": "bottom",
+          "pins": [
+            "VBUS (USB_5VIN 5V)",
+            "D- (USB_DEVICE_DM)",
+            "D+ (USB_DEVICE_DP)",
+            "CC1 (5.1kΩ)",
+            "CC2 (5.1kΩ)",
+            "GND"
+          ]
+        },
+        "usbA": {
+          "designator": "J10",
+          "location": "bottom",
+          "pins": [
+            "1: VBUS (SYS_USB5V via E2.P3 USB5V_EN)",
+            "2: D- (USB_HOST_DM)",
+            "3: D+ (USB_HOST_DP)",
+            "4: GND"
+          ]
+        },
+        "usbExt": {
+          "designator": "J6",
+          "connector": "GH1.25-4P",
+          "location": "rear-bottom",
+          "pins": [
+            "1: 5VIN (USB_5VIN)",
+            "2: GND",
+            "3: USB1_D- (USBIN_DM)",
+            "4: USB1_D+ (USBIN_DP)"
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs-20261126",
+        "schematic-72cc16c0ba"
+      ],
+      "group": "pinmap"
+    },
+    {
+      "id": "tab5-headset-port",
+      "label": "3.5mm Audio Jack (HEADSET J5)",
+      "value": {
+        "designator": "J5",
+        "part": "PJ-342",
+        "location": "bottom",
+        "signals": [
+          "HPOUT_L (ES8388)",
+          "HPOUT_R (ES8388)",
+          "AGND",
+          "HPMIC (ES7210)",
+          "HP_DET (PI4IOE5V6408-1 E1.P7)"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs-20261126",
+        "schematic-72cc16c0ba"
+      ],
+      "group": "pinmap"
+    },
+    {
+      "id": "tab5-ext-port-1",
+      "label": "Ext.Port1 (GPIO_EXT 2×5 Female Header J9)",
+      "value": {
+        "designator": "J9",
+        "connector": "2.54mm 2x5 female header",
+        "location": "right",
+        "rows": [
+          [
+            "Pin",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          [
+            "Signal",
+            "GND",
+            "HVIN (6-24V)",
+            "GND",
+            "GND",
+            "EXT5V",
+            "3V3",
+            "G0",
+            "G1",
+            "G49",
+            "G50"
+          ]
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs-20261126",
+        "schematic-72cc16c0ba"
+      ],
+      "group": "pinmap"
+    },
+    {
+      "id": "tab5-ext-port-2",
+      "label": "Ext.Port2 (RS485 / I²C / HVIN 1.25mm-6P J7 & 485-SW S2)",
+      "value": {
+        "designator": "J7",
+        "connector": "1.25mm-6P",
+        "location": "rear",
+        "rows": [
+          [
+            "Pin",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          [
+            "Signal",
+            "GND",
+            "HVIN (6-24V)",
+            "485A",
+            "485B",
+            "SDA (G31)",
+            "SCL (G32)"
+          ]
+        ],
+        "transceiver": "SIT3088 (ESP32-P4 TX=G20, RX=G21, DIR=G34)",
+        "terminationSwitch": "S2 (485-SW, 120Ω switchable)"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs-20261126",
+        "schematic-72cc16c0ba"
+      ],
+      "group": "pinmap"
+    },
+    {
+      "id": "tab5-mmcx-ports",
+      "label": "MMCX External Antenna Connectors (J15 Wi-Fi, J16 COM.X)",
+      "value": {
+        "wifi": {
+          "designator": "J15",
+          "location": "left-lower",
+          "target": "ESP32-C6 2.4GHz RF (switched via E1.P0)"
+        },
+        "ext": {
+          "designator": "J16",
+          "location": "left-upper",
+          "target": "STAMP / COM.X module RF pass-through"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs-20261126",
+        "schematic-72cc16c0ba"
+      ],
+      "group": "pinmap"
+    },
+    {
+      "id": "tab5-stamp-comm",
+      "label": "Internal STAMP / COM.X Expansion Pads",
+      "value": {
+        "location": "rear-internal",
+        "signals": [
+          "G46",
+          "G6",
+          "G31 (SDA)",
+          "G32 (SCL)",
+          "G33 (CS)",
+          "G5 (SCK)",
+          "G18 (MOSI)",
+          "G19 (MISO)",
+          "SYS_5V",
+          "3V3",
+          "GND"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs-20261126",
+        "schematic-72cc16c0ba"
+      ],
+      "group": "pinmap"
     }
   ],
   "revisions": [
@@ -1850,6 +2045,7 @@
     "Specification and pin-map rows preserve factual parameters from the exact documented product, not sibling SKUs.",
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
-    "2026-11-26: m5stack-tab5实现ILI9881C＋GT911批次的P4 DSI/DW-GDMA/DMA2D及PI4IO/GPIO31/32触摸，原创RV32全帧与触摸重绘已验证；ST7121/ST7123、官方出厂程序与实机仍未验证，见docs/platform/m5stack-tab5-runtime.md。"
+    "2026-11-26: m5stack-tab5实现ILI9881C＋GT911批次的P4 DSI/DW-GDMA/DMA2D及PI4IO/GPIO31/32触摸，原创RV32全帧与触摸重绘已验证；ST7121/ST7123、官方出厂程序与实机仍未验证，见docs/platform/m5stack-tab5-runtime.md。",
+    "2026-11-29: 按官方原理图、尺寸图、多视角照片与原厂壳体 STL 开口补齐 11 处外露物理接口与 1 处内部 STAMP 焊盘资料及 3D 端子/紧固件模型（PORT.A 针序核验为 G54/G53/Ext5V/GND）；隐藏深度仍为外观估算，未改变原有运行时适配边界。"
   ]
 }
