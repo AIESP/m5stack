@@ -3308,7 +3308,25 @@
           "servo-tilt-output",
           "pcb-power-back-photo",
           "display-module-perimeter",
-          "micro-sd"
+          "micro-sd",
+          "head-harness-visible-wire-0",
+          "head-harness-visible-wire-1",
+          "head-harness-visible-wire-2",
+          "head-harness-visible-wire-3",
+          "head-harness-visible-wire-4",
+          "head-harness-visible-wire-5",
+          "head-harness-visible-wire-6",
+          "head-ffc-visible-film",
+          "head-ffc-visible-track-0",
+          "head-ffc-visible-track-1",
+          "head-ffc-visible-track-2",
+          "head-ffc-visible-track-3",
+          "head-ffc-visible-track-4",
+          "head-ffc-visible-track-5",
+          "head-ffc-visible-track-6",
+          "head-ffc-visible-track-7",
+          "head-harness-7p-housing",
+          "head-harness-7p-insert"
         ],
         "basis": "cad-measurement",
         "sourceIds": [
@@ -3342,16 +3360,16 @@
           "micro-sd"
         ],
         "offsetMm": [
-          72,
           0,
-          38
+          0,
+          76
         ],
         "sourceIds": [
           "manufacturer-cad-c6394d7bc8",
           "product-photo-9567dda286",
           "dimension-drawing-74afac7b92"
         ],
-        "notes": "Manufacturer CoreS3 shell, glass, display and optical-window stack move together with its estimated main-board envelope, board-mounted USB-C/Grove-A inserts and regulatory paper. +X/+Z clearance is a viewing arrangement, not measured disassembly travel. Existing servo tilt parent and source coordinates are retained; the StackChan power board and its exact-photo rear surface remain together in the head."
+        "notes": "Native CoreS3 front/rear interface and display planes constrain inspection separation along model+Z. Original shell/glass/framebuffer/mainPCB and its board-mounted USB/A/SD remain one group. Travel76mm is estimated viewing clearance, not measured disassembly. Power/touch boards and connected7P/FFC visible sections retain their own head carrier. No physical unplugging, firmware route or hidden fastening procedure is simulated."
       },
       {
         "id": "servo-enclosure-covers",
@@ -3438,9 +3456,9 @@
           "rgb-window-right-5"
         ],
         "offsetMm": [
-          -65,
-          42,
-          0
+          0,
+          0,
+          -75
         ],
         "sourceIds": [
           "manufacturer-cad-ca86c257a3",
@@ -3450,7 +3468,7 @@
           "manufacturer-cad-07c827fd72",
           "product-photo-6ce7959e87"
         ],
-        "notes": "Source MainBody, light guides, side paper, viewing/physical hit surfaces and existing arm/bearing attachments move left/up as one enclosure group. The touch PCB and its LED packages stay in their electronics layer, opening the UNKNOWN surface. All source triangles and tilt-joint membership are preserved. The large clearance is an explicit inspection arrangement, not a measured mechanical removal path or electrical/collision simulation."
+        "notes": "Native MainBody B/C windows are open toward+Z; translating case toward-Z exits the port-window edge instead of sweeping a sidewall over the stationary power-board sockets. Travel75mm is source-constrained inspection visualization clearance, not a literal mechanical removal procedure. Original native enclosure, light guides/paper and arm/bearing/output visual attachments remain grouped; hidden fastening/release sequence is unknown, so no physical detachability is claimed. TouchPCB/LEDs and source-visible7P/FFC remain in their electronics layer. All triangles, anchors, normals, materials and servo membership unchanged."
       }
     ]
   },
@@ -6290,6 +6308,60 @@
       ],
       "allowConnections": false,
       "notes": "Visible hollow microSD mouth inside source12.62572x1.82572mm aperture. Sleeve exterior12.1x1.65mm and hidden1.6mm continuation are approximate; source identifies the actual bottom side and slot center. Complete holder model, contact pin1 and insertion stop remain unknown. Geometry moves with CoreS3 PCB/display inspection assembly."
+    },
+    {
+      "id": "head-harness-7p-housing",
+      "kind": "box",
+      "geometry": {
+        "centerMm": [
+          0.8702380952380953,
+          15.570381231671554,
+          19.5
+        ],
+        "sizeMm": [
+          11.2,
+          3.5,
+          2.3
+        ]
+      },
+      "color": "#d8d9cf",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Photo07 white occupied7P housing; Power/AdapterCON4 Header1.25-7 and manufacturerA181 seven-wire replacement support family. Envelope estimated±1mm, rear projectionZ±2.5mm. Occupied internal socket, no connectable geometry or pin1 assigned."
+    },
+    {
+      "id": "head-harness-7p-insert",
+      "kind": "box",
+      "geometry": {
+        "centerMm": [
+          0.8702380952380953,
+          15.570381231671554,
+          18.28
+        ],
+        "sizeMm": [
+          9.4,
+          2.1,
+          0.16
+        ]
+      },
+      "color": "#111514",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Dark occupied plug/wire entry inside observed white housing, not an empty socket. Connected internal harness remains fitted."
     }
   ],
   "limitations": [
@@ -6301,7 +6373,9 @@
     "Photograph-informed colors and labels are uncalibrated display approximations. Product photos remain manufacturer copyright, not project MIT.",
     "Runtime is implemented separately: guest servo feedback drives the articulated joints, twelve RGB values drive optical windows, and pad/screen inputs reach the board. See docs/platform/stackchan-runtime.md for tested functions and remaining limitations.",
     "Rear power-board photo preserves only exact-SKU visible upper board patches; ribbon/FFC, servo and shell are excluded. Board43×35mm and photographic alignment remain estimates. UNKNOWN remains on its inward unknown face; no populated-PCB CAD claim.",
-    "K151 screen perimeter backing is a photo/CAD-constrained visual estimate; exact internal display stack, card-slot mating and Grove ordinal physical identity remain uncalibrated."
+    "K151 screen perimeter backing is a photo/CAD-constrained visual estimate; exact internal display stack, card-slot mating and Grove ordinal physical identity remain uncalibrated.",
+    "K151 photo07 visible occupied7P harness and8P FFC upper sections added from its own source. Projected path±1mm, wireD0.56±0.30mm/FFCwidth4.5±0.5mm, Z±2.5mm are display estimates. Hidden continuation, remote plugs, flexible motion and full populatedPCB remain unmodeled. Added sections rigidly follow head power/touch boards; servo-cover inspection may expose intentionally truncated hidden continuations, and extreme joint poses are not a cable-strain simulation. Six existing exposed mouth geometries/normals/native parts retained; connected internal wiring does not grant external or firmware permissions.",
+    "Inspection path follows native window/seam axes; 75/76mm viewing travels are estimates, not a physical disassembly sequence. The source-estimated FFC keeps its original carrier and shape. Early separation retains a small single-edge nominal FFC/shell boss graze, measured up to0.107mm3 within XY±1mm/Z±2.5mm source registration uncertainty; this is not a manufacturing interference finding or a zero-contact claim. Black harness/7P geometry is not moved or hidden. Bearing/arm release and flexible deformation remain unknown."
   ],
   "surfaces": [
     {
@@ -6786,5 +6860,4618 @@
       "basis": "image-measurement",
       "notes": "Canonical PORT.C on the power PCB top edge, identified by visible original replacement-body silkscreen and black/blue plastic in K151 top photo. Position estimated against 54mm head width; no legacy ordinal assignment, mating, or physical contact-order claim."
     }
-  ]
+  ],
+  "retainedSources": [
+    {
+      "id": "k151-wiring-product-photo-935b7011a9-recheck-20261202",
+      "title": "StackChan official photo exactK151 wiring recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_01.webp",
+      "archiveName": "k151-wiring-product-photo-935b7011a9.webp",
+      "attemptedAt": "2026-12-01T20:24:16.977012Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_01.webp",
+      "httpStatus": 200,
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.190780Z",
+      "sha256": "6e26121a875ac16e9ccaddc191c5cbbaddcd1dbcab9e0813997c8c940f81029e",
+      "bytes": 150318,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-product-photo-8200a46b76-recheck-20261202",
+      "title": "StackChan official photo exactK151 wiring recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_02.webp",
+      "archiveName": "k151-wiring-product-photo-8200a46b76.webp",
+      "attemptedAt": "2026-12-01T20:24:16.977245Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_02.webp",
+      "httpStatus": 200,
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.195535Z",
+      "sha256": "22ae2ab9c786694426f5873d04ed55813536fb79b1bc1244cff4df8f9923144a",
+      "bytes": 156186,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-product-photo-9567dda286-recheck-20261202",
+      "title": "StackChan official photo exactK151 wiring recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_07.webp",
+      "archiveName": "k151-wiring-product-photo-9567dda286.webp",
+      "attemptedAt": "2026-12-01T20:24:16.977322Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_07.webp",
+      "httpStatus": 200,
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.159135Z",
+      "sha256": "d53bd95dc0ed026b3e71c35e6340096c593343b77877a649aa32e5c54199ee90",
+      "bytes": 37200,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-product-photo-286633d4b5-recheck-20261202",
+      "title": "StackChan official photo exactK151 wiring recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_08.webp",
+      "archiveName": "k151-wiring-product-photo-286633d4b5.webp",
+      "attemptedAt": "2026-12-01T20:24:16.977369Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_08.webp",
+      "httpStatus": 200,
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.166590Z",
+      "sha256": "0a662b1e1b924c0f9ab10662392968632fc6ae7b74714cd28df87f64c6f3fa81",
+      "bytes": 32200,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-product-photo-7dbf95bb28-recheck-20261202",
+      "title": "StackChan official photo exactK151 wiring recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_10.webp",
+      "archiveName": "k151-wiring-product-photo-7dbf95bb28.webp",
+      "attemptedAt": "2026-12-01T20:24:17.159465Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_10.webp",
+      "httpStatus": 200,
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.331406Z",
+      "sha256": "f4f94b97d7086e5edecd17d13c9518a2ed8a49b29d3a94ff201e0b68302e6c08",
+      "bytes": 32216,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-product-photo-ad2f64f41c-recheck-20261202",
+      "title": "StackChan official photo exactK151 wiring recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_12.webp",
+      "archiveName": "k151-wiring-product-photo-ad2f64f41c.webp",
+      "attemptedAt": "2026-12-01T20:24:17.166741Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_12.webp",
+      "httpStatus": 200,
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.346870Z",
+      "sha256": "f1a573ceb64e911955af60f9b69c2c9422350461ef6a144124dcf0cf67088bbe",
+      "bytes": 57644,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-schematic-4ffd6a7e79-recheck-20261202",
+      "title": "StackChan Host CoreS3 Schematic PDF exactK151 wiring recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/490/Sch_M5_CoreS3_v1.0.pdf",
+      "archiveName": "k151-wiring-schematic-4ffd6a7e79.pdf",
+      "attemptedAt": "2026-12-01T20:24:17.191076Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/490/Sch_M5_CoreS3_v1.0.pdf",
+      "httpStatus": 200,
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.522588Z",
+      "sha256": "58a15454eccb11d2668e1a9a3ad85943b9a58b104c5f1ed137b790192ec27c04",
+      "bytes": 1537792,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+      "title": "StackChan Base Adapter Board Schematic PDF exactK151 wiring recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCH_Adapter.pdf",
+      "archiveName": "k151-wiring-schematic-1e22f3d774.pdf",
+      "attemptedAt": "2026-12-01T20:24:17.195785Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCH_Adapter.pdf",
+      "httpStatus": 200,
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.362419Z",
+      "sha256": "8d0b419244dd0ef18ca371742a5f63b5ab9b55712cd97d6a459fad7b27e7dbbb",
+      "bytes": 77498,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-schematic-50c2458111-recheck-20261202",
+      "title": "StackChan Base Power Board Schematic PDF exactK151 wiring recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCH_Power.pdf",
+      "archiveName": "k151-wiring-schematic-50c2458111.pdf",
+      "attemptedAt": "2026-12-01T20:24:17.331658Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCH_Power.pdf",
+      "httpStatus": 200,
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.605671Z",
+      "sha256": "cbffdb4b2baee62a13e221b43398f2cbe7f1cd16719aba9782026a902b7dd265",
+      "bytes": 298272,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-schematic-5eb71e185d-recheck-20261202",
+      "title": "StackChan Base Ring Board Schematic PDF exactK151 wiring recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCH_Ring.pdf",
+      "archiveName": "k151-wiring-schematic-5eb71e185d.pdf",
+      "attemptedAt": "2026-12-01T20:24:17.347100Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCH_Ring.pdf",
+      "httpStatus": 200,
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.538645Z",
+      "sha256": "ff0d6ba39502fdbed437828f1b1aedd5e371dd2ea16054d8c7cd114dddc6a10c",
+      "bytes": 29405,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+      "title": "StackChan Base Touch Board Schematic PDF exactK151 wiring recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCH_Touch.pdf",
+      "archiveName": "k151-wiring-schematic-87cb7ca9b8.pdf",
+      "attemptedAt": "2026-12-01T20:24:17.362691Z",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCH_Touch.pdf",
+      "httpStatus": 200,
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:24:17.649500Z",
+      "sha256": "75ec0ca5af5c4f03d7abe6a0c7835c9d0ba3a323eb0b723bdf6aeab5a3c2ac1c",
+      "bytes": 343146,
+      "checkedAt": "2026-12-01",
+      "notes": "Actualnewcapture; priorfixedsourcecontent matches=True. No assumption ofpinorder or hiddenwiring fromphoto."
+    },
+    {
+      "id": "k151-wiring-repair-kit-docs-recheck-20261202",
+      "title": "Official StackChan A181 repair kit supporting cable-family evidence repair-kit-docs",
+      "url": "https://docs.m5stack.com/en/accessory/StackChan_Repair_Kit",
+      "resolvedUrl": "https://docs.m5stack.com/en/accessory/StackChan_Repair_Kit",
+      "kind": "official-docs",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:30:53.607007Z",
+      "sha256": "bc1a025ca3e88f9bf685ded998efd38103dcbc213c74f633940c98d92106dfee",
+      "bytes": 139586,
+      "archiveName": "a181-wiring-repair-docs.html",
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "notes": "Supporting repair-kit cable identity only; exact installed pose and visible section constrained independently by K151 own photo07. Not a claim of hidden cable routing.",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": "k151-wiring-repair-kit-photo-01-recheck-20261202",
+      "title": "Official StackChan A181 repair kit supporting cable-family evidence repair-kit-photo-01",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1249/A181_StackChan_Repair_Kit_main_pictures_01.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1249/A181_StackChan_Repair_Kit_main_pictures_01.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:30:53.828560Z",
+      "sha256": "722ed6c4177b7d8543e9b3446f7aaf50bebca87f9dd80ac5195a3d0a10528831",
+      "bytes": 157808,
+      "archiveName": "a181-wiring-repair-photo-01.webp",
+      "httpStatus": 200,
+      "mediaType": "image/webp",
+      "notes": "Supporting repair-kit cable identity only; exact installed pose and visible section constrained independently by K151 own photo07. Not a claim of hidden cable routing.",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": "k151-wiring-repair-kit-photo-02-recheck-20261202",
+      "title": "Official StackChan A181 repair kit supporting cable-family evidence repair-kit-photo-02",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1249/A181_StackChan_Repair_Kit_main_pictures_02.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1249/A181_StackChan_Repair_Kit_main_pictures_02.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T20:30:53.999372Z",
+      "sha256": "ad32124d02e2665e69acaf23251569d52067622e937dcf3ef471a2be135994f5",
+      "bytes": 79348,
+      "archiveName": "a181-wiring-repair-photo-02.webp",
+      "httpStatus": 200,
+      "mediaType": "image/webp",
+      "notes": "Supporting repair-kit cable identity only; exact installed pose and visible section constrained independently by K151 own photo07. Not a claim of hidden cable routing.",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "visibleConnectedWiring": {
+    "itemId": "m5stack-k151",
+    "fixedCoreBaseline": "507eaff0abb22a9c450703c942b023629214e49a",
+    "sourceFrame": {
+      "inheritedPhotoQuad": [
+        [
+          385,
+          265
+        ],
+        [
+          805,
+          265
+        ],
+        [
+          805,
+          606
+        ],
+        [
+          385,
+          606
+        ]
+      ],
+      "inheritedPowerBoardRootEnvelopeMm": {
+        "center": [
+          0,
+          7,
+          21.3
+        ],
+        "size": [
+          43,
+          35,
+          1
+        ]
+      },
+      "photoImageRight": "root-X",
+      "photoImageUp": "root+Y",
+      "rearViewingDirection": "root+Z",
+      "method": "Same source-photo registration as retained pcb-power-back.png, tied to existing estimated board envelope; no newly measured nativePCB coordinates.",
+      "uncertainty": "XY±1mm, projection/depth±2.5mm. Native non-symmetric USB-base/shell rear establishes camera−Z and tophead+Y."
+    },
+    "visibleHarnessPaths": [
+      {
+        "indexIsVisualOnly": 0,
+        "controlPixels": [
+          [
+            549.9,
+            353.0
+          ],
+          [
+            586.0,
+            342.0
+          ],
+          [
+            624.0,
+            358.0
+          ],
+          [
+            604.0,
+            392.0
+          ],
+          [
+            573.1,
+            424.0
+          ],
+          [
+            570.1,
+            432.0
+          ]
+        ],
+        "rootControlMm": [
+          [
+            4.617380952380955,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            0.9214285714285714,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -2.969047619047619,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -0.9214285714285714,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            2.2421428571428548,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            2.5492857142857117,
+            7.359237536656892,
+            20.0
+          ]
+        ],
+        "radiusMm": 0.28,
+        "rootPolylineMm": [
+          [
+            4.617380952380955,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            4.564462464347722,
+            15.631536310369318,
+            18.037093098958337
+          ],
+          [
+            4.4774203249007964,
+            15.782175013746334,
+            17.972526041666672
+          ],
+          [
+            4.358478786892364,
+            15.919813407830828,
+            17.906487630208336
+          ],
+          [
+            4.209862103174605,
+            16.04460685483871,
+            17.83916666666667
+          ],
+          [
+            4.033794526599704,
+            16.156710716985888,
+            17.770751953125004
+          ],
+          [
+            3.8325003100198427,
+            16.25628035648827,
+            17.70143229166667
+          ],
+          [
+            3.608203706287204,
+            16.343471135561767,
+            17.631396484375006
+          ],
+          [
+            3.363128968253969,
+            16.418438416422287,
+            17.560833333333335
+          ],
+          [
+            3.099500348772322,
+            16.48133756128574,
+            17.489931640625002
+          ],
+          [
+            2.8195421006944454,
+            16.532323932368037,
+            17.418880208333338
+          ],
+          [
+            2.5254784768725203,
+            16.571552891885077,
+            17.34786783854167
+          ],
+          [
+            2.2195337301587306,
+            16.599179802052785,
+            17.277083333333334
+          ],
+          [
+            1.9039321134052585,
+            16.61536002508706,
+            17.20671549479167
+          ],
+          [
+            1.5808978794642858,
+            16.620248923203814,
+            17.136953125000005
+          ],
+          [
+            1.2526552811879963,
+            16.614001858618952,
+            17.06798502604167
+          ],
+          [
+            0.9214285714285713,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            0.5894420030381944,
+            16.56872129020803,
+            16.93318684895834
+          ],
+          [
+            0.2589198288690476,
+            16.529998510813783,
+            16.867734375
+          ],
+          [
+            -0.06791369822668639,
+            16.480761217581563,
+            16.803831380208337
+          ],
+          [
+            -0.38883432539682566,
+            16.421164772727273,
+            16.74166666666667
+          ],
+          [
+            -0.7016177997891867,
+            16.351364538466825,
+            16.681429036458333
+          ],
+          [
+            -1.0040398685515874,
+            16.27151587701613,
+            16.62330729166667
+          ],
+          [
+            -1.2938762788318454,
+            16.181774150591096,
+            16.567490234375004
+          ],
+          [
+            -1.5689027777777778,
+            16.082294721407624,
+            16.514166666666664
+          ],
+          [
+            -1.8268951125372026,
+            15.973232951681636,
+            16.463525390625
+          ],
+          [
+            -2.0656290302579365,
+            15.854744203629032,
+            16.41575520833333
+          ],
+          [
+            -2.2828802780877977,
+            15.726983839465728,
+            16.371044921875
+          ],
+          [
+            -2.4764246031746038,
+            15.59010722140763,
+            16.329583333333336
+          ],
+          [
+            -2.6440377526661702,
+            15.444269711670637,
+            16.291559244791664
+          ],
+          [
+            -2.783495473710317,
+            15.289626672470675,
+            16.257161458333332
+          ],
+          [
+            -2.8925735134548614,
+            15.126333466023647,
+            16.226578776041666
+          ],
+          [
+            -2.9690476190476187,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -3.011420569041418,
+            14.774488163833395,
+            16.17762044270833
+          ],
+          [
+            -3.021103267609127,
+            14.586667774010264,
+            16.159661458333332
+          ],
+          [
+            -3.0002336503286204,
+            14.391660628780244,
+            16.14635091145833
+          ],
+          [
+            -2.9509496527777777,
+            14.190043071847509,
+            16.137916666666662
+          ],
+          [
+            -2.8753892105344736,
+            13.982391446916237,
+            16.134586588541662
+          ],
+          [
+            -2.7756902591765877,
+            13.769282097690617,
+            16.13658854166667
+          ],
+          [
+            -2.6539907342819937,
+            13.551291367874818,
+            16.144150390625
+          ],
+          [
+            -2.512428571428571,
+            13.32899560117302,
+            16.1575
+          ],
+          [
+            -2.353141706194196,
+            13.102971141289409,
+            16.176865234375
+          ],
+          [
+            -2.1782680741567457,
+            12.873794331928154,
+            16.202473958333336
+          ],
+          [
+            -1.989945610894097,
+            12.642041516793439,
+            16.234554036458334
+          ],
+          [
+            -1.7903122519841268,
+            12.408289039589443,
+            16.273333333333333
+          ],
+          [
+            -1.5815059330047117,
+            12.173113244020342,
+            16.319039713541663
+          ],
+          [
+            -1.3656645895337298,
+            11.937090473790324,
+            16.371901041666668
+          ],
+          [
+            -1.1449261571490572,
+            11.700797072603557,
+            16.432145182291666
+          ],
+          [
+            -0.9214285714285713,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -0.697076144748264,
+            11.22969874049212,
+            16.575569661458335
+          ],
+          [
+            -0.47283869667658734,
+            10.9960164268695,
+            16.658463541666666
+          ],
+          [
+            -0.24945242358010927,
+            10.764308716894243,
+            16.748167317708333
+          ],
+          [
+            -0.027653521825397147,
+            10.535121884164225,
+            16.84416666666667
+          ],
+          [
+            0.1918218122209817,
+            10.30900220227731,
+            16.945947265625
+          ],
+          [
+            0.40823738219245964,
+            10.086495944831377,
+            17.052994791666666
+          ],
+          [
+            0.6208569917224694,
+            9.868149385424303,
+            17.164794921875004
+          ],
+          [
+            0.8289444444444436,
+            9.654508797653959,
+            17.280833333333334
+          ],
+          [
+            1.0317635439918147,
+            9.44612045511822,
+            17.400595703125006
+          ],
+          [
+            1.2285780939980144,
+            9.243530631414956,
+            17.523567708333335
+          ],
+          [
+            1.4186518980964768,
+            9.047285600142045,
+            17.64923502604167
+          ],
+          [
+            1.6012487599206335,
+            8.857931634897362,
+            17.777083333333337
+          ],
+          [
+            1.7756324831039167,
+            8.676015009278775,
+            17.906598307291667
+          ],
+          [
+            1.9410668712797599,
+            8.502081996884163,
+            18.037265625000003
+          ],
+          [
+            2.0968157280815953,
+            8.3366788713114,
+            18.16857096354167
+          ],
+          [
+            2.2421428571428548,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            2.376312062096972,
+            8.03364737502291,
+            18.43103841145834
+          ],
+          [
+            2.498587146577379,
+            7.897111551502934,
+            18.561171875000007
+          ],
+          [
+            2.608231914217507,
+            7.771290709196297,
+            18.689886067708336
+          ],
+          [
+            2.704510168650791,
+            7.65673112170088,
+            18.81666666666667
+          ],
+          [
+            2.786685713510662,
+            7.5539790626145535,
+            18.940999348958336
+          ],
+          [
+            2.854022352430553,
+            7.463580805535192,
+            19.062369791666672
+          ],
+          [
+            2.905783889043896,
+            7.386082624060668,
+            19.180263671875004
+          ],
+          [
+            2.941234126984124,
+            7.3220307917888565,
+            19.29416666666667
+          ],
+          [
+            2.95963686988467,
+            7.271971582317633,
+            19.403564453125004
+          ],
+          [
+            2.960255921378965,
+            7.236451269244869,
+            19.50794270833334
+          ],
+          [
+            2.9423550851004436,
+            7.216016126168439,
+            19.606787109375002
+          ],
+          [
+            2.905198164682537,
+            7.211212426686218,
+            19.699583333333337
+          ],
+          [
+            2.8480489637586777,
+            7.222586444396078,
+            19.785817057291666
+          ],
+          [
+            2.7701712859622987,
+            7.250684452895895,
+            19.864973958333334
+          ],
+          [
+            2.6708289349268326,
+            7.296052725783541,
+            19.936539713541666
+          ],
+          [
+            2.5492857142857117,
+            7.359237536656892,
+            20.0
+          ]
+        ]
+      },
+      {
+        "indexIsVisualOnly": 1,
+        "controlPixels": [
+          [
+            562.1,
+            353.0
+          ],
+          [
+            593.5,
+            342.0
+          ],
+          [
+            626.5,
+            358.0
+          ],
+          [
+            607.5,
+            392.0
+          ],
+          [
+            579.4,
+            424.0
+          ],
+          [
+            576.4,
+            432.0
+          ]
+        ],
+        "rootControlMm": [
+          [
+            3.3683333333333305,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            0.15357142857142858,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -3.225,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -1.2797619047619047,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            1.5971428571428594,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            1.9042857142857166,
+            7.359237536656892,
+            20.0
+          ]
+        ],
+        "radiusMm": 0.28,
+        "rootPolylineMm": [
+          [
+            3.3683333333333305,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            3.3270131041511632,
+            15.631536310369318,
+            18.037093098958337
+          ],
+          [
+            3.255091068328371,
+            15.782175013746334,
+            17.972526041666672
+          ],
+          [
+            3.154564687577503,
+            15.919813407830828,
+            17.906487630208336
+          ],
+          [
+            3.0274314236111097,
+            16.04460685483871,
+            17.83916666666667
+          ],
+          [
+            2.8756887381417395,
+            16.156710716985888,
+            17.770751953125004
+          ],
+          [
+            2.7013340928819427,
+            16.25628035648827,
+            17.70143229166667
+          ],
+          [
+            2.50636494954427,
+            16.343471135561767,
+            17.631396484375006
+          ],
+          [
+            2.2927787698412687,
+            16.418438416422287,
+            17.560833333333335
+          ],
+          [
+            2.06257301548549,
+            16.48133756128574,
+            17.489931640625002
+          ],
+          [
+            1.8177451481894835,
+            16.532323932368037,
+            17.418880208333338
+          ],
+          [
+            1.560292629665798,
+            16.571552891885077,
+            17.34786783854167
+          ],
+          [
+            1.2922129216269835,
+            16.599179802052785,
+            17.277083333333334
+          ],
+          [
+            1.0155034857855898,
+            16.61536002508706,
+            17.20671549479167
+          ],
+          [
+            0.7321617838541661,
+            16.620248923203814,
+            17.136953125000005
+          ],
+          [
+            0.44418527754526244,
+            16.614001858618952,
+            17.06798502604167
+          ],
+          [
+            0.15357142857142844,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -0.1376823013547868,
+            16.56872129020803,
+            16.93318684895834
+          ],
+          [
+            -0.4275784505208336,
+            16.529998510813783,
+            16.867734375
+          ],
+          [
+            -0.7141195572141618,
+            16.480761217581563,
+            16.803831380208337
+          ],
+          [
+            -0.9953081597222222,
+            16.421164772727273,
+            16.74166666666667
+          ],
+          [
+            -1.2691467963324652,
+            16.351364538466825,
+            16.681429036458333
+          ],
+          [
+            -1.5336380053323413,
+            16.27151587701613,
+            16.62330729166667
+          ],
+          [
+            -1.7867843250093007,
+            16.181774150591096,
+            16.567490234375004
+          ],
+          [
+            -2.0265882936507933,
+            16.082294721407624,
+            16.514166666666664
+          ],
+          [
+            -2.2510524495442708,
+            15.973232951681636,
+            16.463525390625
+          ],
+          [
+            -2.458179330977182,
+            15.854744203629032,
+            16.41575520833333
+          ],
+          [
+            -2.6459714762369795,
+            15.726983839465728,
+            16.371044921875
+          ],
+          [
+            -2.8124314236111116,
+            15.59010722140763,
+            16.329583333333336
+          ],
+          [
+            -2.9555617113870283,
+            15.444269711670637,
+            16.291559244791664
+          ],
+          [
+            -3.0733648778521827,
+            15.289626672470675,
+            16.257161458333332
+          ],
+          [
+            -3.1638434612940234,
+            15.126333466023647,
+            16.226578776041666
+          ],
+          [
+            -3.225,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -3.255494743226066,
+            14.774488163833395,
+            16.17762044270833
+          ],
+          [
+            -3.2566187841021823,
+            14.586667774010264,
+            16.159661458333332
+          ],
+          [
+            -3.2303209267268107,
+            14.391660628780244,
+            16.14635091145833
+          ],
+          [
+            -3.1785499751984125,
+            14.190043071847509,
+            16.137916666666662
+          ],
+          [
+            -3.1032547336154512,
+            13.982391446916237,
+            16.134586588541662
+          ],
+          [
+            -3.0063840060763893,
+            13.769282097690617,
+            16.13658854166667
+          ],
+          [
+            -2.889886596679688,
+            13.551291367874818,
+            16.144150390625
+          ],
+          [
+            -2.7557113095238095,
+            13.32899560117302,
+            16.1575
+          ],
+          [
+            -2.6058069487072175,
+            13.102971141289409,
+            16.176865234375
+          ],
+          [
+            -2.442122318328373,
+            12.873794331928154,
+            16.202473958333336
+          ],
+          [
+            -2.266606222485739,
+            12.642041516793439,
+            16.234554036458334
+          ],
+          [
+            -2.0812074652777777,
+            12.408289039589443,
+            16.273333333333333
+          ],
+          [
+            -1.887874850802951,
+            12.173113244020342,
+            16.319039713541663
+          ],
+          [
+            -1.688557183159722,
+            11.937090473790324,
+            16.371901041666668
+          ],
+          [
+            -1.4852032664465527,
+            11.700797072603557,
+            16.432145182291666
+          ],
+          [
+            -1.2797619047619047,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -1.0739631095765128,
+            11.22969874049212,
+            16.575569661458335
+          ],
+          [
+            -0.868661721850198,
+            10.9960164268695,
+            16.658463541666666
+          ],
+          [
+            -0.6644937899150539,
+            10.764308716894243,
+            16.748167317708333
+          ],
+          [
+            -0.46209536210317403,
+            10.535121884164225,
+            16.84416666666667
+          ],
+          [
+            -0.26210248674665104,
+            10.30900220227731,
+            16.945947265625
+          ],
+          [
+            -0.06515121217757837,
+            10.086495944831377,
+            17.052994791666666
+          ],
+          [
+            0.1281224132719504,
+            9.868149385424303,
+            17.164794921875004
+          ],
+          [
+            0.31708234126984264,
+            9.654508797653959,
+            17.280833333333334
+          ],
+          [
+            0.5010925234840045,
+            9.44612045511822,
+            17.400595703125006
+          ],
+          [
+            0.6795169115823427,
+            9.243530631414956,
+            17.523567708333335
+          ],
+          [
+            0.8517194572327645,
+            9.047285600142045,
+            17.64923502604167
+          ],
+          [
+            1.0170641121031767,
+            8.857931634897362,
+            17.777083333333337
+          ],
+          [
+            1.174914827861485,
+            8.676015009278775,
+            17.906598307291667
+          ],
+          [
+            1.3246355561755974,
+            8.502081996884163,
+            18.037265625000003
+          ],
+          [
+            1.4655902487134198,
+            8.3366788713114,
+            18.16857096354167
+          ],
+          [
+            1.5971428571428594,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            1.718657333131823,
+            8.03364737502291,
+            18.43103841145834
+          ],
+          [
+            1.829497628348217,
+            7.897111551502934,
+            18.561171875000007
+          ],
+          [
+            1.929027694459948,
+            7.771290709196297,
+            18.689886067708336
+          ],
+          [
+            2.0166114831349233,
+            7.65673112170088,
+            18.81666666666667
+          ],
+          [
+            2.0916129460410495,
+            7.5539790626145535,
+            18.940999348958336
+          ],
+          [
+            2.1533960348462333,
+            7.463580805535192,
+            19.062369791666672
+          ],
+          [
+            2.2013247012183808,
+            7.386082624060668,
+            19.180263671875004
+          ],
+          [
+            2.2347628968253996,
+            7.3220307917888565,
+            19.29416666666667
+          ],
+          [
+            2.2530745733351965,
+            7.271971582317633,
+            19.403564453125004
+          ],
+          [
+            2.2556236824156777,
+            7.236451269244869,
+            19.50794270833334
+          ],
+          [
+            2.2417741757347502,
+            7.216016126168439,
+            19.606787109375002
+          ],
+          [
+            2.21089000496032,
+            7.211212426686218,
+            19.699583333333337
+          ],
+          [
+            2.1623351217602953,
+            7.222586444396078,
+            19.785817057291666
+          ],
+          [
+            2.095473477802582,
+            7.250684452895895,
+            19.864973958333334
+          ],
+          [
+            2.0096690247550866,
+            7.296052725783541,
+            19.936539713541666
+          ],
+          [
+            1.9042857142857166,
+            7.359237536656892,
+            20.0
+          ]
+        ]
+      },
+      {
+        "indexIsVisualOnly": 2,
+        "controlPixels": [
+          [
+            574.3,
+            353.0
+          ],
+          [
+            601.0,
+            342.0
+          ],
+          [
+            629.0,
+            358.0
+          ],
+          [
+            611.0,
+            392.0
+          ],
+          [
+            585.7,
+            424.0
+          ],
+          [
+            582.7,
+            432.0
+          ]
+        ],
+        "rootControlMm": [
+          [
+            2.119285714285719,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            -0.6142857142857143,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -3.480952380952381,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -1.638095238095238,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            0.9521428571428525,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            1.2592857142857097,
+            7.359237536656892,
+            20.0
+          ]
+        ],
+        "radiusMm": 0.28,
+        "rootPolylineMm": [
+          [
+            2.119285714285719,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            2.0895637439546175,
+            15.631536310369318,
+            18.037093098958337
+          ],
+          [
+            2.032761811755956,
+            15.782175013746334,
+            17.972526041666672
+          ],
+          [
+            1.9506505882626521,
+            15.919813407830828,
+            17.906487630208336
+          ],
+          [
+            1.8450007440476222,
+            16.04460685483871,
+            17.83916666666667
+          ],
+          [
+            1.7175829496837822,
+            16.156710716985888,
+            17.770751953125004
+          ],
+          [
+            1.5701678757440496,
+            16.25628035648827,
+            17.70143229166667
+          ],
+          [
+            1.404526192801341,
+            16.343471135561767,
+            17.631396484375006
+          ],
+          [
+            1.2224285714285725,
+            16.418438416422287,
+            17.560833333333335
+          ],
+          [
+            1.0256456821986615,
+            16.48133756128574,
+            17.489931640625002
+          ],
+          [
+            0.8159481956845245,
+            16.532323932368037,
+            17.418880208333338
+          ],
+          [
+            0.5951067824590779,
+            16.571552891885077,
+            17.34786783854167
+          ],
+          [
+            0.36489211309523856,
+            16.599179802052785,
+            17.277083333333334
+          ],
+          [
+            0.12707485816592284,
+            16.61536002508706,
+            17.20671549479167
+          ],
+          [
+            -0.11657431175595265,
+            16.620248923203814,
+            17.136953125000005
+          ],
+          [
+            -0.36428472609747037,
+            16.614001858618952,
+            17.06798502604167
+          ],
+          [
+            -0.6142857142857144,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -0.8648066057477682,
+            16.56872129020803,
+            16.93318684895834
+          ],
+          [
+            -1.114076729910715,
+            16.529998510813783,
+            16.867734375
+          ],
+          [
+            -1.3603254162016374,
+            16.480761217581563,
+            16.803831380208337
+          ],
+          [
+            -1.6017819940476197,
+            16.421164772727273,
+            16.74166666666667
+          ],
+          [
+            -1.8366757928757445,
+            16.351364538466825,
+            16.681429036458333
+          ],
+          [
+            -2.063236142113096,
+            16.27151587701613,
+            16.62330729166667
+          ],
+          [
+            -2.2796923711867567,
+            16.181774150591096,
+            16.567490234375004
+          ],
+          [
+            -2.4842738095238097,
+            16.082294721407624,
+            16.514166666666664
+          ],
+          [
+            -2.67520978655134,
+            15.973232951681636,
+            16.463525390625
+          ],
+          [
+            -2.8507296316964283,
+            15.854744203629032,
+            16.41575520833333
+          ],
+          [
+            -3.009062674386161,
+            15.726983839465728,
+            16.371044921875
+          ],
+          [
+            -3.1484382440476195,
+            15.59010722140763,
+            16.329583333333336
+          ],
+          [
+            -3.2670856701078868,
+            15.444269711670637,
+            16.291559244791664
+          ],
+          [
+            -3.363234281994048,
+            15.289626672470675,
+            16.257161458333332
+          ],
+          [
+            -3.435113409133185,
+            15.126333466023647,
+            16.226578776041666
+          ],
+          [
+            -3.480952380952381,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -3.4995689174107136,
+            14.774488163833395,
+            16.17762044270833
+          ],
+          [
+            -3.492134300595238,
+            14.586667774010264,
+            16.159661458333332
+          ],
+          [
+            -3.460408203124999,
+            14.391660628780244,
+            16.14635091145833
+          ],
+          [
+            -3.406150297619047,
+            14.190043071847509,
+            16.137916666666662
+          ],
+          [
+            -3.331120256696428,
+            13.982391446916237,
+            16.134586588541662
+          ],
+          [
+            -3.23707775297619,
+            13.769282097690617,
+            16.13658854166667
+          ],
+          [
+            -3.12578245907738,
+            13.551291367874818,
+            16.144150390625
+          ],
+          [
+            -2.998994047619047,
+            13.32899560117302,
+            16.1575
+          ],
+          [
+            -2.8584721912202373,
+            13.102971141289409,
+            16.176865234375
+          ],
+          [
+            -2.7059765625,
+            12.873794331928154,
+            16.202473958333336
+          ],
+          [
+            -2.5432668340773805,
+            12.642041516793439,
+            16.234554036458334
+          ],
+          [
+            -2.3721026785714283,
+            12.408289039589443,
+            16.273333333333333
+          ],
+          [
+            -2.19424376860119,
+            12.173113244020342,
+            16.319039713541663
+          ],
+          [
+            -2.011449776785714,
+            11.937090473790324,
+            16.371901041666668
+          ],
+          [
+            -1.8254803757440476,
+            11.700797072603557,
+            16.432145182291666
+          ],
+          [
+            -1.638095238095238,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -1.4508500744047623,
+            11.22969874049212,
+            16.575569661458335
+          ],
+          [
+            -1.26448474702381,
+            10.9960164268695,
+            16.658463541666666
+          ],
+          [
+            -1.0795351562500006,
+            10.764308716894243,
+            16.748167317708333
+          ],
+          [
+            -0.8965372023809532,
+            10.535121884164225,
+            16.84416666666667
+          ],
+          [
+            -0.7160267857142869,
+            10.30900220227731,
+            16.945947265625
+          ],
+          [
+            -0.5385398065476202,
+            10.086495944831377,
+            17.052994791666666
+          ],
+          [
+            -0.36461216517857326,
+            9.868149385424303,
+            17.164794921875004
+          ],
+          [
+            -0.1947797619047639,
+            9.654508797653959,
+            17.280833333333334
+          ],
+          [
+            -0.029578497023811875,
+            9.44612045511822,
+            17.400595703125006
+          ],
+          [
+            0.13045572916666381,
+            9.243530631414956,
+            17.523567708333335
+          ],
+          [
+            0.2847870163690445,
+            9.047285600142045,
+            17.64923502604167
+          ],
+          [
+            0.4328794642857109,
+            8.857931634897362,
+            17.777083333333337
+          ],
+          [
+            0.5741971726190437,
+            8.676015009278775,
+            17.906598307291667
+          ],
+          [
+            0.7082042410714245,
+            8.502081996884163,
+            18.037265625000003
+          ],
+          [
+            0.8343647693452336,
+            8.3366788713114,
+            18.16857096354167
+          ],
+          [
+            0.9521428571428523,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            1.0610026041666616,
+            8.03364737502291,
+            18.43103841145834
+          ],
+          [
+            1.1604081101190424,
+            7.897111551502934,
+            18.561171875000007
+          ],
+          [
+            1.2498234747023753,
+            7.771290709196297,
+            18.689886067708336
+          ],
+          [
+            1.328712797619042,
+            7.65673112170088,
+            18.81666666666667
+          ],
+          [
+            1.3965401785714227,
+            7.5539790626145535,
+            18.940999348958336
+          ],
+          [
+            1.4527697172618987,
+            7.463580805535192,
+            19.062369791666672
+          ],
+          [
+            1.496865513392851,
+            7.386082624060668,
+            19.180263671875004
+          ],
+          [
+            1.5282916666666606,
+            7.3220307917888565,
+            19.29416666666667
+          ],
+          [
+            1.5465122767857082,
+            7.271971582317633,
+            19.403564453125004
+          ],
+          [
+            1.5509914434523748,
+            7.236451269244869,
+            19.50794270833334
+          ],
+          [
+            1.5411932663690417,
+            7.216016126168439,
+            19.606787109375002
+          ],
+          [
+            1.5165818452380895,
+            7.211212426686218,
+            19.699583333333337
+          ],
+          [
+            1.4766212797618992,
+            7.222586444396078,
+            19.785817057291666
+          ],
+          [
+            1.4207756696428517,
+            7.250684452895895,
+            19.864973958333334
+          ],
+          [
+            1.3485091145833283,
+            7.296052725783541,
+            19.936539713541666
+          ],
+          [
+            1.2592857142857097,
+            7.359237536656892,
+            20.0
+          ]
+        ]
+      },
+      {
+        "indexIsVisualOnly": 3,
+        "controlPixels": [
+          [
+            586.5,
+            353.0
+          ],
+          [
+            608.5,
+            342.0
+          ],
+          [
+            631.5,
+            358.0
+          ],
+          [
+            614.5,
+            392.0
+          ],
+          [
+            592.0,
+            424.0
+          ],
+          [
+            589.0,
+            432.0
+          ]
+        ],
+        "rootControlMm": [
+          [
+            0.8702380952380953,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            -1.3821428571428571,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -3.736904761904762,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -1.9964285714285714,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            0.30714285714285716,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            0.6142857142857143,
+            7.359237536656892,
+            20.0
+          ]
+        ],
+        "radiusMm": 0.28,
+        "rootPolylineMm": [
+          [
+            0.8702380952380953,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            0.8521143837580605,
+            15.631536310369318,
+            18.037093098958337
+          ],
+          [
+            0.8104325551835317,
+            15.782175013746334,
+            17.972526041666672
+          ],
+          [
+            0.7467364889477927,
+            15.919813407830828,
+            17.906487630208336
+          ],
+          [
+            0.6625700644841269,
+            16.04460685483871,
+            17.83916666666667
+          ],
+          [
+            0.5594771612258183,
+            16.156710716985888,
+            17.770751953125004
+          ],
+          [
+            0.4390016586061507,
+            16.25628035648827,
+            17.70143229166667
+          ],
+          [
+            0.3026874360584076,
+            16.343471135561767,
+            17.631396484375006
+          ],
+          [
+            0.15207837301587288,
+            16.418438416422287,
+            17.560833333333335
+          ],
+          [
+            -0.011281651088169867,
+            16.48133756128574,
+            17.489931640625002
+          ],
+          [
+            -0.18584875682043672,
+            16.532323932368037,
+            17.418880208333338
+          ],
+          [
+            -0.37007906474764396,
+            16.571552891885077,
+            17.34786783854167
+          ],
+          [
+            -0.5624286954365081,
+            16.599179802052785,
+            17.277083333333334
+          ],
+          [
+            -0.761353769453745,
+            16.61536002508706,
+            17.20671549479167
+          ],
+          [
+            -0.9653104073660719,
+            16.620248923203814,
+            17.136953125000005
+          ],
+          [
+            -1.1727547297402034,
+            16.614001858618952,
+            17.06798502604167
+          ],
+          [
+            -1.3821428571428571,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -1.5919309101407493,
+            16.56872129020803,
+            16.93318684895834
+          ],
+          [
+            -1.8005750093005954,
+            16.529998510813783,
+            16.867734375
+          ],
+          [
+            -2.0065312751891122,
+            16.480761217581563,
+            16.803831380208337
+          ],
+          [
+            -2.2082558283730163,
+            16.421164772727273,
+            16.74166666666667
+          ],
+          [
+            -2.404204789419023,
+            16.351364538466825,
+            16.681429036458333
+          ],
+          [
+            -2.5928342788938497,
+            16.27151587701613,
+            16.62330729166667
+          ],
+          [
+            -2.772600417364212,
+            16.181774150591096,
+            16.567490234375004
+          ],
+          [
+            -2.9419593253968253,
+            16.082294721407624,
+            16.514166666666664
+          ],
+          [
+            -3.099367123558408,
+            15.973232951681636,
+            16.463525390625
+          ],
+          [
+            -3.2432799324156742,
+            15.854744203629032,
+            16.41575520833333
+          ],
+          [
+            -3.372153872535342,
+            15.726983839465728,
+            16.371044921875
+          ],
+          [
+            -3.484445064484128,
+            15.59010722140763,
+            16.329583333333336
+          ],
+          [
+            -3.578609628828745,
+            15.444269711670637,
+            16.291559244791664
+          ],
+          [
+            -3.6531036861359127,
+            15.289626672470675,
+            16.257161458333332
+          ],
+          [
+            -3.706383356972347,
+            15.126333466023647,
+            16.226578776041666
+          ],
+          [
+            -3.736904761904762,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -3.743643091595362,
+            14.774488163833395,
+            16.17762044270833
+          ],
+          [
+            -3.7276498170882935,
+            14.586667774010264,
+            16.159661458333332
+          ],
+          [
+            -3.6904954795231895,
+            14.391660628780244,
+            16.14635091145833
+          ],
+          [
+            -3.6337506200396827,
+            14.190043071847509,
+            16.137916666666662
+          ],
+          [
+            -3.5589857797774056,
+            13.982391446916237,
+            16.134586588541662
+          ],
+          [
+            -3.4677714998759925,
+            13.769282097690617,
+            16.13658854166667
+          ],
+          [
+            -3.3616783214750745,
+            13.551291367874818,
+            16.144150390625
+          ],
+          [
+            -3.2422767857142856,
+            13.32899560117302,
+            16.1575
+          ],
+          [
+            -3.1111374337332593,
+            13.102971141289409,
+            16.176865234375
+          ],
+          [
+            -2.9698308066716272,
+            12.873794331928154,
+            16.202473958333336
+          ],
+          [
+            -2.819927445669023,
+            12.642041516793439,
+            16.234554036458334
+          ],
+          [
+            -2.6629978918650794,
+            12.408289039589443,
+            16.273333333333333
+          ],
+          [
+            -2.500612686399429,
+            12.173113244020342,
+            16.319039713541663
+          ],
+          [
+            -2.3343423704117066,
+            11.937090473790324,
+            16.371901041666668
+          ],
+          [
+            -2.1657574850415426,
+            11.700797072603557,
+            16.432145182291666
+          ],
+          [
+            -1.9964285714285712,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -1.8277370392330112,
+            11.22969874049212,
+            16.575569661458335
+          ],
+          [
+            -1.6603077721974204,
+            10.9960164268695,
+            16.658463541666666
+          ],
+          [
+            -1.4945765225849454,
+            10.764308716894243,
+            16.748167317708333
+          ],
+          [
+            -1.3309790426587302,
+            10.535121884164225,
+            16.84416666666667
+          ],
+          [
+            -1.1699510846819194,
+            10.30900220227731,
+            16.945947265625
+          ],
+          [
+            -1.0119284009176586,
+            10.086495944831377,
+            17.052994791666666
+          ],
+          [
+            -0.8573467436290921,
+            9.868149385424303,
+            17.164794921875004
+          ],
+          [
+            -0.7066418650793649,
+            9.654508797653959,
+            17.280833333333334
+          ],
+          [
+            -0.560249517531622,
+            9.44612045511822,
+            17.400595703125006
+          ],
+          [
+            -0.41860545324900794,
+            9.243530631414956,
+            17.523567708333335
+          ],
+          [
+            -0.28214542449466756,
+            9.047285600142045,
+            17.64923502604167
+          ],
+          [
+            -0.1513051835317459,
+            8.857931634897362,
+            17.777083333333337
+          ],
+          [
+            -0.026520482623387798,
+            8.676015009278775,
+            17.906598307291667
+          ],
+          [
+            0.09177292596726204,
+            8.502081996884163,
+            18.037265625000003
+          ],
+          [
+            0.20313928997705866,
+            8.3366788713114,
+            18.16857096354167
+          ],
+          [
+            0.30714285714285716,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            0.403347875201513,
+            8.03364737502291,
+            18.43103841145834
+          ],
+          [
+            0.49131859188988103,
+            7.897111551502934,
+            18.561171875000007
+          ],
+          [
+            0.5706192549448166,
+            7.771290709196297,
+            18.689886067708336
+          ],
+          [
+            0.6408141121031747,
+            7.65673112170088,
+            18.81666666666667
+          ],
+          [
+            0.7014674111018105,
+            7.5539790626145535,
+            18.940999348958336
+          ],
+          [
+            0.7521433996775796,
+            7.463580805535192,
+            19.062369791666672
+          ],
+          [
+            0.7924063255673364,
+            7.386082624060668,
+            19.180263671875004
+          ],
+          [
+            0.8218204365079366,
+            7.3220307917888565,
+            19.29416666666667
+          ],
+          [
+            0.8399499802362352,
+            7.271971582317633,
+            19.403564453125004
+          ],
+          [
+            0.8463592044890874,
+            7.236451269244869,
+            19.50794270833334
+          ],
+          [
+            0.8406123570033484,
+            7.216016126168439,
+            19.606787109375002
+          ],
+          [
+            0.8222736855158731,
+            7.211212426686218,
+            19.699583333333337
+          ],
+          [
+            0.7909074377635169,
+            7.222586444396078,
+            19.785817057291666
+          ],
+          [
+            0.7460778614831349,
+            7.250684452895895,
+            19.864973958333334
+          ],
+          [
+            0.6873492044115824,
+            7.296052725783541,
+            19.936539713541666
+          ],
+          [
+            0.6142857142857143,
+            7.359237536656892,
+            20.0
+          ]
+        ]
+      },
+      {
+        "indexIsVisualOnly": 4,
+        "controlPixels": [
+          [
+            598.7,
+            353.0
+          ],
+          [
+            616.0,
+            342.0
+          ],
+          [
+            634.0,
+            358.0
+          ],
+          [
+            618.0,
+            392.0
+          ],
+          [
+            598.3,
+            424.0
+          ],
+          [
+            595.3,
+            432.0
+          ]
+        ],
+        "rootControlMm": [
+          [
+            -0.3788095238095285,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            -2.15,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -3.992857142857143,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -2.354761904761905,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -0.3378571428571382,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            -0.03071428571428106,
+            7.359237536656892,
+            20.0
+          ]
+        ],
+        "radiusMm": 0.28,
+        "rootPolylineMm": [
+          [
+            -0.3788095238095285,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            -0.3853349764384963,
+            15.631536310369318,
+            18.037093098958337
+          ],
+          [
+            -0.41189670138889267,
+            15.782175013746334,
+            17.972526041666672
+          ],
+          [
+            -0.4571776103670669,
+            15.919813407830828,
+            17.906487630208336
+          ],
+          [
+            -0.519860615079368,
+            16.04460685483871,
+            17.83916666666667
+          ],
+          [
+            -0.5986286272321455,
+            16.156710716985888,
+            17.770751953125004
+          ],
+          [
+            -0.6921645585317483,
+            16.25628035648827,
+            17.70143229166667
+          ],
+          [
+            -0.7991513206845258,
+            16.343471135561767,
+            17.631396484375006
+          ],
+          [
+            -0.9182718253968271,
+            16.418438416422287,
+            17.560833333333335
+          ],
+          [
+            -1.0482089843750015,
+            16.48133756128574,
+            17.489931640625002
+          ],
+          [
+            -1.187645709325398,
+            16.532323932368037,
+            17.418880208333338
+          ],
+          [
+            -1.3352649119543658,
+            16.571552891885077,
+            17.34786783854167
+          ],
+          [
+            -1.4897495039682547,
+            16.599179802052785,
+            17.277083333333334
+          ],
+          [
+            -1.649782397073413,
+            16.61536002508706,
+            17.20671549479167
+          ],
+          [
+            -1.8140465029761912,
+            16.620248923203814,
+            17.136953125000005
+          ],
+          [
+            -1.9812247333829367,
+            16.614001858618952,
+            17.06798502604167
+          ],
+          [
+            -2.15,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -2.31905521453373,
+            16.56872129020803,
+            16.93318684895834
+          ],
+          [
+            -2.4870732886904765,
+            16.529998510813783,
+            16.867734375
+          ],
+          [
+            -2.6527371341765873,
+            16.480761217581563,
+            16.803831380208337
+          ],
+          [
+            -2.814729662698413,
+            16.421164772727273,
+            16.74166666666667
+          ],
+          [
+            -2.971733785962301,
+            16.351364538466825,
+            16.681429036458333
+          ],
+          [
+            -3.122432415674603,
+            16.27151587701613,
+            16.62330729166667
+          ],
+          [
+            -3.265508463541667,
+            16.181774150591096,
+            16.567490234375004
+          ],
+          [
+            -3.3996448412698403,
+            16.082294721407624,
+            16.514166666666664
+          ],
+          [
+            -3.5235244605654756,
+            15.973232951681636,
+            16.463525390625
+          ],
+          [
+            -3.6358302331349197,
+            15.854744203629032,
+            16.41575520833333
+          ],
+          [
+            -3.7352450706845235,
+            15.726983839465728,
+            16.371044921875
+          ],
+          [
+            -3.8204518849206353,
+            15.59010722140763,
+            16.329583333333336
+          ],
+          [
+            -3.8901335875496024,
+            15.444269711670637,
+            16.291559244791664
+          ],
+          [
+            -3.942973090277777,
+            15.289626672470675,
+            16.257161458333332
+          ],
+          [
+            -3.977653304811508,
+            15.126333466023647,
+            16.226578776041666
+          ],
+          [
+            -3.992857142857143,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -3.987717265780009,
+            14.774488163833395,
+            16.17762044270833
+          ],
+          [
+            -3.963165333581349,
+            14.586667774010264,
+            16.159661458333332
+          ],
+          [
+            -3.920582755921379,
+            14.391660628780244,
+            16.14635091145833
+          ],
+          [
+            -3.8613509424603176,
+            14.190043071847509,
+            16.137916666666662
+          ],
+          [
+            -3.7868513028583832,
+            13.982391446916237,
+            16.134586588541662
+          ],
+          [
+            -3.6984652467757946,
+            13.769282097690617,
+            16.13658854166667
+          ],
+          [
+            -3.597574183872768,
+            13.551291367874818,
+            16.144150390625
+          ],
+          [
+            -3.4855595238095236,
+            13.32899560117302,
+            16.1575
+          ],
+          [
+            -3.36380267624628,
+            13.102971141289409,
+            16.176865234375
+          ],
+          [
+            -3.2336850508432544,
+            12.873794331928154,
+            16.202473958333336
+          ],
+          [
+            -3.096588057260665,
+            12.642041516793439,
+            16.234554036458334
+          ],
+          [
+            -2.9538931051587305,
+            12.408289039589443,
+            16.273333333333333
+          ],
+          [
+            -2.8069816041976683,
+            12.173113244020342,
+            16.319039713541663
+          ],
+          [
+            -2.657234964037699,
+            11.937090473790324,
+            16.371901041666668
+          ],
+          [
+            -2.5060345943390376,
+            11.700797072603557,
+            16.432145182291666
+          ],
+          [
+            -2.354761904761905,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -2.2046240040612606,
+            11.22969874049212,
+            16.575569661458335
+          ],
+          [
+            -2.0561307973710314,
+            10.9960164268695,
+            16.658463541666666
+          ],
+          [
+            -1.9096178889198903,
+            10.764308716894243,
+            16.748167317708333
+          ],
+          [
+            -1.7654208829365072,
+            10.535121884164225,
+            16.84416666666667
+          ],
+          [
+            -1.6238753836495525,
+            10.30900220227731,
+            16.945947265625
+          ],
+          [
+            -1.4853169952876966,
+            10.086495944831377,
+            17.052994791666666
+          ],
+          [
+            -1.3500813220796113,
+            9.868149385424303,
+            17.164794921875004
+          ],
+          [
+            -1.218503968253966,
+            9.654508797653959,
+            17.280833333333334
+          ],
+          [
+            -1.0909205380394322,
+            9.44612045511822,
+            17.400595703125006
+          ],
+          [
+            -0.9676666356646797,
+            9.243530631414956,
+            17.523567708333335
+          ],
+          [
+            -0.8490778653583797,
+            9.047285600142045,
+            17.64923502604167
+          ],
+          [
+            -0.7354898313492028,
+            8.857931634897362,
+            17.777083333333337
+          ],
+          [
+            -0.6272381378658196,
+            8.676015009278775,
+            17.906598307291667
+          ],
+          [
+            -0.5246583891369007,
+            8.502081996884163,
+            18.037265625000003
+          ],
+          [
+            -0.4280861893911167,
+            8.3366788713114,
+            18.16857096354167
+          ],
+          [
+            -0.33785714285713814,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            -0.25430685376363593,
+            8.03364737502291,
+            18.43103841145834
+          ],
+          [
+            -0.17777092633928054,
+            7.897111551502934,
+            18.561171875000007
+          ],
+          [
+            -0.10858496481274252,
+            7.771290709196297,
+            18.689886067708336
+          ],
+          [
+            -0.04708457341269271,
+            7.65673112170088,
+            18.81666666666667
+          ],
+          [
+            0.0063946436321982185,
+            7.5539790626145535,
+            18.940999348958336
+          ],
+          [
+            0.05151708209325993,
+            7.463580805535192,
+            19.062369791666672
+          ],
+          [
+            0.08794713774182152,
+            7.386082624060668,
+            19.180263671875004
+          ],
+          [
+            0.11534920634921246,
+            7.3220307917888565,
+            19.29416666666667
+          ],
+          [
+            0.1333876836867621,
+            7.271971582317633,
+            19.403564453125004
+          ],
+          [
+            0.14172696552579972,
+            7.236451269244869,
+            19.50794270833334
+          ],
+          [
+            0.14003144763765482,
+            7.216016126168439,
+            19.606787109375002
+          ],
+          [
+            0.12796552579365664,
+            7.211212426686218,
+            19.699583333333337
+          ],
+          [
+            0.10519359576513461,
+            7.222586444396078,
+            19.785817057291666
+          ],
+          [
+            0.07138005332341807,
+            7.250684452895895,
+            19.864973958333334
+          ],
+          [
+            0.026189294239836392,
+            7.296052725783541,
+            19.936539713541666
+          ],
+          [
+            -0.03071428571428106,
+            7.359237536656892,
+            20.0
+          ]
+        ]
+      },
+      {
+        "indexIsVisualOnly": 5,
+        "controlPixels": [
+          [
+            610.9,
+            353.0
+          ],
+          [
+            623.5,
+            342.0
+          ],
+          [
+            636.5,
+            358.0
+          ],
+          [
+            621.5,
+            392.0
+          ],
+          [
+            604.6,
+            424.0
+          ],
+          [
+            601.6,
+            432.0
+          ]
+        ],
+        "rootControlMm": [
+          [
+            -1.6278571428571404,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            -2.9178571428571427,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -4.248809523809523,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -2.7130952380952382,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -0.9828571428571452,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            -0.675714285714288,
+            7.359237536656892,
+            20.0
+          ]
+        ],
+        "radiusMm": 0.28,
+        "rootPolylineMm": [
+          [
+            -1.6278571428571404,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            -1.6227843366350427,
+            15.631536310369318,
+            18.037093098958337
+          ],
+          [
+            -1.6342259579613077,
+            15.782175013746334,
+            17.972526041666672
+          ],
+          [
+            -1.6610917096819182,
+            15.919813407830828,
+            17.906487630208336
+          ],
+          [
+            -1.7022912946428561,
+            16.04460685483871,
+            17.83916666666667
+          ],
+          [
+            -1.756734415690103,
+            16.156710716985888,
+            17.770751953125004
+          ],
+          [
+            -1.8233307756696422,
+            16.25628035648827,
+            17.70143229166667
+          ],
+          [
+            -1.9009900774274546,
+            16.343471135561767,
+            17.631396484375006
+          ],
+          [
+            -1.9886220238095236,
+            16.418438416422287,
+            17.560833333333335
+          ],
+          [
+            -2.08513631766183,
+            16.48133756128574,
+            17.489931640625002
+          ],
+          [
+            -2.189442661830357,
+            16.532323932368037,
+            17.418880208333338
+          ],
+          [
+            -2.3004507591610857,
+            16.571552891885077,
+            17.34786783854167
+          ],
+          [
+            -2.4170703125,
+            16.599179802052785,
+            17.277083333333334
+          ],
+          [
+            -2.53821102469308,
+            16.61536002508706,
+            17.20671549479167
+          ],
+          [
+            -2.66278259858631,
+            16.620248923203814,
+            17.136953125000005
+          ],
+          [
+            -2.7896947370256697,
+            16.614001858618952,
+            17.06798502604167
+          ],
+          [
+            -2.9178571428571423,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -3.0461795189267113,
+            16.56872129020803,
+            16.93318684895834
+          ],
+          [
+            -3.1735715680803573,
+            16.529998510813783,
+            16.867734375
+          ],
+          [
+            -3.298942993164063,
+            16.480761217581563,
+            16.803831380208337
+          ],
+          [
+            -3.42120349702381,
+            16.421164772727273,
+            16.74166666666667
+          ],
+          [
+            -3.53926278250558,
+            16.351364538466825,
+            16.681429036458333
+          ],
+          [
+            -3.652030552455357,
+            16.27151587701613,
+            16.62330729166667
+          ],
+          [
+            -3.7584165097191224,
+            16.181774150591096,
+            16.567490234375004
+          ],
+          [
+            -3.8573303571428563,
+            16.082294721407624,
+            16.514166666666664
+          ],
+          [
+            -3.9476817975725442,
+            15.973232951681636,
+            16.463525390625
+          ],
+          [
+            -4.028380533854166,
+            15.854744203629032,
+            16.41575520833333
+          ],
+          [
+            -4.098336268833705,
+            15.726983839465728,
+            16.371044921875
+          ],
+          [
+            -4.156458705357143,
+            15.59010722140763,
+            16.329583333333336
+          ],
+          [
+            -4.20165754627046,
+            15.444269711670637,
+            16.291559244791664
+          ],
+          [
+            -4.232842494419642,
+            15.289626672470675,
+            16.257161458333332
+          ],
+          [
+            -4.248923252650669,
+            15.126333466023647,
+            16.226578776041666
+          ],
+          [
+            -4.248809523809523,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -4.231791439964656,
+            14.774488163833395,
+            16.17762044270833
+          ],
+          [
+            -4.198680850074404,
+            14.586667774010264,
+            16.159661458333332
+          ],
+          [
+            -4.150670032319567,
+            14.391660628780244,
+            16.14635091145833
+          ],
+          [
+            -4.088951264880952,
+            14.190043071847509,
+            16.137916666666662
+          ],
+          [
+            -4.014716825939359,
+            13.982391446916237,
+            16.134586588541662
+          ],
+          [
+            -3.929158993675595,
+            13.769282097690617,
+            16.13658854166667
+          ],
+          [
+            -3.8334700462704605,
+            13.551291367874818,
+            16.144150390625
+          ],
+          [
+            -3.7288422619047608,
+            13.32899560117302,
+            16.1575
+          ],
+          [
+            -3.6164679187593003,
+            13.102971141289409,
+            16.176865234375
+          ],
+          [
+            -3.4975392950148803,
+            12.873794331928154,
+            16.202473958333336
+          ],
+          [
+            -3.373248668852306,
+            12.642041516793439,
+            16.234554036458334
+          ],
+          [
+            -3.2447883184523802,
+            12.408289039589443,
+            16.273333333333333
+          ],
+          [
+            -3.113350521995907,
+            12.173113244020342,
+            16.319039713541663
+          ],
+          [
+            -2.9801275576636903,
+            11.937090473790324,
+            16.371901041666668
+          ],
+          [
+            -2.8463117036365326,
+            11.700797072603557,
+            16.432145182291666
+          ],
+          [
+            -2.7130952380952382,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -2.581510968889509,
+            11.22969874049212,
+            16.575569661458335
+          ],
+          [
+            -2.4519538225446436,
+            10.9960164268695,
+            16.658463541666666
+          ],
+          [
+            -2.3246592552548364,
+            10.764308716894243,
+            16.748167317708333
+          ],
+          [
+            -2.1998627232142867,
+            10.535121884164225,
+            16.84416666666667
+          ],
+          [
+            -2.0777996826171887,
+            10.30900220227731,
+            16.945947265625
+          ],
+          [
+            -1.9587055896577386,
+            10.086495944831377,
+            17.052994791666666
+          ],
+          [
+            -1.8428159005301352,
+            9.868149385424303,
+            17.164794921875004
+          ],
+          [
+            -1.7303660714285725,
+            9.654508797653959,
+            17.280833333333334
+          ],
+          [
+            -1.6215915585472487,
+            9.44612045511822,
+            17.400595703125006
+          ],
+          [
+            -1.5167278180803587,
+            9.243530631414956,
+            17.523567708333335
+          ],
+          [
+            -1.4160103062221,
+            9.047285600142045,
+            17.64923502604167
+          ],
+          [
+            -1.3196744791666684,
+            8.857931634897362,
+            17.777083333333337
+          ],
+          [
+            -1.2279557931082608,
+            8.676015009278775,
+            17.906598307291667
+          ],
+          [
+            -1.1410897042410735,
+            8.502081996884163,
+            18.037265625000003
+          ],
+          [
+            -1.059311668759303,
+            8.3366788713114,
+            18.16857096354167
+          ],
+          [
+            -0.9828571428571452,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            -0.9119615827287972,
+            8.03364737502291,
+            18.43103841145834
+          ],
+          [
+            -0.8468604445684552,
+            7.897111551502934,
+            18.561171875000007
+          ],
+          [
+            -0.7877891845703152,
+            7.771290709196297,
+            18.689886067708336
+          ],
+          [
+            -0.7349832589285743,
+            7.65673112170088,
+            18.81666666666667
+          ],
+          [
+            -0.6886781238374285,
+            7.5539790626145535,
+            18.940999348958336
+          ],
+          [
+            -0.6491092354910745,
+            7.463580805535192,
+            19.062369791666672
+          ],
+          [
+            -0.6165120500837085,
+            7.386082624060668,
+            19.180263671875004
+          ],
+          [
+            -0.5911220238095268,
+            7.3220307917888565,
+            19.29416666666667
+          ],
+          [
+            -0.5731746128627263,
+            7.271971582317633,
+            19.403564453125004
+          ],
+          [
+            -0.5629052734375031,
+            7.236451269244869,
+            19.50794270833334
+          ],
+          [
+            -0.5605494617280535,
+            7.216016126168439,
+            19.606787109375002
+          ],
+          [
+            -0.5663426339285743,
+            7.211212426686218,
+            19.699583333333337
+          ],
+          [
+            -0.5805202462332617,
+            7.222586444396078,
+            19.785817057291666
+          ],
+          [
+            -0.6033177548363122,
+            7.250684452895895,
+            19.864973958333334
+          ],
+          [
+            -0.6349706159319222,
+            7.296052725783541,
+            19.936539713541666
+          ],
+          [
+            -0.675714285714288,
+            7.359237536656892,
+            20.0
+          ]
+        ]
+      },
+      {
+        "indexIsVisualOnly": 6,
+        "controlPixels": [
+          [
+            623.1,
+            353.0
+          ],
+          [
+            631.0,
+            342.0
+          ],
+          [
+            639.0,
+            358.0
+          ],
+          [
+            625.0,
+            392.0
+          ],
+          [
+            610.9,
+            424.0
+          ],
+          [
+            607.9,
+            432.0
+          ]
+        ],
+        "rootControlMm": [
+          [
+            -2.8769047619047643,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            -3.6857142857142855,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -4.504761904761905,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -3.0714285714285716,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -1.6278571428571404,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            -1.3207142857142833,
+            7.359237536656892,
+            20.0
+          ]
+        ],
+        "radiusMm": 0.28,
+        "rootPolylineMm": [
+          [
+            -2.8769047619047643,
+            15.46774193548387,
+            18.1
+          ],
+          [
+            -2.8602336968315996,
+            15.631536310369318,
+            18.037093098958337
+          ],
+          [
+            -2.8565552145337323,
+            15.782175013746334,
+            17.972526041666672
+          ],
+          [
+            -2.8650058089967776,
+            15.919813407830828,
+            17.906487630208336
+          ],
+          [
+            -2.884721974206351,
+            16.04460685483871,
+            17.83916666666667
+          ],
+          [
+            -2.914840204148067,
+            16.156710716985888,
+            17.770751953125004
+          ],
+          [
+            -2.9544969928075413,
+            16.25628035648827,
+            17.70143229166667
+          ],
+          [
+            -3.002828834170389,
+            16.343471135561767,
+            17.631396484375006
+          ],
+          [
+            -3.058972222222224,
+            16.418438416422287,
+            17.560833333333335
+          ],
+          [
+            -3.122063650948662,
+            16.48133756128574,
+            17.489931640625002
+          ],
+          [
+            -3.1912396143353186,
+            16.532323932368037,
+            17.418880208333338
+          ],
+          [
+            -3.2656366063678086,
+            16.571552891885077,
+            17.34786783854167
+          ],
+          [
+            -3.3443911210317467,
+            16.599179802052785,
+            17.277083333333334
+          ],
+          [
+            -3.4266396523127485,
+            16.61536002508706,
+            17.20671549479167
+          ],
+          [
+            -3.51151869419643,
+            16.620248923203814,
+            17.136953125000005
+          ],
+          [
+            -3.598164740668403,
+            16.614001858618952,
+            17.06798502604167
+          ],
+          [
+            -3.6857142857142855,
+            16.596774193548388,
+            17.0
+          ],
+          [
+            -3.7733038233196927,
+            16.56872129020803,
+            16.93318684895834
+          ],
+          [
+            -3.8600698474702386,
+            16.529998510813783,
+            16.867734375
+          ],
+          [
+            -3.945148852151538,
+            16.480761217581563,
+            16.803831380208337
+          ],
+          [
+            -4.0276773313492065,
+            16.421164772727273,
+            16.74166666666667
+          ],
+          [
+            -4.106791779048859,
+            16.351364538466825,
+            16.681429036458333
+          ],
+          [
+            -4.181628689236112,
+            16.27151587701613,
+            16.62330729166667
+          ],
+          [
+            -4.251324555896578,
+            16.181774150591096,
+            16.567490234375004
+          ],
+          [
+            -4.315015873015873,
+            16.082294721407624,
+            16.514166666666664
+          ],
+          [
+            -4.371839134579613,
+            15.973232951681636,
+            16.463525390625
+          ],
+          [
+            -4.4209308345734115,
+            15.854744203629032,
+            16.41575520833333
+          ],
+          [
+            -4.461427466982887,
+            15.726983839465728,
+            16.371044921875
+          ],
+          [
+            -4.4924655257936505,
+            15.59010722140763,
+            16.329583333333336
+          ],
+          [
+            -4.513181504991318,
+            15.444269711670637,
+            16.291559244791664
+          ],
+          [
+            -4.522711898561507,
+            15.289626672470675,
+            16.257161458333332
+          ],
+          [
+            -4.520193200489831,
+            15.126333466023647,
+            16.226578776041666
+          ],
+          [
+            -4.504761904761904,
+            14.954545454545455,
+            16.2
+          ],
+          [
+            -4.4758656141493045,
+            14.774488163833395,
+            16.17762044270833
+          ],
+          [
+            -4.43419636656746,
+            14.586667774010264,
+            16.159661458333332
+          ],
+          [
+            -4.380757308717757,
+            14.391660628780244,
+            16.14635091145833
+          ],
+          [
+            -4.3165515873015865,
+            14.190043071847509,
+            16.137916666666662
+          ],
+          [
+            -4.242582349020337,
+            13.982391446916237,
+            16.134586588541662
+          ],
+          [
+            -4.159852740575397,
+            13.769282097690617,
+            16.13658854166667
+          ],
+          [
+            -4.069365908668154,
+            13.551291367874818,
+            16.144150390625
+          ],
+          [
+            -3.9721249999999992,
+            13.32899560117302,
+            16.1575
+          ],
+          [
+            -3.8691331612723214,
+            13.102971141289409,
+            16.176865234375
+          ],
+          [
+            -3.7613935391865083,
+            12.873794331928154,
+            16.202473958333336
+          ],
+          [
+            -3.6499092804439486,
+            12.642041516793439,
+            16.234554036458334
+          ],
+          [
+            -3.5356835317460313,
+            12.408289039589443,
+            16.273333333333333
+          ],
+          [
+            -3.4197194397941466,
+            12.173113244020342,
+            16.319039713541663
+          ],
+          [
+            -3.3030201512896826,
+            11.937090473790324,
+            16.371901041666668
+          ],
+          [
+            -3.1865888129340276,
+            11.700797072603557,
+            16.432145182291666
+          ],
+          [
+            -3.0714285714285716,
+            11.464809384164223,
+            16.5
+          ],
+          [
+            -2.958397933717758,
+            11.22969874049212,
+            16.575569661458335
+          ],
+          [
+            -2.8477768477182535,
+            10.9960164268695,
+            16.658463541666666
+          ],
+          [
+            -2.7397006215897814,
+            10.764308716894243,
+            16.748167317708333
+          ],
+          [
+            -2.634304563492064,
+            10.535121884164225,
+            16.84416666666667
+          ],
+          [
+            -2.5317239815848214,
+            10.30900220227731,
+            16.945947265625
+          ],
+          [
+            -2.432094184027777,
+            10.086495944831377,
+            17.052994791666666
+          ],
+          [
+            -2.3355504789806543,
+            9.868149385424303,
+            17.164794921875004
+          ],
+          [
+            -2.2422281746031736,
+            9.654508797653959,
+            17.280833333333334
+          ],
+          [
+            -2.1522625790550585,
+            9.44612045511822,
+            17.400595703125006
+          ],
+          [
+            -2.065789000496031,
+            9.243530631414956,
+            17.523567708333335
+          ],
+          [
+            -1.9829427470858119,
+            9.047285600142045,
+            17.64923502604167
+          ],
+          [
+            -1.9038591269841254,
+            8.857931634897362,
+            17.777083333333337
+          ],
+          [
+            -1.8286734483506926,
+            8.676015009278775,
+            17.906598307291667
+          ],
+          [
+            -1.7575210193452364,
+            8.502081996884163,
+            18.037265625000003
+          ],
+          [
+            -1.690537148127478,
+            8.3366788713114,
+            18.16857096354167
+          ],
+          [
+            -1.6278571428571404,
+            8.180351906158357,
+            18.3
+          ],
+          [
+            -1.5696163116939463,
+            8.03364737502291,
+            18.43103841145834
+          ],
+          [
+            -1.5159499627976167,
+            7.897111551502934,
+            18.561171875000007
+          ],
+          [
+            -1.4669934043278743,
+            7.771290709196297,
+            18.689886067708336
+          ],
+          [
+            -1.4228819444444418,
+            7.65673112170088,
+            18.81666666666667
+          ],
+          [
+            -1.3837508913070409,
+            7.5539790626145535,
+            18.940999348958336
+          ],
+          [
+            -1.349735553075394,
+            7.463580805535192,
+            19.062369791666672
+          ],
+          [
+            -1.3209712379092233,
+            7.386082624060668,
+            19.180263671875004
+          ],
+          [
+            -1.297593253968251,
+            7.3220307917888565,
+            19.29416666666667
+          ],
+          [
+            -1.2797369094121995,
+            7.271971582317633,
+            19.403564453125004
+          ],
+          [
+            -1.2675375124007908,
+            7.236451269244869,
+            19.50794270833334
+          ],
+          [
+            -1.2611303710937471,
+            7.216016126168439,
+            19.606787109375002
+          ],
+          [
+            -1.2606507936507907,
+            7.211212426686218,
+            19.699583333333337
+          ],
+          [
+            -1.266234088231644,
+            7.222586444396078,
+            19.785817057291666
+          ],
+          [
+            -1.278015562996029,
+            7.250684452895895,
+            19.864973958333334
+          ],
+          [
+            -1.296130526103668,
+            7.296052725783541,
+            19.936539713541666
+          ],
+          [
+            -1.3207142857142833,
+            7.359237536656892,
+            20.0
+          ]
+        ]
+      }
+    ],
+    "visibleFFC": {
+      "controlPixels": [
+        [
+          735,
+          427
+        ],
+        [
+          735,
+          420
+        ],
+        [
+          735,
+          365
+        ],
+        [
+          735,
+          320
+        ],
+        [
+          735,
+          278.64
+        ]
+      ],
+      "rootControlsMm": [
+        [
+          -14.333333333333334,
+          7.872434017595307,
+          19.6
+        ],
+        [
+          -14.333333333333334,
+          8.590909090909092,
+          19.2
+        ],
+        [
+          -14.333333333333334,
+          14.236070381231672,
+          19.1
+        ],
+        [
+          -14.333333333333334,
+          18.85483870967742,
+          19.0
+        ],
+        [
+          -14.333333333333334,
+          23.1,
+          17.4
+        ]
+      ],
+      "widthMm": 4.2,
+      "thicknessMm": 0.16,
+      "trackCount": 8,
+      "lowerEndpointHiddenByServoCover": true,
+      "upperBendEstimated": true,
+      "photoObservedBandXRangePx": [
+        716,
+        762
+      ],
+      "chosenCenterPixelX": 735,
+      "poseRationale": "Observed center739±10px, chosen735 and4.2mm width clear native corner boss within±1mm registration uncertainty; upper extension seats at touch board. Both flexible sections stop just behind existing cover rather than reconstruct unseen routing."
+    },
+    "bakedParts": [
+      {
+        "part": {
+          "name": "head-harness-visible-wire-0",
+          "byteOffset": 4716720,
+          "vertexCount": 5832,
+          "color": "#101514",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+        },
+        "sha256": "55acec1e417f474cb1b1c249bbdcde7a5d9e1279cb3233ab0c626581fd9e32ba",
+        "boundsMm": [
+          [
+            -3.300984587313326,
+            6.931400796386051,
+            15.85458798340542
+          ],
+          [
+            4.885453955762438,
+            16.90023550608952,
+            20.250962529580008
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 4.760303321208723
+      },
+      {
+        "part": {
+          "name": "head-harness-visible-wire-1",
+          "byteOffset": 4856688,
+          "vertexCount": 5832,
+          "color": "#101514",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+        },
+        "sha256": "0e5131fe6ab97a29b219a7dbe75174f3d95e5d381a44205c9aeee2515441f10d",
+        "boundsMm": [
+          [
+            -3.536019358054045,
+            6.931400796386051,
+            15.85458798340542
+          ],
+          [
+            3.6408777550979186,
+            16.90023550608952,
+            20.24669144066464
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 4.481832200652737
+      },
+      {
+        "part": {
+          "name": "head-harness-visible-wire-2",
+          "byteOffset": 4996656,
+          "vertexCount": 5832,
+          "color": "#101514",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+        },
+        "sha256": "4fdd9aa02abd9c4198c303b2e819ac4fb3a1c3dfa1cee9b6d2cff4af9e6901a8",
+        "boundsMm": [
+          [
+            -3.77944119531743,
+            6.931400796386051,
+            15.85458798340542
+          ],
+          [
+            2.3953528773530905,
+            16.90023550608952,
+            20.241114017516527
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 4.214701369062008
+      },
+      {
+        "part": {
+          "name": "head-harness-visible-wire-3",
+          "byteOffset": 5136624,
+          "vertexCount": 5832,
+          "color": "#101514",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+        },
+        "sha256": "627353e07b00776f7a5c9198d4c90cccedf25b4d21c10d9c0ff663e8df327082",
+        "boundsMm": [
+          [
+            -4.023555578196454,
+            6.931400796386051,
+            15.85458798340542
+          ],
+          [
+            1.148756217344996,
+            16.90023550608952,
+            20.233808387252612
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 3.9616087496950576
+      },
+      {
+        "part": {
+          "name": "head-harness-visible-wire-4",
+          "byteOffset": 5276592,
+          "vertexCount": 5832,
+          "color": "#101514",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+        },
+        "sha256": "9ed8e22ea845bca87d3d4d77817f8e470dc54e1127a16d6feaf9efc200af0ceb",
+        "boundsMm": [
+          [
+            -4.27274484469532,
+            6.931400796386051,
+            15.85458798340542
+          ],
+          [
+            0.4215879855723832,
+            16.90023550608952,
+            20.224298476796
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 3.726387308313747
+      },
+      {
+        "part": {
+          "name": "head-harness-visible-wire-5",
+          "byteOffset": 5416560,
+          "vertexCount": 5832,
+          "color": "#101514",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+        },
+        "sha256": "165439708dd63f54c8ac8549326d938ca1689445ad6a43957329de41bb83acfc",
+        "boundsMm": [
+          [
+            -4.528614862711227,
+            6.931400796386051,
+            15.85458798340542
+          ],
+          [
+            -0.2805937238242042,
+            16.90023550608952,
+            20.21217632458945
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 3.5147943731377236
+      },
+      {
+        "part": {
+          "name": "head-harness-visible-wire-6",
+          "byteOffset": 5556528,
+          "vertexCount": 5832,
+          "color": "#101514",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+        },
+        "sha256": "9756f3cde575bc897b9240e5e6262f13080322b07f2799aa719f357bb9f4d1f0",
+        "boundsMm": [
+          [
+            -4.802646560037754,
+            6.931400796386051,
+            15.85458798340542
+          ],
+          [
+            -0.9807643472921368,
+            16.90023550608952,
+            20.197558768165912
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 3.3360672593627165
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-film",
+          "byteOffset": 5696496,
+          "vertexCount": 1548,
+          "color": "#c5d4d1",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Photo07 right-hand pale blue/gray flexible strip, source-observed width~4.5mm; chosen4.2mm within photo uncertainty. Eight0.5mm-pitch FPC1 Power/Touch pair supports identity; exact installed lower socket hidden. Z/thickness0.16mm and upper bend estimated, no printed date/text invented. Both boards follow head tilt; no new external interface."
+        },
+        "sha256": "687212f6cef3909ceacfd2326b8d6fc308a83f192f90d4d4be17e3be8555beb6",
+        "boundsMm": [
+          [
+            -16.433333333333337,
+            7.442737353372434,
+            17.32
+          ],
+          [
+            -12.233333333333329,
+            23.1,
+            19.68
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 10.232924340175737
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-track-0",
+          "byteOffset": 5733648,
+          "vertexCount": 1548,
+          "color": "#839b99",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+        },
+        "sha256": "7a03ff4b2eb434e6d05b98926e1d9d1cc134e6479ae5b2f742b4bb95b1213674",
+        "boundsMm": [
+          [
+            -16.143333333333334,
+            7.442737353372434,
+            17.301
+          ],
+          [
+            -16.02333333333333,
+            23.1,
+            19.519000000000002
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 0.032891542521993965
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-track-1",
+          "byteOffset": 5770800,
+          "vertexCount": 1548,
+          "color": "#839b99",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+        },
+        "sha256": "2b502ea1dbdf764d8e5251bf0dde4517c34156da5a69c471497f8116ef0786dd",
+        "boundsMm": [
+          [
+            -15.643333333333336,
+            7.442737353372434,
+            17.301
+          ],
+          [
+            -15.523333333333328,
+            23.1,
+            19.519000000000002
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 0.03289154252199533
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-track-2",
+          "byteOffset": 5807952,
+          "vertexCount": 1548,
+          "color": "#839b99",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+        },
+        "sha256": "ebd0bcd640898ba3df388ed6ccca16578431e4d41fe3e8b923ebfaaf1ce281b7",
+        "boundsMm": [
+          [
+            -15.143333333333336,
+            7.442737353372434,
+            17.301
+          ],
+          [
+            -15.023333333333328,
+            23.1,
+            19.519000000000002
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 0.03289154252199552
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-track-3",
+          "byteOffset": 5845104,
+          "vertexCount": 1548,
+          "color": "#839b99",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+        },
+        "sha256": "884003d4b1c2b3729818faea82e30797cd5f9f9bd1f4f9be2857a1af2f5a4c56",
+        "boundsMm": [
+          [
+            -14.643333333333336,
+            7.442737353372434,
+            17.301
+          ],
+          [
+            -14.523333333333328,
+            23.1,
+            19.519000000000002
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 0.0328915425219957
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-track-4",
+          "byteOffset": 5882256,
+          "vertexCount": 1548,
+          "color": "#839b99",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+        },
+        "sha256": "c6ce6e8bcdf9f6cbdcd1676bc7cc895f0790d2d25b50d6a488d8265a37938b0c",
+        "boundsMm": [
+          [
+            -14.143333333333336,
+            7.442737353372434,
+            17.301
+          ],
+          [
+            -14.023333333333328,
+            23.1,
+            19.519000000000002
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 0.032891542521995554
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-track-5",
+          "byteOffset": 5919408,
+          "vertexCount": 1548,
+          "color": "#839b99",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+        },
+        "sha256": "882c8ba56d0299a6665bd2fbebeae361ceef840c2fecae2332e57303a3d85483",
+        "boundsMm": [
+          [
+            -13.643333333333336,
+            7.442737353372434,
+            17.301
+          ],
+          [
+            -13.523333333333328,
+            23.1,
+            19.519000000000002
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 0.032891542521995186
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-track-6",
+          "byteOffset": 5956560,
+          "vertexCount": 1548,
+          "color": "#839b99",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+        },
+        "sha256": "7b15ece868b617a425a7fbde0ba2df2a99849ceb27b2067ec3b8396a5af9be27",
+        "boundsMm": [
+          [
+            -13.143333333333336,
+            7.442737353372434,
+            17.301
+          ],
+          [
+            -13.023333333333328,
+            23.1,
+            19.519000000000002
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 0.032891542521995554
+      },
+      {
+        "part": {
+          "name": "head-ffc-visible-track-7",
+          "byteOffset": 5993712,
+          "vertexCount": 1548,
+          "color": "#839b99",
+          "role": "observed-internal-wiring",
+          "basis": "image-measurement",
+          "sourceIds": [
+            "k151-wiring-product-photo-9567dda286-recheck-20261202",
+            "k151-wiring-schematic-50c2458111-recheck-20261202",
+            "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+            "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+            "k151-wiring-repair-kit-photo-01-recheck-20261202",
+            "k151-wiring-repair-kit-docs-recheck-20261202"
+          ],
+          "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+        },
+        "sha256": "7c0744ad96fc81299298c87c1efca69de5547b5e5734383790b81f264f0e3e7a",
+        "boundsMm": [
+          [
+            -12.643333333333336,
+            7.442737353372434,
+            17.301
+          ],
+          [
+            -12.523333333333328,
+            23.1,
+            19.519000000000002
+          ]
+        ],
+        "watertight": true,
+        "volumeMm3": 0.032891542521995186
+      }
+    ],
+    "addedDerivedParts": [
+      {
+        "id": "head-harness-7p-housing",
+        "kind": "box",
+        "geometry": {
+          "centerMm": [
+            0.8702380952380953,
+            15.570381231671554,
+            19.5
+          ],
+          "sizeMm": [
+            11.2,
+            3.5,
+            2.3
+          ]
+        },
+        "color": "#d8d9cf",
+        "basis": "image-measurement",
+        "sourceIds": [
+          "k151-wiring-product-photo-9567dda286-recheck-20261202",
+          "k151-wiring-schematic-50c2458111-recheck-20261202",
+          "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+          "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+          "k151-wiring-repair-kit-photo-01-recheck-20261202",
+          "k151-wiring-repair-kit-docs-recheck-20261202"
+        ],
+        "notes": "Photo07 white occupied7P housing; Power/AdapterCON4 Header1.25-7 and manufacturerA181 seven-wire replacement support family. Envelope estimated±1mm, rear projectionZ±2.5mm. Occupied internal socket, no connectable geometry or pin1 assigned."
+      },
+      {
+        "id": "head-harness-7p-insert",
+        "kind": "box",
+        "geometry": {
+          "centerMm": [
+            0.8702380952380953,
+            15.570381231671554,
+            18.28
+          ],
+          "sizeMm": [
+            9.4,
+            2.1,
+            0.16
+          ]
+        },
+        "color": "#111514",
+        "basis": "image-measurement",
+        "sourceIds": [
+          "k151-wiring-product-photo-9567dda286-recheck-20261202",
+          "k151-wiring-schematic-50c2458111-recheck-20261202",
+          "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+          "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+          "k151-wiring-repair-kit-photo-01-recheck-20261202",
+          "k151-wiring-repair-kit-docs-recheck-20261202"
+        ],
+        "notes": "Dark occupied plug/wire entry inside observed white housing, not an empty socket. Connected internal harness remains fitted."
+      }
+    ],
+    "preservedBinaryPrefix": {
+      "bytes": 4716720,
+      "sha256": "43a3f731ea8f12b7071f75e5c8d2a325ab876737164906f7993bfd7765ad1e29"
+    },
+    "externalMouthIdsUnchanged": [
+      "micro-sd",
+      "grove-a",
+      "grove-b",
+      "grove-c",
+      "usb-c",
+      "usb-base"
+    ],
+    "visibleConnectedInventory": [
+      {
+        "id": "power-adapter-con4-occupied",
+        "physicalState": "plugged-internal",
+        "visibleCarrier": "pcb-power",
+        "sourceIdentity": "K151photo07 white7P print plus officialPowerCON4/AdapterCON4 Header1.25-7; A181 replacement seven-wire silicone60mm",
+        "sourceIds": [
+          "k151-wiring-product-photo-9567dda286-recheck-20261202",
+          "k151-wiring-schematic-50c2458111-recheck-20261202",
+          "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+          "k151-wiring-repair-kit-photo-01-recheck-20261202"
+        ],
+        "visibleGeometry": [
+          "head-harness-visible-wire-0",
+          "head-harness-visible-wire-1",
+          "head-harness-visible-wire-2",
+          "head-harness-visible-wire-3",
+          "head-harness-visible-wire-4",
+          "head-harness-visible-wire-5",
+          "head-harness-visible-wire-6",
+          "head-harness-7p-housing",
+          "head-harness-7p-insert"
+        ],
+        "hiddenContinuationModeled": false,
+        "externalConnectionAllowed": false
+      },
+      {
+        "id": "power-touch-fpc1-occupied",
+        "physicalState": "plugged-internal",
+        "visibleCarrier": "pcb-power and pcb-touch head group",
+        "sourceIdentity": "K151photo07 pale ribbon consistent with officialPower/TouchFPC1 eight0.5mm positions and matching nets. Actual lower socket/contacts obscured; exact wire-face order not assigned.",
+        "sourceIds": [
+          "k151-wiring-product-photo-9567dda286-recheck-20261202",
+          "k151-wiring-schematic-50c2458111-recheck-20261202",
+          "k151-wiring-schematic-87cb7ca9b8-recheck-20261202"
+        ],
+        "visibleGeometry": [
+          "head-ffc-visible-film",
+          "head-ffc-visible-track-0",
+          "head-ffc-visible-track-1",
+          "head-ffc-visible-track-2",
+          "head-ffc-visible-track-3",
+          "head-ffc-visible-track-4",
+          "head-ffc-visible-track-5",
+          "head-ffc-visible-track-6",
+          "head-ffc-visible-track-7"
+        ],
+        "hiddenContinuationModeled": false,
+        "externalConnectionAllowed": false
+      }
+    ],
+    "inventoryLimits": [
+      "Six external mouth observations are not the complete internal connector inventory.",
+      "MatedCoreS3BUS1, battery/servo/USB/slip-ring internal links exist in schematics but hidden seat poses/whole routing are not reconstructed or external outlets.",
+      "No source evidence that installed7P/FFC occupies any of the six existing external mouths.",
+      "Original servo ear/fork nominal overlap retained; no native trimming without visible counterexample."
+    ],
+    "catalogRuntimePermissionsChanged": false,
+    "oldMouthNormalsChanged": false,
+    "allOriginalNativeRecordsUnchanged": true,
+    "allOriginalDerivedRecordsUnchanged": true
+  },
+  "appendedMeshParts": [
+    {
+      "name": "head-harness-visible-wire-0",
+      "byteOffset": 4716720,
+      "vertexCount": 5832,
+      "color": "#101514",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+    },
+    {
+      "name": "head-harness-visible-wire-1",
+      "byteOffset": 4856688,
+      "vertexCount": 5832,
+      "color": "#101514",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+    },
+    {
+      "name": "head-harness-visible-wire-2",
+      "byteOffset": 4996656,
+      "vertexCount": 5832,
+      "color": "#101514",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+    },
+    {
+      "name": "head-harness-visible-wire-3",
+      "byteOffset": 5136624,
+      "vertexCount": 5832,
+      "color": "#101514",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+    },
+    {
+      "name": "head-harness-visible-wire-4",
+      "byteOffset": 5276592,
+      "vertexCount": 5832,
+      "color": "#101514",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+    },
+    {
+      "name": "head-harness-visible-wire-5",
+      "byteOffset": 5416560,
+      "vertexCount": 5832,
+      "color": "#101514",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+    },
+    {
+      "name": "head-harness-visible-wire-6",
+      "byteOffset": 5556528,
+      "vertexCount": 5832,
+      "color": "#101514",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "One of seven photo-observed black conductors; geometric order is illustrative, NOT physical pin1 or signal ordering. Photo07 projected path, radius0.28mm and Z16..20mm estimated. Only visible upper section to servo-cover occlusion; hidden60mm route/remote plug omitted. Rigid upper section follows pcb-power/head tilt; no flexible deformation solver."
+    },
+    {
+      "name": "head-ffc-visible-film",
+      "byteOffset": 5696496,
+      "vertexCount": 1548,
+      "color": "#c5d4d1",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Photo07 right-hand pale blue/gray flexible strip, source-observed width~4.5mm; chosen4.2mm within photo uncertainty. Eight0.5mm-pitch FPC1 Power/Touch pair supports identity; exact installed lower socket hidden. Z/thickness0.16mm and upper bend estimated, no printed date/text invented. Both boards follow head tilt; no new external interface."
+    },
+    {
+      "name": "head-ffc-visible-track-0",
+      "byteOffset": 5733648,
+      "vertexCount": 1548,
+      "color": "#839b99",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+    },
+    {
+      "name": "head-ffc-visible-track-1",
+      "byteOffset": 5770800,
+      "vertexCount": 1548,
+      "color": "#839b99",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+    },
+    {
+      "name": "head-ffc-visible-track-2",
+      "byteOffset": 5807952,
+      "vertexCount": 1548,
+      "color": "#839b99",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+    },
+    {
+      "name": "head-ffc-visible-track-3",
+      "byteOffset": 5845104,
+      "vertexCount": 1548,
+      "color": "#839b99",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+    },
+    {
+      "name": "head-ffc-visible-track-4",
+      "byteOffset": 5882256,
+      "vertexCount": 1548,
+      "color": "#839b99",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+    },
+    {
+      "name": "head-ffc-visible-track-5",
+      "byteOffset": 5919408,
+      "vertexCount": 1548,
+      "color": "#839b99",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+    },
+    {
+      "name": "head-ffc-visible-track-6",
+      "byteOffset": 5956560,
+      "vertexCount": 1548,
+      "color": "#839b99",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+    },
+    {
+      "name": "head-ffc-visible-track-7",
+      "byteOffset": 5993712,
+      "vertexCount": 1548,
+      "color": "#839b99",
+      "role": "observed-internal-wiring",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "k151-wiring-product-photo-9567dda286-recheck-20261202",
+        "k151-wiring-schematic-50c2458111-recheck-20261202",
+        "k151-wiring-schematic-1e22f3d774-recheck-20261202",
+        "k151-wiring-schematic-87cb7ca9b8-recheck-20261202",
+        "k151-wiring-repair-kit-photo-01-recheck-20261202",
+        "k151-wiring-repair-kit-docs-recheck-20261202"
+      ],
+      "notes": "Parallel track indications consistent with eight-position FPC schematic. Illustrative count and track widths, not an electrical pin map; no exposed copper/contact claim."
+    }
+  ],
+  "inspectionPathCorrection": {
+    "afterPackageCommit": "7fe8cf4c44f0fc6c2c634ce61e3e8125b3cb637a",
+    "sourceAxisReceipt": "k151-inspection-source-axis.json",
+    "sourceAxisReceiptSha256": "fe2670a1be7b3eed7f02b8adfa6353cd72be01a13cb66168189ed70766fb593c",
+    "operations": [
+      {
+        "groupId": "cores3-front-module",
+        "beforeOffsetMm": [
+          72,
+          0,
+          38
+        ],
+        "afterOffsetMm": [
+          0,
+          0,
+          76
+        ],
+        "partsUnchanged": true,
+        "sourceIdsUnchanged": true
+      },
+      {
+        "groupId": "head-outer-enclosure",
+        "beforeOffsetMm": [
+          -65,
+          42,
+          0
+        ],
+        "afterOffsetMm": [
+          0,
+          0,
+          -75
+        ],
+        "partsUnchanged": true,
+        "sourceIdsUnchanged": true
+      }
+    ],
+    "rootCause": "Oldviewlayout[-65,+42,0] sweptnative rightwall acrossGroveBmouth atp0.5. Thiswas incorrectinspectiontrajectory, notnormalproductocclusion or cameraerror.",
+    "scope": "Native-opening/seam-constrained inspectionvisualization; travelestimated, bearing/arm physicalreleaseunknown. No geometry, anchor, normal, electricaldata or connectedwire changes."
+  }
 }
