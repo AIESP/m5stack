@@ -1,0 +1,692 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-4encodermotor-m138",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-4encodermotor-m138",
+  "title": "M5Stack Module4EncoderMotor · M138（旧型号）",
+  "summary": "PARTIAL：精确旧M138四编码器电机模块、双面有限板面与八独立接口外观；随附转换线0/1和线束0/4未建、铜层/芯片底部/供电路由/宿主插合与客体未知。",
+  "summarySourceIds": [
+    "docs",
+    "photo-3",
+    "photo-4",
+    "photo-0"
+  ],
+  "updatedAt": "2026-11-30T18:43:07Z",
+  "hardwareRevision": "Exact old M138 / own schematicV1.0; notM138-V11",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M138",
+    "sourceProposal": "055",
+    "visualOnly": true
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确旧型号",
+      "value": {
+        "sku": "M138",
+        "notSku": "M138-V11",
+        "mcu": "STM32F030C8T6",
+        "drivers": [
+          "BL5617",
+          "BL5617",
+          "BL5617",
+          "BL5617"
+        ],
+        "powerMonitor": "INA199"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "store",
+        "schematic"
+      ]
+    },
+    {
+      "id": "own-drawing-levels",
+      "label": "自身尺寸图",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "frame": 6.6,
+        "pcbTop": 7.6,
+        "pinTop": 13.1,
+        "cornerPitch": [
+          44,
+          44
+        ],
+        "radius": 5
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions",
+        "docs"
+      ],
+      "unit": "mm",
+      "notes": "6.6框、7.6板面、13.1针顶分别保留；不套用其他型号13.2mm框高或V11四6P外口。"
+    },
+    {
+      "id": "own-physical-ports",
+      "label": "八独立口与电源",
+      "value": {
+        "encoderInputs": "4×HY2.0-4P A/B/GND/5V",
+        "motorOutputs": "4×KF2510-2P",
+        "externalPower": "XT30",
+        "mbus": "2×15",
+        "allAnchorsDisabled": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-7",
+        "photo-8"
+      ],
+      "notes": "4P编码器口不是I2C/Qwiic，motor2P是功率输出。局部3D接触编号只表示位置，不代表物理pin1。"
+    },
+    {
+      "id": "power-scope",
+      "label": "供电与标称上限",
+      "value": {
+        "powerSelection": [
+          "hostDC5V",
+          "externalDC6–12V"
+        ],
+        "publishedMaxCurrentA": 3,
+        "publishedMaxPowerW": 10,
+        "perChannelCurrentLimitVerified": false,
+        "simultaneousLoadBudgetVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "store",
+        "photo-0",
+        "schematic"
+      ],
+      "notes": "不得据3A推导4×3A并发或任意堆叠电源安全。无电流电压/控制客体实现。"
+    },
+    {
+      "id": "address-source-conflict",
+      "label": "自身地址与宿主丝印冲突",
+      "value": {
+        "currentDocsFirmwareSdkDefault": "0x24",
+        "ownPrintedPhotoDefault": "0x23",
+        "printedHostGpio": [
+          "SDA:G21",
+          "SCL:G22"
+        ],
+        "mbusLogicalPins": [
+          17,
+          18
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-3",
+        "fw-code-app-src-main-c",
+        "sdk-src-m5module4encodermotor-h"
+      ],
+      "notes": "照片历史丝印与当前默认值分别保留，未裁改原图或静默统一。G21/G22是宿主GPIO、17/18是M-Bus逻辑表脚号，不可混同。"
+    },
+    {
+      "id": "control-pin-families",
+      "label": "原厂引脚知识",
+      "value": {
+        "encoderAB": [
+          "PA6/PA7",
+          "PA4/PA5",
+          "PB9/PB8",
+          "PB7/PB6"
+        ],
+        "direction": [
+          "PB14/PB15",
+          "PB12/PB13",
+          "PB4/PB5",
+          "PA15/PB3"
+        ],
+        "pwm": [
+          "PA9",
+          "PA8",
+          "PA11",
+          "PA10"
+        ],
+        "adc": [
+          "PB0 motorvoltage",
+          "PB1 current"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ],
+      "notes": "STM32片上引脚不是宿主Grove引脚；未模拟ADC/PWM/编码器或内部路由。"
+    },
+    {
+      "id": "firmware-revision-boundary",
+      "label": "协议/固件版本区别",
+      "value": {
+        "exactOldFirmwareRef": "V1.0",
+        "fixedCommit": "b645454045368940b48d8936d24e2032beca5ebe",
+        "firmwareVersionConstant": 2,
+        "linkedPdfTitle": "Module4EncodeMotor V1.1 I2C Protocol",
+        "linkedPdfFirmwareVersion": 3,
+        "currentSdkSoftStart": "D1",
+        "fixedV1_0D1Implemented": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "fw-code-app-myfile-src-i2c-ex-c",
+        "linked-protocol-v11",
+        "sdk-src-m5module4encodermotor-h"
+      ],
+      "notes": "旧V1.0固件无D1分支，当前SDK提供D1，文档PDF标题明确V1.1；不能把新版本软启停和协议作旧板已实现。"
+    },
+    {
+      "id": "protocol-byteorder",
+      "label": "字节序按寄存器保留",
+      "value": {
+        "encoder": "SDK big-endian four-byte int32",
+        "positionPoint": "SDK little-endian four-byte write",
+        "current": "FW raw little-endian float/current*100 paths"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "sdk-src-m5module4encodermotor-cpp",
+        "fw-code-app-myfile-src-i2c-ex-c",
+        "linked-protocol-v11"
+      ],
+      "notes": "不以单一全局字节序处理所有寄存器；本批只记录协议，不提供客体服务。"
+    },
+    {
+      "id": "host-compatibility-boundary",
+      "label": "宿主与物理兼容范围",
+      "value": {
+        "officialExampleFamilies": [
+          "Basic",
+          "Core2",
+          "CoreS3"
+        ],
+        "universalHostWhitelist": false,
+        "local3dPin1Verified": false,
+        "groveQwiicElectricalCompatibility": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-3"
+      ],
+      "notes": "自身页面存在例程链接不等于所有Core板版次的物理/电压/路由兼容验收；所附兼容图标题V1.1不外推旧M138。多模块同总线0x24/0x23地址冲突需实例资源计划，HUB未赋予新GPIO或电气隔离。"
+    },
+    {
+      "id": "included-functional-resources",
+      "label": "套装功能件与未建数量",
+      "value": {
+        "baseQuantity": 1,
+        "baseModeledQuantity": 1,
+        "dc5521FemaleToXt30FemaleQuantity": 1,
+        "cableModeledQuantity": 0,
+        "kf2510TwoPin100mmPigtails": 4,
+        "pigtailsModeledQuantity": 0,
+        "excludedAsConsumable": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "store",
+        "photo-0"
+      ],
+      "notes": "转换线/端子线束保为未建功能资源，不能以耗材排除后宣称套装完整；不伪造线长或连接器绝对尺寸。"
+    },
+    {
+      "id": "exact-whole-cad-survey",
+      "label": "精确整件CAD调查范围",
+      "value": {
+        "fixedCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "rootTree": "837fdeba5f389698e5e311e479f1b56339038779",
+        "entryCount": 1002,
+        "truncated": false,
+        "exactM138Paths": [],
+        "manufacturerWholeCadAccepted": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "hardware-fixed-tree"
+      ],
+      "notes": "这是固定树的有界absence结果，不是断言全网永无CAD；相关Unit或通用13.2框不冒充旧M138自身6.6mm框。"
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-b0ee8659-161f-4ffd-ac50-3702aa06a60b.webp",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-b0ee8659-161f-4ffd-ac50-3702aa06a60b.webp",
+      "fetchedAt": "2026-11-30T16:21:52.151487Z",
+      "mediaType": "image/webp",
+      "bytes": 115992,
+      "sha256": "58feba9790626a7c6a61b6180aa1e3a4489eed9352e312b42204d709f62eca17",
+      "status": "fetched",
+      "archiveName": "reference-photo-0.webp",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:52.151487+00:00",
+      "title": "Exact old M138 photo-0",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-307ac5c9-8c75-4671-94d4-2353e2edb3d8.webp",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-307ac5c9-8c75-4671-94d4-2353e2edb3d8.webp",
+      "fetchedAt": "2026-11-30T16:21:59.058440Z",
+      "mediaType": "image/webp",
+      "bytes": 74892,
+      "sha256": "dac246c1651bdb35ed6017a84a74085aa58e7149666b8df075d9f575ce082981",
+      "status": "fetched",
+      "archiveName": "reference-photo-1.webp",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:59.058440+00:00",
+      "title": "Exact old M138 photo-1",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-40f26607-4844-4974-a0a0-512f17cf15bb.webp",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-40f26607-4844-4974-a0a0-512f17cf15bb.webp",
+      "fetchedAt": "2026-11-30T16:22:11.949115Z",
+      "mediaType": "image/webp",
+      "bytes": 67376,
+      "sha256": "41c8d5269fa600e5769fa00940cc215a26157213c753c37322e0d919c7f425de",
+      "status": "fetched",
+      "archiveName": "reference-photo-3.webp",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:11.949115+00:00",
+      "title": "Exact old M138 photo-3",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-49c730ec-493b-4246-be03-361334984480.webp",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-49c730ec-493b-4246-be03-361334984480.webp",
+      "fetchedAt": "2026-11-30T16:22:16.491232Z",
+      "mediaType": "image/webp",
+      "bytes": 69980,
+      "sha256": "2887b90a5f0d0713ccec407f211df073ecbdd4b77fb2182ee2b331cd2afc13e4",
+      "status": "fetched",
+      "archiveName": "reference-photo-4.webp",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:16.491232+00:00",
+      "title": "Exact old M138 photo-4",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-61742204-6731-4010-a31c-58c6a794e279.webp",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-61742204-6731-4010-a31c-58c6a794e279.webp",
+      "fetchedAt": "2026-11-30T16:22:22.894036Z",
+      "mediaType": "image/webp",
+      "bytes": 14450,
+      "sha256": "dd25847ece9a99caa2317e18b550026dda3efd748c55296a86c4deb7123fbf3f",
+      "status": "fetched",
+      "archiveName": "reference-photo-5.webp",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:22.894036+00:00",
+      "title": "Exact old M138 photo-5",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-4b944517-423a-4bc3-8ad4-d7d1d15349f4.webp",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-4b944517-423a-4bc3-8ad4-d7d1d15349f4.webp",
+      "fetchedAt": "2026-11-30T16:22:28.696378Z",
+      "mediaType": "image/webp",
+      "bytes": 16038,
+      "sha256": "f87272aeadfa896f570b6d6aaf19280682b319afb8d68c1ffe2434a0330717b6",
+      "status": "fetched",
+      "archiveName": "reference-photo-6.webp",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:28.696378+00:00",
+      "title": "Exact old M138 photo-6",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-6662d022-e83f-41db-8edc-b1e38c2481ac.webp",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-6662d022-e83f-41db-8edc-b1e38c2481ac.webp",
+      "fetchedAt": "2026-11-30T16:22:34.286933Z",
+      "mediaType": "image/webp",
+      "bytes": 14818,
+      "sha256": "9721875b9de6fc7d9d0f1f61a4a9bfaea3509ff025b7aca99c3455195b1b6c7b",
+      "status": "fetched",
+      "archiveName": "reference-photo-7.webp",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:34.286933+00:00",
+      "title": "Exact old M138 photo-7",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-e37c789d-4f98-4e6a-8d79-a9b5bec45245.webp",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-e37c789d-4f98-4e6a-8d79-a9b5bec45245.webp",
+      "fetchedAt": "2026-11-30T16:22:39.574847Z",
+      "mediaType": "image/webp",
+      "bytes": 12062,
+      "sha256": "abf8960c563726799d9fccb2f08b75cf730c5125a2fe4754deab11eae1e423b5",
+      "status": "fetched",
+      "archiveName": "reference-photo-8.webp",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:39.574847+00:00",
+      "title": "Exact old M138 photo-8",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "dimensions",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-73870d56-ff90-4f1d-aec1-caa153976af3.jpg",
+      "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-73870d56-ff90-4f1d-aec1-caa153976af3.jpg",
+      "fetchedAt": "2026-11-30T16:22:52.879485Z",
+      "mediaType": "image/jpeg",
+      "bytes": 687014,
+      "sha256": "4c06c743519c55041f9b57233bb9526a89b7e91e2ab9943e531b12a910b894be",
+      "status": "fetched",
+      "archiveName": "reference-dimensions.jpg",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:52.879485+00:00",
+      "title": "Exact old M138 dimensions",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/564/SCH_4EncoderMotor_V1.0.pdf",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/564/SCH_4EncoderMotor_V1.0.pdf",
+      "fetchedAt": "2026-11-30T16:23:07.417744Z",
+      "mediaType": "application/pdf",
+      "bytes": 107902,
+      "sha256": "b04b57cf0d7108999faff527bdad75eb578da569066d4bc8a086e28551b23bd8",
+      "status": "fetched",
+      "archiveName": "reference-schematic.pdf",
+      "acquisitionTimestampOriginal": "2026-11-30T16:23:07.417744+00:00",
+      "title": "Exact old M138 schematic",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "driver-datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module-4EncoderMotor/BL5617.pdf",
+      "finalUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module-4EncoderMotor/BL5617.pdf",
+      "fetchedAt": "2026-11-30T16:23:12.139658Z",
+      "mediaType": "application/pdf",
+      "bytes": 356210,
+      "sha256": "d0306991eb341e098f02696cc5d230efb4914ac446755ced2e9400d8d6341c02",
+      "status": "fetched",
+      "archiveName": "reference-bl5617.pdf",
+      "acquisitionTimestampOriginal": "2026-11-30T16:23:12.139658+00:00",
+      "title": "Exact old M138 driver-datasheet",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "linked-protocol-v11",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/974/4EncoderModule.pdf",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/974/4EncoderModule.pdf",
+      "fetchedAt": "2026-11-30T16:23:18.868032Z",
+      "mediaType": "application/pdf",
+      "bytes": 87114,
+      "sha256": "1f00ae199d4c474af229e7196c46d79fc5185a1fb030341ff0734f333309105a",
+      "status": "fetched",
+      "archiveName": "reference-linked-protocol-v11.pdf",
+      "acquisitionTimestampOriginal": "2026-11-30T16:23:18.868032+00:00",
+      "title": "Exact old M138 linked-protocol-v11",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M138",
+      "finalUrl": "https://docs.m5stack.com/en/module/Module_4EncoderMotor",
+      "fetchedAt": "2026-11-30T16:21:32.182903Z",
+      "mediaType": "text/html",
+      "bytes": 139746,
+      "sha256": "146d81f797d29caaedb75abe23520b79f500b9726d1a93169d3ff2f84dbae224",
+      "status": "fetched",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:32.182903+00:00",
+      "title": "Exact old M138 docs",
+      "kind": "manufacturer-source",
+      "archiveName": "official-docs.html",
+      "notes": "Actual raw response identity only; concise technical facts retained, original dynamic HTML/store response remains private and is not installed as this archiveName."
+    },
+    {
+      "id": "store",
+      "url": "https://shop.m5stack.com/products/4-channel-encoder-motor-driver-module-stm32f030.json",
+      "finalUrl": "https://shop.m5stack.com/products/4-channel-encoder-motor-driver-module-stm32f030.json",
+      "fetchedAt": "2026-11-30T16:21:47.152778Z",
+      "mediaType": "application/json",
+      "bytes": 14968,
+      "sha256": "61c91359a11210e70977a9aee7a94d38813a6b65548f268943b5e86932099c2b",
+      "status": "fetched",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:47.152778+00:00",
+      "title": "Exact old M138 store",
+      "kind": "manufacturer-source",
+      "archiveName": "shop-product.json",
+      "notes": "Actual raw response identity only; concise technical facts retained, original dynamic HTML/store response remains private and is not installed as this archiveName."
+    },
+    {
+      "id": "fw-license",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4EncoderMotor-Internal-FW/git/blobs/9af4b2786afe011d4e0fc58ee151d696d34c3a93",
+      "fetchedAt": "2026-11-30T18:17:53.140Z",
+      "mediaType": "text/plain",
+      "bytes": 1082,
+      "sha256": "0e123df9eb854601170fe17c0f4e3cbc96d70a625f27ad0a4f7c2b02eefd1149",
+      "status": "fetched",
+      "title": "Exact old M138 fw-license",
+      "kind": "manufacturer-source",
+      "archiveName": "software-fw-LICENSE",
+      "revision": {
+        "gitBlobSha1": "9af4b2786afe011d4e0fc58ee151d696d34c3a93",
+        "gitBlobSha1Verified": true
+      },
+      "notes": "Local save/completion time after successful connector acquisition; not HTTP server time; exact raw text bytes retained under docs/platform/research/m138-source-20261130, Git blob SHA1/size and SHA256 verified."
+    },
+    {
+      "id": "fw-code-app-inc-main-h",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4EncoderMotor-Internal-FW/git/blobs/bd1661af313e425441d35723e6c9a5eda4157305",
+      "fetchedAt": "2026-11-30T18:17:55.065Z",
+      "mediaType": "text/plain",
+      "bytes": 2866,
+      "sha256": "d1f20a4d750c6817f4114db85b1b7d946871eefacb250d67e2f79323b9e6a234",
+      "status": "fetched",
+      "title": "Exact old M138 fw-code-app-inc-main-h",
+      "kind": "manufacturer-source",
+      "archiveName": "software-fw-code-app-Inc-main.h",
+      "revision": {
+        "gitBlobSha1": "bd1661af313e425441d35723e6c9a5eda4157305",
+        "gitBlobSha1Verified": true
+      },
+      "notes": "Local save/completion time after successful connector acquisition; not HTTP server time; exact raw text bytes retained under docs/platform/research/m138-source-20261130, Git blob SHA1/size and SHA256 verified."
+    },
+    {
+      "id": "fw-code-app-myfile-inc-i2c-ex-h",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4EncoderMotor-Internal-FW/git/blobs/fc81d3111ecf2e3ca3705cc553f45fae8b6a30a5",
+      "fetchedAt": "2026-11-30T18:17:56.965Z",
+      "mediaType": "text/plain",
+      "bytes": 1495,
+      "sha256": "3592b1e3312d7120335b2fdb3a8b2281c7f45d7ffb6845632bab13aad03f7b10",
+      "status": "fetched",
+      "title": "Exact old M138 fw-code-app-myfile-inc-i2c-ex-h",
+      "kind": "manufacturer-source",
+      "archiveName": "software-fw-code-app-MyFile-Inc-i2c_ex.h",
+      "revision": {
+        "gitBlobSha1": "fc81d3111ecf2e3ca3705cc553f45fae8b6a30a5",
+        "gitBlobSha1Verified": true
+      },
+      "notes": "Local save/completion time after successful connector acquisition; not HTTP server time; exact raw text bytes retained under docs/platform/research/m138-source-20261130, Git blob SHA1/size and SHA256 verified."
+    },
+    {
+      "id": "fw-code-app-myfile-src-i2c-ex-c",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4EncoderMotor-Internal-FW/git/blobs/daeec006c0e4f90c16c3d74d5186a29cc7d27d02",
+      "fetchedAt": "2026-11-30T18:17:58.956Z",
+      "mediaType": "text/plain",
+      "bytes": 13239,
+      "sha256": "a8fc80a307694fbbc7994fe11d8a3d8ccde5526bf848009ff755faa338fc76b3",
+      "status": "fetched",
+      "title": "Exact old M138 fw-code-app-myfile-src-i2c-ex-c",
+      "kind": "manufacturer-source",
+      "archiveName": "software-fw-code-app-MyFile-Src-i2c_ex.c",
+      "revision": {
+        "gitBlobSha1": "daeec006c0e4f90c16c3d74d5186a29cc7d27d02",
+        "gitBlobSha1Verified": true
+      },
+      "notes": "Local save/completion time after successful connector acquisition; not HTTP server time; exact raw text bytes retained under docs/platform/research/m138-source-20261130, Git blob SHA1/size and SHA256 verified."
+    },
+    {
+      "id": "fw-code-app-src-main-c",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4EncoderMotor-Internal-FW/git/blobs/cc7416cf9008a070af6aa5b7e224bf9760c84666",
+      "fetchedAt": "2026-11-30T18:18:00.909Z",
+      "mediaType": "text/plain",
+      "bytes": 8748,
+      "sha256": "6c21698209d84528436d72ce184420c13873fd4674448cce8717e79287d3e874",
+      "status": "fetched",
+      "title": "Exact old M138 fw-code-app-src-main-c",
+      "kind": "manufacturer-source",
+      "archiveName": "software-fw-code-app-Src-main.c",
+      "revision": {
+        "gitBlobSha1": "cc7416cf9008a070af6aa5b7e224bf9760c84666",
+        "gitBlobSha1Verified": true
+      },
+      "notes": "Local save/completion time after successful connector acquisition; not HTTP server time; exact raw text bytes retained under docs/platform/research/m138-source-20261130, Git blob SHA1/size and SHA256 verified."
+    },
+    {
+      "id": "sdk-license",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4EncoderMotor/git/blobs/74ca41db3ed9b56b64f72322425d8250cc2df9f1",
+      "fetchedAt": "2026-11-30T18:18:02.815Z",
+      "mediaType": "text/plain",
+      "bytes": 1064,
+      "sha256": "d26109a17bcc04860b38276faea28eff0f918a13b59215c1cb70c900636fb7ef",
+      "status": "fetched",
+      "title": "Exact old M138 sdk-license",
+      "kind": "manufacturer-source",
+      "archiveName": "software-sdk-LICENSE",
+      "revision": {
+        "gitBlobSha1": "74ca41db3ed9b56b64f72322425d8250cc2df9f1",
+        "gitBlobSha1Verified": true
+      },
+      "notes": "Local save/completion time after successful connector acquisition; not HTTP server time; exact raw text bytes retained under docs/platform/research/m138-source-20261130, Git blob SHA1/size and SHA256 verified."
+    },
+    {
+      "id": "sdk-src-m5module4encodermotor-h",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4EncoderMotor/git/blobs/aba92fc93e86ec964b021801ca2d2b3052de2b76",
+      "fetchedAt": "2026-11-30T18:18:04.735Z",
+      "mediaType": "text/plain",
+      "bytes": 2890,
+      "sha256": "095ef1604190b04b48656848291d2917d37ae3186979c417f18f46d771133847",
+      "status": "fetched",
+      "title": "Exact old M138 sdk-src-m5module4encodermotor-h",
+      "kind": "manufacturer-source",
+      "archiveName": "software-sdk-src-M5Module4EncoderMotor.h",
+      "revision": {
+        "gitBlobSha1": "aba92fc93e86ec964b021801ca2d2b3052de2b76",
+        "gitBlobSha1Verified": true
+      },
+      "notes": "Local save/completion time after successful connector acquisition; not HTTP server time; exact raw text bytes retained under docs/platform/research/m138-source-20261130, Git blob SHA1/size and SHA256 verified."
+    },
+    {
+      "id": "sdk-src-m5module4encodermotor-cpp",
+      "url": "https://api.github.com/repos/m5stack/M5Module-4EncoderMotor/git/blobs/a352ca3ca199272862d52fab0a689fc1727a81dd",
+      "fetchedAt": "2026-11-30T18:18:05.979Z",
+      "mediaType": "text/plain",
+      "bytes": 8089,
+      "sha256": "5630950ed82d9abb578715e66e12913a38adc68b6c38dce31094e9f066043d13",
+      "status": "fetched",
+      "title": "Exact old M138 sdk-src-m5module4encodermotor-cpp",
+      "kind": "manufacturer-source",
+      "archiveName": "software-sdk-src-M5Module4EncoderMotor.cpp",
+      "revision": {
+        "gitBlobSha1": "a352ca3ca199272862d52fab0a689fc1727a81dd",
+        "gitBlobSha1Verified": true
+      },
+      "notes": "Local save/completion time after successful connector acquisition; not HTTP server time; exact raw text bytes retained under docs/platform/research/m138-source-20261130, Git blob SHA1/size and SHA256 verified."
+    },
+    {
+      "id": "hardware-fixed-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/837fdeba5f389698e5e311e479f1b56339038779?recursive=1",
+      "finalUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/837fdeba5f389698e5e311e479f1b56339038779?recursive=1",
+      "fetchedAt": "2026-11-30T15:31:35Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "d703dac2dac358e956ab567421cc0e41805d52ec5831b080518ddc67228b95a8",
+      "status": "fetched",
+      "title": "Fixed M5_Hardware whole recursive tree, reused actual earlier acquisition",
+      "kind": "manufacturer-source",
+      "archiveName": "hardware-fixed-tree.json",
+      "revision": {
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "rootTree": "837fdeba5f389698e5e311e479f1b56339038779",
+        "entryCount": 1002,
+        "truncated": false
+      },
+      "notes": "Reused unchanged source bytes actually fetched15:31:35Z for earlier own source work; not a new network acquisition. Exact old M138 fullproduct path absent in this fixedtree; otherSKU4Encoder/Module13.2 are not substitutions."
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "manufacturer-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module-4EncoderMotor/img-73870d56-ff90-4f1d-aec1-caa153976af3.jpg",
+      "localUrl": "./assets/m5stack-module-4encodermotor-m138/reference-dimensions.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "manufacturer-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/564/SCH_4EncoderMotor_V1.0.pdf",
+      "localUrl": "./assets/m5stack-module-4encodermotor-m138/reference-schematic.pdf"
+    },
+    {
+      "id": "driver-datasheet",
+      "sourceId": "driver-datasheet",
+      "role": "manufacturer-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module-4EncoderMotor/BL5617.pdf",
+      "localUrl": "./assets/m5stack-module-4encodermotor-m138/reference-bl5617.pdf"
+    },
+    {
+      "id": "linked-protocol-v11",
+      "sourceId": "linked-protocol-v11",
+      "role": "manufacturer-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/974/4EncoderModule.pdf",
+      "localUrl": "./assets/m5stack-module-4encodermotor-m138/reference-linked-protocol-v11.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-copper",
+      "label": "隐藏铜层与封装底部",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-4",
+        "schematic"
+      ],
+      "notes": "两面可见外观有自身照片；只把实不可见的MCU底部/铜层标UNKNOWN，不盖掉已知整面。"
+    },
+    {
+      "id": "mating-and-power",
+      "label": "物理pin1/插合/并发供电",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-3",
+        "photo-5"
+      ],
+      "notes": "全部10三维锚点禁连，未校准公差/接线/电压域与电流预算。"
+    },
+    {
+      "id": "firmware-binary",
+      "label": "精确可执行固件与运行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "fw-code-app-myfile-src-i2c-ex-c"
+      ],
+      "notes": "实际固定V1.0树67项没有bin/hex；未编译/运行固件，也未执行Easyloader主机exe。缺本固定树文件不等于世界上无固件。"
+    }
+  ],
+  "collectionNotes": [
+    "Original source proposal055 differs from delivery number; source/source-ready appearance is not published/guest/fullkit acceptance.",
+    "Manufacturer photos/drawings retain their rights. Firmware repository MIT license does not override ST BSD3-Clause headers or blanket-license product photography.",
+    "No exact whole M138 native CAD accepted in fixed1002entry M5_Hardware tree. No related unit or newer M138-V11 geometry substituted.",
+    "PCB photo3printed0x23 and G21/G22 retained alongside currentdocs/FW/SDK0x24 and M-Bus17/18; allroutesunverified.",
+    "可见细小被动贴片仅保留自身有限板面像素，未逐件还原其高度/焊点/内部路由；不把双面外观贴图称为完整电路几何或功能仿真。"
+  ]
+}

@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-iot-base-catm-m119",
+  "kind": "accessory",
+  "catalogId": "m5stack-iot-base-catm-m119",
+  "title": "M5Stack IoT Base CatM · M119",
+  "summary": "PARTIAL：M119自身54平方壳/已见白板30公针/分域3HY口/RS485与BAT/随附2与4极端子、天线和12V桶形电源；电源/天线仅比例估计，内部板数/布局UNKNOWN，未启用连接或客体蜂窝通信。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-6"
+  ],
+  "updatedAt": "2026-11-30T16:35:08Z",
+  "hardwareRevision": "M119; actualhardware/radiofactoryrevisionunknown; drawing54casevsnominal80scopeunresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M119",
+    "roles": [
+      "cellular-base",
+      "host-breakouts",
+      "rs485",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "M119",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "name",
+      "label": "原厂名称",
+      "value": "IoT Base CatM",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions-nominal",
+      "label": "正文/商店标称尺寸",
+      "value": {
+        "width": 80,
+        "height": 54,
+        "depth": 33
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm",
+      "notes": "精确包含范围未证，不把80伸成实际壳体；SMA与DIN/随附资源另有范围。"
+    },
+    {
+      "id": "dimensions-drawing",
+      "label": "同SKU链接图纸明确端点",
+      "value": {
+        "caseFootprint": [
+          54,
+          54
+        ],
+        "caseCornerRadius": 5,
+        "caseHeight": 15,
+        "maleTipHeight": 21.5,
+        "mountPitch": 44,
+        "keyholeCenterPitch": 34,
+        "keyholeNeckDiameter": 2.6,
+        "mountHoleDiameter": 3.2,
+        "smaOutside54Arrow": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "unit": "mm",
+      "notes": "54箭头为壳体，不含突出SMA。图纸自身不含完整PSU/天线/DIN资源；不把未标点当公差认证。"
+    },
+    {
+      "id": "mass",
+      "label": "模块净重",
+      "value": 29.4,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "radio",
+      "label": "内置通信模组",
+      "value": "SIM7080G Cat-M/NB-IoT",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "radio-uart",
+      "label": "模组串口默认",
+      "value": {
+        "baud": 115200,
+        "dataBits": 8,
+        "parity": "none",
+        "stopBits": 1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "sim",
+      "label": "卡规格",
+      "value": "MicroSIM",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "外观SIM箭头不提供已见内部载体/全部9触点/插卡运动，当前内部未造。"
+    },
+    {
+      "id": "radio-protocols",
+      "label": "原厂列出的无线/网络协议",
+      "value": [
+        "TCP",
+        "UDP",
+        "HTTP",
+        "HTTPS",
+        "TLS",
+        "DTLS",
+        "PING",
+        "LWM2M",
+        "COAP",
+        "MQTT"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "原厂能力范围不等于模拟器已实现transport、外网网络或hostTLS。"
+    },
+    {
+      "id": "host-modem-route",
+      "label": "官方传统Core主机信号",
+      "value": {
+        "hostTxGPIO": 0,
+        "hostRxGPIO": 35,
+        "powerControlGPIO": 12,
+        "hostToModem": "GPIO0TX -> modemRX",
+        "modemToHost": "modemTX -> GPIO35RX"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "host-sdk-survey"
+      ],
+      "notes": "方向以host为基准；G0启动采样和G35输入专用属性须逐主机处理，不搬用到所有M5主机。"
+    },
+    {
+      "id": "host-rs485-route",
+      "label": "官方传统Core RS485路由",
+      "value": {
+        "hostTxGPIO": 15,
+        "hostRxGPIO": 13,
+        "interface": "VH3.96-4P PWR485",
+        "externalNets": [
+          "GND",
+          "VIN_P240",
+          "RS_A",
+          "RS_B"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "host-sdk-survey"
+      ],
+      "notes": "原理图RO输出网名RS_TXD/文档M5Bus RS485_TX从模块端命名，到主机GPIO13RX；不是把同名TX接TX。GPIO15启动/主机UART占用需检查。"
+    },
+    {
+      "id": "three-hy-ports",
+      "label": "3个HY2.0-4P实际功能",
+      "value": {
+        "i2c": {
+          "hostSdaGPIO": 21,
+          "hostSclGPIO": 22,
+          "power": "5V/GND"
+        },
+        "gpio": {
+          "hostAdcGPIO": 36,
+          "hostDacGPIO": 26,
+          "power": "5V/GND"
+        },
+        "uart": {
+          "hostTxGPIO": 17,
+          "hostRxGPIO": 16,
+          "power": "5V/GND"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "3种hostbreakout，不是3个I2C口、I2C扩展Hub或3个有独立地址的从机。"
+    },
+    {
+      "id": "printed-host-compatibility",
+      "label": "自身PCB丝印Core/Core2映射",
+      "value": {
+        "columnFrames": {
+          "COM": "T/R/EN",
+          "RS485": "R/T",
+          "PortC": "R/T"
+        },
+        "Core": {
+          "modemHostTx": 0,
+          "modemHostRx": 35,
+          "modemPowerGPIO": 12,
+          "rs485HostRx": 13,
+          "rs485HostTx": 15,
+          "portCHostRx": 16,
+          "portCHostTx": 17
+        },
+        "Core2": {
+          "modemHostTx": 0,
+          "modemHostRx": 35,
+          "modemPowerGPIO": 27,
+          "rs485HostRx": 19,
+          "rs485HostTx": 2,
+          "portCHostRx": 13,
+          "portCHostTx": 14
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-1",
+        "photo-5",
+        "official-docs",
+        "host-sdk-survey"
+      ],
+      "notes": "实物源丝印列头COM与其余两列的方向顺序不同，先归一到host再比较；Core行与正文/SDK一致。Core2行只证明此源PCB印字映射，不自动验证已售版次/主机镜像/实际布线/固件或可插合。"
+    },
+    {
+      "id": "high-voltage-domain",
+      "label": "高压输入分域",
+      "value": {
+        "sourcePaper": "DC9–24V/1A",
+        "productPwr485Description": "DC12VINPUT",
+        "includedAdapter": "DC12V@1AUSbarreloutput",
+        "schematic": "DCJ4and4PterminalVIN_P240 feedbucktoCORE_P0505V thenNB_P0333V3"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-10",
+        "schematic"
+      ],
+      "notes": "12V是随附/标称条件，源DC纸贴保9–24；实际外部直流内外径/极性/最大峰流/热不由这些标称验证。禁止将HV输入接5V Grove或电池端。"
+    },
+    {
+      "id": "battery-domain",
+      "label": "独立电池支路",
+      "value": {
+        "specName": "HT3.96-2P",
+        "includesName": "VH3.96-2P",
+        "sourcePcbLabels": [
+          "B+",
+          "B-"
+        ],
+        "schematicJ6": {
+          "pin1": "GND",
+          "pin2": "CORE_BAT viaD1"
+        },
+        "schematicProtection": "D1SOD4007 andbatteryinputfusebranch"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "schematic"
+      ],
+      "notes": "电池额定电压/化学体系/充电流程未知；保护符号不是充电证明，不可上12V。逻辑J6编号不等于3D本地pin1已核。"
+    },
+    {
+      "id": "regulation",
+      "label": "原理图电源转换器",
+      "value": {
+        "U3": "SY8205FCC",
+        "U4": "SY8089AAAC",
+        "domains": [
+          "VIN_P240",
+          "CORE_P050",
+          "NB_P033"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "这是原理图元件名称，不表示模型已看见/定位这些实体器件，也不是额外可编程MCU。"
+    },
+    {
+      "id": "dc-connector-unresolved",
+      "label": "DC插座身份未闭合",
+      "value": {
+        "productSpecification": "DC-IN-TH_DC-0440-2.5A-2.0",
+        "schematicJ4": "DC5.5",
+        "sourcePhotograph": "RoundDCinputopening",
+        "includedOutput": "Hollowbarreltip"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-6",
+        "photo-10"
+      ],
+      "notes": "没有解析出可信内外径/中心极性/插入深度与配合；不套M031/K025/A024插头。"
+    },
+    {
+      "id": "operating-current",
+      "label": "限定条件工作电流",
+      "value": 42,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mA",
+      "notes": "仅DC12V输入且已接入网络的原厂工作条件，不是发送峰值、整套最大电源预算或热认证。"
+    },
+    {
+      "id": "m5bus-logical",
+      "label": "官方M5Bus全部30项",
+      "value": {
+        "1": "GND",
+        "2": "SIM7080G_TX",
+        "3": "GND",
+        "4": "PORT.B",
+        "5": "GND",
+        "6": "NC",
+        "7": "NC",
+        "8": "NC",
+        "9": "NC",
+        "10": "PORT.B",
+        "11": "NC",
+        "12": "NC",
+        "13": "NC",
+        "14": "NC",
+        "15": "UART_RX",
+        "16": "UART_TX",
+        "17": "I2C_SDA",
+        "18": "I2C_SCL",
+        "19": "NC",
+        "20": "NC",
+        "21": "MOD PWR",
+        "22": "RS485_TX",
+        "23": "RS485_RX",
+        "24": "SIM7080_RX",
+        "25": "NC",
+        "26": "NC",
+        "27": "NC",
+        "28": "5V",
+        "29": "NC",
+        "30": "BAT"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "NC为本SKU未使用端点，不继承genericHPWR/3V3，空壳侧也不能自动当throughstack。"
+    },
+    {
+      "id": "m5bus-numbering-frame",
+      "label": "文档和原理图编号约定",
+      "value": {
+        "productTable": "1GND,2SIMTX,...28=5V,30BAT",
+        "schematic": "30GND,29CORERXD,...3=5V,1BAT",
+        "relationship": "Opposite30pinordering; pairednumberscomplement31"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "声明源编号坐标框架，未认证3D镜像/pin1。端点TX/RX有方向差，不能凭名称推交叉/兼容。"
+    },
+    {
+      "id": "observable-structure",
+      "label": "自身可见结构",
+      "value": {
+        "observedWhitePcbCarriers": 1,
+        "totalInternalBoardCountKnown": false,
+        "header": "2×15male",
+        "throughFemaleObserved": false,
+        "bottomAnnularArcSlots": 4,
+        "visibleBottomMetalAnnuli": 2
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "photo-4",
+        "photo-5",
+        "dimensions"
+      ],
+      "method": "只用自身闭壳/白板/放大公针/底面源图+图纸有界CG，隐藏芯片/板层不造。",
+      "uncertainty": "可见相对位置约±1mm，隐藏内部布局/总板数未知；内部笼/标签为非物理UNKNOWN展示。"
+    },
+    {
+      "id": "printing-scope",
+      "label": "印刷不升级为设备能力",
+      "value": {
+        "frontGenericUncheckedFamilies": [
+          "NB-IoT",
+          "Cat-M",
+          "Cat-1",
+          "LTE",
+          "GPRS",
+          "LoRaWANfrequencycheckboxes"
+        ],
+        "actualSidePaperIcons": [
+          "Bluetooth",
+          "USB",
+          "WiFi"
+        ],
+        "actualProductRadio": "SIM7080GCatM/NB-IoT"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-1",
+        "photo-9",
+        "official-docs"
+      ],
+      "notes": "实际通用丝印/纸贴保留；未选勾选框和图标不能成为本SKU支持GPRS/LoRa/WiFi的证据。"
+    },
+    {
+      "id": "included-resources",
+      "label": "套装随附功能资源",
+      "value": [
+        {
+          "item": "M119mainbase",
+          "packageQuantity": 1,
+          "modeledQuantity": 1,
+          "hiddenDetail": "HiddenPCBcount/modem/MicroSIMcarrier/routingUNKNOWN"
+        },
+        {
+          "item": "SMAantenna",
+          "packageQuantity": 1,
+          "modeledQuantity": 1,
+          "hiddenDetail": "Uncalibratedsize/hiddencontacts/thread/RFunknown"
+        },
+        {
+          "item": "12V1AUSbarreloutputadapter",
+          "packageQuantity": 1,
+          "modeledQuantity": 1,
+          "hiddenDetail": "Envelope/cordestimate, twovisiblemetalstubsonly; hiddenmainsback/label/fitunknown"
+        },
+        {
+          "item": "VH3.96-4Pfunctionalterminalmate",
+          "packageQuantity": 1,
+          "modeledQuantity": 1,
+          "hiddenDetail": "Ownrearhigh/frontlowstep/2slopebraces/circularwireholes/topscrewsvisible, vendor/key/internalclamp/pin1unknown"
+        },
+        {
+          "item": "VH3.96-2Pfunctionalterminalmate",
+          "packageQuantity": 1,
+          "modeledQuantity": 1,
+          "hiddenDetail": "Ownrearhigh/frontlowstep/1centralbrace/circularwireholes/topscrewsvisible;BATspecHT/IncludesVHconflict, vendor/key/internalclamp/pin1unknown"
+        }
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-6"
+      ],
+      "method": "自身kit视图生成独立有孔/螺钉端子、天线、电源壳/线/桶形口，不省略成功能套装。",
+      "uncertainty": "PSU42×62×26与天线约110仅比例估计±10mm。只有2已见AC金属短端；隐藏背面/铭牌/完整AC接点/RF接触/真实配合未知。"
+    },
+    {
+      "id": "internal-unknown-marker",
+      "label": "内部未知空间展示",
+      "value": {
+        "nonphysical": true,
+        "notMeasuredBoardThicknessOrPose": true,
+        "actualBoardCountOrLayoutNotInferred": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ],
+      "method": "Nonphysicalillustrationonly, sourcestatesactualinternalunknown; noactualboardgeometryinferred.",
+      "uncertainty": "Entireactualboardcount/layout/thickness/poseunknown.",
+      "notes": "非物理线框笼和显式UNKNOWN标签，只为展开看到未知内部层；不是实测PCB数量/厚度/位置/完整内部模型。"
+    },
+    {
+      "id": "software-survey",
+      "label": "主机/内置/出厂固件边界",
+      "value": {
+        "hostSdkCommit": "ce787e5f61929aaada2ce7ee8bb301ab08de7d68",
+        "actualTreeEntries": 9,
+        "actualBlobReads": 8,
+        "findings": [
+          "Pinnedheader UART115200,hostTX0/RX35/enable12; RS485hostTX15/RX13. ModuleTX/RX labels are opposite endpoint direction, not conflict by label alone.",
+          "Hostexample/library source available; no internal radio factory default identified. No physicalfirmware identity or guest/RF/network execution.",
+          "Source docs explicitly link same-SKU modem specification and series ATmanual. Commands are plannedbehavior, not implemented emulator transport."
+        ],
+        "factoryDefaultIdentityVerified": false,
+        "guestExecution": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "host-sdk-survey",
+        "uiflow1-guide",
+        "modem-spec",
+        "modem-at-protocol"
+      ],
+      "notes": "主机Arduino示例/模块AT说明不等于内部radiofactory镜像或已售设备当前固件。"
+    },
+    {
+      "id": "burner-categories",
+      "label": "精确Burner类别调查",
+      "value": {
+        "categories": 55,
+        "exactQueries": [
+          "M119",
+          "IoT Base CatM",
+          "IoT SIM7080",
+          "SIM7080G"
+        ],
+        "matches": 0,
+        "scope": "Shared actual55categoryHTTPbody exact bytes checked; category only, not allfirmware/community/binary absence. Host SDK is distinct from modem/internalfactoryimage."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ]
+    },
+    {
+      "id": "cad-search",
+      "label": "精确官方CAD调查",
+      "value": {
+        "sku": "M119",
+        "source": {
+          "id": "m5-hardware-tree",
+          "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+          "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+          "status": "fetched",
+          "httpStatus": 200,
+          "fetchedAt": "2026-11-30T13:57:25.027982Z",
+          "mediaType": "application/json",
+          "bytes": 246017,
+          "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+          "archiveName": "m5-hardware-tree.json"
+        },
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "actualEntryCount": 1002,
+        "truncated": false,
+        "exactQueries": [
+          "M119",
+          "IoT Base CatM",
+          "IoT SIM7080"
+        ],
+        "exactMatchCount": 0,
+        "exactNativeCadAccepted": false,
+        "relatedDrawing": "Official same-SKU M119-base15_b.pdf is dimensional drawing, not nativeCAD.",
+        "scope": "Complete actual1002entryhardwaretree reused originalUTC/hash; doesnot prove no CAD elsewhere."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-hardware-tree",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "multi-accessory-topology",
+      "label": "多设备/Hub/跨品牌模拟方案",
+      "value": {
+        "host": "TraditionalCorearticle/SDKroute plusownPCBprintedCore2route. PrintedCore2isnotperhostphysicalfit/runtimeacceptance; GPIO/UART/bootstrap/inputonly/powerrails mustverify.",
+        "stack": "Noobservedfemale-throughport; noautomaticphysicaldaisychain. Sharedhostbusresourcecontention explicit.",
+        "i2c": "PortAissharedhost21/22, noaccessoryslaveaddress; multiI2Cdevicesneedverifiedaddresses/pullups/capacitance/power. PassiveHubaddsnoswitch/isolation/addressspace.",
+        "gpio": "PortBhost36input/26DAC, cannotcloneGPIOoutputs/assumeI2CfromGrovephysicalplug.",
+        "uart": "PortC17/16andmodem0/35andRS48515/13distinctroutecontract; multiUARTpeersneedvalidUARTresources/switch, notbroadcastpassiveHub.",
+        "rs485": "LogicalmultidropA/Bbusrequiresnodeaddress/direction/termination/bias/powerdomain verification; noRS485waveformprotocolhere.",
+        "crossBrand": "GroveHY2.0-4P andQwiicJSTSH1.0-4Pmechanicallydifferent; verifiedharness/netorder/3V3IObuffering/pullups/budgetrequired. 5Vrailcannotbedirectlypromotedto3V3Qwiic.",
+        "rf": "CellularSMApointRFpathnotwiredmultidrop/hub.",
+        "allowConnections": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "host-sdk-survey"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-internal",
+      "label": "真实内部板数/布局/芯片位置/走线/MicroSIM载体",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "nominal-dimension-scope",
+      "label": "80×54×33确切端点/包含资源",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "psu",
+      "label": "PSU真实壳尺寸/完整AC背面/铭牌/线长/桶径/极性",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-6",
+        "photo-0"
+      ]
+    },
+    {
+      "id": "antenna",
+      "label": "天线精确长度/内部接触/增益/物理配合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-6"
+      ]
+    },
+    {
+      "id": "pin1",
+      "label": "全部本地pin1/编号镜像/主机位姿/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "battery",
+      "label": "电池额定电压/化学体系/充电/电源OR最大条件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic"
+      ]
+    },
+    {
+      "id": "runtime",
+      "label": "蜂窝AT/公网/RS485/供电热/客体运行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-sdk-survey",
+        "modem-at-protocol"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-0",
+      "title": "Own official M119 photo-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_01.webp",
+      "fetchedAt": "2026-11-30T16:00:47Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:47.353507Z",
+      "archiveName": "reference-photo-0.webp",
+      "mediaType": "image/webp",
+      "bytes": 130508,
+      "sha256": "b46efb581d6203ab3ed7640b79329172845bdde19c2b21a1bf77f0bd10321efb",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-0\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_01.webp\", \"fetchedAt\": \"2026-11-30T16:00:47.353507Z\", \"httpStatus\": 200, \"bytes\": 137642, \"sha256\": \"487fc6ea279ebc4f18a113af34f84e36246491b85be9f826b609e49b84fe645c\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-0.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove EXIF/XMP RIFF chunks and metadata flags only; VP8/ICC preserved.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000}, \"manualReview\": \"Own M119 product/kit or technical schematic; no packaging/assembled host. Includes independent functional antenna, barrel-output US12Vadapter and 2/4pole mates. Printed category checkboxes are unselected generic silk, not actual multiradio support.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "Own official M119 photo-1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_02.webp",
+      "fetchedAt": "2026-11-30T16:00:47Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:47.354032Z",
+      "archiveName": "reference-photo-1.webp",
+      "mediaType": "image/webp",
+      "bytes": 85662,
+      "sha256": "e42842d3e5e0abe23d551fba833f26ed5d732ca846255f45a4730d1f86494496",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-1\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_02.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_02.webp\", \"fetchedAt\": \"2026-11-30T16:00:47.354032Z\", \"httpStatus\": 200, \"bytes\": 92796, \"sha256\": \"8b8855f05c2482f616ba8527d4fa6f92c114f44f9b0a1cd7fe418d0bbca90760\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-1.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove EXIF/XMP RIFF chunks and metadata flags only; VP8/ICC preserved.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000}, \"manualReview\": \"Own M119 product/kit or technical schematic; no packaging/assembled host. Includes independent functional antenna, barrel-output US12Vadapter and 2/4pole mates. Printed category checkboxes are unselected generic silk, not actual multiradio support.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "Own official M119 photo-4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_03.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_03.webp",
+      "fetchedAt": "2026-11-30T16:00:57Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:57.327782Z",
+      "archiveName": "reference-photo-4.webp",
+      "mediaType": "image/webp",
+      "bytes": 46284,
+      "sha256": "90e1f0b07a918a80c3c067f9c1d6de1361a876e984d8d7859a4ca2c1ec93d837",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-4\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_03.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_03.webp\", \"fetchedAt\": \"2026-11-30T16:00:57.327782Z\", \"httpStatus\": 200, \"bytes\": 53418, \"sha256\": \"aa9e00089db480950c941c7b4fa2edf26b4fdf8f361cc1a7077358197e491e1f\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-4.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove EXIF/XMP RIFF chunks and metadata flags only; VP8/ICC preserved.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000}, \"manualReview\": \"Own M119 product/kit or technical schematic; no packaging/assembled host. Includes independent functional antenna, barrel-output US12Vadapter and 2/4pole mates. Printed category checkboxes are unselected generic silk, not actual multiradio support.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "Own official M119 photo-5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "fetchedAt": "2026-11-30T16:00:57Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:57.843904Z",
+      "archiveName": "reference-photo-5.webp",
+      "mediaType": "image/webp",
+      "bytes": 98000,
+      "sha256": "36917320cc1f4f3e658adf784a0db2c2a19466cfd1f289cf4eaf467822b5f3d3",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp\", \"fetchedAt\": \"2026-11-30T16:00:57.843904Z\", \"httpStatus\": 200, \"bytes\": 105134, \"sha256\": \"f830b034fef933a917bf6926a5d20ff989616b33f88506f8c7ee6b06818929da\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove EXIF/XMP RIFF chunks and metadata flags only; VP8/ICC preserved.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000}, \"manualReview\": \"Own M119 product/kit or technical schematic; no packaging/assembled host. Includes independent functional antenna, barrel-output US12Vadapter and 2/4pole mates. Printed category checkboxes are unselected generic silk, not actual multiradio support.\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "Own official M119 photo-6",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_05.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_05.webp",
+      "fetchedAt": "2026-11-30T16:01:04Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:04.596345Z",
+      "archiveName": "reference-photo-6.webp",
+      "mediaType": "image/webp",
+      "bytes": 78028,
+      "sha256": "22a1ec7d79e75577a50e50c5f1ee0fd0ec2469aba9b8bcc458f4f52029a4d469",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-6\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_05.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_05.webp\", \"fetchedAt\": \"2026-11-30T16:01:04.596345Z\", \"httpStatus\": 200, \"bytes\": 85162, \"sha256\": \"0269509cc84cf037f0a0485d51a959a32e9478aeb181bfabf6cdf24c45509ff6\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-6.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove EXIF/XMP RIFF chunks and metadata flags only; VP8/ICC preserved.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000}, \"manualReview\": \"Own M119 product/kit or technical schematic; no packaging/assembled host. Includes independent functional antenna, barrel-output US12Vadapter and 2/4pole mates. Printed category checkboxes are unselected generic silk, not actual multiradio support.\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "Own official M119 schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_sch_01.webp",
+      "fetchedAt": "2026-11-30T16:01:05Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:05.031468Z",
+      "archiveName": "reference-schematic.webp",
+      "mediaType": "image/webp",
+      "bytes": 204178,
+      "sha256": "5fe5c54a461d0ba9d98f5bd423e24fd5843762985acde0ee1a6288b75238926a",
+      "status": "fetched",
+      "kind": "schematic",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-7\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_sch_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_sch_01.webp\", \"fetchedAt\": \"2026-11-30T16:01:05.031468Z\", \"httpStatus\": 200, \"bytes\": 204178, \"sha256\": \"5fe5c54a461d0ba9d98f5bd423e24fd5843762985acde0ee1a6288b75238926a\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-7.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove EXIF/XMP RIFF chunks and metadata flags only; VP8/ICC preserved.\", \"removedMetadata\": [], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 1673412}, \"manualReview\": \"Own M119 product/kit or technical schematic; no packaging/assembled host. Includes independent functional antenna, barrel-output US12Vadapter and 2/4pole mates. Printed category checkboxes are unselected generic silk, not actual multiradio support.\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "Own official M119 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/993/M119-base15_b.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/993/M119-base15_b.pdf",
+      "fetchedAt": "2026-11-30T16:01:27Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:27.987722Z",
+      "archiveName": "reference-dimensions.pdf",
+      "mediaType": "application/pdf",
+      "bytes": 81484,
+      "sha256": "4af952c3530a5ced8913e26f27a1279e747509d74399f067f854753b38cb4bb0",
+      "status": "fetched",
+      "kind": "dimension-drawing",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/993/M119-base15_b.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/993/M119-base15_b.pdf\", \"fetchedAt\": \"2026-11-30T16:01:27.987722Z\", \"httpStatus\": 200, \"bytes\": 81484, \"sha256\": \"4af952c3530a5ced8913e26f27a1279e747509d74399f067f854753b38cb4bb0\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"dimensions.pdf\"}, \"retainedArtifactIsDerived\": false, \"privacyDerivative\": {\"method\": \"Exact official one-page technical PDF retained after inspection; no personal metadata, no transformation.\", \"bytesUnchanged\": true}, \"manualReview\": \"54×54 R5 case,15caseheight,21.5maletip,44mountpitch and34keyholes; protrudingSMA outside54dimension. Nominal80×54×33 source scope unresolved.\"}"
+    },
+    {
+      "id": "photo-9",
+      "title": "Own official M119 photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973",
+      "fetchedAt": "2026-11-30T16:01:27Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:27.961796Z",
+      "archiveName": "reference-photo-9.webp",
+      "mediaType": "image/webp",
+      "bytes": 37186,
+      "sha256": "8bc35feaee0eaf6f3397f3b996f2c95ebc492ed8dfec1c1165ff6c615fce8574",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973\", \"fetchedAt\": \"2026-11-30T16:01:27.961796Z\", \"httpStatus\": 200, \"bytes\": 40130, \"sha256\": \"7695a5fcd514fdb613035b1e64fc7046fe1d4ec3a114ee551f0b3823df725c69\", \"mediaType\": \"image/jpeg\", \"status\": \"fetched\", \"archiveName\": \"shop-photo-6.jpg\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Deterministic actual-paper-only quadrilateral homography, linear interpolation. Original entire assembled-host photograph remains private; no host surface/display/CElabel retained.\", \"sourceQuadPixels\": [[185, 409], [333, 519], [333, 544], [187, 435]], \"outputPixels\": [520, 140], \"homography\": [[3.3651070542278876, -0.25885438878675815, -516.6733600183753], [-3.687264369389777, 4.961046606088061, -1346.9241535529081], [0.0004912848631261985, -0.000498756047758686, 1.0]], \"decodedRGBAEveryPixelIdentical\": false, \"pixelInterpolation\": true}, \"manualReview\": \"own CatM base side paper only. Approximate rectification, printing not regenerated; paper dimension/pose estimated and no calibrated1:1photofit claimed.\"}"
+    },
+    {
+      "id": "photo-10",
+      "title": "Own official M119 photo-10",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973",
+      "fetchedAt": "2026-11-30T16:01:27Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:27.961796Z",
+      "archiveName": "reference-photo-10.webp",
+      "mediaType": "image/webp",
+      "bytes": 34898,
+      "sha256": "cc7a13db97d323fa3730774682d33e00ec3e657a6cda2a8348282c6c109d74dd",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973\", \"fetchedAt\": \"2026-11-30T16:01:27.961796Z\", \"httpStatus\": 200, \"bytes\": 40130, \"sha256\": \"7695a5fcd514fdb613035b1e64fc7046fe1d4ec3a114ee551f0b3823df725c69\", \"mediaType\": \"image/jpeg\", \"status\": \"fetched\", \"archiveName\": \"shop-photo-6.jpg\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Deterministic actual-paper-only quadrilateral homography, linear interpolation. Original entire assembled-host photograph remains private; no host surface/display/CElabel retained.\", \"sourceQuadPixels\": [[499, 466], [533, 440], [533, 486], [499, 510]], \"outputPixels\": [160, 250], \"homography\": [[14.686746987951862, -8.878378947679839e-17, -7328.68674698798], [13.000000000000066, 17.000000000000075, -14409.000000000067], [0.004016064257028132, 6.208057179127465e-18, 1.0]], \"decodedRGBAEveryPixelIdentical\": false, \"pixelInterpolation\": true}, \"manualReview\": \"own DC9-24V 1A base paper only. Approximate rectification, printing not regenerated; paper dimension/pose estimated and no calibrated1:1photofit claimed.\"}"
+    },
+    {
+      "id": "official-docs",
+      "title": "Exact official M119 official-docs",
+      "url": "https://docs.m5stack.com/en/base/IoT_Base_CatM",
+      "resolvedUrl": "https://docs.m5stack.com/en/base/IoT_Base_CatM",
+      "fetchedAt": "2026-11-30T15:54:26Z",
+      "acquisitionTimestampOriginal": "2026-11-30T15:54:26.574321Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 12203,
+      "sha256": "6f6ce5414ce67c507f1cdc0c7b743f64ea592dfb521079b2a1783ae2825a9ae1",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/base/IoT_Base_CatM\", \"resolvedUrl\": \"https://docs.m5stack.com/en/base/IoT_Base_CatM\", \"fetchedAt\": \"2026-11-30T15:54:26.574321Z\", \"httpStatus\": 200, \"bytes\": 139950, \"sha256\": \"881f20cd2dbe523a244652942a5852df561f05bef11b905ffbcc0dfa5dbaaeab\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal product technical tables/identity/includes only; not raw web page/store footer/style/review.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "Exact official M119 official-shop",
+      "url": "https://shop.m5stack.com/products/iot-base-with-cat-m-module-sim7080g.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/iot-base-with-cat-m-module-sim7080g.json",
+      "fetchedAt": "2026-11-30T16:00:31Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:31.980251Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 12203,
+      "sha256": "6f6ce5414ce67c507f1cdc0c7b743f64ea592dfb521079b2a1783ae2825a9ae1",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/iot-base-with-cat-m-module-sim7080g.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/iot-base-with-cat-m-module-sim7080g.json\", \"fetchedAt\": \"2026-11-30T16:00:31.980251Z\", \"httpStatus\": 200, \"bytes\": 14895, \"sha256\": \"cc126c05e4097db3524283c0f08b02d05af1070f54167e2f8ad06d3fa09c7f58\", \"mediaType\": \"application/json\", \"status\": \"fetched\", \"archiveName\": \"shop-product.json\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal product technical tables/identity/includes only; not raw web page/store footer/style/review.\"}"
+    },
+    {
+      "id": "photo-11",
+      "title": "OwnM119portpaperstriponly",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "fetchedAt": "2026-11-30T16:00:57Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:57.843904Z",
+      "archiveName": "reference-photo-11.webp",
+      "mediaType": "image/webp",
+      "bytes": 29810,
+      "sha256": "55c200415663d6571a34f5a53f053027fa6f4f7ba6b004a5c551b26f868a81dc",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp\", \"fetchedAt\": \"2026-11-30T16:00:57.843904Z\", \"httpStatus\": 200, \"bytes\": 105134, \"sha256\": \"f830b034fef933a917bf6926a5d20ff989616b33f88506f8c7ee6b06818929da\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"ActualownM119portpaper-onlyquadperspectiverectification, linearinterpolation; nofont/printingregeneration.\", \"sourceQuadPixels\": [[172, 418], [310, 594], [304, 600], [166, 424]], \"outputPixels\": [640, 50], \"homography\": [[2.0350318471337694, 2.035031847133763, -1200.6687898089212], [-4.577494692144394, 3.5891719745223094, -712.9447983014895], [2.147000570441406e-17, -4.475738428714339e-18, 1.0]], \"decodedRGBAEveryPixelIdentical\": false, \"pixelInterpolation\": true}, \"manualReview\": \"3HYportcoloredactualpaperstrip. Onlypaperstrip, sourceoriginalpins/housing/PCBnotflattenedontocase. Lowresunreadableprintingnotinvented.\"}"
+    },
+    {
+      "id": "photo-12",
+      "title": "OwnM119portpaperstriponly",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "fetchedAt": "2026-11-30T16:00:57Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:57.843904Z",
+      "archiveName": "reference-photo-12.webp",
+      "mediaType": "image/webp",
+      "bytes": 25684,
+      "sha256": "1766c2198000595bb7366c93055d6dd3dfdf6cacb0458b7d5488a580456b0a31",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp\", \"fetchedAt\": \"2026-11-30T16:00:57.843904Z\", \"httpStatus\": 200, \"bytes\": 105134, \"sha256\": \"f830b034fef933a917bf6926a5d20ff989616b33f88506f8c7ee6b06818929da\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"ActualownM119portpaper-onlyquadperspectiverectification, linearinterpolation; nofont/printingregeneration.\", \"sourceQuadPixels\": [[423, 597], [541, 515], [545, 521], [427, 603]], \"outputPixels\": [480, 60], \"homography\": [[2.7741312741312254, -1.8494208494208215, -69.35328185327802], [4.669884169884067, 6.720077220077062, -5987.247104246967], [2.5780062885169375e-17, -5.983410661329249e-17, 1.0]], \"decodedRGBAEveryPixelIdentical\": false, \"pixelInterpolation\": true}, \"manualReview\": \"4PPWR485actualpaperstrip. Onlypaperstrip, sourceoriginalpins/housing/PCBnotflattenedontocase. Lowresunreadableprintingnotinvented.\"}"
+    },
+    {
+      "id": "photo-13",
+      "title": "OwnM119portpaperstriponly",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "fetchedAt": "2026-11-30T16:00:57Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:57.843904Z",
+      "archiveName": "reference-photo-13.webp",
+      "mediaType": "image/webp",
+      "bytes": 10614,
+      "sha256": "9877e5a4d4d69f1e03b29e60eb0ebe7b18274a532bd7c7893b936d4c43e46d27",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp\", \"fetchedAt\": \"2026-11-30T16:00:57.843904Z\", \"httpStatus\": 200, \"bytes\": 105134, \"sha256\": \"f830b034fef933a917bf6926a5d20ff989616b33f88506f8c7ee6b06818929da\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"ActualownM119portpaper-onlyquadperspectiverectification, linearinterpolation; nofont/printingregeneration.\", \"sourceQuadPixels\": [[539, 522], [598, 479], [602, 485], [543, 528]], \"outputPixels\": [240, 60], \"homography\": [[2.7262357414448055, -1.81749049429653, -520.7110266159616], [4.823193916349704, 6.61787072243331, -6054.230038022679], [4.245485388324667e-17, -1.0138904730613548e-16, 1.0]], \"decodedRGBAEveryPixelIdentical\": false, \"pixelInterpolation\": true}, \"manualReview\": \"2PBATactualpaperstrip. Onlypaperstrip, sourceoriginalpins/housing/PCBnotflattenedontocase. Lowresunreadableprintingnotinvented.\"}"
+    },
+    {
+      "id": "modem-spec",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/sim7080g/en/SIM7080_Series_SPEC_20200427.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/sim7080g/en/SIM7080_Series_SPEC_20200427.pdf",
+      "fetchedAt": "2026-11-30T16:01:34Z",
+      "bytes": 386169,
+      "sha256": "7a731e2e5412c1b4c462a110ab11685c913dbe23d99b9dfbfacdce413b367fa8",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "archiveName": "modem-spec.pdf",
+      "title": "Exact official M119 modem-spec",
+      "kind": "host-software-docs",
+      "notes": "ActualHTTPbody acquired privately, minimalfindings/hash retained, notfullmanual/page/footer/binarymirror. Originalreceipt: {\"id\": \"modem-spec\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/sim7080g/en/SIM7080_Series_SPEC_20200427.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/sim7080g/en/SIM7080_Series_SPEC_20200427.pdf\", \"fetchedAt\": \"2026-11-30T16:01:34.105316Z\", \"httpStatus\": 200, \"bytes\": 386169, \"sha256\": \"7a731e2e5412c1b4c462a110ab11685c913dbe23d99b9dfbfacdce413b367fa8\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"modem-spec.pdf\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:34.105316Z"
+    },
+    {
+      "id": "uiflow1-guide",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/iot_base_catm",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/iot_base_catm",
+      "fetchedAt": "2026-11-30T16:01:35Z",
+      "bytes": 298579,
+      "sha256": "a7976ff52d576613cbe1dd0f9413064a49daccc42f559c0ba82eb7fc2b4527bf",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "uiflow1-guide.html",
+      "title": "Exact official M119 uiflow1-guide",
+      "kind": "host-software-docs",
+      "notes": "ActualHTTPbody acquired privately, minimalfindings/hash retained, notfullmanual/page/footer/binarymirror. Originalreceipt: {\"id\": \"uiflow1-guide\", \"url\": \"https://docs.m5stack.com/en/uiflow/blockly/module/iot_base_catm\", \"resolvedUrl\": \"https://docs.m5stack.com/en/uiflow/blockly/module/iot_base_catm\", \"fetchedAt\": \"2026-11-30T16:01:35.495150Z\", \"httpStatus\": 200, \"bytes\": 298579, \"sha256\": \"a7976ff52d576613cbe1dd0f9413064a49daccc42f559c0ba82eb7fc2b4527bf\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"uiflow1-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:35.495150Z"
+    },
+    {
+      "id": "modem-at-protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/sim7080g/en/SIM7070_SIM7080_SIM7090%20Series_AT%20Command%20Manual_V1.04.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/sim7080g/en/SIM7070_SIM7080_SIM7090%20Series_AT%20Command%20Manual_V1.04.pdf",
+      "fetchedAt": "2026-11-30T16:01:35Z",
+      "bytes": 2405115,
+      "sha256": "67e88e303be13dc9f03ca68842aa4edf38c84f5196976c4b3e508f5493cdad25",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "archiveName": "modem-at-protocol.pdf",
+      "title": "Exact official M119 modem-at-protocol",
+      "kind": "host-software-docs",
+      "notes": "ActualHTTPbody acquired privately, minimalfindings/hash retained, notfullmanual/page/footer/binarymirror. Originalreceipt: {\"id\": \"modem-at-protocol\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/sim7080g/en/SIM7070_SIM7080_SIM7090%20Series_AT%20Command%20Manual_V1.04.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/sim7080g/en/SIM7070_SIM7080_SIM7090%20Series_AT%20Command%20Manual_V1.04.pdf\", \"fetchedAt\": \"2026-11-30T16:01:35.527200Z\", \"httpStatus\": 200, \"bytes\": 2405115, \"sha256\": \"67e88e303be13dc9f03ca68842aa4edf38c84f5196976c4b3e508f5493cdad25\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"modem-at-protocol.pdf\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:35.527200Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "Exact official M119 manufacturer-burner-device-metadata",
+      "kind": "firmware-metadata",
+      "notes": "ActualHTTPbody acquired privately, minimalfindings/hash retained, notfullmanual/page/footer/binarymirror. Originalreceipt: {\"id\": \"manufacturer-burner-device-metadata\", \"url\": \"https://burner.m5stack.com/api/v1/devices\", \"resolvedUrl\": \"https://burner.m5stack.com/api/v1/devices\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:00:14Z\", \"mediaType\": \"application/json\", \"bytes\": 13272, \"sha256\": \"9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee\", \"archiveName\": \"burner-devices.json\", \"retention\": \"private-acquisition-cache-only\"}"
+    },
+    {
+      "id": "host-sdk-survey",
+      "title": "ActualpinnedhostSDKGitobjects",
+      "url": "https://github.com/m5stack/IoT_BASE_SIM7080/tree/ce787e5f61929aaada2ce7ee8bb301ab08de7d68",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:03:43Z",
+      "archiveName": "host-sdk-git-survey.json",
+      "bytes": 3481,
+      "sha256": "7c2f24d5f3ca5caa88b06425830ae1fcbf2e96dc1982a3ba43759db5c780cd26",
+      "mediaType": "application/json",
+      "notes": "Retainedartifact isminimalderivedsurvey, notrawHTTP/Gitbody. ReusedacquisitionoriginalUTC/hash; exactselectedbyteswereactuallyread. {\"id\": \"host-sdk\", \"repository\": \"https://github.com/m5stack/IoT_BASE_SIM7080\", \"lookupStartedAt\": \"2026-11-30T16:03:37.784912Z\", \"observedAt\": \"2026-11-30T16:03:43.745782Z\", \"acquiredAt\": \"2026-11-30T16:03:58.587569Z\", \"commit\": \"ce787e5f61929aaada2ce7ee8bb301ab08de7d68\", \"entryCount\": 9, \"completeTree\": true, \"manifestSha256\": \"65457b7de5b040f31ade92bcc6cf90c771524950cce0aae2befdbc6a30625503\", \"manifestBytes\": 1382, \"method\": \"ActualpublicGittransport, ls-remotematchedclonedHEAD, gitls-tree-rwithout--long; noGitHubHTTPAPIornewAPIreceiptclaimed\", \"status\": \"fetched\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:43.745782Z"
+    },
+    {
+      "id": "official-hardware-tree",
+      "title": "ActualcompletehardwareCADtree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "archiveName": "cad-investigation.json",
+      "bytes": 987,
+      "sha256": "80ecb3874d86d44b5ab14d8def756ab3f6afbf17b1b7796234e9b97653c31b4e",
+      "mediaType": "application/json",
+      "notes": "Retainedartifact isminimalderivedsurvey, notrawHTTP/Gitbody. ReusedacquisitionoriginalUTC/hash; exactselectedbyteswereactuallyread. {\"id\": \"m5-hardware-tree\", \"url\": \"https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1\", \"resolvedUrl\": \"https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:57:25.027982Z\", \"mediaType\": \"application/json\", \"bytes\": 246017, \"sha256\": \"4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107\", \"archiveName\": \"m5-hardware-tree.json\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_01.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_02.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_03.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_05.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-6.webp"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_sch_01.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-schematic.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/993/M119-base15_b.pdf",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-dimensions.pdf"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-9.webp"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_2399daae-4d8a-4631-8ae9-fb345b0c5c64.jpg?v=1640341973",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-10.webp"
+    },
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/base/IoT_Base_CatM",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/official-product-technical.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/iot-base-with-cat-m-module-sim7080g.json",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/official-product-technical.json"
+    },
+    {
+      "id": "photo-11",
+      "sourceId": "photo-11",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-11.webp"
+    },
+    {
+      "id": "photo-12",
+      "sourceId": "photo-12",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-12.webp"
+    },
+    {
+      "id": "photo-13",
+      "sourceId": "photo-13",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/iot_base_catm/iot_base_catm_04.webp",
+      "localUrl": "./assets/m5stack-iot-base-catm-m119/reference-photo-13.webp"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL随附资源：12VUS桶形输出电源壳42×62×26与天线约110mm仅源比例估计，误差约±10mm；只保已见两个AC金属短端，隐藏插脚/背面/铭牌/极性/真实插合和射频细节未知，不套A024或标准插头。内部线框+UNKNOWN文字只是非物理展示占位，板数/布局/真实厚度坐标均未知。",
+    "PARTIAL：M119自有源外观/54平方壳体/单张已见白PCB/30公针/3个不同功能HY口/2与4极端子/真实纸贴与随附天线、电源、端子有界重建。未见内部PCB数/模组位置/走线保持UNKNOWN，不凭SIM7080G规格摆一颗虚构芯片。",
+    "官方正文/store标80×54×33mm，但本SKU链接PDF明确壳54×54R5、壳高15/针顶21.5；SMA突出54箭头，DIN与随附件范围不同。80×54×33精确范围未证，不能拉伸54壳或裁掉SMA。",
+    "3个HY2.0-4P分别I2C/GPIO/UART，不是3个I2C口或Hub；外供5V不能直接认定3V3 Qwiic兼容，GPIO36输入约束、GPIO0启动与UART资源冲突必须逐主机检查。",
+    "PWR485高压与电池BAT、5V/GND数据端口分域；随附电源hero12V@1A，DC纸贴9–24V/1A；42mA只是12V已联网工作条件，不是峰值预算。电池支路保险/二极管不等于充电或允许12V。",
+    "DC插座原文型号DC-IN-TH_DC-0440-2.5A-2.0，原理图J4标DC5.5，实际内外径/极性/插入深度未证；随附US适配器不是A024XT30。PSU外包络/线长估计，隐藏AC插脚不造。",
+    "30公针有源实物放大佐证；未见下穿母座，不造堆叠直通。源M5Bus表与原理图编号约定反向互补31，NC只属本设备端点。所有本地pin1/镜像/插合与RF/网络/客体运行未验，全部锚点禁连。",
+    "源PCB多网络族勾选框均未选；侧纸WiFi/Bluetooth/USB图标是实际通用印刷，不使本SKU获得这些功能。主机/UI/CE标签/包装均未当本SKU资源。",
+    "自身可见位置约±1mm，端子/电源/天线深度与尺寸约±2–5mm；无精确原厂CAD/校准1:1/GPU/物理适配/公网通信/电源热或已刷写factory镜像验证。"
+  ]
+}

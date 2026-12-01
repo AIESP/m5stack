@@ -1,0 +1,986 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-calculator3-a005-v3",
+  "kind": "accessory",
+  "catalogId": "m5stack-calculator3-a005-v3",
+  "title": "M5Stack Faces Calculator3 · A005-V3",
+  "summary": "PARTIAL：A005-V3 Calculator3独立输入面板，20自身按键/黑背板/22母口/5空SWD孔/2可见开关与按杆/8金属件/真实隐私纸面；隐藏MCU布局和板数UNKNOWN，全部连接禁用，未运行客体。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-1",
+    "photo-5"
+  ],
+  "updatedAt": "2026-11-30T18:24:21Z",
+  "hardwareRevision": "A005-V3; official internal sourceV03 surveyed, shippedhardware/factoryidentityunknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A005-V3",
+    "roles": [
+      "calculator-input-panel",
+      "i2c",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/主控",
+      "value": {
+        "sku": "A005-V3",
+        "name": "Faces Calculator3",
+        "mcu": "STM32G031G8U6",
+        "architecture": "Cortex-M0+"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "internal-fw-survey"
+      ],
+      "notes": "不套legacyMEGA328封面；架构已实际读本SKUstartup.s .cpu cortex-m0plus，MCU位置未见不造。"
+    },
+    {
+      "id": "included",
+      "label": "本SKU随附",
+      "value": [
+        "Calculator3panelonly"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "不随附CoreS3/FacesBottom3/LCD，不单独建螺钉/包装耗材。面板发送输入，运算和显示由主机程序承担。"
+    },
+    {
+      "id": "dimensions-nominal",
+      "label": "原厂标称",
+      "value": {
+        "size": [
+          57,
+          54.1,
+          10.6
+        ],
+        "massGrams": 20.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm",
+      "notes": "尺寸轴顺序/端点保原文，不把10.6强制当含母座的完整Box3。"
+    },
+    {
+      "id": "drawing-endpoints",
+      "label": "自身尺寸图不同端点",
+      "value": {
+        "footprint": [
+          54.1,
+          56.96
+        ],
+        "topR": 5.1,
+        "bottomR": 5.05,
+        "headRise": 3.01,
+        "mountPitch": [
+          44,
+          44
+        ],
+        "innerHeadPitch": [
+          36,
+          44
+        ],
+        "femaleAndSwdPitch": 2.54,
+        "caseFromPcbPlane": 9.1,
+        "caseToFoot": 10,
+        "capToFoot": 10.6
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "unit": "mm",
+      "notes": "22P母座背面伸出不在10.6箭头内。母座2.1±0.5mm投影为自身照片估计，actual完整ThreeBox3约54.1×56.96×11.808另报，不认证公差/配合。"
+    },
+    {
+      "id": "physical-visible",
+      "label": "自身可见层/器件边界",
+      "value": {
+        "caps": 20,
+        "observedBlackCarrier": 1,
+        "totalHiddenBoardCountKnown": false,
+        "sourceVisibleSmtSwitches": 2,
+        "sourceVisibleActuatorStems": 2,
+        "schematicSwitches": 20,
+        "femaleSocket": "2×11",
+        "unpopulatedSwdHoles": 5,
+        "goldFeet": 4,
+        "hexSocketHeads": 4
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-2",
+        "photo-5",
+        "schematic"
+      ],
+      "method": "OwnphotosandPDFboundedCG; backfaceaffinefromfourheadcentres and36/44pitch; hidden18switchpositions/MCUpose notinferred.",
+      "uncertainty": "Boardoutline/registration±0.8mm; capcentres±0.5mm; unseenlayout/totalboardcountunknown."
+    },
+    {
+      "id": "chin-relief",
+      "label": "自身低对比M5STACK浮雕轮廓",
+      "value": {
+        "sourceCropXYXY": [
+          680,
+          1160,
+          920,
+          1208
+        ],
+        "grayThreshold": 190,
+        "morphologicalClosePixelKernel": [
+          5,
+          5
+        ],
+        "sourceContourSelfTouchRegularized": true,
+        "shadowEdgeJoinExplicitEstimate": true,
+        "contourCount": 7,
+        "simplificationMm": 0.035,
+        "estimatedCutDepthMm": 0.12,
+        "sourceOutlineOnly": true,
+        "depthAndReliefInterpretationNotManufacturingVerified": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1"
+      ],
+      "method": "Threshold190/5×5shadowedgejoin/source2Dcontourbuffer0, shallowCGcut. Notreplacementfont/photoapron.",
+      "uncertainty": "Depth/signandmanufacturingprofileunverified; approximate0.12mmrelief."
+    },
+    {
+      "id": "privacy-paper",
+      "label": "实际白纸和设备码边界",
+      "value": {
+        "retainedWhitePaper": true,
+        "sourceUniqueCodeAndShortSerialRedacted": true,
+        "redactionInsidePixelRect": [
+          434,
+          563,
+          580,
+          699
+        ],
+        "paperPixelRect": [
+          425,
+          552,
+          582,
+          709
+        ],
+        "outsidePixelsUnchanged": true,
+        "identityInstantiated": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-2"
+      ],
+      "notes": "ID REDACTED为证据隐私UI，不是厂家印字、MCUUID或虚拟设备身份；保纸边，不复制原始唯一值。"
+    },
+    {
+      "id": "power",
+      "label": "供电/电平/电流",
+      "value": {
+        "railVolts": 3.3,
+        "panelStandbyMilliAmp": 1.79,
+        "sdaPullupOhms": 4700,
+        "sclPullupOhms": 4700,
+        "pullupRail": 3.3
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "1.79mA仅panelstandby，非峰值/整套预算。schematic未给5V稳压输入通路；禁止把Grove5V直接当本板3V3。"
+    },
+    {
+      "id": "faces22-product-table",
+      "label": "产品22P逻辑表",
+      "value": {
+        "1": "GND",
+        "3": "INT",
+        "4": "3V3",
+        "16": "SDA",
+        "18": "SCL"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "其余空项仅未标，不升级NC/传递母总线能力；本件无已见上层through口。"
+    },
+    {
+      "id": "faces22-schematic-frame",
+      "label": "schematicJ1编号框架",
+      "value": {
+        "2": "GND",
+        "4": "INT",
+        "3": "3V3",
+        "15": "SDA",
+        "17": "SCL"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "每行奇偶左右约定镜像，与产品表并列；不是已证真实布线冲突，也不是3D本地pin1。"
+    },
+    {
+      "id": "host-guide",
+      "label": "官方主机/底座/引脚",
+      "value": {
+        "controller": "CoreS3",
+        "requiredBase": "FacesBottom3",
+        "hostSdaGPIO": 12,
+        "hostSclGPIO": 11,
+        "hostIrqGPIO": 10,
+        "bus": "M5.In_I2C, hostexampledynamicallyqueriesin_i2cpins",
+        "arithmetic": "Hostexampledoubleoperations, notpanelMCUcalculatorengine"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "arduino-guide",
+        "host-sdk-survey"
+      ],
+      "notes": "CoreS3+FacesBottom3，M5.In_I2C动态取实际引脚；不因板上经典G35/G32等通用丝印就升级所有主机兼容。"
+    },
+    {
+      "id": "host-demo",
+      "label": "官方Burner分享页",
+      "value": {
+        "title": "Faces3 User Demo",
+        "controller": "CoreS3",
+        "requiredBase": "FacesBottom3",
+        "panels": [
+          "Gamepad3",
+          "Keyboard3",
+          "Calculator3"
+        ],
+        "role": "Hostdemofirmware,notpanelSTM32factoryimage",
+        "binaryDownloaded": false,
+        "executed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-host-demo-share"
+      ],
+      "notes": "实际HTML200已读4011B；这是CoreS3主机demo，不是STM32面板出厂镜像。"
+    },
+    {
+      "id": "i2c-address",
+      "label": "总线和地址",
+      "value": {
+        "defaultHex": "08",
+        "speedsKbps": [
+          100,
+          400
+        ],
+        "recommendedHex": [
+          "08",
+          "77"
+        ],
+        "pinnedFirmwareAcceptsHex": [
+          "01",
+          "7F"
+        ],
+        "writeRegisterHex": "FF",
+        "persistentFlash": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "i2c-protocol",
+        "internal-fw-survey"
+      ],
+      "notes": "FF写00或>7F忽略；固件接受区间含保留地址，不表示推荐。多件默认08冲突，须隔离逐个改址或合适Mux。"
+    },
+    {
+      "id": "key-events",
+      "label": "实际按键事件语义",
+      "value": {
+        "event": "release-onlysinglebyte",
+        "fifo": false,
+        "holdingAutoRepeat": false,
+        "rows": [
+          [
+            "A",
+            "M",
+            "%",
+            "/"
+          ],
+          [
+            "7",
+            "8",
+            "9",
+            "*"
+          ],
+          [
+            "4",
+            "5",
+            "6",
+            "-"
+          ],
+          [
+            "1",
+            "2",
+            "3",
+            "+"
+          ],
+          [
+            ".",
+            "0",
+            "`",
+            "="
+          ]
+        ],
+        "physicalPlusMinusAsciiHex": "60",
+        "longPressThresholdMs": 400,
+        "longRelease": {
+          "A": "BS08",
+          "=": "CR0D"
+        },
+        "otherLongRelease": "normalASCII"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-1",
+        "i2c-protocol",
+        "internal-fw-survey"
+      ],
+      "notes": "单字节latestoverwrite，不是20键全矩阵/多键FIFO。A对应实物AC；S4schematic注释+而实物÷/协议slash，保源标注差异不改键帽。"
+    },
+    {
+      "id": "registers",
+      "label": "公开V03寄存器",
+      "value": {
+        "D0": "deviceID01",
+        "E0_EB": "12byteMCUUID(maxEC-start)",
+        "FD": "write01entersIAP",
+        "FE": "read2bytesversion03/address",
+        "FF": "readwriteaddress"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "i2c-protocol",
+        "internal-fw-survey"
+      ],
+      "notes": "默认直接read1byte取键；reg00前缀在所读v03代码被忽略，不升级为其它私有寄存器契约。MCUUID读取能力不等于本模拟实例已有真实ID。"
+    },
+    {
+      "id": "irq-contract",
+      "label": "IRQ实际电气/应答",
+      "value": {
+        "mcuPin": "PA5",
+        "sourceMacro": "G32_INT",
+        "schematicNet": "G35_INT",
+        "mode": "GPIO_MODE_OUTPUT_PP",
+        "idle": "high",
+        "keyRelease": "low",
+        "anyRead": "clearsIRQ",
+        "pinnedNack": "tx_buffer[0]=0, IRQhigh",
+        "pinnedStop": "IRQhighafterreadORwrite"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "i2c-protocol",
+        "internal-fw-survey"
+      ],
+      "notes": "不是开漏，多个面板不能默认wiredOR。任何read会应答，先读键再读元数据。宏名不证明hostGPIO32；被动Hub/只切I2C的Mux不隔离推挽IRQ。"
+    },
+    {
+      "id": "sdk-boundaries",
+      "label": "共享SDK接口边界",
+      "value": "SharedBaseNormalusesreg00prefix andoptionalIRQ/blindpoll; Calculatorv03ignoresunlisted00writeprefix, recommendedpublicflowdirect1byte. SharedKeyboardDirect10byte/F0/CRLFarenotCalculator3contractproof.",
+      "basis": "official",
+      "sourceIds": [
+        "host-sdk-survey",
+        "arduino-guide",
+        "uiflow2-guide",
+        "internal-fw-survey"
+      ],
+      "notes": "Keyboard3Direct10byte/F0/RGB/CRLF共享注释不成为本板公开协议；BaseNormalreg00前缀及CR后额外读不保证LF。四线I2C轮询应先验证v03空值/NACK清零、将IRQ独立留空，非现有客体验收。"
+    },
+    {
+      "id": "firmware-source",
+      "label": "实际内部固件调查",
+      "value": {
+        "commit": "2f80236c37dbdcf95d8525914490815ccc1569e3",
+        "actualBlobReads": 16,
+        "hexPath": "firmware/2026-07-10-0x03/A005-V3-Faces-Calculator3-STM32G031G8-TAO-V03-20260710_0x8000000.hex",
+        "hexSha256": "3d221011e15917040fa1181933210de21577612f285be4d94af61037c9abcf80",
+        "hexValidation": {
+          "actualParsed": true,
+          "allRecordChecksumsValid": true,
+          "records": 2050,
+          "recordTypes": {
+            "4": 1,
+            "0": 2048,
+            "1": 1
+          },
+          "eof": true,
+          "addressMinimum": "0x08000000",
+          "addressMaximum": "0x0800FFFF",
+          "explicitDataBytes": 65536,
+          "sparseSpanBytes": 65536,
+          "sparseFilledFFSha256": "6d46a5a9c25e430af32824b7774bf218812041bf7923818b13a435ccc081c30f",
+          "initialStackPointer": "0x20002000",
+          "resetVector": "0x08000AC5",
+          "startLinearAddress": null
+        },
+        "sourceVsFactory": {
+          "officialSourceAndHexAvailable": true,
+          "actualShippedUnitDefaultIdentityVerified": false,
+          "hostSdkEmbeddedIapAppNotStandaloneEsp32BootImage": true,
+          "notExecutedOrFlashed": true
+        },
+        "coreArchitectureSource": {
+          "path": "code/app/Core/Startup/startup_stm32g031g8ux.s",
+          "gitBlobSha1": "473af2c47da029aa78de520034f5b8abe49f13ba",
+          "sha256": "19c2c7668ac7aa0bba11a7ec806b6ba493cd5343bdea56ea0cc011f842ca252e",
+          "bytes": 9361,
+          "acquiredAt": "2026-11-30T18:07:52.077387Z",
+          "archiveName": "15-startup_stm32g031g8ux.s",
+          "observedDirective": ".cpu cortex-m0plus"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "internal-fw-survey"
+      ],
+      "notes": "完整HEX64KiB2050条记录校验实过；只保摘要/哈希，不镜像源/HEX。未flash/运行，不证明已售样本固件。"
+    },
+    {
+      "id": "esd-not-ghosting",
+      "label": "矩阵保护二极管",
+      "value": {
+        "rowLines": 5,
+        "columnLines": 4,
+        "partFamily": "PESD",
+        "role": "ESDprotection",
+        "perKeyAntiGhostingDiodesProven": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "不可把9线ESD件当20个逐键防鬼键二极管。"
+    },
+    {
+      "id": "cad-search",
+      "label": "精确官方CAD调查",
+      "value": {
+        "sku": "A005-V3",
+        "source": {
+          "id": "m5-hardware-tree",
+          "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+          "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+          "status": "fetched",
+          "httpStatus": 200,
+          "fetchedAt": "2026-11-30T13:57:25.027982Z",
+          "mediaType": "application/json",
+          "bytes": 246017,
+          "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+          "archiveName": "m5-hardware-tree.json"
+        },
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "actualEntryCount": 1002,
+        "truncated": false,
+        "exactQueries": [
+          "A005-V3",
+          "Faces Calculator3"
+        ],
+        "exactMatchCount": 0,
+        "broaderA005RelatedPaths": [],
+        "exactNativeCadAccepted": false,
+        "scope": "Completeactual1002entrytree, originalUTC/hashreused; legacy/commonFacesCADnotexactV3proof. SameSKUdimensionsPDFisnotnativeCAD."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-hardware-tree",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "burner-search",
+      "label": "Burner类别调查",
+      "value": {
+        "categories": 55,
+        "exactQueries": [
+          "A005-V3",
+          "Faces Calculator3",
+          "Calculator3"
+        ],
+        "matches": 0,
+        "scope": "Categorylayeronlyactual55, originalUTC/hashreused; notallcommunityfirmwareabsence. Exactlinkedhostdemo separatelyactuallyfetched, internalofficialHEXavailable."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ]
+    },
+    {
+      "id": "multi-device-plan",
+      "label": "多设备/Hub/跨品牌连接与模拟方案",
+      "value": {
+        "host": "CoreS3+FacesBottom3officialroute; eachotherhost/base exactmapping/physicalpose/pin1mustverify",
+        "multiple": "Shared08addresscollision; isolateandpersistuniqueaddressesfirstorselectappropriateI2CMux",
+        "irq": "PPPA5cannotwiredOR; individualhostGPIO/isolationorverifiedpollingwithIRQunconnected",
+        "stack": "Noobservedthroughfemale/maleport, noautomaticphysicaldaisychain",
+        "hub": "PassiveHubonlyparallelrails/bus; noaddressspace/pullup/IRQisolation",
+        "crossBrand": "Faces22custom2x11 != HY2Grove != JSTSH1Qwiic; verifiedharness/pinorder/3V3rails/pullupcapacitance/currentbudgetrequired",
+        "simulation": "Futureaddressedreleasebyte/IRQ/clearonreadandSTOP/holdthresholdmodel; hostcalculatorarithmeticseparate",
+        "current": "visual-onlyallanchorsdisabled,noUIguestkeydispatch"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "i2c-protocol",
+        "internal-fw-survey",
+        "arduino-guide"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "真实隐藏板数/MCU/剩余18开关与走线/各层厚度",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-5",
+        "schematic"
+      ]
+    },
+    {
+      "id": "pin1-fit",
+      "label": "3D22P本地pin1/编号镜像/真实插合/其它主机底座",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "schematic"
+      ]
+    },
+    {
+      "id": "projection",
+      "label": "母座深度/脚/卡扣公差与真实螺纹",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-2",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "power-budget",
+      "label": "峰流/供电热/总线电容与并联pullup预算",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "factory-identity",
+      "label": "实际已售设备所刷固件版次/唯一ID",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "internal-fw-survey"
+      ]
+    },
+    {
+      "id": "runtime",
+      "label": "客体输入/运算/IAP/多设备电气/固件或GPU运行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-sdk-survey",
+        "internal-fw-survey"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-0",
+      "title": "OwnofficialA005-V3 photo-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_02.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_02.webp",
+      "fetchedAt": "2026-11-30T16:01:41Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:41.850582Z",
+      "archiveName": "reference-photo-0.webp",
+      "mediaType": "image/webp",
+      "bytes": 64702,
+      "sha256": "8fa487b018216e3e465e4865ee42c6dc434b0f5e3b4fbfc708cbb9888ec2c151",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-1\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_02.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_02.webp\", \"fetchedAt\": \"2026-11-30T16:01:41.850582Z\", \"httpStatus\": 200, \"bytes\": 71830, \"sha256\": \"c604980b68b7c6c9512505cd7702712d457b0001eb8601a1230ef27be97b28b3\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-1.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"RemoveonlyEXIF/XMP RIFFchunks/flags; preserveVP8/ICCpayload.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 2560000}, \"manualReview\": \"OwnA005-V3Calculator3view, nohost/packaging/legacyMEGA328. BackprivacyoverlayisNOTmanufacturerprinting. Oppositeopenedge actuallyshowstwoSMTswitches/blackplungers andposts; hiddenMCUpose/layout notinferred.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "OwnofficialA005-V3 photo-1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_06.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_06.webp",
+      "fetchedAt": "2026-11-30T16:01:47Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:47.764577Z",
+      "archiveName": "reference-photo-1.webp",
+      "mediaType": "image/webp",
+      "bytes": 39928,
+      "sha256": "9e1ab35fa78967d8ae0be9999cd771d1ac62bfc40cc81c2535e3b384f735ace4",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_06.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_06.webp\", \"fetchedAt\": \"2026-11-30T16:01:47.764577Z\", \"httpStatus\": 200, \"bytes\": 47056, \"sha256\": \"7f08e042518d83ba6da7962d33d097e168ae5734edd17c03eeecd3f5a1c35d26\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"RemoveonlyEXIF/XMP RIFFchunks/flags; preserveVP8/ICCpayload.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 2560000}, \"manualReview\": \"OwnA005-V3Calculator3view, nohost/packaging/legacyMEGA328. BackprivacyoverlayisNOTmanufacturerprinting. Oppositeopenedge actuallyshowstwoSMTswitches/blackplungers andposts; hiddenMCUpose/layout notinferred.\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "OwnofficialA005-V3 photo-2",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_07.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_07.webp",
+      "fetchedAt": "2026-11-30T16:01:54Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:54.935822Z",
+      "archiveName": "reference-photo-2.webp",
+      "mediaType": "image/webp",
+      "bytes": 206634,
+      "sha256": "423109c3c890d75c219a19b60a0c97e81881881d45b2923408a71ebc4de63409",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-6\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_07.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_07.webp\", \"fetchedAt\": \"2026-11-30T16:01:54.935822Z\", \"httpStatus\": 200, \"bytes\": 74350, \"sha256\": \"a87ac9b6fb818dfef0e1c4c99382c13873d6a971cc671aae9f77c726eb4b0090\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-6.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"RemoveEXIF/XMP andlosslessRGBAreencode; onlyinnerwhitepaperuniqueQR/shortserialrectangle replacedbyevidenceUI IDREDACTED. Actualpaperperimeter retained. Notfactorylabel/MCUUID/simulatoridentity.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"redactedRectangleXYXY\": [434, 563, 580, 699], \"uniqueIdentifierOmitted\": true, \"decodedRGBAEveryPixelIdentical\": false, \"decodedRGBAOutsideMaskEveryPixelIdentical\": true, \"outsideUnchangedPixels\": 2540144, \"changedRegion\": \"Onlysampleuniqueidentityprinting; nosourcepayload/hash/serialretainedpublicly.\"}, \"manualReview\": \"OwnA005-V3Calculator3view, nohost/packaging/legacyMEGA328. BackprivacyoverlayisNOTmanufacturerprinting. Oppositeopenedge actuallyshowstwoSMTswitches/blackplungers andposts; hiddenMCUpose/layout notinferred.\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "OwnofficialA005-V3 photo-3",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_08.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_08.webp",
+      "fetchedAt": "2026-11-30T16:01:54Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:54.940482Z",
+      "archiveName": "reference-photo-3.webp",
+      "mediaType": "image/webp",
+      "bytes": 13578,
+      "sha256": "e991c59ed8b6b6531a991cc6432881706ff2515d75ab00e6d3b803d93e425ba8",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-7\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_08.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_08.webp\", \"fetchedAt\": \"2026-11-30T16:01:54.940482Z\", \"httpStatus\": 200, \"bytes\": 20706, \"sha256\": \"33b100b810fe2d3e05d4bc92ed7d0da8921f4fd025f8969f84dbb5ce87792bb8\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-7.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"RemoveonlyEXIF/XMP RIFFchunks/flags; preserveVP8/ICCpayload.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 2560000}, \"manualReview\": \"OwnA005-V3Calculator3view, nohost/packaging/legacyMEGA328. BackprivacyoverlayisNOTmanufacturerprinting. Oppositeopenedge actuallyshowstwoSMTswitches/blackplungers andposts; hiddenMCUpose/layout notinferred.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "OwnofficialA005-V3 photo-4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_09.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_09.webp",
+      "fetchedAt": "2026-11-30T16:01:54Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:01:54.947719Z",
+      "archiveName": "reference-photo-4.webp",
+      "mediaType": "image/webp",
+      "bytes": 12858,
+      "sha256": "860d7f0d993f35445975368bc9c2b1fea8237b0d95fba67be944dabb5956e785",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-8\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_09.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_09.webp\", \"fetchedAt\": \"2026-11-30T16:01:54.947719Z\", \"httpStatus\": 200, \"bytes\": 19986, \"sha256\": \"3dbd1f94153e280f4766fa53d6e6a8b8fe86dcfae7d377f30ee46f6481ea03ad\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-8.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"RemoveonlyEXIF/XMP RIFFchunks/flags; preserveVP8/ICCpayload.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 2560000}, \"manualReview\": \"OwnA005-V3Calculator3view, nohost/packaging/legacyMEGA328. BackprivacyoverlayisNOTmanufacturerprinting. Oppositeopenedge actuallyshowstwoSMTswitches/blackplungers andposts; hiddenMCUpose/layout notinferred.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "OwnofficialA005-V3 photo-5",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_10.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_10.webp",
+      "fetchedAt": "2026-11-30T16:02:02Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:02.457426Z",
+      "archiveName": "reference-photo-5.webp",
+      "mediaType": "image/webp",
+      "bytes": 27398,
+      "sha256": "5fc25b2a1908c2aae52c9a45a0032188b029f149dda69357f1f216c375094723",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-9\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_10.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_10.webp\", \"fetchedAt\": \"2026-11-30T16:02:02.457426Z\", \"httpStatus\": 200, \"bytes\": 34526, \"sha256\": \"6d00e0f752dfe0fae6dbbd34dd7647ab89c58c35e90b86e065cc14f980f4e267\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-9.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"RemoveonlyEXIF/XMP RIFFchunks/flags; preserveVP8/ICCpayload.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 2560000}, \"manualReview\": \"OwnA005-V3Calculator3view, nohost/packaging/legacyMEGA328. BackprivacyoverlayisNOTmanufacturerprinting. Oppositeopenedge actuallyshowstwoSMTswitches/blackplungers andposts; hiddenMCUpose/layout notinferred.\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "OwnofficialA005-V3 photo-6",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_11.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_11.webp",
+      "fetchedAt": "2026-11-30T16:02:02Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:02.463566Z",
+      "archiveName": "reference-photo-6.webp",
+      "mediaType": "image/webp",
+      "bytes": 14270,
+      "sha256": "0648c6b60ed23218b3e64860b72d54c8b56874ee0785b251c1b5b86312bab456",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-10\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_11.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_11.webp\", \"fetchedAt\": \"2026-11-30T16:02:02.463566Z\", \"httpStatus\": 200, \"bytes\": 21398, \"sha256\": \"41e217a08ef17f39a48533c9ea4dde0c50657883e82e1f94ff698dc003befd29\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-10.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"RemoveonlyEXIF/XMP RIFFchunks/flags; preserveVP8/ICCpayload.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 2560000}, \"manualReview\": \"OwnA005-V3Calculator3view, nohost/packaging/legacyMEGA328. BackprivacyoverlayisNOTmanufacturerprinting. Oppositeopenedge actuallyshowstwoSMTswitches/blackplungers andposts; hiddenMCUpose/layout notinferred.\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "OwnofficialA005-V3 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_model_size.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_model_size.pdf",
+      "fetchedAt": "2026-11-30T16:02:43Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:43.391895Z",
+      "archiveName": "reference-dimensions.pdf",
+      "mediaType": "application/pdf",
+      "bytes": 68586,
+      "sha256": "0ad9bd620d30ee3463e3eb9f9c0e224a1ddc7d3a0d06afe95449bad028e84dcb",
+      "status": "fetched",
+      "kind": "dimension-drawing",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_model_size.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_model_size.pdf\", \"fetchedAt\": \"2026-11-30T16:02:43.391895Z\", \"httpStatus\": 200, \"bytes\": 75972, \"sha256\": \"8baaba454f21c5f56a117f0a391208df22e1362df5acea2295c2d929e66c9bb3\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"dimensions.pdf\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"StripPDFmetadata/XMP, saveclean/deflate withoutpagecontentedits; compareEVERYrenderedRGBAbyte ofentirepage at144DPI.\", \"removedMetadataKeys\": [\"format\", \"producer\", \"creationDate\", \"modDate\"], \"allPageDecodedRGBAAt144DPIIdentical\": true, \"embeddedFiles\": 0}, \"manualReview\": \"OwnexactSKUone-page technicaldrawing, notnativeCAD. Preserve9.1/10/10.6differentendpoints and54.1×56.96; diagramsignalpinframe differsproducttablebyrowparity.\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "OwnofficialA005-V3 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3-Faces_Calculator3_Sche.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3-Faces_Calculator3_Sche.pdf",
+      "fetchedAt": "2026-11-30T16:02:42Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:42.853298Z",
+      "archiveName": "reference-schematic.pdf",
+      "mediaType": "application/pdf",
+      "bytes": 116817,
+      "sha256": "679da073bbc7b94a8e5ee0900349913fdd0d0dd504d8f67448c62e17314433eb",
+      "status": "fetched",
+      "kind": "schematic",
+      "notes": "{\"originalAcquisition\": {\"id\": \"schematic\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3-Faces_Calculator3_Sche.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3-Faces_Calculator3_Sche.pdf\", \"fetchedAt\": \"2026-11-30T16:02:42.853298Z\", \"httpStatus\": 200, \"bytes\": 227469, \"sha256\": \"e8d3772d60b7debaa1df40a5fe33fcab6665db3f9ee3933d93e1209d98ee9d0b\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"schematic.pdf\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"StripPDFmetadata/XMP, saveclean/deflate withoutpagecontentedits; compareEVERYrenderedRGBAbyte ofentirepage at144DPI.\", \"removedMetadataKeys\": [\"format\", \"title\", \"keywords\", \"creator\", \"producer\", \"creationDate\"], \"allPageDecodedRGBAAt144DPIIdentical\": true, \"embeddedFiles\": 0}, \"manualReview\": \"OwnexactSKUone-page technicaldrawing, notnativeCAD. Preserve9.1/10/10.6differentendpoints and54.1×56.96; diagramsignalpinframe differsproducttablebyrowparity.\"}"
+    },
+    {
+      "id": "official-docs",
+      "title": "ExactofficialA005-V3 official-docs",
+      "url": "https://docs.m5stack.com/en/faces/Faces_Calculator3",
+      "resolvedUrl": "https://docs.m5stack.com/en/faces/Faces_Calculator3",
+      "fetchedAt": "2026-11-30T15:54:26Z",
+      "acquisitionTimestampOriginal": "2026-11-30T15:54:26.575904Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 4688,
+      "sha256": "cb39a0373ef68964c26a4e113d23bd2c7d16577b82c59928838a62f2cc766081",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/faces/Faces_Calculator3\", \"resolvedUrl\": \"https://docs.m5stack.com/en/faces/Faces_Calculator3\", \"fetchedAt\": \"2026-11-30T15:54:26.575904Z\", \"httpStatus\": 200, \"bytes\": 137753, \"sha256\": \"27c4dcaeb75d4b201c1212243978040c1215ae034cf5132b51e79fd973be4357\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimaltechnicaltables/identity/includes only, nofullpage/price/footer/hostdemoimage/uniqueunitidentifier.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "ExactofficialA005-V3 official-shop",
+      "url": "https://shop.m5stack.com/products/m5stack-faces-calculator-panel-v3-0.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/m5stack-faces-calculator-panel-v3-0.json",
+      "fetchedAt": "2026-11-30T16:00:31Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:31.982375Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 4688,
+      "sha256": "cb39a0373ef68964c26a4e113d23bd2c7d16577b82c59928838a62f2cc766081",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/m5stack-faces-calculator-panel-v3-0.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/m5stack-faces-calculator-panel-v3-0.json\", \"fetchedAt\": \"2026-11-30T16:00:31.982375Z\", \"httpStatus\": 200, \"bytes\": 13701, \"sha256\": \"0dc60a432a3c86aec9db8b1f36d3ee918fb7dba7023679d4cd254f39f9941d0c\", \"mediaType\": \"application/json\", \"status\": \"fetched\", \"archiveName\": \"shop-product.json\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimaltechnicaltables/identity/includes only, nofullpage/price/footer/hostdemoimage/uniqueunitidentifier.\"}"
+    },
+    {
+      "id": "arduino-guide",
+      "url": "https://docs.m5stack.com/en/arduino/projects/faces/faces_calculator3",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/faces/faces_calculator3",
+      "fetchedAt": "2026-11-30T16:02:35Z",
+      "bytes": 431755,
+      "sha256": "4d628792fba6b62762bba9944eb66bd9e196313297a1043bc7f6520f363b7627",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "arduino-guide.html",
+      "title": "Exact official A005-V3 arduino-guide",
+      "kind": "host-software-docs",
+      "notes": "Actualbody acquiredprivately; minimalfacts/hashonly retained. Originalreceipt: {\"id\": \"arduino-guide\", \"url\": \"https://docs.m5stack.com/en/arduino/projects/faces/faces_calculator3\", \"resolvedUrl\": \"https://docs.m5stack.com/en/arduino/projects/faces/faces_calculator3\", \"fetchedAt\": \"2026-11-30T16:02:35.894574Z\", \"httpStatus\": 200, \"bytes\": 431755, \"sha256\": \"4d628792fba6b62762bba9944eb66bd9e196313297a1043bc7f6520f363b7627\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"arduino-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:35.894574Z"
+    },
+    {
+      "id": "uiflow2-guide",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/faces_calculator3.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/faces_calculator3.html",
+      "fetchedAt": "2026-11-30T16:02:43Z",
+      "bytes": 37638,
+      "sha256": "8ab77de456375d96ed08996ddffde54be0e6fb91426e0d4c9a991bb2760bf9d2",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "uiflow2-guide.html",
+      "title": "Exact official A005-V3 uiflow2-guide",
+      "kind": "host-software-docs",
+      "notes": "Actualbody acquiredprivately; minimalfacts/hashonly retained. Originalreceipt: {\"id\": \"uiflow2-guide\", \"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/faces_calculator3.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/faces_calculator3.html\", \"fetchedAt\": \"2026-11-30T16:02:43.435579Z\", \"httpStatus\": 200, \"bytes\": 37638, \"sha256\": \"8ab77de456375d96ed08996ddffde54be0e6fb91426e0d4c9a991bb2760bf9d2\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"uiflow2-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:43.435579Z"
+    },
+    {
+      "id": "i2c-protocol",
+      "url": "https://docs.m5stack.com/en/protocol/A005-V3/I2C",
+      "resolvedUrl": "https://docs.m5stack.com/en/protocol/A005-V3/I2C",
+      "fetchedAt": "2026-11-30T16:02:48Z",
+      "bytes": 130411,
+      "sha256": "45e87ca1cb238027f70486d84bb5242d325170db0df146a4ee95b12d12da51b0",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "i2c-protocol.html",
+      "title": "Exact official A005-V3 i2c-protocol",
+      "kind": "host-software-docs",
+      "notes": "Actualbody acquiredprivately; minimalfacts/hashonly retained. Originalreceipt: {\"id\": \"i2c-protocol\", \"url\": \"https://docs.m5stack.com/en/protocol/A005-V3/I2C\", \"resolvedUrl\": \"https://docs.m5stack.com/en/protocol/A005-V3/I2C\", \"fetchedAt\": \"2026-11-30T16:02:48.580594Z\", \"httpStatus\": 200, \"bytes\": 130411, \"sha256\": \"45e87ca1cb238027f70486d84bb5242d325170db0df146a4ee95b12d12da51b0\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"i2c-protocol.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:48.580594Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "Exact official A005-V3 manufacturer-burner-device-metadata",
+      "kind": "firmware-metadata",
+      "notes": "Actualbody acquiredprivately; minimalfacts/hashonly retained. Originalreceipt: {\"id\": \"manufacturer-burner-device-metadata\", \"url\": \"https://burner.m5stack.com/api/v1/devices\", \"resolvedUrl\": \"https://burner.m5stack.com/api/v1/devices\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:00:14Z\", \"mediaType\": \"application/json\", \"bytes\": 13272, \"sha256\": \"9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee\", \"archiveName\": \"burner-devices.json\", \"retention\": \"private-acquisition-cache-only\"}"
+    },
+    {
+      "id": "manufacturer-host-demo-share",
+      "url": "https://burner.m5stack.com/share/firmware/TNP2U4",
+      "attemptedAt": "2026-11-30T17:41:47Z",
+      "status": "fetched",
+      "resolvedUrl": "https://burner.m5stack.com/share/firmware/TNP2U4",
+      "fetchedAt": "2026-11-30T17:41:55Z",
+      "bytes": 4011,
+      "sha256": "00c66ec132007bd1356e250bbc92ffdb9093e57f0b9fdc37a98c3095c554b563",
+      "mediaType": "text/html",
+      "archiveName": "host-demo-share.html",
+      "title": "Exact official A005-V3 manufacturer-host-demo-share",
+      "kind": "firmware-metadata",
+      "notes": "Actualbody acquiredprivately; minimalfacts/hashonly retained. Originalreceipt: {\"id\": \"manufacturer-host-demo-share\", \"url\": \"https://burner.m5stack.com/share/firmware/TNP2U4\", \"attemptedAt\": \"2026-11-30T17:41:47.748678Z\", \"status\": \"fetched\", \"resolvedUrl\": \"https://burner.m5stack.com/share/firmware/TNP2U4\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T17:41:55.271927Z\", \"bytes\": 4011, \"sha256\": \"00c66ec132007bd1356e250bbc92ffdb9093e57f0b9fdc37a98c3095c554b563\", \"mediaType\": \"text/html\", \"archiveName\": \"host-demo-share.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T17:41:47.748678Z"
+    },
+    {
+      "id": "host-sdk-survey",
+      "title": "PinnedM5FaceshostSDK",
+      "url": "https://github.com/m5stack/M5Faces/tree/639e63e559ee251005241a6dcfadba8110c97e93",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:03:43Z",
+      "archiveName": "host-sdk-git-survey.json",
+      "bytes": 3563,
+      "sha256": "1f15d9864c514918066d9743d77015ce12c5cc87d2549c6f1de70cca51908668",
+      "mediaType": "application/json",
+      "notes": "Minimalderivedsurvey, notrawGit/APIbody. ReuseoriginalacquisitionUTC; actualselectedblobreadsrecordedindividually. {\"id\": \"host-sdk\", \"repository\": \"https://github.com/m5stack/M5Faces\", \"lookupStartedAt\": \"2026-11-30T16:03:37.785524Z\", \"observedAt\": \"2026-11-30T16:03:43.740628Z\", \"acquiredAt\": \"2026-11-30T16:03:58.621574Z\", \"commit\": \"639e63e559ee251005241a6dcfadba8110c97e93\", \"entryCount\": 54, \"completeTree\": true, \"manifestSha256\": \"043cbe58e7be37637ca994ea2bd2d657a7f4bf4fe2cd484c83dc694a3ae763fe\", \"manifestBytes\": 8877, \"method\": \"ActualpublicGittransport, ls-remotematchedclonedHEAD, gitls-tree-rwithout--long; noGitHubHTTPAPIornewAPIreceiptclaimed\", \"status\": \"fetched\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:43.740628Z"
+    },
+    {
+      "id": "internal-fw-survey",
+      "title": "PinnedCalculator3internalSTM32sourceandHEX",
+      "url": "https://github.com/m5stack/M5Faces-Calculator3-Internal-FW/tree/2f80236c37dbdcf95d8525914490815ccc1569e3",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:03:43Z",
+      "archiveName": "internal-fw-git-survey.json",
+      "bytes": 6240,
+      "sha256": "9974f01b2ba9dd786bdb10ca8a0a2d0c17fb6c15cd4d72056f522a7fe40b2c25",
+      "mediaType": "application/json",
+      "notes": "Minimalderivedsurvey, notrawGit/APIbody. ReuseoriginalacquisitionUTC; actualselectedblobreadsrecordedindividually. {\"id\": \"internal-fw\", \"repository\": \"https://github.com/m5stack/M5Faces-Calculator3-Internal-FW\", \"lookupStartedAt\": \"2026-11-30T16:03:37.785609Z\", \"observedAt\": \"2026-11-30T16:03:43.749402Z\", \"acquiredAt\": \"2026-11-30T16:03:58.612600Z\", \"commit\": \"2f80236c37dbdcf95d8525914490815ccc1569e3\", \"entryCount\": 245, \"completeTree\": true, \"manifestSha256\": \"e0158ab07f367cc5fc9f62f7d6c43940e1d6b7e1e4c7cd31db935643802847d3\", \"manifestBytes\": 44132, \"method\": \"ActualpublicGittransport, ls-remotematchedclonedHEAD, gitls-tree-rwithout--long; noGitHubHTTPAPIornewAPIreceiptclaimed\", \"status\": \"fetched\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:43.749402Z"
+    },
+    {
+      "id": "official-hardware-tree",
+      "title": "ActualcompleteofficialCADtree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "archiveName": "cad-investigation.json",
+      "bytes": 946,
+      "sha256": "d71bd0fad4ab18d263be0ff046f6b892a73dc61762a9e7e112b9bd696fd0306b",
+      "mediaType": "application/json",
+      "notes": "Minimalderivedsurvey, notrawGit/APIbody. ReuseoriginalacquisitionUTC; actualselectedblobreadsrecordedindividually. {\"id\": \"m5-hardware-tree\", \"url\": \"https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1\", \"resolvedUrl\": \"https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:57:25.027982Z\", \"mediaType\": \"application/json\", \"bytes\": 246017, \"sha256\": \"4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107\", \"archiveName\": \"m5-hardware-tree.json\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_02.webp",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_06.webp",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_07.webp",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-photo-2.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_08.webp",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_09.webp",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_10.webp",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_main_pictures_11.webp",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-photo-6.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3_Faces_Calculator3_model_size.pdf",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-dimensions.pdf"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1272/A005-V3-Faces_Calculator3_Sche.pdf",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/reference-schematic.pdf"
+    },
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/faces/Faces_Calculator3",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/official-product-technical.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/m5stack-faces-calculator-panel-v3-0.json",
+      "localUrl": "./assets/m5stack-calculator3-a005-v3/official-product-technical.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：A005-V3 Faces Calculator3，不套旧MEGA328/legacy封面。20自身源按键/已见黑背板/22P母口/5SWD孔/脚和螺钉/2可见轻触开关与按杆有界重建；隐藏MCU位置/剩余布局/总板层未知，NONPHYSICAL内部UNKNOWN仅展示占位。",
+    "图纸54.1×56.96mm；9.1壳相对PCB平面、10壳顶到脚底、10.6按键顶到脚底为不同端点。22P母座还向背面伸出，其未标深度按自身侧图估计，不强缩到10.6；真实完整Box3另报，无制造CAD/校准1:1/插合认证。",
+    "源背面唯一QR/短序号已仅在白纸内部隐私遮盖；纸边和外部像素逐byte/像素保持。ID REDACTED是明确证据UI，不是原厂印字/MCUUID或模拟设备身份。包装/秤/主机/legacy MEGA328图排除。",
+    "面板只有输入，没有LCD/独立运算引擎。官方主机示例是CoreS3+FacesBottom3，I2CSDA12/SCL11、INT10；主机和Bottom3不随本SKU附送，其他M5主机需逐adapter/引脚核验。",
+    "FacesPanelBus22为自定义2×11母口，不是Grove/Qwiic。产品表1GND/3INT/4 3V3/16SDA/18SCL与schematic2/4/3/15/17按行左右约定镜像，不作3D本地pin1证明；空项不当NC。全部连接禁用。",
+    "供电3V3、SDA/SCL各4.7k拉3V3；1.79mA仅panelstandby，不是峰值预算。固定V03IRQ为MCUPA5推挽输出，软件宏G32_INT/原理图G35_INT不是主机GPIO32证明，多面板IRQ不能默认开漏并线；被动Hub不隔离地址/驱动。",
+    "默认I2C08，推荐可设08–77；固定固件写FF允许01–7F、Flash持久化但不推荐保留地址。单次release一字节、无FIFO，A/=长按>400ms才返BS/CR，其余仍普通ASCII；任一read清IRQ，固定源码NACK清首字节且STOP读/写也抬IRQ。",
+    "官方内部V03完整64KiB HEX已实际解析2050条记录校验均过，仍不证明已售样本所刷版次。CoreS3主机demo/共享SDK的Keyboard3十字节Direct/F0/CRLF注释不升级本面板公开协议；无客体键盘/内部MCU/运算执行或GPU/物理fit验收。"
+  ]
+}

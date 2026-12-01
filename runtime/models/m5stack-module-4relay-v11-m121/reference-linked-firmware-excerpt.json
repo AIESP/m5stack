@@ -1,0 +1,92 @@
+{
+  "exactSKU": "M121-V11",
+  "hostLibrary": {
+    "treeSha": "02f9b3adbc8f4f47a48ec0f4440529846695ebc7",
+    "sourceMacros": {
+      "MODULE_4RELAY_ADDR": "0x26",
+      "MODULE_4RELAY_CTL_REG": "0x10",
+      "MODULE_4RELAY_8BIT_ADC_REG": "0x20",
+      "MODULE_4RELAY_12BIT_ADC_REG": "0x30",
+      "MODULE_4RELAY_FW_VERSION_REG": "0xFE",
+      "MODULE_4RELAY_I2C_ADDR_REG": "0xFF"
+    },
+    "begin": {
+      "Wire": "TwoWire",
+      "defaultSDA": 21,
+      "defaultSCL": 22,
+      "defaultHz": 200000
+    },
+    "exampleM5Core": {
+      "Wire": "Wire",
+      "SDA": 21,
+      "SCL": 22,
+      "Hz": 200000
+    },
+    "exampleM5Core2": {
+      "Wire": "Wire1",
+      "SDA": 21,
+      "SCL": 22,
+      "Hz": 200000
+    },
+    "ADCVoltageFormula": "rawADC/4095.0*3.3*8.0",
+    "formulaParameters": {
+      "denominator": 4095,
+      "referenceV": 3.3,
+      "dividerGain": 8
+    },
+    "sourceFunctions": [
+      "setRelay",
+      "setAllRelay",
+      "getRelayState",
+      "getAllRelayState",
+      "getRawADC",
+      "getVoltage",
+      "setDeviceAddr"
+    ]
+  },
+  "internalFirmware": {
+    "treeSha": "8bdad17b02ae3867f614ad85015f11007059c488",
+    "treeEntries": 106,
+    "treeTruncated": false,
+    "targetDevice": "STM32F030F4Px",
+    "projectCPU": "IRAM(0x20000000-0x20000FFF) IROM(0x8000000-0x8003FFF)  CLOCK(8000000) CPUTYPE(\"Cortex-M0\")",
+    "sourceRegisteredSymbols": [
+      "RELAY_Ctrl_Reg",
+      "RELAY_Version_Reg"
+    ],
+    "sourceRegisterValuesHex": {
+      "relayControl": "0x10",
+      "version": "0xfe"
+    },
+    "sourceDeviceVersionHex": "0x01",
+    "sourceRelayGPIO": [
+      "PA1",
+      "PA2",
+      "PA3",
+      "PA4"
+    ],
+    "mainLoopDelayMs": 5,
+    "sourceADCOrMutableAddressRegistersRegistered": false,
+    "sourceMainCallsADCInit": false,
+    "exactVersionForV11Verified": false,
+    "registerLookupStaticInference": "I2CRead/Write stripslow4bits beforelookup butversionwasregistered0xFE; correspondence toprotocolnotestablished, not runtimeproof.",
+    "noBINHEXInFetchedTree": true,
+    "releaseQueryReturnedCount": 0,
+    "scope": "Productlinked Internal-FW repo main snapshot, not proven exactv1.1factoryimage. No downloadedbootabletargetimage found within this scopedtree/releasesquery; not globalabsence."
+  },
+  "sourceConflicts": [
+    "ArticleFeatureG030 vs spec/schematic/MDKF030",
+    "Protocol20/30ADC andFFmutableaddress notregistered bylinkedcurrentmain",
+    "VersionFE registration vs helperhigh-nibblelookup staticcorrespondenceunresolved"
+  ],
+  "firmwareSurvey": {
+    "factory": "Productlinkedinternalprojectfound; exactv1.1factoryversion/completeimageunknown",
+    "UIFlow": "Productclaimsplatformsupport; exactv1.1UIFlowhostimage notestablished",
+    "xiaozhi": "NoexactM121-V11imageestablished in checkedproductlinks/categorylayer",
+    "compiled": false,
+    "flashed": false,
+    "executed": false,
+    "guestExecuted": false
+  },
+  "sourcePrivacy": "Only minimumtechnicalnumeric/API/configuration facts; exampleaddresses/logs/workspace andsourceauthors omitted. JLinkLog/debuginventory notdownloaded."
+}

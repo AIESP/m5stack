@@ -1,0 +1,677 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-lan-module132-m136",
+  "kind": "accessory",
+  "catalogId": "m5stack-lan-module132-m136",
+  "title": "M5Stack LAN Module13.2 · M136",
+  "summary": "M136自有开背框与W5500模块有限重建，保留30男/30女M-Bus、RJ45/DC开口、三组跳线和全部四个HT3.96功能散件。9P图面与两组4P未接线资料分别保留；无新增客体网络行为。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-7",
+    "photo-8",
+    "dimensions"
+  ],
+  "updatedAt": "2026-11-30T16:05:48Z",
+  "hardwareRevision": "unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M136",
+    "productFamily": "Module13.2",
+    "hostCompatibility": "Core/Core2/CoreS3 host-specific MBus allocations; realrevision/fit unverified"
+  },
+  "facts": [
+    {
+      "id": "envelope",
+      "label": "本体与排针总高",
+      "value": {
+        "width": 54,
+        "length": 54,
+        "frameHeight": 13.2,
+        "wholeHeight": 19.7,
+        "radius": 5,
+        "throughDiameter": 3,
+        "holeGrid": [
+          44,
+          44
+        ],
+        "innerHeadPitch": 36,
+        "unit": "mm"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "notes": "Text54x54x13.2 is body, exactown drawing19.7 includes frontmale pins; generatedPCB top14.0/other unannotatedheights are estimates."
+    },
+    {
+      "id": "functional-includes",
+      "label": "全部四个功能散件",
+      "value": {
+        "primary": "LAN Module13.2",
+        "includedFunctional": [
+          "2 HT3.96-4P removable terminals",
+          "2 HT3.96-4P solder-in sockets"
+        ],
+        "excludedConsumables": []
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "storefront",
+        "photo-0"
+      ],
+      "notes": "Allfour modeled separately in detached layout, no soldered/energized/prewired assumption."
+    },
+    {
+      "id": "network",
+      "label": "网络与控制芯片",
+      "value": {
+        "controller": "W5500",
+        "hostBus": "SPI",
+        "physical": "RJ45",
+        "ethernetMbps": [
+          10,
+          100
+        ],
+        "sourceSchematics": {
+          "transformer": "11FB-05NL",
+          "rj45": "HC-RJ45-053-5",
+          "buck": "MP1584EN",
+          "ldo": "BL8075CB5TR33"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "pdf-0"
+      ],
+      "notes": "Schematic J5total12terminals includes LEDs/etc; physicalmouth8conductors, not12plugcontacts. No SPI/Ethernet guesttransport implemented."
+    },
+    {
+      "id": "power",
+      "label": "独立直流电源",
+      "value": {
+        "inputConnector": "DC5521",
+        "polarity": "center-positive",
+        "rangeV": [
+          9,
+          24
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "storefront",
+        "photo-4"
+      ],
+      "notes": "Currentdocs/inputpaper9-24V; schematicPWR3.5label not certifiedmechanicalfootprint. Currentbudget/backpower/hostrevision/fit unknown; no powerpropagation."
+    },
+    {
+      "id": "bus-functions",
+      "label": "厂家当前MBus功能表",
+      "value": {
+        "GND": [
+          1,
+          3,
+          5
+        ],
+        "MOSI": 7,
+        "MISO": 9,
+        "SCLK": 11,
+        "SDA": 17,
+        "SCL": 18,
+        "CSN_choices": [
+          20,
+          23
+        ],
+        "RSTN_choices": [
+          22,
+          24
+        ],
+        "INTN_choices": [
+          2,
+          26
+        ],
+        "HPWR": [
+          25,
+          27,
+          29
+        ],
+        "V5": 28
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "pdf-0"
+      ],
+      "notes": "Numbers logicalsourceMBus positions only, not local3Dpin1. Schematic J3/J4 carry fullhostbusnets while docs highlights usedfunctions; unuseddoccells not inferredNC. Core/Core2/CoreS3 allocations vary."
+    },
+    {
+      "id": "jumpers",
+      "label": "CS/RST/INT选择与多模块",
+      "value": {
+        "sourceSchematicSelections": {
+          "CS": [
+            "GPIO5",
+            "GPIO15"
+          ],
+          "RST": [
+            "GPIO0",
+            "GPIO13"
+          ],
+          "INT": [
+            "GPIO35",
+            "GPIO34"
+          ]
+        },
+        "stacking": "Each W5500 needs uniqueCS and compatible nonconflicting reset/interrupt/host allocation"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-20",
+        "pdf-0",
+        "official-docs"
+      ],
+      "notes": "Actualobserved threecaps preserved visually; jumpersettings are not liveelectricalrouting, and sameprinted IOs do not transfer blindly between hostrevisions."
+    },
+    {
+      "id": "pad-source-conflict",
+      "label": "9P图面与两组4P来源差异",
+      "value": {
+        "ownArtwork": "USER-DEFINED VH3.96x9P; nine visible padpositions",
+        "currentDocs": "two HT3.96-4P footprints",
+        "schematic": "P1/P2 each Header4; no signal/supply nets connected"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-7",
+        "photo-8",
+        "dimensions",
+        "pdf-0",
+        "official-docs"
+      ],
+      "notes": "Both source scopes retained; no erasure/ninthport/extra continuity. Whitepads are not inferred throughholes. Local pinmapping and revision reason unknown."
+    },
+    {
+      "id": "software-scope",
+      "label": "出厂/UIFlow软件调查",
+      "value": {
+        "officialHostSources": [
+          {
+            "sku": "M136",
+            "id": "uiflow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/lan.html",
+            "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/lan.html",
+            "fetchedAt": "2026-11-30T14:50:43Z",
+            "status": "fetched",
+            "mediaType": "text/html",
+            "archiveName": "uiflow2.html",
+            "bytes": 49298,
+            "sha256": "2cfcbfd15e56f5178e231a983beac1f12d34c6294d7ba3fca7386c12a3fa1c63",
+            "retainedPublic": false,
+            "notes": "Actual HTTP body retained in private acquisition cache; public minimal facts separately derived. No firmware binary fetched, guest run or default/factory role invented."
+          },
+          {
+            "sku": "M136",
+            "id": "library-head",
+            "url": "https://api.github.com/repos/m5stack/M5Module-LAN-13.2/commits?per_page=1",
+            "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-LAN-13.2/commits?per_page=1",
+            "status": "fetched",
+            "fetchedAt": "2026-11-30T14:51:40.588Z",
+            "mediaType": "application/json",
+            "archiveName": "library-head.json",
+            "acquisitionMethod": "GitHub connector returned JSON text; original wire formatting/HTTP response bytes not exposed",
+            "retainedPublic": false,
+            "notes": "Source byte count/SHA identifies exact connector-returned UTF8 JSON text, not firmware binary.",
+            "bytes": 3421,
+            "sha256": "7f84127bf9b6e9fd8f10514b9c37eefa57e245f37ab69777bfc7f501fee0c4e4"
+          }
+        ],
+        "factoryRole": "No exact standalone ESPfactory/defaultimage established by examinedsources",
+        "burnerScope": {
+          "source": {
+            "id": "manufacturer-burner-device-metadata",
+            "url": "https://burner.m5stack.com/api/v1/devices",
+            "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+            "status": "fetched",
+            "httpStatus": 200,
+            "fetchedAt": "2026-11-30T14:00:14Z",
+            "mediaType": "application/json",
+            "bytes": 13272,
+            "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+            "archiveName": "burner-devices.json",
+            "retention": "private-acquisition-cache-only"
+          },
+          "categories": 55,
+          "exactSku": "M136",
+          "matchedCategories": [],
+          "scope": "Device categories only; no global firmware/factory absence claim."
+        },
+        "uiFlowRole": "Official host-side LANmodule API example",
+        "xiaozhi": "No exactM136 standalone mapping established in examined product/software references",
+        "newGuestExecution": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "PrivateactualHTML/connectorJSON identities retained by minimal sourcejournal/findings. Burner55devicecategories scope only, notglobalfirmwareabsence; sourceArduinohostlibrary is not internalfactorybinary."
+    },
+    {
+      "id": "visual-scope",
+      "label": "有限自有外观范围",
+      "value": {
+        "nativeManufacturerFacets": 0,
+        "frontMaleContacts": 30,
+        "reverseFemaleWells": 30,
+        "rj45MouthContacts": 8,
+        "includedFunctionalLoosePieces": 4,
+        "allAnchorsDisabled": true,
+        "hiddenPCB": "UNKNOWN"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7",
+        "photo-8",
+        "dimensions"
+      ],
+      "method": "Independent exactown openframe with8vents, ownfrontgrayhex-likeheads/rearblackheads, finite registered PCB/paper/package faces; all estimates explicit. Generatedonly crease normals avoid fakeflatwall bends, not nativeCAD changes.",
+      "uncertainty": "At least±.6mm centers/±.5mm heights and ±1mm paper registration; hiddenmechanics/boardstackup/springcontact/localpin1/fit unverified."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M136",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_LAN",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:46Z",
+      "mediaType": "application/json",
+      "bytes": 7807,
+      "sha256": "344beb23c5282d2eaae6fb8880e786cf90ede6a216e90cb3a738ef1cb0c1a9d6",
+      "archiveName": "docs-technical-excerpt.json",
+      "title": "Exact M136 manufacturer technical excerpt",
+      "kind": "product-documentation-extract",
+      "notes": "{\"originalHttpAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M136\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_LAN\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:00:46Z\", \"mediaType\": \"text/html\", \"bytes\": 138582, \"sha256\": \"8e670d24c8867eeeb48922b598258336cd23f714134b0b5f8e61052cf4b8f050\", \"archiveName\": \"product.html\"}, \"retainedArtifactIsDerived\": true, \"fullBodyPrivate\": true}"
+    },
+    {
+      "id": "storefront",
+      "url": "https://shop.m5stack.com/products/lan-module-13-2-w5500.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/lan-module-13-2-w5500.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:45Z",
+      "mediaType": "application/json",
+      "bytes": 3696,
+      "sha256": "9c9f8245f01d567d3b273ed941bb77ce9d49f67fe68133dcb10585a5d33da841",
+      "archiveName": "shop-technical-excerpt.json",
+      "title": "Exact M136 manufacturer technical excerpt",
+      "kind": "product-documentation-extract",
+      "notes": "{\"originalHttpAcquisition\": {\"id\": \"shop\", \"sku\": \"M136\", \"url\": \"https://shop.m5stack.com/products/lan-module-13-2-w5500.json\", \"discoveredUrl\": \"https://shop.m5stack.com/products/lan-module-13-2-w5500.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/lan-module-13-2-w5500.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:47:45Z\", \"mediaType\": \"application/json\", \"bytes\": 14993, \"sha256\": \"24b5632553a5b545de0c434299e5ae0d27b1e2d355cd125cb3b1b26a309448f6\", \"archiveName\": \"shop.json\"}, \"retainedArtifactIsDerived\": true, \"fullBodyPrivate\": true}"
+    },
+    {
+      "id": "photo-0",
+      "title": "M136 own photo-0",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-bb8b9bf1-a7ca-46ae-8e5c-bcc4ae7a6184.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-bb8b9bf1-a7ca-46ae-8e5c-bcc4ae7a6184.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:23Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-0.webp",
+      "bytes": 107902,
+      "sha256": "aa85b0446ace4135a8473c240242e3dd24ceafff766f899c9057e20d3cc6af01",
+      "notes": "{\"originalHTTP\": {\"bytes\": 115042, \"sha256\": \"2551c071bcc872f777c1b34d4d8d75d4868a4b541990678516963f383d4bc233\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-bb8b9bf1-a7ca-46ae-8e5c-bcc4ae7a6184.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-bb8b9bf1-a7ca-46ae-8e5c-bcc4ae7a6184.webp\", \"fetchedAt\": \"2026-11-30T14:47:23Z\"}, \"publicDerivative\": {\"file\": \"image-0.webp\", \"bytes\": 107902, \"sha256\": \"aa85b0446ace4135a8473c240242e3dd24ceafff766f899c9057e20d3cc6af01\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"4138577124f102f592fcd86c7db5101bb040168c6152750e33061c4f23ee8a0e\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-1",
+      "title": "M136 own photo-1",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-d6bb4ea2-2786-42ff-882c-62c72738a864.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-d6bb4ea2-2786-42ff-882c-62c72738a864.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:25Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-1.webp",
+      "bytes": 59014,
+      "sha256": "ae2101d95626f40368e99fcea0fde14c8cc2681ab1b7ad54bff7dbcc7306d0f7",
+      "notes": "{\"originalHTTP\": {\"bytes\": 66154, \"sha256\": \"1f8bb0e0e7933d0e8e41b7692ffd4ea359423c4162a3fd824aafc459f0722e2a\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-d6bb4ea2-2786-42ff-882c-62c72738a864.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-d6bb4ea2-2786-42ff-882c-62c72738a864.webp\", \"fetchedAt\": \"2026-11-30T14:47:25Z\"}, \"publicDerivative\": {\"file\": \"image-1.webp\", \"bytes\": 59014, \"sha256\": \"ae2101d95626f40368e99fcea0fde14c8cc2681ab1b7ad54bff7dbcc7306d0f7\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"a63d09a929a2ba5f9d0c853cdf3f708b71272ad763145c8eb9cbda2dbeda4d28\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-3",
+      "title": "M136 own photo-3",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-b384fc76-b8f4-413f-b12e-5ddb69182a16.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-b384fc76-b8f4-413f-b12e-5ddb69182a16.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:26Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-3.webp",
+      "bytes": 22616,
+      "sha256": "5a8a043f9056338d4f4f1e0b16975f413292f451c3630ded14d216dc35176ca0",
+      "notes": "{\"originalHTTP\": {\"bytes\": 29756, \"sha256\": \"370ce18562edb465c20d86d703dc2d50c6cdb49cd543b68b007f6dbf979c2d09\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-b384fc76-b8f4-413f-b12e-5ddb69182a16.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-b384fc76-b8f4-413f-b12e-5ddb69182a16.webp\", \"fetchedAt\": \"2026-11-30T14:47:26Z\"}, \"publicDerivative\": {\"file\": \"image-3.webp\", \"bytes\": 22616, \"sha256\": \"5a8a043f9056338d4f4f1e0b16975f413292f451c3630ded14d216dc35176ca0\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"e134030f347b47754f7581fb8ba7ece0959cd217075c323e78ca2df6af4ecca6\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-4",
+      "title": "M136 own photo-4",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-30d7882f-d8ec-4bfd-a3ce-5840d24d65d6.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-30d7882f-d8ec-4bfd-a3ce-5840d24d65d6.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:31Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-4.webp",
+      "bytes": 24980,
+      "sha256": "097201deac3ad15eda35f9d1b9b65b5bf4d3651a7fe15f0058dd8cf5df13f68a",
+      "notes": "{\"originalHTTP\": {\"bytes\": 32120, \"sha256\": \"bc1c1a03955d94f2a18862cc88f519f8146eb2b3990618db0bc07759f885d9af\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-30d7882f-d8ec-4bfd-a3ce-5840d24d65d6.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-30d7882f-d8ec-4bfd-a3ce-5840d24d65d6.webp\", \"fetchedAt\": \"2026-11-30T14:47:31Z\"}, \"publicDerivative\": {\"file\": \"image-4.webp\", \"bytes\": 24980, \"sha256\": \"097201deac3ad15eda35f9d1b9b65b5bf4d3651a7fe15f0058dd8cf5df13f68a\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"7520a6c4c174778510d80500e45cf3a5419b6564e73390fb7329efec68f9476b\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-5",
+      "title": "M136 own photo-5",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-507f44ee-f670-4515-8c2e-3e3246e65e6f.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-507f44ee-f670-4515-8c2e-3e3246e65e6f.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:31Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-5.webp",
+      "bytes": 22078,
+      "sha256": "62517ffc74cf658125cd98a28c80d680772224238649726cc750f1dcf488b242",
+      "notes": "{\"originalHTTP\": {\"bytes\": 29218, \"sha256\": \"25a6908c2a03713b03915f81a2a320c7b571ce4bab51423e9b1f899342501aea\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-507f44ee-f670-4515-8c2e-3e3246e65e6f.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-507f44ee-f670-4515-8c2e-3e3246e65e6f.webp\", \"fetchedAt\": \"2026-11-30T14:47:31Z\"}, \"publicDerivative\": {\"file\": \"image-5.webp\", \"bytes\": 22078, \"sha256\": \"62517ffc74cf658125cd98a28c80d680772224238649726cc750f1dcf488b242\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"6a2d8e96c48ca1c1d600b9c3aea281f9af9d647a2c9778386ffc23034fdca4f9\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-6",
+      "title": "M136 own photo-6",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-6d4519bf-fc94-45c1-94e3-262a123490ab.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-6d4519bf-fc94-45c1-94e3-262a123490ab.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:31Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-6.webp",
+      "bytes": 23350,
+      "sha256": "04d4b6ba2e1909c2020937ba0c95868ec3e9758c4e5efb3d6a7abc8996f91e2f",
+      "notes": "{\"originalHTTP\": {\"bytes\": 30490, \"sha256\": \"717d466460ef65cca6b6317c730aa74966e80dc5df3da6906e5f641090a558e1\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-6d4519bf-fc94-45c1-94e3-262a123490ab.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-6d4519bf-fc94-45c1-94e3-262a123490ab.webp\", \"fetchedAt\": \"2026-11-30T14:47:31Z\"}, \"publicDerivative\": {\"file\": \"image-6.webp\", \"bytes\": 23350, \"sha256\": \"04d4b6ba2e1909c2020937ba0c95868ec3e9758c4e5efb3d6a7abc8996f91e2f\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"fcfee30e8b086ef7bf6d6181ad776f30fd1d6a938fcaec606e89f36d00d75ecb\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-7",
+      "title": "M136 own photo-7",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-f9248228-436c-435c-8f2f-97e9a772831b.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-f9248228-436c-435c-8f2f-97e9a772831b.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:32Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-7.webp",
+      "bytes": 77430,
+      "sha256": "eca47cf7fceb018cbd3774ee87eb92e28f698e53905f94e136690da4356f2d77",
+      "notes": "{\"originalHTTP\": {\"bytes\": 84570, \"sha256\": \"18e62723815bd3d6bcd09624b2d65c51823df486bbc940f7db51023a3ffdff35\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-f9248228-436c-435c-8f2f-97e9a772831b.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-f9248228-436c-435c-8f2f-97e9a772831b.webp\", \"fetchedAt\": \"2026-11-30T14:47:32Z\"}, \"publicDerivative\": {\"file\": \"image-7.webp\", \"bytes\": 77430, \"sha256\": \"eca47cf7fceb018cbd3774ee87eb92e28f698e53905f94e136690da4356f2d77\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"c5c2a2d5827566bfe95456b817119ae2b5413db7ad9b6ecbacc017082c87bde4\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-8",
+      "title": "M136 own photo-8",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-3f838da4-12ce-41bc-a28a-4972bbf0e636.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-3f838da4-12ce-41bc-a28a-4972bbf0e636.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:39Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-8.webp",
+      "bytes": 67064,
+      "sha256": "47d9614baf2eabd7861608b2183a1cc1eb15d6904f79f8e70e90481dd47e785b",
+      "notes": "{\"originalHTTP\": {\"bytes\": 74204, \"sha256\": \"9992eb73ebccefe79772843261530f25f688112b1c07cce5b013b7ffd66b5813\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-3f838da4-12ce-41bc-a28a-4972bbf0e636.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-3f838da4-12ce-41bc-a28a-4972bbf0e636.webp\", \"fetchedAt\": \"2026-11-30T14:47:39Z\"}, \"publicDerivative\": {\"file\": \"image-8.webp\", \"bytes\": 67064, \"sha256\": \"47d9614baf2eabd7861608b2183a1cc1eb15d6904f79f8e70e90481dd47e785b\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"37542ca4b1b57fff1a0ea3ebd8e7a5683f1ed58a51b58b89713488eaf4c9f07a\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-20",
+      "title": "M136 own photo-20",
+      "kind": "product-photo-derivative",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/M136_pins_change_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/M136_pins_change_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:40Z",
+      "mediaType": "image/jpg",
+      "archiveName": "reference-photo-20.png",
+      "bytes": 663213,
+      "sha256": "673be65512a92b4543eff73255b9ef4ede1262f132a79bc40b0c2e570ef803a6",
+      "notes": "{\"originalHTTP\": {\"bytes\": 663213, \"sha256\": \"673be65512a92b4543eff73255b9ef4ede1262f132a79bc40b0c2e570ef803a6\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/M136_pins_change_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/M136_pins_change_01.png\", \"fetchedAt\": \"2026-11-30T14:47:40Z\"}, \"publicDerivative\": {\"file\": \"image-20.png\", \"bytes\": 663213, \"sha256\": \"673be65512a92b4543eff73255b9ef4ede1262f132a79bc40b0c2e570ef803a6\", \"dimensions\": [853, 640], \"decodedRgbaSha256\": \"e16d6b48c2297664d36c2ed494422aeeef9844feea3a5ea90efed5f286359a64\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "dimensions",
+      "title": "M136 own dimensions",
+      "kind": "product-dimension-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/lan-module_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/lan-module_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:40Z",
+      "mediaType": "image/jpg",
+      "archiveName": "reference-dimensions.png",
+      "bytes": 417157,
+      "sha256": "fa3d8e7857a4f8caa7b492fe23be10c0ac6d305431deb96ce8991687dc7a6eff",
+      "notes": "{\"originalHTTP\": {\"bytes\": 417157, \"sha256\": \"fa3d8e7857a4f8caa7b492fe23be10c0ac6d305431deb96ce8991687dc7a6eff\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/lan-module_page_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/lan-module_page_01.png\", \"fetchedAt\": \"2026-11-30T14:47:40Z\"}, \"publicDerivative\": {\"file\": \"image-21.png\", \"bytes\": 417157, \"sha256\": \"fa3d8e7857a4f8caa7b492fe23be10c0ac6d305431deb96ce8991687dc7a6eff\", \"dimensions\": [5847, 4134], \"decodedRgbaSha256\": \"13bfe49777d1841554b1ad063da1483700827a058a126a3cb5f92550d91a59a3\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "pdf-0",
+      "title": "Exact M136 linked PDF inspection extract",
+      "kind": "source-inspection-extract",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/562/Sch_Module13.2_LAN.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/562/Sch_Module13.2_LAN.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:44Z",
+      "mediaType": "application/json",
+      "archiveName": "pdf-0-pdf-inspection.json",
+      "bytes": 785,
+      "sha256": "2f313ea072824e7b06572b607fcf2026c1df8b7a5c28be923025a7075d0fe13e",
+      "notes": "{\"originalHTTP\": {\"mediaType\": \"application/pdf\", \"archiveName\": \"pdf-0.pdf\", \"bytes\": 499370, \"sha256\": \"0d8402a2d5436469efd5662932b84a7d192de6746fcf962e245ca817ca2f5d55\"}, \"retainedArtifactIsDerived\": true, \"originalBodyPrivate\": true, \"scope\": \"Actual linked PDF only; nets are not PCB layout/CAD.\"}"
+    },
+    {
+      "id": "pdf-1",
+      "title": "Exact M136 linked PDF inspection extract",
+      "kind": "source-inspection-extract",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/lan-module.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/lan-module.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:47:45Z",
+      "mediaType": "application/json",
+      "archiveName": "pdf-1-pdf-inspection.json",
+      "bytes": 761,
+      "sha256": "941a4beda6f3924ae40c27a63a56c0a74c15b0b87b2ce6226cb361935de7b068",
+      "notes": "{\"originalHTTP\": {\"mediaType\": \"application/pdf\", \"archiveName\": \"pdf-1.pdf\", \"bytes\": 320163, \"sha256\": \"d3a53b9254ee67f54239bdf73f88a69068abaa52543d8407eb2f41ca847a37e4\"}, \"retainedArtifactIsDerived\": true, \"originalBodyPrivate\": true, \"scope\": \"Actual linked PDF only; nets are not PCB layout/CAD.\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "product-documentation-extract",
+      "url": "https://docs.m5stack.com/en/products/sku/M136",
+      "localUrl": "./assets/m5stack-lan-module132-m136/docs-technical-excerpt.json"
+    },
+    {
+      "id": "storefront",
+      "sourceId": "storefront",
+      "role": "product-documentation-extract",
+      "url": "https://shop.m5stack.com/products/lan-module-13-2-w5500.json",
+      "localUrl": "./assets/m5stack-lan-module132-m136/shop-technical-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-bb8b9bf1-a7ca-46ae-8e5c-bcc4ae7a6184.webp",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-d6bb4ea2-2786-42ff-882c-62c72738a864.webp",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-b384fc76-b8f4-413f-b12e-5ddb69182a16.webp",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-30d7882f-d8ec-4bfd-a3ce-5840d24d65d6.webp",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-507f44ee-f670-4515-8c2e-3e3246e65e6f.webp",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-6d4519bf-fc94-45c1-94e3-262a123490ab.webp",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-f9248228-436c-435c-8f2f-97e9a772831b.webp",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/LAN%20Module%2013.2/img-3f838da4-12ce-41bc-a28a-4972bbf0e636.webp",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-8.webp"
+    },
+    {
+      "id": "photo-20",
+      "sourceId": "photo-20",
+      "role": "product-photo-derivative",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/M136_pins_change_01.png",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-photo-20.png"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "product-dimension-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/lan-module_page_01.png",
+      "localUrl": "./assets/m5stack-lan-module132-m136/reference-dimensions.png"
+    },
+    {
+      "id": "pdf-0",
+      "sourceId": "pdf-0",
+      "role": "source-inspection-extract",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/562/Sch_Module13.2_LAN.pdf",
+      "localUrl": "./assets/m5stack-lan-module132-m136/pdf-0-pdf-inspection.json"
+    },
+    {
+      "id": "pdf-1",
+      "sourceId": "pdf-1",
+      "role": "source-inspection-extract",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/957/lan-module.pdf",
+      "localUrl": "./assets/m5stack-lan-module132-m136/pdf-1-pdf-inspection.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hardware-revision",
+      "label": "实际用户硬件版次",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "SKUidentity known, currentstock/revision and reason for9P/two4P discrepancy unknown."
+    },
+    {
+      "id": "pcb-layout",
+      "label": "完整PCB与隐藏布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-7",
+        "photo-8",
+        "pdf-0"
+      ],
+      "notes": "Finite actualvisible faces only; hiddenbehindjacks/layers/routes/stackup and finecomponentheights remainUNKNOWN. SchematicnotPCB/CAD."
+    },
+    {
+      "id": "mating-pin1",
+      "label": "逐口插合与局部pin1",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-4",
+        "photo-7",
+        "photo-8"
+      ],
+      "notes": "Counts and openmouths modeled; actualpin1/mirroredplugview/tolerances/insertdepth/current unknown, allanchorsdisabled."
+    },
+    {
+      "id": "terminal-mapping",
+      "label": "散件与9pad/4P关系",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-7",
+        "pdf-0"
+      ],
+      "notes": "Fourloosefunctionalpieces retained independently, no installedmapping/soldering/prewiredsignalorvoltage inferred."
+    },
+    {
+      "id": "hidden-head",
+      "label": "隐藏紧固与标准",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-7",
+        "photo-8"
+      ],
+      "notes": "Ownvisiblegrayhex-like andblackrearhead appearance only. Shaft/thread/drive standard andassemblytorque unknown."
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨品牌兼容",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "pdf-0"
+      ],
+      "notes": "MBus is host-specificSPI/powerallocation; RJ45ethernet is notGrove/Qwiic; no automaticconversion or voltage/IOtranslation."
+    },
+    {
+      "id": "firmware-default",
+      "label": "默认出厂镜像",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Exacthostexamples and limitedBurnercategories examined; no standaloneESPfactory/defaultorxiaozhibinary established, no guestexecution. No globalabsence claim."
+    }
+  ],
+  "collectionNotes": [
+    "Partial exact M136 LAN Module13.2 own-photo/drawing visual reconstruction, including all four functional loose HT3.96-4P pieces in a detached layout. No accepted exactSKU manufacturerCAD; included loose pieces are not installed or prewired.",
+    "Own drawing54x54mm,R5,44mm/Phi3 outer holes,36mm innerhead pitch;13.2mm frame and19.7mm full maleheader height. Board/wall/port/contact/package depths and photo registration are bounded estimates, not machining dimensions or fit certification.",
+    "Own frontphoto and drawing contain nine VH3.96 pad positions; current docs/schematic separately specify two4P footprints P1/P2 without supply or signal nets. Preserve both source scopes; do not erase the ninth artwork, cut pads into inferred holes or infer pin-number mapping/continuity.",
+    "One30male/one30female MBus bank, RJ45 eight visible mouth contacts, centerpositive9..24V DC5521 and two terminal/two socket loose pieces are modeled as distinct resources. Pin1, plug insertion, tolerances/current and local mating mappings unverified; all connection anchors disabled.",
+    "W5500 SPI/10-100Ethernet and jumper CS/reset/interrupt allocations are source facts. Stacking needs separate CS and nonconflicting host IO/reset/interrupt choices; samebank power pass-through does not certify safe backpower/currentbudget. No Grove/Qwiic conversion or passive I2C hub.",
+    "Only finite visible own PCB/paper/head/package regions represented. Hidden PCB/layers/layout, connector springs, jack interiors, loosepiece internals and hidden screw shafts/standards remain UNKNOWN. No new guestSPI/Ethernet/DCpower/firmware execution, GPU or physicalfit verification.",
+    "Rawsource bodies remain private; retained derivativeJSON andpixel-preservingimages each have ownbytes/SHA and originalHTTPidentity separately.",
+    "Sourceproposal048; one newcandidate/0processed untilactualfive-itemdelivery."
+  ]
+}

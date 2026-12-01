@@ -1,0 +1,110 @@
+{
+  "exactSKU": "M035",
+  "controller": "ATmega328P-AU",
+  "drivers": {
+    "chip": "DRV8825PWPR",
+    "channels": 3,
+    "bipolarStepper": true,
+    "maximumPerChannelA": 1.5,
+    "microstepsMax": 32
+  },
+  "power": {
+    "externalInputV": [
+      9,
+      24
+    ],
+    "connector": "DC35135 3.5x1.35mm centerpositive",
+    "schematicJackLabel": "DC5.5",
+    "schematicChip": "SY8205FCC",
+    "schematicRails": [
+      "VIN",
+      "SYS_P050",
+      "MCU_5V",
+      "CORE_3V3",
+      "GND"
+    ],
+    "schematicProtection": "FU1 1A PTC before SYS_P050; D1 1N5819WS to MCU_5V",
+    "currentThermalAndArbitrationImplemented": false
+  },
+  "interfaces": {
+    "MBusPositions": 30,
+    "upperMalePosts": 30,
+    "rearFemaleWells": 30,
+    "ISPUnpopulatedPads": 6,
+    "motorSockets": 3,
+    "motorContactsPerPort": 4,
+    "motorSourceFamily": "XH2.54-4P",
+    "limitSocket": 1,
+    "limitContacts": 4,
+    "limitSignals": [
+      "END_X",
+      "END_Y",
+      "END_Z",
+      "GND"
+    ],
+    "limitsActiveLow": true,
+    "sourceISPHeaderLogicalPins": [
+      "GND",
+      "MCU_MOSI",
+      "MCU_MISO",
+      "MCU_SCK",
+      "MCU_RST",
+      "MCU_5V"
+    ],
+    "localPin1PhysicalMappingVerified": false
+  },
+  "sourceSwitch": {
+    "positions": 4,
+    "functions": [
+      "M0",
+      "M1",
+      "M2",
+      "ADDR"
+    ],
+    "sharedMicrostepLinesAcrossThreeDrivers": true,
+    "addressOptionsHex": [
+      "0x70",
+      "0x71"
+    ],
+    "stateBehaviorImplemented": false
+  },
+  "schematicLogicalMotorMap": {
+    "pin1": "AOUT1",
+    "pin2": "AOUT2",
+    "pin3": "BOUT1",
+    "pin4": "BOUT2",
+    "sourceRef": "J4/J5/J6",
+    "sourceOrderIsNotCertifiedFacePin1": true
+  },
+  "schematicI2C": {
+    "levelTranslation": "Q1/Q2 2N7002 between CORE_3V3 and MCU_5V",
+    "pullupsOhm": 10000,
+    "hostSDA": "CORE_SDA",
+    "hostSCL": "CORE_SCL",
+    "schematicBusPins": "M5_BUS13 CORE_SCL /14 CORE_SDA",
+    "articleMbusPinTableDisagrees": "Article LEFT/RIGHT logicaltable putsSDA/SCL at17/18, includesTXD/RXD/RST differentpositions",
+    "physicalAndHostVariantMappingVerified": false
+  },
+  "dimensions": {
+    "articleMm": [
+      54.2,
+      54.2,
+      13.2
+    ],
+    "drawingBodyMm": [
+      54,
+      54,
+      13.2
+    ],
+    "drawingWholeHeightMm": 19.7,
+    "holePitchMm": 44,
+    "holeDiameterMm": 3.1,
+    "cornerRadiusMm": 5,
+    "drawingVersusArticleConflictRetained": true
+  },
+  "includes": [
+    "1 x Module13.2 GRBL"
+  ],
+  "sourcePrivacy": "Pure moduletechnicalphotos selected; stockpackage/poster and duplicategallery excluded. No observedunitcodes/QR; image metadata removed with decodedRGBA equality.",
+  "scope": "Sourcefacts only, MBus logicaltable/schematic andDC3.5vsDC5.5source conflicts unresolved. No electricalsolver, driver/pulse/GRBL/AVR firmwareexecution, motor/limit/DIP/current/thermal or fit acceptance."
+}

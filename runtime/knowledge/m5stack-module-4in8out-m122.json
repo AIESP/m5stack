@@ -1,0 +1,896 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-4in8out-m122",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-4in8out-m122",
+  "title": "M5Stack Module13.2 4In8Out · M122",
+  "summary": "PARTIAL：M122自身图纸/照片有界4入8出模块、13独立2P板座和13随附插头；内部细件/PCB层叠/插合/供电与真实客体行为未验收。",
+  "summarySourceIds": [
+    "official-docs",
+    "dimensions",
+    "photo-0"
+  ],
+  "updatedAt": "2026-11-30T15:15:51Z",
+  "hardwareRevision": "M122 Module13.2; exact manufactured boardrevision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M122",
+    "roles": [
+      "mos-output-passive-input-module",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "M122",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "controller",
+      "label": "本体MCU",
+      "value": "STM32F030F4P6",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "manufacturer-size",
+      "label": "当前官方模块尺寸",
+      "value": [
+        54,
+        54,
+        19.7
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "weight",
+      "label": "当前官方净重",
+      "value": 21.9,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "included",
+      "label": "原厂随附功能件",
+      "value": {
+        "module13_2_4in8out": 1,
+        "KF2EDGK_2_54_2P_terminalPlug": 13
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "completeness",
+      "label": "模型范围",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "includedFunctionalResources": [
+          {
+            "item": "Module13.2 4In8Out",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          },
+          {
+            "item": "KF2EDGK-2.54-2P terminalblock plug",
+            "packageQuantity": 13,
+            "modeledQuantity": 13
+          }
+        ],
+        "scope": "Visible bounded module and all13included functional plugs; tinycomponents/hiddenjaws/boardlayers omitted UNKNOWN; no guest simulation."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-7",
+        "photo-8"
+      ]
+    },
+    {
+      "id": "drawing-scopes",
+      "label": "自身尺寸图",
+      "value": {
+        "module": [
+          54,
+          54,
+          19.7
+        ],
+        "caseHeight": 13.2,
+        "holeGrid": [
+          44,
+          44
+        ],
+        "cornerRadius": 5,
+        "holeDiameter": 3.1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "unit": "mm",
+      "notes": "13.2 case/body and19.7 complete module height are separate scopes. Sourcephoto/paper rendering lift and13separate parked plugs do not redefine factorymodule size."
+    },
+    {
+      "id": "interfaces",
+      "label": "接口类别",
+      "value": {
+        "host": "M5-Bus30P",
+        "channelBoardSockets": "13xKF2EDGR-2.54-2P",
+        "includedMatingPlugType": "KF2EDGK-2.54-2P",
+        "communication": "I2C",
+        "default7bitAddress": 69
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Logical family/names only; own physicalpin1/view/insertion unresolved, all visualanchors disabled.30P is separate from Faces22P, Grove and Qwiic."
+    },
+    {
+      "id": "pinmap",
+      "label": "文档M5Bus已列网络",
+      "value": {
+        "1": "GND",
+        "3": "GND",
+        "5": "GND",
+        "12": "3V3",
+        "17": "SDA",
+        "18": "SCL",
+        "25": "HPWR",
+        "27": "HPWR",
+        "28": "5V",
+        "29": "HPWR"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Blankcells unassigned in article, not a promise that underlying pass-through contact is unwired. Not a per-host GPIO mapping or3Dpin1 assignment."
+    },
+    {
+      "id": "schematic-power",
+      "label": "原理图供电网络",
+      "value": {
+        "externalPower": "+VIN",
+        "dcDc": "MP1584EN",
+        "buckFuseF1": "1.5A/24V",
+        "buckOutput": "+5V",
+        "mbusHPWR": "+VIN",
+        "mcuSupply": "+3.3V"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "Documented source networks only.5V and3V3 domains are separate; actual hostregulation/backfeed/sourcecombination and total stacking budgets unverified."
+    },
+    {
+      "id": "power-input",
+      "label": "独立直流输入",
+      "value": {
+        "voltageRange": [
+          9,
+          24
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "V",
+      "notes": "Manufacturer source range. No powertransport or protection/currentbudget simulation."
+    },
+    {
+      "id": "host-power",
+      "label": "厂家声明宿主供电",
+      "value": {
+        "voltage": 5,
+        "currentAmp": 3
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Advertised MP1584 circuit capability, not verified availableload for everyinput/temperature or stackedcombination."
+    },
+    {
+      "id": "outputs",
+      "label": "8路共电源阳极低侧MOS输出",
+      "value": {
+        "quantity": 8,
+        "mosfet": "AO3400A",
+        "currentAmpPerChannelMaximum": 1,
+        "totalCurrentAmpMaximum": 8
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "Currentmaxima are manufacturer limits, no thermal/surge/inductive-load/electrical behavior acceptance."
+    },
+    {
+      "id": "inputs",
+      "label": "4路共地无源触点输入",
+      "value": {
+        "quantity": 4,
+        "allowed": "passive contact to common ground",
+        "prohibited": [
+          "active signals",
+          "signals greater than5V"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Drycontact scope: do not treat an active3.3V/5V pushpull sensor as compatible merely because its voltage is lower."
+    },
+    {
+      "id": "driver-source",
+      "label": "精确主机驱动调查",
+      "value": {
+        "repository": "https://github.com/m5stack/M5Module-4IN8OUT",
+        "pinnedCommit": "d404bf5b74f26d607afddc3a0de0903b57ebce9a",
+        "completeTreeEntries": 21,
+        "actualTextFiles": 6,
+        "releaseItems": [
+          {
+            "tag": "0.1.0",
+            "publishedAt": "2026-05-12T02:21:05Z",
+            "assets": []
+          },
+          {
+            "tag": "0.0.1",
+            "publishedAt": "2022-12-28T09:23:55Z",
+            "assets": []
+          }
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-driver-tree",
+        "host-driver-releases",
+        "host-driver-defines",
+        "host-driver-implementation"
+      ],
+      "notes": "Pinned actual hostArduino text/Gitblob identities; two source releases have zero binaryassets. No exact internalSTM32 or independent hostfactory image found in this bounded officialsource survey; no BIN/HEX downloaded/flashed."
+    },
+    {
+      "id": "registers",
+      "label": "固定主机驱动的寄存器操作",
+      "value": {
+        "defaultAddress": 69,
+        "frequencyHz": 100000,
+        "inputBase": 16,
+        "outputBase": 32,
+        "versionRegister": 254,
+        "addressRegister": 255,
+        "getInput": "onebyte read at0x10+index -> nonzero true",
+        "setOutput": "onebyte0/1 write at0x20+index",
+        "setAllOutput": "two bytes00/00 orFF/FF at0x20",
+        "reverseOutput": "readtwo bytes0x20, complement each, writetwo"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-driver-defines",
+        "host-driver-implementation"
+      ],
+      "notes": "Source operations retained literally. Complete deviceprotocol semantics, indexrange handling/addresspersistence/reset defaults and versionvalue unknown; no runtime implementation inferred."
+    },
+    {
+      "id": "burner-category-survey",
+      "label": "共享Burner类别层调查",
+      "value": {
+        "actualCategories": 55,
+        "queries": [
+          "M122",
+          "4In8Out",
+          "4in8out",
+          "4in-8out",
+          "module_4in8out"
+        ],
+        "exactMatches": []
+      },
+      "basis": "official",
+      "sourceIds": [
+        "burner-device-categories"
+      ],
+      "notes": "Reused actual2026-11-30T14:00:14Z/13272B identity.55category-level snapshot only, zeroexacthit does not imply no factory/community/hostfirmware anywhere."
+    },
+    {
+      "id": "software",
+      "label": "主机软件入口调查",
+      "value": [
+        {
+          "id": "arduino",
+          "url": "https://docs.m5stack.com/en/arduino/projects/module/module_4in8out",
+          "requestedAt": "2026-11-30T15:00:52Z",
+          "status": "fetched",
+          "httpStatus": 200,
+          "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/module/module_4in8out",
+          "fetchedAt": "2026-11-30T15:01:02Z",
+          "mediaType": "text/html",
+          "bytes": 360068,
+          "sha256": "229abfb03c0c3dcbcf95590cb0384e6a51225f1ead7f938b229605934da954dd",
+          "archiveName": "arduino.html"
+        },
+        {
+          "id": "uiflow1",
+          "url": "https://docs.m5stack.com/en/uiflow/blockly/module/4in8out",
+          "requestedAt": "2026-11-30T15:00:52Z",
+          "status": "fetched",
+          "httpStatus": 200,
+          "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/4in8out",
+          "fetchedAt": "2026-11-30T15:01:01Z",
+          "mediaType": "text/html",
+          "bytes": 263307,
+          "sha256": "c91690e0dd9cde447dfc408c6d5c52dada834daa9bd5804ce2460e9bae5a5104",
+          "archiveName": "uiflow1.html"
+        },
+        {
+          "id": "uiflow2",
+          "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/4in8out.html",
+          "requestedAt": "2026-11-30T15:00:52Z",
+          "status": "failed",
+          "attemptedAt": "2026-11-30T15:00:56Z",
+          "error": "HTTPError: HTTP Error 403: Forbidden"
+        }
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "arduino",
+        "uiflow1",
+        "uiflow2"
+      ],
+      "notes": "Arduino/UiFlow1 actual200, UiFlow2 actual403. GenericM5Burner footer is not an exactSKU factoryfirmware entry."
+    },
+    {
+      "id": "topology",
+      "label": "多模块/Hub接入与冲突隔离尚未实现",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "host-driver-defines",
+        "host-driver-implementation",
+        "schematic"
+      ],
+      "notes": "Proposed inference only: same default0x45 devices share addressspace through a passiveHub; an I2Cmux may isolate channels only after route/voltage/pullups are verified. Localpin1, stackingpower/backfeed and all current anchors remain unverified/disabled. No topology engine implemented."
+    },
+    {
+      "id": "visible-geometry",
+      "label": "有界可见几何",
+      "value": {
+        "boardSockets": 13,
+        "independentContactMouths": 26,
+        "upperPosts": 30,
+        "rearFemaleMouths": 30,
+        "cornerBores": 4,
+        "includedPlugs": 13,
+        "includedPlugWireBores": 26,
+        "independentOwnPaperRegions": 4,
+        "visibleLargePackageModels": 25
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7",
+        "photo-8",
+        "dimensions"
+      ],
+      "method": "Ownfront/rear independent44mm holegrid registration; individual real connectorcavities/posts, source-visible packagevolumes and finite ownprint. Entire populatedcentral photo excluded from flatbackcarrier; omitted smallparts/onepartly occluded diode stay UNKNOWN.",
+      "uncertainty": "Frontphoto approx±0.6mm, rear/parallax±1.5mm, packageheights/walls/plug dimensions estimates, not manufacturing metrology."
+    },
+    {
+      "id": "display-scope",
+      "label": "模块与随附端子展示边界",
+      "value": {
+        "primaryModuleNominal": [
+          54,
+          54,
+          19.7
+        ],
+        "wholeDisplayNominal": [
+          90.4,
+          54,
+          19.7
+        ],
+        "sourcePhotoSurfaceLiftMm": 0.015,
+        "plugParking": "13 plugs in3columns/5rows to right of module"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-0",
+        "photo-7",
+        "photo-8"
+      ],
+      "method": "Own module envelope; separate display layout for13 includedplugs. Sourcepaper lift creates±0.015mm visualoverhang, measured complete Threebounds are recorded separately.",
+      "uncertainty": "Parking is diagrammatic, not source packaging/mating geometry. Hiddenclamps/components omitted. No sourceproduct dimension forced onto fullkit display."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "truepcb",
+      "label": "真实PCB板形/层叠/隐藏走线与小元件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-8",
+        "schematic"
+      ]
+    },
+    {
+      "id": "physicalpin1",
+      "label": "30P/13个2P插座及插头的局部pin1/视向/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7",
+        "photo-8"
+      ]
+    },
+    {
+      "id": "power-budget",
+      "label": "跨设备电源组合/反灌/HPWR与宿主5V总预算",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-matrix",
+      "label": "各主机GPIO/电源域与M5Bus机械兼容矩阵",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "crossbrand",
+      "label": "Grove/Qwiic跨品牌物理适配器与逻辑电平/地/电源核验",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "factory",
+      "label": "实际出厂本体STM32固件/准确主机factory恢复镜像",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-driver-tree",
+        "host-driver-releases"
+      ]
+    },
+    {
+      "id": "runtime",
+      "label": "完整寄存器语义/IRQ或复位状态/地址持久化/真实客体I2C与MOS行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-driver-defines",
+        "host-driver-implementation"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M122",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_4In8Out",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:52:30Z",
+      "mediaType": "application/json",
+      "id": "official-docs",
+      "title": "ExactM122 minimal manufacturer technical article",
+      "kind": "product-page-excerpt",
+      "archiveName": "official-docs-excerpt.json",
+      "bytes": 5737,
+      "sha256": "f6bfe301f450217ba4bbf57887ada815e0eeb56f74cebb341d2e3820f69d799f",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"title\": \"M122 official docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M122\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_4In8Out\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:52:11Z\", \"fetchedAt\": \"2026-11-30T14:52:30Z\", \"mediaType\": \"text/html\", \"bytes\": 136455, \"sha256\": \"dad148e5b20b6ddf8f9cf895dc6e1a211bdc1e740273e82b7bb25f18c28b3479\", \"archiveName\": \"docs.html\", \"kind\": \"product-doc\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"Minimal own technical excerpt; originalHTML and officialshop JSON remain acquisition cache only. Manufacturer sample/photo and ordinary chip/product printing retained, no package images.\"}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8e0c5b33-5d50-4457-a094-a9dd4c3bbff5.jpg?v=1661505781",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8e0c5b33-5d50-4457-a094-a9dd4c3bbff5.jpg?v=1661505781",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:11Z",
+      "mediaType": "image/webp",
+      "id": "photo-0",
+      "title": "Exact M122 own officialshop photo 0",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.webp",
+      "bytes": 373282,
+      "sha256": "ab8e7938584a44581e32751efa217777db56e7ab166efcc2826d281f9ac620cb",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"title\": \"M122 officialshop image1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8e0c5b33-5d50-4457-a094-a9dd4c3bbff5.jpg?v=1661505781\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8e0c5b33-5d50-4457-a094-a9dd4c3bbff5.jpg?v=1661505781\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:08Z\", \"fetchedAt\": \"2026-11-30T14:53:11Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 147812, \"sha256\": \"0093741688100a2f55aca614f8bf470e5775f9eadc714512a80910076c79dc07\", \"archiveName\": \"shop-photo-1.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_37706cae-d90e-4e8c-bb7d-a8b0989bd1c0.jpg?v=1661505781",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_37706cae-d90e-4e8c-bb7d-a8b0989bd1c0.jpg?v=1661505781",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:11Z",
+      "mediaType": "image/webp",
+      "id": "photo-1",
+      "title": "Exact M122 own officialshop photo 1",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.webp",
+      "bytes": 175498,
+      "sha256": "f6ddee6fce5fc6c2b2fad8b31b9d0d6e86f631e5d9db3b9fa6a7cc12151dcae3",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-0\", \"title\": \"M122 officialshop image0\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_37706cae-d90e-4e8c-bb7d-a8b0989bd1c0.jpg?v=1661505781\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_37706cae-d90e-4e8c-bb7d-a8b0989bd1c0.jpg?v=1661505781\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:07Z\", \"fetchedAt\": \"2026-11-30T14:53:11Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 87918, \"sha256\": \"d55dfdf870823415deaade1f9f66a91b49c8a23c52a3f98b744c082f2d762759\", \"archiveName\": \"shop-photo-0.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5d78150c-d91c-4327-8e3d-5421a80ae228.jpg?v=1661505781",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5d78150c-d91c-4327-8e3d-5421a80ae228.jpg?v=1661505781",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:11Z",
+      "mediaType": "image/webp",
+      "id": "photo-2",
+      "title": "Exact M122 own officialshop photo 2",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.webp",
+      "bytes": 180754,
+      "sha256": "e81798828aaf8a325fd7870f796b6c30644b9c1cdffd16e4ea9a90fbc40c814f",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"title\": \"M122 officialshop image2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5d78150c-d91c-4327-8e3d-5421a80ae228.jpg?v=1661505781\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5d78150c-d91c-4327-8e3d-5421a80ae228.jpg?v=1661505781\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:08Z\", \"fetchedAt\": \"2026-11-30T14:53:11Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 63507, \"sha256\": \"6abeea38951e513e7ae1ac22504aa70bd309417b46b99feaebcc1dc5c2c4eeb4\", \"archiveName\": \"shop-photo-2.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_0da706b2-b19a-453d-87c1-4433ce415baa.jpg?v=1661505782",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_0da706b2-b19a-453d-87c1-4433ce415baa.jpg?v=1661505782",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:19Z",
+      "mediaType": "image/webp",
+      "id": "photo-3",
+      "title": "Exact M122 own officialshop photo 3",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.webp",
+      "bytes": 62762,
+      "sha256": "aa506a65392f8588dcb546e990ef225e0100c1e8d62a72555cd647909a4612b7",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"title\": \"M122 officialshop image3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_0da706b2-b19a-453d-87c1-4433ce415baa.jpg?v=1661505782\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_0da706b2-b19a-453d-87c1-4433ce415baa.jpg?v=1661505782\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:11Z\", \"fetchedAt\": \"2026-11-30T14:53:19Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 29051, \"sha256\": \"fd4fcc1dfcd562a7d9b6cb47df84856cfddbc072febf4c9a1d2ee9c456617b9a\", \"archiveName\": \"shop-photo-3.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e21ff8da-f882-4903-8905-a04c4fe9bf4d.jpg?v=1661505780",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e21ff8da-f882-4903-8905-a04c4fe9bf4d.jpg?v=1661505780",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:19Z",
+      "mediaType": "image/webp",
+      "id": "photo-4",
+      "title": "Exact M122 own officialshop photo 4",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.webp",
+      "bytes": 97822,
+      "sha256": "ee8d675107aceb4d99919c45cdaedc875c8050d2dfaffc86c9d34f2d22392f9c",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"title\": \"M122 officialshop image4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e21ff8da-f882-4903-8905-a04c4fe9bf4d.jpg?v=1661505780\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e21ff8da-f882-4903-8905-a04c4fe9bf4d.jpg?v=1661505780\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:11Z\", \"fetchedAt\": \"2026-11-30T14:53:19Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 35746, \"sha256\": \"194eaed8ba6a6aeb01e7ce8fa8bbe2a97c07258887cc89521bf51aecfe0017ea\", \"archiveName\": \"shop-photo-4.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2295800f-1a2a-4f12-a590-cd8830558794.jpg?v=1661505780",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2295800f-1a2a-4f12-a590-cd8830558794.jpg?v=1661505780",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:19Z",
+      "mediaType": "image/webp",
+      "id": "photo-5",
+      "title": "Exact M122 own officialshop photo 5",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.webp",
+      "bytes": 112080,
+      "sha256": "71fe22c5dca7bfb9f94c4dfd10564dd4f6263453b38bc5ab51f1af310116c093",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"title\": \"M122 officialshop image5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2295800f-1a2a-4f12-a590-cd8830558794.jpg?v=1661505780\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2295800f-1a2a-4f12-a590-cd8830558794.jpg?v=1661505780\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:11Z\", \"fetchedAt\": \"2026-11-30T14:53:19Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 41127, \"sha256\": \"60d0cdef86c5d44c37d6dcacbc4bf6faa5715af058ca522e469cc1fbcbeb5db2\", \"archiveName\": \"shop-photo-5.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_dc2311ab-eafb-4d43-b782-effff38027bb.jpg?v=1661505780",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_dc2311ab-eafb-4d43-b782-effff38027bb.jpg?v=1661505780",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:26Z",
+      "mediaType": "image/webp",
+      "id": "photo-6",
+      "title": "Exact M122 own officialshop photo 6",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.webp",
+      "bytes": 111732,
+      "sha256": "ff6a56787fc26f2fb20256233f36faf67c420718de29b94fcbdbeee7c54b1735",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"title\": \"M122 officialshop image6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_dc2311ab-eafb-4d43-b782-effff38027bb.jpg?v=1661505780\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_dc2311ab-eafb-4d43-b782-effff38027bb.jpg?v=1661505780\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:19Z\", \"fetchedAt\": \"2026-11-30T14:53:26Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 39079, \"sha256\": \"9bdf5796ea674d447a4797488a22a6d5e5b177fdae83baa722f1ace533da1c54\", \"archiveName\": \"shop-photo-6.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f33e52f1-2e92-445e-89d6-f3711d4a07b6.jpg?v=1661505781",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f33e52f1-2e92-445e-89d6-f3711d4a07b6.jpg?v=1661505781",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:26Z",
+      "mediaType": "image/webp",
+      "id": "photo-7",
+      "title": "Exact M122 own officialshop photo 7",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.webp",
+      "bytes": 193102,
+      "sha256": "7ad76c75ec2ad665c319aafe74fa9fafbe394c4b03579640d81ab1767c8b09ab",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-7\", \"title\": \"M122 officialshop image7\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f33e52f1-2e92-445e-89d6-f3711d4a07b6.jpg?v=1661505781\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f33e52f1-2e92-445e-89d6-f3711d4a07b6.jpg?v=1661505781\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:19Z\", \"fetchedAt\": \"2026-11-30T14:53:26Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 87975, \"sha256\": \"23dda882875e539f4e655073adc5a293fdeb5df83def0d9ede6bb79e6e44afe9\", \"archiveName\": \"shop-photo-7.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_bc91b583-c77e-40d6-8c97-0d02d886bf87.jpg?v=1661505781",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_bc91b583-c77e-40d6-8c97-0d02d886bf87.jpg?v=1661505781",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:26Z",
+      "mediaType": "image/webp",
+      "id": "photo-8",
+      "title": "Exact M122 own officialshop photo 8",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-8.webp",
+      "bytes": 178324,
+      "sha256": "a8cd03a345eebcee8a7c31ba991a6c7fc879d7621642c10eded50340e131becf",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-8\", \"title\": \"M122 officialshop image8\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_bc91b583-c77e-40d6-8c97-0d02d886bf87.jpg?v=1661505781\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_bc91b583-c77e-40d6-8c97-0d02d886bf87.jpg?v=1661505781\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:19Z\", \"fetchedAt\": \"2026-11-30T14:53:26Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 71922, \"sha256\": \"6f58450b0a57a4dc2c30d880003fb149986b60e076db944e47cb67319afdecf1\", \"archiveName\": \"shop-photo-8.jpg\", \"kind\": \"manufacturer-photo\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"DecodedRGBA-preserving losslessWebP derivative; no EXIF/XMP/ICCP copied, source ordinary printing untouched\", \"decodedRgbaIdentical\": true, \"noQrDetected\": true}}"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/549/Sch_4IN8OUT.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/549/Sch_4IN8OUT.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:08Z",
+      "mediaType": "application/pdf",
+      "id": "schematic",
+      "title": "Exact M122 own schematic",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.pdf",
+      "bytes": 303628,
+      "sha256": "9c3dbe1551c022b3be904ae5af747c2f2c78cef7f2ccd7045c3e7228719e5a56",
+      "notes": "{\"originalAcquisition\": {\"id\": \"reference-0\", \"title\": \"Module13.2 4In8Out Schematics PDF\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/549/Sch_4IN8OUT.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/549/Sch_4IN8OUT.pdf\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:00Z\", \"fetchedAt\": \"2026-11-30T14:53:08Z\", \"mediaType\": \"application/pdf\", \"bytes\": 381100, \"sha256\": \"a607ab67874a3ce6b876821a10e8de21827f31fd7c0cbcca3dae46386e80d8fe\", \"archiveName\": \"reference-0.pdf\", \"kind\": \"schematic\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"PDF metadata-only derivative\", \"pageRGBTextDrawingOperatorsIdentical\": true, \"embeddedFiles\": 0, \"originalHttpIdentityPreserved\": true}}"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/969/4in8out.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/969/4in8out.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:53:08Z",
+      "mediaType": "application/pdf",
+      "id": "dimensions",
+      "title": "Exact M122 own dimensions",
+      "kind": "technical-resource",
+      "archiveName": "reference-dimensions.pdf",
+      "bytes": 92700,
+      "sha256": "5ad254fb47b41c7296c924477c2474f93595c45e4a32c973b17fc650a2f64551",
+      "notes": "{\"originalAcquisition\": {\"id\": \"reference-1\", \"title\": \"Module13.2 4In8Out Model Size PDF\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/969/4in8out.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/969/4in8out.pdf\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T14:53:04Z\", \"fetchedAt\": \"2026-11-30T14:53:08Z\", \"mediaType\": \"application/pdf\", \"bytes\": 71528, \"sha256\": \"e20492cc90bf71c9325632e6e87222a8de8fd0515c77417b33340ccce0bda3b8\", \"archiveName\": \"reference-1.pdf\", \"kind\": \"dimensional-drawing\", \"transport\": \"publicHTTP-entity-identity\"}, \"publicDerivative\": {\"method\": \"PDF metadata-only derivative\", \"pageRGBTextDrawingOperatorsIdentical\": true, \"embeddedFiles\": 0, \"originalHttpIdentityPreserved\": true}}"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.h",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:59:35Z",
+      "mediaType": "text/plain",
+      "id": "host-driver-defines",
+      "title": "Pinned exact M122 hostArduino driver src/MODULE_4IN8OUT.h",
+      "kind": "host-driver-source",
+      "archiveName": "reference-driver.h",
+      "bytes": 1027,
+      "sha256": "36e8537e1ff0aee7fd891c8523ce34251d37201f13bdf8100925f6d688ef57d5",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-driver-src-MODULE_4IN8OUT.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.h\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.h\", \"status\": \"fetched\", \"httpStatus\": 200, \"requestedAt\": \"2026-11-30T14:59:28Z\", \"fetchedAt\": \"2026-11-30T14:59:35Z\", \"mediaType\": \"text/plain\", \"bytes\": 1027, \"sha256\": \"36e8537e1ff0aee7fd891c8523ce34251d37201f13bdf8100925f6d688ef57d5\", \"archiveName\": \"MODULE_4IN8OUT.h\"}, \"publicDerivative\": {\"bytesUnchanged\": true, \"pinnedCommit\": \"d404bf5b74f26d607afddc3a0de0903b57ebce9a\", \"gitBlobSha1\": \"adc299798068217682b1dcba0db7549cd7907e72\", \"scope\": \"Host-side driver, no internalSTM32 factory firmware or guest behavior.\"}}"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.cpp",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.cpp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:59:35Z",
+      "mediaType": "text/plain",
+      "id": "host-driver-implementation",
+      "title": "Pinned exact M122 hostArduino driver src/MODULE_4IN8OUT.cpp",
+      "kind": "host-driver-source",
+      "archiveName": "reference-driver.cpp",
+      "bytes": 1762,
+      "sha256": "b6d7fc1441cdd9d234452d1c9d46999c12dcc256df985558df64a019748cef11",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-driver-src-MODULE_4IN8OUT.cpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.cpp\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.cpp\", \"status\": \"fetched\", \"httpStatus\": 200, \"requestedAt\": \"2026-11-30T14:59:28Z\", \"fetchedAt\": \"2026-11-30T14:59:35Z\", \"mediaType\": \"text/plain\", \"bytes\": 1762, \"sha256\": \"b6d7fc1441cdd9d234452d1c9d46999c12dcc256df985558df64a019748cef11\", \"archiveName\": \"MODULE_4IN8OUT.cpp\"}, \"publicDerivative\": {\"bytesUnchanged\": true, \"pinnedCommit\": \"d404bf5b74f26d607afddc3a0de0903b57ebce9a\", \"gitBlobSha1\": \"ea8924cad1b59cc927806a9733877b30ee6030be\", \"scope\": \"Host-side driver, no internalSTM32 factory firmware or guest behavior.\"}}"
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5Module-4IN8OUT/git/trees/d404bf5b74f26d607afddc3a0de0903b57ebce9a?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-4IN8OUT/git/trees/d404bf5b74f26d607afddc3a0de0903b57ebce9a?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:59:21Z",
+      "mediaType": "application/json",
+      "bytes": 5110,
+      "sha256": "c6ce2b3a13814a2194b7069c9ee938d8f939fbf75a7aa891a66ecb4846ce76bc",
+      "archiveName": "driver-tree.json",
+      "id": "host-driver-tree",
+      "title": "Pinned exactM122 complete hostArduino driver tree",
+      "kind": "host-software-reference",
+      "notes": "Original actual acquisition identity; fetchedfullHTML/JSON remains privatecache, no false archiveURL. UIFlow2 actual403 remains failed, and host software is not STM32factory or guestexecution."
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5Module-4IN8OUT/releases",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-4IN8OUT/releases",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:59:43Z",
+      "mediaType": "application/json",
+      "bytes": 3573,
+      "sha256": "6173e2b47e098318b5b5d8b631d5b08196221fe0e48dd6c97200aa5076065cfa",
+      "archiveName": "driver-releases.json",
+      "id": "host-driver-releases",
+      "title": "ExactM122 hostdriver release metadata",
+      "kind": "host-software-reference",
+      "notes": "Original actual acquisition identity; fetchedfullHTML/JSON remains privatecache, no false archiveURL. UIFlow2 actual403 remains failed, and host software is not STM32factory or guestexecution."
+    },
+    {
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module_4in8out",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/module/module_4in8out",
+      "fetchedAt": "2026-11-30T15:01:02Z",
+      "mediaType": "text/html",
+      "bytes": 360068,
+      "sha256": "229abfb03c0c3dcbcf95590cb0384e6a51225f1ead7f938b229605934da954dd",
+      "archiveName": "arduino.html",
+      "id": "arduino",
+      "title": "ExactM122 arduino hostreference",
+      "kind": "host-software-reference",
+      "notes": "Original actual acquisition identity; fetchedfullHTML/JSON remains privatecache, no false archiveURL. UIFlow2 actual403 remains failed, and host software is not STM32factory or guestexecution."
+    },
+    {
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/4in8out",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/4in8out",
+      "fetchedAt": "2026-11-30T15:01:01Z",
+      "mediaType": "text/html",
+      "bytes": 263307,
+      "sha256": "c91690e0dd9cde447dfc408c6d5c52dada834daa9bd5804ce2460e9bae5a5104",
+      "archiveName": "uiflow1.html",
+      "id": "uiflow1",
+      "title": "ExactM122 uiflow1 hostreference",
+      "kind": "host-software-reference",
+      "notes": "Original actual acquisition identity; fetchedfullHTML/JSON remains privatecache, no false archiveURL. UIFlow2 actual403 remains failed, and host software is not STM32factory or guestexecution."
+    },
+    {
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/4in8out.html",
+      "status": "failed",
+      "attemptedAt": "2026-11-30T15:00:56Z",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "id": "uiflow2",
+      "title": "ExactM122 uiflow2 hostreference",
+      "kind": "host-software-reference",
+      "notes": "Original actual acquisition identity; fetchedfullHTML/JSON remains privatecache, no false archiveURL. UIFlow2 actual403 remains failed, and host software is not STM32factory or guestexecution."
+    },
+    {
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "id": "burner-device-categories",
+      "title": "ManufacturerBurner55category actual shared snapshot",
+      "kind": "firmware-category-metadata",
+      "notes": "Original actualHTTPidentity reused; only55device categories, not everyfirmware/version or factory/community index. ExactM122/name/doc-tail queries have zerohits in this bounded categorylevel snapshot. RawrequestId/rawJSON stays private, no globalabsence claim."
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "retained-own-source",
+      "url": "https://docs.m5stack.com/en/products/sku/M122",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/official-docs-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8e0c5b33-5d50-4457-a094-a9dd4c3bbff5.jpg?v=1661505781",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_37706cae-d90e-4e8c-bb7d-a8b0989bd1c0.jpg?v=1661505781",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_5d78150c-d91c-4327-8e3d-5421a80ae228.jpg?v=1661505781",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-2.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_0da706b2-b19a-453d-87c1-4433ce415baa.jpg?v=1661505782",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_e21ff8da-f882-4903-8905-a04c4fe9bf4d.jpg?v=1661505780",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2295800f-1a2a-4f12-a590-cd8830558794.jpg?v=1661505780",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_dc2311ab-eafb-4d43-b782-effff38027bb.jpg?v=1661505780",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f33e52f1-2e92-445e-89d6-f3711d4a07b6.jpg?v=1661505781",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_bc91b583-c77e-40d6-8c97-0d02d886bf87.jpg?v=1661505781",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-photo-8.webp"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "retained-own-source",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/549/Sch_4IN8OUT.pdf",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-schematic.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "retained-own-source",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/969/4in8out.pdf",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-dimensions.pdf"
+    },
+    {
+      "id": "host-driver-defines",
+      "sourceId": "host-driver-defines",
+      "role": "retained-own-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.h",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-driver.h"
+    },
+    {
+      "id": "host-driver-implementation",
+      "sourceId": "host-driver-implementation",
+      "role": "retained-own-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-4IN8OUT/d404bf5b74f26d607afddc3a0de0903b57ebce9a/src/MODULE_4IN8OUT.cpp",
+      "localUrl": "./assets/m5stack-module-4in8out-m122/reference-driver.cpp"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M122自身照片/尺寸图有界54×54×19.7mm模块及随附13个可插2P端子；内部层叠/隐藏触点/制造公差、主机供电与真实客体I2C行为未验收。",
+    "M5Bus30P、13个KF2EDGR-2.54-2P板座及13个KF2EDGK-2.54-2P插头分别建模；局部pin1/插合未闭合全部禁连，不把逻辑I2C当作Grove/Qwiic互配。",
+    "9–24V独立输入、MP1584宿主5V3A、8路低侧MOS最大1A/路与8A总量及4路共地无源触点输入为制造商资料，未实现电源预算/反灌/电路仿真。",
+    "13个随附端子停放仅为展示布局，未经插合/散热/负载/机械动作验证。模块主尺寸和整个包含端子展示边界分别核对，不缩放针距凑外框。",
+    "自身平面印刷只放在相应有限承载面，凸起元件/触点/连接座另建体积，未知PCB层叠和隐藏触点保留UNKNOWN。原厂普通商品/芯片标记不重新生成。",
+    "原色/金色/透明紫色外壳、展开和CPU Three导出用于视觉检查；无浏览器GPU/固件烧录/真实客体/物理互配验收。"
+  ]
+}

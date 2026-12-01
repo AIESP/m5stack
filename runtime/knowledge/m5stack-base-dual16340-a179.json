@@ -1,0 +1,633 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-base-dual16340-a179",
+  "kind": "accessory",
+  "catalogId": "m5stack-base-dual16340-a179",
+  "title": "M5Stack Base Dual16340 · A179",
+  "summary": "PARTIAL：自身54mm双16340底座、30公针和GPIO/UART双Grove口外观；两节随附700mAh电芯0/2、隐藏PCB/电源路由/插合及客体行为未知。",
+  "summarySourceIds": [
+    "docs",
+    "store",
+    "dimensions",
+    "photo-7",
+    "photo-11"
+  ],
+  "updatedAt": "2026-11-30T16:59:02Z",
+  "hardwareRevision": "A179 / ownschematicv0.2; exactmanufacturedboardrevision unverified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A179",
+    "sourceProposal": "050",
+    "originalElectronicClassificationProposal": "electronic-model-055",
+    "visualOnly": true
+  },
+  "facts": [
+    {
+      "id": "included-functional-resources",
+      "label": "随附功能资源",
+      "value": {
+        "base": 1,
+        "cells": 2,
+        "cellCapacityMah": 700,
+        "cellArrangement": "parallel",
+        "cellNominalV": 3.7,
+        "cellsModeledQuantity": 0,
+        "cellsExcludedAsConsumable": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "store",
+        "photo-0"
+      ],
+      "notes": "Nominal1400mAh fromtwo700mAhparallel cells, not7.4Vseries. Sourceposter only shows installedcell appearance; hidden cell/carrier geometry not reconstructed."
+    },
+    {
+      "id": "nominal-body",
+      "label": "自身规格与尺寸图壳体",
+      "value": [
+        54,
+        54,
+        21
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "dimensions"
+      ],
+      "unit": "mm",
+      "notes": "Own drawing also labels20.8/20mm levels; visible pins protrude above21mm. Complete photo-estimated loaded envelope is54.012×54.712×26.63mm, separately measured, not forced into21mm."
+    },
+    {
+      "id": "own-mounting-and-access-holes",
+      "label": "自身图纸孔位尺寸",
+      "value": {
+        "cornerPitchMm": [
+          44,
+          44
+        ],
+        "cornerD3Mm": 3,
+        "centerRoundHoleD3_2Mm": 3.2,
+        "sideBoreDiameterMm": 4.85,
+        "sideBoreOffsetsMm": [
+          -8,
+          0,
+          8
+        ],
+        "rearCenterPitchMm": 17,
+        "backLatchPitchMm": 20
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "notes": "Drawing dimensions do not independently establish physical assembly tolerances; source-visible bores/keyholes are geometry, not a texture."
+    },
+    {
+      "id": "own-external-ports",
+      "label": "两外部Grove口类型",
+      "value": {
+        "count": 2,
+        "physical": "HY2.0-4P",
+        "ports": [
+          "PORT.B GPIO",
+          "PORT.C UART"
+        ],
+        "externalI2cPort": false,
+        "automaticQwiicCompatibility": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "photo-7",
+        "photo-11"
+      ],
+      "notes": "Grove housing equality alone cannot supply I2C/Qwiic compatibility. Some other Grove GPIO/UART devices may be conditionally usable only after pinsequence, voltage/logic/current and host routing checks."
+    },
+    {
+      "id": "grove-color-logical-table",
+      "label": "原厂颜色逻辑表",
+      "value": {
+        "black": "GND",
+        "red": "5V",
+        "portB": {
+          "yellow": "OUTPUT",
+          "white": "INPUT"
+        },
+        "portC": {
+          "yellow": "TXD",
+          "white": "RXD"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-11"
+      ],
+      "notes": "Wire-color logical definitions, not a verified local3D physicalpin1 view. Allanchors remain disabled."
+    },
+    {
+      "id": "internal-ina226",
+      "label": "内部INA226总线",
+      "value": {
+        "device": "INA226",
+        "bus": "host internal M-Bus I2C",
+        "mbusLogicalPins": [
+          17,
+          18
+        ],
+        "exampleAddress7bit": "0x45"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "quickstart"
+      ],
+      "notes": "Internalbus resources differ from the external GPIO/UARTGrove ports. Multiple0x45devices would need explicitsame-hostbus collision handling; no address-change facility inferred."
+    },
+    {
+      "id": "host-core-s3-example",
+      "label": "明确CoreS3主机例程",
+      "value": {
+        "host": "CoreS3",
+        "sda": "G12",
+        "scl": "G11",
+        "bus": "M5.In_I2C",
+        "library": "M5Unified",
+        "ina226Address": "0x45"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "quickstart"
+      ],
+      "notes": "Officialexample namesCoreS3 and warns that host pin configurations differ. No guest image fetched/run and no generichostpinmap promoted from this example."
+    },
+    {
+      "id": "schematic-host-symbol-scope",
+      "label": "原理图宿主符号与电源域",
+      "value": {
+        "gpioPortSymbols": [
+          "G36",
+          "G26"
+        ],
+        "uartHostSymbolScope": "ownschematic, host-dependent",
+        "rails": [
+          "BUS_5V",
+          "BAT",
+          "BAT_OUT",
+          "HPWR",
+          "3V3",
+          "GND"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "docs"
+      ],
+      "notes": "Symbol labels and M-Bus logicaltable are retained separately; no universal electrical continuity, physicalpin1, safe multi-source power path or host fit is inferred."
+    },
+    {
+      "id": "power-protection-doc-facts",
+      "label": "原厂电源/保护声明",
+      "value": {
+        "protectionIc": "DW01A",
+        "powerControl": "slide switch",
+        "batteryChargeCutoffV": "4.2±0.03",
+        "ratedCellVoltageV": 3.7,
+        "standardChargeC": 0.2,
+        "standardDischargeC": 0.2,
+        "maxDischargeC": 3.0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ],
+      "notes": "Documentation claims only; no charging/thermal/overcurrent/reverse-polarity simulator or realhardware acceptance. Source temperature/rated-current conditions are not a certified safe system budget."
+    },
+    {
+      "id": "version-consumable-change",
+      "label": "原厂版本记录",
+      "value": "2026-09-22 changed two suppliedM3screw sizes20/22mm to28/30mm; extra screws/hexkey excluded asconsumables.",
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "cad-source-survey",
+      "label": "固定完整制造商CAD目录调查",
+      "value": {
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "rootTree": "837fdeba5f389698e5e311e479f1b56339038779",
+        "entries": 1002,
+        "truncated": false,
+        "exactAcceptedA179Cad": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-hardware-fixed-tree"
+      ],
+      "notes": "Exactpath absence in this boundedtree is not proof of universal absence; no genericBasic bottom or A014-D substitutions."
+    },
+    {
+      "id": "firmware-source-survey",
+      "label": "固件调查边界",
+      "value": {
+        "manufacturerBurnerDevices": 55,
+        "exactA179NameMatches": 0,
+        "independentBaseCpuIdentified": false,
+        "hostExampleDifferent": true,
+        "guestBinaryFetched": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata",
+        "schematic",
+        "quickstart"
+      ],
+      "notes": "Burnerindex reuse retains its13:59:20.136470Z actualUTC; no newfetch claimed. HostArduino source is not a base firmware image."
+    },
+    {
+      "id": "own-partial-geometry",
+      "label": "源照片有限可见重建",
+      "value": {
+        "nativeClosedPositiveSolids": 86,
+        "completeThreeMeshes": 94,
+        "finitePhotoSupportRays": 7944,
+        "ownVisibleTargets": 68,
+        "completeCloserForeignNegatives": 68,
+        "cornerThroughPaths": 4,
+        "sideBores": 9,
+        "rearPanelPaths": 5
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-6",
+        "photo-7",
+        "photo-8",
+        "photo-9",
+        "photo-11",
+        "dimensions"
+      ],
+      "method": "Own registered finitePCB/paper planes, separatevisibleposts/elbows/Grovecontacts/headvolumes, truecasebores/keyslots and generatedphoto-based moldedcontours; actualThree identity/ray/support/wholefocus.",
+      "uncertainty": "About±0.6mm photo-plane registration;26.6mmheaderheight, bodywall/cavity, socketdepth/hiddencontacts and0.13moldeddepth are estimates. Not nativeCAD or physicalmating."
+    },
+    {
+      "id": "all-disabled-connection-plan",
+      "label": "模拟器连接方案",
+      "value": "Visual-only anchorsdisabled. Model exact host M-Bus supply and internalI2C separately; modelPORT.BGPIO andPORT.CUART asdifferent endpoint resources. Hubs and daisy chains require explicit signal adapters/bus topology, no autoconnection by housing.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "quickstart"
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "id": "source-package-change-20260922",
+      "releaseDate": "2026-09-22",
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "changes": "Extra suppliedM3screw lengths changed20/22mm→28/30mm; userexcludedconsumables, no modeledmechanicalrevisioninferred."
+    }
+  ],
+  "sources": [
+    {
+      "id": "photo-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_01.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_01.webp",
+      "fetchedAt": "2026-11-30T15:22:05Z",
+      "mediaType": "image/webp",
+      "bytes": 139582,
+      "sha256": "6119e43631a831f3adacc63444da638f71971fa6be53b931a9836e5beeccea59",
+      "status": "fetched",
+      "archiveName": "reference-photo-0.webp",
+      "title": "ExactA179 photo-0",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_02.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_02.webp",
+      "fetchedAt": "2026-11-30T15:22:06Z",
+      "mediaType": "image/webp",
+      "bytes": 59184,
+      "sha256": "5413f2719ed34016a5e80848fe15d3a14e37be79070f65a505be08b04f90d37e",
+      "status": "fetched",
+      "archiveName": "reference-photo-1.webp",
+      "title": "ExactA179 photo-1",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_05.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_05.webp",
+      "fetchedAt": "2026-11-30T15:22:10Z",
+      "mediaType": "image/webp",
+      "bytes": 64426,
+      "sha256": "361b7ea9a37278096027d570b5dc7d8397a3e7612deaf58de681363580e1fd43",
+      "status": "fetched",
+      "archiveName": "reference-photo-4.webp",
+      "title": "ExactA179 photo-4",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_06.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_06.webp",
+      "fetchedAt": "2026-11-30T15:22:10Z",
+      "mediaType": "image/webp",
+      "bytes": 61686,
+      "sha256": "1f100a7adac93c8682576091a6f28d754b457977a7353cdf7b4be160e2d21fb8",
+      "status": "fetched",
+      "archiveName": "reference-photo-5.webp",
+      "title": "ExactA179 photo-5",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_07.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_07.webp",
+      "fetchedAt": "2026-11-30T15:22:16Z",
+      "mediaType": "image/webp",
+      "bytes": 53046,
+      "sha256": "3e2e767b44d3f6394d6f7f989839df95aaa0b44bf8aa2a29166784610abcb122",
+      "status": "fetched",
+      "archiveName": "reference-photo-6.webp",
+      "title": "ExactA179 photo-6",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_08.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_08.webp",
+      "fetchedAt": "2026-11-30T15:22:16Z",
+      "mediaType": "image/webp",
+      "bytes": 55172,
+      "sha256": "a7fb9e0df655828ec9336ef95abe0e77b4d14e2c065f562d09ca9eec0bb51c05",
+      "status": "fetched",
+      "archiveName": "reference-photo-7.webp",
+      "title": "ExactA179 photo-7",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_09.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_09.webp",
+      "fetchedAt": "2026-11-30T15:22:16Z",
+      "mediaType": "image/webp",
+      "bytes": 40412,
+      "sha256": "3ee590f2a3a448dbf8e9bd6bb5818c2f619ce1659ae08b4a26852a2393c00a8e",
+      "status": "fetched",
+      "archiveName": "reference-photo-8.webp",
+      "title": "ExactA179 photo-8",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_10.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_10.webp",
+      "fetchedAt": "2026-11-30T15:22:16Z",
+      "mediaType": "image/webp",
+      "bytes": 46008,
+      "sha256": "4c70ab10770c1ef388e31d99c10ead3b4e412b7707336df9cf9dee3baef989b6",
+      "status": "fetched",
+      "archiveName": "reference-photo-9.webp",
+      "title": "ExactA179 photo-9",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-10",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_11.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_11.webp",
+      "fetchedAt": "2026-11-30T15:22:23Z",
+      "mediaType": "image/webp",
+      "bytes": 37980,
+      "sha256": "1a91d18529196107565d2ca11d36ab40f5e1ed64786ce1adf360e91785864e13",
+      "status": "fetched",
+      "archiveName": "reference-photo-10.webp",
+      "title": "ExactA179 photo-10",
+      "kind": "manufacturer-source"
+    },
+    {
+      "id": "photo-11",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_12.webp",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_main_pictures_12.webp",
+      "fetchedAt": "2026-11-30T15:22:23Z",
+      "mediaType": "image/webp",
+      "bytes": 40480,
+      "sha256": "86c7c401431eba990e9a780a3a6cc461efa7da5e1f4e02f6170a70fbf4011a59",
+      "status": "fetched",
+      "archiveName": "reference-photo-11.webp",
+      "title": "ExactA179 photo-11",
+      "kind": "manufacturer-source"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_model_size.pdf",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_model_size.pdf",
+      "fetchedAt": "2026-11-30T15:22:23Z",
+      "mediaType": "application/pdf",
+      "bytes": 78511,
+      "sha256": "0e50114e01b5a6d607e69a89cc647334324c3a6db3e7799f0fea5e195f687e52",
+      "status": "fetched",
+      "id": "dimensions",
+      "archiveName": "reference-dimensions.pdf",
+      "title": "ExactA179 dimensions",
+      "kind": "manufacturer-source"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/SCH_Base_Dual_16340_v0.2_2025_11_17_11_56_09.pdf",
+      "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/SCH_Base_Dual_16340_v0.2_2025_11_17_11_56_09.pdf",
+      "fetchedAt": "2026-11-30T15:22:31Z",
+      "mediaType": "application/pdf",
+      "bytes": 153180,
+      "sha256": "664890a509ac3303383cd074bace46a8637fbdef270a3f06b7564ae5f48c1354",
+      "status": "fetched",
+      "id": "schematic",
+      "archiveName": "reference-schematic.pdf",
+      "title": "ExactA179 schematic",
+      "kind": "manufacturer-source"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/A179",
+      "finalUrl": "https://docs.m5stack.com/en/base/Base_Dual_16340",
+      "fetchedAt": "2026-11-30T15:20:06Z",
+      "mediaType": "text/html",
+      "bytes": 138931,
+      "sha256": "244198f3649707fa72192f7d96b3c52892e694d47f5e0b45da2a38fd5ebc3284",
+      "status": "fetched",
+      "id": "docs",
+      "archiveName": "docs.html",
+      "title": "ExactA179 docs",
+      "kind": "manufacturer-source",
+      "notes": "Actual response receipt; concise facts and source product-only photos retained; full dynamic response omitted, archiveName identifies fetched bytes only."
+    },
+    {
+      "url": "https://shop.m5stack.com/products/base-dual-16340-1400-mah.json",
+      "finalUrl": "https://shop.m5stack.com/products/base-dual-16340-1400-mah.json",
+      "fetchedAt": "2026-11-30T15:20:06Z",
+      "mediaType": "application/json",
+      "bytes": 14885,
+      "sha256": "889f6a2d9d2da89bf27b65ff3c528389a65d23da23a432b2e5658c68b09fc863",
+      "status": "fetched",
+      "id": "store",
+      "archiveName": "store.json",
+      "title": "ExactA179 store",
+      "kind": "manufacturer-source",
+      "notes": "Actual response receipt; concise facts and source product-only photos retained; full dynamic response omitted, archiveName identifies fetched bytes only."
+    },
+    {
+      "id": "manufacturer-hardware-fixed-tree",
+      "title": "M5_Hardware fixed complete tree; exact C001/A179 CAD not found",
+      "kind": "manufacturer-repository-metadata",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/837fdeba5f389698e5e311e479f1b56339038779?recursive=1",
+      "finalUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/837fdeba5f389698e5e311e479f1b56339038779?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:31:35Z",
+      "mediaType": "application/json",
+      "sha256": "d703dac2dac358e956ab567421cc0e41805d52ec5831b080518ddc67228b95a8",
+      "bytes": 246017,
+      "archiveName": "hardware-fixed-tree.json",
+      "revision": {
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "rootTree": "837fdeba5f389698e5e311e479f1b56339038779"
+      },
+      "notes": "1002 entries, not truncated; related BasicV27 bottom and A014-D assets are not accepted as exact C001-C2. Repository MIT license does not relicense manufacturer product photos."
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "title": "Actual reused public Burner 55-device index",
+      "kind": "manufacturer-firmware-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "finalUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:20.136470Z",
+      "mediaType": "application/json",
+      "sha256": "a078a994d2381f0576275aa9810b0549a3327e30f9c21c0876babdbd7411752b",
+      "bytes": 13272,
+      "archiveName": "burner-devices.json",
+      "notes": "Reused exact earlier acquisition UTC/SHA from stack lane; not a new HTTP fetch. No exact C001-C2/A179/Base_Bottom_v1.1/Base_Dual_16340 device-name match. Raw requestId omitted from public source curation. This bounded index does not prove no firmware exists."
+    },
+    {
+      "id": "quickstart",
+      "url": "https://docs.m5stack.com/en/arduino/projects/base/base_dual_16340",
+      "finalUrl": "https://docs.m5stack.com/en/arduino/projects/base/base_dual_16340",
+      "fetchedAt": "2026-11-30T15:30:30Z",
+      "mediaType": "text/html",
+      "bytes": 407096,
+      "sha256": "95e75d8117578027d6002bb9eadcda470f9cad425f0f1ab463e86b217f49df61",
+      "status": "fetched",
+      "title": "Own A179 Arduino CoreS3 quickstart",
+      "kind": "manufacturer-source",
+      "archiveName": "quickstart.html",
+      "notes": "Actual CoreS3 host example usesG12/G11 onM5.In_I2C at0x45; not a base factory image, not a universalhostpinmap. Raw dynamic navigation omitted."
+    },
+    {
+      "id": "uiflow2",
+      "title": "A179 UiFlow2 documentation acquisition failed",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/module16340.html",
+      "kind": "manufacturer-linked-software-documentation",
+      "status": "failed",
+      "attemptedAt": "2026-11-30T15:30:30Z",
+      "error": "HTTP Error 403: Forbidden",
+      "notes": "One observed403; stopped without identity changes or access-bypass retry. No contents treated as fetched."
+    }
+  ],
+  "assets": [
+    {
+      "id": "own-drawing",
+      "sourceId": "dimensions",
+      "role": "manufacturer-own-dimension-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/A179_Base_Dual_16340_model_size.pdf",
+      "localUrl": "./assets/m5stack-base-dual16340-a179/reference-dimensions.pdf"
+    },
+    {
+      "id": "own-schematic",
+      "sourceId": "schematic",
+      "role": "manufacturer-own-logical-schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1251/SCH_Base_Dual_16340_v0.2_2025_11_17_11_56_09.pdf",
+      "localUrl": "./assets/m5stack-base-dual16340-a179/reference-schematic.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-cells",
+      "label": "两节随附电芯及内部支架",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "docs"
+      ],
+      "notes": "Twofunctional700mAhcells0/2modeled, notconsumables; no inventedinternaldimensions or batteryholder/spring geometry."
+    },
+    {
+      "id": "full-board-layout",
+      "label": "完整PCB背面/层叠",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-7",
+        "schematic"
+      ],
+      "notes": "Only visible blackfront is source-reconstructed; backsideUNKNOWN and circuitsnotemulated."
+    },
+    {
+      "id": "local-pin1-and-hostmap",
+      "label": "本地pin1与逐宿主兼容路由",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "quickstart"
+      ],
+      "notes": "LogicalM-Bus numbers and CoreS3example do not establish3D pinpose or otherhosts."
+    },
+    {
+      "id": "mating-and-gpu",
+      "label": "实体插合与GPU",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "notes": "Sourcefamily/nominaldimensions do not certify physicalfit or WebGL pixelbehavior."
+    },
+    {
+      "id": "guest-electric-power",
+      "label": "客体固件/电池/保护行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata",
+        "schematic"
+      ],
+      "notes": "No firmwarebinary/guest, INA226telemetry, GPIO/UART transaction, charge/discharge or thermal/protection acceptance."
+    },
+    {
+      "id": "failed-uiflow-doc",
+      "label": "未取到的UiFlow2文档",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "uiflow2"
+      ],
+      "notes": "403contents never treatedasfetched; no retry/bypass."
+    }
+  ],
+  "collectionNotes": [
+    "Actualsourcebytes/UTC/SHA retained; manufacturer photos/drawings retainrights, no blanketMITimage licensing.",
+    "PORT.BGPIO/PORT.CUART do not becomeI2C/Qwiic merely byHY2.0housing. InternalINA2260x45 resourceplan isseparate fromGrove endpoints.",
+    "Original sourceproposal050 differs fromelectronicclassification055 andfuture deliverybatch number. No modelpublicationcredit beforeformalnativebatch.",
+    "Oldfullviewerfocus inputs retained: initialassembledcamera couldviewthelabel througharealkeyhole atminimumdistance. Diagnosticlabelmovedsideways; assembledsourcepanelsnowoccludeit andthecompleteexpandedscene exposes21/21withoutomittingmeshes."
+  ]
+}

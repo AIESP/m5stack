@@ -1,0 +1,1272 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-base-ac-power-k116",
+  "kind": "accessory",
+  "catalogId": "m5stack-base-ac-power-k116",
+  "title": "M5Stack Base AC Power · K116",
+  "summary": "K116 AC 电源底座提供厂家声明的 5V/1A 与 12V/0.3A 输出。当前为有限主体外观：完整保留原厂底壳 CAD，侧板、白色载板与接口按本件照片补充，内部转换器和真实 PCB 布局未知，未模拟供电或保护行为。",
+  "summarySourceIds": [
+    "docs",
+    "manufacturer-cad",
+    "photo-0"
+  ],
+  "updatedAt": "2026-11-28T12:52:44Z",
+  "hardwareRevision": "Supplied revision unspecified; nativeCAD immutablecommit is a source revision only",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "K116",
+    "sourceProposal": "042"
+  },
+  "facts": [
+    {
+      "id": "exact-sku",
+      "label": "Exact manufacturer SKU",
+      "value": {
+        "manufacturer": "M5Stack",
+        "sku": "K116",
+        "name": "Base AC Power",
+        "includes": [
+          "1 x Base AC Power"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "input-output",
+      "label": "Manufacturer electrical declarations",
+      "value": {
+        "input": "AC100–230V",
+        "outputs": [
+          "DC5V1A",
+          "DC12V0.3A"
+        ],
+        "acConnector": "AC-018E",
+        "builtInFuse": "250V1A",
+        "typicalEfficiency": "82%",
+        "voltageAccuracy": "±1%",
+        "indicator": "Red"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Manufacturer declarations only; no guest supply/load/fuse/surge/EMC/isolation/thermal/safety simulation or hardwarevalidation. No ACinletmate/cord listed as included."
+    },
+    {
+      "id": "article-envelope",
+      "label": "Official article product envelope",
+      "value": {
+        "width": 56,
+        "height": 54,
+        "depth": 33
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "mm",
+      "notes": "Exact article/hero scope. Different from 54body dimensiondrawing and native54x54x27 bottom; no CAD scaling used to conceal differences."
+    },
+    {
+      "id": "drawing-scopes",
+      "label": "Own dimensiondrawing scope",
+      "value": {
+        "bodyWidthDepthMm": [
+          54,
+          54
+        ],
+        "bodyHeightMm": 26,
+        "overallHeightMm": 32.5,
+        "outerMountCenterSpacingMm": [
+          44,
+          44
+        ],
+        "frontMountHoleDiameterMm": 3.1,
+        "backMountHoleDiameterMm": 2.64
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "notes": "Front/back steppedbores are not one uniform3.1mm throughhole; suppliednativeCAD remains unchanged."
+    },
+    {
+      "id": "literal-bus-pinmap",
+      "label": "Exact source M5-Bus table",
+      "value": [
+        [
+          "GND",
+          1,
+          2,
+          "NC"
+        ],
+        [
+          "GND",
+          3,
+          4,
+          "NC"
+        ],
+        [
+          "GND",
+          5,
+          6,
+          "NC"
+        ],
+        [
+          "NC",
+          7,
+          8,
+          "NC"
+        ],
+        [
+          "NC",
+          9,
+          10,
+          "NC"
+        ],
+        [
+          "NC",
+          11,
+          12,
+          "3V3"
+        ],
+        [
+          "NC",
+          13,
+          14,
+          "NC"
+        ],
+        [
+          "NC",
+          15,
+          16,
+          "NC"
+        ],
+        [
+          "NC",
+          17,
+          18,
+          "NC"
+        ],
+        [
+          "NC",
+          19,
+          20,
+          "NC"
+        ],
+        [
+          "NC",
+          21,
+          22,
+          "NC"
+        ],
+        [
+          "NC",
+          23,
+          24,
+          "NC"
+        ],
+        [
+          "HPWR",
+          25,
+          26,
+          "NC"
+        ],
+        [
+          "HPWR",
+          27,
+          28,
+          "5V"
+        ],
+        [
+          "HPWR",
+          29,
+          30,
+          "BAT"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Literal documentnumbering, not verified local3D insertionview. HPWR/3V3/BAT labels do not establish converterroute/charger/sourcearbitration/logic tolerance."
+    },
+    {
+      "id": "compatibility-topology",
+      "label": "Powerbase and physicaltopology",
+      "value": "Documentdescribes supply for M5maincontrollers. Review eachhost voltage direction, currentbudget, HPWR/BAT interaction and mechanicalstack separately. M-Bus stack shape does not establish universalhostcompatibility. No Grove/Qwiic/I2C/UART hub or passivedaisychain behavior.",
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Scope inference from exactproductinterfaces and powerdeclarations, not implemented transport or validated physicalmating."
+    },
+    {
+      "id": "net-weight",
+      "label": "Manufacturer netmass",
+      "value": 81,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "native-cad-scope",
+      "label": "Complete native bottom CAD retained",
+      "value": {
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "repoPath": "Products/K116_Base_AC_Power/Structures/Base_AC_Power_Bottom_Shell.stl",
+        "triangles": 15450,
+        "boundsNativeCoordinates": [
+          [
+            -27.0,
+            -27.0,
+            0.0
+          ],
+          [
+            27.0,
+            27.0,
+            27.0
+          ]
+        ],
+        "sourceOriginalSha256": "08a2cc659ad354e78a96d18eaffdcd0d33106a54d0bdb9eabd52820e3270ac10",
+        "publicGeometrySha256": "c176ed7aa9a9c41133569322728d10563bbeddbef63cbce1a03bfab7a7243e1d",
+        "transform": {
+          "matrixRows": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "scaled": false
+        },
+        "license": "RepositoryrootMIT"
+      },
+      "unit": "mm",
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad",
+        "hardware-repo-license",
+        "dimensions"
+      ],
+      "method": "FreshimmutabletargetSTL count and everytriangle/normal/attribute byte retained after non-geometric80byteheader metadata removal; modelnativevertex output checked zeroerror. UnitlessSTL independentlymatched to own54mm drawing. Identitytransform/no scaling.",
+      "notes": "Nativefile is only bottomfloor/cornerposts/retainers. Fourpanels/whitecarrier/inlet/headers are ownphoto/drawing estimates, not exactmanufacturerassembly. CADMIT does not license sourcephotography."
+    },
+    {
+      "id": "own-source-carrier-features",
+      "label": "Own source geometry calibration/features",
+      "value": {
+        "outerCalibration": {
+          "officialDimensionSourceId": "dimensions",
+          "sourceBoresPx": [
+            [
+              205.0,
+              199.0
+            ],
+            [
+              609.0,
+              199.0
+            ],
+            [
+              607.0,
+              603.0
+            ],
+            [
+              203.0,
+              603.0
+            ]
+          ],
+          "worldBoresMm": [
+            [
+              -22.0,
+              22.0
+            ],
+            [
+              22.0,
+              22.0
+            ],
+            [
+              22.0,
+              -22.0
+            ],
+            [
+              -22.0,
+              -22.0
+            ]
+          ],
+          "sourcePixelToWorldHomography": [
+            [
+              0.10891089108910891,
+              0.0005391628271738058,
+              -44.43402607587492
+            ],
+            [
+              1.0244832431166654e-17,
+              -0.10891089108910895,
+              43.673267326732685
+            ],
+            [
+              3.9972026089114564e-19,
+              2.0183894361830127e-19,
+              1.0
+            ]
+          ],
+          "toleranceMm": 0.25,
+          "method": "Ownofficial44x44mm outermounting centers, independentfromraisedinnerfittedheads/header tips."
+        },
+        "sourceAnnularFeatures": 164,
+        "photoSupportedInnerCuts": 163,
+        "unconfirmedCore": [
+          {
+            "id": "source-annular-feature-100",
+            "group": "central-drill-grid",
+            "sourcePixel": [
+              289.0,
+              516.0
+            ],
+            "centerMm": [
+              -12.680570532300756,
+              -12.524752475247528
+            ],
+            "radiusMm": 0.48,
+            "status": "opening-unconfirmed",
+            "notes": "Ownsource5 coremedian127 versus neighbouringdarkbores; realannularmark visible but openvsfilled core unresolved. Preservephotoappearance, no throughcut/PCBvoidclaim. No changedthreshold to force164holes."
+          }
+        ],
+        "raisedBlackHeads": {
+          "sourceIds": [
+            "photo-0",
+            "photo-4",
+            "photo-5"
+          ],
+          "count": 2,
+          "sourceCentersPx": [
+            [
+              224,
+              304
+            ],
+            [
+              224,
+              422
+            ]
+          ],
+          "worldCentersMm": [
+            [
+              -19.874080972453683,
+              10.564356435643559
+            ],
+            [
+              -19.810459758847173,
+              -2.287128712871293
+            ]
+          ],
+          "classification": "Two observedraisedblackfixedheads/retainers, not openbores. Exactfastenertype/hiddenstem/hiddenhole unknown."
+        },
+        "fittedSilverHeads": {
+          "count": 4,
+          "sourcePixels": [
+            [
+              241,
+              199
+            ],
+            [
+              574,
+              199
+            ],
+            [
+              238,
+              603
+            ],
+            [
+              570,
+              603
+            ]
+          ],
+          "scope": "Observedfittedheads, not outer44mm calibrationpoints. Hiddenlength/threadunknown."
+        },
+        "mbus": {
+          "sourceId": "photo-5",
+          "leftSmtFootCenterXpx": 550.5,
+          "rightSmtFootCenterXpx": 610.5,
+          "pcbPlaneCenterPixelX": 580.5,
+          "pcbReferenceYpx": 400,
+          "worldCenterMm": [
+            19.004411332222322,
+            0.10891089108910987
+          ],
+          "estimatedCenterXMm": 19.0,
+          "toleranceMm": 0.3,
+          "method": "Own opposite visible PCB-level solderfoot columns, not raisedpin tips; independentlycalibrated by own44mm outerborecenters. 20.9mm universaldefault not used.",
+          "contacts": 30,
+          "rows": 2,
+          "columns": 15,
+          "estimatedPitchMm": 2.54,
+          "pitchUncertaintyMm": 0.08
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-4",
+        "photo-5",
+        "dimensions"
+      ],
+      "method": "Actual exactSKU source5 outer44mm mountingcenters calibrate PCB-levelsolderfeet, not raisedheader tips. Reviewed163 innerdarkcore openings, onegrayannulus openingunconfirmed leftsolid,2raisedblackheads not holes; rejected181Hough proposals retained.",
+      "uncertainty": "Optics/parallax/lighting uncalibrated; PCBoutline/thickness/reverse/layers unknown; holecenters±.25mm/radii±.15mm, Mbuscenter±.3mm, connectorhiddenprofile/depth±1.5mm. No1:1/physicalfit.",
+      "notes": "Active measurement source references normalized through exact frozen originalAcquisitionId aliases. Full original KB and acquisition measurement JSON are preserved as inactive archives in docs/platform/evidence/accessory-resume-original042/K116/kb-namespace-correction/namespace-receipt.json. Geometry, hardware values, source facts, time and all render inputs remain unchanged."
+    },
+    {
+      "id": "computed-preview-scope",
+      "label": "Computed wholepreview scope",
+      "value": {
+        "articleMm": [
+          56,
+          54,
+          33
+        ],
+        "drawingBodyMm": [
+          54,
+          54,
+          26
+        ],
+        "drawingFullHeightMm": 32.5,
+        "nativeBottomMm": [
+          54,
+          54,
+          27
+        ],
+        "computedPreviewMm": [
+          55.8,
+          54,
+          32.5
+        ],
+        "inletProjectionMm": 1.8,
+        "scope": "Preserve native54x54x27 fullgeometry. Derivedinlet projection1.8mm is ownphoto/drawing estimate, not an official56body dimension. 33vs32.5mm height conflict retained; no native scaling."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "dimensions",
+        "manufacturer-cad"
+      ],
+      "method": "Completeunscalednativebottom plus ownphoto-bounded1.8mm inletprojection and drawing32.5mm headerheight. ActualwholeBox3checked independently from nativeBox3; article56x54x33 remains separate.",
+      "uncertainty": "Inletprojection/profile/camera estimate, article/drawing scope difference unresolved. Computed55.8x54x32.5 is not reattributed to an officialdimension source."
+    },
+    {
+      "id": "own-static-u-slot",
+      "label": "Own inletpanel static U-profile",
+      "value": {
+        "sourceId": "photo-3",
+        "sourceCropXYXY": [
+          476,
+          341,
+          551,
+          436
+        ],
+        "darkThreshold": 70,
+        "sourceRegionCount": 4,
+        "pixelToPanelYZ": "Y=-(px-400)/(496/54), Z=26-(py-339)/(232/26); topedge-connectedslots extended to26.1mm fromuncroppedsource continuity",
+        "profileUncertaintyMm": 0.6,
+        "contours": [
+          {
+            "sourceCropContourPx": [
+              [
+                73,
+                29
+              ],
+              [
+                68,
+                29
+              ],
+              [
+                67,
+                30
+              ],
+              [
+                65,
+                30
+              ],
+              [
+                65,
+                68
+              ],
+              [
+                64,
+                69
+              ],
+              [
+                65,
+                71
+              ],
+              [
+                64,
+                72
+              ],
+              [
+                65,
+                73
+              ],
+              [
+                64,
+                74
+              ],
+              [
+                64,
+                82
+              ],
+              [
+                63,
+                83
+              ],
+              [
+                44,
+                83
+              ],
+              [
+                44,
+                85
+              ],
+              [
+                43,
+                86
+              ],
+              [
+                43,
+                90
+              ],
+              [
+                67,
+                90
+              ],
+              [
+                69,
+                88
+              ],
+              [
+                70,
+                88
+              ],
+              [
+                72,
+                84
+              ],
+              [
+                72,
+                51
+              ],
+              [
+                73,
+                50
+              ]
+            ],
+            "worldYZMm": [
+              [
+                -16.221774193548388,
+                22.525862068965516
+              ],
+              [
+                -15.67741935483871,
+                22.525862068965516
+              ],
+              [
+                -15.568548387096774,
+                22.413793103448278
+              ],
+              [
+                -15.350806451612904,
+                22.413793103448278
+              ],
+              [
+                -15.350806451612904,
+                18.155172413793103
+              ],
+              [
+                -15.241935483870968,
+                18.04310344827586
+              ],
+              [
+                -15.350806451612904,
+                17.81896551724138
+              ],
+              [
+                -15.241935483870968,
+                17.70689655172414
+              ],
+              [
+                -15.350806451612904,
+                17.594827586206897
+              ],
+              [
+                -15.241935483870968,
+                17.482758620689655
+              ],
+              [
+                -15.241935483870968,
+                16.586206896551722
+              ],
+              [
+                -15.133064516129032,
+                16.474137931034484
+              ],
+              [
+                -13.064516129032258,
+                16.474137931034484
+              ],
+              [
+                -13.064516129032258,
+                16.25
+              ],
+              [
+                -12.955645161290322,
+                16.13793103448276
+              ],
+              [
+                -12.955645161290322,
+                15.689655172413794
+              ],
+              [
+                -15.568548387096774,
+                15.689655172413794
+              ],
+              [
+                -15.786290322580646,
+                15.913793103448276
+              ],
+              [
+                -15.89516129032258,
+                15.913793103448276
+              ],
+              [
+                -16.112903225806452,
+                16.362068965517242
+              ],
+              [
+                -16.112903225806452,
+                20.060344827586206
+              ],
+              [
+                -16.221774193548388,
+                20.17241379310345
+              ]
+            ]
+          },
+          {
+            "sourceCropContourPx": [
+              [
+                0,
+                29
+              ],
+              [
+                0,
+                88
+              ],
+              [
+                2,
+                90
+              ],
+              [
+                6,
+                90
+              ],
+              [
+                7,
+                91
+              ],
+              [
+                12,
+                91
+              ],
+              [
+                13,
+                90
+              ],
+              [
+                14,
+                91
+              ],
+              [
+                15,
+                90
+              ],
+              [
+                23,
+                90
+              ],
+              [
+                24,
+                91
+              ],
+              [
+                27,
+                91
+              ],
+              [
+                27,
+                86
+              ],
+              [
+                26,
+                85
+              ],
+              [
+                26,
+                83
+              ],
+              [
+                8,
+                83
+              ],
+              [
+                6,
+                81
+              ],
+              [
+                6,
+                30
+              ],
+              [
+                4,
+                29
+              ]
+            ],
+            "worldYZMm": [
+              [
+                -8.274193548387096,
+                22.525862068965516
+              ],
+              [
+                -8.274193548387096,
+                15.913793103448276
+              ],
+              [
+                -8.491935483870968,
+                15.689655172413794
+              ],
+              [
+                -8.92741935483871,
+                15.689655172413794
+              ],
+              [
+                -9.036290322580646,
+                15.577586206896552
+              ],
+              [
+                -9.580645161290322,
+                15.577586206896552
+              ],
+              [
+                -9.689516129032258,
+                15.689655172413794
+              ],
+              [
+                -9.798387096774194,
+                15.577586206896552
+              ],
+              [
+                -9.90725806451613,
+                15.689655172413794
+              ],
+              [
+                -10.778225806451612,
+                15.689655172413794
+              ],
+              [
+                -10.887096774193548,
+                15.577586206896552
+              ],
+              [
+                -11.213709677419354,
+                15.577586206896552
+              ],
+              [
+                -11.213709677419354,
+                16.13793103448276
+              ],
+              [
+                -11.10483870967742,
+                16.25
+              ],
+              [
+                -11.10483870967742,
+                16.474137931034484
+              ],
+              [
+                -9.14516129032258,
+                16.474137931034484
+              ],
+              [
+                -8.92741935483871,
+                16.698275862068968
+              ],
+              [
+                -8.92741935483871,
+                22.413793103448278
+              ],
+              [
+                -8.709677419354838,
+                22.525862068965516
+              ]
+            ]
+          },
+          {
+            "sourceCropContourPx": [
+              [
+                65,
+                0
+              ],
+              [
+                65,
+                12
+              ],
+              [
+                69,
+                12
+              ],
+              [
+                70,
+                13
+              ],
+              [
+                73,
+                13
+              ],
+              [
+                73,
+                0
+              ]
+            ],
+            "worldYZMm": [
+              [
+                -15.350806451612904,
+                26.1
+              ],
+              [
+                -15.350806451612904,
+                24.43103448275862
+              ],
+              [
+                -15.786290322580646,
+                24.43103448275862
+              ],
+              [
+                -15.89516129032258,
+                24.31896551724138
+              ],
+              [
+                -16.221774193548388,
+                24.31896551724138
+              ],
+              [
+                -16.221774193548388,
+                26.1
+              ]
+            ]
+          },
+          {
+            "sourceCropContourPx": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                13
+              ],
+              [
+                2,
+                12
+              ],
+              [
+                6,
+                12
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "worldYZMm": [
+              [
+                -8.274193548387096,
+                26.1
+              ],
+              [
+                -8.274193548387096,
+                24.31896551724138
+              ],
+              [
+                -8.491935483870968,
+                24.43103448275862
+              ],
+              [
+                -8.92741935483871,
+                24.43103448275862
+              ],
+              [
+                -8.92741935483871,
+                26.1
+              ]
+            ]
+          }
+        ],
+        "scope": "Own visible static4slitregions/centralgraytongue, no input/flex/keying or truehiddenretainer inference."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3"
+      ],
+      "method": "Source3 frontpanel fourdarkslit contours mapped by own54mm face/26mm height calibration; onlyderivedpanel cut. Complete nativegeometry unchanged. Two independentgraytongue and fourfullentityclearance rays retained.",
+      "uncertainty": "Planarperspective/edge/shadow/cavitydepth estimate±.6mm. Staticshape only, hiddenhinge/material/flex/function unknown, noinput."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "K116 official exact-SKU product documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/K116",
+      "resolvedUrl": "https://docs.m5stack.com/en/base/Base_AC_Power",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:44:52Z",
+      "mediaType": "text/html",
+      "bytes": 133285,
+      "sha256": "a6ec5f212a0792a42d335fb7c42f9a44af50bc4bebe6e6e2181b5a8f33b5c91a",
+      "archiveName": "docs.html",
+      "kind": "product-doc-original",
+      "notes": " Originalacquisition metadata: {\"httpStatus\": 200, \"originalAcquisitionId\": \"docs-original\", \"requestStartedAt\": \"2026-11-28T12:44:38Z\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "K116 gallery 0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_01.webp",
+      "archiveName": "image-0.webp",
+      "kind": "official-product-photo",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:47:38Z",
+      "bytes": 141880,
+      "sha256": "bacbff8ef33a04bdcf8ed647d0fc15f847ab89951a348acb0db8994f8d6b5687",
+      "mediaType": "image/webp",
+      "notes": " Originalacquisition metadata: {\"discovery\": {\"heading\": \"\", \"originalDocsSha256\": \"a6ec5f212a0792a42d335fb7c42f9a44af50bc4bebe6e6e2181b5a8f33b5c91a\", \"sourceId\": \"docs-original\"}, \"httpStatus\": 200, \"originalAcquisitionId\": \"image-0\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "K116 gallery 1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_02.webp",
+      "archiveName": "image-1.webp",
+      "kind": "official-product-photo",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:47:38Z",
+      "bytes": 57794,
+      "sha256": "4ec7ab1714a8a3eb47ee1b266da07161df531ece4beba501b5f2b566bd2bc685",
+      "mediaType": "image/webp",
+      "notes": " Originalacquisition metadata: {\"discovery\": {\"heading\": \"\", \"originalDocsSha256\": \"a6ec5f212a0792a42d335fb7c42f9a44af50bc4bebe6e6e2181b5a8f33b5c91a\", \"sourceId\": \"docs-original\"}, \"httpStatus\": 200, \"originalAcquisitionId\": \"image-1\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "K116 gallery 3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_03.webp",
+      "archiveName": "image-3.webp",
+      "kind": "official-product-photo",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:47:38Z",
+      "bytes": 59584,
+      "sha256": "40d543bab88cbf69f53896fff4fef5880d3735a880b0e992493114844f478668",
+      "mediaType": "image/webp",
+      "notes": " Originalacquisition metadata: {\"discovery\": {\"heading\": \"\", \"originalDocsSha256\": \"a6ec5f212a0792a42d335fb7c42f9a44af50bc4bebe6e6e2181b5a8f33b5c91a\", \"sourceId\": \"docs-original\"}, \"httpStatus\": 200, \"originalAcquisitionId\": \"image-3\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "K116 gallery 4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_04.webp",
+      "archiveName": "image-4.webp",
+      "kind": "official-product-photo",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_04.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:47:38Z",
+      "bytes": 60922,
+      "sha256": "c54586348097f15222f6b36dbe92d52985838257e679a92f1af8efaa537f08da",
+      "mediaType": "image/webp",
+      "notes": " Originalacquisition metadata: {\"discovery\": {\"heading\": \"\", \"originalDocsSha256\": \"a6ec5f212a0792a42d335fb7c42f9a44af50bc4bebe6e6e2181b5a8f33b5c91a\", \"sourceId\": \"docs-original\"}, \"httpStatus\": 200, \"originalAcquisitionId\": \"image-4\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "K116 gallery 5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_05.webp",
+      "archiveName": "image-5.webp",
+      "kind": "official-product-photo",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_05.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:47:46Z",
+      "bytes": 116766,
+      "sha256": "4456e6b8bf89f384fe5bc6eeda55e12b01d8871243980a0d19225d0823fb8253",
+      "mediaType": "image/webp",
+      "notes": " Originalacquisition metadata: {\"discovery\": {\"heading\": \"\", \"originalDocsSha256\": \"a6ec5f212a0792a42d335fb7c42f9a44af50bc4bebe6e6e2181b5a8f33b5c91a\", \"sourceId\": \"docs-original\"}, \"httpStatus\": 200, \"originalAcquisitionId\": \"image-5\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "K116 Model Size 6",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1004/K116-acpower_page_01.png",
+      "archiveName": "image-6.png",
+      "kind": "official-technical-diagram",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1004/K116-acpower_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:47:44Z",
+      "bytes": 417176,
+      "sha256": "83c8e2404e823e0bc641e15a36abc14c60cf3a73a81ee273520122fe290011a2",
+      "mediaType": "image/jpg",
+      "notes": " Originalacquisition metadata: {\"discovery\": {\"heading\": \"Model Size\", \"originalDocsSha256\": \"a6ec5f212a0792a42d335fb7c42f9a44af50bc4bebe6e6e2181b5a8f33b5c91a\", \"sourceId\": \"docs-original\"}, \"httpStatus\": 200, \"originalAcquisitionId\": \"image-6\"}"
+    },
+    {
+      "id": "linked-pdf-0",
+      "title": "K116 Base AC Power Model Size PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1004/K116-acpower.pdf",
+      "archiveName": "linked-pdf-0.pdf",
+      "kind": "official-linked-document",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1004/K116-acpower.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:47:42Z",
+      "bytes": 75463,
+      "sha256": "4465707863193b92af649ba2692542d370a377983e0eff236a98d5933d3e4aa7",
+      "mediaType": "application/pdf",
+      "notes": " Originalacquisition metadata: {\"discovery\": {\"heading\": \"Model Size\", \"originalDocsSha256\": \"a6ec5f212a0792a42d335fb7c42f9a44af50bc4bebe6e6e2181b5a8f33b5c91a\", \"sourceId\": \"docs-original\"}, \"httpStatus\": 200, \"originalAcquisitionId\": \"linked-pdf-0\"}"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "K116 complete native bottom STL at current immutable official commit",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/K116_Base_AC_Power/Structures/Base_AC_Power_Bottom_Shell.stl",
+      "archiveName": "native-bottom-current.stl",
+      "kind": "manufacturer-cad",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/K116_Base_AC_Power/Structures/Base_AC_Power_Bottom_Shell.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:52:39Z",
+      "bytes": 772584,
+      "sha256": "08a2cc659ad354e78a96d18eaffdcd0d33106a54d0bdb9eabd52820e3270ac10",
+      "mediaType": "application/octet-stream",
+      "notes": " Originalacquisition metadata: {\"commit\": \"98f478a296bf1cd28f1adf86e13a711c9ebe02fa\", \"httpStatus\": 200, \"originalAcquisitionId\": \"current-k116-native\", \"repoPath\": \"Products/K116_Base_AC_Power/Structures/Base_AC_Power_Bottom_Shell.stl\"}"
+    },
+    {
+      "id": "hardware-repo-license",
+      "title": "Official hardware repository root license at exact current commit",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "archiveName": "LICENSE",
+      "kind": "source-license",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:52:44Z",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "mediaType": "text/plain",
+      "notes": " Originalacquisition metadata: {\"commit\": \"98f478a296bf1cd28f1adf86e13a711c9ebe02fa\", \"httpStatus\": 200, \"originalAcquisitionId\": \"hardware-repo-license\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "retained-dimensions",
+      "sourceId": "dimensions",
+      "role": "necessary-source-derivative-or-CADlicense",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1004/K116-acpower_page_01.png",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/dimensions.webp"
+    },
+    {
+      "id": "retained-docs-excerpt",
+      "sourceId": "docs",
+      "role": "source-derived-fact-or-geometry-audit",
+      "url": "https://docs.m5stack.com/en/products/sku/K116",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/docs-excerpt.json"
+    },
+    {
+      "id": "retained-manufacturer-cad-license",
+      "sourceId": "hardware-repo-license",
+      "role": "necessary-source-derivative-or-CADlicense",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/manufacturer-CAD-LICENSE.txt"
+    },
+    {
+      "id": "retained-measurements",
+      "sourceId": "docs",
+      "role": "source-derived-fact-or-geometry-audit",
+      "url": "https://docs.m5stack.com/en/products/sku/K116",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/measurements.json"
+    },
+    {
+      "id": "retained-native-geometry-audit",
+      "sourceId": "manufacturer-cad",
+      "role": "source-derived-fact-or-geometry-audit",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/K116_Base_AC_Power/Structures/Base_AC_Power_Bottom_Shell.stl",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/native-geometry-audit.json"
+    },
+    {
+      "id": "retained-reference-photo-0",
+      "sourceId": "photo-0",
+      "role": "necessary-source-derivative-or-CADlicense",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_01.webp",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/reference-photo-0.webp"
+    },
+    {
+      "id": "retained-reference-photo-1",
+      "sourceId": "photo-1",
+      "role": "necessary-source-derivative-or-CADlicense",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_02.webp",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/reference-photo-1.webp"
+    },
+    {
+      "id": "retained-reference-photo-3",
+      "sourceId": "photo-3",
+      "role": "necessary-source-derivative-or-CADlicense",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_03.webp",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/reference-photo-3.webp"
+    },
+    {
+      "id": "retained-reference-photo-4",
+      "sourceId": "photo-4",
+      "role": "necessary-source-derivative-or-CADlicense",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_04.webp",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/reference-photo-4.webp"
+    },
+    {
+      "id": "retained-reference-photo-5",
+      "sourceId": "photo-5",
+      "role": "necessary-source-derivative-or-CADlicense",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/ac_power/ac_power_05.webp",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/reference-photo-5.webp"
+    },
+    {
+      "id": "retained-source-bottom-geometry",
+      "sourceId": "manufacturer-cad",
+      "role": "licensed-CAD",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/K116_Base_AC_Power/Structures/Base_AC_Power_Bottom_Shell.stl",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/source-bottom-geometry.stl"
+    },
+    {
+      "id": "retained-source-checkpoint",
+      "sourceId": "docs",
+      "role": "source-derived-fact-or-geometry-audit",
+      "url": "https://docs.m5stack.com/en/products/sku/K116",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/source-checkpoint.json"
+    },
+    {
+      "id": "retained-source-manifest",
+      "sourceId": "docs",
+      "role": "source-derived-fact-or-geometry-audit",
+      "url": "https://docs.m5stack.com/en/products/sku/K116",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/source-manifest.json"
+    },
+    {
+      "id": "retained-source-review",
+      "sourceId": "docs",
+      "role": "source-derived-fact-or-geometry-audit",
+      "url": "https://docs.m5stack.com/en/products/sku/K116",
+      "localUrl": "./assets/m5stack-base-ac-power-k116/source-review.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-converter-layout",
+      "label": "True AC/DCconverter/PCB population, wiring and materials",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-5"
+      ],
+      "notes": "No interiorboardlayout/photo/CAD available in surveyedexactsource; do not invent transformer/MCU/circuit. Maincarrier partialUNKNOWNback retained."
+    },
+    {
+      "id": "power-routing",
+      "label": "HPWR/3V3/BAT routes and hostpower interaction",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-5"
+      ],
+      "notes": "Exactnetlist/sourcearbitration/charging/thermal/isolation unknown. Mainsratings do not prove platformpowerbehavior or safety."
+    },
+    {
+      "id": "local-pin1-mating",
+      "label": "Connectorlocal3Dpin1/key/insertion/mating",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-5"
+      ],
+      "notes": "All cableanchors disabled, no product-specific electricalrouting implemented."
+    },
+    {
+      "id": "gray-annular-core",
+      "label": "One sourceannularfeature openingstatus",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-5"
+      ],
+      "notes": "Coremedian127 and source closecrop retained; no throughcut forced to meet old166holecount."
+    },
+    {
+      "id": "indicator-physical-pose",
+      "label": "Redpowerindicator actual physicalpose",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-5"
+      ],
+      "notes": "Declaredredindicator not enough to locate hiddenLED or claim emittedlight/guestbehavior."
+    },
+    {
+      "id": "supplied-revision-firmware",
+      "label": "Suppliedhardware revision/factoryfirmware identity",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-5"
+      ],
+      "notes": "Exactpowerbase page exposes dimensions/structures only, no independentfactory/UIFlow/Xiaozhi image in this reviewedsource. No inventedMCU/firmware/defaultbinary or execution."
+    }
+  ],
+  "collectionNotes": [
+    "Visual-only finitepreview; no guestpower/load/charger/fuse/indicator/thermal/EMC/isolation/firmware or realhardware/physicalmating/1:1 acceptance.",
+    "RawHTTP originals/receipts private. Public sourcephotos independentlylossless metadata-stripped, fullRGB equality checked. NativeSTLonly80byteheader replaced, completegeometry/normal/attribute bytes kept and source/derivedSHA distinct.",
+    "RootrepoMITfulltext applies nativeCAD; KiCadlicense not substituted. Productphotographs remain sourcecopyright/noadditionalopenphoto licenseverified.",
+    "Actualsource two blackheads are raised, not openbores; onegrayannulus openingunconfirmed notcut. Houghmixedproposals and thresholdfailure retained, no forcedhistoricalcount.",
+    "Sourcefactory/UIFlow/Xiaozhi investigation scoped to exactSKU sourcepage: only dimensions/structure references, no fixedownfirmware/binary identified. No download or guestexecution."
+  ]
+}

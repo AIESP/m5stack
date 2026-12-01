@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-base15-v11-k025-b",
+  "kind": "accessory",
+  "catalogId": "m5stack-base15-v11-k025-b",
+  "title": "M5Stack Base15 v1.1 · K025-B",
+  "summary": "PARTIAL：已建K025-B原型板/降压底座和两只未装4P端子，独立DIN安装板/夹与导轨各0/1尚未建模，whole-kit视图仅已建子集。自定义口仍是未焊接映射，不是现成I²C/UART Hub；9–24V、5V/2A为厂家整板声明。15mm不含排针与28mm规格端点未解、隐藏PCB/插合/电源与客体行为未验收。",
+  "summarySourceIds": [
+    "official-docs",
+    "schematic",
+    "photo-0"
+  ],
+  "updatedAt": "2026-11-30T19:21:20Z",
+  "hardwareRevision": "K025-B Base15 v1.1; exact manufactured revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "K025-B",
+    "roles": [
+      "proto-buck-base",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU和硬件身份",
+      "value": {
+        "sku": "K025-B",
+        "name": "Base15 v1.1",
+        "intendedSystem": "5×5cm M5Stack host family",
+        "board": "proto PCB with fixed analog buck",
+        "programmableBaseMcuShown": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "official-shop",
+        "schematic"
+      ],
+      "notes": "A specific host hardware/power mapping still needs validation. Old K025 DB9 and K026-B are distinct and not geometric/electrical substitutes."
+    },
+    {
+      "id": "manufacturer-specifications",
+      "label": "厂家规格表原样事实",
+      "value": [
+        [
+          "Specification",
+          "Parameter"
+        ],
+        [
+          "DC-DC Converter Chip",
+          "MP1584"
+        ],
+        [
+          "Input Voltage Range",
+          "9-24V"
+        ],
+        [
+          "DC Female Socket",
+          "Input voltage: DC 9 ~ 24V, compatible with DC35135 3.5 x 1.35mm (center positive, outer negative)"
+        ],
+        [
+          "Continuous Output Current",
+          "2A"
+        ],
+        [
+          "Output Voltage",
+          "5V"
+        ],
+        [
+          "Product Size",
+          "54 × 54 × 28mm"
+        ],
+        [
+          "Package Size",
+          "105 × 65 × 40mm"
+        ],
+        [
+          "Product Weight",
+          "27.1g"
+        ],
+        [
+          "Gross Weight",
+          "133.7g"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Table28mm size endpoints unstated;15mm excludingbusheader in prose is separately preserved. Package size/weight are not model geometry."
+    },
+    {
+      "id": "dimensions-endpoints",
+      "label": "本体高度资料冲突",
+      "value": {
+        "productTableMm": [
+          54,
+          54,
+          28
+        ],
+        "proseBaseHeightExcludingBusHeaderMm": 15,
+        "mechanicalDimensionPdfFound": false,
+        "acceptedExactWholeCad": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "hardware-tree"
+      ],
+      "notes": "Do not force geometry to28 or reuse legacy DB9 CAD. Approximate source-estimated frame15/full20.8 is not an independent measured fit."
+    },
+    {
+      "id": "prototype-grid",
+      "label": "实际原型通孔和排针",
+      "value": {
+        "pitchMm": 2.54,
+        "mbusRows": 2,
+        "mbusPins": 30,
+        "photoDetectedProtoApertures": 127,
+        "modelOtherBoardHoles": {
+          "mount": 4,
+          "auxiliary": 4,
+          "header": 30
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-4",
+        "photo-5",
+        "photo-6"
+      ],
+      "method": "127ownfront source dark-center connected components in explicit ROI, plus separately registered mounting/aux/header geometry; exact detection pixels/transforms retained in model sourceReconstruction.",
+      "uncertainty": "Hole radii, substrate thickness, plane registration and header end lengths estimated; not PCB drilling or connector manufacturing tolerance."
+    },
+    {
+      "id": "physical-interfaces",
+      "label": "自身接口和随附功能件",
+      "value": {
+        "mbus": "30male posts in15×2 carrier",
+        "power": "DC35135 barrel jack",
+        "custom": "two unremoved molded covers; two uninstalled HY2.0-4P terminals",
+        "installedCustomSocketCount": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-1",
+        "photo-5",
+        "photo-6"
+      ],
+      "notes": "Detached resource positions are inspection layout only. No verified insertion depth/3D pin1/cable route or automatic mountedGrove connection."
+    },
+    {
+      "id": "mbus-logical-article",
+      "label": "厂家M-Bus文章逻辑表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          ""
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          ""
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          "EN"
+        ],
+        [
+          "",
+          "7",
+          "8",
+          ""
+        ],
+        [
+          "",
+          "9",
+          "10",
+          ""
+        ],
+        [
+          "",
+          "11",
+          "12",
+          "3.3V"
+        ],
+        [
+          "",
+          "13",
+          "14",
+          ""
+        ],
+        [
+          "",
+          "15",
+          "16",
+          ""
+        ],
+        [
+          "SDA",
+          "17",
+          "18",
+          "SCL"
+        ],
+        [
+          "",
+          "19",
+          "20",
+          ""
+        ],
+        [
+          "",
+          "21",
+          "22",
+          ""
+        ],
+        [
+          "",
+          "23",
+          "24",
+          ""
+        ],
+        [
+          "HPWR(IN+)",
+          "25",
+          "26",
+          ""
+        ],
+        [
+          "HPWR(IN+)",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "HPWR(IN+)",
+          "29",
+          "30",
+          "BAT"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Literal manufacturer headers/empty entries retained; this table is not a locally proven top/bottom view of physical pin1."
+    },
+    {
+      "id": "mbus-schematic",
+      "label": "自身图纸BUS逻辑编号",
+      "value": {
+        "1": "GND",
+        "2": "GPIO35",
+        "3": "GND",
+        "4": "GPIO36",
+        "5": "GND",
+        "6": "EN",
+        "7": "GPIO23",
+        "8": "GPIO25",
+        "9": "GPIO19",
+        "10": "GPIO26",
+        "11": "GPIO18",
+        "12": "+3.3V",
+        "13": "GPIO3",
+        "14": "GPIO1",
+        "15": "GPIO16",
+        "16": "GPIO17",
+        "17": "GPIO21/SDA",
+        "18": "GPIO22/SCL",
+        "19": "GPIO2",
+        "20": "GPIO5",
+        "21": "GPIO12",
+        "22": "GPIO13",
+        "23": "GPIO15",
+        "24": "GPIO0",
+        "25": "HPWR",
+        "26": "GPIO34",
+        "27": "HPWR",
+        "28": "+5V",
+        "29": "HPWR",
+        "30": "BATTERY"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "Schematic local J1 numbering, not automatic Core2/CoreS3/other revision compatibility or a3D mirror/pin1 proof. PCB routing/assembled solder choices not simulated."
+    },
+    {
+      "id": "input-output",
+      "label": "整板电压和电流声明",
+      "value": {
+        "inputV": [
+          9,
+          24
+        ],
+        "outputV": 5,
+        "continuousOutputClaimA": 2,
+        "dcCompatiblePlug": "3.5×1.35mm",
+        "polarity": "centerpositive/outernegative"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Do not upgrade board limits to semiconductor family3A/4.5–28V. Regulation, thermal derating, transient load and host/module total budget unverified."
+    },
+    {
+      "id": "power-topology",
+      "label": "自身电源网表分域",
+      "value": {
+        "jack": "J2 centerpin1 to F1input; pins2/3 ground",
+        "inputFuse": "F1 PPTC-1812",
+        "inputRail": "F1 output joins HPWR J1 pins25/27/29 and buckVIN",
+        "buck": "MP1584EN U1",
+        "buckOutput": "+5V to J1pin28",
+        "gnd": "J1pins1/3/5 and input ground",
+        "inductor": "L1 10uH",
+        "catchDiode": "D1 SS54",
+        "feedbackOhm": [
+          52300,
+          10000
+        ],
+        "capacitors": "C2/C3/C4 22uF; C5/C6 2.2uF; C1 100nF; C7 150pF",
+        "powerIndicator": "D5 red0603 from5V viaR20 4.7kohm toground"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "J1+3.3V/BATTERY are separate breakouts, no base charger/battery or3V3regulator shown. DirectHPWR/5V shared supplies require explicit source-merge/backfeed/budget assessment; a PPTC is not an ORing/reverse-block guarantee. No simulated converter/LED output."
+    },
+    {
+      "id": "floating-custom-ports",
+      "label": "J3/J4的真实自定义映射",
+      "value": {
+        "J3": {
+          "1": "RX",
+          "2": "TX",
+          "3": "VCC",
+          "4": "GND",
+          "connectsOnly": "P3 local pins1..4"
+        },
+        "J4": {
+          "1": "IIC_SCL",
+          "2": "IIC_SDA",
+          "3": "VCC",
+          "4": "GND",
+          "connectsOnly": "P4 local pins1..4"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "These local connector pin names do not join global hostGPIO,5V/GND nets in this schematic. User solder wiring is required; no automatic generic UART/I²C bus or passive Hub connection exists."
+    },
+    {
+      "id": "unwired-field-header",
+      "label": "P1不是RS485电路",
+      "value": {
+        "P1": [
+          "B",
+          "A",
+          "12V+",
+          "12V-"
+        ],
+        "connectedWiresShown": false,
+        "rs485TransceiverShown": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "Floating header labels alone do not establish differential RS485, voltage input or protocol. No RS485 route/termination is invented."
+    },
+    {
+      "id": "datasheet-wrong-link",
+      "label": "文章组件资料错链",
+      "value": {
+        "originalAcquisition": {
+          "id": "regulator-datasheet",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Base26-B/MP1584.pdf",
+          "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Base26-B/MP1584.pdf",
+          "fetchedAt": "2026-11-30T16:04:28.730954Z",
+          "httpStatus": 200,
+          "bytes": 1157053,
+          "sha256": "94ab70b839a113feb9147982c30c8be99598237c2de03f56ea3ace8fed2cf69d",
+          "mediaType": "application/pdf",
+          "status": "fetched",
+          "archiveName": "regulator-datasheet.pdf"
+        },
+        "actualPages": 23,
+        "observedComponent": "SCT2430",
+        "observedRevision": "1.3",
+        "firstPageTextSha256": "a772528a372fab995bfdf57651b6e68c912b8c878d1965f11eb1fe305e66cbb0",
+        "firstPageRgbSha256": "4a00ab656784f107b282db2a03645d1daa56f8f853523889ab5db326aad1c370",
+        "urlFilenameSays": "MP1584.pdf",
+        "appliedToModel": false,
+        "scope": "Mislabeledarticlelink, notMP1584dimensions/rating or wholebaseevidence. RawPDFprivate; minimalidentitymetadataonly."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "mislinked-regulator-datasheet"
+      ],
+      "notes": "Actual linked filenameMP1584.pdf contains23-pageSCT2430Rev1.3; wrong component package/rating not applied."
+    },
+    {
+      "id": "diode-marking-conflict",
+      "label": "照片与图纸二极管标记",
+      "value": {
+        "schematicD1": "SS54",
+        "photoMarkingAppears": "SS34"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "schematic",
+        "photo-4"
+      ],
+      "method": "Own source photo4 package immediately beside10uH inductor, originalpixels retained; limited printedmark legibility.",
+      "uncertainty": "Photo marking reading is tentative; neither package current rating nor exact fitted part is upgraded. Circuit and photographed marking remain distinct."
+    },
+    {
+      "id": "actual-component-reference",
+      "label": "独立真实MP1584元件资料",
+      "value": {
+        "originalAcquisition": {
+          "id": "mps-mp1584",
+          "title": "ActualMP1584EN vendor document, distinctfromM5linkedSCT2430file",
+          "url": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP1584EN-LF-Z/document_id/204/",
+          "resolvedUrl": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP1584EN-LF-Z/document_id/204/",
+          "status": "fetched",
+          "requestedAt": "2026-11-30T18:56:28Z",
+          "fetchedAt": "2026-11-30T18:56:37Z",
+          "mediaType": "application/pdf",
+          "bytes": 791631,
+          "sha256": "bf70d25fa8574d12f279be7d914f6f87468e560d92c9a0c895b0b4c0fa725a88",
+          "archiveName": "actual-mps-mp1584.pdf",
+          "kind": "component-datasheet",
+          "transport": "publicHTTP-entity-identity"
+        },
+        "observedComponent": "MP1584",
+        "printedRevision": "1.0",
+        "printedDate": "2011-08-08",
+        "actualPages": 17,
+        "componentFamilyOnly": {
+          "inputRangeV": [
+            4.5,
+            28
+          ],
+          "nominalComponentCurrentA": 3,
+          "package": "SOIC8E"
+        },
+        "boardScope": {
+          "productInputV": [
+            9,
+            24
+          ],
+          "productOutputV": 5,
+          "productClaimCurrentA": 2
+        },
+        "notAppliedAsWholeBoardRatingOrFit": true,
+        "firstPageTextSha256": "2bbda422198178a4d61534907de7f8a0ee6b003c473df3c4004474c8cd0e08bb",
+        "scope": "Independentactualvendorcomponentidentity; no PDFbody/fullpage mirrored. Manufacturerboard2A/9–24V retained, vendor3A/4.5–28V neverpromotedtoK025-B."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "mps-mp1584"
+      ],
+      "notes": "ActualMPS17pageRev1.0 component family identity only. Wholebase2A/9–24V unchanged; semiconductor package info is not exact PCB/CAD or thermal acceptance."
+    },
+    {
+      "id": "model-scope",
+      "label": "有限模型和随附资源范围",
+      "value": {
+        "status": "partial",
+        "includedFunctionalResources": [
+          {
+            "item": "base enclosure with closed port covers",
+            "modeled": 1,
+            "expected": 1
+          },
+          {
+            "item": "proto PCB plus analog buck/header/DC",
+            "modeled": 1,
+            "expected": 1
+          },
+          {
+            "item": "uninstalled 4P HY terminal",
+            "modeled": 2,
+            "expected": 2
+          }
+        ],
+        "unknown": [
+          "hidden PCB layers/routing and exact component heights",
+          "mechanical dimensions28-vs15 endpoints and actual soldered custom mapping",
+          "exact HY molding/contacts and all connector localpin1/mating depth",
+          "analog regulation/transients/backfeed/current budgets and guest hardware behavior"
+        ],
+        "missingFunctionalInstallationResources": [
+          {
+            "item": "separate DIN mounting plate/clip",
+            "modeled": 0,
+            "expected": 1,
+            "sourceIds": [
+              "photo-0",
+              "photo-8"
+            ]
+          },
+          {
+            "item": "DIN rail segment",
+            "modeled": 0,
+            "expected": 1,
+            "sourceIds": [
+              "photo-0"
+            ]
+          }
+        ],
+        "resourceViewScope": "whole-kit view names mean modeled subset only: base, proto PCB and2HYpieces; not the complete purchased kit.",
+        "excludedLooseMechanical": "Only loose fasteners/hex key, stickers and packaging; DINplate/rail are unmodeled functional installation resources, not consumable exclusions"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7"
+      ],
+      "notes": "Installed enclosure included; independentDINmountingplate/clip andrail remain0/1unmodeledfunctionalinstallationresources, notconsumableexclusions. Only loosefasteners/hexkeys/stickers/packaging excluded. Wholekitnamedviews showonlymodeledsubset, notthewholepurchasedkit. Phantomboards/cells notinferred."
+    },
+    {
+      "id": "factory-software",
+      "label": "出厂/官方软件调查",
+      "value": {
+        "exactArticleProductSpecificLinks": [
+          {
+            "title": "Base15 v1.1 Schematics PDF",
+            "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1.pdf"
+          },
+          {
+            "title": "MP1584",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Base26-B/MP1584.pdf"
+          }
+        ],
+        "actualProductSoftwareFirmwareLinks": [],
+        "ownSchematicProgrammableControllerComponents": [],
+        "ownActivePowerController": "MP1584EN fixedanalogbuck",
+        "floatingCustomPorts": {
+          "J3": "P3pins1..4only",
+          "J4": "P4pins1..4only",
+          "pinNamesNotSystemNets": true
+        },
+        "unwiredP1": "B/A/12V+/12V- labels have no wires; noRS485transceiverinthisbase",
+        "hostFirmware": "Externalhostfirmware/hostGPIOprofiles distinct andnotverifiedallversions",
+        "scope": "Boundedownarticle/schematic plusactualsharedBurner55. No firmwarepayload acquired/flashed/run andno claimofglobalfactoryabsence."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "official-docs",
+        "burner-categories"
+      ],
+      "notes": "Fixed analog buck/unpopulated prototype has no programmable basecontroller shown by ownschematic. No base firmware image or host runtime invented. Actual55category query only; not a global factory/community enumeration."
+    },
+    {
+      "id": "cad-search",
+      "label": "有限完整硬件目录调查",
+      "value": {
+        "treeSha": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "entries": 1002,
+        "queries": [
+          "k025-b",
+          "base15_v1.1",
+          "base15-v1.1",
+          "base15 v1.1"
+        ],
+        "exactMatches": [],
+        "relatedLegacy": [
+          "Products/K025_Base15",
+          "Products/K025_Base15/Structures",
+          "Products/K025_Base15/Structures/Base15_DB9_01.dwg",
+          "Products/K025_Base15/Structures/Base15_DB9_01.dxf",
+          "Products/K025_Base15/Structures/Base15_DB9_01.stp"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "hardware-tree"
+      ],
+      "notes": "Immutable tree identity, not a confirmedcommit. LegacyK025_Base15DB9 case is not exact K025-B. Bounded published directory investigation does not claim global nonexistence."
+    },
+    {
+      "id": "multiple-host-accessories",
+      "label": "多模块/菊链/跨品牌兼容方案",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "official-docs",
+        "photo-6"
+      ],
+      "notes": "One30maleM-Bus interface is not an extra multi-host bridge. Multiple boards need exact host pin matrix, mechanical stack/extra headers, pin occupancy, shared GPIO/address and power-source budgets. Uninstalled J3/J4 are not automaticpass-through Hub outlets. Only after explicit solder netlist and3Dlocalpin1 can Grove/Qwiic be planned; Qwiic3V3 supply/logic and connector need verified adapter and level/pullup budget, never connect generic5V solely by plugshape. Allvisual anchors remain disabled; no Chain/UART/RS485/power guest model."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "revision",
+      "label": "准确制造批次/PCB工程和隐藏层布线",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "label": "28mm与15mm高度端点/安装公差和隐藏固定结构",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-6",
+        "photo-7"
+      ]
+    },
+    {
+      "id": "connector",
+      "label": "全部端口的3D局部针1/镜像/真实接触和插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-5",
+        "photo-6"
+      ]
+    },
+    {
+      "id": "custom-wiring",
+      "label": "实际用户焊接J3/J4的GPIO/电压/供电网表",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic"
+      ]
+    },
+    {
+      "id": "power-behavior",
+      "label": "降压纹波/启动/掉电/回灌/热设计与宿主合并预算",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "host-runtime",
+      "label": "全部宿主型号/固件/多模块模拟协议与实际运行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "burner-categories"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://docs.m5stack.com/en/base/Base15_v1.1",
+      "resolvedUrl": "https://docs.m5stack.com/en/base/Base15_v1.1",
+      "fetchedAt": "2026-11-30T15:54:35Z",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "id": "official-docs",
+      "title": "Exact K025-B Base15 v1.1 technicalfacts",
+      "kind": "product-technical-excerpt",
+      "archiveName": "official-docs-excerpt.json",
+      "bytes": 3488,
+      "sha256": "b8c27bc5162ff2b6efbd98d1d7092c3aa8694c181d5ec424f252f2a08b6bd728",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/base/Base15_v1.1\", \"resolvedUrl\": \"https://docs.m5stack.com/en/base/Base15_v1.1\", \"fetchedAt\": \"2026-11-30T15:54:35.758168Z\", \"httpStatus\": 200, \"bytes\": 135089, \"sha256\": \"68a16d1915da54d584af751a5c9227bf47cd0f9ba307a8b3fa483c3be3bfc388\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"official-docs.html\"}, \"derivative\": \"Minimaltechnicalfacts/table/links, no fullHTML.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T15:54:35.758168Z"
+    },
+    {
+      "url": "https://shop.m5stack.com/products/base15-proto-industrial-board-module-v1-1.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/base15-proto-industrial-board-module-v1-1.json",
+      "fetchedAt": "2026-11-30T16:00:39Z",
+      "mediaType": "application/json",
+      "status": "fetched",
+      "id": "official-shop",
+      "title": "Exact officialshop K025-B variant",
+      "kind": "shop-identity-excerpt",
+      "archiveName": "official-shop-excerpt.json",
+      "bytes": 839,
+      "sha256": "ded04d0a92388f15b27d5c2361628d8511b40255f64dd69308905b4d7696d577",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/base15-proto-industrial-board-module-v1-1.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/base15-proto-industrial-board-module-v1-1.json\", \"fetchedAt\": \"2026-11-30T16:00:39.780593Z\", \"httpStatus\": 200, \"bytes\": 14195, \"sha256\": \"dd93f2e7acedd21fb1bd93e8a4420df1018ebc2e669680154db913541f9a5af2\", \"mediaType\": \"application/json\", \"status\": \"fetched\", \"archiveName\": \"shop-product.json\"}, \"derivative\": \"ExactSKU/title/handle only.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:39.780593Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-b4dbf15a-b5d9-472f-9342-c398f7989a29.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-b4dbf15a-b5d9-472f-9342-c398f7989a29.webp",
+      "fetchedAt": "2026-11-30T16:13:40Z",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "id": "photo-0",
+      "title": "Own K025-B photo-0",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.webp",
+      "bytes": 75234,
+      "sha256": "b71ab10176dd9dd0428570d95ba0f9440c986056686db070b9d19dc4cfa45c3e",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-0-encoded\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-b4dbf15a-b5d9-472f-9342-c398f7989a29.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-b4dbf15a-b5d9-472f-9342-c398f7989a29.webp\", \"fetchedAt\": \"2026-11-30T16:13:40.093368Z\", \"httpStatus\": 200, \"bytes\": 82374, \"sha256\": \"15204e6403181fccf99cb282055ab4192b2f30c7671e9ff3fdc26ff66e864cf5\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-0-encoded.webp\", \"originalDiscoveredUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15 V1.1/img-b4dbf15a-b5d9-472f-9342-c398f7989a29.webp\", \"priorClientFailure\": {\"attemptedAt\": \"2026-11-30T16:03:57.339969Z\", \"error\": \"InvalidURL: URL can't contain control characters. '/resource/docs/products/module/Base15 V1.1/img-b4dbf15a-b5d9-472f-9342-c398f7989a29.webp' (found at least ' ')\"}, \"method\": \"Percentencode literalspaceinlinkedpathas%20; previousattemptfailedlocallybeforeanyHTTPrequest.NoHTTPforbiddenresponseorpermissionbarrierbypassed.\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:13:40.093368Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-80c8327a-9767-4870-aa05-bf3c5a2506fd.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-80c8327a-9767-4870-aa05-bf3c5a2506fd.webp",
+      "fetchedAt": "2026-11-30T16:13:48Z",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "id": "photo-1",
+      "title": "Own K025-B photo-1",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.webp",
+      "bytes": 43964,
+      "sha256": "98b7722f0d80dc827ded87856221c5331f5a9ecaa7afc512e002bc4daa32564c",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-1-encoded\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-80c8327a-9767-4870-aa05-bf3c5a2506fd.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-80c8327a-9767-4870-aa05-bf3c5a2506fd.webp\", \"fetchedAt\": \"2026-11-30T16:13:48.366699Z\", \"httpStatus\": 200, \"bytes\": 51104, \"sha256\": \"ef1066fd3292d335cc3c18e5696ea7428d6f1a9bad23097a760bf701f9924bdb\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-1-encoded.webp\", \"originalDiscoveredUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15 V1.1/img-80c8327a-9767-4870-aa05-bf3c5a2506fd.webp\", \"priorClientFailure\": {\"attemptedAt\": \"2026-11-30T16:03:57.340613Z\", \"error\": \"InvalidURL: URL can't contain control characters. '/resource/docs/products/module/Base15 V1.1/img-80c8327a-9767-4870-aa05-bf3c5a2506fd.webp' (found at least ' ')\"}, \"method\": \"Percentencode literalspaceinlinkedpathas%20; previousattemptfailedlocallybeforeanyHTTPrequest.NoHTTPforbiddenresponseorpermissionbarrierbypassed.\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:13:48.366699Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-130d8088-23da-463a-a610-f9463a635576.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-130d8088-23da-463a-a610-f9463a635576.webp",
+      "fetchedAt": "2026-11-30T16:13:48Z",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "id": "photo-3",
+      "title": "Own K025-B photo-3",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.webp",
+      "bytes": 20214,
+      "sha256": "eb846ad5a8466b3823ebd7e8ce3424d9deae08458fb793f36a98521d684a2b92",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-3-encoded\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-130d8088-23da-463a-a610-f9463a635576.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-130d8088-23da-463a-a610-f9463a635576.webp\", \"fetchedAt\": \"2026-11-30T16:13:48.562917Z\", \"httpStatus\": 200, \"bytes\": 27354, \"sha256\": \"73eaf6fcd4dd2d36e26d4de48f336a00c757d2bfd5331ab8e54b60ab2b77640e\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-3-encoded.webp\", \"originalDiscoveredUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15 V1.1/img-130d8088-23da-463a-a610-f9463a635576.webp\", \"priorClientFailure\": {\"attemptedAt\": \"2026-11-30T16:03:57.341087Z\", \"error\": \"InvalidURL: URL can't contain control characters. '/resource/docs/products/module/Base15 V1.1/img-130d8088-23da-463a-a610-f9463a635576.webp' (found at least ' ')\"}, \"method\": \"Percentencode literalspaceinlinkedpathas%20; previousattemptfailedlocallybeforeanyHTTPrequest.NoHTTPforbiddenresponseorpermissionbarrierbypassed.\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:13:48.562917Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-c02ded07-e3d2-4cdb-a0d5-59187c371f67.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-c02ded07-e3d2-4cdb-a0d5-59187c371f67.webp",
+      "fetchedAt": "2026-11-30T16:13:31Z",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "id": "photo-4",
+      "title": "Own K025-B photo-4",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.webp",
+      "bytes": 71964,
+      "sha256": "fb0ee28f360894ec43052500dde9fd268ccfa8eed331b0d1e7a51fbc8dc905af",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-4-encoded\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-c02ded07-e3d2-4cdb-a0d5-59187c371f67.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-c02ded07-e3d2-4cdb-a0d5-59187c371f67.webp\", \"fetchedAt\": \"2026-11-30T16:13:31.635854Z\", \"httpStatus\": 200, \"bytes\": 79104, \"sha256\": \"efbe164831b166ef0841dc24e72b396ee3dececf4bffde154b0ab01cbdeefe2f\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-4-encoded.webp\", \"originalDiscoveredUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15 V1.1/img-c02ded07-e3d2-4cdb-a0d5-59187c371f67.webp\", \"priorClientFailure\": {\"attemptedAt\": \"2026-11-30T16:03:57.341267Z\", \"error\": \"InvalidURL: URL can't contain control characters. '/resource/docs/products/module/Base15 V1.1/img-c02ded07-e3d2-4cdb-a0d5-59187c371f67.webp' (found at least ' ')\"}, \"method\": \"Percentencode literalspaceinlinkedpathas%20; previousattemptfailedlocallybeforeanyHTTPrequest.NoHTTPforbiddenresponseorpermissionbarrierbypassed.\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:13:31.635854Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-a350663b-0dec-4946-84fa-dbc8a1514589.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-a350663b-0dec-4946-84fa-dbc8a1514589.webp",
+      "fetchedAt": "2026-11-30T16:13:31Z",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "id": "photo-5",
+      "title": "Own K025-B photo-5",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.webp",
+      "bytes": 57484,
+      "sha256": "b60e2732addd4b400485d5929652bab15fe0f95a03fb3b6763da71e7448841e6",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5-encoded\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-a350663b-0dec-4946-84fa-dbc8a1514589.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-a350663b-0dec-4946-84fa-dbc8a1514589.webp\", \"fetchedAt\": \"2026-11-30T16:13:31.636324Z\", \"httpStatus\": 200, \"bytes\": 64624, \"sha256\": \"a86d940cfb3ecc9be7298605498a8e4df8f98e0ae10b29b5b5d5284136f32cd9\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5-encoded.webp\", \"originalDiscoveredUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15 V1.1/img-a350663b-0dec-4946-84fa-dbc8a1514589.webp\", \"priorClientFailure\": {\"attemptedAt\": \"2026-11-30T16:03:57.341452Z\", \"error\": \"InvalidURL: URL can't contain control characters. '/resource/docs/products/module/Base15 V1.1/img-a350663b-0dec-4946-84fa-dbc8a1514589.webp' (found at least ' ')\"}, \"method\": \"Percentencode literalspaceinlinkedpathas%20; previousattemptfailedlocallybeforeanyHTTPrequest.NoHTTPforbiddenresponseorpermissionbarrierbypassed.\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:13:31.636324Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-e194b82c-2def-401d-b485-03181b6308a3.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-e194b82c-2def-401d-b485-03181b6308a3.webp",
+      "fetchedAt": "2026-11-30T16:13:48Z",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "id": "photo-6",
+      "title": "Own K025-B photo-6",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.webp",
+      "bytes": 14528,
+      "sha256": "efcbac094300d54eccbc00756ad26b9237b135347e80823d45d1def9f45e65c9",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-6-encoded\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-e194b82c-2def-401d-b485-03181b6308a3.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-e194b82c-2def-401d-b485-03181b6308a3.webp\", \"fetchedAt\": \"2026-11-30T16:13:48.553442Z\", \"httpStatus\": 200, \"bytes\": 21668, \"sha256\": \"4eeef47d3f654605c34f97309eb68b67a051c2574670288ad283fa41b4473c21\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-6-encoded.webp\", \"originalDiscoveredUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15 V1.1/img-e194b82c-2def-401d-b485-03181b6308a3.webp\", \"priorClientFailure\": {\"attemptedAt\": \"2026-11-30T16:03:57.341612Z\", \"error\": \"InvalidURL: URL can't contain control characters. '/resource/docs/products/module/Base15 V1.1/img-e194b82c-2def-401d-b485-03181b6308a3.webp' (found at least ' ')\"}, \"method\": \"Percentencode literalspaceinlinkedpathas%20; previousattemptfailedlocallybeforeanyHTTPrequest.NoHTTPforbiddenresponseorpermissionbarrierbypassed.\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:13:48.553442Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-cba52ce0-7b83-4286-a7d3-33301f191355.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-cba52ce0-7b83-4286-a7d3-33301f191355.webp",
+      "fetchedAt": "2026-11-30T16:13:41Z",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "id": "photo-7",
+      "title": "Own K025-B photo-7",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.webp",
+      "bytes": 24838,
+      "sha256": "db1c8d91c7644b9d2e952a6b6dd348c7eed0ce65bae339542ec18ea16a7a54f7",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-7-encoded\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-cba52ce0-7b83-4286-a7d3-33301f191355.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-cba52ce0-7b83-4286-a7d3-33301f191355.webp\", \"fetchedAt\": \"2026-11-30T16:13:41.943094Z\", \"httpStatus\": 200, \"bytes\": 31978, \"sha256\": \"be0e3a10467325efc36ee31cb6e29246158d42ab53efb6e9a0f721f399f3a907\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-7-encoded.webp\", \"originalDiscoveredUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15 V1.1/img-cba52ce0-7b83-4286-a7d3-33301f191355.webp\", \"priorClientFailure\": {\"attemptedAt\": \"2026-11-30T16:03:57.341761Z\", \"error\": \"InvalidURL: URL can't contain control characters. '/resource/docs/products/module/Base15 V1.1/img-cba52ce0-7b83-4286-a7d3-33301f191355.webp' (found at least ' ')\"}, \"method\": \"Percentencode literalspaceinlinkedpathas%20; previousattemptfailedlocallybeforeanyHTTPrequest.NoHTTPforbiddenresponseorpermissionbarrierbypassed.\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:13:41.943094Z"
+    },
+    {
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-05b01a4d-573c-437b-8564-ee4920beec65.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-05b01a4d-573c-437b-8564-ee4920beec65.webp",
+      "fetchedAt": "2026-11-30T16:13:41Z",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "id": "photo-8",
+      "title": "Own K025-B photo-8",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-8.webp",
+      "bytes": 24588,
+      "sha256": "9ffa6e46f5afd2491adc81cf760270d3f75b3f4f152fe50ac5a89ac7cd28370d",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-8-encoded\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-05b01a4d-573c-437b-8564-ee4920beec65.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-05b01a4d-573c-437b-8564-ee4920beec65.webp\", \"fetchedAt\": \"2026-11-30T16:13:41.167722Z\", \"httpStatus\": 200, \"bytes\": 31728, \"sha256\": \"7f0c57d603020ccbcada2ddae00387f6caf79146db4fce9f2c73885ccc7ba1dd\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-8-encoded.webp\", \"originalDiscoveredUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Base15 V1.1/img-05b01a4d-573c-437b-8564-ee4920beec65.webp\", \"priorClientFailure\": {\"attemptedAt\": \"2026-11-30T16:03:57.341910Z\", \"error\": \"InvalidURL: URL can't contain control characters. '/resource/docs/products/module/Base15 V1.1/img-05b01a4d-573c-437b-8564-ee4920beec65.webp' (found at least ' ')\"}, \"method\": \"Percentencode literalspaceinlinkedpathas%20; previousattemptfailedlocallybeforeanyHTTPrequest.NoHTTPforbiddenresponseorpermissionbarrierbypassed.\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:13:41.167722Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1_sch_01.png",
+      "fetchedAt": "2026-11-30T16:03:57Z",
+      "mediaType": "image/png",
+      "status": "fetched",
+      "id": "schematic-raster",
+      "title": "Own K025-B schematic-raster",
+      "kind": "technical-image",
+      "archiveName": "reference-schematic.png",
+      "bytes": 663934,
+      "sha256": "e326b7d8f3ebe3e033adc2e4dc5db6962ce111e551cde42bf41da7970457f39b",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-9\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1_sch_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1_sch_01.png\", \"fetchedAt\": \"2026-11-30T16:03:57.342130Z\", \"httpStatus\": 200, \"bytes\": 555312, \"sha256\": \"888294553d5334509e36126ecd89cc213e79679566e9c722489f6cd6f4acd52c\", \"mediaType\": \"image/jpg\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-9.png\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:57.342130Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_865f4da0-d267-4f0a-84e8-d45ef78f94fd.jpg?v=1667550631",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_865f4da0-d267-4f0a-84e8-d45ef78f94fd.jpg?v=1667550631",
+      "fetchedAt": "2026-11-30T16:04:20Z",
+      "mediaType": "image/png",
+      "status": "fetched",
+      "id": "photo-shop-8",
+      "title": "Own K025-B photo-shop-8",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-shop-8.png",
+      "bytes": 171811,
+      "sha256": "2bcba8b5f26fa631c0f051ddef95ccf761eed8c0b59c0d6eea679830d2174a1b",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-8\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_865f4da0-d267-4f0a-84e8-d45ef78f94fd.jpg?v=1667550631\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_865f4da0-d267-4f0a-84e8-d45ef78f94fd.jpg?v=1667550631\", \"fetchedAt\": \"2026-11-30T16:04:20.848428Z\", \"httpStatus\": 200, \"bytes\": 30072, \"sha256\": \"900d9652f6065831b3636c490340660fa2cb6d0c80123a1c610fc936f0115853\", \"mediaType\": \"image/jpeg\", \"status\": \"fetched\", \"archiveName\": \"shop-photo-8.jpg\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:04:20.848428Z"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_7162f9f3-174e-44a3-a7d2-4c9d7c3363b4.jpg?v=1667550633",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_7162f9f3-174e-44a3-a7d2-4c9d7c3363b4.jpg?v=1667550633",
+      "fetchedAt": "2026-11-30T16:04:20Z",
+      "mediaType": "image/png",
+      "status": "fetched",
+      "id": "photo-shop-9",
+      "title": "Own K025-B photo-shop-9",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-shop-9.png",
+      "bytes": 198269,
+      "sha256": "fed7bd69c345a6dfb38df62a0153af62ed67f0b43c2daf4c4fa42f2e48f2fc70",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-9\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_7162f9f3-174e-44a3-a7d2-4c9d7c3363b4.jpg?v=1667550633\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_7162f9f3-174e-44a3-a7d2-4c9d7c3363b4.jpg?v=1667550633\", \"fetchedAt\": \"2026-11-30T16:04:20.882888Z\", \"httpStatus\": 200, \"bytes\": 33773, \"sha256\": \"b6c6eb9d9d20fb5f9bf4e8ed6a912278c4c7035ecf629bd37bbfab2648450b5a\", \"mediaType\": \"image/jpeg\", \"status\": \"fetched\", \"archiveName\": \"shop-photo-9.jpg\"}, \"derivative\": {\"metadataRemoved\": true, \"allDecodedRgbaIdentical\": true, \"noQrDetected\": true, \"ordinaryBrandChipMarksUnchanged\": true, \"sourceReuse\": \"ActualModulelaneHTTPreceiptreusedreadonly; originalUTCnotrenewed\", \"scope\": \"Ownproduct/case/board/circuit or optionalmountingreference, not packagephoto.\"}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:04:20.882888Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1.pdf",
+      "fetchedAt": "2026-11-30T16:04:28Z",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "id": "schematic",
+      "title": "Exact K025-B owncircuit",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.pdf",
+      "bytes": 166667,
+      "sha256": "c50ffa6388f14be98a0da65b97ce844cbb69f63db6b025b338e3d934bddb964a",
+      "notes": "{\"originalAcquisition\": {\"id\": \"schematic\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1.pdf\", \"fetchedAt\": \"2026-11-30T16:04:28.719281Z\", \"httpStatus\": 200, \"bytes\": 200640, \"sha256\": \"4892a6404640826601c73e07ba3db2f2497bb96eb41312e9757bb29ff070a72b\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"schematic.pdf\"}, \"derivative\": {\"metadataOnly\": true, \"allPageRgbTextOperatorsIdentical\": true, \"embeddedFiles\": 0}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:04:28.719281Z"
+    },
+    {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Base26-B/MP1584.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Base26-B/MP1584.pdf",
+      "fetchedAt": "2026-11-30T16:04:28Z",
+      "mediaType": "application/json",
+      "status": "fetched",
+      "id": "mislinked-regulator-datasheet",
+      "title": "ArticlelinkedMP1584filename actuallySCT2430",
+      "kind": "component-reference-identity",
+      "archiveName": "reference-mislinked-datasheet-identity.json",
+      "bytes": 1038,
+      "sha256": "d97ed26601807df994e445da83d22f66dd4fb74a44292184e19e6f133143438d",
+      "notes": "{\"originalAcquisition\": {\"id\": \"regulator-datasheet\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Base26-B/MP1584.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Base26-B/MP1584.pdf\", \"fetchedAt\": \"2026-11-30T16:04:28.730954Z\", \"httpStatus\": 200, \"bytes\": 1157053, \"sha256\": \"94ab70b839a113feb9147982c30c8be99598237c2de03f56ea3ace8fed2cf69d\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"regulator-datasheet.pdf\"}, \"derivative\": {\"rawFilePrivate\": true, \"noFullPageReproduction\": true, \"wrongComponentNotApplied\": true}}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:04:28.730954Z"
+    },
+    {
+      "url": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP1584EN-LF-Z/document_id/204/",
+      "resolvedUrl": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP1584EN-LF-Z/document_id/204/",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:56:37Z",
+      "mediaType": "application/json",
+      "id": "mps-mp1584",
+      "title": "Actual MP1584 vendorcomponentfacts",
+      "kind": "component-datasheet-facts",
+      "archiveName": "reference-mps-component-facts.json",
+      "bytes": 1524,
+      "sha256": "cd580ae75da380bcdffe162890bc7f7c72b5787fdf82a8ba74624aa166e4013e",
+      "notes": "{\"originalAcquisition\": {\"id\": \"mps-mp1584\", \"title\": \"ActualMP1584EN vendor document, distinctfromM5linkedSCT2430file\", \"url\": \"https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP1584EN-LF-Z/document_id/204/\", \"resolvedUrl\": \"https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP1584EN-LF-Z/document_id/204/\", \"status\": \"fetched\", \"requestedAt\": \"2026-11-30T18:56:28Z\", \"fetchedAt\": \"2026-11-30T18:56:37Z\", \"mediaType\": \"application/pdf\", \"bytes\": 791631, \"sha256\": \"bf70d25fa8574d12f279be7d914f6f87468e560d92c9a0c895b0b4c0fa725a88\", \"archiveName\": \"actual-mps-mp1584.pdf\", \"kind\": \"component-datasheet\", \"transport\": \"publicHTTP-entity-identity\"}, \"derivative\": {\"rawPdfPrivate\": true, \"technicalFieldsParaphrasedOnly\": true, \"notWholeBoardCad\": true}}"
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "id": "hardware-tree",
+      "title": "Bounded complete1002-entry hardware TREE survey",
+      "kind": "inventory-survey",
+      "notes": "Actual existing shared acquisition reused read-only, original UTC unchanged. Raw response private; minimal exact-query result retained. HardwareSHA98f478 is a tree, not a verified commit. Burner category search is not global firmware enumeration.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    },
+    {
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "id": "burner-categories",
+      "title": "Actual shared55-category M5Burner survey",
+      "kind": "inventory-survey",
+      "notes": "Actual existing shared acquisition reused read-only, original UTC unchanged. Raw response private; minimal exact-query result retained. HardwareSHA98f478 is a tree, not a verified commit. Burner category search is not global firmware enumeration."
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "retained-own-source",
+      "url": "https://docs.m5stack.com/en/base/Base15_v1.1",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "retained-own-source",
+      "url": "https://shop.m5stack.com/products/base15-proto-industrial-board-module-v1-1.json",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/official-shop-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "retained-own-source",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-b4dbf15a-b5d9-472f-9342-c398f7989a29.webp",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "retained-own-source",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-80c8327a-9767-4870-aa05-bf3c5a2506fd.webp",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "retained-own-source",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-130d8088-23da-463a-a610-f9463a635576.webp",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "retained-own-source",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-c02ded07-e3d2-4cdb-a0d5-59187c371f67.webp",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "retained-own-source",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-a350663b-0dec-4946-84fa-dbc8a1514589.webp",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "retained-own-source",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-e194b82c-2def-401d-b485-03181b6308a3.webp",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "retained-own-source",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-cba52ce0-7b83-4286-a7d3-33301f191355.webp",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "retained-own-source",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Base15%20V1.1/img-05b01a4d-573c-437b-8564-ee4920beec65.webp",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-8.webp"
+    },
+    {
+      "id": "schematic-raster",
+      "sourceId": "schematic-raster",
+      "role": "retained-own-source",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1_sch_01.png",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-schematic.png"
+    },
+    {
+      "id": "photo-shop-8",
+      "sourceId": "photo-shop-8",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_865f4da0-d267-4f0a-84e8-d45ef78f94fd.jpg?v=1667550631",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-shop-8.png"
+    },
+    {
+      "id": "photo-shop-9",
+      "sourceId": "photo-shop-9",
+      "role": "retained-own-source",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/12_7162f9f3-174e-44a3-a7d2-4c9d7c3363b4.jpg?v=1667550633",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-photo-shop-9.png"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "retained-own-source",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/539/Sch_BASE_v1.1.pdf",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-schematic.pdf"
+    },
+    {
+      "id": "mislinked-regulator-datasheet",
+      "sourceId": "mislinked-regulator-datasheet",
+      "role": "retained-own-source",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Base26-B/MP1584.pdf",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-mislinked-datasheet-identity.json"
+    },
+    {
+      "id": "mps-mp1584",
+      "sourceId": "mps-mp1584",
+      "role": "retained-own-source",
+      "url": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP1584EN-LF-Z/document_id/204/",
+      "localUrl": "./assets/m5stack-base15-v11-k025-b/reference-mps-component-facts.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：仅K025-B底座/孔板/电源口/30公针和2个未装4P端子已建；随附独立DIN安装板/夹及导轨各0/1，仍是未建功能安装资源。隐藏板层、针1、焊接配置/插合/电源客体未验收。",
+    "厂家54×54×28mm与15mm排除bus排针的描述端点未明；没有机械尺寸PDF或精确Bv1.1全3DCAD，不用legacyK025_DB9替身。",
+    "两可定制口J3/J4只连各自P3/P4四焊盘，VCC/GND是本地pin名，不默认接5V/地/I2C/UART；原图P1的B/A/12V±浮空不等于RS485。Grove/Qwiic需明确用户焊接网表/供电与适配器。",
+    "9–24V输入/5V和2A是整板厂家声明；原MP1584链接实为SCT2430，独立厂商MP1584元件3A/4.5–28V不能升级整板限值。HPWR与5V并源/回灌/所有宿主预算未知。",
+    "当前仅底座、孔板和2功能4P端子已建；whole-kit命名视图仅展示这个已建资源子集，不代表完整购买套件。DIN安装板/夹与导轨尚未建模，不能当作耗材排除；仅六角钥匙/散装螺钉/螺母/贴纸/包装按用户耗材范围排除。",
+    "自身白/黄PCB印刷由对应真实带孔几何承载，凸起器件分载、未知工程内容明确UNKNOWN；不整机照片替3D，不假发光，不宣称浏览器GPU/固件客体/机械插合已验。"
+  ]
+}

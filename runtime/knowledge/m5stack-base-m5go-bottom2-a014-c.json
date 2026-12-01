@@ -1,0 +1,733 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-base-m5go-bottom2-a014-c",
+  "kind": "accessory",
+  "catalogId": "m5stack-base-m5go-bottom2-a014-c",
+  "title": "M5Stack M5GO Bottom2 · A014-C",
+  "summary": "旧版SPM1423白板来源的有限预览；现文档已改LMD4737，当前板级布局未知。A014-C仅供Core2，含500mAh电池可见窗口、10颗SK6812、MPU6886、GPIO口与UART口；背面四磁铁区域、凹孔和四pogo分别保留。物理插合、电平/供电及客体功能未验证。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-1",
+    "photo-3"
+  ],
+  "updatedAt": "2026-11-28T13:40:33Z",
+  "hardwareRevision": "A014-C source-stockSPM1423appearance; currentLMD4737populatedlayout/firmware unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A014-C",
+    "family": "Core2-onlybase"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确型号与主控",
+      "value": {
+        "sku": "A014-C",
+        "role": "Core2-onlybase,notcontroller",
+        "otherBase": "Not A014-D/Bottom3/CoreS3"
+      },
+      "sourceIds": [
+        "official-docs",
+        "storefront",
+        "photo-1"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "dimensions",
+      "label": "厂家规格",
+      "value": {
+        "sizeMmAsPublished": [
+          54,
+          54,
+          15
+        ],
+        "weightG": 30,
+        "batteryCapacityMah": 500,
+        "LED": "10SK6812",
+        "IMU": "MPU6886",
+        "currentDocumentMic": "LMD4737"
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "revision-source",
+      "label": "麦克风版次边界",
+      "value": {
+        "releaseDate": "2025-09-01",
+        "change": "SPM1423→LMD4737",
+        "historicalPhotos": "Currentpublishedwhiteboardphoto/poster stillSPM1423",
+        "linkedSchematic": "SPM1423HM4H-B",
+        "currentPhysicalBoardLayout": "not established"
+      },
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-3",
+        "technical-0"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "host-maps",
+      "label": "Core2 独立针脚",
+      "value": {
+        "RGB": "G25",
+        "PDM": "G34DATA/G0CLOCK",
+        "IMUandPogoI2C": "SDA21/SCL22",
+        "PORTB": "G26DAC/G36ADC",
+        "PORTC": "G13RX/G14TX"
+      },
+      "sourceIds": [
+        "official-docs",
+        "technical-0"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "i2c-domain",
+      "label": "I2C 共享与电平",
+      "value": {
+        "R2R3": "4.7k pullup to3.3V",
+        "devices": "MPU6886andPogo shareI2C21/22",
+        "topology": "Directsharedbus,not mux/GPIOexpander",
+        "scope": "Oldlinked schematicconfiguration; no measureduserboard or directQwiicpower/mating approval"
+      },
+      "sourceIds": [
+        "technical-0"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "imu-address",
+      "label": "IMU 原理图地址",
+      "value": {
+        "datasheet7bit": "SA0low0x68/high0x69",
+        "schematic": "AD0R5=4.7ktoGND",
+        "asDrawnAddress": "0x68",
+        "scope": "Sourceconfiguration only; populatedhardware/hostexistingIMUdefinition and actualruntime instance remainseparate"
+      },
+      "sourceIds": [
+        "technical-0",
+        "technical-1"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "pogo-logic",
+      "label": "Pogo 逻辑与充电",
+      "value": {
+        "schematicJ3": [
+          "GND",
+          "VIN(+5Vlabel)",
+          "I2C_SDA",
+          "I2C_SCL"
+        ],
+        "VIN": "TP4057chargeVCC",
+        "BATplus": "TP4057BAT andMBus30",
+        "MBus5V": "separatelynamed+5Vnet",
+        "scope": "Schematicpinsequence is not physicalrearviewpin1. No automaticparallelpower/hostbattery connection or chargingbehavior approval"
+      },
+      "sourceIds": [
+        "technical-0"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "rgb-circuit",
+      "label": "RGB 电路原样保留",
+      "value": {
+        "R7": "GPIO RGBpull1kto3.3V",
+        "R8": "1k Q1base",
+        "R1": "LED DINpull4.7kto5V",
+        "Q1label": "SS8550Y2",
+        "scope": "Symbol/name/population/polarity and realbuslevels not measured; do not infer 5Vtolerant GPIO or simulatedRGBoutput"
+      },
+      "sourceIds": [
+        "technical-0"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "ports",
+      "label": "两个 Grove 的用途",
+      "value": {
+        "PORTB": {
+          "Core2": "G26DAC/G36ADC",
+          "power": "5V/GND",
+          "notI2CHub": true
+        },
+        "PORTC": {
+          "Core2": "G13RX/G14TX",
+          "power": "5V/GND",
+          "notI2CHub": true
+        },
+        "pin1AndMating": "unknown;all3Danchorsdisabled"
+      },
+      "sourceIds": [
+        "official-docs",
+        "technical-0"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "includes",
+      "label": "包装与装配资源",
+      "value": {
+        "base": 1,
+        "M3x16screws": 2,
+        "M3x18screws": 2,
+        "sourceVisibleFrontHeads": 4,
+        "scope": "Providedfasteners areassemblyresources; no perheadinstalledshaftassignment or independentconsumablemodel"
+      },
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-3"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "rear-appearance",
+      "label": "背面已见结构",
+      "value": {
+        "magnetAppearance": "4opaqueblackregions,notemptyholes",
+        "pogoContacts": 4,
+        "centralTubularRecesses": 4,
+        "sideRecesses": 6,
+        "cornerWhiteCentres": 4,
+        "scope": "Whitecentres may bebackdrop or whiteobstruction. Unannotatedfloor/depth/hiddenmagnets/fasteners remainunknown"
+      },
+      "sourceIds": [
+        "photo-2",
+        "photo-4"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "mbus-photo-measurement",
+      "label": "本件 M-Bus 基部估测",
+      "value": {
+        "count": 30,
+        "columns": 2,
+        "rows": 15,
+        "measuredColumnsXMm": [
+          17.656179775280897,
+          20.20449438202247
+        ],
+        "measuredCombinedCenterXMm": 18.930337078651682,
+        "visualColumnsXMm": [
+          17.7,
+          20.2
+        ],
+        "visualRowPitchMm": 2.54,
+        "pin1FitApproval": false
+      },
+      "sourceIds": [
+        "photo-3",
+        "official-docs"
+      ],
+      "basis": "image-measurement",
+      "method": "Own54mmcase virtualoutertangentframe; plasticcarrierbase axes, not raisedtiphighlights; manual sourcecoordinates/overlay retained.",
+      "uncertainty": "At least±0.6mmpositions/±0.25mmcolumndistance; referenceZparallax/perspective unresolved. No global20.3/19.05template or manufacturingfit."
+    },
+    {
+      "id": "pcb-and-battery-appearance",
+      "label": "板与电池外观边界",
+      "value": {
+        "PCB": "Ownoldstockwhitefrontphoto onestimatedcarrier; reverseUNKNOWN",
+        "battery": "Visiblefoil/tape only; hiddenpouchextents/protection/wires not invented",
+        "sourceDrawing": "M5GO3URL linkedfromexactpage but ambiguous; not accepted as geometryCAD",
+        "guestExecution": false
+      },
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "doc-image-6"
+      ],
+      "basis": "image-measurement",
+      "method": "SeparateclippedPCBphoto, batterywindowfoil/tapeplanes, source-specificcase/magnet/recess estimates. Schematic is not PCBlayout.",
+      "uncertainty": "Unannotateddimensions/heights at least±0.5mm; currentLMD4737layout, hiddenstackup/attachment/fit unknown."
+    },
+    {
+      "id": "software-source",
+      "label": "测试与固件入口",
+      "value": {
+        "exampleCommit": "1bc38736e61a362080d1dffc4020b3a2a1dff6ae",
+        "examplePath": "Base/M5GO_BOTTOM2/M5GO_BOTTOM2.ino",
+        "examplePins": "PDM0/34,FastLED25",
+        "role": "Source-linkedtestexample,notfactory",
+        "Easyloader": "LinkedtestEXE only,notmirrored",
+        "factory": "Not established; Core2hostfirmware not automatically inherited by this accessory",
+        "UIFlow": "HostAPIreference/support is not exactfactoryimageidentity",
+        "firmwareBodiesDownloaded": 0
+      },
+      "sourceIds": [
+        "official-docs",
+        "manufacturer-exact-example"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "burner-query",
+      "label": "M5Burner 精确类别核查",
+      "value": {
+        "snapshotCategories": 55,
+        "exactBottom2Matches": 0,
+        "scope": "Noexactmatchinthissnapshot,notglobalabsenceproof; nobinarydownload"
+      },
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "basis": "official"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "mic-change-20250901",
+      "releaseDate": "2025-09-01",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "changes": "MicrophoneSPM1423→LMD4737; currentphysicalboardlayout not proved by oldgallery."
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/base/Base_M5GO_Bottom2",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:01Z",
+      "mediaType": "text/html",
+      "bytes": 136579,
+      "sha256": "54c75d8172163c4e9c202a350e24ceaff73758299d69d485cd4f0ad0fb9671fb",
+      "archiveName": "official-docs.html",
+      "resolvedUrl": "https://docs.m5stack.com/en/base/Base_M5GO_Bottom2",
+      "title": "A014-C officialsource official-docs",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "storefront",
+      "url": "https://shop.m5stack.com/products/m5go-battery-bottom2-for-core2-only.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:01Z",
+      "mediaType": "application/json",
+      "bytes": 12278,
+      "sha256": "de7a46cfaf2acc9253871e245766e8867e70d82f45ffad4eb1e758a2ffbe422c",
+      "archiveName": "storefront.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/m5go-battery-bottom2-for-core2-only.json",
+      "title": "A014-C officialsource storefront",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bef433ad-14e4-4666-80cd-6162f3e3c784.jpg?v=1605486316",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:23Z",
+      "mediaType": "image/jpeg",
+      "bytes": 56498,
+      "sha256": "26492c1917844198918c11feefca522721e022b16f49853073bb6e3492c1ebe5",
+      "archiveName": "photo-0.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bef433ad-14e4-4666-80cd-6162f3e3c784.jpg?v=1605486316",
+      "title": "A014-C officialsource photo-0",
+      "kind": "product-photograph",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6d1c790d-09ab-43bc-8894-7b4e5fc296fa.jpg?v=1605486316",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:23Z",
+      "mediaType": "image/jpeg",
+      "bytes": 96814,
+      "sha256": "d21b143f02e73cc2303b5a7dd1da7e8b8f8cd8eda6a832a7afbac6ecafae555b",
+      "archiveName": "photo-1.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6d1c790d-09ab-43bc-8894-7b4e5fc296fa.jpg?v=1605486316",
+      "title": "A014-C officialsource photo-1",
+      "kind": "product-photograph",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_9b57fb14-5433-4f76-ba48-4f8daf07f44a.jpg?v=1605486316",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:23Z",
+      "mediaType": "image/jpeg",
+      "bytes": 48601,
+      "sha256": "cb3f3dca55244a2678de66ecb45080e3bd473c0b7c4ad7b2f6e4eb08607894a0",
+      "archiveName": "photo-2.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_9b57fb14-5433-4f76-ba48-4f8daf07f44a.jpg?v=1605486316",
+      "title": "A014-C officialsource photo-2",
+      "kind": "product-photograph",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_102b05b3-0bd1-4b7e-8e0d-571e2a7be32f.jpg?v=1605486316",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:23Z",
+      "mediaType": "image/jpeg",
+      "bytes": 50262,
+      "sha256": "9a757434ac59dc0c07041563653273094bb9e2f8a443fd8e28c518e20597a458",
+      "archiveName": "photo-3.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_102b05b3-0bd1-4b7e-8e0d-571e2a7be32f.jpg?v=1605486316",
+      "title": "A014-C officialsource photo-3",
+      "kind": "product-photograph",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_78302be0-ce8e-4b82-ad75-2fb55cdfa058.jpg?v=1605486316",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:27Z",
+      "mediaType": "image/jpeg",
+      "bytes": 42332,
+      "sha256": "1004b86ce8ad0e0630ac797b27d4bca45013e29ef13aafac9b1543130c94b2a1",
+      "archiveName": "photo-4.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_78302be0-ce8e-4b82-ad75-2fb55cdfa058.jpg?v=1605486316",
+      "title": "A014-C officialsource photo-4",
+      "kind": "product-photograph",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/A014-C_01.jpg?v=1750231374",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:27Z",
+      "mediaType": "image/jpeg",
+      "bytes": 96533,
+      "sha256": "85bbc4b00b4cb0dafe3217fd756c25237aa008be74a1852eed47ba142f5eac29",
+      "archiveName": "photo-5.jpg",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/A014-C_01.jpg?v=1750231374",
+      "title": "A014-C officialsource photo-5",
+      "kind": "product-photograph",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:27Z",
+      "mediaType": "image/webp",
+      "bytes": 153324,
+      "sha256": "a6dd4e7c23c702fcff088c0b708d42a174855649e301e5fa336458d4bc3c7cf9",
+      "archiveName": "doc-image-0.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_01.webp",
+      "title": "A014-C officialsource doc-image-0",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:27Z",
+      "mediaType": "image/webp",
+      "bytes": 82146,
+      "sha256": "10054cd7d4778904cebacaa4c9c97daeb40b71c1625e2c6eb07dcea9ff0ce86e",
+      "archiveName": "doc-image-1.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_02.webp",
+      "title": "A014-C officialsource doc-image-1",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-2",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:31Z",
+      "mediaType": "image/webp",
+      "bytes": 81020,
+      "sha256": "c8648879f143fe4088fa42dd6209eb7b706aa92fe4478011e83aaff09bd70238",
+      "archiveName": "doc-image-2.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_03.webp",
+      "title": "A014-C officialsource doc-image-2",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-3",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_01.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:32Z",
+      "mediaType": "image/jpg",
+      "bytes": 338658,
+      "sha256": "7cd0a8e53138e5bd78d0fdcb37668b69218d73673d05e66cd65ddbeb213ff31d",
+      "archiveName": "doc-image-3.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_01.jpg",
+      "title": "A014-C officialsource doc-image-3",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_06.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:32Z",
+      "mediaType": "image/webp",
+      "bytes": 74176,
+      "sha256": "507b3c9e8e8429f6d812a15524d8cb930d54eff6972d446a873442a0ab829950",
+      "archiveName": "doc-image-4.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_06.webp",
+      "title": "A014-C officialsource doc-image-4",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-5",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_Sch_M5GO2_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:32Z",
+      "mediaType": "image/jpg",
+      "bytes": 843530,
+      "sha256": "476163941d62ad77661f0c12867ffe3776c42839f60f5f11ceeba94bc1d3d854",
+      "archiveName": "doc-image-5.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_Sch_M5GO2_page_01.png",
+      "title": "A014-C officialsource doc-image-5",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-6",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/M5GO3 Bottom/img-c2558938-5e94-482b-9c59-02df14bb3088.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:37Z",
+      "mediaType": "image/jpeg",
+      "bytes": 641847,
+      "sha256": "c12431ceb5ae401eec1cfa53803fbf1e0489291e6c3eb03aa2026ead63bc64b6",
+      "archiveName": "doc-image-6.jpg",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/M5GO3%20Bottom/img-c2558938-5e94-482b-9c59-02df14bb3088.jpg",
+      "title": "A014-C officialsource doc-image-6",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-7",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom/m5go_bottom_cover_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:38Z",
+      "mediaType": "image/webp",
+      "bytes": 14820,
+      "sha256": "bf428aeb2ff5a6d6f95c2be9c683c56e822a710b3439ef05c01f04f4f32cfc75",
+      "archiveName": "doc-image-7.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom/m5go_bottom_cover_01.webp",
+      "title": "A014-C officialsource doc-image-7",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-8",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_cover_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:39Z",
+      "mediaType": "image/webp",
+      "bytes": 16902,
+      "sha256": "50ce314a7792db47822b849d5eedd61d04e4e05f1b344addf32ed797c7e3eae3",
+      "archiveName": "doc-image-8.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/m5go_bottom2/m5go_bottom2_cover_01.webp",
+      "title": "A014-C officialsource doc-image-8",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "doc-image-9",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/M5GO3%20Bottom/img-911850a0-1162-493a-8e2f-fa6493b6a9af.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:40Z",
+      "mediaType": "image/webp",
+      "bytes": 47894,
+      "sha256": "dd58a227b28cce42635a4b95c60cae1c00cf5a318db29ab5c345671fe68922ac",
+      "archiveName": "doc-image-9.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/M5GO3%20Bottom/img-911850a0-1162-493a-8e2f-fa6493b6a9af.webp",
+      "title": "A014-C officialsource doc-image-9",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "technical-0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_Sch_M5GO2.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:40Z",
+      "mediaType": "application/pdf",
+      "bytes": 233102,
+      "sha256": "ad57727f9c985ec61dd3ac8b5dc34d64db0d95deffe0f0a442a251dfe716ddd5",
+      "archiveName": "technical-0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_Sch_M5GO2.pdf",
+      "title": "A014-C officialsource technical-0",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "technical-1",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/core/MPU-6886-000193%2Bv1.1_GHIC_en.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:41Z",
+      "mediaType": "application/pdf",
+      "bytes": 1837054,
+      "sha256": "6751256f22f10afc7bbd1cdfd2c2d20ecffedddad364cea4973f8a84b13634bb",
+      "archiveName": "technical-1.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/core/MPU-6886-000193%2Bv1.1_GHIC_en.pdf",
+      "title": "A014-C officialsource technical-1",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "manufacturer-hardware-current-branch",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/branches/master",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:23Z",
+      "mediaType": "application/json",
+      "bytes": 3780,
+      "sha256": "3eb551c9bfbf8310568f37eab3bc45a0adf8abaed5cfd6f2fd939f3d5ef2dff8",
+      "archiveName": "manufacturer-branch.json",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/branches/master",
+      "title": "A014-C officialsource manufacturer-hardware-current-branch",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "manufacturer-hardware-complete-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/837fdeba5f389698e5e311e479f1b56339038779?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T12:56:31Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "d703dac2dac358e956ab567421cc0e41805d52ec5831b080518ddc67228b95a8",
+      "archiveName": "manufacturer-tree.json",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/837fdeba5f389698e5e311e479f1b56339038779?recursive=1",
+      "title": "A014-C officialsource manufacturer-hardware-complete-tree",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "manufacturer-example-branch",
+      "url": "https://api.github.com/repos/m5stack/M5-ProductExampleCodes/branches/master",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T13:26:01Z",
+      "mediaType": "application/json",
+      "bytes": 3930,
+      "sha256": "4e717452283486fc05f2f8b258f53802e39af2ec23887db2f8214d493af49d72",
+      "archiveName": "example-branch.json",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5-ProductExampleCodes/branches/master",
+      "title": "A014-C officialsource manufacturer-example-branch",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "manufacturer-exact-example-directory",
+      "url": "https://api.github.com/repos/m5stack/M5-ProductExampleCodes/contents/Base/M5GO_BOTTOM2?ref=1bc38736e61a362080d1dffc4020b3a2a1dff6ae",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T13:26:09Z",
+      "mediaType": "application/json",
+      "bytes": 3333,
+      "sha256": "afc262815f7870c76a919eb8459ea8789a353f6e4d84ddd05f2f145c71c45990",
+      "archiveName": "example-directory.json",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5-ProductExampleCodes/contents/Base/M5GO_BOTTOM2?ref=1bc38736e61a362080d1dffc4020b3a2a1dff6ae",
+      "title": "A014-C officialsource manufacturer-exact-example-directory",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "manufacturer-exact-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5-ProductExampleCodes/1bc38736e61a362080d1dffc4020b3a2a1dff6ae/Base/M5GO_BOTTOM2/M5GO_BOTTOM2.ino",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T13:27:13Z",
+      "mediaType": "text/plain",
+      "bytes": 7410,
+      "sha256": "effba7f5c447c5edba78be40b97f3735903e8ed6e26733fdd2bcb41894cb6657",
+      "archiveName": "example-M5GO_BOTTOM2.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5-ProductExampleCodes/1bc38736e61a362080d1dffc4020b3a2a1dff6ae/Base/M5GO_BOTTOM2/M5GO_BOTTOM2.ino",
+      "title": "A014-C officialsource manufacturer-exact-example",
+      "kind": "source-reference",
+      "notes": "OriginalHTTP identity; rawHTML/JSON/SDKbodies acquisition-cache only. HistoricalSPM1423 photos/schematic and currentLMD4737 docrevision distinguished."
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-28T13:40:33Z",
+      "mediaType": "application/json",
+      "bytes": 13165,
+      "sha256": "f696dc1a6cadf184c0fba91d6ca0efd199f54bbb89afa3bb5569e8d6e31102c1",
+      "archiveName": "burner-devices.json",
+      "title": "Official M5Burner publicdevicecategories",
+      "kind": "firmware-metadata",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "notes": "OriginalfullJSON acquisition-cache only; exactSKUname/docURL matching, no genericCore2categoryinheritance."
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-schematic",
+      "sourceId": "technical-0",
+      "role": "oldlinkedSPM1423schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_Sch_M5GO2.pdf",
+      "localUrl": "./assets/m5stack-base-m5go-bottom2-a014-c/reference-schematic.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "current-board",
+      "label": "当前 LMD4737 布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "源照片和所链原理图是旧SPM1423；不可猜测当前布局。"
+    },
+    {
+      "id": "pcb-back",
+      "label": "板背/层叠/高度",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "占位背面UNKNOWN，照片不证明布线/元件高度。"
+    },
+    {
+      "id": "battery-hidden",
+      "label": "电池隐藏结构",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "只还原可见foil/tape，完整pouch尺寸、线材/protection未知。"
+    },
+    {
+      "id": "mating",
+      "label": "三维针1/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "MBus/Grove/pogo物理镜像/深度/公差未核，不启用连接锚点。"
+    },
+    {
+      "id": "power",
+      "label": "跨品牌与并联电源",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "VIN充电输入与MBus5V分开，Qwiic3.3V供电/信号兼容不自动批准。"
+    },
+    {
+      "id": "guest",
+      "label": "新客体功能",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [],
+      "notes": "本条仅有限外观；未增加RGB/PDM/IMU/ADC/UART/充电执行行为。"
+    }
+  ],
+  "collectionNotes": [
+    "Partial source-stock visual: sourcephotos/poster/schematic show oldSPM1423board; currentofficialdoc records2025-09-01change toLMD4737. Actualcurrent/userPCB layout/revision unknown; no newmicappearance invented.",
+    "Core2-only base, not Bottom3/CoreS3. No exactA014-C CAD accepted. ModelSize link livesunderM5GO3Bottom and remainsambiguous; no A014-D CAD or global20.3 MBuscenter copied.",
+    "Ownphoto30maleMBuscontact axes estimated17.7/20.2mm fromcasecenter, combined18.95; at least±0.6mmposition/±0.25mmrowspacing uncertainty and referenceZparallax unresolved. No physicalpin1/matingdepth/fit or enabledhost/cableconnection.",
+    "Body54x54x15mm is publishednominal.6.6mmcase,PCB/port/headerheights,walls,blindfloor depth andcellwindow allocation are estimates. Only visible500mAhfoil/tape appearance retained; hiddenpouchextents/wires/protection/magnetdimensions not fabricated.",
+    "Fouropaqueblackmagnetregions are not emptyholes. Fourrearcorneropenings are distinct fromfrontscrewheads;10otherrear tube/recess floors remain boundedunknown/blind estimates, never arbitraryfullthroughbores.",
+    "GroveB is Core2ADC36/DAC26; GroveC UART13RX/14TX. PogoI2C21/22 sharesMPU6886 and3.3Vpullups, but VINchargeinput is not MBus5Vautomaticparallelrouting. Qwiiccompatibility/physicalpinorder/powerbudget unknown.",
+    "LED5perleft/right sourcefeature retained; exactphysicalchainorder uncalibrated. No new RGB/PDM/IMU/charging/ADC/UART guestbehavior, thermal/magnetic or physicalassembly verification."
+  ]
+}

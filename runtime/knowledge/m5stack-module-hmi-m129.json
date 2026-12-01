@@ -1,0 +1,1077 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-hmi-m129",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-hmi-m129",
+  "title": "M5Stack Module HMI · M129",
+  "summary": "PARTIAL：M129 自身外观、双端30针/B数字口/C UART口、滚轮按钮LED及内置500mAh电池外观；全部禁连，隐藏层/电芯/针号冲突保留，未执行客体I2C/输入/电源。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-1"
+  ],
+  "updatedAt": "2026-11-30T17:25:03Z",
+  "hardwareRevision": "M129 currentownphotos /SCHV1.0; exactmanufacturedPCB/cellbatch andsourcepinview unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M129",
+    "roles": [
+      "stack-module",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "M129",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "当前官方尺寸串",
+      "value": {
+        "tupleMm": [
+          54,
+          55.8,
+          13.0
+        ],
+        "sourceDrawingCaseMm": [
+          54,
+          54,
+          6.6
+        ],
+        "sourceDrawingWholeDepthMm": 13.1,
+        "sourceDrawingButtonProtrusionMm": 0.8
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ],
+      "notes": "Retain0.1overalldifference and54case/extendedcontrols separately; sourcegenericdimensiontuple isnot independentlycalibrateddisplayaxis/fit. Actualmodelbboxmeasuredseparately, no stretch54frame."
+    },
+    {
+      "id": "mass",
+      "label": "官方主模块净重",
+      "value": 22.8,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "controller",
+      "label": "自身MCU",
+      "value": {
+        "part": "STM32F030F4P6",
+        "core": "ARM Cortex-M0",
+        "flashBytes": 16384,
+        "sramBytes": 4096,
+        "sourcePackage": "TSSOP20"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "factory-ioc",
+        "photo-1"
+      ],
+      "notes": "Ownbackphoto2x10padrows, not frontprintedSTM32diagram or another32pinpackage."
+    },
+    {
+      "id": "inputs",
+      "label": "自身人机输入/指示资源",
+      "value": {
+        "rotaryEncoder": 1,
+        "separateButtons": 2,
+        "indicators": 2,
+        "encoderAlsoHasPushSwitch": true,
+        "schematicIndicators": "Red0603 x2",
+        "interactiveGuestControls": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-3",
+        "factory-main"
+      ],
+      "notes": "Encoderpush is existingwheelSswitch, no inventedthirdseparatecap. Sourceoffpackagecolor not emittedcolor; no RGBhardware inferredfromunusedneopixelhelpers."
+    },
+    {
+      "id": "includes",
+      "label": "内置功能资源",
+      "value": {
+        "includedMain": 1,
+        "builtinBattery": {
+          "capacitymAh": 500,
+          "type": "Li-polymer",
+          "modeledExteriorQuantity": 1
+        },
+        "includedHost": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-7"
+      ],
+      "notes": "Builtinpack exterior/visiblefoil,tape,red-blackwiresections modeled once. No internalchemistry/protection/cellsize-from-partcode/dischargecurve or realpin1/polarityroute approval."
+    },
+    {
+      "id": "ports",
+      "label": "自身B/C口与跨品牌边界",
+      "value": {
+        "physical": "Two HY2.0-4Psourceviewingmouths",
+        "portB": "HostdigitalI/O",
+        "portC": "HostUART",
+        "sourceRail": "5V",
+        "signalLogicLevelVerified": false,
+        "allowConnections": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-0",
+        "photo-2"
+      ],
+      "notes": "Grovefamilyphysicalappearance doesnot makeB/C I2C/Qwiic. Supplyrail andsignallogic/hostprofile separate; no automaticcrossbrandadapter/physicalpin1/endview/fit/powerbudget acceptance."
+    },
+    {
+      "id": "host-profiles",
+      "label": "自身正面印刷宿主表",
+      "value": {
+        "Core": {
+          "B-I/O": [
+            36,
+            26
+          ],
+          "C-R/T": [
+            16,
+            17
+          ]
+        },
+        "Core2": {
+          "B-I/O": [
+            36,
+            26
+          ],
+          "C-R/T": [
+            13,
+            14
+          ]
+        },
+        "CoreS3": {
+          "B-I/O": [
+            8,
+            9
+          ],
+          "C-R/T": [
+            18,
+            17
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0"
+      ],
+      "notes": "Literalownsourceprinting/hostspecificpairs, not universalGPIO/physicalpin1 or STM32internalpinmux. FrontalsoSDA:G21/SCL:G22 onlyprintedprofile, not allhostmapping."
+    },
+    {
+      "id": "mbus-current",
+      "label": "当前文档30针逻辑表",
+      "value": {
+        "1": "GND",
+        "2": null,
+        "3": "GND",
+        "4": "PORT.B",
+        "5": "GND",
+        "6": null,
+        "7": null,
+        "8": "PORT.B",
+        "9": null,
+        "10": null,
+        "11": null,
+        "12": null,
+        "13": null,
+        "14": null,
+        "15": "TXD",
+        "16": "RXD",
+        "17": "SDA",
+        "18": "SCL",
+        "19": null,
+        "20": null,
+        "21": null,
+        "22": null,
+        "23": null,
+        "24": null,
+        "25": "HPWR",
+        "26": null,
+        "27": "HPWR",
+        "28": "5V",
+        "29": "HPWR",
+        "30": null
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Blankcellsunknown. CurrenttableoddGND1/3/5,SDA17/SCL18 differsfromownSCHnumberedJ3 view; do not silentlymirror/parity-normalizeintoverifiedlocalpin1."
+    },
+    {
+      "id": "schematic-numbering-conflict",
+      "label": "自身SCH与印刷/当前表对应差异",
+      "value": {
+        "schematicJ3Labels": {
+          "2": "GND",
+          "4": "GND",
+          "6": "GND",
+          "17": "G22/IIC_SCL",
+          "18": "G21/IIS_SDA",
+          "29": "VBAT",
+          "27": "5V",
+          "28": "HPWR",
+          "30": "HPWR"
+        },
+        "frontFiveUnpopulatedPads": "5V,C,D,R,GND printing",
+        "schematicJ4DebugRail": "VCC_3V3",
+        "physicalViewResolved": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "official-docs",
+        "photo-0"
+      ],
+      "notes": "Ownsourceexactlabels, not an acceptedroute. Fiveunpopulatedviewingholes modeledwithoutactiveSWDconnector/assumedvoltage; unknownnumbering/endview/sourceversion kept."
+    },
+    {
+      "id": "power",
+      "label": "源电源域",
+      "value": {
+        "moduleInputV": 5,
+        "domains": [
+          "BUS_5V",
+          "VCC_3V3",
+          "BAT+",
+          "HPWRlabels",
+          "GND"
+        ],
+        "regulator": "HX6306P332",
+        "chargeProtectionEstablished": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "No shortallrails/charging/discharge/protection/backfeed/loadbudget or safeadapter acceptance; builtin500mAh iscapacityclaim only."
+    },
+    {
+      "id": "i2c",
+      "label": "控制接口及多模块规划",
+      "value": {
+        "interface": "I2C",
+        "defaultAddress": "0x41",
+        "addressingBits": 7,
+        "sourceAddressRegister": "0xFF",
+        "guestRegistered": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "factory-main"
+      ],
+      "notes": "Default isnot actualpersistedaddressproof. Sourceacceptsvalue<128including0; do not treatasreservedaddressallocator approval. Perhostbus collisionplanning; passivehub alone cannot resolveequaladdresses."
+    },
+    {
+      "id": "firmware-source",
+      "label": "精确内部固件/宿主资料调查",
+      "value": {
+        "repository": "m5stack/M5Module-HMI-Internal-FW",
+        "commit": "0923bb8330a424d75f3d7f55803c165806d1041e",
+        "defaultAddress": "0x41",
+        "addressingBits": 7,
+        "sourceFirmwareVersionMacro": 1,
+        "memory": {
+          "mcu": "STM32F030F4P6",
+          "package": "TSSOP20",
+          "flashBytes": 16384,
+          "sramBytes": 4096,
+          "applicationFlash": {
+            "start": "0x8001000",
+            "sizeBytes": 12288
+          },
+          "applicationRAM": {
+            "start": "0x200000c0",
+            "sizeBytes": 3904
+          },
+          "bootloaderProjectFlashDeclaration": {
+            "start": "0x8000000",
+            "sizeBytes": 16384
+          },
+          "vectorCopyWords": 48,
+          "projectClockDeclarationHz": 8000000
+        },
+        "staticRegisterObservations": {
+          "0x00..0x03": "Whenlen1/countmode0 returns4encoder_countABbytes; len5 writeslittleendian32value",
+          "0x10..0x13": "len1/countmode0 returns4incrementbytes andclearsincrement_countAB",
+          "0x20": "encoderpushPressState_S read",
+          "0x21": "buttonAPressState_1 read",
+          "0x22": "buttonBPressState_2 read",
+          "0x30..0x31": "LEDstatusread/write; nonzero PA0/PA1 RESET active-low",
+          "0x40": "nonzerowriteresetsencoderAB(mode0) or pulse(mode1)",
+          "0xFE": "firmwareversionreadlen1",
+          "0xFF": "persisted7bitaddressread/write, sourceacceptsvalue<128including0"
+        },
+        "encoderDeclarations": {
+          "countMode": 0,
+          "encoderCountAB": -131072,
+          "incrementCountAB": -131072,
+          "actualDevicePowerOnValueEstablished": false
+        },
+        "nonHardwareInference": "Encoder.c alsoincludesSK6812/neopixelhelpers; sourcepresence isnot evidence ofRGBLEDhardware. Ownschematic has2Red0603indicators, no extraRGBinvented.",
+        "hostUIFlow2": {
+          "className": "HMIModule",
+          "address": "0x41",
+          "exampleHostTitle": "HMI Core2 Test",
+          "setsRotaryValueTo0InSetup": true,
+          "buttonIds": {
+            "1": "encoderpush",
+            "2": "A",
+            "3": "B"
+          },
+          "ledIds": [
+            1,
+            2
+          ]
+        },
+        "scope": "Exactfixedsource/configstaticobservations only. No .bin/.hex/.uf2/.elf/.axf candidatesin2158entryfixedtree andactualreleases[]; not globalabsence, shippedrevision or runproof. Appoffset0x08001000/vectorrelocation separatefrombootloaderproject, notzeroaddressESPimage. Projectclock not physicalmeasurement. No currentguestI2C/controls/LED/batteryexecution."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-repository",
+        "factory-fixed-tree",
+        "factory-releases",
+        "factory-main",
+        "factory-main-header",
+        "factory-encoder-source",
+        "factory-project",
+        "factory-ioc",
+        "factory-bootloader-project",
+        "uiflow2-reference"
+      ],
+      "notes": "Sourceversionmacro1, app0x08001000/vector48words andseparatebootloaderproject arestaticfacts, not currentbinary/run/shippedrevision. Encoderinitialdeclared-131072 vsUIFlow2explicitsetupzero are keptdistinct, no syntheticguestresponse."
+    },
+    {
+      "id": "factory-binaries",
+      "label": "出厂二进制查询边界",
+      "value": {
+        "commit": "0923bb8330a424d75f3d7f55803c165806d1041e",
+        "entries": 2158,
+        "truncated": false,
+        "candidateExtensions": [
+          ".bin",
+          ".hex",
+          ".uf2",
+          ".elf",
+          ".axf"
+        ],
+        "matchingCandidates": 0,
+        "releasesObserved": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-fixed-tree",
+        "factory-releases"
+      ],
+      "notes": "Fixedexact2158entrytree/publicreleases only; no globalabsenceclaim or hostUIFlowimage masqueradingasthisSTM32firmware."
+    },
+    {
+      "id": "software",
+      "label": "官方宿主软件范围",
+      "value": {
+        "arduinoLibrary": "m5stack/M5Module-HMI linkedbyownarticle",
+        "uiFlow2Class": "HMIModule(address=0x41)",
+        "exampleHost": "HMI Core2 Test",
+        "buttonIds": {
+          "1": "encoderpush",
+          "2": "A",
+          "3": "B"
+        },
+        "ledIds": [
+          1,
+          2
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "uiflow2-reference",
+        "uiflow1-reference"
+      ],
+      "notes": "Actualfetchedhostdocumentation, not currentlibrarycompile/run/guest/hoststackfit. APIcanreadincrementwithclear andexplicitlysetsrotary0inexample, not proofhardwarecoldboot0."
+    },
+    {
+      "id": "burner",
+      "label": "官方M5Burner类别层精确查询",
+      "value": {
+        "categories": 55,
+        "aliases": [
+          "M129",
+          "Module HMI",
+          "HMI Module"
+        ],
+        "fields": [
+          "deviceCode",
+          "deviceSlug",
+          "deviceName",
+          "unquoted docURL path tail"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Exact55publiccategory comparison only, not community/version/binaryenumeration or globalfactoryabsence."
+    },
+    {
+      "id": "cad",
+      "label": "原厂板级工程调查",
+      "value": {
+        "treeCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "entries": 1002,
+        "exactM129DirectoryAccepted": false,
+        "relatedSKUUsed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "m5-hardware-tree"
+      ],
+      "notes": "Completefixedofficialtreepaths only, ownPDF/drawings/sourcepixels independent; no nativeCAD/hiddenPCB assumption."
+    },
+    {
+      "id": "temperature",
+      "label": "官方工作温度",
+      "value": {
+        "minimum": 0,
+        "maximum": 40
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "°C"
+    },
+    {
+      "id": "model-completeness",
+      "label": "模型边界",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "Ownvisibleexterior/PCBface/components, hiddenlayers/contacts/cellinternals unknown",
+        "includedFunctionalResources": [
+          {
+            "item": "M129mainmodule",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          },
+          {
+            "item": "builtin500mAhbatteryexterior",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          }
+        ],
+        "guestBehavior": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "source-reconstruction",
+      "label": "自身有界估计",
+      "value": {
+        "nativeCAD": false,
+        "hiddenPCB": "UNKNOWN",
+        "builtinCellExteriorOnly": true,
+        "allAnchorsDisabled": true,
+        "guestExecution": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "dimensions"
+      ],
+      "method": "OwnfinitefrontPCB/paper/foil/tapepixels andactualcaseinkcutout; ownwheel/buttons/verticalindicatorwindows,2x10visibleMCUpads andred-blackexternalwirepath. No fullproductphoto onbox or hiddenrouteconstruction.",
+      "uncertainty": "Ownsourceexternalposes/walls/heights/ports/batterypackabout±.8..1.5mm; not manufacturingtolerances/independent1:1 photogrammetry or contactfit."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb",
+      "label": "实际PCB轮廓/层叠/隐藏线网",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "pin1",
+      "label": "30针/4P的局部pin1/端视镜像/物理插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-2"
+      ]
+    },
+    {
+      "id": "dimensions-difference",
+      "label": "当前13.0/图纸13.1及外伸轴向对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "battery",
+      "label": "电芯内部/保护/公差/真实充放电及隐藏走线",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "schematic"
+      ]
+    },
+    {
+      "id": "factory-image",
+      "label": "对应出厂binary/版次与运行行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "factory-fixed-tree",
+        "factory-releases",
+        "factory-main"
+      ]
+    },
+    {
+      "id": "host-levels",
+      "label": "各宿主B/C逻辑电平/供电预算及跨品牌电气互配",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "schematic"
+      ]
+    },
+    {
+      "id": "debug-rail",
+      "label": "前五焊盘5V印刷与SCH3V3调试口对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "schematic"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "M129 official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M129",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_HMI",
+      "kind": "product-page",
+      "archiveName": "official-docs-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:15:03Z",
+      "mediaType": "application/json",
+      "bytes": 8557,
+      "sha256": "ad93fa8136f103a0147cde07e94172e065296d3349b522f31f25fb7ec9b7cb89",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"title\": \"M129 official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M129\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module_HMI\", \"kind\": \"product-page\", \"archiveName\": \"official-docs.html\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:15:03.629444Z\", \"mediaType\": \"text/html\", \"bytes\": 136749, \"sha256\": \"28287669c5846880ad240737bb2b35d83f2658fe39fac1ff40c8497b654f40ad\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"MinimalexactSKUtechnicalexcerpt; rawHTML/ShopifyJSON/navigation/footer/prices/package remainprivate.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "M129 official-shop",
+      "url": "https://shop.m5stack.com/products/hmi-module-with-encoder-and-500mah-battery-stm32f030.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/hmi-module-with-encoder-and-500mah-battery-stm32f030.json",
+      "kind": "product-page",
+      "archiveName": "shop-technical-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:17:29Z",
+      "mediaType": "application/json",
+      "bytes": 8318,
+      "sha256": "1d0488bd47424493958e788cdcefca09f766a44043c7b37cd5b2060838cd71c5",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"title\": \"M129 official-shop\", \"url\": \"https://shop.m5stack.com/products/hmi-module-with-encoder-and-500mah-battery-stm32f030.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/hmi-module-with-encoder-and-500mah-battery-stm32f030.json\", \"kind\": \"product-page\", \"archiveName\": \"official-shop.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:17:29.251887Z\", \"mediaType\": \"application/json\", \"bytes\": 13936, \"sha256\": \"009b340754bd0d43fcdd691767933fc2464ba6142cd53c3636d577afeee6550c\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"MinimalexactSKUtechnicalexcerpt; rawHTML/ShopifyJSON/navigation/footer/prices/package remainprivate.\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "M129 shop-photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c6822166-63d0-4fd9-8ec4-371a090d6177.webp?v=1680240342",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c6822166-63d0-4fd9-8ec4-371a090d6177.webp?v=1680240342",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:54Z",
+      "mediaType": "image/jpeg",
+      "bytes": 74779,
+      "sha256": "f82f4d2340a6dd1f0e32503571ef677a257171e9c2c38a97d909082cf59ecda0",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"title\": \"M129 shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c6822166-63d0-4fd9-8ec4-371a090d6177.webp?v=1680240342\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c6822166-63d0-4fd9-8ec4-371a090d6177.webp?v=1680240342\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-4.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:54.867175Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 75397, \"sha256\": \"9276ad07c9178bd47f4481065bdd9ecb7d4ceed49420b94253154570a40511d6\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "M129 shop-photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_1e5780e4-0336-44a2-90a9-2a4750af6089.webp?v=1680240341",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_1e5780e4-0336-44a2-90a9-2a4750af6089.webp?v=1680240341",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 64444,
+      "sha256": "3351299f2cb9118ced6d255cd21d82d8dbf025296d4788c63cca3cdc71c85a47",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"title\": \"M129 shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_1e5780e4-0336-44a2-90a9-2a4750af6089.webp?v=1680240341\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_1e5780e4-0336-44a2-90a9-2a4750af6089.webp?v=1680240341\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-5.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:58.332318Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 65062, \"sha256\": \"2821ce6772010b4335cc98885e6a26d92604bf65cf915dff313a4fe010de7c08\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "M129 shop-photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_bc81dcfe-3ffc-43be-9052-d5c561aef2a9.webp?v=1680240342",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_bc81dcfe-3ffc-43be-9052-d5c561aef2a9.webp?v=1680240342",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:20:04Z",
+      "mediaType": "image/jpeg",
+      "bytes": 32642,
+      "sha256": "10904df16968bce249b5dc220ce9fe7cf1f39a4ebd6cec7eea3bd24f514c6a35",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-9\", \"title\": \"M129 shop-photo-9\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_bc81dcfe-3ffc-43be-9052-d5c561aef2a9.webp?v=1680240342\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_bc81dcfe-3ffc-43be-9052-d5c561aef2a9.webp?v=1680240342\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-9.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:20:04.516970Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 33260, \"sha256\": \"c8294b549d0b94ad43004a1b92b30a2176da207c69ec5dc656683ebef8f1759e\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "M129 shop-photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_0e0eedbd-3441-4e9b-89c2-2845930279a8.webp?v=1680240343",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_0e0eedbd-3441-4e9b-89c2-2845930279a8.webp?v=1680240343",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 27814,
+      "sha256": "ce65243eb18110d193b7480737f17663317f37dab9834062eb8377e909d420bc",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"title\": \"M129 shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_0e0eedbd-3441-4e9b-89c2-2845930279a8.webp?v=1680240343\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_0e0eedbd-3441-4e9b-89c2-2845930279a8.webp?v=1680240343\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-6.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:58.411370Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 28432, \"sha256\": \"faf80b8d36a3b7324f45e53d2710631301af6f30e9d00ac5ef3f0ec20e5b5d28\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "M129 shop-photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2561eedf-d89a-42d3-b0a1-ca5c708ff36e.webp?v=1680240341",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2561eedf-d89a-42d3-b0a1-ca5c708ff36e.webp?v=1680240341",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 22399,
+      "sha256": "647d4b8e2605d0d7cf0068d9d6668b13053bc70295c99e2b30891bb992869d82",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-7\", \"title\": \"M129 shop-photo-7\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2561eedf-d89a-42d3-b0a1-ca5c708ff36e.webp?v=1680240341\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2561eedf-d89a-42d3-b0a1-ca5c708ff36e.webp?v=1680240341\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-7.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:58.503742Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 23017, \"sha256\": \"24cc7bceb65ef408b46057ed1266eac13460a97a0213d9a6065b8f7d2d896381\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "M129 shop-photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_7edadd3f-6538-4b33-8ff8-ef393fa58962.webp?v=1680240341",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_7edadd3f-6538-4b33-8ff8-ef393fa58962.webp?v=1680240341",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:58Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30400,
+      "sha256": "b5cf9114ad3233502cf92904e2cecbfbb7f5e5ebde35644253a42858dd17593b",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-8\", \"title\": \"M129 shop-photo-8\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_7edadd3f-6538-4b33-8ff8-ef393fa58962.webp?v=1680240341\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_7edadd3f-6538-4b33-8ff8-ef393fa58962.webp?v=1680240341\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-8.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:58.559142Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 31018, \"sha256\": \"1fe337ce9cdc935f614f56dcf32ec526fc87a37e5aaace4596354f7063d2a181\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "M129 shop-photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6a0ca62d-f085-4b35-baa1-81158a024121.webp?v=1680240342",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6a0ca62d-f085-4b35-baa1-81158a024121.webp?v=1680240342",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:51Z",
+      "mediaType": "image/jpeg",
+      "bytes": 57335,
+      "sha256": "43c7cf6181cb90983a5f98f9cd1336f10eebcb865d41da447fe5bc7e5872e49b",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"title\": \"M129 shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6a0ca62d-f085-4b35-baa1-81158a024121.webp?v=1680240342\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6a0ca62d-f085-4b35-baa1-81158a024121.webp?v=1680240342\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-2.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:51.325068Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 57953, \"sha256\": \"6f6ed396bfe9b10b5c6cde12eeb4a6ca5657351d6aa517a7345ec892b62cfc1b\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-7",
+      "title": "M129 shop-photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8eef5d3a-44a6-4bf3-93ba-b58a98540804.webp?v=1680240342",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8eef5d3a-44a6-4bf3-93ba-b58a98540804.webp?v=1680240342",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:51Z",
+      "mediaType": "image/jpeg",
+      "bytes": 118482,
+      "sha256": "f8074f14a0c59d33bd66ba27ff876a67ca5ac0038698adf8b442365d7ea56cc1",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"title\": \"M129 shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8eef5d3a-44a6-4bf3-93ba-b58a98540804.webp?v=1680240342\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8eef5d3a-44a6-4bf3-93ba-b58a98540804.webp?v=1680240342\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-1.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:51.248709Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 119100, \"sha256\": \"2ba16a26e735865e4804ae13d8c657231e9d49489b8014502eda11f1451553ea\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "M129 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/989/hmi.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/989/hmi.pdf",
+      "kind": "dimension-resource",
+      "archiveName": "reference-dimensions.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:20:04Z",
+      "mediaType": "application/pdf",
+      "bytes": 166521,
+      "sha256": "f92393cffe695b9e9d8597f217a92dcdf58610d9c0355b6a04992202d302f236",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"title\": \"M129 dimensions\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/989/hmi.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/989/hmi.pdf\", \"kind\": \"dimension-resource\", \"archiveName\": \"dimensions.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:20:04.559704Z\", \"mediaType\": \"application/pdf\", \"bytes\": 145514, \"sha256\": \"70c82700aeac2d4e8126aa445d1f10e7da268ce66353125e7155a2319b148899\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Only PDFInfo/XML metadata removed; allpage text/96dpi raster/vector records identical. Sourcebody/whole dimensions and revisiondifferences preserved separately.\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "M129 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/556/SCH_Module_HMI_V1.0.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/556/SCH_Module_HMI_V1.0.pdf",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:20:04Z",
+      "mediaType": "application/pdf",
+      "bytes": 95752,
+      "sha256": "7944a2e5e0c7b7110b2e7da059120c7630293ccf450c9ad914f68b4b6f2114ac",
+      "notes": "{\"originalAcquisition\": {\"id\": \"schematic\", \"title\": \"M129 schematic\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/556/SCH_Module_HMI_V1.0.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/556/SCH_Module_HMI_V1.0.pdf\", \"kind\": \"technical-resource\", \"archiveName\": \"schematic.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:20:04.639636Z\", \"mediaType\": \"application/pdf\", \"bytes\": 96872, \"sha256\": \"270bae864a47f007663709f2d841152d01d033f3575a18b96181262777bab5df\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Only PDFInfo/XML metadata removed; allpage text/96dpi raster/vector records identical. Sourcebody/whole dimensions and revisiondifferences preserved separately.\"}"
+    },
+    {
+      "id": "uiflow2-reference",
+      "title": "M129 uiflow2-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/hmi.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/hmi.html",
+      "kind": "host-software-reference",
+      "archiveName": "uiflow2-reference.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:20:10Z",
+      "mediaType": "text/html",
+      "bytes": 43690,
+      "sha256": "67b65e09afe8e71c428fcb8e7c6a6ba8fe20eb57fc06e1dc010702da1df88a03",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:20:10.930411Z"
+    },
+    {
+      "id": "uiflow1-reference",
+      "title": "M129 uiflow1-reference",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/hmi",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/hmi",
+      "kind": "host-software-reference",
+      "archiveName": "uiflow1-reference.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:20:10Z",
+      "mediaType": "text/html",
+      "bytes": 265072,
+      "sha256": "f8931f21841a176355a1782183835b3c6069a9623adebc3d9190b1fd6f07cd66",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:20:10.933074Z"
+    },
+    {
+      "id": "factory-repository",
+      "title": "M129 factory-repository",
+      "url": "https://api.github.com/repos/m5stack/M5Module-HMI-Internal-FW",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-HMI-Internal-FW",
+      "kind": "official-firmware-repository-metadata",
+      "archiveName": "factory-repository.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:20:11Z",
+      "mediaType": "application/json",
+      "bytes": 12161,
+      "sha256": "914ecd4badb18be8bd37ce6c2a451521e978ca49d9e5d652341d891d5434a8eb",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:20:11.300082Z"
+    },
+    {
+      "id": "factory-fixed-tree",
+      "title": "M129 factory-fixed-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Module-HMI-Internal-FW/git/trees/main?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-HMI-Internal-FW/git/trees/main?recursive=1",
+      "kind": "official-firmware-repository-tree",
+      "archiveName": "factory-fixed-tree.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:25:58Z",
+      "mediaType": "application/json",
+      "bytes": 663302,
+      "sha256": "c25d353cbfc9a3c7518a21b739fbabe93a5e7b919ee2b68831be631e736ee347",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:25:58.880550Z"
+    },
+    {
+      "id": "factory-releases",
+      "title": "M129 factory-releases",
+      "url": "https://api.github.com/repos/m5stack/M5Module-HMI-Internal-FW/releases?per_page=100",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-HMI-Internal-FW/releases?per_page=100",
+      "kind": "official-firmware-release-metadata",
+      "archiveName": "factory-releases.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:33:12Z",
+      "mediaType": "application/json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:33:12.277523Z"
+    },
+    {
+      "id": "factory-main",
+      "title": "M129 factory-main",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/Core/Src/main.c",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/Core/Src/main.c",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-main.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:35:54Z",
+      "mediaType": "text/plain",
+      "bytes": 12550,
+      "sha256": "ddf928296ae84f43ca134f0c38d13771d7a325775909fa2f2fcd4545a55d6e48",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:35:54.055226Z"
+    },
+    {
+      "id": "factory-project",
+      "title": "M129 factory-project",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/MDK-ARM/HMI.uvprojx",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/MDK-ARM/HMI.uvprojx",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-project.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:35:54Z",
+      "mediaType": "text/plain",
+      "bytes": 19526,
+      "sha256": "21dbf8fda1e4d89038d74c60a46d31c82803984809c683b8e8d36cb3c25e37d6",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:35:54.075190Z"
+    },
+    {
+      "id": "factory-ioc",
+      "title": "M129 factory-ioc",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/HMI.ioc",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/HMI.ioc",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-ioc.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:36:00Z",
+      "mediaType": "text/plain",
+      "bytes": 3473,
+      "sha256": "77a6f3ea947ad5cf2895f9667aff4430a0a5d5bd266c44e2a90c0842c0cd2613",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:36:00.728847Z"
+    },
+    {
+      "id": "factory-bootloader-project",
+      "title": "M129 factory-bootloader-project",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/bootloader/IAPTest_LL/IAPTest_LL/MDK-ARM/IAPTest_LL.uvprojx",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/bootloader/IAPTest_LL/IAPTest_LL/MDK-ARM/IAPTest_LL.uvprojx",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-bootloader-project.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:36:00Z",
+      "mediaType": "text/plain",
+      "bytes": 17386,
+      "sha256": "33c3a14c0def9e8d2c5f8d287f8e1b6f4219457675ef9aee86bcf8e72e84eee1",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:36:00.765477Z"
+    },
+    {
+      "id": "factory-readme",
+      "title": "M129 factory-readme",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/README.md",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-readme.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:35:54Z",
+      "mediaType": "text/plain",
+      "bytes": 26,
+      "sha256": "77a7885104bca68bb51fa39f04f029555efe3ee0f512ffd719e80e3d5975cce9",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:35:54.031759Z"
+    },
+    {
+      "id": "factory-main-header",
+      "title": "M129 factory-main-header",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/Core/Inc/main.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/Core/Inc/main.h",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-main-header.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T17:09:01Z",
+      "mediaType": "text/plain",
+      "bytes": 2345,
+      "sha256": "0807f03dfeeb80fb1c60f7dd6b6506e0f3c531c321fb2215b87e79a3d0863c68",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T17:09:01.946109Z"
+    },
+    {
+      "id": "factory-encoder-source",
+      "title": "M129 factory-encoder-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/Core/Src/encoder.c",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-HMI-Internal-FW/0923bb8330a424d75f3d7f55803c165806d1041e/code/HMI/Core/Src/encoder.c",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-encoder-source.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T17:09:01Z",
+      "mediaType": "text/plain",
+      "bytes": 5406,
+      "sha256": "4638c2dccb296ae66d225713324fb982ee2c15b57f18a8913509ac03fbe126df",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T17:09:01.946634Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "OfficialM129source manufacturer-burner-device-metadata",
+      "kind": "firmware-metadata",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance."
+    },
+    {
+      "id": "m5-hardware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "title": "OfficialM129source m5-hardware-tree",
+      "kind": "hardware-metadata",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M129",
+      "localUrl": "./assets/m5stack-module-hmi-m129/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/hmi-module-with-encoder-and-500mah-battery-stm32f030.json",
+      "localUrl": "./assets/m5stack-module-hmi-m129/shop-technical-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_c6822166-63d0-4fd9-8ec4-371a090d6177.webp?v=1680240342",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/11_1e5780e4-0336-44a2-90a9-2a4750af6089.webp?v=1680240341",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_bc81dcfe-3ffc-43be-9052-d5c561aef2a9.webp?v=1680240342",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_0e0eedbd-3441-4e9b-89c2-2845930279a8.webp?v=1680240343",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2561eedf-d89a-42d3-b0a1-ca5c708ff36e.webp?v=1680240341",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_7edadd3f-6538-4b33-8ff8-ef393fa58962.webp?v=1680240341",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6a0ca62d-f085-4b35-baa1-81158a024121.webp?v=1680240342",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_8eef5d3a-44a6-4bf3-93ba-b58a98540804.webp?v=1680240342",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-photo-7.jpg"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/989/hmi.pdf",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-dimensions.pdf"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/556/SCH_Module_HMI_V1.0.pdf",
+      "localUrl": "./assets/m5stack-module-hmi-m129/reference-schematic.pdf"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M129自身框体/双端30针、黑B蓝C两个4P口、滚轮/两按钮/两LED、内置一只500mAh电池外观与可见线段/板面；隐藏PCB层/夹持/电池内部与真实插合未知。",
+    "当前官方尺寸串54×55.8×13.0mm；自身图纸54×54框体、6.6厚、13.1整体和按钮0.8突出分开保留。模型自身轴向包围盒另测，不能把54框体拉到55.8或抹掉0.1mm来源差异。",
+    "无精确M129原厂制造CAD；自身照片/尺寸约±.8–1.5mm估计，内置电池500mAh容量是官方声明，不证明实际电芯尺寸/公差/保护/充放电曲线。",
+    "PCB可见前丝印、各纸面/电池表面保持自身像素并有有限载体；后未知层在电池下标UNKNOWN，不借别SKU内部布局或整机照片贴方盒。",
+    "自身当前文档与旧原理图的MBUS奇偶针号/SDA-SCL表存在对应差异，保留未知局部pin1/端视镜像与hostprofile，不自动映射。",
+    "PORT.B是宿主数字I/O，PORT.C是宿主UART，口供电5V与信号逻辑电平/宿主资源分开；不是默认Grove I2C/Qwiic口，所有锚点禁连。",
+    "STM32F030 I2C默认0x41，编码器/按钮/LED仅外观无交互执行；精确应用与bootloader源码不同地址，未取得对应出厂binary/批次或运行客体。",
+    "无客体I2C/UART/GPIO/电池/电源、电气物理fit或浏览器GPU验收。"
+  ]
+}

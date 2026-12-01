@@ -1,0 +1,1330 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-asr-m147",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-asr-m147",
+  "title": "M5Stack Module ASR · M147",
+  "summary": "PARTIAL：M147薄壳/双MBus/8直角针/USB下载口/麦克风/空白喇叭与双lead可见外观；隐藏PCB/音频AI/串口/供电/客体未实现，全部锚点禁连。",
+  "summarySourceIds": [
+    "docs",
+    "interface-review"
+  ],
+  "updatedAt": "2026-11-30T18:32:55Z",
+  "hardwareRevision": "ExactM147 sourcePCBv1.0 / schematicMainV0.4 20250710; factoryfilenameV2 correspondenceunverified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M147",
+    "roles": [
+      "offline-voice-uart-module",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU与语音芯片",
+      "value": {
+        "sku": "M147",
+        "product": "Module ASR",
+        "controller": "CI1302",
+        "host": "ESP32family separate",
+        "datasheetConflict": {
+          "articleLinkLabel": "CI1302 Datasheet",
+          "actualFile": "CI1301_datasheet_V1.2_chs_20220913.pdf",
+          "actualTitle": "CI1301 Datasheet",
+          "sourceExplicitText": "CI1301; for strongnoise use CI1302 orCI1303",
+          "appliedToCI1302ClockMemoryPinout": false
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-1",
+        "schematic",
+        "custom-guide",
+        "interface-review",
+        "linked-datasheet-audit"
+      ],
+      "notes": "产品及电路CI1302；标CI1302的PDF实际CI1301，未借其CPU/内存/主频/封装当本SKU实参。"
+    },
+    {
+      "id": "dimensions",
+      "label": "独立壳与含针整高",
+      "value": {
+        "moduleWholeMm": [
+          54,
+          54,
+          13.1
+        ],
+        "caseHeightMm": 6.6,
+        "holePitchMm": 44,
+        "holeDiameterMm": 3,
+        "microphoneCutoutDiameterMm": 3.2,
+        "microphoneCutoutOffsetMm": 27.8,
+        "microphoneCutoutHeightMm": 1.8
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "dimensions",
+        "interface-review"
+      ],
+      "unit": "mm",
+      "notes": "54平方、壳6.6/整高13.1分开保；44孔距/Ø3，mic缺口Ø3.2/距侧27.8/高1.8原图尺寸。实际模型54.024宽含两纸各.012偏移，非尺寸实测认证。"
+    },
+    {
+      "id": "mass",
+      "label": "模块净重",
+      "value": 15.2,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "functional-resources",
+      "label": "Includes及内置功能件",
+      "value": {
+        "includes": [
+          {
+            "item": "Module ASR",
+            "quantity": 1
+          }
+        ],
+        "model": {
+          "status": "partial",
+          "fullIncludedProductModeled": false,
+          "includedFunctionalResources": [
+            {
+              "item": "M147ModuleASR",
+              "packageQuantity": 1,
+              "modeledQuantity": 1,
+              "scope": "Ownvisibleexterior/blankprivacychamber/twoleads/mic/ports; hiddeninternalsunknown"
+            }
+          ],
+          "unmodeledFunctionalDetails": [
+            "TruePCBlayers/contacts/USBmicrocontacts/speakerchamber/coil/microphonediaphragm/hiddenjoints",
+            "CI1302audio/AI/UART/GPIO/DIP/USB/power/host/guestbehavior",
+            "Factorybinaryformat/checksum/loadmap/versionandhostcorrelation"
+          ],
+          "noBehaviorImplemented": true
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-1",
+        "photo-3"
+      ],
+      "notes": "原Includes只有1模块；麦克风、扬声器/两lead、USB/8P/DIP均为模块部分，没有排作耗材或用二维码纸补外观。"
+    },
+    {
+      "id": "voice-audio",
+      "label": "语音/音频与功耗源声明",
+      "value": {
+        "presetCommandCount": 53,
+        "maxCustomCommands": 300,
+        "languages": [
+          "Chinese",
+          "English",
+          "Japanese",
+          "Korean"
+        ],
+        "defaultUARTBaud": 115200,
+        "UARTFormat": "8N1",
+        "mic": "GMI4527P-2C-32db",
+        "speaker": "1W8ohm chamber",
+        "wakeNoise40dBRangeM": 6.4,
+        "wakeNoise54dBRangeM": 1.8,
+        "sourcePowerAt5VMA": {
+          "standby": 52.14,
+          "lowVolume": 43.38,
+          "mediumVolume": 85.26,
+          "highVolume": 161.34
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "commands",
+        "interface-review"
+      ],
+      "notes": "53预设/最多300、AEC/打断、多语言和距离/电流只是原厂源声明，未实现识别、扬声器回放、时序或电流/热模型；standby52.14与低音量43.38mA分别原值。"
+    },
+    {
+      "id": "interfaces",
+      "label": "逐接口类型",
+      "value": {
+        "upperMBusPosts": 30,
+        "rearMBusWells": 30,
+        "externalRightAngleHeaderPins": 8,
+        "UARTDipSwitches": 2,
+        "positionsEach": 4,
+        "USBTypeC": "CH340N program download only; doesnotprovide5VtoMBus",
+        "buttons": [
+          "Debug Rst"
+        ],
+        "microphoneAnalog": true,
+        "speakerInternalTwoWire": true,
+        "physicalPin1AndMirrorVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-3",
+        "photo-5",
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "两MBus30P、1x8直角2.54、2xDIP4、USB-C下载、analogmic和内部2lead喇叭各建外观；接口localpin1/背视镜像/插合/USB内部微触点未知。"
+    },
+    {
+      "id": "mbus-pin-table",
+      "label": "文章MBus逻辑表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          ""
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          ""
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          ""
+        ],
+        [
+          "",
+          "7",
+          "8",
+          ""
+        ],
+        [
+          "",
+          "9",
+          "10",
+          ""
+        ],
+        [
+          "",
+          "11",
+          "12",
+          "3V3"
+        ],
+        [
+          "UART_RX (SW)",
+          "13",
+          "14",
+          "UART_TX (SW)"
+        ],
+        [
+          "UART_RX (SW)",
+          "15",
+          "16",
+          "UART_TX (SW)"
+        ],
+        [
+          "",
+          "17",
+          "18",
+          ""
+        ],
+        [
+          "",
+          "19",
+          "20",
+          ""
+        ],
+        [
+          "UART_TX (SW)",
+          "21",
+          "22",
+          "UART_RX (SW)"
+        ],
+        [
+          "UART_TX (SW)",
+          "23",
+          "24",
+          ""
+        ],
+        [
+          "HPWR",
+          "25",
+          "26",
+          "UART_RX (SW)"
+        ],
+        [
+          "HPWR",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "HPWR",
+          "29",
+          "30",
+          ""
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "原网页left/right位置单列，不能当已核3D接触点。自身图编号/背面镜像/特定host映射分别保。"
+    },
+    {
+      "id": "selector-source",
+      "label": "V0.4逻辑选择/扩展",
+      "value": {
+        "revision": "Main V0.4 20250710",
+        "voiceIC": "CI1302",
+        "programBridge": "CH340N",
+        "USBUARTSwitch": "FSW7227YMS10G/TR",
+        "audioAmpSource": "BE8002D, PCBsilkAMP8002D",
+        "uartRxDipGPIO": [
+          34,
+          13,
+          16,
+          3
+        ],
+        "uartTxDipGPIO": [
+          12,
+          15,
+          17,
+          1
+        ],
+        "extIOLogicalOrder": [
+          "PA2/TX1",
+          "PA3/RX1",
+          "PA5",
+          "PA4",
+          "PC4",
+          "GND",
+          "BUS_3V3",
+          "BUS_5V"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "SW1RX GPIO34/13/16/3、SW2TX12/15/17/1是该电路逻辑；不默认全ON，不把多个UART源短接。EXTIO1..8为源逻辑PA2/PA3/PA5/PA4/PC4/GND/BUS3V3/BUS5V，非物理pin1验收。"
+    },
+    {
+      "id": "source-host-routing",
+      "label": "自身PCB三宿主印表",
+      "value": {
+        "TX": {
+          "Core": [
+            1,
+            17,
+            15,
+            12
+          ],
+          "Core2": [
+            1,
+            14,
+            13,
+            27
+          ],
+          "CoreS3": [
+            43,
+            17,
+            13,
+            6
+          ]
+        },
+        "RX": {
+          "Core": [
+            3,
+            16,
+            13,
+            34
+          ],
+          "Core2": [
+            3,
+            13,
+            19,
+            34
+          ],
+          "CoreS3": [
+            44,
+            18,
+            7,
+            14
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "photo-1"
+      ],
+      "notes": "只转录自身PCB四列host标记；不从裸ESP32GPIO名覆盖Core2/CoreS3映射，DIP物理ON/编号/实际路线未核。"
+    },
+    {
+      "id": "power",
+      "label": "电源/USB/音频域",
+      "value": {
+        "domains": [
+          "USB_5V",
+          "BUS_5V",
+          "BUS_3V3",
+          "VDD_5V",
+          "VDD_3V3",
+          "VDD_1V1",
+          "GND",
+          "AGND",
+          "HPWR"
+        ],
+        "V04SourceNote": "BUS5V added intoQ1 switch; resetdisconnectsBUS5VandUSB5Vfeed",
+        "USBFeed": "USB5VandBUS5Vdiodes toCJ3401/Q1 gatedmoduleVDD5V; USBcannotbackfeedMBus5V",
+        "analogGroundCoupling": "SourceR11zeroohm connectsAGND/GND; preserve named domains",
+        "implemented": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "docs",
+        "interface-review"
+      ],
+      "notes": "USB5V/BUS5V经二极管和Q1给模块VDD5V，下载口不能反供MBus5V。R11连接GND/AGND保源net，未模拟电源仲裁、USB选择、复位、放大器、音频接地/电流/热。3.3逻辑由VDD3V3供电推断，IO耐压未认证。"
+    },
+    {
+      "id": "framing",
+      "label": "链接宿主库及协议帧",
+      "value": {
+        "treeSha": "a5790a9efc977a53e583d39a1a0acbdcc804c57b",
+        "treeEntries": 20,
+        "truncated": false,
+        "actualGitBlobVerifiedFiles": 5,
+        "className": "ASRUnit",
+        "uartFrameHex": "AA55<ID>55AA",
+        "incomingOptionalSixthByteFrame": "AA55<ID><msg>55AA",
+        "firmwareVersionQueryHex": "45",
+        "defaultArduinoSerialFormat": "8N1",
+        "exampleDefaultTarget": "UNIT_ASR enabled, MODULE_ASR commented",
+        "exampleModuleOptionalHostTX": 27,
+        "exampleModuleOptionalHostRX": 34,
+        "callbacksAreHostMappingOnly": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-src-unit-asr-hpp",
+        "host-src-unit-asr-cpp",
+        "host-examples-voice-interactio-voice-interactio-ino",
+        "commands"
+      ],
+      "notes": "树a5790a9是immutable tree，非commit；5原始响应Gitblob逐byte核。默认示例UNIT_ASR启用而MODULE_ASR注释，不能直接当M147可运行。host callback只注册解释，不生成语音命令。"
+    },
+    {
+      "id": "host-guides",
+      "label": "具体host/API示例",
+      "value": {
+        "Arduino": {
+          "host": "CoreS3-SE",
+          "hostUART_RX": 18,
+          "hostUART_TX": 17,
+          "baud": 115200,
+          "selectedDIPAndActualWiringRequired": true,
+          "customAddExampleCodeHex": "33",
+          "customPA4InputCodeHex": "5B",
+          "registeringHostCallbackDoesNotGenerateVoiceFirmware": true
+        },
+        "UIFlow2": {
+          "className": "ASRModule",
+          "base": "ASRUnit",
+          "exampleHost": "Core2",
+          "exampleUART": 2,
+          "exampleTX": 27,
+          "exampleRX": 34,
+          "signatureDefaultId": 1,
+          "docParameterDescriptionDefaultId": 2,
+          "exactHostFirmwareImageEstablished": false
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "arduino-guide",
+        "uiflow-docs",
+        "host-examples-voice-interactio-voice-interactio-ino"
+      ],
+      "notes": "CoreS3-SE例RX18/TX17；Core2UIFlow2例TX27/RX34。UIFlow签名id1与文字Default2分别保，不称所有宿主同GPIO或精确镜像已核。"
+    },
+    {
+      "id": "factory-binary",
+      "label": "产品链接完整BIN实取静态调查",
+      "value": {
+        "officialURL": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-CI03T-Tinyu-V2.bin",
+        "bytes": 1638029,
+        "sha256": "d9cc663604c15b2b7b9c5cc19238ed8b3818aa4907b3fa2d756a3100c1cc0dec",
+        "fetchedAt": "2026-11-30T18:15:11.964646+00:00",
+        "sourceFilename": "M147-Module-ASR-CI03T-Tinyu-V2.bin",
+        "firstFourBytesHex": "6f00c013",
+        "literalMarker": "LOADVER02",
+        "literalMarkerOffsets": [
+          256,
+          16672,
+          99376
+        ],
+        "markerIsNotValidatedApplicationVersion": true,
+        "completeDownloaded": true,
+        "formatChecksumSignatureMemoryMapValidated": false,
+        "booted": false,
+        "flashed": false,
+        "executed": false,
+        "exactVersionAnd53CommandCorrespondenceRuntimeVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-binary",
+        "custom-guide"
+      ],
+      "notes": "实际1638029B/d9cc6636…；三个LOADVER02字节标记只描述原字节，不冒充应用版本或已验checksum/装载图/53命令对应。原BIN保私有、未镜像/运行/刷写。"
+    },
+    {
+      "id": "custom-firmware",
+      "label": "自定义语音固件边界",
+      "value": {
+        "maxCommands": 300,
+        "oneLanguageAtATime": true,
+        "mixtureUnsupported": true,
+        "configLanguages": [
+          "Chinese",
+          "English",
+          "Japanese",
+          "Korean"
+        ],
+        "sourceFlow": "Generate matchingfirmware fromconfiguration thenflashCI1302 viaUSB/downloadtool; DebugRstbuttoninitiatesprogramming; uncheckportaftercomplete tostoprepeatedflash.",
+        "UARTPayloadCompatibility": "AA55uniqueID55AA",
+        "templateWakeModeConflict": "No-wake-wordtriggers vs separatecustomwakeword setting mustbeconsidered",
+        "noAccountCreationOrPublishOrFlashPerformed": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "custom-guide",
+        "arduino-guide"
+      ],
+      "notes": "单次只能一种语言，不能混语言；须生成对应CI1302固件，host addCommandWord不增加内部识别词。未注册账号/提交配置/发布/下载用户生成包或刷写。"
+    },
+    {
+      "id": "factory-survey",
+      "label": "固件调查范围",
+      "value": {
+        "survey": {
+          "exactProductLinkedBinaryFoundAndDownloaded": true,
+          "sourcecodeIsSharedHostLibraryNotCI1302InternalSource": true,
+          "UIFlow2DocsFoundButExactHostImageNotEstablished": true,
+          "xiaozhiExactTargetNotEstablished": true,
+          "sourceBinaryAndHostVersionCorrelationUnknown": true,
+          "guestBackendImplemented": false,
+          "scope": "Checked exactproductlinks/guide/hosttree andoneofficialbinary; no globalabsence claim. Binary remains private, not mirrored or executed."
+        },
+        "utility": {
+          "officialLinkedZIP": "CI-03T_Serial_burning_software_V3.7.3.zip",
+          "rootOriginalAttempt": "Sourceexceedsbounded16MiB cachebudget",
+          "completeAvailable": false,
+          "executed": false
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-binary",
+        "custom-guide",
+        "uiflow-docs"
+      ],
+      "notes": "找到精确产品链接BIN，但完整utilityZIP因原16MiB界限未保。UIFlow精确host镜像/小智目标未建立；未编译/执行，不对全球镜像下缺失结论。"
+    },
+    {
+      "id": "topology",
+      "label": "多个模块/菊链/Hub/跨品牌",
+      "value": {
+        "multiple": "MBus共享物理GPIO，多个UART模块须为每个模块选择可用独立RX/TX与host串口，逐源校核DIP和供电/间隙。多个输出共TX线、同时开多DIP可能争用，未实现仲裁。",
+        "daisy": "上下MBus是通用共享接入，不是UART路由/可寻址菊链；无该SKU已接受菊链。",
+        "hub": "I2C mux不能自动路由UART语音帧；被动Hub不隔离TX/电源冲突。",
+        "crossBrand": "无原生Grove或Qwiic。8P扩展包括5V/3V3/GND与五IO，不能按相同针数当I2C；GroveUART转接仍须核RX/TX方向/电平/共地/电源/上拉和线序。Qwiic I2C需协议桥，不能仅被动转接成UART。",
+        "simulator": "所有接口anchorsfalse；无UART/audio/CI1302/USB/DIP/GPIO/电源/guest后端或真实插合。"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "schematic",
+        "host-src-unit-asr-cpp",
+        "interface-review"
+      ]
+    },
+    {
+      "id": "cad-audit",
+      "label": "实际1002目录调查",
+      "value": {
+        "treeSha": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "entryCount": 1002,
+        "truncated": false,
+        "queries": [
+          "M147",
+          "Module ASR",
+          "M5Stack ASR Module"
+        ],
+        "exactMatches": 0,
+        "excluded": [
+          "Products/U194_Unit_ASR",
+          "Products/U194_Unit_ASR/Structures",
+          "Products/U194_Unit_ASR/Structures/Unit_ASR.stl"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-hardware-tree-audit"
+      ],
+      "notes": "无精确M147目录；UnitASRU194即便同芯片也不是本Module的CAD，不套壳/PCB。"
+    },
+    {
+      "id": "burner-audit",
+      "label": "55类别层调查",
+      "value": {
+        "categories": 55,
+        "aliases": [
+          "M147",
+          "Module ASR",
+          "M5Stack ASR Module"
+        ],
+        "matches": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "只是实际类别层，无列表遍历/全球缺失声明；产品链接factoryBIN另有实际200下载。"
+    },
+    {
+      "id": "privacy",
+      "label": "源图/纹理最小化",
+      "value": "Normalrear and rearoblique complete speaker/code envelopeRGBAzero inclhiddenRGB; no QR/textwindow retained. Eight pure moduleviews, 3technicaldiagrams; fullposter/package/weightphoto excluded.",
+      "basis": "official",
+      "sourceIds": [
+        "interface-review",
+        "photo-1",
+        "photo-3"
+      ],
+      "notes": "整speaker/code封装maskRGBA为0、透明RGB也0，外部源像素同；两张后图不提供代码/二维码窗口，模型只独立空白cover。源photo/diagram版权原厂，不套MIT。"
+    },
+    {
+      "id": "model-scope",
+      "label": "模型完整度",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "includedFunctionalResources": [
+          {
+            "item": "M147ModuleASR",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "scope": "Ownvisibleexterior/blankprivacychamber/twoleads/mic/ports; hiddeninternalsunknown"
+          }
+        ],
+        "unmodeledFunctionalDetails": [
+          "TruePCBlayers/contacts/USBmicrocontacts/speakerchamber/coil/microphonediaphragm/hiddenjoints",
+          "CI1302audio/AI/UART/GPIO/DIP/USB/power/host/guestbehavior",
+          "Factorybinaryformat/checksum/loadmap/versionandhostcorrelation"
+        ],
+        "noBehaviorImplemented": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-1",
+        "photo-3",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "pose-estimates",
+      "label": "照片几何的有界估计",
+      "value": {
+        "upperRowsXmm": [
+          18.5,
+          21.04
+        ],
+        "rearRowsXmm": [
+          17.6,
+          20.14
+        ],
+        "caseMm": [
+          54,
+          54,
+          6.6
+        ],
+        "sourceWholeMm": [
+          54,
+          54,
+          13.1
+        ],
+        "sourcePoseDepthUncertaintyMm": 1.3,
+        "estimatedPCBFrontZmm": 4.1,
+        "estimatedPCBBackZmm": 2.9,
+        "grayCaseRimZmm": 3.3,
+        "upperHeaderBarHeightEstimateMm": 1.5,
+        "upperHeaderStandoffEstimateMm": 0.3,
+        "upperExposedPostHeightEstimateMm": 3.9
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-3",
+        "photo-5",
+        "dimensions"
+      ],
+      "method": "正背各44mm四孔独立注册；6.6薄壳和两侧纸贴均自身源；speaker整牌排除后只空白估计外形。",
+      "uncertainty": "±1.3mm照片姿态/高度估计，隐藏结构未知，无制造CAD/1:1相机/物理插合。"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-pcb",
+      "label": "真实PCB层叠/隐藏布局/全部接点",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "schematic"
+      ]
+    },
+    {
+      "id": "pin1",
+      "label": "30上下/8P/USB/DIP逐3Dpin1/镜像/host插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "麦克风膜/喇叭腔/绕组/隐藏焊点及音频AI",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-3"
+      ]
+    },
+    {
+      "id": "image-version",
+      "label": "BIN格式/校验/装载/实际V2及53词对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "factory-binary",
+        "commands"
+      ]
+    },
+    {
+      "id": "power-routing",
+      "label": "USB/MBus供电/选择/复位/IO耐压/热模型",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "interface-review"
+      ]
+    },
+    {
+      "id": "guest",
+      "label": "CI1302/串口/GPIO/DIP/USB/音频和host/guest行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "host-src-unit-asr-cpp"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M147",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_ASR",
+      "fetchedAt": "2026-11-30T16:18:13Z",
+      "mediaType": "application/json",
+      "id": "docs",
+      "title": "Exact M147 docs",
+      "status": "fetched",
+      "archiveName": "official-docs-excerpt.json",
+      "bytes": 4358,
+      "sha256": "de7d411f8099dacf03e02dc2e0ec19d9e097894ee8f1c53714113b3a499ccf5a",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/products/sku/M147\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module_ASR\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:18:13.163790+00:00\", \"mediaType\": \"text/html\", \"bytes\": 140434, \"sha256\": \"1165793f8cdc342b315373a7b2fa98119f89cd08195100cf0df82967fe69ce67\", \"file\": \"official-docs.html\", \"kind\": \"official-docs\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal technical table/link extraction; original HTML remains private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:18:13.163790+00:00",
+      "kind": "product-page"
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-asr-module-ci1302.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/m5stack-asr-module-ci1302.json",
+      "fetchedAt": "2026-11-30T16:18:28Z",
+      "mediaType": "application/json",
+      "id": "official-shop",
+      "title": "Exact M147 official-shop",
+      "status": "fetched",
+      "archiveName": "shop-image-assignment.json",
+      "bytes": 2183,
+      "sha256": "788627328d254f7171e6019c42df53ea0cd6e9bf17888acd7923b9e4c654a99a",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://shop.m5stack.com/products/m5stack-asr-module-ci1302.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/m5stack-asr-module-ci1302.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:18:28.339900+00:00\", \"mediaType\": \"application/json\", \"bytes\": 15294, \"sha256\": \"2254850c2d10952e47bb13cce253c3e658e3029fba4d5a6deb1d155def2a2aad\", \"file\": \"shop-product.json\", \"kind\": \"official-shop\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum product SKU/photo assignment; commerce/footer/private data omitted.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:18:28.339900+00:00",
+      "kind": "product-page"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_07.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_07.webp",
+      "fetchedAt": "2026-11-30T16:19:14Z",
+      "mediaType": "image/png",
+      "id": "photo-0",
+      "title": "Exact M147 photo-0",
+      "status": "fetched",
+      "archiveName": "reference-photo-0.png",
+      "bytes": 614793,
+      "sha256": "8d548b2defbd95b362fe112320ecd46407424030f839cc58889c90047cfe0f6c",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_07.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_07.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:14.643329+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 105054, \"sha256\": \"20c0a79987e375207931dc1ebb6f5b774ac6e463de62dddb1debf7765487c65b\", \"file\": \"docs-image-6.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Lossless metadata-free PNG, everyRGBA identical.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:14.643329+00:00",
+      "kind": "product-photo"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_08.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_08.webp",
+      "fetchedAt": "2026-11-30T16:19:19Z",
+      "mediaType": "image/png",
+      "id": "photo-1",
+      "title": "Exact M147 photo-1",
+      "status": "fetched",
+      "archiveName": "reference-photo-1.png",
+      "bytes": 591460,
+      "sha256": "7ee63c0810f4aac2234bdc8523de025fd4c7e35a387c0740b5e1ef1a8ade1c4e",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_08.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_08.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:19.519069+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 114138, \"sha256\": \"f55417b5806ba2d7267becf73dc11ea31f3cc1001ea7be5613e18cd2e27adafb\", \"file\": \"docs-image-7.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Whole speaker body/code panel conservative rectangle RGBA-zero, no hidden RGB; all outsidepixels literalunchanged. Component geometry reconstructed separately as blank envelope; no source code panel pixels used.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:19.519069+00:00",
+      "kind": "product-photo"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_02.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_02.webp",
+      "fetchedAt": "2026-11-30T16:18:35Z",
+      "mediaType": "image/png",
+      "id": "photo-2",
+      "title": "Exact M147 photo-2",
+      "status": "fetched",
+      "archiveName": "reference-photo-2.png",
+      "bytes": 609242,
+      "sha256": "19a5c6fda604d0b363b4a61bf060f1b83eab5944403804fce283e2f3d4367168",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_02.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_02.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:18:35.803963+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 99716, \"sha256\": \"46772940e527a4fa4669ad953ce86a0c0c40adadd78f8c666562529cb9f9dd97\", \"file\": \"docs-image-1.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Lossless metadata-free PNG, everyRGBA identical.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:18:35.803963+00:00",
+      "kind": "product-photo"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_06.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_06.webp",
+      "fetchedAt": "2026-11-30T16:19:06Z",
+      "mediaType": "image/png",
+      "id": "photo-3",
+      "title": "Exact M147 photo-3",
+      "status": "fetched",
+      "archiveName": "reference-photo-3.png",
+      "bytes": 533030,
+      "sha256": "fc38e2d0f9e0eb6a5c2cc0b0aa7677c36338e9e477499f6e991029fee66e5915",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_06.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_06.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:06.887014+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 97308, \"sha256\": \"1580926301dd1ffb1a728f0a47ae801eda844d2f0fbab21c2be23d3d23b54dca\", \"file\": \"docs-image-5.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Whole speaker body/code panel conservative rectangle RGBA-zero, no hidden RGB; all outsidepixels literalunchanged. Component geometry reconstructed separately as blank envelope; no source code panel pixels used.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:06.887014+00:00",
+      "kind": "product-photo"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_09.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_09.webp",
+      "fetchedAt": "2026-11-30T16:19:24Z",
+      "mediaType": "image/png",
+      "id": "photo-4",
+      "title": "Exact M147 photo-4",
+      "status": "fetched",
+      "archiveName": "reference-photo-4.png",
+      "bytes": 138077,
+      "sha256": "b85a5c8559f2a5cf17ceb65a920a5007a29f9644677a2c57f954fa38dca34013",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_09.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_09.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:24.268494+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 21236, \"sha256\": \"bd34676a7e3882caff9cb2867151228eba2fc4ca62eee7874aba2e41d3a55d6f\", \"file\": \"docs-image-8.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Lossless metadata-free PNG, everyRGBA identical.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:24.268494+00:00",
+      "kind": "product-photo"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_10.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_10.webp",
+      "fetchedAt": "2026-11-30T16:19:29Z",
+      "mediaType": "image/png",
+      "id": "photo-5",
+      "title": "Exact M147 photo-5",
+      "status": "fetched",
+      "archiveName": "reference-photo-5.png",
+      "bytes": 250029,
+      "sha256": "5191411fbefd241a5b135ce6bb570b5cebc93ff1437dc473ba46e94dece72227",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_10.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_10.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:29.019256+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 49328, \"sha256\": \"7ee5db2a18446043a39306fc54f287e4a4b5e1c8e975044597730568a3c86188\", \"file\": \"docs-image-9.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Lossless metadata-free PNG, everyRGBA identical.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:29.019256+00:00",
+      "kind": "product-photo"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_11.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_11.webp",
+      "fetchedAt": "2026-11-30T16:19:37Z",
+      "mediaType": "image/png",
+      "id": "photo-6",
+      "title": "Exact M147 photo-6",
+      "status": "fetched",
+      "archiveName": "reference-photo-6.png",
+      "bytes": 156674,
+      "sha256": "9f3525cade9027291da7afb4be4de95ab5815ffe85f1776caac0fb3b4a0469af",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_11.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_11.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:37.017934+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 25726, \"sha256\": \"3043bbe137dadd560edfcb2c18566c0fed0a043727482b8e96391bf7e8db4100\", \"file\": \"docs-image-10.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Lossless metadata-free PNG, everyRGBA identical.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:37.017934+00:00",
+      "kind": "product-photo"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_12.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_12.webp",
+      "fetchedAt": "2026-11-30T16:19:41Z",
+      "mediaType": "image/png",
+      "id": "photo-7",
+      "title": "Exact M147 photo-7",
+      "status": "fetched",
+      "archiveName": "reference-photo-7.png",
+      "bytes": 227423,
+      "sha256": "519efc68cad0479c96f5eec1f72c5e0d9817875f8b2615c8815f2829c6884f44",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_12.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_12.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:41.838203+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 44826, \"sha256\": \"7de4b86860f2b8afceac5e22ed727b010de0e12b8edd9b1cc1c215f35d3025cd\", \"file\": \"docs-image-11.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Lossless metadata-free PNG, everyRGBA identical.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:41.838203+00:00",
+      "kind": "product-photo"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/SCH_Module_ASR_SCH_Main_V0.4_20250710_2025_07_10_10_30_34_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/SCH_Module_ASR_SCH_Main_V0.4_20250710_2025_07_10_10_30_34_page_01.png",
+      "fetchedAt": "2026-11-30T16:19:50Z",
+      "mediaType": "image/png",
+      "id": "schematic",
+      "title": "Exact M147 schematic",
+      "status": "fetched",
+      "archiveName": "reference-schematic.png",
+      "bytes": 1344098,
+      "sha256": "15eebb194b927c4f0eb07f3a3559959035f25fbc2826dc879f9e18743dd946df",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/SCH_Module_ASR_SCH_Main_V0.4_20250710_2025_07_10_10_30_34_page_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/SCH_Module_ASR_SCH_Main_V0.4_20250710_2025_07_10_10_30_34_page_01.png\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:50.827739+00:00\", \"mediaType\": \"image/jpg\", \"bytes\": 1065347, \"sha256\": \"7f3de88f0265df4ddf2dfa6d767f9b04f1caddc0c0eee80fe73e0ab6d1e0e833\", \"file\": \"docs-image-13.png\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact own technical diagram, metadata-free lossless PNG, everydecodedRGBAbyte equal; no package/footer/sourceunitcode.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:50.827739+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-moudle-asr-00-01_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-moudle-asr-00-01_page_01.png",
+      "fetchedAt": "2026-11-30T16:19:56Z",
+      "mediaType": "image/png",
+      "id": "dimensions",
+      "title": "Exact M147 dimensions",
+      "status": "fetched",
+      "archiveName": "reference-dimensions.png",
+      "bytes": 802752,
+      "sha256": "e4b7eae317b94ef300af2b78c6e9521b9aa860cc28ae2e9af0dc44c65bbcb9f0",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-moudle-asr-00-01_page_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-moudle-asr-00-01_page_01.png\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:56.578699+00:00\", \"mediaType\": \"image/jpg\", \"bytes\": 648441, \"sha256\": \"09421f07c61775d09c061c0cb00dc0029dde8fcc8af7f83d5a7fed0056bf0e16\", \"file\": \"docs-image-14.png\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact own technical diagram, metadata-free lossless PNG, everydecodedRGBAbyte equal; no package/footer/sourceunitcode.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:56.578699+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/Module_ASR_Command_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/Module_ASR_Command_page_01.png",
+      "fetchedAt": "2026-11-30T16:20:01Z",
+      "mediaType": "image/png",
+      "id": "commands",
+      "title": "Exact M147 commands",
+      "status": "fetched",
+      "archiveName": "reference-commands.png",
+      "bytes": 1203883,
+      "sha256": "4aec0da57e380ea1d87800a622a41323f3ab21e10857912bb4e656610a4a9c79",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/Module_ASR_Command_page_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/Module_ASR_Command_page_01.png\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:20:01.496929+00:00\", \"mediaType\": \"image/jpg\", \"bytes\": 1013250, \"sha256\": \"75e9c847045faf0a54665207b9b5a6b993876fc9f58f9ba6d1cdd498c08760a2\", \"file\": \"docs-image-15.png\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact own technical diagram, metadata-free lossless PNG, everydecodedRGBAbyte equal; no package/footer/sourceunitcode.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:20:01.496929+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M147",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_ASR",
+      "fetchedAt": "2026-11-30T16:18:13Z",
+      "mediaType": "application/json",
+      "id": "interface-review",
+      "title": "Exact M147 interface-review",
+      "status": "fetched",
+      "archiveName": "reference-interface-review.json",
+      "bytes": 2909,
+      "sha256": "42281176574714757614bb8d70f9ffb19d94e1d5e6b37863255bcd30c92228e0",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/products/sku/M147\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module_ASR\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:18:13.163790+00:00\", \"mediaType\": \"text/html\", \"bytes\": 140434, \"sha256\": \"1165793f8cdc342b315373a7b2fa98119f89cd08195100cf0df82967fe69ce67\", \"file\": \"official-docs.html\", \"kind\": \"official-docs\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Crossreview own article, drawing, schematic and eight safe sourcephotos; estimates and interfaces remain partial.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:18:13.163790+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-readme-md",
+      "title": "Exact M147 linked README.md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/README.md",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:14:21Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalConnectorAcquisition\": {\"path\": \"README.md\", \"file\": \"README.md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/README.md\", \"bytes\": 1945, \"sha256\": \"d88f39cc0875196ff8e2d84525a5ac23c1919cf51eb5f6c446e9113a3905cab9\", \"gitBlobSha1\": \"eefd6a766b3cfea3d436903f4ff0e03d21f8b326\", \"actualGitBlobVerified\": true, \"method\": \"GitHubconnector actualUTF8contents; losslessreencodedbytes verified against immutable tree GitblobSHA1\", \"recordedAt\": \"2026-11-30T18:14:21.991779+00:00\"}, \"timestampScope\": \"Actualsuccessfulconnectorresponse acquisitionrecordedAt, not an HTTPrequest-starttimestamp.\", \"retainedArtifactIsDerived\": true, \"method\": \"Minimum API/framing/configuration facts; rawUTF8response reencoded andGitblobSHA1verified, fullsource private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:14:21.991779+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-src-unit-asr-hpp",
+      "title": "Exact M147 linked src/unit_asr.hpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/src/unit_asr.hpp",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/src/unit_asr.hpp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:14:21Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalConnectorAcquisition\": {\"path\": \"src/unit_asr.hpp\", \"file\": \"src-unit_asr.hpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/src/unit_asr.hpp\", \"bytes\": 7568, \"sha256\": \"284d5bbb49300a2edefff8cffde541befbbbdd93041885f7a06adfa6476c6d4d\", \"gitBlobSha1\": \"fbb9a9f820773abcfe0bacd6f6dd2dfad38063a2\", \"actualGitBlobVerified\": true, \"method\": \"GitHubconnector actualUTF8contents; losslessreencodedbytes verified against immutable tree GitblobSHA1\", \"recordedAt\": \"2026-11-30T18:14:21.991921+00:00\"}, \"timestampScope\": \"Actualsuccessfulconnectorresponse acquisitionrecordedAt, not an HTTPrequest-starttimestamp.\", \"retainedArtifactIsDerived\": true, \"method\": \"Minimum API/framing/configuration facts; rawUTF8response reencoded andGitblobSHA1verified, fullsource private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:14:21.991921+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-src-unit-asr-cpp",
+      "title": "Exact M147 linked src/unit_asr.cpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/src/unit_asr.cpp",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/src/unit_asr.cpp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:14:21Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalConnectorAcquisition\": {\"path\": \"src/unit_asr.cpp\", \"file\": \"src-unit_asr.cpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/src/unit_asr.cpp\", \"bytes\": 5864, \"sha256\": \"8c470850b560a8d8e92481e93530edcfb573383015f8ebbd4b1d3696a6143d6d\", \"gitBlobSha1\": \"0654177b3a491aa4452c629f17c49c9a7749b9b5\", \"actualGitBlobVerified\": true, \"method\": \"GitHubconnector actualUTF8contents; losslessreencodedbytes verified against immutable tree GitblobSHA1\", \"recordedAt\": \"2026-11-30T18:14:21.991982+00:00\"}, \"timestampScope\": \"Actualsuccessfulconnectorresponse acquisitionrecordedAt, not an HTTPrequest-starttimestamp.\", \"retainedArtifactIsDerived\": true, \"method\": \"Minimum API/framing/configuration facts; rawUTF8response reencoded andGitblobSHA1verified, fullsource private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:14:21.991982+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-examples-voice-interactio-voice-interactio-ino",
+      "title": "Exact M147 linked examples/voice_interactio/voice_interactio.ino",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/examples/voice_interactio/voice_interactio.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/examples/voice_interactio/voice_interactio.ino",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:14:21Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalConnectorAcquisition\": {\"path\": \"examples/voice_interactio/voice_interactio.ino\", \"file\": \"examples-voice_interactio-voice_interactio.ino\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/examples/voice_interactio/voice_interactio.ino\", \"bytes\": 2116, \"sha256\": \"7423e62d622bef5d2cf11498da2a6aa5edbf73b26edb2345f1131d8881b6c5fa\", \"gitBlobSha1\": \"54328d8b5f49f59d9879a44801b30bcadac78554\", \"actualGitBlobVerified\": true, \"method\": \"GitHubconnector actualUTF8contents; losslessreencodedbytes verified against immutable tree GitblobSHA1\", \"recordedAt\": \"2026-11-30T18:14:21.992028+00:00\"}, \"timestampScope\": \"Actualsuccessfulconnectorresponse acquisitionrecordedAt, not an HTTPrequest-starttimestamp.\", \"retainedArtifactIsDerived\": true, \"method\": \"Minimum API/framing/configuration facts; rawUTF8response reencoded andGitblobSHA1verified, fullsource private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:14:21.992028+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-library-properties",
+      "title": "Exact M147 linked library.properties",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/library.properties",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/library.properties",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:14:21Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalConnectorAcquisition\": {\"path\": \"library.properties\", \"file\": \"library.properties\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/library.properties\", \"bytes\": 245, \"sha256\": \"0e8ed947c5fc4cf414df98d88204ba2c9837748ec731c158c1a8f08885b498f6\", \"gitBlobSha1\": \"68c961ecb2ed2a764b8af7e09a6839ad34011afe\", \"actualGitBlobVerified\": true, \"method\": \"GitHubconnector actualUTF8contents; losslessreencodedbytes verified against immutable tree GitblobSHA1\", \"recordedAt\": \"2026-11-30T18:14:21.992108+00:00\"}, \"timestampScope\": \"Actualsuccessfulconnectorresponse acquisitionrecordedAt, not an HTTPrequest-starttimestamp.\", \"retainedArtifactIsDerived\": true, \"method\": \"Minimum API/framing/configuration facts; rawUTF8response reencoded andGitblobSHA1verified, fullsource private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:14:21.992108+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "factory-binary",
+      "title": "Exact M147 linked factory-binary",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-CI03T-Tinyu-V2.bin",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-CI03T-Tinyu-V2.bin",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:15:11Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-CI03T-Tinyu-V2.bin\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-CI03T-Tinyu-V2.bin\", \"status\": 200, \"fetchedAt\": \"2026-11-30T18:15:11.964646+00:00\", \"mediaType\": \"application/octet-stream\", \"bytes\": 1638029, \"sha256\": \"d9cc663604c15b2b7b9c5cc19238ed8b3818aa4907b3fa2d756a3100c1cc0dec\", \"file\": \"factory-image.bin\", \"privateOnly\": true, \"executed\": false}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical facts only; fullHTML/code/accountworkflow/binary private; no execution.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:15:11.964646+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "custom-guide",
+      "title": "Exact M147 linked custom-guide",
+      "url": "https://docs.m5stack.com/en/guide/module_asr/custom_firmware",
+      "resolvedUrl": "https://docs.m5stack.com/en/guide/module_asr/custom_firmware",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:15:11Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/guide/module_asr/custom_firmware\", \"resolvedUrl\": \"https://docs.m5stack.com/en/guide/module_asr/custom_firmware\", \"status\": 200, \"fetchedAt\": \"2026-11-30T18:15:11.965350+00:00\", \"mediaType\": \"text/html\", \"bytes\": 183492, \"sha256\": \"e3ba2f413521d1cdc4ee25692a7dd926851c9765952b6a6f2b229c672aa6fc48\", \"file\": \"custom-guide.html\", \"privateOnly\": true, \"executed\": false}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical facts only; fullHTML/code/accountworkflow/binary private; no execution.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:15:11.965350+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "arduino-guide",
+      "title": "Exact M147 linked arduino-guide",
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module_asr",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/module/module_asr",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:15:11Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/arduino/projects/module/module_asr\", \"resolvedUrl\": \"https://docs.m5stack.com/en/arduino/projects/module/module_asr\", \"status\": 200, \"fetchedAt\": \"2026-11-30T18:15:11.965871+00:00\", \"mediaType\": \"text/html\", \"bytes\": 417933, \"sha256\": \"5b614a7fbd23da1752fed6b6864a7f6dedae94df71cd705340e8e5169f92fd28\", \"file\": \"arduino-guide.html\", \"privateOnly\": true, \"executed\": false}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical facts only; fullHTML/code/accountworkflow/binary private; no execution.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:15:11.965871+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "uiflow-docs",
+      "title": "Exact M147 linked uiflow-docs",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/asr.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/asr.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:15:11Z",
+      "mediaType": "application/json",
+      "bytes": 3762,
+      "sha256": "898cad20a65d453df2a4b68bf4aaedea8dab853f91611c71e2081b7bd59e563d",
+      "archiveName": "reference-linked-firmware-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/asr.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/asr.html\", \"status\": 200, \"fetchedAt\": \"2026-11-30T18:15:11.966646+00:00\", \"mediaType\": \"text/html\", \"bytes\": 32261, \"sha256\": \"50c13f9897426bebba4dbcbf74a86875e54404ad2342d449ed69b67ab93b3ed1\", \"file\": \"uiflow-docs.html\", \"privateOnly\": true, \"executed\": false}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical facts only; fullHTML/code/accountworkflow/binary private; no execution.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:15:11.966646+00:00",
+      "kind": "technical-resource"
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "id": "manufacturer-hardware-tree-audit",
+      "title": "Official exactSKU CAD directory audit",
+      "kind": "technical-resource",
+      "notes": "Read-only reuse of actual1002-entry pinnedtree at original fetchedAt. ExactSKU/name folded path queries; no external/global CAD absence claim. RelatedU194UnitASR sharesCI1302name butisotherproduct, cannotreplaceexactM147modulecase/PCB/interfaces. FullprivateJSON not republished.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    },
+    {
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:20Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "a078a994d2381f0576275aa9810b0549a3327e30f9c21c0876babdbd7411752b",
+      "archiveName": "burner-devices.json",
+      "id": "manufacturer-burner-device-metadata",
+      "title": "Official M5Burner category metadata",
+      "kind": "firmware-metadata",
+      "notes": "Read-only category layer snapshot at original fetchedAt. Exact folded target aliases queried now; no firmware-list traversal, no global absence claim. FullprivateJSON not republished.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:20.136470Z"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/635/CI1301_datasheet_V1.2_chs_20220913.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/635/CI1301_datasheet_V1.2_chs_20220913.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:20:18Z",
+      "mediaType": "application/pdf",
+      "bytes": 723937,
+      "sha256": "52ad475665371f979c21cc7f9db46388cd8ed6a2ea8068de0f6e2539182d1dae",
+      "archiveName": "linked-resource-2.pdf",
+      "id": "linked-datasheet-audit",
+      "title": "Productlinked PDF actual CI1301 datasheet",
+      "kind": "technical-resource",
+      "notes": "Actual723937byteprimaryPDF retainedprivate; exacttitle/device mismatch minimum in research/linked-datasheet-audit.json. No CI1301memory/clock/pinout appliedtoM147CI1302.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:20:18.508271+00:00"
+    }
+  ],
+  "assets": [
+    {
+      "id": "docs",
+      "sourceId": "docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M147",
+      "localUrl": "./assets/m5stack-module-asr-m147/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/m5stack-asr-module-ci1302.json",
+      "localUrl": "./assets/m5stack-module-asr-m147/shop-image-assignment.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_07.webp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-photo-0.png"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_08.webp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-photo-1.png"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_02.webp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-photo-2.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_06.webp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-photo-3.png"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_09.webp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-photo-4.png"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_10.webp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-photo-5.png"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_11.webp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-photo-6.png"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-main-pictures_12.webp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-photo-7.png"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/SCH_Module_ASR_SCH_Main_V0.4_20250710_2025_07_10_10_30_34_page_01.png",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-schematic.png"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-moudle-asr-00-01_page_01.png",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-dimensions.png"
+    },
+    {
+      "id": "commands",
+      "sourceId": "commands",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/Module_ASR_Command_page_01.png",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-commands.png"
+    },
+    {
+      "id": "interface-review",
+      "sourceId": "interface-review",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M147",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-interface-review.json"
+    },
+    {
+      "id": "host-readme-md",
+      "sourceId": "host-readme-md",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/README.md",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    },
+    {
+      "id": "host-src-unit-asr-hpp",
+      "sourceId": "host-src-unit-asr-hpp",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/src/unit_asr.hpp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    },
+    {
+      "id": "host-src-unit-asr-cpp",
+      "sourceId": "host-src-unit-asr-cpp",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/src/unit_asr.cpp",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    },
+    {
+      "id": "host-examples-voice-interactio-voice-interactio-ino",
+      "sourceId": "host-examples-voice-interactio-voice-interactio-ino",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/examples/voice_interactio/voice_interactio.ino",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    },
+    {
+      "id": "host-library-properties",
+      "sourceId": "host-library-properties",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unit-ASR/a5790a9efc977a53e583d39a1a0acbdcc804c57b/library.properties",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    },
+    {
+      "id": "factory-binary",
+      "sourceId": "factory-binary",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1190/M147-Module-ASR-CI03T-Tinyu-V2.bin",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    },
+    {
+      "id": "custom-guide",
+      "sourceId": "custom-guide",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/guide/module_asr/custom_firmware",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    },
+    {
+      "id": "arduino-guide",
+      "sourceId": "arduino-guide",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module_asr",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    },
+    {
+      "id": "uiflow-docs",
+      "sourceId": "uiflow-docs",
+      "role": "source-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/asr.html",
+      "localUrl": "./assets/m5stack-module-asr-m147/reference-linked-firmware-excerpt.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M147主模块仅来源有界可见外观，隐藏PCB/喇叭腔/导线连接/USB/音频/AI与宿主客体均未实现；所有连接锚点禁用。",
+    "自身54×54×13.1mm为含针整高，case仅6.6mm；孔距44/Ø3与mic缺口Ø3.2/距侧27.8/高1.8分别来源；接触深度/器件高度估计，不是制造公差。",
+    "CI1302为自身芯片；标作CI1302的链接PDF实际CI1301，不能借其内存/主频/封装当本SKU已核参数。",
+    "30上针/30后井、8P直角扩展、两4位UART DIP、USB-C下载口各来源；逐物理pin1/镜像/主机插合未核；不能直接等价Grove/Qwiic I2C。",
+    "UART115200 8N1/AA55ID55AA为源协议；53预设/最多300命令与语言单选、AEC/距离/电流为原厂声明，没有识别/回放/电流模型。",
+    "产品链接factoryBIN已实际下载1638029B但格式/校验/装载图/精确V2与53命令对应未验证，未启动/刷写/执行；UIFlow具体host镜像和小智目标也未建立。",
+    "文章MBus逻辑位置、V0.4图脚序与自身PCB/Core/Core2/CoreS3选择表分开保，未把背视当同面；UART同TX多源与多DIP闭合可能争用，无已接受多模块/菊链/Hub。",
+    "USB_5V/BUS_5V/BUS_3V3/VDD5V/3V3/1V1、GND/AGND与HPWR分域；USB下载口不能反供MBus5V，电源复位/二极管/Q1与USB切换只是源网，不是模拟路由。",
+    "normalrear/oblique整个speaker含代码面保守矩形RGBA零，零alpha无隐藏RGB；其余源像素逐byte同。喇叭外观只能独立空白壳，绝不复印代码牌。",
+    "UNKNOWN保真实未知面，源照片不是板级CAD，无浏览器GPU/1:1照片/实机插合或guest验收。"
+  ]
+}

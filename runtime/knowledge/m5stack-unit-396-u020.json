@@ -1,0 +1,511 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-396-u020",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-396-u020",
+  "title": "M5Stack Unit 3.96 · U020",
+  "summary": "PARTIAL：U020原厂壳体及有界端子、随附1只功能母插头分离展示；母插头隐藏插合/夹持结构未还原，HT/VH互配及额定值未知。",
+  "summarySourceIds": [
+    "official-docs",
+    "included-resources-photo",
+    "official-cad"
+  ],
+  "updatedAt": "2026-11-28T13:09:37Z",
+  "hardwareRevision": "U020; PCB revision and exact HT/VH connector family unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U020",
+    "roles": [
+      "functional-terminal-adapter",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "exact-sku",
+      "label": "精确SKU",
+      "value": "U020",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "official-tables",
+      "label": "保留官方规格原值",
+      "value": [
+        [
+          [
+            "Specification",
+            "Parameter"
+          ],
+          [
+            "Type",
+            "Pluggable terminal block (female)"
+          ],
+          [
+            "PIN count",
+            "4"
+          ],
+          [
+            "Total",
+            "1 set"
+          ],
+          [
+            "Pitch",
+            "0.156\" (3.96mm)"
+          ],
+          [
+            "Pin specification",
+            "180° horizontal"
+          ],
+          [
+            "Mounting type",
+            "Through-hole"
+          ],
+          [
+            "Product Size",
+            "32.0 x 24.0 x 10.2mm"
+          ],
+          [
+            "Product Weight",
+            "4.7g"
+          ],
+          [
+            "Package Size",
+            "138.0 x 93.0 x 14.0mm"
+          ],
+          [
+            "Gross Weight",
+            "12.9g"
+          ]
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "includes",
+      "label": "随附件",
+      "value": {
+        "functionalFemaleTerminal": 1,
+        "ordinaryGrove20cmCable": 1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "model-completeness",
+      "label": "模型范围",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "source-visible exterior and exact case only",
+        "includedFunctionalResources": [
+          {
+            "item": "HT3.96 female terminal",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "geometryStatus": "bounded source-photo exterior; hidden mating/clamps unknown",
+            "sourceIds": [
+              "included-resources-photo",
+              "official-docs"
+            ]
+          }
+        ],
+        "unmodeledIncludedFunctionalDetail": [
+          "female hidden mating face and clamp/contact profile",
+          "full PCB layout and stack"
+        ],
+        "unmodeledOrdinaryResources": [
+          {
+            "item": "20cm Grove cable",
+            "quantity": 1,
+            "reason": "ordinary cable excluded by user scope",
+            "sourceIds": [
+              "official-docs"
+            ]
+          }
+        ],
+        "noBehaviorImplemented": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "included-resources-photo",
+        "oblique-photo",
+        "official-cad"
+      ],
+      "method": "Exact case source facets plus own photo/drawing bounded exterior and explicit included quantity; no wholekit hidden detail claim.",
+      "uncertainty": "Female estimate16x14x11mm +/-0.8/2/2.5; hidden mating/clamp/PCB geometry unknown."
+    },
+    {
+      "id": "native-cad",
+      "label": "原生壳体与尺寸域",
+      "value": {
+        "installedComponents": [
+          0,
+          3
+        ],
+        "installedFaces": 3216,
+        "omittedPrintCopies": [
+          1,
+          2
+        ],
+        "caseExtentsMm": [
+          24,
+          32,
+          8
+        ],
+        "sourceTransform": {
+          "matrixRows": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              -529.268798828125
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              -225.22348022460938
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              4.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "kind": "Ry(pi) and translation",
+          "scale": 1
+        }
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "official-cad"
+      ],
+      "method": "Actual restored own STL raw-facet mapping and rigid Ry(pi)+translation; no scaling to product10.2mm."
+    },
+    {
+      "id": "female-calibration",
+      "label": "母插头有界估计",
+      "value": {
+        "width": 16,
+        "depth": 14,
+        "height": 11,
+        "upperBlockDepth": 8.5,
+        "wellRadius": 1.55,
+        "uncertainty": [
+          0.8,
+          2,
+          2.5
+        ],
+        "wellRadiusUncertainty": 0.3
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "included-resources-photo",
+        "official-docs"
+      ],
+      "method": "Let observed circle ellipse covariance C=r^2*A*A^T and measured pitch row projection be vX=A*ex. Solve r^2=1/(vX^T*C^-1*vX), derive rank-one vY*vY^T=C/r^2-vX*vX^T. Orthographic scale=max singular(A); vZ*vZ^T=scale^2*I-A*A^T. Select visible axis signs, then solve silhouette deltas for depth/height. Perspective/rounded corners/occluded rim cause broad uncertainty.",
+      "uncertainty": "Approximate orthographic circular-well model, lowresolution poster, manual corners +/-2..3px; broad +/-0.8/2/2.5mm not manufacturing tolerance."
+    },
+    {
+      "id": "routing-boundary",
+      "label": "平台当前连接范围",
+      "value": {
+        "allowConnections": false,
+        "physicalPin1Verified": false,
+        "guestBehaviorImplemented": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Project support limitation, not a manufacturer hardware statement."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "固件调查",
+      "value": {
+        "status": "No exact factory/restore entry identified in preserved own U020 source packet",
+        "factoryRoleConfirmed": false,
+        "simulationVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "official-store"
+      ],
+      "notes": "Functional terminal-accessory source investigation only; no host ESP32 image/MCU identity asserted and no proof of absence of hidden active circuitry."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "electrical-ratings",
+      "label": "额定电压/电流与导线规格",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "official-store"
+      ]
+    },
+    {
+      "id": "physical-mating",
+      "label": "pin1/端视镜像与HT/VH精确互配",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimension-image",
+        "oblique-photo",
+        "included-resources-photo"
+      ]
+    },
+    {
+      "id": "hidden-layout",
+      "label": "完整PCB轮廓/层叠/连接及夹持结构",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-cad",
+        "included-resources-photo"
+      ]
+    },
+    {
+      "id": "hidden-fasteners",
+      "label": "实际槽型/隐藏杆部/夹持结构",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "back-photo",
+        "included-resources-photo"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "M5Stack U020 exact SKU official documentation",
+      "url": "https://docs.m5stack.com/en/unit/Unit_3.96",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_3.96",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:52:16Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:52:16.712580+00:00",
+      "mediaType": "text/html; charset=UTF-8",
+      "bytes": 131013,
+      "sha256": "17d0883155c2fd958ce0829991044b430a864cf1b7ec1df51a874e8b87f934ce",
+      "archiveName": "U020-docs.html",
+      "notes": "{\"originalReceiptId\": \"U020-docs\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Original HTTP identity only; raw HTML/store JSON intentionally not mirrored, derived technical summary and photographs retained. No new HTTP acquisition.\", \"license\": \"Official photographs/drawing retain publisher copyright; no project MIT relicensing\"}"
+    },
+    {
+      "id": "official-store",
+      "title": "M5Stack U020 exact SKU store product and gallery discovery",
+      "url": "https://shop.m5stack.com/products/3-96-transfer-unit.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/3-96-transfer-unit.json",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:52:15Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:52:15.832670+00:00",
+      "mediaType": "application/json; charset=utf-8",
+      "bytes": 11130,
+      "sha256": "f7bd6317560de182adf324ce9efe541d8f4b6fb0781f4f120aedf103feb2c7ff",
+      "archiveName": "U020-store.json",
+      "notes": "{\"originalReceiptId\": \"U020-store\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Original HTTP identity only; raw HTML/store JSON intentionally not mirrored, derived technical summary and photographs retained. No new HTTP acquisition.\", \"license\": \"Official photographs/drawing retain publisher copyright; no project MIT relicensing\"}"
+    },
+    {
+      "id": "included-resources-photo",
+      "title": "M5Stack U020 exact documentation linked original technical image or PDF; content classification pending",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_01.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:53:45Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:53:45.249348+00:00",
+      "mediaType": "image/webp",
+      "bytes": 92830,
+      "sha256": "3aff7a8e34fb11d32a887a08efa789cca1ccdae152388d884d1213e98de292a7",
+      "archiveName": "reference-included-resources-photo.webp",
+      "notes": "{\"originalReceiptId\": \"U020-doc-asset-01\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Exact unchanged manufacturer body copied under archiveName\", \"license\": \"Official photographs/drawing retain publisher copyright; no project MIT relicensing\"}"
+    },
+    {
+      "id": "back-photo",
+      "title": "M5Stack U020 exact documentation linked original technical image or PDF; content classification pending",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_02.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:53:44Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:53:44.545094+00:00",
+      "mediaType": "image/webp",
+      "bytes": 34928,
+      "sha256": "74a663c9161817740d79c0a0a39e247c62f0ae00008d24221426be33068aa805",
+      "archiveName": "reference-back-photo.webp",
+      "notes": "{\"originalReceiptId\": \"U020-doc-asset-02\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Exact unchanged manufacturer body copied under archiveName\", \"license\": \"Official photographs/drawing retain publisher copyright; no project MIT relicensing\"}"
+    },
+    {
+      "id": "package-photo",
+      "title": "M5Stack U020 exact documentation linked original technical image or PDF; content classification pending",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/797/U020-package.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/797/U020-package.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:53:44Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:53:44.131908+00:00",
+      "mediaType": "image/jpg",
+      "bytes": 87323,
+      "sha256": "b8ae938399355c5b680be7a3b234ed8c533a33b774840f6f03cc57e000d54bcb",
+      "archiveName": "reference-package-photo.jpg",
+      "notes": "{\"originalReceiptId\": \"U020-doc-asset-03\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Original HTTP identity retained; unnecessary packaging intentionally not mirrored in public endpoint. No new fetch. Original acquisition timestamp/hash unchanged.\", \"license\": \"Official photographs/drawing retain publisher copyright; no project MIT relicensing\"}"
+    },
+    {
+      "id": "oblique-photo",
+      "title": "M5Stack U020 exact documentation linked original technical image or PDF; content classification pending",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_05.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_05.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:53:44Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:53:44.494136+00:00",
+      "mediaType": "image/webp",
+      "bytes": 31936,
+      "sha256": "29a83e72fd794f274301544f33d33348fb79978a5531c27747e6dd641b520b08",
+      "archiveName": "reference-oblique-photo.webp",
+      "notes": "{\"originalReceiptId\": \"U020-doc-asset-04\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Exact unchanged manufacturer body copied under archiveName\", \"license\": \"Official photographs/drawing retain publisher copyright; no project MIT relicensing\"}"
+    },
+    {
+      "id": "front-photo",
+      "title": "M5Stack U020 exact documentation linked original technical image or PDF; content classification pending",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_06.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_06.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:53:51Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:53:51.100446+00:00",
+      "mediaType": "image/webp",
+      "bytes": 50892,
+      "sha256": "768f9d64c05c82fd92b4df68fc502219cd5b2685271d3be5e9ef1a261cbd057d",
+      "archiveName": "reference-front-photo.webp",
+      "notes": "{\"originalReceiptId\": \"U020-doc-asset-05\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Exact unchanged manufacturer body copied under archiveName\", \"license\": \"Official photographs/drawing retain publisher copyright; no project MIT relicensing\"}"
+    },
+    {
+      "id": "dimension-image",
+      "title": "M5Stack U020 exact documentation linked original technical image or PDF; content classification pending",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/797/U020_Model_Size.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/797/U020_Model_Size.png",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:53:49Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:53:49.443182+00:00",
+      "mediaType": "image/jpg",
+      "bytes": 227674,
+      "sha256": "8df10079b8eb0e13ac672facbc1d969b0630373a9af1d8dd8fb298b97e0caf9b",
+      "archiveName": "reference-dimension-image.png",
+      "notes": "{\"originalReceiptId\": \"U020-doc-asset-06\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Exact unchanged manufacturer body copied under archiveName\", \"license\": \"Official photographs/drawing retain publisher copyright; no project MIT relicensing\"}"
+    },
+    {
+      "id": "official-cad",
+      "title": "M5Stack U020 exact SKU fixed manufacturer CAD; assembly classification pending",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U020_Unit_3.96/Structures/Unit_3.96.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U020_Unit_3.96/Structures/Unit_3.96.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:52:21Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:52:21.404798+00:00",
+      "mediaType": "application/octet-stream",
+      "bytes": 321684,
+      "sha256": "ea899d2990f0fed24a21d96c1914de163477f0b5e0ffe6e9a5aeab5484d0db72",
+      "archiveName": "source.stl",
+      "notes": "{\"originalReceiptId\": \"U020-native-cad\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Exact unchanged manufacturer body copied under archiveName\", \"license\": \"MIT fixed manufacturer repository\"}"
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack U020 fixed repository CAD license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:58:56Z",
+      "acquisitionTimestampOriginal": "2026-11-27T13:58:56.803938+00:00",
+      "mediaType": "text/plain; charset=utf-8",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "archiveName": "LICENSE-M5_Hardware.txt",
+      "notes": "{\"originalReceiptId\": \"U020-cad-license\", \"sourceReceiptDirectory\": \"docs/platform/research/m5-functional-resource-source-preparation\", \"retention\": \"Exact unchanged manufacturer body copied under archiveName\", \"license\": \"MIT fixed manufacturer repository\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "included-resources-photo",
+      "sourceId": "included-resources-photo",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_01.webp",
+      "localUrl": "./assets/m5stack-unit-396-u020/reference-included-resources-photo.webp"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_02.webp",
+      "localUrl": "./assets/m5stack-unit-396-u020/reference-back-photo.webp"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_05.webp",
+      "localUrl": "./assets/m5stack-unit-396-u020/reference-oblique-photo.webp"
+    },
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/396port/396port_06.webp",
+      "localUrl": "./assets/m5stack-unit-396-u020/reference-front-photo.webp"
+    },
+    {
+      "id": "dimension-image",
+      "sourceId": "dimension-image",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/797/U020_Model_Size.png",
+      "localUrl": "./assets/m5stack-unit-396-u020/reference-dimension-image.png"
+    },
+    {
+      "id": "official-cad",
+      "sourceId": "official-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U020_Unit_3.96/Structures/Unit_3.96.stl",
+      "localUrl": "./assets/m5stack-unit-396-u020/source.stl"
+    },
+    {
+      "id": "cad-license",
+      "sourceId": "cad-license",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "localUrl": "./assets/m5stack-unit-396-u020/LICENSE-M5_Hardware.txt"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：原厂U020壳体及有界端子/随附1只母插头外观；母插头隐藏插合面、接触夹持结构与PCB布局未还原，不能称整套制造细节完整。",
+    "原厂壳体3216原生面24×32×8mm不缩放；含橙色端子主体标称24×32×10.2mm。右侧母插头为分离检查姿态，完整布局不等于官方主体尺寸。",
+    "母插头按自身四圆井与3.96mm针距有界估计16×14×11mm，误差±0.8/2/2.5mm；旧16×8.5×5.7矮浅候选已拒绝。该方法不是相机/制造/插合计量。",
+    "官方海报VH3.96与正文HT3.96名称冲突；3.96mm针距不证明JST-VH/其他HT系列互配。额定电压、电流与导线截面未知。",
+    "每口仅来源支持的几何口沿/方向计划，pin1与端视镜像未闭合；全部禁连，无客体、电平转换、自动线缆或真实插合认证。",
+    "PCB仅有限内部UNKNOWN覆盖片，完整轮廓/层叠/连接与隐藏紧固结构未知；不填造插座及紧固柱下板形。可见金属面保留原照，不猜cross槽。",
+    "随附普通20cm Grove线依用户耗材范围不单独建模；功能母插头数量1有界显示，隐藏部位仍是明确partial。",
+    "照片颜色/反射未校准。金色/紫透只改壳体；CPU/actualThree不代表GPU、1:1制造精度、实机电气或新客体验证。"
+  ]
+}

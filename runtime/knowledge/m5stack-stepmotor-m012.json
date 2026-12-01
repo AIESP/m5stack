@@ -1,0 +1,757 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-stepmotor-m012",
+  "kind": "accessory",
+  "catalogId": "m5stack-stepmotor-m012",
+  "title": "M5Stack Module Stepmotor · M012",
+  "summary": "PARTIAL：M012单张双面主板、3张DRV8825子板、30针堆叠接口及独立XT30随附功能件；隐藏MCU/布线、插合和GRBL/电机行为未核或未实现。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-1",
+    "photo-3"
+  ],
+  "updatedAt": "2026-11-30T15:01:16Z",
+  "hardwareRevision": "M012; exact assembly/firmware revision unknown; docs default70 and pinned source73 conflict retained",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M012",
+    "roles": [
+      "three-axis-stepper-driver",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "M012",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "name",
+      "label": "原厂名称",
+      "value": "Module Stepmotor",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "主模块官方尺寸",
+      "value": {
+        "width": 54.2,
+        "height": 54.2,
+        "depth": 12.8
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm",
+      "notes": "尺寸仅主模块，不包括旁置独立XT30随附功能件；完整场景另报。"
+    },
+    {
+      "id": "mass",
+      "label": "净重",
+      "value": 24,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "controller",
+      "label": "模块控制器",
+      "value": "MEGA328P",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "drivers",
+      "label": "电机驱动",
+      "value": {
+        "channels": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "driverBoards": 3,
+        "driver": "DRV8825",
+        "microstepMaximum": "1/32"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "电源与电机端口",
+      "value": {
+        "input": "XT30",
+        "voltageRange": [
+          9,
+          24
+        ],
+        "motorSockets": "3×HY2.0-4P"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "V",
+      "notes": "HY接口是电机线圈，不能当Grove/Qwiic数据口。模块供电与M5Bus上各电压域独立处理。"
+    },
+    {
+      "id": "regulator",
+      "label": "源图可见降压器",
+      "value": "LM2596SX-5.0",
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "photo-1"
+      ],
+      "notes": "这不是MCU；MEGA328P在现有视角中被遮挡，位置不猜。"
+    },
+    {
+      "id": "m5bus-logical",
+      "label": "原厂30针逻辑表已给出的非空项",
+      "value": {
+        "1": "GND",
+        "3": "GND",
+        "5": "GND",
+        "8": "RS485_TX",
+        "12": "3V3",
+        "15": "STEP_X",
+        "16": "DIR_X",
+        "17": "SDA",
+        "18": "SCL",
+        "21": "STEP_Y",
+        "22": "DIR_Y",
+        "23": "STEP_Z",
+        "24": "DIR_Z",
+        "25": "HPWR",
+        "26": "RS485_RX",
+        "27": "HPWR",
+        "28": "5V",
+        "29": "HPWR"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "源表空格不当NC；此逻辑编号不等于3D本地pin1/镜像/主机映射已认证。"
+    },
+    {
+      "id": "motor-logical",
+      "label": "源原理图电机端子编号",
+      "value": {
+        "1": "1B",
+        "2": "1A",
+        "3": "2A",
+        "4": "2B"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "仅原理图网络编号，未证明3D孔位朝向。原图驱动符号称A4988_M，产品/紫色子板为DRV8825，版次差异保留。"
+    },
+    {
+      "id": "includes",
+      "label": "随附功能资源",
+      "value": {
+        "mainModule": 1,
+        "xt30Mate": 1,
+        "controller": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-3"
+      ],
+      "notes": "原厂Includes文本仅列主模块；自身官方hero明示黄色XT30配对件Including，作为功能资源保留。A024B/C/D是独立可选PSU变体，不混入本SKU。"
+    },
+    {
+      "id": "completeness",
+      "label": "模型完整性",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "Own-sourceboundedvisiblemainmodule",
+        "includedFunctionalResources": [
+          {
+            "item": "M012mainmodule",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "hiddenDetail": "HiddenMCU/routing/matingunknown"
+          },
+          {
+            "item": "XT30functionalpower-mate",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "hiddenDetail": "Included perownofficialherophoto; physicalpin1/key/polarity/insertionunverified, parkedseparately"
+          }
+        ],
+        "controllerIncluded": false,
+        "noBehaviorImplemented": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-1",
+        "photo-3"
+      ],
+      "method": "自身源图可见件有界重建；功能配对件独立旁置、主板与3张子板分别标记未知布局。",
+      "uncertainty": "隐蔽机械/主板布线/MCU位置、连接器vendor/插合深度、样品标签未知；可见位置约±1mm，隐藏高度约±1.5mm。"
+    },
+    {
+      "id": "default-firmware",
+      "label": "内置固件文档声明",
+      "value": {
+        "preloaded": "GRBL",
+        "documentedAddress": "0x70"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "来自原厂产品文档；没有读取实体已刷写固件身份。"
+    },
+    {
+      "id": "address-conflict",
+      "label": "固定源码地址冲突",
+      "value": {
+        "productAndUiFlow": "0x70",
+        "pinnedSourceGrblMain": "0x73",
+        "officialHexChoices": [
+          "0x70",
+          "0x71",
+          "0x72",
+          "0x73",
+          "UART9600"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "uiflow1-guide",
+        "internal-fw-survey"
+      ],
+      "notes": "10cceb97…实际grblmain.cpp定义73，不能冒充70出厂固件；多实例不能自动重分配地址。"
+    },
+    {
+      "id": "stream-protocol",
+      "label": "源固件I2C流式协议",
+      "value": {
+        "status": "@ returns I/B",
+        "statusReport": "?",
+        "feedHold": "!",
+        "cycleStart": "~",
+        "reset": "0x18",
+        "read": "request drains one TX byte",
+        "commands": "GRBL ASCII/G-code line stream"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "internal-fw-survey"
+      ],
+      "notes": "不是虚构寄存器映射。源代码/HEX已实际Git对象取回并校SHA1+SHA256，尚未编译/刷写/客体运行。"
+    },
+    {
+      "id": "software-survey",
+      "label": "SDK与出厂固件调查",
+      "value": {
+        "findings": [
+          {
+            "topic": "Built-in firmware",
+            "source": "official-docs",
+            "fact": "MEGA328P is documented as preloaded with GRBL firmware, I2C default0x70. This is a product documentation claim, not a physical readback or tested image identity."
+          },
+          {
+            "topic": "Fixed internal source conflict",
+            "source": "internal-fw/grblmain.cpp",
+            "fact": "Pinned actual10cceb97b16a45304b464c9e43501041a66de3a2 source defines I2C_ADDR0x73, not product default0x70. Official tree contains distinct0x70/71/72/73 HEX and UART9600 HEX; actual Git blob bodies/hashes were read. Never assign current source build as factory/default image."
+          },
+          {
+            "topic": "Protocol",
+            "source": "internal-fw/serial.cpp and config.h",
+            "fact": "I2C receive routes GRBL stream and runtime commands; CMD_STATUS is @ returning I/B, status report ?, feedhold!, cyclestart~, reset0x18. Requests drain one TX byte. This is not a conventional fake register map."
+          },
+          {
+            "topic": "Arduino example",
+            "source": "host-example",
+            "fact": "PinnedM5Stack example pathStepmotorGRBL_M012.ino and internal repositoryStepMotor_M5test.ino actually read. These execute on the separateM5Core host, not module firmware."
+          },
+          {
+            "topic": "UiFlow1",
+            "source": "uiflow1-guide",
+            "fact": "Actually fetched exact module docs use module.get(module.STEP_MOTOR,0x70), G-code/move/lock APIs."
+          },
+          {
+            "topic": "Electronics boundary",
+            "source": "schematic/photo-1",
+            "fact": "Visible LM2596SX-5.0 is the buck regulator, not MEGA328 MCU. Schematic driver footprints are labelledA4988_M, while product and actual purple daughtercards are documentedDRV8825. Driver footprint compatibility is not proof of identical assembled chip/firmware revisions."
+          },
+          {
+            "topic": "EasyLoader",
+            "source": "official-docs",
+            "fact": "Exact product page links Module TestEasyLoader_STEPMOTOR.exe as host test utility. EXE body not acquired/run; no success or module-factory identity claimed."
+          }
+        ],
+        "gitSourceCommits": [
+          "10cceb97b16a45304b464c9e43501041a66de3a2",
+          "e4e05109297c193559562b62ee4b5f276bc19b01"
+        ],
+        "hostExample": "M5Stack/examples/Modules/StepmotorGRBL_M012",
+        "easyLoader": "Product links host test EXE; body not retrieved/run",
+        "factoryIdentityVerified": false,
+        "simulationVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "internal-fw-survey",
+        "host-example-survey",
+        "uiflow1-guide"
+      ]
+    },
+    {
+      "id": "burner-categories",
+      "label": "Burner精确类别",
+      "value": {
+        "categories": 55,
+        "queries": [
+          "M012",
+          "Module Stepmotor",
+          "Stepmotor"
+        ],
+        "matches": 0,
+        "scope": "Shared actual55-category acquisition reused with original UTC/hash and independently verified bytes. Category layer only; not all firmware community entries or binary availability. Host controller categories are distinct from this non-ESP accessory."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ]
+    },
+    {
+      "id": "cad-search",
+      "label": "官方CAD调查",
+      "value": {
+        "sku": "M012",
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "observedCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "treeAcquisition": {
+          "id": "m5-hardware-tree",
+          "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+          "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+          "status": "fetched",
+          "httpStatus": 200,
+          "fetchedAt": "2026-11-30T13:57:25.027982Z",
+          "mediaType": "application/json",
+          "bytes": 246017,
+          "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+          "archiveName": "m5-hardware-tree.json"
+        },
+        "completeTreeEntries": 1002,
+        "truncated": false,
+        "exactSKUAndAliasMatches": [],
+        "relatedCommonResources": [
+          "Common/Module_Type_A/Structures",
+          "Common/Module_Type_A/Structures/Module_Type_A.dxf",
+          "Common/Module_Type_A/Structures/Module_Type_A.jpg",
+          "Common/Module_Type_A/Structures/Module_Type_A.step",
+          "Common/Module_Type_B/Structures",
+          "Common/Module_Type_B/Structures/Module_Type_B.dxf",
+          "Common/Module_Type_B/Structures/Module_Type_B.jpg",
+          "Common/Module_Type_B/Structures/Module_Type_B.step"
+        ],
+        "linkedNativeResources": [],
+        "decision": "Exact-SKU native mechanical CAD not found in the actual complete tree or linked product resources. Common frame TypeA/TypeB identity and product-specific omissions are not established; no unrelated geometry loaded, scaled or certified. Own visible geometry will be photo/drawing bounded with hidden structure unknown. Does not prove no unpublished CAD exists."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "multi-module",
+      "label": "多模块/跨品牌边界",
+      "value": {
+        "stack": "Shared M5Bus rails/SDA/SCL; documented default70 collides with another70 accessory",
+        "alternateAddress": "Different source HEX choices exist; never automatically selected/flashed",
+        "motorPort": "HY2.0-4P coil signals, not Grove/Qwiic",
+        "power": "XT30 9–24V is not a generic4pin I2C5V/3V3 supply",
+        "hub": "No hub can bypass address/voltage/polarity/pin1/current constraints",
+        "allowConnections": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "internal-fw-survey"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-mainboard",
+      "label": "隐藏MEGA328P位置/主板走线/遮挡器件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "schematic"
+      ]
+    },
+    {
+      "id": "revision",
+      "label": "实际已售硬件/已刷写固件版次",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "internal-fw-survey"
+      ]
+    },
+    {
+      "id": "mating",
+      "label": "本地pin1/极性/镜像/机械vendor与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-3"
+      ]
+    },
+    {
+      "id": "runtime",
+      "label": "GRBL/步进电机/限位/功率热客体模型",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "internal-fw-survey"
+      ]
+    },
+    {
+      "id": "physical-fit",
+      "label": "与主机/电机/第三方连接器的实际配合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-1"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-0",
+      "title": "Own official M012 photo-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_06.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_06.webp",
+      "fetchedAt": "2026-11-30T14:40:37Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:37.400096Z",
+      "archiveName": "reference-photo-0.webp",
+      "mediaType": "image/webp",
+      "bytes": 96530,
+      "sha256": "edeaae1c6cf2480ac18516de73358e227e61391f4db647137e1956290ff798c6",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_06.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_06.webp\", \"fetchedAt\": \"2026-11-30T14:40:37.400096Z\", \"httpStatus\": 200, \"bytes\": 103664, \"sha256\": \"d22c1eab3e8aecf8b88acaf4105013d46e7e47da06ccc4afa538d51769b70eb1\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-1",
+      "title": "Own official M012 photo-1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_03.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_03.webp",
+      "fetchedAt": "2026-11-30T14:40:29Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:29.171037Z",
+      "archiveName": "reference-photo-1.webp",
+      "mediaType": "image/webp",
+      "bytes": 159294,
+      "sha256": "c4de61454e7ccac3daa3446115403e61ca3017e9a70c61242e0fc9c4de039920",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-2\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_03.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_03.webp\", \"fetchedAt\": \"2026-11-30T14:40:29.171037Z\", \"httpStatus\": 200, \"bytes\": 166428, \"sha256\": \"de08d426fd97a601cb202611c1163749d4b2bf81ffc33574b78a2ab4c4568151\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-2.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-2",
+      "title": "Own official M012 photo-2",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_02.webp",
+      "fetchedAt": "2026-11-30T14:40:29Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:29.170743Z",
+      "archiveName": "reference-photo-2.webp",
+      "mediaType": "image/webp",
+      "bytes": 158332,
+      "sha256": "885a17cde441cec5b868ba008af96156538d3bb306a5683f043c8a0fe069c736",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-1\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_02.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_02.webp\", \"fetchedAt\": \"2026-11-30T14:40:29.170743Z\", \"httpStatus\": 200, \"bytes\": 165466, \"sha256\": \"ad2e3dc25546810c4e5deec057d4f25fc9519d70fa9d8e5a35438caf646c5039\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-1.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-3",
+      "title": "Own official M012 photo-3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_01.webp",
+      "fetchedAt": "2026-11-30T14:40:29Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:29.170406Z",
+      "archiveName": "reference-photo-3.webp",
+      "mediaType": "image/webp",
+      "bytes": 150098,
+      "sha256": "de39f5236b92f67c27804b05c4ef8c1505f8fb6430ce16ce65719a87bc04c531",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-0\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_01.webp\", \"fetchedAt\": \"2026-11-30T14:40:29.170406Z\", \"httpStatus\": 200, \"bytes\": 157232, \"sha256\": \"5493ebc43ca16bcb087ae22fa650362d2b23ac212a3ba3a48405d9df6cc7f196\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-0.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-4",
+      "title": "Own official M012 photo-4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_09.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_09.webp",
+      "fetchedAt": "2026-11-30T14:40:45Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:45.403585Z",
+      "archiveName": "reference-photo-4.webp",
+      "mediaType": "image/webp",
+      "bytes": 120618,
+      "sha256": "d660bf5b0cbdb89fc18f2ebbe793b054fa4fc759189927e643a8b79cae95c2f9",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-8\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_09.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_09.webp\", \"fetchedAt\": \"2026-11-30T14:40:45.403585Z\", \"httpStatus\": 200, \"bytes\": 120676, \"sha256\": \"23ba0c45d1a7903ee40a8269acfbc415b3a665aa75e12933dac8f98683266960\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-8.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 490000}}"
+    },
+    {
+      "id": "schematic",
+      "title": "Own official M012 schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_sch_01.webp",
+      "fetchedAt": "2026-11-30T14:40:52Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:52.982739Z",
+      "archiveName": "reference-schematic.webp",
+      "mediaType": "image/webp",
+      "bytes": 46554,
+      "sha256": "17b7ea817633473514370e6bf1cce8fa75ce842fa14bd1b559ecba9a1d073677",
+      "status": "fetched",
+      "kind": "schematic",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-9\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_sch_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_sch_01.webp\", \"fetchedAt\": \"2026-11-30T14:40:52.982739Z\", \"httpStatus\": 200, \"bytes\": 46554, \"sha256\": \"17b7ea817633473514370e6bf1cce8fa75ce842fa14bd1b559ecba9a1d073677\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-9.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 686440}}"
+    },
+    {
+      "id": "isp-pinmap",
+      "title": "Own official M012 isp-pinmap",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-cardkb/mega328_isp_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-cardkb/mega328_isp_sch_01.webp",
+      "fetchedAt": "2026-11-30T14:40:52Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:52.991498Z",
+      "archiveName": "reference-isp-pinmap.webp",
+      "mediaType": "image/webp",
+      "bytes": 16230,
+      "sha256": "0e7ae2fa4d5f2221b268ee18fa48f232d217850c620ec663b8f56615a28ac137",
+      "status": "fetched",
+      "kind": "schematic",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-10\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/hat/hat-cardkb/mega328_isp_sch_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/hat/hat-cardkb/mega328_isp_sch_01.webp\", \"fetchedAt\": \"2026-11-30T14:40:52.991498Z\", \"httpStatus\": 200, \"bytes\": 16230, \"sha256\": \"0e7ae2fa4d5f2221b268ee18fa48f232d217850c620ec663b8f56615a28ac137\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-10.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 377280}}"
+    },
+    {
+      "id": "official-docs",
+      "title": "Exact official M012 official-docs",
+      "url": "https://docs.m5stack.com/en/module/Module_Stepmotor",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_Stepmotor",
+      "fetchedAt": "2026-11-30T14:39:11Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:39:11.481708Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 4675,
+      "sha256": "30752e7fdbf10d169b4b9a58bf2307c702a8bfff65312b9256559be8e3b2ca2a",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/module/Module_Stepmotor\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module_Stepmotor\", \"fetchedAt\": \"2026-11-30T14:39:11.481708Z\", \"httpStatus\": 200, \"bytes\": 132219, \"sha256\": \"52bf4d6c1d9b8cced69cda319acf37807a770bd08990876462af5411f7d83221\", \"mediaType\": \"text/html\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal source tables, identity and variant separation; actual full HTML/store JSON private.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "Exact official M012 official-shop",
+      "url": "https://shop.m5stack.com/products/stepmotor-module-with-mega328p-drv8825.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/stepmotor-module-with-mega328p-drv8825.json",
+      "fetchedAt": "2026-11-30T14:40:21Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:21.761425Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 4675,
+      "sha256": "30752e7fdbf10d169b4b9a58bf2307c702a8bfff65312b9256559be8e3b2ca2a",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/stepmotor-module-with-mega328p-drv8825.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/stepmotor-module-with-mega328p-drv8825.json\", \"fetchedAt\": \"2026-11-30T14:40:21.761425Z\", \"httpStatus\": 200, \"bytes\": 13854, \"sha256\": \"7301a8e59c20d07a71bed600136e80561c81aeec700b6d25b56a746000ffc709\", \"mediaType\": \"application/json\", \"status\": \"fetched\", \"archiveName\": \"shop-product.json\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal source tables, identity and variant separation; actual full HTML/store JSON private.\"}"
+    },
+    {
+      "id": "uiflow1-guide",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/stepmotor",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/stepmotor",
+      "fetchedAt": "2026-11-30T14:41:09Z",
+      "bytes": 263396,
+      "sha256": "77c8b414ed109c428eaf5094b60b91cac9ee1934dc9d30ff8cafea14f67806d9",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "uiflow1-guide.html",
+      "title": "Exact official M012 uiflow1-guide",
+      "kind": "host-software-docs",
+      "notes": "Actual HTTP body acquired privately. Public report retains only technical findings; no complete page/footer or binary mirror. Original acquisition: {\"id\": \"uiflow1-guide\", \"url\": \"https://docs.m5stack.com/en/uiflow/blockly/module/stepmotor\", \"resolvedUrl\": \"https://docs.m5stack.com/en/uiflow/blockly/module/stepmotor\", \"fetchedAt\": \"2026-11-30T14:41:09.731065Z\", \"httpStatus\": 200, \"bytes\": 263396, \"sha256\": \"77c8b414ed109c428eaf5094b60b91cac9ee1934dc9d30ff8cafea14f67806d9\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"uiflow1-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:09.731065Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "Exact official M012 manufacturer-burner-device-metadata",
+      "kind": "firmware-metadata",
+      "notes": "Actual HTTP body acquired privately. Public report retains only technical findings; no complete page/footer or binary mirror. Original acquisition: {\"id\": \"manufacturer-burner-device-metadata\", \"url\": \"https://burner.m5stack.com/api/v1/devices\", \"resolvedUrl\": \"https://burner.m5stack.com/api/v1/devices\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:00:14Z\", \"mediaType\": \"application/json\", \"bytes\": 13272, \"sha256\": \"9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee\", \"archiveName\": \"burner-devices.json\", \"retention\": \"private-acquisition-cache-only\"}"
+    },
+    {
+      "id": "internal-fw-survey",
+      "title": "Pinned M012 internal-fw actual Git object survey",
+      "url": "https://github.com/m5stack/stepmotor_module/tree/10cceb97b16a45304b464c9e43501041a66de3a2",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:46:38Z",
+      "archiveName": "internal-fw-git-survey.json",
+      "bytes": 9484,
+      "sha256": "e063af7d587f9301ea40e44870fba8595f955800569f3856c87cbed32dad3b0f",
+      "mediaType": "application/json",
+      "revision": {
+        "commit": "10cceb97b16a45304b464c9e43501041a66de3a2"
+      },
+      "notes": "Retained artifact is a minimal derived Git tree/blob read report, NOT a fetched GitHub HTML or HTTP API body. Public Git clone at exact commit, each selected actual blob verified by Git SHA1 plus SHA256; GPL source/HEX bodies remain private. {\"id\": \"internal-fw\", \"repository\": \"https://github.com/m5stack/stepmotor_module\", \"commit\": \"10cceb97b16a45304b464c9e43501041a66de3a2\", \"observedAt\": \"2026-11-30T14:46:38.684106Z\", \"entryCount\": 44, \"completeTree\": true, \"manifestSha256\": \"42b5839f38daa17d31793148345a80b169adbc11bde425782f1c81547a510cc9\", \"selectedActualBlobReads\": [{\"path\": \"Example/Arduino/StepMotor_M5test/StepMotor_M5test.ino\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Example/Arduino/StepMotor_M5test/StepMotor_M5test.ino\", \"gitBlobSha1\": \"fae25dc6d625085e00a71297a53ebe85fed1e26a\", \"sha256\": \"123dae47ee54db24d716a37398287dbb481349030dc552a9ec15400f3d55e107\", \"bytes\": 2912, \"acquiredAt\": \"2026-11-30T14:46:38.686988Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/config.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/config.h\", \"gitBlobSha1\": \"02ae942157cdf7405586ca6da3ecb42c9477f723\", \"sha256\": \"61a6e984cc20ee45c90c0bf7419b46f9c7cb027c9ee52857f74821749b3b9950\", \"bytes\": 13874, \"acquiredAt\": \"2026-11-30T14:46:38.688726Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/defaults.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/defaults.h\", \"gitBlobSha1\": \"30e575dd841f10e4574aa9bf072a6d07db50f602\", \"sha256\": \"b956b370cdcc9d2bf599b4ca218ba3306dc367542946778b84c44f0f02344885\", \"bytes\": 7138, \"acquiredAt\": \"2026-11-30T14:46:38.690401Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C.ino\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C.ino\", \"gitBlobSha1\": \"151d64d1334e268df55d0ddeebb6bb96f29ca2cd\", \"sha256\": \"21e4cbc6ea91409a45f18837d3c6ff528bde12614102eeeb5a203f3afca1e1ec\", \"bytes\": 884, \"acquiredAt\": \"2026-11-30T14:46:38.692058Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C.ino.with_bootloader.standard.hex\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C.ino.with_bootloader.standard.hex\", \"gitBlobSha1\": \"4ffadf96bb90c28f0ff8c09d52f048b01413eed6\", \"sha256\": \"5184baae2a9e597f9fe869c3aac380b311ecf60f77fc767f1920e4ddd666d4f7\", \"bytes\": 75784, \"acquiredAt\": \"2026-11-30T14:46:38.694336Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x70.hex\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x70.hex\", \"gitBlobSha1\": \"4f181e16ad50802e584efe266edd2733f20ddb6c\", \"sha256\": \"2b8a929d952ab1cdfd56789c05b5fe3d6a7590d3dfc12c8186d373c1e4b9c769\", \"bytes\": 74364, \"acquiredAt\": \"2026-11-30T14:46:38.696267Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x71.hex\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x71.hex\", \"gitBlobSha1\": \"e79c6ba0fd61d3f5e704926ac34ac5d4e23210e3\", \"sha256\": \"2b8f3401ba484f7a636d28aa72812fdf398be4510e3f8dff070d840d21f9ee67\", \"bytes\": 74364, \"acquiredAt\": \"2026-11-30T14:46:38.698481Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x72.hex\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x72.hex\", \"gitBlobSha1\": \"769043fe891f5180e3df9fe8f28ca828201f095d\", \"sha256\": \"17978f42ed8cf8b8c0b64c3d969bcdb741614965907f21cefe143c7527f75c88\", \"bytes\": 74364, \"acquiredAt\": \"2026-11-30T14:46:38.701339Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x73.hex\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x73.hex\", \"gitBlobSha1\": \"02338e2f0677ae3c4d217f33210e2adb6cadf7ef\", \"sha256\": \"eb56e2ceeaa015f8917aef51d09b1451751ce1c470e1bcd6d2b1781f93758110\", \"bytes\": 74364, \"acquiredAt\": \"2026-11-30T14:46:38.703464Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_UART_9600bps.hex\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_UART_9600bps.hex\", \"gitBlobSha1\": \"dafefbf6e9c4da49667cbd220a609ad42025c678\", \"sha256\": \"1df7ab7a0589aa1a5d0920084ff1a9ad66e5dbb7b9956059fa19288721ae13b2\", \"bytes\": 82676, \"acquiredAt\": \"2026-11-30T14:46:38.705612Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/grblmain.cpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/grblmain.cpp\", \"gitBlobSha1\": \"133978ef6f0f393bc645b8ad0479357f216c1a50\", \"sha256\": \"651c322cd796ae39bc88ec7cb0cf873be4423eb9d262914a31554a67bca260a4\", \"bytes\": 4610, \"acquiredAt\": \"2026-11-30T14:46:38.707633Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/protocol.cpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/protocol.cpp\", \"gitBlobSha1\": \"c97770af4d126155ab4951169e6780a7539fdd50\", \"sha256\": \"287762f2600f4d3c7704a4a9617cc1caaa918530be32af7b16b18938ce24aad9\", \"bytes\": 15102, \"acquiredAt\": \"2026-11-30T14:46:38.709244Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"Firmware for stepmotor module/GRBL-Arduino-Library/serial.cpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/Firmware%20for%20stepmotor%20module/GRBL-Arduino-Library/serial.cpp\", \"gitBlobSha1\": \"55be632bb3f6cd2f0513a8b2965f596a31680313\", \"sha256\": \"9b9823b87a849fe1878e9c91854555cd80e1f7d4f33a95a7aaa376c92c874cdf\", \"bytes\": 7352, \"acquiredAt\": \"2026-11-30T14:46:38.710843Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"README.md\", \"url\": \"https://raw.githubusercontent.com/m5stack/stepmotor_module/10cceb97b16a45304b464c9e43501041a66de3a2/README.md\", \"gitBlobSha1\": \"c908767618e0270d5e953f361ed77f871925c76a\", \"sha256\": \"77c940ed8b693a8bfa8da499aac06ab3531a486df739f11edba9fae4baadd827\", \"bytes\": 19, \"acquiredAt\": \"2026-11-30T14:46:38.712346Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}], \"limitations\": [\"GitHub HTTP tree API actually403; no successful API receipt claimed.\", \"Clone retained actual repository objects privately; safe report contains minimal path/hash metadata and findings only.\", \"Availability of source/HEX does not prove identity of firmware flashed to a physical product.\"]}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:46:38.684106Z"
+    },
+    {
+      "id": "host-example-survey",
+      "title": "Pinned M012 host-example actual Git object survey",
+      "url": "https://github.com/m5stack/M5Stack/tree/e4e05109297c193559562b62ee4b5f276bc19b01",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:46:38Z",
+      "archiveName": "host-example-git-survey.json",
+      "bytes": 1266,
+      "sha256": "3cbddf2dbef047cb47df67155c3d6181a56365ba68b9f5eeecd5ce2996123a48",
+      "mediaType": "application/json",
+      "revision": {
+        "commit": "e4e05109297c193559562b62ee4b5f276bc19b01"
+      },
+      "notes": "Retained artifact is a minimal derived Git tree/blob read report, NOT a fetched GitHub HTML or HTTP API body. Public Git clone at exact commit, each selected actual blob verified by Git SHA1 plus SHA256; GPL source/HEX bodies remain private. {\"id\": \"host-example\", \"repository\": \"https://github.com/m5stack/M5Stack\", \"commit\": \"e4e05109297c193559562b62ee4b5f276bc19b01\", \"observedAt\": \"2026-11-30T14:46:38.719506Z\", \"entryCount\": 539, \"completeTree\": true, \"manifestSha256\": \"7b6fb127a0f6f1503266a416ef652acfc253cae70c28782408c56d51c0939407\", \"selectedActualBlobReads\": [{\"path\": \"examples/Modules/StepmotorGRBL_M012/StepmotorGRBL_M012.ino\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Stack/e4e05109297c193559562b62ee4b5f276bc19b01/examples/Modules/StepmotorGRBL_M012/StepmotorGRBL_M012.ino\", \"gitBlobSha1\": \"190beca29b454ce8a1d0857aadb5918eb8bd88aa\", \"sha256\": \"be55a5112fdd425bc4d620983156cee450f0795b20eef30ecce520b5fcf2b11a\", \"bytes\": 2952, \"acquiredAt\": \"2026-11-30T14:46:44.501345Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}], \"limitations\": [\"GitHub HTTP tree API actually403; no successful API receipt claimed.\", \"Clone retained actual repository objects privately; safe report contains minimal path/hash metadata and findings only.\", \"Availability of source/HEX does not prove identity of firmware flashed to a physical product.\"]}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:46:38.719506Z"
+    },
+    {
+      "id": "http-host-example-tree",
+      "title": "Actual unsuccessful M012 GitHub tree API lookup",
+      "url": "https://api.github.com/repos/m5stack/M5Stack/git/trees/e4e05109297c193559562b62ee4b5f276bc19b01?recursive=1",
+      "kind": "source-control-tree",
+      "status": "failed",
+      "attemptedAt": "2026-11-30T14:41:06Z",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "notes": "Failure retained. Normal separate public Git transport subsequently succeeded; not a successful HTTP API claim."
+    },
+    {
+      "id": "http-internal-fw-tree",
+      "title": "Actual unsuccessful M012 GitHub tree API lookup",
+      "url": "https://api.github.com/repos/m5stack/stepmotor_module/git/trees/10cceb97b16a45304b464c9e43501041a66de3a2?recursive=1",
+      "kind": "source-control-tree",
+      "status": "failed",
+      "attemptedAt": "2026-11-30T14:41:06Z",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "notes": "Failure retained. Normal separate public Git transport subsequently succeeded; not a successful HTTP API claim."
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_06.webp",
+      "localUrl": "./assets/m5stack-stepmotor-m012/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_03.webp",
+      "localUrl": "./assets/m5stack-stepmotor-m012/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_02.webp",
+      "localUrl": "./assets/m5stack-stepmotor-m012/reference-photo-2.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_01.webp",
+      "localUrl": "./assets/m5stack-stepmotor-m012/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_09.webp",
+      "localUrl": "./assets/m5stack-stepmotor-m012/reference-photo-4.webp"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/stepmotor/stepmotor_sch_01.webp",
+      "localUrl": "./assets/m5stack-stepmotor-m012/reference-schematic.webp"
+    },
+    {
+      "id": "isp-pinmap",
+      "sourceId": "isp-pinmap",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/hat-cardkb/mega328_isp_sch_01.webp",
+      "localUrl": "./assets/m5stack-stepmotor-m012/reference-isp-pinmap.webp"
+    },
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/module/Module_Stepmotor",
+      "localUrl": "./assets/m5stack-stepmotor-m012/official-product-technical.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/stepmotor-module-with-mega328p-drv8825.json",
+      "localUrl": "./assets/m5stack-stepmotor-m012/official-product-technical.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：本SKU照片有界主模块、3张DRV8825子板与随附XT30功能配对件；隐藏布线/MCU实际位置、部分主板面、插合/客体运动行为未核或未实现。",
+    "54.2×54.2×12.8mm是原厂主模块尺寸。独立XT30功能配对件放在旁边供检查，整资源场景外包围盒另计，旁置姿态不是原厂安装或插合认证。",
+    "所有新几何为自身照片/原厂尺寸有界估计，内部深度/细小金属/端子vendor未知，不把通用ModuleTypeA/B框体作为本SKU原厂CAD。",
+    "单张主板两面和3张紫色驱动子板分别表达；LM2596S是降压芯片，不当MEGA328P；隐藏MEGA328P位置不猜。",
+    "HY2.0-4P是电机线圈端口，不能当Grove或Qwiic接口。XT30为9–24V，局部pin1/极性/镜像/插入深度未核，全部连接锚点禁连。",
+    "产品文档与UiFlow默认I2C0x70；固定源码grblmain.cpp为0x73，仓库有70/71/72/73等HEX。来源冲突保留，不把当前源码当出厂刷写身份。",
+    "同地址模块在共享M5Bus上冲突；多模块/集线器不能绕过电源、地址、引脚与电压域检查。未实现GRBL/步进驱动/电源热仿真。",
+    "照片PCB面源照光照保留；样品唯一标贴不重建成新设备身份，隐藏主板/子板布局有独立UNKNOWN；没有GPU/实物配合/校准1:1验证。"
+  ]
+}

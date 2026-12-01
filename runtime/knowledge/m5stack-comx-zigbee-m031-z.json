@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-comx-zigbee-m031-z",
+  "kind": "accessory",
+  "catalogId": "m5stack-comx-zigbee-m031-z",
+  "title": "M5Stack Module COMX Zigbee · M031-Z",
+  "summary": "PARTIAL：M031-Z COMX Zigbee 自身三已见PCB载体/屏蔽罩/30上下M5Bus/两6位DIP/DC/SMA/IPEX可见线段及随附天线有限外观。隐藏CC2630布局、总板数和RF/客体未知，全部连接禁用。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-2"
+  ],
+  "updatedAt": "2026-11-30T19:16:35Z",
+  "hardwareRevision": "M031-Z; actual shipped board/factory revision unknown; linked COMX family drawing and DRF1609H references bounded",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M031-Z",
+    "roles": [
+      "uart-radio-module",
+      "wireless-zigbee-mesh",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU和板级身份",
+      "value": {
+        "sku": "M031-Z",
+        "name": "COMX Zigbee",
+        "radioComponent": "DRF1609H",
+        "mainChip": "CC2630F128"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "official-shop",
+        "radio-schematic",
+        "radio-protocol"
+      ],
+      "notes": "不复用U110 Unit Zigbee或其它COMX的已见布局/模型。模块需要外部M5主机，不是ESP32主控。"
+    },
+    {
+      "id": "architecture",
+      "label": "已实际读的TI架构",
+      "value": {
+        "main": "Cortex-M3",
+        "maxClockMHz": 48,
+        "flashKiB": 128,
+        "sramKiB": 20,
+        "cacheKiB": 8,
+        "radioMac": "Cortex-M0ROMcoprocessor",
+        "packageVariantUnknown": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "radio-datasheet"
+      ],
+      "notes": "主Cortex-M3与RF MAC Cortex-M0 ROM协处理器分开；不据此增加虚构板或guest核实例，屏蔽内具体封装/位置未知。"
+    },
+    {
+      "id": "included",
+      "label": "随附功能资源",
+      "value": {
+        "moduleQuantity": 1,
+        "antennaQuantity": 1,
+        "modeledModuleQuantity": 1,
+        "modeledAntennaQuantity": 1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-shop",
+        "photo-0",
+        "photo-5",
+        "photo-6"
+      ],
+      "notes": "天线为功能件，独立停放展示；内部导体/中心接点/阻抗/增益/插合仍未知。扳手及包装不单独入库。"
+    },
+    {
+      "id": "dimensions",
+      "label": "原厂标称壳体尺寸和含天线质量",
+      "value": {
+        "sizeMm": [
+          54,
+          54,
+          13.2
+        ],
+        "massGramsIncludingAntenna": 37
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ],
+      "notes": "13.2是壳体范围，非全部M5Bus公针、SMA或独立天线的完整Box3。未依此强缩外伸件。"
+    },
+    {
+      "id": "drawing-endpoints",
+      "label": "本SKU链接的COMX家族尺寸图",
+      "value": {
+        "caseMm": [
+          54,
+          54,
+          13.2
+        ],
+        "outerMountPitchMm": [
+          44,
+          44
+        ],
+        "innerHeadPitchMm": [
+          36,
+          44
+        ],
+        "mountHoleDiameterMm": 3.1,
+        "smaProjectionMm": 9
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "notes": "同链接家族图作为范围证据，4.2/2.45为不同端点；具体已售修订、公差和装配深度未知，不是原厂完整制造CAD。"
+    },
+    {
+      "id": "visible-three-carriers",
+      "label": "照片可见载体和外观范围",
+      "value": {
+        "manufacturerCAD": false,
+        "observedBoardCarriers": 3,
+        "minimumObservedBoardCarriers": 3,
+        "totalHiddenBoardCountKnown": false,
+        "carriers": [
+          "black-white-main",
+          "green-adapter",
+          "DRF1609Hsubstrate"
+        ],
+        "mainMcu": "CC2630F128CortexM3hidden",
+        "rfMacCoprocessor": "CortexM0ROMhidden",
+        "actualMcuPackageAndPose": "UNKNOWN",
+        "internalVisibleBanks": [
+          3,
+          2,
+          4,
+          2,
+          2
+        ],
+        "m5BusFemaleAndMaleObserved": true,
+        "dipPhysicalSwitches": [
+          6,
+          6
+        ],
+        "includedAntennaWholeLengthEstimateMm": 108,
+        "antennaUncertaintyMm": 10,
+        "unseenRfContactsOrCableRoute": "UNKNOWN",
+        "internalUnknownSpace": {
+          "nonphysical": true,
+          "notMeasuredBoardThicknessOrPose": true,
+          "actualBoardCountOrLayoutNotInferred": true
+        },
+        "physicalMating": false,
+        "guestExecution": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "radio-footprint",
+        "dimensions"
+      ],
+      "method": "自身照片以44mm安装间距作独立正背/绿色板仿射注册；三可见载体、连接器、体块和独立有限贴面，不将原理图当布局。",
+      "uncertainty": "板外形/位置约±0.8mm；高度/连接器投影约±1mm；隐藏总板数/内部布局未知。"
+    },
+    {
+      "id": "antenna-envelope",
+      "label": "随附天线有界估计",
+      "value": {
+        "wholeLengthEstimateMm": 108,
+        "uncertaintyMm": 10,
+        "parkedSeparately": true,
+        "installedOrFitVerified": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-5",
+        "photo-6",
+        "dimensions"
+      ],
+      "method": "本SKU套件照片比例估计，仅可见外壳、铰接座和金属耦合外形，未借其它SKU尺寸。",
+      "uncertainty": "全长约±10mm；隐藏中心接点/内部导体/安装转轴和配合未知。"
+    },
+    {
+      "id": "power-domains",
+      "label": "整板直流与内部无线域",
+      "value": {
+        "moduleInputVolts": [
+          5,
+          12
+        ],
+        "dcConnector": "DC5521 5.5×2.1mm centre positive",
+        "radioComponentSupplyVolts": 3.3,
+        "radioUartLogicVolts": 3.3
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "radio-schematic",
+        "radio-protocol"
+      ],
+      "notes": "通用HCore图的JW5033H/AMS1117电路不当成本SKU完整selector/反灌路由；5V/12V不能直接进DRF3V3或Qwiic。"
+    },
+    {
+      "id": "current-budget",
+      "label": "不同条件的电流来源",
+      "value": {
+        "articleWorkingMilliAmp": 25,
+        "articleSleepMicroAmp": 5,
+        "manualAverageMilliAmp": 25,
+        "manualStandbyMilliAmp": 18,
+        "manualReceiveMilliAmp": 20,
+        "manualTransmitMilliAmp": 200,
+        "manualSupplyRecommendationMilliAmpGreaterThan": 300
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "radio-protocol"
+      ],
+      "notes": "条件/资料分别保留；文章与DRF组件手册不是同一整机功耗验收，不以25mA替代峰值或host+多模块总电源预算。"
+    },
+    {
+      "id": "m5bus-table",
+      "label": "产品页30P逻辑表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          ""
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          ""
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          ""
+        ],
+        [
+          "",
+          "7",
+          "8",
+          ""
+        ],
+        [
+          "",
+          "9",
+          "10",
+          ""
+        ],
+        [
+          "",
+          "11",
+          "12",
+          "3V3"
+        ],
+        [
+          "",
+          "13",
+          "14",
+          ""
+        ],
+        [
+          "TXD (SW)",
+          "15",
+          "16",
+          "RXD (SW)"
+        ],
+        [
+          "",
+          "17",
+          "18",
+          ""
+        ],
+        [
+          "",
+          "19",
+          "20",
+          "TXD (SW)"
+        ],
+        [
+          "",
+          "21",
+          "22",
+          "RXD (SW)"
+        ],
+        [
+          "TXD (SW)",
+          "23",
+          "24",
+          "RXD (SW)"
+        ],
+        [
+          "",
+          "25",
+          "26",
+          ""
+        ],
+        [
+          "",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "",
+          "29",
+          "30",
+          ""
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "只记录标明GND/3V3/5V及6路可选UART；空项不当NC或自动贯通。表中编号不等于三维母口本地pin1/镜像、配合或所有Core主机兼容。"
+    },
+    {
+      "id": "dip-directions",
+      "label": "DIP方向与主机资源",
+      "value": {
+        "uartSwitches": 6,
+        "otherConfigurationSwitches": 6,
+        "hostTxChoices": [
+          17,
+          0,
+          13
+        ],
+        "hostRxChoices": [
+          16,
+          5,
+          15
+        ],
+        "hostDirectionVsPcb": "PCB RXDmeansmoduleinput/hostTX; PCBTXDmeansmoduleoutput/hostRX",
+        "oneActivePerGroupRequired": true,
+        "allActualLocalPin1Unknown": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "host-sdk-survey"
+      ],
+      "notes": "PCB RXD接host TX17/0/13，PCB TXD接host RX16/5/15。每组至多一路，Fire的PSRAM16/17冲突须改其它线；禁止并接多个host输出。另6位配置DIP的已售开关逻辑/实机状态未验收。"
+    },
+    {
+      "id": "uart-layer",
+      "label": "UART与空中速率分层",
+      "value": {
+        "uartBaud": 38400,
+        "uartFormat": "8N1",
+        "radioBitrateKbps": 250,
+        "radioChannels": [
+          11,
+          26
+        ],
+        "frequencyMHz": [
+          2405,
+          2480
+        ],
+        "frequencyStepMHz": 5
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "radio-protocol"
+      ],
+      "notes": "38400为主机UART默认，不是250kbps无线速率；无线协议和定时未模拟。"
+    },
+    {
+      "id": "wireless-network",
+      "label": "无线角色与拓扑",
+      "value": {
+        "roles": [
+          "Coordinator",
+          "Router",
+          "EndDevice"
+        ],
+        "network": "Zigbee wireless mesh",
+        "articleOpenAreaRangeMetres": 1000,
+        "manualOpenAreaRangeMetres": 1600
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "radio-protocol"
+      ],
+      "notes": "范围为不同来源开放场景标称，非传播/时延保证。无线Mesh不是有线M5Bus/UART菊链或被动Grove Hub。"
+    },
+    {
+      "id": "host-sdk",
+      "label": "实际固定host代码调查",
+      "value": {
+        "repository": "m5stack/M5Stack",
+        "commit": "e4e05109297c193559562b62ee4b5f276bc19b01",
+        "observedAt": "2026-11-30T14:46:38.719506Z",
+        "actualNewBlobReads": 9,
+        "traditionalCoreHostTxGPIO": 17,
+        "traditionalCoreHostRxGPIO": 16,
+        "baud": 38400,
+        "format": "8N1",
+        "configHeader": "FC",
+        "configChecksum": "sum8",
+        "responseHeader": "FA",
+        "p2pShortHeader": "FD",
+        "p2pCustomHeader": "ED",
+        "broadcastAddressHex": "FFFF",
+        "defaultExamplePanHex": "1620",
+        "defaultExampleChannel": 20,
+        "exampleDefaultsNotFactoryIdentity": true,
+        "publicCodeBodyNotMirrored": true,
+        "upstreamCredentialShapedCommentNotMirrored": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-sdk-survey"
+      ],
+      "notes": "9个实际blob逐Git SHA1/SHA256；默认示例PAN/channel不是已售factory身份。Arduino header尾端credential-shaped示例注释仅private，不镜像代码正文或该值。"
+    },
+    {
+      "id": "uiflow",
+      "label": "UIFlow固定host驱动行为",
+      "value": [
+        "ZigbeeModulecallsZigbeeUnit(id,(rx,tx)); UART38400 constructorargumentsarehostdirections.",
+        "Unitdevice roles1coordinator/2router/3enddevice; transfermodes1..5, externalantennaflag, EDcustom-ID P2P/broadcast API.",
+        "Driverinitializationconnects, readsparameters, thenrestartsactualmodule; notpassivehostconstruction.",
+        "ConfigcommandFC+len+data+sum8; replyFA+len+status+data+sum8. ED P2P uses16bitbig-endianaddr, length, data; received frameadds2byte sourceaddr. FDshortaddress separateoldArduino API.",
+        "Driverwait/buffers/constructorRFsideeffectsarehostimplementation, noCC2630factorybinaryorRFexecution."
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "uiflow1-guide",
+        "uiflow2-guide",
+        "uiflow2-pinned-survey"
+      ],
+      "notes": "固定索引commit的3个实际blob，不称最新HEAD/完整tree；构造读取参数并restart模块是host行为，不证明内部镜像或RF执行。"
+    },
+    {
+      "id": "factory-survey",
+      "label": "精确出厂程序调查",
+      "value": {
+        "sku": "M031-Z",
+        "architectureSource": {
+          "id": "radio-datasheet",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf",
+          "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf",
+          "fetchedAt": "2026-11-30T16:03:43.295166Z",
+          "httpStatus": 200,
+          "bytes": 4533499,
+          "sha256": "2e39a20fc2bae11b2f819bf2889baef4b36b59ed5a67e86188cd432a91151cf7",
+          "mediaType": "application/pdf",
+          "status": "fetched",
+          "archiveName": "radio-datasheet.pdf"
+        },
+        "actualParsedCc2630Architecture": {
+          "main": "Cortex-M3",
+          "maxClockMHz": 48,
+          "flashKiB": 128,
+          "sramKiB": 20,
+          "cacheKiB": 8,
+          "radioMac": "Cortex-M0ROMcoprocessor",
+          "packageVariantUnknown": true
+        },
+        "officialHostEasyloaderLinks": [
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_Zigbee_P2P_CHATROOM.exe"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_Zigbee_RSSI_Coordinator.exe"
+          },
+          {
+            "title": "download",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_Zigbee_RSSI_EndDevice.exe"
+          }
+        ],
+        "easyloaderBinaryDownloaded": false,
+        "easyloaderRole": "M5Corehostexamples, notCC2630internalfactoryfirmware",
+        "internalSourceOrBinaryAccepted": false,
+        "actualShippedFirmwareVersionKnown": false,
+        "scope": "ActualM5article/DRFmanual/TIdatasheet andhostGit/UiFlowblobssurveyed; officialGitHuborgrepositorynamequeryZigbee returned0, boundedlookupnotglobalabsence. NoCC2630factorybinaryaccepted/loaded/ran."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "radio-datasheet",
+        "host-sdk-survey",
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "三个Easyloader仅M5Core主机示例。内部CC2630固件/版本未确认；分类55项精确0仅分类层有限调查，不是全站不存在结论。小智为ESP32主机语音应用，不冒充CC2630出厂固件。"
+    },
+    {
+      "id": "schematic-scope",
+      "label": "两张schematic各自范围",
+      "value": {
+        "radio": "DRF1609H 3V3/KEY/RESET/TX/RX/LED; TMS/TCK not connected in this drawing",
+        "carrier": "Generic HCore23 / JW5033H / AMS1117 frame"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "radio-schematic",
+        "carrier-generic-schematic"
+      ],
+      "notes": "本件自身照片5组3+2+4+2+2共13口；不将通用23针HCore图当完整本件连线或推断调试接口可用。"
+    },
+    {
+      "id": "cad-survey",
+      "label": "原厂CAD有限调查",
+      "value": {
+        "treeSha": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "actualEntries": 1002,
+        "truncated": false,
+        "exactNativeCadAccepted": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-hardware-tree"
+      ],
+      "notes": "实际Git树topsha/url已核。此前source-only字段误名commit的原包保留；本件未发布净资产改用treeSha，既有发布批次不改。"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "屏蔽内MCU封装/位置/走线/真实隐藏总板数",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-2",
+        "photo-4",
+        "radio-datasheet"
+      ]
+    },
+    {
+      "id": "pin1-fit",
+      "label": "三维本地pin1/镜像/母口与插头配合/中心接点",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-3",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "power-path",
+      "label": "实际selector/供电互供/峰值/反灌保护",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "carrier-generic-schematic",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "rf-cable",
+      "label": "完整隐藏同轴路径/导体/阻抗/RF实测",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-2",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "factory-runtime",
+      "label": "已售factory镜像/版本/CC2630执行/无线互通",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "manufacturer-burner-device-metadata"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-0",
+      "title": "OfficialM031Z photo-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_01.webp",
+      "fetchedAt": "2026-11-30T16:02:51Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:51.547483Z",
+      "archiveName": "reference-photo-0.webp",
+      "mediaType": "image/webp",
+      "bytes": 130442,
+      "sha256": "4a7f1fa6b94456291a4ec33f4f8d18bdff15b26e107ebb3f5caed2d7c442608a",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-0\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_01.webp\", \"fetchedAt\": \"2026-11-30T16:02:51.547483Z\", \"httpStatus\": 200, \"bytes\": 137576, \"sha256\": \"adc54db0c6ad163f2dcec15781fae18fee1947085173df8083d5782584e5d757\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-0.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000, \"decodedQRCount\": 0}, \"manualReview\": \"OwnM031Zphoto, annotatedbluearrowsarepublisherUI notphysicalprinting. Source1blackmotherboard+source2greenadapter+source4DRFPCB/shield distinguishable; threevisiblecarriersminimum, hiddenchip/totalinternalcountunproven.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "OfficialM031Z photo-1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_02.webp",
+      "fetchedAt": "2026-11-30T16:02:51Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:51.572090Z",
+      "archiveName": "reference-photo-1.webp",
+      "mediaType": "image/webp",
+      "bytes": 140824,
+      "sha256": "7688cee679b716827e7c5ce92e20f49965d77019a5ab61016ed5153911bb3e08",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-1\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_02.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_02.webp\", \"fetchedAt\": \"2026-11-30T16:02:51.572090Z\", \"httpStatus\": 200, \"bytes\": 147958, \"sha256\": \"114f269e58e883efbdf5e4caedb7dca22f90dbfd6e7344ea37fc391d6e47ebda\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-1.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000, \"decodedQRCount\": 0}, \"manualReview\": \"OwnM031Zphoto, annotatedbluearrowsarepublisherUI notphysicalprinting. Source1blackmotherboard+source2greenadapter+source4DRFPCB/shield distinguishable; threevisiblecarriersminimum, hiddenchip/totalinternalcountunproven.\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "OfficialM031Z photo-2",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_03.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_03.webp",
+      "fetchedAt": "2026-11-30T16:02:54Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:02:54.608808Z",
+      "archiveName": "reference-photo-2.webp",
+      "mediaType": "image/webp",
+      "bytes": 127000,
+      "sha256": "5fa3ab549e093bc5fc8996426beeba741cadd0f27920771f0c4ebc6159a2ce6b",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-2\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_03.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_03.webp\", \"fetchedAt\": \"2026-11-30T16:02:54.608808Z\", \"httpStatus\": 200, \"bytes\": 134134, \"sha256\": \"fa37da3e450f665e2e62f52d098f01edfe5d1508c1a2ff307fbddc6182a48cb7\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-2.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000, \"decodedQRCount\": 0}, \"manualReview\": \"OwnM031Zphoto, annotatedbluearrowsarepublisherUI notphysicalprinting. Source1blackmotherboard+source2greenadapter+source4DRFPCB/shield distinguishable; threevisiblecarriersminimum, hiddenchip/totalinternalcountunproven.\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "OfficialM031Z photo-3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_05.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_05.webp",
+      "fetchedAt": "2026-11-30T16:03:00Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:00.183410Z",
+      "archiveName": "reference-photo-3.webp",
+      "mediaType": "image/webp",
+      "bytes": 67330,
+      "sha256": "9b0064b49ead0c86fa750afd2cad8ee8e9f287b1a0cec8ebb7b4248046cea670",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-4\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_05.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_05.webp\", \"fetchedAt\": \"2026-11-30T16:03:00.183410Z\", \"httpStatus\": 200, \"bytes\": 74464, \"sha256\": \"b07c86b0417cdc40b90f15d27a168e11a31c3c9287d953da2e37d6b3a689b3bc\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-4.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000, \"decodedQRCount\": 0}, \"manualReview\": \"OwnM031Zphoto, annotatedbluearrowsarepublisherUI notphysicalprinting. Source1blackmotherboard+source2greenadapter+source4DRFPCB/shield distinguishable; threevisiblecarriersminimum, hiddenchip/totalinternalcountunproven.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "OfficialM031Z photo-4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_06.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_06.webp",
+      "fetchedAt": "2026-11-30T16:03:00Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:00.451689Z",
+      "archiveName": "reference-photo-4.webp",
+      "mediaType": "image/webp",
+      "bytes": 75086,
+      "sha256": "6c9e3c7fe2e7221c8d07747329c0c33d2841cc0350b8a5553084babbb73a5116",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_06.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_06.webp\", \"fetchedAt\": \"2026-11-30T16:03:00.451689Z\", \"httpStatus\": 200, \"bytes\": 82220, \"sha256\": \"67b54985b8621f9dcb9117a1089a86066ebd7514b72c35495d981d8aed0818c1\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000, \"decodedQRCount\": 0}, \"manualReview\": \"OwnM031Zphoto, annotatedbluearrowsarepublisherUI notphysicalprinting. Source1blackmotherboard+source2greenadapter+source4DRFPCB/shield distinguishable; threevisiblecarriersminimum, hiddenchip/totalinternalcountunproven.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "OfficialM031Z photo-5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_07.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_07.webp",
+      "fetchedAt": "2026-11-30T16:03:08Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:08.139328Z",
+      "archiveName": "reference-photo-5.webp",
+      "mediaType": "image/webp",
+      "bytes": 27280,
+      "sha256": "29b8702e31263f907f2e5f33392e88a470da428df6d6093754a6c507410e9c97",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-6\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_07.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_07.webp\", \"fetchedAt\": \"2026-11-30T16:03:08.139328Z\", \"httpStatus\": 200, \"bytes\": 34414, \"sha256\": \"41f5398b8ecd8ccf2ffe3a43fa0b7e27307ceb69f747f291731b1ea1b0e815ac\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-6.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000, \"decodedQRCount\": 0}, \"manualReview\": \"OwnM031Zphoto, annotatedbluearrowsarepublisherUI notphysicalprinting. Source1blackmotherboard+source2greenadapter+source4DRFPCB/shield distinguishable; threevisiblecarriersminimum, hiddenchip/totalinternalcountunproven.\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "OfficialM031Z photo-6",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_08.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_08.webp",
+      "fetchedAt": "2026-11-30T16:03:08Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:08.829475Z",
+      "archiveName": "reference-photo-6.webp",
+      "mediaType": "image/webp",
+      "bytes": 36624,
+      "sha256": "78139828dce8ddc52ca0a45149670964a26b9677f722264af7c362e8093662a9",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-7\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_08.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_08.webp\", \"fetchedAt\": \"2026-11-30T16:03:08.829475Z\", \"httpStatus\": 200, \"bytes\": 43758, \"sha256\": \"3383e6d73d1d6849c6335e85c012b1d5f2e85808db9db04ab1243ac037ba2d59\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-7.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000, \"decodedQRCount\": 0}, \"manualReview\": \"OwnM031Zphoto, annotatedbluearrowsarepublisherUI notphysicalprinting. Source1blackmotherboard+source2greenadapter+source4DRFPCB/shield distinguishable; threevisiblecarriersminimum, hiddenchip/totalinternalcountunproven.\"}"
+    },
+    {
+      "id": "photo-7",
+      "title": "OfficialM031Z photo-7",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_09.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_09.webp",
+      "fetchedAt": "2026-11-30T16:03:09Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:09.523086Z",
+      "archiveName": "reference-photo-7.webp",
+      "mediaType": "image/webp",
+      "bytes": 70728,
+      "sha256": "2adfb060bc72daaa7ddfca9a0c9c7a9a13298887aa5f75ac02dabf82982dbf7f",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-8\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_09.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_09.webp\", \"fetchedAt\": \"2026-11-30T16:03:09.523086Z\", \"httpStatus\": 200, \"bytes\": 77862, \"sha256\": \"8cc0bff8b63a5814f17fbdd3d0f0f2bec160e17fbe91c9a1d026fd8048cdd4ba\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-8.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 640000, \"decodedQRCount\": 0}, \"manualReview\": \"OwnM031Zphoto, annotatedbluearrowsarepublisherUI notphysicalprinting. Source1blackmotherboard+source2greenadapter+source4DRFPCB/shield distinguishable; threevisiblecarriersminimum, hiddenchip/totalinternalcountunproven.\"}"
+    },
+    {
+      "id": "radio-schematic",
+      "title": "OfficialM031Z radio-schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_01.webp",
+      "fetchedAt": "2026-11-30T16:03:17Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:17.076345Z",
+      "archiveName": "reference-radio-schematic.webp",
+      "mediaType": "image/webp",
+      "bytes": 40976,
+      "sha256": "7150a2e3a3421a54155a785a54c1f80e01d62b7dca0c3855cfaed4bc194f3921",
+      "status": "fetched",
+      "kind": "schematic",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-10\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_01.webp\", \"fetchedAt\": \"2026-11-30T16:03:17.076345Z\", \"httpStatus\": 200, \"bytes\": 40976, \"sha256\": \"7150a2e3a3421a54155a785a54c1f80e01d62b7dca0c3855cfaed4bc194f3921\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-10.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 399170, \"decodedQRCount\": 0}, \"manualReview\": \"DRF1609Hactualradiofunctional3V3/KEY/RESET/TX/RX/LEDdiagram, notentireM5Busschematic.\"}"
+    },
+    {
+      "id": "carrier-generic-schematic",
+      "title": "OfficialM031Z carrier-generic-schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_02.webp",
+      "fetchedAt": "2026-11-30T16:03:19Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:19.824808Z",
+      "archiveName": "reference-carrier-generic-schematic.webp",
+      "mediaType": "image/webp",
+      "bytes": 118690,
+      "sha256": "6043df7de5ada771d83775ce1efa1cdee9a2f52c074826e55cbebd7963d81084",
+      "status": "fetched",
+      "kind": "schematic",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-11\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_02.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_02.webp\", \"fetchedAt\": \"2026-11-30T16:03:19.824808Z\", \"httpStatus\": 200, \"bytes\": 118690, \"sha256\": \"6043df7de5ada771d83775ce1efa1cdee9a2f52c074826e55cbebd7963d81084\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-11.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyEXIF/XMP RIFFchunks/flagsremoved, VP8/ICC preserved. No pageannotation/identitycreated.\", \"removedMetadata\": [], \"decodedRGBAEveryPixelIdentical\": true, \"pixels\": 1525504, \"decodedQRCount\": 0}, \"manualReview\": \"LinkedGENERICcarrierHCore23/JW5033H5.4/AMS11173V3framework, NOTproofspecificM031entireM5Bus/selector/backfeedrouting.\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "OfficialM031Z dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX.pdf",
+      "fetchedAt": "2026-11-30T16:03:43Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:43.274782Z",
+      "archiveName": "reference-dimensions.pdf",
+      "mediaType": "application/pdf",
+      "bytes": 93399,
+      "sha256": "2268fb519680c0afe7885383f8447ca377b19dbd7d212f5652e3b2541b8727ff",
+      "status": "fetched",
+      "kind": "dimension-drawing",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX.pdf\", \"fetchedAt\": \"2026-11-30T16:03:43.274782Z\", \"httpStatus\": 200, \"bytes\": 76245, \"sha256\": \"33c2783874ce4393f86514decd3a001ea0d66ea453d6ca1452c8b91ac9824b20\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"dimensions.pdf\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"RemovePDFmetadata/XMP only, fullpageeveryRGBAat144DPIidentical.\", \"removedMetadataKeys\": [\"format\", \"producer\", \"creationDate\", \"modDate\"], \"allPageDecodedRGBAAt144DPIIdentical\": true, \"embeddedFiles\": 0}, \"manualReview\": \"OfficialM031linkedMODLUE-COMXfamilytechnicaldrawing, notnative/exactRFassemblyCAD. 54squarecase13.2,44mount/36innerpitch,3.1holes,9SMAprojection,M6side/5.4DCnotch,4.2/2.45edgeendpoints kept; boards/maleprojectionnotcertifiedbycaseheight.\"}"
+    },
+    {
+      "id": "radio-footprint",
+      "title": "OfficialM031Z radio-footprint",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf",
+      "fetchedAt": "2026-11-30T16:03:56Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:56.643613Z",
+      "archiveName": "reference-drf1609h-footprint.png",
+      "mediaType": "image/png",
+      "bytes": 74994,
+      "sha256": "624f9f797308eeaf21e59b198b4fa798b7513f504676edfe840b8edbbef2c2f3",
+      "status": "fetched",
+      "kind": "dimension-drawing",
+      "notes": "{\"originalAcquisition\": {\"id\": \"radio-protocol\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf\", \"fetchedAt\": \"2026-11-30T16:03:56.643613Z\", \"httpStatus\": 200, \"bytes\": 14506976, \"sha256\": \"97fb8e75b2cf2e82d335d0281f71a9db2df5c9bd88342bed1add29aa81eaaa5c\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"radio-protocol.pdf\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"OnlyactualDRFcomponenttechnicaldrawingcropfromPDFpage21,144DPI, nofullmanual/pagefooter/personaldata mirrored.\", \"pdfZeroBasedPage\": 20, \"pdfClipPoints\": [45, 100, 530, 765], \"metadataFreePng\": true}, \"manualReview\": \"DRF1609Hcomponent32x16/2.54pitch/12.7rowspanpermanual, ownphotoestimatedmodulepose/rowspanretainuncertainty; notM5greenadapterdimensions or exactinstalledrevisionCAD.\"}"
+    },
+    {
+      "id": "official-docs",
+      "title": "ExactofficialM031Z official-docs",
+      "url": "https://docs.m5stack.com/en/module/Module_COMX_Zigbee",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_COMX_Zigbee",
+      "fetchedAt": "2026-11-30T15:54:26Z",
+      "acquisitionTimestampOriginal": "2026-11-30T15:54:26.575584Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 5886,
+      "sha256": "883a16c7032f817e9928dd6a17274b36634a8c83815c5f5391a2cd9b9e669438",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/module/Module_COMX_Zigbee\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module_COMX_Zigbee\", \"fetchedAt\": \"2026-11-30T15:54:26.575584Z\", \"httpStatus\": 200, \"bytes\": 138923, \"sha256\": \"baa14b9458f956b353778292487c1870dfb3d4a20750593502f8af528dc7c665\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimaltechnicaltables/identity/includes only, no fullpage/price/footer/package.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "ExactofficialM031Z official-shop",
+      "url": "https://shop.m5stack.com/products/com-zigbee-module-cc2630f128-with-antenna.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/com-zigbee-module-cc2630f128-with-antenna.json",
+      "fetchedAt": "2026-11-30T16:00:31Z",
+      "acquisitionTimestampOriginal": "2026-11-30T16:00:31.983022Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 5886,
+      "sha256": "883a16c7032f817e9928dd6a17274b36634a8c83815c5f5391a2cd9b9e669438",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/com-zigbee-module-cc2630f128-with-antenna.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/com-zigbee-module-cc2630f128-with-antenna.json\", \"fetchedAt\": \"2026-11-30T16:00:31.983022Z\", \"httpStatus\": 200, \"bytes\": 14664, \"sha256\": \"f169ac2889878ea06c219322a5831258ffa6403fa803babc8abf261ada573928\", \"mediaType\": \"application/json\", \"status\": \"fetched\", \"archiveName\": \"shop-product.json\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimaltechnicaltables/identity/includes only, no fullpage/price/footer/package.\"}"
+    },
+    {
+      "id": "uiflow1-guide",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/comx_zigbee",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/comx_zigbee",
+      "fetchedAt": "2026-11-30T16:03:50Z",
+      "bytes": 267022,
+      "sha256": "7a8693c25833b283ab9c9e8e041e47a5c1219b52bcf4bb92db81d8d04119b4c1",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "uiflow1-guide.html",
+      "title": "Exact M031-Z uiflow1-guide",
+      "kind": "manufacturer-software-reference",
+      "notes": "Actualbody privately acquired; minimal technical facts only. Original acquisition {\"id\": \"uiflow1-guide\", \"url\": \"https://docs.m5stack.com/en/uiflow/blockly/module/comx_zigbee\", \"resolvedUrl\": \"https://docs.m5stack.com/en/uiflow/blockly/module/comx_zigbee\", \"fetchedAt\": \"2026-11-30T16:03:50.829640Z\", \"httpStatus\": 200, \"bytes\": 267022, \"sha256\": \"7a8693c25833b283ab9c9e8e041e47a5c1219b52bcf4bb92db81d8d04119b4c1\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"uiflow1-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:50.829640Z"
+    },
+    {
+      "id": "uiflow2-guide",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/zigbee.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/zigbee.html",
+      "fetchedAt": "2026-11-30T16:03:52Z",
+      "bytes": 62345,
+      "sha256": "03d7cabefbc1ab281c013d306168381cd920aa54ecb9804e322286161017d7bb",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "uiflow2-guide.html",
+      "title": "Exact M031-Z uiflow2-guide",
+      "kind": "manufacturer-software-reference",
+      "notes": "Actualbody privately acquired; minimal technical facts only. Original acquisition {\"id\": \"uiflow2-guide\", \"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/zigbee.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/zigbee.html\", \"fetchedAt\": \"2026-11-30T16:03:52.037228Z\", \"httpStatus\": 200, \"bytes\": 62345, \"sha256\": \"03d7cabefbc1ab281c013d306168381cd920aa54ecb9804e322286161017d7bb\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"uiflow2-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:52.037228Z"
+    },
+    {
+      "id": "radio-datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf",
+      "fetchedAt": "2026-11-30T16:03:43Z",
+      "bytes": 4533499,
+      "sha256": "2e39a20fc2bae11b2f819bf2889baef4b36b59ed5a67e86188cd432a91151cf7",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "archiveName": "radio-datasheet.pdf",
+      "title": "Exact M031-Z radio-datasheet",
+      "kind": "manufacturer-software-reference",
+      "notes": "Actualbody privately acquired; minimal technical facts only. Original acquisition {\"id\": \"radio-datasheet\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/cc2630_datasheet.pdf\", \"fetchedAt\": \"2026-11-30T16:03:43.295166Z\", \"httpStatus\": 200, \"bytes\": 4533499, \"sha256\": \"2e39a20fc2bae11b2f819bf2889baef4b36b59ed5a67e86188cd432a91151cf7\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"radio-datasheet.pdf\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:43.295166Z"
+    },
+    {
+      "id": "radio-protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf",
+      "fetchedAt": "2026-11-30T16:03:56Z",
+      "bytes": 14506976,
+      "sha256": "97fb8e75b2cf2e82d335d0281f71a9db2df5c9bd88342bed1add29aa81eaaa5c",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "archiveName": "radio-protocol.pdf",
+      "title": "Exact M031-Z radio-protocol",
+      "kind": "manufacturer-software-reference",
+      "notes": "Actualbody privately acquired; minimal technical facts only. Original acquisition {\"id\": \"radio-protocol\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf\", \"fetchedAt\": \"2026-11-30T16:03:56.643613Z\", \"httpStatus\": 200, \"bytes\": 14506976, \"sha256\": \"97fb8e75b2cf2e82d335d0281f71a9db2df5c9bd88342bed1add29aa81eaaa5c\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"radio-protocol.pdf\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:56.643613Z"
+    },
+    {
+      "id": "pc-tool-guide",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_PCTool_Guide.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_PCTool_Guide.pdf",
+      "fetchedAt": "2026-11-30T16:03:48Z",
+      "bytes": 321144,
+      "sha256": "91144c1ca56d7603264c9490749c92f807a8098224f4f77f590910297c198bd9",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "archiveName": "pc-tool-guide.pdf",
+      "title": "Exact M031-Z pc-tool-guide",
+      "kind": "manufacturer-software-reference",
+      "notes": "Actualbody privately acquired; minimal technical facts only. Original acquisition {\"id\": \"pc-tool-guide\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_PCTool_Guide.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_PCTool_Guide.pdf\", \"fetchedAt\": \"2026-11-30T16:03:48.575525Z\", \"httpStatus\": 200, \"bytes\": 321144, \"sha256\": \"91144c1ca56d7603264c9490749c92f807a8098224f4f77f590910297c198bd9\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"pc-tool-guide.pdf\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:03:48.575525Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "Exact M031-Z manufacturer-burner-device-metadata",
+      "kind": "manufacturer-software-reference",
+      "notes": "Actualbody privately acquired; minimal technical facts only. Original acquisition {\"id\": \"manufacturer-burner-device-metadata\", \"url\": \"https://burner.m5stack.com/api/v1/devices\", \"resolvedUrl\": \"https://burner.m5stack.com/api/v1/devices\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:00:14Z\", \"mediaType\": \"application/json\", \"bytes\": 13272, \"sha256\": \"9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee\", \"archiveName\": \"burner-devices.json\", \"retention\": \"private-acquisition-cache-only\"}"
+    },
+    {
+      "id": "host-sdk-survey",
+      "title": "Actual pinned host-sdk-survey",
+      "url": "https://github.com/m5stack/M5Stack/tree/e4e05109297c193559562b62ee4b5f276bc19b01",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:43:42Z",
+      "archiveName": "host-sdk-git-survey.json",
+      "bytes": 6560,
+      "sha256": "b680cd8c8647398ff8c2f4bb842e788df5ed37628e5dbaf03f76bb508a4e23eb",
+      "mediaType": "application/json",
+      "notes": "Retained minimal survey, not a raw Git/API response. Original acquisition receipts preserved in this JSON. CAD snapshot is a Git tree, not a confirmed commit.",
+      "acquisitionTimestampOriginal": "2026-11-30T18:43:42.167614Z"
+    },
+    {
+      "id": "uiflow2-pinned-survey",
+      "title": "Actual pinned uiflow2-pinned-survey",
+      "url": "https://github.com/m5stack/uiflow-micropython/tree/a61a29409f09f1f4bebae05e15c4bd6dcc4956b6",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T18:38:33Z",
+      "archiveName": "uiflow2-pinned-blob-survey.json",
+      "bytes": 2635,
+      "sha256": "ba72105af4b538b4e5bb6ca0fdf7e669f10e07288a8e0fc04946b5171db4b1df",
+      "mediaType": "application/json",
+      "notes": "Retained minimal survey, not a raw Git/API response. Original acquisition receipts preserved in this JSON. CAD snapshot is a Git tree, not a confirmed commit.",
+      "acquisitionTimestampOriginal": "2026-11-30T18:38:33.603Z"
+    },
+    {
+      "id": "official-hardware-tree",
+      "title": "Actual pinned official-hardware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "archiveName": "cad-investigation.json",
+      "bytes": 1358,
+      "sha256": "a67994f65779cff708e6e9d8d1ef222e3757ec51e0609f6073628f948c2c0ab8",
+      "mediaType": "application/json",
+      "notes": "Retained minimal survey, not a raw Git/API response. Original acquisition receipts preserved in this JSON. CAD snapshot is a Git tree, not a confirmed commit.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_01.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_02.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_03.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-photo-2.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_05.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_06.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_07.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_08.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_09.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-photo-7.webp"
+    },
+    {
+      "id": "radio-schematic",
+      "sourceId": "radio-schematic",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_01.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-radio-schematic.webp"
+    },
+    {
+      "id": "carrier-generic-schematic",
+      "sourceId": "carrier-generic-schematic",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_zigbee/comx_zigbee_sch_02.webp",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-carrier-generic-schematic.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX.pdf",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-dimensions.pdf"
+    },
+    {
+      "id": "radio-footprint",
+      "sourceId": "radio-footprint",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/Zigbee_CC2630/Zigbee_Module_Guide.pdf",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/reference-drf1609h-footprint.png"
+    },
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/module/Module_COMX_Zigbee",
+      "localUrl": "./assets/m5stack-comx-zigbee-m031-z/official-product-technical.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M031-Z COMX Zigbee 自身主载体/绿色适配板/DRF1609H小板至少3可见PCB、屏蔽罩/30上下M5Bus端子/两DIP/直流口/SMA/IPEX可见线段和随附天线有界建模。天线尺寸为自身比例估计±10mm；屏蔽内CC2630实际封装/位置/隐藏总板数与走线UNKNOWN，不造裸芯片或全部内部层。",
+    "官方链接MODLUE-COMX家族图明确54×54壳体13.2、44安装/36内头间距、Ø3.1孔、9mm SMA投影及不同4.2/2.45端点；13.2不含全部PCB/公针/天线突出。完整ThreeBox3另报，内层高度/母口深度/公针投影为自身图估计，未制造CAD/校准1:1/配合认证。",
+    "自身黑主板与绿色板各5组内部口（3+2+4+2+2共13已见口），绿色板上DRF独立32×16部件图仅组件名义范围；自己照片装配位姿/接点横跨与厂家组件图尺寸保不确定，不强制匹配已售修订。",
+    "主模块DC5521 5.5×2.1中心正、输入5–12V；内部DRF为3V3 UART域。文章25mA工作/5uA睡眠与DRF手册平均25mA、TX200mA建议>300mA分条件保留，不作整套峰值/热/反灌/selector电源预算认证。",
+    "M5Bus表只有已标3GND/3V3/5V与6可选TX/RX；其余空项不当NC或自动贯通/无冲突。源DIP RXD组连hostTX17/0/13、TXD组连hostRX16/5/15；官方传统Core例程TX17/RX16，Fire PSRAM16/17冲突要选其它线。每组至多一路，不能短接多个host驱动。全部锚点禁用。",
+    "UART默认38400 8N1、空中250kbps和2.4GHz信道11–26为不同层。无线Coordinator/Router/EndDevice Mesh不是有线M5Bus/UART菊链Hub；多模块同一UART输出不能被动并接，需独立UART/切换隔离并核主机引脚和电源。",
+    "Faces/Unit/Grove/Qwiic外形不构成本SKU接口兼容：本件无Grove口，M5Bus自定义30P需核线序/方向/3V3。Grove UART端口需专用转接，Qwiic I2C需有源UART桥/主机可重配协议验证，单纯换线不能变协议。",
+    "文章通用蓝箭头/文字是来源注释，不作PCB实物印刷；底部M5 COM.X为真实PCB丝印，侧白COM.Zigbee是真纸面。包装/扳手不单独建模，comx_lte通用DC图不作本SKU外观证明。",
+    "官方第二张schematic为通用HCore23/JW5033H→5.4→AMS1117-3.3框架，不推为本件完整M5Bus/selector/电源互供；第一张DRF1609H3V3/KEY/RESET/TX/RX/LED适用范围独立保留。DRF TMS/TCK在该图未接，不等于本件有可用完整debug口。",
+    "CC2630主应用Cortex-M3最高48MHz/128KiBFlash/20KiBSRAM另8KiBcache，RF MAC部分Cortex-M0 ROM协处理器；不新增虚构板/客体核实例。没有内部出厂镜像/已售版次核验；Easyloader为Core主机示例，SDK/UiFlow是host命令驱动，无CC2630/RF/网络/ZCL互通/GPU或物理fit验收。"
+  ]
+}

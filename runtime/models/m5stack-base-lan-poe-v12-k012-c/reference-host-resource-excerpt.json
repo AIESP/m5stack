@@ -1,0 +1,260 @@
+{
+  "exactSKUArticleLink": "K012-C-V12",
+  "actualResources": {
+    "host-easyloader": {
+      "id": "host-easyloader",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/BASE/EasyLoader_LAN_BASE.exe",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/BASE/EasyLoader_LAN_BASE.exe",
+      "status": "fetched",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-30T14:37:53.725159Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 10445312,
+      "sha256": "d9795c09cdd77893d67dd0e9af800b9954f56f2f4d8715acf7e58e7b8ca7e9ba",
+      "archiveName": "host-easyloader.exe"
+    },
+    "host-web-example": {
+      "id": "host-web-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/LAN_W5500/WebServer/WebServer.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/LAN_W5500/WebServer/WebServer.ino",
+      "status": "fetched",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-30T14:37:53.725876Z",
+      "mediaType": "text/plain",
+      "bytes": 4843,
+      "sha256": "35364d32bcaa728beca3ffef95e4d11dda2b20c0002122463f869d3543ad3cda",
+      "archiveName": "host-web-example.ino"
+    },
+    "host-rs485-example": {
+      "id": "host-rs485-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/RS_485/RS_485.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/RS_485/RS_485.ino",
+      "status": "fetched",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-30T14:37:53.726361Z",
+      "mediaType": "text/plain",
+      "bytes": 1605,
+      "sha256": "e8237173a868d000325a8d6dec0ca3a9a1e7857e86449c3a697109c29ff4d8d8",
+      "archiveName": "host-rs485-example.ino"
+    },
+    "host-uiflow-docs": {
+      "id": "host-uiflow-docs",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/base/lan_base",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/base/lan_base",
+      "status": "fetched",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-30T14:37:53.726908Z",
+      "mediaType": "text/html",
+      "bytes": 294340,
+      "sha256": "edde43a48d75ed7f89229ab93861a87e9a633eb7348bcaec7dda848579a95dab",
+      "archiveName": "host-uiflow-docs.html"
+    }
+  },
+  "easyLoader": {
+    "format": "Windows PE32 .NET resource wrapper containing esptool and ESP32 host flash image",
+    "staticTitle": "LAN W5500 BASE",
+    "targetChip": "esp32",
+    "flashArguments": {
+      "writeOffsetHex": "0x1000",
+      "mode": "dio",
+      "frequencyMHz": 80,
+      "size": "detect"
+    },
+    "embeddedByteResources": [
+      {
+        "name": "firmware",
+        "resourceType": 32,
+        "originalExeDataOffset": 4996439,
+        "bytes": 415168,
+        "sha256": "d71ec9ce2a0eab220db0bd306ddb9a5c25960c05b5bab94c788a4293ebc36ec0"
+      },
+      {
+        "name": "esptool",
+        "resourceType": 32,
+        "originalExeDataOffset": 14018,
+        "bytes": 4982416,
+        "sha256": "7afe4789e619f0481edf25ff2a2d937ab16f3a1b72c4ba79bec6cfa496bd0a5f"
+      }
+    ],
+    "mergedHostFlash": {
+      "bytes": 415168,
+      "sha256": "d71ec9ce2a0eab220db0bd306ddb9a5c25960c05b5bab94c788a4293ebc36ec0",
+      "images": [
+        {
+          "role": "bootloader",
+          "relativeOffsetHex": "0x0",
+          "flashOffsetHex": "0x1000",
+          "bytes": 18608,
+          "sha256": "da6a1e3206114f0d70281be1b4c17aab9fb00ead5b12f463c986b18f7ffacc11",
+          "segments": [
+            {
+              "loadAddressHex": "0x3fff0018",
+              "bytes": 4,
+              "dataSha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+            },
+            {
+              "loadAddressHex": "0x3fff001c",
+              "bytes": 1216,
+              "dataSha256": "bfc0689867c6199b1fc0a93fd0353e400fcfad102f73b7a1ee414fb9d20cbe74"
+            },
+            {
+              "loadAddressHex": "0x40078000",
+              "bytes": 10864,
+              "dataSha256": "38635b77de13f4584cb83eb87ebcd7c3289cdfa957d5ba71bd2d3f8f14a997b9"
+            },
+            {
+              "loadAddressHex": "0x40080400",
+              "bytes": 6432,
+              "dataSha256": "318490f4f49eb5b2bf106de35714922144a6a71c69d66854676849fff0af6bd7"
+            }
+          ],
+          "entryAddressHex": "0x400806b8",
+          "imageXorChecksumVerified": true,
+          "appendedSha256Verified": true
+        },
+        {
+          "role": "application",
+          "relativeOffsetHex": "0xf000",
+          "flashOffsetHex": "0x10000",
+          "bytes": 353728,
+          "sha256": "9cf5761135c39c851b63d1312a5a1cac4c17a619120945175653d1f4865045b1",
+          "segments": [
+            {
+              "loadAddressHex": "0x3f400020",
+              "bytes": 137620,
+              "dataSha256": "e51c6fd43afc81192c58f9e95628ca4ceaa79607a445e7bc7ab9831408876070"
+            },
+            {
+              "loadAddressHex": "0x3ffbdb60",
+              "bytes": 8976,
+              "dataSha256": "26468d1a3f4bfd9691e381f4e43d02bac709fb07895e06326997a3573fc8b0e8"
+            },
+            {
+              "loadAddressHex": "0x40080000",
+              "bytes": 1024,
+              "dataSha256": "13938478e3e50b79105756a9f48f9e0a9282f717ad7d822c8693cb46750e3dfe"
+            },
+            {
+              "loadAddressHex": "0x40080400",
+              "bytes": 47780,
+              "dataSha256": "9657bdc615ae155d4e2251439d711cee58bd97cde7e186f69306acde892ec65a"
+            },
+            {
+              "loadAddressHex": "0x0",
+              "bytes": 1160,
+              "dataSha256": "5f40124a24d3ad640b555a4196271a842d7581fefe3b0733cc6234c191261776"
+            },
+            {
+              "loadAddressHex": "0x400d0018",
+              "bytes": 157048,
+              "dataSha256": "d4219dbb841d4ae7e177284ad867ccec8f9ae7e86a70b99b9f05bf93f0afd99f"
+            }
+          ],
+          "entryAddressHex": "0x4008217c",
+          "imageXorChecksumVerified": true,
+          "appendedSha256Verified": true
+        }
+      ],
+      "partitions": [
+        {
+          "type": 1,
+          "subtype": 2,
+          "offsetHex": "0x9000",
+          "bytes": 20480,
+          "label": "nvs",
+          "flags": 0
+        },
+        {
+          "type": 1,
+          "subtype": 0,
+          "offsetHex": "0xe000",
+          "bytes": 8192,
+          "label": "otadata",
+          "flags": 0
+        },
+        {
+          "type": 0,
+          "subtype": 16,
+          "offsetHex": "0x10000",
+          "bytes": 1310720,
+          "label": "app0",
+          "flags": 0
+        },
+        {
+          "type": 0,
+          "subtype": 17,
+          "offsetHex": "0x150000",
+          "bytes": 1310720,
+          "label": "app1",
+          "flags": 0
+        },
+        {
+          "type": 1,
+          "subtype": 130,
+          "offsetHex": "0x290000",
+          "bytes": 1507328,
+          "label": "spiffs",
+          "flags": 0
+        }
+      ]
+    },
+    "executed": false,
+    "flashed": false,
+    "guestExecuted": false,
+    "originScope": "Exact SKU article links this host test utility; internal image has no independent K012 board MCU identity."
+  },
+  "hostWebExample": {
+    "spiPins": {
+      "SCK": 18,
+      "MISO": 19,
+      "MOSI": 23,
+      "CS": 26
+    },
+    "usesM5StackHost": true,
+    "ethernetLibrary": "M5_Ethernet",
+    "socketServer": true,
+    "exampleNetworkIdentifiersOmitted": true
+  },
+  "hostRS485Example": {
+    "baud": 115200,
+    "dataBits": 8,
+    "parity": "none",
+    "stopBits": 1,
+    "hostRxGPIO": 5,
+    "hostTxGPIO": 15
+  },
+  "uiFlow1": {
+    "module": "module.LANBASE",
+    "observedAPIMethodNames": [
+      "lan.get_ezdata",
+      "lan.get_if_config",
+      "lan.http_request",
+      "lan.is_available_packet",
+      "lan.local_ip",
+      "lan.modbus_init",
+      "lan.mqtt_config",
+      "lan.mqtt_connect",
+      "lan.mqtt_disconnect",
+      "lan.mqtt_is_connect",
+      "lan.mqtt_poll_loop",
+      "lan.mqtt_publish",
+      "lan.mqtt_subscribe",
+      "lan.remote_ip",
+      "lan.remove_ezdata",
+      "lan.set_ezdata",
+      "lan.set_if_config",
+      "lan.socket_close",
+      "lan.tcp_receive_packet",
+      "lan.tcp_send_packet",
+      "lan.tcp_udp_config",
+      "lan.udp_receive_packet",
+      "lan.udp_send_packet"
+    ],
+    "scope": "Actual linked BaseLAN UIFlow1 page; reusable host API example, not a downloaded exact K012 UIFlow firmware."
+  },
+  "xiaozhi": {
+    "exactProductResourceFound": false,
+    "scope": "Only exact product linked resources and this survey; no global absence claim"
+  },
+  "behaviorImplementation": false
+}

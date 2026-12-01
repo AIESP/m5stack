@@ -1,0 +1,108 @@
+{
+  "exactSKU": "M147",
+  "voiceChip": "CI1302",
+  "includes": [
+    {
+      "item": "Module ASR",
+      "quantity": 1
+    }
+  ],
+  "dimensions": {
+    "moduleWholeMm": [
+      54,
+      54,
+      13.1
+    ],
+    "caseHeightMm": 6.6,
+    "holePitchMm": 44,
+    "holeDiameterMm": 3,
+    "microphoneCutoutDiameterMm": 3.2,
+    "microphoneCutoutOffsetMm": 27.8,
+    "microphoneCutoutHeightMm": 1.8
+  },
+  "article": {
+    "presetCommandCount": 53,
+    "maxCustomCommands": 300,
+    "languages": [
+      "Chinese",
+      "English",
+      "Japanese",
+      "Korean"
+    ],
+    "defaultUARTBaud": 115200,
+    "UARTFormat": "8N1",
+    "mic": "GMI4527P-2C-32db",
+    "speaker": "1W8ohm chamber",
+    "wakeNoise40dBRangeM": 6.4,
+    "wakeNoise54dBRangeM": 1.8,
+    "sourcePowerAt5VMA": {
+      "standby": 52.14,
+      "lowVolume": 43.38,
+      "mediumVolume": 85.26,
+      "highVolume": 161.34
+    }
+  },
+  "interfaces": {
+    "upperMBusPosts": 30,
+    "rearMBusWells": 30,
+    "externalRightAngleHeaderPins": 8,
+    "UARTDipSwitches": 2,
+    "positionsEach": 4,
+    "USBTypeC": "CH340N program download only; doesnotprovide5VtoMBus",
+    "buttons": [
+      "Debug Rst"
+    ],
+    "microphoneAnalog": true,
+    "speakerInternalTwoWire": true,
+    "physicalPin1AndMirrorVerified": false
+  },
+  "power": {
+    "domains": [
+      "USB_5V",
+      "BUS_5V",
+      "BUS_3V3",
+      "VDD_5V",
+      "VDD_3V3",
+      "VDD_1V1",
+      "GND",
+      "AGND",
+      "HPWR"
+    ],
+    "V04SourceNote": "BUS5V added intoQ1 switch; resetdisconnectsBUS5VandUSB5Vfeed",
+    "USBFeed": "USB5VandBUS5Vdiodes toCJ3401/Q1 gatedmoduleVDD5V; USBcannotbackfeedMBus5V",
+    "analogGroundCoupling": "SourceR11zeroohm connectsAGND/GND; preserve named domains",
+    "implemented": false
+  },
+  "schematic": {
+    "revision": "Main V0.4 20250710",
+    "voiceIC": "CI1302",
+    "programBridge": "CH340N",
+    "USBUARTSwitch": "FSW7227YMS10G/TR",
+    "audioAmpSource": "BE8002D, PCBsilkAMP8002D",
+    "uartRxDipGPIO": [
+      34,
+      13,
+      16,
+      3
+    ],
+    "uartTxDipGPIO": [
+      12,
+      15,
+      17,
+      1
+    ],
+    "extIOLogicalOrder": [
+      "PA2/TX1",
+      "PA3/RX1",
+      "PA5",
+      "PA4",
+      "PC4",
+      "GND",
+      "BUS_3V3",
+      "BUS_5V"
+    ]
+  },
+  "pinMapBoundary": "ArticlelogicalMBusleft/right pin numbers differ from schematicview/order; no acceptedphysicalpin1/mirror/hostfit. SourceownPCB/Core/Core2/CoreS3routing chart retained separately; no allDIPon assumed.",
+  "sourcePrivacy": "Normalrear and rearoblique complete speaker/code envelopeRGBAzero inclhiddenRGB; no QR/textwindow retained. Eight pure moduleviews, 3technicaldiagrams; fullposter/package/weightphoto excluded.",
+  "scope": "Exact own source minimum only. No AI/audio/UART/GPIO/DIP/USB/power/host/guest runtime, manufacturingCAD or fit acceptance. All connectoranchors mustremain disabled until each interface independentlyverified."
+}

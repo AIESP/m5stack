@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-base-lan-poe-v12-k012-c",
+  "kind": "accessory",
+  "catalogId": "m5stack-base-lan-poe-v12-k012-c",
+  "title": "M5Stack Base LAN PoE v1.2 · K012-C-V12",
+  "summary": "PARTIAL：K012-C-V12 LAN PoE底座、三块替代转换板和20P排针有界外观；随附三只HT松配件未建，电源/网络/串口客体及插合未实现。",
+  "summarySourceIds": [
+    "docs",
+    "docs-interface",
+    "photo-7"
+  ],
+  "updatedAt": "2026-11-30T14:50:19Z",
+  "hardwareRevision": "K012-C-V12 / Base LAN PoE v1.2; exact source-photo-to-schematic subboard revision unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "K012-C-V12",
+    "roles": [
+      "ethernet-poe-base",
+      "alternative-serial-adapter",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/版次",
+      "value": {
+        "sku": "K012-C-V12",
+        "revision": "Base LAN PoE v1.2",
+        "ethernetController": "W5500",
+        "standaloneProgrammableMCUEstablished": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "官方主底座尺寸",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "depth": 27.5
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "dimensions"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "mass",
+      "label": "主产品净重",
+      "value": 41.3,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "functional-includes",
+      "label": "随附功能件",
+      "value": {
+        "base": 1,
+        "RS485Board": 1,
+        "RS232Board": 1,
+        "CANBoard": 1,
+        "HT396_4PLooseMate": 1,
+        "HT396_3PLooseMate": 2,
+        "straight20PHeader": 1,
+        "headerNominalPitchMm": 2.54,
+        "headerOverallHeightMm": 5.32
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Three looseHT mates are functional resources and remain explicitly unmodeled. Mechanical consumables/accessories excluded per task scope, not counted as product adaptations."
+    },
+    {
+      "id": "ethernet",
+      "label": "网络/宿主接口",
+      "value": {
+        "port": "RJ45 10/100M",
+        "hostTransport": "SPI mode0/3",
+        "sockets": 8,
+        "bufferKB": 32,
+        "protocols": [
+          "TCP",
+          "UDP",
+          "ICMP",
+          "IPv4",
+          "ARP",
+          "IGMP",
+          "PPPoE"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "power-inputs",
+      "label": "官方供电模式",
+      "value": {
+        "DCInputV": [
+          9,
+          24
+        ],
+        "PoEInputV": [
+          37,
+          57
+        ],
+        "PoEStandard": "IEEE802.3AF",
+        "MBusSupplyV": 5,
+        "sourceNamedHost": "M5Core"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs-interface"
+      ],
+      "notes": "Source named host only; source statements do not certify arbitrary host revisions, power arbitration, current limits, temperature or actual3D mating. No simulated power route."
+    },
+    {
+      "id": "w5500-package",
+      "label": "W5500数据手册实查",
+      "value": {
+        "package": "48LQFP",
+        "bodyMm": [
+          7,
+          7
+        ],
+        "leadPitchMm": 0.5,
+        "operationV": 3.3,
+        "IO5VTolerant": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "w5500-datasheet"
+      ],
+      "notes": "Component capability, not permission to connect arbitrary board rails or externalHT signals."
+    },
+    {
+      "id": "host-pinmap",
+      "label": "官方逻辑GPIO表",
+      "value": {
+        "W5500": {
+          "MOSI": 23,
+          "MISO": 19,
+          "CLK": 18,
+          "CS": 26,
+          "RST": 13,
+          "INTn": 34
+        },
+        "RS485_RS232": {
+          "hostRX": 5,
+          "hostTX": 15
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "host-web-example",
+        "host-rs485-example"
+      ],
+      "notes": "Logical source table and actual host examples agree on SPI/UART fields. Physical3D pin1/row mirror, full host variant compatibility and DIP position unverified."
+    },
+    {
+      "id": "mbus-logical-table",
+      "label": "官方30位逻辑表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          "NC"
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          "NC"
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          "NC"
+        ],
+        [
+          "SPI_MOSI",
+          "7",
+          "8",
+          "NC"
+        ],
+        [
+          "SPI_MISO",
+          "9",
+          "10",
+          "CS"
+        ],
+        [
+          "SPI_CLK",
+          "11",
+          "12",
+          "NC"
+        ],
+        [
+          "NC",
+          "13",
+          "14",
+          "NC"
+        ],
+        [
+          "NC",
+          "15",
+          "16",
+          "NC"
+        ],
+        [
+          "NC",
+          "17",
+          "18",
+          "NC"
+        ],
+        [
+          "NC",
+          "19",
+          "20",
+          "RS232_TX/RS485_TX"
+        ],
+        [
+          "NC",
+          "21",
+          "22",
+          "RST"
+        ],
+        [
+          "RS232_RX/RS485_RX",
+          "23",
+          "24",
+          "NC"
+        ],
+        [
+          "HPWR",
+          "25",
+          "26",
+          "INT"
+        ],
+        [
+          "HPWR",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "HPWR",
+          "29",
+          "30",
+          "BAT"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Exact retainedLEFT/RIGHT logical table. Does not map local15x2 photo locations or establish physicalpin1."
+    },
+    {
+      "id": "observed-connectors",
+      "label": "自身源图物理观察",
+      "value": {
+        "upperMalePosts": 30,
+        "upperRows": 15,
+        "HT396FixedTerminalPositions": 6,
+        "RJ45VisibleContacts": 8,
+        "DCBarrel": 1,
+        "looseStraightStripPositions": 20
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-1",
+        "photo-2",
+        "photo-7",
+        "dimensions"
+      ],
+      "notes": "Actual15x2 own-photo row count rejects earlier28 assumption. Counts do not approve physicalpin1, polarity, clipping/keying, or fit. HT6 is user-defined signal exposure, not a Grove/Qwiic port."
+    },
+    {
+      "id": "source-header-pitch-conflict",
+      "label": "排针节距来源冲突",
+      "value": {
+        "documentMm": 2.54,
+        "posterPrintedMm": 2.45
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-7"
+      ],
+      "notes": "Modeled nominal2.54 with retained2.45 poster conflict; no fit certificate."
+    },
+    {
+      "id": "adapter-can",
+      "label": "CAN子板独立来源",
+      "value": {
+        "transceiver": "CA-IS3050G",
+        "DCIsolationConverter": "B0505S-1W",
+        "logicSupplyNames": [
+          "+5VIN",
+          "+3.3V",
+          "GND"
+        ],
+        "isolatedNames": [
+          "S5V",
+          "SGND"
+        ],
+        "externalLogicalHeader": {
+          "pin1": "unconnected",
+          "pin2": "CAN_H",
+          "pin3": "CAN_L",
+          "pin4": "unconnected",
+          "pin5": "SHIELD"
+        },
+        "termination": "R3 printed1MΩ(100)±1% across CANH/CANL; value/code uncertainty retained, no120Ω explicitly shown in this schematic"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic-can"
+      ],
+      "notes": "Do not merge GND/SGND/SHIELD. Actual routing/protection/isolated guest device not implemented; schematic physical header correspondence unknown."
+    },
+    {
+      "id": "adapter-rs485",
+      "label": "RS485子板独立来源",
+      "value": {
+        "transceiver": "SP485EEN-L/TR",
+        "directionTransistor": "SS8050Y1",
+        "bias": {
+          "BToGNDohm": 4700,
+          "ATo5Vohm": 4700
+        },
+        "termination120OhmShown": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic-rs485"
+      ],
+      "notes": "Half duplex direction circuit source only. No simulated auto-direction, external signal model or hostUART guest."
+    },
+    {
+      "id": "adapter-rs232",
+      "label": "RS232子板独立来源",
+      "value": {
+        "transceiver": "MAX232ESE",
+        "chargePumpCapacitornF": 470,
+        "logicSupplyName": "+5V"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic-rs232"
+      ],
+      "notes": "RS232 electrical levels cannot be substituted for3.3V TTL/UART, Grove or Qwiic."
+    },
+    {
+      "id": "adapter-source-correspondence",
+      "label": "子板照片/逻辑Header未决对应",
+      "value": {
+        "CAN": {
+          "modeledObservedRoundHoles": 8,
+          "unresolvedRectangularSideFeature": true,
+          "schematicHeaderCounts": [
+            4,
+            5
+          ]
+        },
+        "RS485": {
+          "observedPhotoPositions": 9,
+          "schematicHeaderCounts": [
+            3,
+            9
+          ]
+        },
+        "RS232": {
+          "observedPhotoPositions": 9,
+          "schematicHeaderCounts": [
+            3,
+            9
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-4",
+        "photo-5",
+        "schematic-can",
+        "schematic-rs485",
+        "schematic-rs232"
+      ],
+      "notes": "Do not assign missing-pin/revision explanations or map photographpads by generic header assumption. Model preserves observed source bounded carrier only; all local connections disabled."
+    },
+    {
+      "id": "topology-review",
+      "label": "多模块/Hub/跨品牌边界",
+      "value": {
+        "M5Core": "Source named application; exact host route and physical fit unverified",
+        "multipleSPIBases": "Requires distinctCS plus RST/INT/resource review; source defaults collide, no sharedSPI resolver implemented",
+        "stacking": "30P physical source observed, host/base power/mechanical topology not implemented",
+        "adapterProtocols": "Alternative solder-pad installations; shared GPIO5/15 resources, no simultaneous3-protocol model",
+        "ethernetPeers": "RJ45 Ethernet domain, not Grove or Qwiic pin compatible",
+        "GroveQwiicHubs": "No native Grove/Qwiic/I2C port established; no direct mating or arbitrary hub bridge"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs-interface",
+        "docs",
+        "schematic-main"
+      ],
+      "notes": "All are explicit simulator boundaries. No electrical/3D linking accepts these paths yet."
+    },
+    {
+      "id": "source-cad-audit",
+      "label": "CAD结构库调查",
+      "value": {
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "treeEntries": 1002,
+        "truncated": false,
+        "exactSKUMatches": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Pinned complete M5_Hardware tree actual receipt retained; related models not substituted. Not a global absence claim."
+    },
+    {
+      "id": "factory-host-survey",
+      "label": "官方EasyLoader实际宿主固件调查",
+      "value": {
+        "format": "Windows PE32 .NET resource wrapper containing esptool and ESP32 host flash image",
+        "staticTitle": "LAN W5500 BASE",
+        "targetChip": "esp32",
+        "flashArguments": {
+          "writeOffsetHex": "0x1000",
+          "mode": "dio",
+          "frequencyMHz": 80,
+          "size": "detect"
+        },
+        "embeddedByteResources": [
+          {
+            "name": "firmware",
+            "resourceType": 32,
+            "originalExeDataOffset": 4996439,
+            "bytes": 415168,
+            "sha256": "d71ec9ce2a0eab220db0bd306ddb9a5c25960c05b5bab94c788a4293ebc36ec0"
+          },
+          {
+            "name": "esptool",
+            "resourceType": 32,
+            "originalExeDataOffset": 14018,
+            "bytes": 4982416,
+            "sha256": "7afe4789e619f0481edf25ff2a2d937ab16f3a1b72c4ba79bec6cfa496bd0a5f"
+          }
+        ],
+        "mergedHostFlash": {
+          "bytes": 415168,
+          "sha256": "d71ec9ce2a0eab220db0bd306ddb9a5c25960c05b5bab94c788a4293ebc36ec0",
+          "images": [
+            {
+              "role": "bootloader",
+              "relativeOffsetHex": "0x0",
+              "flashOffsetHex": "0x1000",
+              "bytes": 18608,
+              "sha256": "da6a1e3206114f0d70281be1b4c17aab9fb00ead5b12f463c986b18f7ffacc11",
+              "segments": [
+                {
+                  "loadAddressHex": "0x3fff0018",
+                  "bytes": 4,
+                  "dataSha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+                },
+                {
+                  "loadAddressHex": "0x3fff001c",
+                  "bytes": 1216,
+                  "dataSha256": "bfc0689867c6199b1fc0a93fd0353e400fcfad102f73b7a1ee414fb9d20cbe74"
+                },
+                {
+                  "loadAddressHex": "0x40078000",
+                  "bytes": 10864,
+                  "dataSha256": "38635b77de13f4584cb83eb87ebcd7c3289cdfa957d5ba71bd2d3f8f14a997b9"
+                },
+                {
+                  "loadAddressHex": "0x40080400",
+                  "bytes": 6432,
+                  "dataSha256": "318490f4f49eb5b2bf106de35714922144a6a71c69d66854676849fff0af6bd7"
+                }
+              ],
+              "entryAddressHex": "0x400806b8",
+              "imageXorChecksumVerified": true,
+              "appendedSha256Verified": true
+            },
+            {
+              "role": "application",
+              "relativeOffsetHex": "0xf000",
+              "flashOffsetHex": "0x10000",
+              "bytes": 353728,
+              "sha256": "9cf5761135c39c851b63d1312a5a1cac4c17a619120945175653d1f4865045b1",
+              "segments": [
+                {
+                  "loadAddressHex": "0x3f400020",
+                  "bytes": 137620,
+                  "dataSha256": "e51c6fd43afc81192c58f9e95628ca4ceaa79607a445e7bc7ab9831408876070"
+                },
+                {
+                  "loadAddressHex": "0x3ffbdb60",
+                  "bytes": 8976,
+                  "dataSha256": "26468d1a3f4bfd9691e381f4e43d02bac709fb07895e06326997a3573fc8b0e8"
+                },
+                {
+                  "loadAddressHex": "0x40080000",
+                  "bytes": 1024,
+                  "dataSha256": "13938478e3e50b79105756a9f48f9e0a9282f717ad7d822c8693cb46750e3dfe"
+                },
+                {
+                  "loadAddressHex": "0x40080400",
+                  "bytes": 47780,
+                  "dataSha256": "9657bdc615ae155d4e2251439d711cee58bd97cde7e186f69306acde892ec65a"
+                },
+                {
+                  "loadAddressHex": "0x0",
+                  "bytes": 1160,
+                  "dataSha256": "5f40124a24d3ad640b555a4196271a842d7581fefe3b0733cc6234c191261776"
+                },
+                {
+                  "loadAddressHex": "0x400d0018",
+                  "bytes": 157048,
+                  "dataSha256": "d4219dbb841d4ae7e177284ad867ccec8f9ae7e86a70b99b9f05bf93f0afd99f"
+                }
+              ],
+              "entryAddressHex": "0x4008217c",
+              "imageXorChecksumVerified": true,
+              "appendedSha256Verified": true
+            }
+          ],
+          "partitions": [
+            {
+              "type": 1,
+              "subtype": 2,
+              "offsetHex": "0x9000",
+              "bytes": 20480,
+              "label": "nvs",
+              "flags": 0
+            },
+            {
+              "type": 1,
+              "subtype": 0,
+              "offsetHex": "0xe000",
+              "bytes": 8192,
+              "label": "otadata",
+              "flags": 0
+            },
+            {
+              "type": 0,
+              "subtype": 16,
+              "offsetHex": "0x10000",
+              "bytes": 1310720,
+              "label": "app0",
+              "flags": 0
+            },
+            {
+              "type": 0,
+              "subtype": 17,
+              "offsetHex": "0x150000",
+              "bytes": 1310720,
+              "label": "app1",
+              "flags": 0
+            },
+            {
+              "type": 1,
+              "subtype": 130,
+              "offsetHex": "0x290000",
+              "bytes": 1507328,
+              "label": "spiffs",
+              "flags": 0
+            }
+          ]
+        },
+        "executed": false,
+        "flashed": false,
+        "guestExecuted": false,
+        "originScope": "Exact SKU article links this host test utility; internal image has no independent K012 board MCU identity."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-easyloader"
+      ],
+      "notes": "Actual10,445,312-byte official PE downloaded privately; managed resources statically parsed. Embedded415,168-byte ESP32 host flash includes independently checked bootloader/application checksums+appendedSHA. No EXE execution, flashing or guest execution; no independentW5500 firmware identity inferred."
+    },
+    {
+      "id": "uiflow-survey",
+      "label": "UIFlow/其他宿主固件身份",
+      "value": {
+        "UIFlow1": {
+          "module": "module.LANBASE",
+          "observedAPIMethodNames": [
+            "lan.get_ezdata",
+            "lan.get_if_config",
+            "lan.http_request",
+            "lan.is_available_packet",
+            "lan.local_ip",
+            "lan.modbus_init",
+            "lan.mqtt_config",
+            "lan.mqtt_connect",
+            "lan.mqtt_disconnect",
+            "lan.mqtt_is_connect",
+            "lan.mqtt_poll_loop",
+            "lan.mqtt_publish",
+            "lan.mqtt_subscribe",
+            "lan.remote_ip",
+            "lan.remove_ezdata",
+            "lan.set_ezdata",
+            "lan.set_if_config",
+            "lan.socket_close",
+            "lan.tcp_receive_packet",
+            "lan.tcp_send_packet",
+            "lan.tcp_udp_config",
+            "lan.udp_receive_packet",
+            "lan.udp_send_packet"
+          ],
+          "scope": "Actual linked BaseLAN UIFlow1 page; reusable host API example, not a downloaded exact K012 UIFlow firmware."
+        },
+        "Xiaozhi": {
+          "exactProductResourceFound": false,
+          "scope": "Only exact product linked resources and this survey; no global absence claim"
+        },
+        "independentK012ProgrammableMCUImageEstablished": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-uiflow-docs",
+        "docs"
+      ],
+      "notes": "Linked host API page and examples are source evidence; not exact downloaded UIFlow host image, boot or simulatorbehavior acceptance."
+    },
+    {
+      "id": "burner-survey",
+      "label": "M5Burner独立类别调查",
+      "value": {
+        "snapshotCategories": 55,
+        "queries": [
+          "K012-C-V12",
+          "Base LAN PoE v1.2"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Category layer only; this is separate from the actual linked EasyLoader download. No firmware-list traversal or global absence claim."
+    },
+    {
+      "id": "model-scope",
+      "label": "模型完整度",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "includedFunctionalResources": [
+          {
+            "item": "base",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          },
+          {
+            "item": "RS485/RS232/CAN alternativeboards",
+            "packageQuantity": 3,
+            "modeledQuantity": 3
+          },
+          {
+            "item": "20Pstraightheader",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          }
+        ],
+        "unmodeledIncludedFunctionalResources": [
+          {
+            "item": "HT3.96-4P loosemate",
+            "packageQuantity": 1,
+            "modeledQuantity": 0
+          },
+          {
+            "item": "HT3.96-3P loosemate",
+            "packageQuantity": 2,
+            "modeledQuantity": 0
+          }
+        ],
+        "ordinaryMechanicalResourcesExcluded": true,
+        "noBehaviorImplemented": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-4",
+        "photo-7"
+      ]
+    },
+    {
+      "id": "source-bounded-dimensions",
+      "label": "源图几何估算",
+      "value": {
+        "mainCarrierMm": [
+          50.1,
+          50.1,
+          1
+        ],
+        "caseHeightMm": 21,
+        "topRowsXmm": [
+          17.8,
+          20.34
+        ],
+        "headerPoseUncertaintyMm": 1.3,
+        "adapterDimensions": [
+          {
+            "name": "can",
+            "estimatedSizeMm": [
+              20.869565217391305,
+              29.391304347826086,
+              0.9
+            ],
+            "modeledVisibleRoundHolePads": 8,
+            "logicalSchematicHeaderCounts": [
+              4,
+              5
+            ],
+            "pinCorrespondence": "Source observed circular holes only. CAN side rectangular feature unresolved; exact logical-to-physical header correspondence not established.",
+            "estimateMethod": "Own separate-board photo layout scaled using main44mm hole-pitch in same image; common photo-composite scale not established,±20% viewing envelope only."
+          },
+          {
+            "name": "rs485",
+            "estimatedSizeMm": [
+              17.391304347826086,
+              23.652173913043477,
+              0.9
+            ],
+            "modeledVisibleRoundHolePads": 9,
+            "logicalSchematicHeaderCounts": [
+              3,
+              9
+            ],
+            "pinCorrespondence": "Source observed circular holes only. CAN side rectangular feature unresolved; exact logical-to-physical header correspondence not established.",
+            "estimateMethod": "Own separate-board photo layout scaled using main44mm hole-pitch in same image; common photo-composite scale not established,±20% viewing envelope only."
+          },
+          {
+            "name": "rs232",
+            "estimatedSizeMm": [
+              17.565217391304348,
+              23.82608695652174,
+              0.9
+            ],
+            "modeledVisibleRoundHolePads": 9,
+            "logicalSchematicHeaderCounts": [
+              3,
+              9
+            ],
+            "pinCorrespondence": "Source observed circular holes only. CAN side rectangular feature unresolved; exact logical-to-physical header correspondence not established.",
+            "estimateMethod": "Own separate-board photo layout scaled using main44mm hole-pitch in same image; common photo-composite scale not established,±20% viewing envelope only."
+          }
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-1",
+        "photo-4"
+      ],
+      "method": "Independent44mm own mounting-hole pitch; top separate homography, back separate homography, finite source paper patches. Alternativeboard composite image common scale unverified±20%.",
+      "uncertainty": "Case/cavity/component depths estimated; drawing LAN source contours with estimated.17mm recess. No1:1 camera or mechanical fit calibration."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "真实PCB层叠/内部布局/完整小器件/隐藏接触",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-4"
+      ]
+    },
+    {
+      "id": "local-pin1",
+      "label": "各30P/HT6/RJ45/DC及子板的3D逐触点pin1/极性/镜像",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-2"
+      ]
+    },
+    {
+      "id": "adapter-correspondence",
+      "label": "子板照片各位置与逻辑Header的同版次逐位对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-4",
+        "schematic-can",
+        "schematic-rs485",
+        "schematic-rs232"
+      ]
+    },
+    {
+      "id": "loose-mates",
+      "label": "原厂三只HT松配件外观/夹持/型号与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-7"
+      ]
+    },
+    {
+      "id": "host-fit",
+      "label": "具体宿主型号/供电仲裁/堆叠/多SPI和Hub拓扑",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs-interface"
+      ]
+    },
+    {
+      "id": "guest-devices",
+      "label": "W5500网络客体/串口/CAN隔离/外电源路由/电流/热",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-main",
+        "schematic-can"
+      ]
+    },
+    {
+      "id": "firmware-guest",
+      "label": "宿主映像的仿真启动、外设事件和数据路径",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-easyloader",
+        "host-web-example"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "url": "https://docs.m5stack.com/en/products/sku/K012-C-V12",
+      "resolvedUrl": "https://docs.m5stack.com/en/base/Base_LAN_PoE_v1.2",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:07Z",
+      "mediaType": "application/json",
+      "bytes": 8983,
+      "sha256": "500e1a556513ffe85b2790e6a196980b1ff8dc7fce2274c37c94ec89bf0d3cb6",
+      "archiveName": "official-docs-excerpt.json",
+      "title": "K012-C-V12 official-docs",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/K012-C-V12\", \"resolvedUrl\": \"https://docs.m5stack.com/en/base/Base_LAN_PoE_v1.2\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:57:07.141013Z\", \"mediaType\": \"text/html\", \"bytes\": 139406, \"sha256\": \"50f3d8f7b255d98775815a2eb3056e9d8ed5f6ab71a02ebd67e40c81abf7e574\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Independent minimal technical excerpt; original rawHTML private only.\"}",
+      "kind": "product-page",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:07.141013Z"
+    },
+    {
+      "id": "official-shop",
+      "url": "https://shop.m5stack.com/products/lan-module-w5500-with-poe-v12.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/lan-module-w5500-with-poe-v12.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:58:53Z",
+      "mediaType": "application/json",
+      "bytes": 3247,
+      "sha256": "a06a7082c3dc4d6b6ca72d9f0ca155ff03d87a1cc566fbbdb4e3e707e223410e",
+      "archiveName": "shop-image-assignment.json",
+      "title": "K012-C-V12 official-shop",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/lan-module-w5500-with-poe-v12.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/lan-module-w5500-with-poe-v12.json\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:58:53.447805Z\", \"mediaType\": \"application/json\", \"bytes\": 16186, \"sha256\": \"467c15e824ae290ce6f9d60ded2ab1a30801c7919bf8986505ed235d3a5e486c\", \"archiveName\": \"shop-product.json\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal exact SKU/variant/photo assignment; complete storeJSON private only.\"}",
+      "kind": "product-page",
+      "acquisitionTimestampOriginal": "2026-11-30T13:58:53.447805Z"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bc80283e-167f-43c6-9760-d21bad4e23a8.jpg?v=1650010029",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bc80283e-167f-43c6-9760-d21bad4e23a8.jpg?v=1650010029",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 66889,
+      "sha256": "0227640a55b3f1fcc5bf1f63b3b698b077ba08d158b7e94f34ed7f1d1180a142",
+      "archiveName": "reference-photo-0.jpg",
+      "title": "K012-C-V12 photo-0",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-0\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bc80283e-167f-43c6-9760-d21bad4e23a8.jpg?v=1650010029\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bc80283e-167f-43c6-9760-d21bad4e23a8.jpg?v=1650010029\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:45.287686Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 67065, \"sha256\": \"6130f1a7afeda245ed1052c85852090eb947eacfd6e5379da32e4bd6cb4ce372\", \"archiveName\": \"shop-photo-0.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:45.287686Z"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_8fffa595-4793-48bb-9f57-b451b9409b9b.jpg?v=1650010030",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_8fffa595-4793-48bb-9f57-b451b9409b9b.jpg?v=1650010030",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 66600,
+      "sha256": "e9ecb19c56b12230c8a66a9b38a44be2a3ecaa8b79ed13d81348ecc5aed0d141",
+      "archiveName": "reference-photo-1.jpg",
+      "title": "K012-C-V12 photo-1",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_8fffa595-4793-48bb-9f57-b451b9409b9b.jpg?v=1650010030\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_8fffa595-4793-48bb-9f57-b451b9409b9b.jpg?v=1650010030\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:52.507221Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 66776, \"sha256\": \"201425c25e98915880cb944541bc45185669388da6325fbd1a9c55c848ae2897\", \"archiveName\": \"shop-photo-4.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:52.507221Z"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2f965571-d6bc-4448-887f-b96eccc19b4e.jpg?v=1650010030",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2f965571-d6bc-4448-887f-b96eccc19b4e.jpg?v=1650010030",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 49421,
+      "sha256": "188145c51d91921a30750ffb271513598112eb44fbe1ed41923f21c00006a170",
+      "archiveName": "reference-photo-2.jpg",
+      "title": "K012-C-V12 photo-2",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2f965571-d6bc-4448-887f-b96eccc19b4e.jpg?v=1650010030\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2f965571-d6bc-4448-887f-b96eccc19b4e.jpg?v=1650010030\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:52.545083Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 49597, \"sha256\": \"2bf1fa852acc96e7d98cae7ff59048dfe8ff316b225cedcb66adad440a032874\", \"archiveName\": \"shop-photo-5.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:52.545083Z"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_df918c27-1ca1-4401-bfdc-663ffe07a53c.jpg?v=1650010029",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_df918c27-1ca1-4401-bfdc-663ffe07a53c.jpg?v=1650010029",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36316,
+      "sha256": "bd6f0e9eb0efe9bb50ef02caec6ca65b26e18f57fb8a15ce07810425df8e459e",
+      "archiveName": "reference-photo-3.jpg",
+      "title": "K012-C-V12 photo-3",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_df918c27-1ca1-4401-bfdc-663ffe07a53c.jpg?v=1650010029\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_df918c27-1ca1-4401-bfdc-663ffe07a53c.jpg?v=1650010029\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:52.715468Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 36492, \"sha256\": \"dda38564dcbe37dd61ad06688767d614bfbd4dd5d90954f3f564defab3e628f4\", \"archiveName\": \"shop-photo-6.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:52.715468Z"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_843d7ec2-ec4f-4ec1-ae95-8e7dbfb4f365.jpg?v=1650010029",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_843d7ec2-ec4f-4ec1-ae95-8e7dbfb4f365.jpg?v=1650010029",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 78557,
+      "sha256": "fea660d77821c2c1c7914cc3ec5ad9e7dffa0c5dcb98d670671529a4da7d18ab",
+      "archiveName": "reference-photo-4.jpg",
+      "title": "K012-C-V12 photo-4",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_843d7ec2-ec4f-4ec1-ae95-8e7dbfb4f365.jpg?v=1650010029\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_843d7ec2-ec4f-4ec1-ae95-8e7dbfb4f365.jpg?v=1650010029\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:45.495543Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 78733, \"sha256\": \"8269cbf9c24e486cc10ed5c7a8812a2f7ced60c0cf2a053be4f0f55212069802\", \"archiveName\": \"shop-photo-2.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:45.495543Z"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_d58c89b4-599e-40d4-a19c-f6d63889ae4d.jpg?v=1650010028",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_d58c89b4-599e-40d4-a19c-f6d63889ae4d.jpg?v=1650010028",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 53087,
+      "sha256": "3df3a7ac1b7b594724daef8c53a6fb6adc8f76c7bd2dfce81d04d15d341952c4",
+      "archiveName": "reference-photo-5.jpg",
+      "title": "K012-C-V12 photo-5",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_d58c89b4-599e-40d4-a19c-f6d63889ae4d.jpg?v=1650010028\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_d58c89b4-599e-40d4-a19c-f6d63889ae4d.jpg?v=1650010028\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:45.607429Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 53263, \"sha256\": \"49391c96c6d7b256d59712f170db31a4ace63cb2be27c93a81a8fadcf077f3e1\", \"archiveName\": \"shop-photo-3.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:45.607429Z"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_62e6c289-26bb-463b-9209-2cbae7888e66.jpg?v=1650010030",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_62e6c289-26bb-463b-9209-2cbae7888e66.jpg?v=1650010030",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:52Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43496,
+      "sha256": "ed68351f07aa1f965baf0e517db2772175661ae65fcefebed40e86b7580c715b",
+      "archiveName": "reference-photo-6.jpg",
+      "title": "K012-C-V12 photo-6",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-7\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_62e6c289-26bb-463b-9209-2cbae7888e66.jpg?v=1650010030\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_62e6c289-26bb-463b-9209-2cbae7888e66.jpg?v=1650010030\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:52.768029Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 43672, \"sha256\": \"5030efc866b0bce84c828d9e1d83c8008bf6b059a20f643aacb65f18979d578e\", \"archiveName\": \"shop-photo-7.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:52.768029Z"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7d28703a-af97-45b6-a53e-9c43fbf7d25c.jpg?v=1650010031",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7d28703a-af97-45b6-a53e-9c43fbf7d25c.jpg?v=1650010031",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:45Z",
+      "mediaType": "image/jpeg",
+      "bytes": 132732,
+      "sha256": "e0dc982f84e292d62971d11bf44d265af38db193c2cb466edd740d569a284c28",
+      "archiveName": "reference-photo-7.jpg",
+      "title": "K012-C-V12 photo-7",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7d28703a-af97-45b6-a53e-9c43fbf7d25c.jpg?v=1650010031\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7d28703a-af97-45b6-a53e-9c43fbf7d25c.jpg?v=1650010031\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:45.371563Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 132908, \"sha256\": \"ccb0d9985fc46bf3159449452154993aa489bd088672cac99152ce94c916fd0c\", \"archiveName\": \"shop-photo-1.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "product-photo",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:45.371563Z"
+    },
+    {
+      "id": "schematic-main",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:00Z",
+      "mediaType": "image/webp",
+      "bytes": 266954,
+      "sha256": "2bf48b66389147b67403c8990af46aa562d601de576f5c84cc387e1ff89deae2",
+      "archiveName": "reference-schematic-main.webp",
+      "title": "K012-C-V12 schematic-main",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-18\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_01.webp\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:00.377059Z\", \"mediaType\": \"image/webp\", \"bytes\": 266954, \"sha256\": \"2bf48b66389147b67403c8990af46aa562d601de576f5c84cc387e1ff89deae2\", \"archiveName\": \"doc-image-18.webp\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:00.377059Z"
+    },
+    {
+      "id": "schematic-can",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:00Z",
+      "mediaType": "image/webp",
+      "bytes": 122538,
+      "sha256": "c35be3c28b88cf0629d335352b254edb61e6ffcaf7b5977aff1cc076dedefe0c",
+      "archiveName": "reference-schematic-can.webp",
+      "title": "K012-C-V12 schematic-can",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-19\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_02.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_02.webp\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:00.695031Z\", \"mediaType\": \"image/webp\", \"bytes\": 122538, \"sha256\": \"c35be3c28b88cf0629d335352b254edb61e6ffcaf7b5977aff1cc076dedefe0c\", \"archiveName\": \"doc-image-19.webp\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:00.695031Z"
+    },
+    {
+      "id": "schematic-rs232",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_03.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:10Z",
+      "mediaType": "image/webp",
+      "bytes": 46448,
+      "sha256": "7f2698f2e729af8dd9e04733815df6a67a0d1ab70917bf47cc072f7e51c8acbe",
+      "archiveName": "reference-schematic-rs232.webp",
+      "title": "K012-C-V12 schematic-rs232",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-20\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_03.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_03.webp\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:10.411682Z\", \"mediaType\": \"image/webp\", \"bytes\": 46448, \"sha256\": \"7f2698f2e729af8dd9e04733815df6a67a0d1ab70917bf47cc072f7e51c8acbe\", \"archiveName\": \"doc-image-20.webp\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:10.411682Z"
+    },
+    {
+      "id": "schematic-rs485",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_04.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_04.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:10Z",
+      "mediaType": "image/webp",
+      "bytes": 53316,
+      "sha256": "8a0c0e7232eab35b87ff671420f99a19299d52db1933fd57419770373220515d",
+      "archiveName": "reference-schematic-rs485.webp",
+      "title": "K012-C-V12 schematic-rs485",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-21\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_04.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_04.webp\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:10.435332Z\", \"mediaType\": \"image/webp\", \"bytes\": 53316, \"sha256\": \"8a0c0e7232eab35b87ff671420f99a19299d52db1933fd57419770373220515d\", \"archiveName\": \"doc-image-21.webp\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:10.435332Z"
+    },
+    {
+      "id": "dimensions",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/base/lan_poe_v12/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/base/lan_poe_v12/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:10Z",
+      "mediaType": "image/jpeg",
+      "bytes": 655545,
+      "sha256": "b2f25ce38195507c13014ff4348a39e065958ea5be7a3d86d26394672d270ea4",
+      "archiveName": "reference-dimensions.jpg",
+      "title": "K012-C-V12 dimensions",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-26\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/base/lan_poe_v12/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/base/lan_poe_v12/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:10.447974Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 669610, \"sha256\": \"02e42511325aa36594441c2924e8620e49745fcc20764cf27af87bfce6265546\", \"archiveName\": \"doc-image-26.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Original image pixels or PDF; image metadata minimized losslessly, decodedRGBA identity checked. Package photos excluded.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:10.447974Z"
+    },
+    {
+      "id": "w5500-datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/base/W5500_datasheet_v1.0.2_1_en.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/base/W5500_datasheet_v1.0.2_1_en.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:10Z",
+      "mediaType": "application/json",
+      "bytes": 948,
+      "sha256": "a33bf7fd36262a99ac796e90b7824ecae2797b6c2f1f5449ef33ebd098b80f84",
+      "archiveName": "reference-w5500-excerpt.json",
+      "title": "Official linked W5500 datasheet minimal fields",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-resource-0\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/base/W5500_datasheet_v1.0.2_1_en.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/base/W5500_datasheet_v1.0.2_1_en.pdf\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:59:10.508228Z\", \"mediaType\": \"application/pdf\", \"bytes\": 1462258, \"sha256\": \"5a7f17199a0f9434f1e98a333aef36c5d5b2459f2462384dd7c560f1ce681655\", \"archiveName\": \"doc-resource-0.pdf\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Actual page2 structured package/voltage fields only; original PDF private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:10.508228Z"
+    },
+    {
+      "id": "docs-interface",
+      "title": "Exact K012-C-V12 power and host structured facts",
+      "url": "https://docs.m5stack.com/en/products/sku/K012-C-V12",
+      "resolvedUrl": "https://docs.m5stack.com/en/base/Base_LAN_PoE_v1.2",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:07Z",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:07.141013Z",
+      "mediaType": "application/json",
+      "bytes": 1290,
+      "sha256": "f4a12547078009d37006352784315dc41077c64717d1b1a1de2455d79b9abfb2",
+      "archiveName": "reference-interface-excerpt.json",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/K012-C-V12\", \"resolvedUrl\": \"https://docs.m5stack.com/en/base/Base_LAN_PoE_v1.2\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T13:57:07.141013Z\", \"mediaType\": \"text/html\", \"bytes\": 139406, \"sha256\": \"50f3d8f7b255d98775815a2eb3056e9d8ed5f6ab71a02ebd67e40c81abf7e574\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Independent minimum structured facts; source raw bytes private, never execute firmware or publish example addresses/identifiers.\"}"
+    },
+    {
+      "id": "host-easyloader",
+      "title": "host easyloader",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/BASE/EasyLoader_LAN_BASE.exe",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/BASE/EasyLoader_LAN_BASE.exe",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:37:53Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:37:53.725159Z",
+      "mediaType": "application/json",
+      "bytes": 8706,
+      "sha256": "8cd094ffe261268330c7c4378972420ca8e325ac30350b60ff819670d3d22659",
+      "archiveName": "reference-host-resource-excerpt.json",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-easyloader\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/BASE/EasyLoader_LAN_BASE.exe\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/BASE/EasyLoader_LAN_BASE.exe\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:37:53.725159Z\", \"mediaType\": \"application/octet-stream\", \"bytes\": 10445312, \"sha256\": \"d9795c09cdd77893d67dd0e9af800b9954f56f2f4d8715acf7e58e7b8ca7e9ba\", \"archiveName\": \"host-easyloader.exe\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Independent minimum structured facts; source raw bytes private, never execute firmware or publish example addresses/identifiers.\"}"
+    },
+    {
+      "id": "host-web-example",
+      "title": "host web example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/LAN_W5500/WebServer/WebServer.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/LAN_W5500/WebServer/WebServer.ino",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:37:53Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:37:53.725876Z",
+      "mediaType": "application/json",
+      "bytes": 8706,
+      "sha256": "8cd094ffe261268330c7c4378972420ca8e325ac30350b60ff819670d3d22659",
+      "archiveName": "reference-host-resource-excerpt.json",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-web-example\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/LAN_W5500/WebServer/WebServer.ino\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/LAN_W5500/WebServer/WebServer.ino\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:37:53.725876Z\", \"mediaType\": \"text/plain\", \"bytes\": 4843, \"sha256\": \"35364d32bcaa728beca3ffef95e4d11dda2b20c0002122463f869d3543ad3cda\", \"archiveName\": \"host-web-example.ino\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Independent minimum structured facts; source raw bytes private, never execute firmware or publish example addresses/identifiers.\"}"
+    },
+    {
+      "id": "host-rs485-example",
+      "title": "host rs485 example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/RS_485/RS_485.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/RS_485/RS_485.ino",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:37:53Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:37:53.726361Z",
+      "mediaType": "application/json",
+      "bytes": 8706,
+      "sha256": "8cd094ffe261268330c7c4378972420ca8e325ac30350b60ff819670d3d22659",
+      "archiveName": "reference-host-resource-excerpt.json",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-rs485-example\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/RS_485/RS_485.ino\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/RS_485/RS_485.ino\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:37:53.726361Z\", \"mediaType\": \"text/plain\", \"bytes\": 1605, \"sha256\": \"e8237173a868d000325a8d6dec0ca3a9a1e7857e86449c3a697109c29ff4d8d8\", \"archiveName\": \"host-rs485-example.ino\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Independent minimum structured facts; source raw bytes private, never execute firmware or publish example addresses/identifiers.\"}"
+    },
+    {
+      "id": "host-uiflow-docs",
+      "title": "host uiflow docs",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/base/lan_base",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/base/lan_base",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:37:53Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:37:53.726908Z",
+      "mediaType": "application/json",
+      "bytes": 8706,
+      "sha256": "8cd094ffe261268330c7c4378972420ca8e325ac30350b60ff819670d3d22659",
+      "archiveName": "reference-host-resource-excerpt.json",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-uiflow-docs\", \"url\": \"https://docs.m5stack.com/en/uiflow/blockly/base/lan_base\", \"resolvedUrl\": \"https://docs.m5stack.com/en/uiflow/blockly/base/lan_base\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:37:53.726908Z\", \"mediaType\": \"text/html\", \"bytes\": 294340, \"sha256\": \"edde43a48d75ed7f89229ab93861a87e9a633eb7348bcaec7dda848579a95dab\", \"archiveName\": \"host-uiflow-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Independent minimum structured facts; source raw bytes private, never execute firmware or publish example addresses/identifiers.\"}"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:20Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "a078a994d2381f0576275aa9810b0549a3327e30f9c21c0876babdbd7411752b",
+      "archiveName": "burner-devices.json",
+      "title": "Official M5Burner public device-category metadata",
+      "kind": "firmware-metadata",
+      "notes": "Only this actual public device-category snapshot. No firmware-list traversal or binary download. A host family category does not establish standalone accessory firmware/factory/default. OriginalJSON private cache only. Original response private; category lookup is not a firmware-list traversal.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:20.136470Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "docs",
+      "sourceId": "docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/K012-C-V12",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/lan-module-w5500-with-poe-v12.json",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/shop-image-assignment.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bc80283e-167f-43c6-9760-d21bad4e23a8.jpg?v=1650010029",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_8fffa595-4793-48bb-9f57-b451b9409b9b.jpg?v=1650010030",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_2f965571-d6bc-4448-887f-b96eccc19b4e.jpg?v=1650010030",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_df918c27-1ca1-4401-bfdc-663ffe07a53c.jpg?v=1650010029",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_843d7ec2-ec4f-4ec1-ae95-8e7dbfb4f365.jpg?v=1650010029",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_d58c89b4-599e-40d4-a19c-f6d63889ae4d.jpg?v=1650010028",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_62e6c289-26bb-463b-9209-2cbae7888e66.jpg?v=1650010030",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_7d28703a-af97-45b6-a53e-9c43fbf7d25c.jpg?v=1650010031",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-photo-7.jpg"
+    },
+    {
+      "id": "schematic-main",
+      "sourceId": "schematic-main",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_01.webp",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-schematic-main.webp"
+    },
+    {
+      "id": "schematic-can",
+      "sourceId": "schematic-can",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_02.webp",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-schematic-can.webp"
+    },
+    {
+      "id": "schematic-rs232",
+      "sourceId": "schematic-rs232",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_03.webp",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-schematic-rs232.webp"
+    },
+    {
+      "id": "schematic-rs485",
+      "sourceId": "schematic-rs485",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/base/lan_poe_v12/lan_poe_v12_sch_04.webp",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-schematic-rs485.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/base/lan_poe_v12/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-dimensions.jpg"
+    },
+    {
+      "id": "w5500-datasheet",
+      "sourceId": "w5500-datasheet",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/base/W5500_datasheet_v1.0.2_1_en.pdf",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-w5500-excerpt.json"
+    },
+    {
+      "id": "docs-interface",
+      "sourceId": "docs-interface",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/K012-C-V12",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-interface-excerpt.json"
+    },
+    {
+      "id": "host-easyloader",
+      "sourceId": "host-easyloader",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/BASE/EasyLoader_LAN_BASE.exe",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-host-resource-excerpt.json"
+    },
+    {
+      "id": "host-web-example",
+      "sourceId": "host-web-example",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/LAN_W5500/WebServer/WebServer.ino",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-host-resource-excerpt.json"
+    },
+    {
+      "id": "host-rs485-example",
+      "sourceId": "host-rs485-example",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/Base_PoE/RS_485/RS_485.ino",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-host-resource-excerpt.json"
+    },
+    {
+      "id": "host-uiflow-docs",
+      "sourceId": "host-uiflow-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/base/lan_base",
+      "localUrl": "./assets/m5stack-base-lan-poe-v12-k012-c/reference-host-resource-excerpt.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：K012-C-V12自身照片/图纸有界主机底座、三块转换小板和1根随附20P排针；三只随附HT插头（1×4P+2×3P）未建，内部真实布局/隐藏插合未知。",
+    "主模块54×54×27.5mm与case21mm按自身尺寸图分开；三转换板与独立排针采用分离检查姿态，整套检查包围盒不等于主产品尺寸。",
+    "本次自身正常照片逐行确认15×2=30公针；针数不构成物理pin1/镜像/精确插合证明，所有3D锚点禁连。",
+    "包含W5500SPI、RS485/RS232/CAN各自源码事实；子板焊装和GPIO需按具体宿主选择，不假装三种协议可同时启用，6口HT默认为用户自定义信号。",
+    "外部DC9–24V、PoE37–57V、隔离供电/子板SGND与M5Bus电源保留为不同域，无模拟电源/网络/串口客体路由。",
+    "PCB背面/子板未知面保留UNKNOWN；照片外观不证明电气布局、功率、热或制造精度，无浏览器GPU或实机堆叠/插合验收。",
+    "三子板照片圆孔与原理图逻辑Header尚未逐位对应：CAN可见8圆孔及未决矩形特征，图纸4+5位；RS485/232照片各9位而图纸3+9位。按观察建有界外观，不推定缺针、同版次或连线。"
+  ]
+}

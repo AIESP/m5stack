@@ -1,0 +1,924 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-2relay-m124",
+  "kind": "accessory",
+  "catalogId": "m5stack-2relay-m124",
+  "title": "M5Stack Module13.2 2Relay · M124",
+  "summary": "PARTIAL：M124单张正白背黑主板、2个侧卧继电器、5V线圈/3V3控制与2个随附接线功能件；默认地址来源冲突保留，隐藏布线/灌封和客体开关未实现。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-8"
+  ],
+  "updatedAt": "2026-11-30T17:19:10Z",
+  "hardwareRevision": "M124; exacthardware/firmwarerevisionunknown; defaultaddress26/25conflictretained; matrixF0+E/FconsistentwithFE/FF",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M124",
+    "roles": [
+      "dual-relay-module",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "M124",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "name",
+      "label": "原厂名称",
+      "value": "Module13.2 2Relay",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "主模块官方尺寸",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "depth": 19.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm",
+      "notes": "主模块尺寸，不含旁置2功能端子；真实场景包围盒另报。"
+    },
+    {
+      "id": "drawing-endpoints",
+      "label": "官方图纸高度端点",
+      "value": {
+        "case": 13.2,
+        "pcbFace": 14.2,
+        "maleTipAboveFace": 5.5
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "mass",
+      "label": "净重",
+      "value": 33.5,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "controller",
+      "label": "实际背面控制器",
+      "value": "STM32F030F4P6",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-8"
+      ],
+      "notes": "正面STM32为实际源印字，未建第二颗前面芯片。"
+    },
+    {
+      "id": "actuator",
+      "label": "继电器",
+      "value": {
+        "channels": 2,
+        "type": "SPST",
+        "independent": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "relay-package",
+      "label": "源数据手册封装轴向",
+      "value": {
+        "datasheetAxisOrder": [
+          18.3,
+          10.2,
+          15.6
+        ],
+        "visibleInstalledFace": [
+          15.6,
+          18.3
+        ],
+        "estimatedInstalledDepth": 10.2
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "relay-datasheet",
+        "photo-8",
+        "dimensions"
+      ],
+      "method": "自身背面可见长宽比结合原厂链接封装3轴尺寸，作侧卧姿态的有界重建，不将15.6当竖直高度。",
+      "uncertainty": "旋转姿态据源图推断；焊脚/包胶隐藏深度/实际公差未知，不是制造CAD或插合认证。",
+      "unit": "mm"
+    },
+    {
+      "id": "power-domains",
+      "label": "官方供电分域",
+      "value": {
+        "relayCoils": "M5Bus DC5V",
+        "mcu": "M5Bus DC3V3",
+        "loads": "2separateSPSTswitchedcontactdomains"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "storeAC/DC指接点负载能力，不能当模块交流输入，也不把5V线圈与3V3MCU混成同一电源。"
+    },
+    {
+      "id": "contact-rating",
+      "label": "模块接点额定",
+      "value": {
+        "acVoltage": 250,
+        "currentPerChannel": 5,
+        "contact": "AgSnO2",
+        "resistanceMaximumMilliOhm": 100
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "原厂M124产品条件，不是模拟器负载电源/热认证。"
+    },
+    {
+      "id": "rating-scope",
+      "label": "封装印刷与模块额定边界",
+      "value": {
+        "moduleProduct": "AC250V5A",
+        "upperRelayPackagePrint": "16A250VAC",
+        "familyDatasheet": "5/8/10/16Avariants"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-8",
+        "relay-datasheet"
+      ],
+      "notes": "保留实际源印字，不将家族/封装最大值升级为模块额定。"
+    },
+    {
+      "id": "includes",
+      "label": "原厂随附功能件",
+      "value": {
+        "mainModule": 1,
+        "terminalMates": 2,
+        "controller": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "2×HT3.96-2P为功能资源，各独立建模/旁置；非耗材而省略。"
+    },
+    {
+      "id": "terminal-name-conflict",
+      "label": "接线端子名称差异",
+      "value": {
+        "includesText": "HT3.96-2P",
+        "heroLabel": "VH3.96-2P",
+        "pitch": 3.96
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0"
+      ],
+      "notes": "确切vendor/key/互插映射未知，不能仅凭间距认定实际插合。"
+    },
+    {
+      "id": "m5bus-logical",
+      "label": "官方逻辑引脚表非空项",
+      "value": {
+        "1": "GND",
+        "3": "GND",
+        "5": "GND",
+        "12": "3V3",
+        "17": "SDA",
+        "18": "SCL",
+        "25": "HPWR",
+        "27": "HPWR",
+        "28": "5V",
+        "29": "HPWR"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "源表空白不当NC；逻辑编号不等于3D本地pin1/镜像已核。"
+    },
+    {
+      "id": "default-address-conflict",
+      "label": "默认I2C来源冲突",
+      "value": {
+        "productDescription": "0x26",
+        "productProtocolImage": "0x25",
+        "pinnedSdkHeader": "0x25",
+        "uiFlow1": "0x25",
+        "uiFlow2": "0x25",
+        "arduinoAddressExampleScans": [
+          "0x26",
+          "0x66"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "protocol",
+        "arduino-sdk-survey",
+        "uiflow1-guide",
+        "uiflow2-guide",
+        "arduino-guide"
+      ],
+      "notes": "源协议图实际写25，并非26。未推断已售硬件/已刷写固件版次，未静默选一个作为运行契约。"
+    },
+    {
+      "id": "register-matrix",
+      "label": "协议矩阵与固定header一致",
+      "value": {
+        "rowBase": "F0",
+        "versionColumn": "E => FE",
+        "addressColumn": "F => FF",
+        "relayBase": "00",
+        "relayColumns": "0/1 => 00/01",
+        "currentSdkWrite": {
+          "on": "FF",
+          "off": "00"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "protocol",
+        "arduino-sdk-survey",
+        "uiflow1-guide"
+      ],
+      "notes": "按行基址加列偏移读表，重复F0是行基址，不是两个F0绝对寄存器。FE/FF与当前header一致；不额外声称客体协议运行已通过。"
+    },
+    {
+      "id": "software-survey",
+      "label": "软件/内置与出厂固件调查",
+      "value": {
+        "findings": [
+          {
+            "topic": "MCU/source boundary",
+            "source": "official-docs/schematic",
+            "fact": "STM32F030F4P6 onboard controller; two sourceSPST relays independently controlled. Relay coils receive5V whileMCU receives3V3 viaM5Bus. Store AC/DC phrase is load/contact capability, not an AC module supply."
+          },
+          {
+            "topic": "Default address conflict",
+            "source": "official-docs/protocol/Arduino guide vs SDK/UiFlow",
+            "fact": "Product description prose lists0x26; its actual protocol image lists0x25 (sameasSDKPDF); Arduino current tutorial scans26/66. Pinned8af0eddb02264bfc3dd4ed93640eab19cbec27ca SDK header default macro is25; actual UiFlow1 and UiFlow2 docs also use25. Preserve explicit version/source conflict; neither value silently replaced."
+          },
+          {
+            "topic": "Register matrix interpretation",
+            "source": "Productprotocolimage/SDKdocs2RELAY.pdf/currentheader",
+            "fact": "Registertableisrowbasepluscolumn0…F: F0rowcolumnE=FEversion andF0rowcolumnF=FFaddress, consistentwithcurrentheader. Relay00rowcolumns0/1=00/01. RepeatedrowbaseF0isnotanabsolute-registerconflict. Address25intheimage/SDKstillconflictswithproductprose26."
+          },
+          {
+            "topic": "Arduino SDK",
+            "source": "arduino-sdk",
+            "fact": "ActualfixedGitblob reads include MITlicense, header/implementation,2control/config examples,protocolPDF. Currentcode setRelay(index<2) writesFF/00; setAll writes2bytes; usesdefault100kHzM5I2C path. It is host SDK, not internal MCU binary."
+          },
+          {
+            "topic": "Built-in/factory",
+            "source": "official-docs/arduino-sdk",
+            "fact": "Product has onboardMCU; exactproductpage links hostSDK and docs, no internal firmware/binary/factoryimage. SDK tree13blobs contains noBIN/HEX. This limited inspection is not a global firmware-absence claim."
+          }
+        ],
+        "sdkCommit": "8af0eddb02264bfc3dd4ed93640eab19cbec27ca",
+        "sdkTreeEntries": 13,
+        "internalFirmwareIdentityVerified": false,
+        "hostSdkIsFactoryImage": false,
+        "simulationVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "arduino-sdk-survey",
+        "arduino-guide",
+        "uiflow1-guide",
+        "uiflow2-guide"
+      ]
+    },
+    {
+      "id": "burner-categories",
+      "label": "Burner精确类别",
+      "value": {
+        "categories": 55,
+        "queries": [
+          "M124",
+          "Module13.2 2Relay",
+          "2Relay",
+          "2 Relay"
+        ],
+        "matches": 0,
+        "scope": "Shared actual55-category acquisition reused with original UTC/hash and independently verified bytes. Category layer only; not all firmware community entries or binary availability. Host controller categories are distinct from this non-ESP accessory."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ]
+    },
+    {
+      "id": "cad-search",
+      "label": "官方CAD精确身份调查",
+      "value": {
+        "sku": "M124",
+        "repository": "https://github.com/m5stack/M5_Hardware",
+        "observedCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "treeAcquisition": {
+          "id": "m5-hardware-tree",
+          "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+          "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+          "status": "fetched",
+          "httpStatus": 200,
+          "fetchedAt": "2026-11-30T13:57:25.027982Z",
+          "mediaType": "application/json",
+          "bytes": 246017,
+          "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+          "archiveName": "m5-hardware-tree.json"
+        },
+        "completeTreeEntries": 1002,
+        "truncated": false,
+        "exactSKUAndAliasMatches": [
+          "Products/U131_Unit_2Relay",
+          "Products/U131_Unit_2Relay/Structures",
+          "Products/U131_Unit_2Relay/Structures/Unit_2Relay.stl"
+        ],
+        "relatedCommonResources": [
+          "Common/Module_Type_A/Structures",
+          "Common/Module_Type_A/Structures/Module_Type_A.dxf",
+          "Common/Module_Type_A/Structures/Module_Type_A.jpg",
+          "Common/Module_Type_A/Structures/Module_Type_A.step",
+          "Common/Module_Type_B/Structures",
+          "Common/Module_Type_B/Structures/Module_Type_B.dxf",
+          "Common/Module_Type_B/Structures/Module_Type_B.jpg",
+          "Common/Module_Type_B/Structures/Module_Type_B.step"
+        ],
+        "linkedNativeResources": [],
+        "decision": "Exact-SKU native mechanical CAD not found in the actual complete tree or linked product resources. Common frame TypeA/TypeB identity and product-specific omissions are not established; no unrelated geometry loaded, scaled or certified. Own visible geometry will be photo/drawing bounded with hidden structure unknown. Does not prove no unpublished CAD exists."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions",
+        "photo-7",
+        "photo-8"
+      ]
+    },
+    {
+      "id": "completeness",
+      "label": "当前模型范围",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "Own-sourceboundedvisiblemainmodule",
+        "includedFunctionalResources": [
+          {
+            "item": "M124mainmodule",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "hiddenDetail": "Hiddenrouting/pottingwrinkles/runtimeunknown"
+          },
+          {
+            "item": "HT3.96-2Pfunctionalterminalmates",
+            "packageQuantity": 2,
+            "modeledQuantity": 2,
+            "hiddenDetail": "OwnSOURCE0rearhigh/frontlowstep/ONEcentralbrace/roundwiremouths/backrowcrossheadsscrews;HT/VHidentity/vendor/pin1/internalclamp/matingunknown, parkedseparately"
+          }
+        ],
+        "controllerIncluded": false,
+        "noBehaviorImplemented": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-6",
+        "photo-7",
+        "photo-8"
+      ],
+      "method": "自身源图/图纸有界几何与源印字，1板2面/2侧卧继电器/实际背面MCU/2随附功能端子独立表达。",
+      "uncertainty": "可见位置约±0.8mm，内部深度约±1.5mm。灌封仅外包络、褶皱/隐藏走线与端子内部夹线结构未知。"
+    },
+    {
+      "id": "multi-module",
+      "label": "堆叠/多实例/跨品牌边界",
+      "value": {
+        "stack": "SharedM5BusSDA/SCL/rails; defaultaddressandfirmwarerevisionunresolved",
+        "multipleInstances": "Addresscollisions and5Vcoil/3V3logic/powerbudget mustbe resolved; noautomaticaddressassignment",
+        "loadPorts": "2pinloadcontacts, neverGrove/Qwiicdataports ormoduleACinput",
+        "crossBrand": "AnyI2Cbreakout needsverifiedpin1/pullups/3V3domain/routing/addressbudget; noadapterapprovedhere",
+        "allowConnections": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "arduino-sdk-survey"
+      ]
+    },
+    {
+      "id": "visible-mate-outline-correction",
+      "label": "已发布054可见端子轮廓纠正",
+      "value": {
+        "quantity": 2,
+        "perMate": [
+          "OwnSOURCE0rearhighscrewbank",
+          "frontlowstep",
+          "ONEcentralslopebrace",
+          "2circularwiremouths",
+          "backrowcrossslotheads"
+        ],
+        "stablePartIds": true,
+        "previousPublishedModelSha256": "14dfe2ae5203067f981082c0c70f23c677bc5ed6b3023ea505fa5afd2c25e95c",
+        "currentModelSha256": "dbda813bc7afac77f7c536a8ec7723d74cbc9bca1e39b540298770996584de75",
+        "newCatalogDelta": 0,
+        "processedDelta": 0
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "official-docs"
+      ],
+      "method": "只用M124自身SOURCE0原像素可见外轮廓修正6个mate实体；主体/继电器/纸贴/派生PCB/UNKNOWN几何与材质逐值不变。",
+      "uncertainty": "可见轮廓与位置约±0.8mm；HT/VH身份/vendor/key/pin1/隐藏夹线机构/真实配合未知，非制造CAD。",
+      "notes": "原054patch/receipt/CPU与计数保持历史字节；后续0新增/0处理附带修复，不把既有partial当新增产品。"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-layout",
+      "label": "灌封内部/主板隐藏走线/未见元件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-8",
+        "schematic"
+      ]
+    },
+    {
+      "id": "revision",
+      "label": "实际售出硬件与已刷固件版次",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "protocol",
+        "arduino-sdk-survey"
+      ]
+    },
+    {
+      "id": "mating",
+      "label": "HT/VH端子vendor/key/pin1/内部夹线结构/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-6"
+      ]
+    },
+    {
+      "id": "runtime",
+      "label": "继电器电流/负载开关/电源热客体行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "physical-fit",
+      "label": "与主机/其他品牌/接线端子的实物配合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "dimensions",
+        "photo-0"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "photo-0",
+      "title": "Own official M124 photo-0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-07c98873-5b75-4c92-ab16-64c890c6166e.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-07c98873-5b75-4c92-ab16-64c890c6166e.webp",
+      "fetchedAt": "2026-11-30T14:41:09Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:09.735606Z",
+      "archiveName": "reference-photo-0.webp",
+      "mediaType": "image/webp",
+      "bytes": 70522,
+      "sha256": "9eb2b11bf9573b0dd7080ff9b43a22123174bf22a0c596da20d5d20001ec8200",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-0\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-07c98873-5b75-4c92-ab16-64c890c6166e.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-07c98873-5b75-4c92-ab16-64c890c6166e.webp\", \"fetchedAt\": \"2026-11-30T14:41:09.735606Z\", \"httpStatus\": 200, \"bytes\": 77662, \"sha256\": \"d119a0040b1a5dd10e481453816a1ccb25f99190b2530c33f986288e32686cc0\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-0.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-1",
+      "title": "Own official M124 photo-1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-1f94db97-1280-4697-980d-0712e26662cc.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-1f94db97-1280-4697-980d-0712e26662cc.webp",
+      "fetchedAt": "2026-11-30T14:41:10Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:10.636728Z",
+      "archiveName": "reference-photo-1.webp",
+      "mediaType": "image/webp",
+      "bytes": 50318,
+      "sha256": "a09ba3d1f831d76af3f243d74e1b1c548fa964fcd776d04fe884695d548e5c05",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-1\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-1f94db97-1280-4697-980d-0712e26662cc.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-1f94db97-1280-4697-980d-0712e26662cc.webp\", \"fetchedAt\": \"2026-11-30T14:41:10.636728Z\", \"httpStatus\": 200, \"bytes\": 57458, \"sha256\": \"ded9e147b2faf56c15c03cbe00a4f759ae1d2a57a3ddab0d75b65c7486642e03\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-1.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-3",
+      "title": "Own official M124 photo-3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-12ba1c85-c34b-4056-9855-b9f46ce24108.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-12ba1c85-c34b-4056-9855-b9f46ce24108.webp",
+      "fetchedAt": "2026-11-30T14:41:18Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:18.883668Z",
+      "archiveName": "reference-photo-3.webp",
+      "mediaType": "image/webp",
+      "bytes": 23514,
+      "sha256": "c6d2c05ea455e5f6f484474dd0272482fe556037afdb5f8a8ff78c00366b213a",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-3\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-12ba1c85-c34b-4056-9855-b9f46ce24108.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-12ba1c85-c34b-4056-9855-b9f46ce24108.webp\", \"fetchedAt\": \"2026-11-30T14:41:18.883668Z\", \"httpStatus\": 200, \"bytes\": 30654, \"sha256\": \"e321b7cdef95ca5d8e7cc8d7c6d778849d9bbb7d619dff15076e26ab219d2985\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-3.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-4",
+      "title": "Own official M124 photo-4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-a34c238a-a507-4798-845d-1dbfdb2c618c.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-a34c238a-a507-4798-845d-1dbfdb2c618c.webp",
+      "fetchedAt": "2026-11-30T14:41:19Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:19.080799Z",
+      "archiveName": "reference-photo-4.webp",
+      "mediaType": "image/webp",
+      "bytes": 29962,
+      "sha256": "4a095325f1a05d6b9c2dd0722925f74057f4af88274731341998de0685077b94",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-4\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-a34c238a-a507-4798-845d-1dbfdb2c618c.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-a34c238a-a507-4798-845d-1dbfdb2c618c.webp\", \"fetchedAt\": \"2026-11-30T14:41:19.080799Z\", \"httpStatus\": 200, \"bytes\": 37102, \"sha256\": \"d6106b9b80000f38bfefb433e0300a57997288123a3a2ff47d0dd27709e99f6d\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-4.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-5",
+      "title": "Own official M124 photo-5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-e0e8f9d8-fbfd-4a79-8be1-513ec4c142fd.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-e0e8f9d8-fbfd-4a79-8be1-513ec4c142fd.webp",
+      "fetchedAt": "2026-11-30T14:41:25Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:25.912321Z",
+      "archiveName": "reference-photo-5.webp",
+      "mediaType": "image/webp",
+      "bytes": 25974,
+      "sha256": "ab4f1c4ef38747b5ac097f208ef5bc80376621eb35566458a1879d30da18c205",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-5\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-e0e8f9d8-fbfd-4a79-8be1-513ec4c142fd.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-e0e8f9d8-fbfd-4a79-8be1-513ec4c142fd.webp\", \"fetchedAt\": \"2026-11-30T14:41:25.912321Z\", \"httpStatus\": 200, \"bytes\": 33114, \"sha256\": \"0fd16165f9b107591e8778c798507b9d705fa638a6bf1685f7c713336466924e\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-6",
+      "title": "Own official M124 photo-6",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-2ac016c2-b7c0-4a76-b3c7-8c82b4331cf6.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-2ac016c2-b7c0-4a76-b3c7-8c82b4331cf6.webp",
+      "fetchedAt": "2026-11-30T14:41:25Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:25.917007Z",
+      "archiveName": "reference-photo-6.webp",
+      "mediaType": "image/webp",
+      "bytes": 25904,
+      "sha256": "dd85d479b46e4a0e8a6e4d43fb0e24168105aa5ee786d630f960ad8c05b82eb1",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-6\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-2ac016c2-b7c0-4a76-b3c7-8c82b4331cf6.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-2ac016c2-b7c0-4a76-b3c7-8c82b4331cf6.webp\", \"fetchedAt\": \"2026-11-30T14:41:25.917007Z\", \"httpStatus\": 200, \"bytes\": 33044, \"sha256\": \"96d7f7120564f82724d975d4cfb54d7aaba61f5cd68701f545b427e719495539\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-6.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-7",
+      "title": "Own official M124 photo-7",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-72857c9c-2fc6-4030-a2cc-33755599fd51.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-72857c9c-2fc6-4030-a2cc-33755599fd51.webp",
+      "fetchedAt": "2026-11-30T14:41:25Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:25.960165Z",
+      "archiveName": "reference-photo-7.webp",
+      "mediaType": "image/webp",
+      "bytes": 40080,
+      "sha256": "26c0ca5243425c00045487d107af47dfd5778b1f14766bcd26eae25f2c3e9f55",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-7\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-72857c9c-2fc6-4030-a2cc-33755599fd51.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-72857c9c-2fc6-4030-a2cc-33755599fd51.webp\", \"fetchedAt\": \"2026-11-30T14:41:25.960165Z\", \"httpStatus\": 200, \"bytes\": 47220, \"sha256\": \"31a84d679a680d6c2500b052b21af2eb47b4760b76b421bda85f6343743eec11\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-7.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "photo-8",
+      "title": "Own official M124 photo-8",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-7a79ca72-16bd-41f9-8aa1-75f17c598681.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-7a79ca72-16bd-41f9-8aa1-75f17c598681.webp",
+      "fetchedAt": "2026-11-30T14:41:33Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:33.763428Z",
+      "archiveName": "reference-photo-8.webp",
+      "mediaType": "image/webp",
+      "bytes": 54746,
+      "sha256": "13c348912bdd065863b5148bde6148282c21a183b4f96a67e6a4e61c49e808c3",
+      "status": "fetched",
+      "kind": "product-photo",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-8\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-7a79ca72-16bd-41f9-8aa1-75f17c598681.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-7a79ca72-16bd-41f9-8aa1-75f17c598681.webp\", \"fetchedAt\": \"2026-11-30T14:41:33.763428Z\", \"httpStatus\": 200, \"bytes\": 61886, \"sha256\": \"61a660d1fcb90ead652e071626456ca6c507d894a3b0e49b16dbc529d75d5402\", \"mediaType\": \"image/webp\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-8.webp\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Remove only EXIF/XMP RIFF chunks, clear corresponding VP8X metadata flags, preserve VP8 image payload and ICC profile.\", \"removedMetadata\": [\"EXIF\", \"XMP \"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 640000}}"
+    },
+    {
+      "id": "dimensions",
+      "title": "Own official M124 dimensions",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-f508ceef-20b6-4400-a00c-3d452707197a.png",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-f508ceef-20b6-4400-a00c-3d452707197a.png",
+      "fetchedAt": "2026-11-30T14:41:33Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:33.999843Z",
+      "archiveName": "reference-dimensions.png",
+      "mediaType": "image/png",
+      "bytes": 173453,
+      "sha256": "573775bc9d6da3954bac95aa518f6b8a7d5e38fa31a1ccd5ffe822efb8f55ac8",
+      "status": "fetched",
+      "kind": "dimensions",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-10\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-f508ceef-20b6-4400-a00c-3d452707197a.png\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-f508ceef-20b6-4400-a00c-3d452707197a.png\", \"fetchedAt\": \"2026-11-30T14:41:33.999843Z\", \"httpStatus\": 200, \"bytes\": 173312, \"sha256\": \"9c1f9da63cd75d390cc834ff384f8d7125bf6dce52c8309a723a96abafaaff87\", \"mediaType\": \"image/png\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-10.png\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Lossless PNG pixel-preserving rewrite, omit original auxiliary metadata.\", \"removedMetadata\": [\"dpi\"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 3868706}}"
+    },
+    {
+      "id": "protocol",
+      "title": "Own official M124 protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/2Relay/2relay.png",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/2Relay/2relay.png",
+      "fetchedAt": "2026-11-30T14:41:40Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:40.348516Z",
+      "archiveName": "reference-protocol.png",
+      "mediaType": "image/png",
+      "bytes": 20590,
+      "sha256": "c73ebec55b85a071070ebeba93f18d5ca929609d4518835fa82c1a8177c20e5c",
+      "status": "fetched",
+      "kind": "protocol",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-photo-11\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/2Relay/2relay.png\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/2Relay/2relay.png\", \"fetchedAt\": \"2026-11-30T14:41:40.348516Z\", \"httpStatus\": 200, \"bytes\": 20338, \"sha256\": \"7399ab28b40414e31cdec1756ebe8a2a57f3732b54d16131b42f978eeae42621\", \"mediaType\": \"image/png\", \"status\": \"fetched\", \"archiveName\": \"doc-photo-11.png\"}, \"retainedArtifactIsDerived\": true, \"privacyDerivative\": {\"method\": \"Lossless PNG pixel-preserving rewrite, omit original auxiliary metadata.\", \"removedMetadata\": [\"srgb\", \"gamma\", \"dpi\"], \"decodedRGBAEveryPixelIdentical\": true, \"decodedPixels\": 341964}}"
+    },
+    {
+      "id": "relay-datasheet",
+      "title": "Official linked932 relay package datasheet",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/932-5VDC-SL-AG%20.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/932-5VDC-SL-AG%20.pdf",
+      "fetchedAt": "2026-11-30T14:42:02Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:42:02.474935Z",
+      "archiveName": "reference-relay-datasheet.pdf",
+      "mediaType": "application/pdf",
+      "bytes": 454079,
+      "sha256": "4d17909ea34e2152aca4e6b8a5dde44f22eefad79a099f5b8c78bfea73c750e2",
+      "status": "fetched",
+      "kind": "datasheet",
+      "notes": "Actual2-pagepublishedvendorfamilydatasheet. Package18.3×10.2×15.6mm hasaxisorder distinctfromsidewaysinstalledface15.6×18.3 anddepth10.2. Family16Amax/printedpackage16A do notoverrideM124productAC250V5A rating. Metadata manuallyreviewed: noauthor/embeddedfiles, no personal runtimecapture."
+    },
+    {
+      "id": "official-docs",
+      "title": "Exact official M124 official-docs",
+      "url": "https://docs.m5stack.com/en/module/Module13.2_2Relay",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_2Relay",
+      "fetchedAt": "2026-11-30T14:39:11Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:39:11.482479Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 4635,
+      "sha256": "f820d3bcc941090631335bdab8b538462cc321fd3fa7363f20ccfaaa95d92012",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/module/Module13.2_2Relay\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_2Relay\", \"fetchedAt\": \"2026-11-30T14:39:11.482479Z\", \"httpStatus\": 200, \"bytes\": 136370, \"sha256\": \"1164be59a3b3ccd8e4af737c2e56c3769d00392826f41d16817d7a0ba511fb7f\", \"mediaType\": \"text/html\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal tables/identity/includes, nofullstorefooter/style/price/reviewmirror.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "Exact official M124 official-shop",
+      "url": "https://shop.m5stack.com/products/2-relay-13-2-module.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/2-relay-13-2-module.json",
+      "fetchedAt": "2026-11-30T14:40:21Z",
+      "acquisitionTimestampOriginal": "2026-11-30T14:40:21.763379Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 4635,
+      "sha256": "f820d3bcc941090631335bdab8b538462cc321fd3fa7363f20ccfaaa95d92012",
+      "status": "fetched",
+      "kind": "product-page",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/2-relay-13-2-module.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/2-relay-13-2-module.json\", \"fetchedAt\": \"2026-11-30T14:40:21.763379Z\", \"httpStatus\": 200, \"bytes\": 13070, \"sha256\": \"73239efb75b9bb0c2c28c753392eae8a435c274b0f5e80cf2b5b0b793fa8a301\", \"mediaType\": \"application/json\", \"status\": \"fetched\", \"archiveName\": \"shop-product.json\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal tables/identity/includes, nofullstorefooter/style/price/reviewmirror.\"}"
+    },
+    {
+      "id": "arduino-guide",
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module13.2_2relay",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/module/module13.2_2relay",
+      "fetchedAt": "2026-11-30T14:42:04Z",
+      "bytes": 433726,
+      "sha256": "3d33bdc443f8e7099a3eae67b5c97087a4e152d7a7f2f09450d38a9dd2f54274",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "arduino-guide.html",
+      "title": "Exact official M124 arduino-guide",
+      "kind": "host-software-docs",
+      "notes": "ActualHTTPbody acquiredprivately. Publicreport keepsminimaltechnicalfindings, notfullpage/footer/binarymirror. Originalacquisition: {\"id\": \"arduino-guide\", \"url\": \"https://docs.m5stack.com/en/arduino/projects/module/module13.2_2relay\", \"resolvedUrl\": \"https://docs.m5stack.com/en/arduino/projects/module/module13.2_2relay\", \"fetchedAt\": \"2026-11-30T14:42:04.083261Z\", \"httpStatus\": 200, \"bytes\": 433726, \"sha256\": \"3d33bdc443f8e7099a3eae67b5c97087a4e152d7a7f2f09450d38a9dd2f54274\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"arduino-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:42:04.083261Z"
+    },
+    {
+      "id": "uiflow2-guide",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/relay_2.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/relay_2.html",
+      "fetchedAt": "2026-11-30T14:42:09Z",
+      "bytes": 36568,
+      "sha256": "50098aa5aba8c3a9f911f6b9ca9c2e4dd2659ca95b42095a5d3ad8592ddb37bf",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "uiflow2-guide.html",
+      "title": "Exact official M124 uiflow2-guide",
+      "kind": "host-software-docs",
+      "notes": "ActualHTTPbody acquiredprivately. Publicreport keepsminimaltechnicalfindings, notfullpage/footer/binarymirror. Originalacquisition: {\"id\": \"uiflow2-guide\", \"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/relay_2.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/relay_2.html\", \"fetchedAt\": \"2026-11-30T14:42:09.313763Z\", \"httpStatus\": 200, \"bytes\": 36568, \"sha256\": \"50098aa5aba8c3a9f911f6b9ca9c2e4dd2659ca95b42095a5d3ad8592ddb37bf\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"uiflow2-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:42:09.313763Z"
+    },
+    {
+      "id": "uiflow1-guide",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/2relay",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/2relay",
+      "fetchedAt": "2026-11-30T14:42:08Z",
+      "bytes": 262644,
+      "sha256": "2077e0ab98d65f00a1a36d19bb5470f68e58b096c269a892fd8580ef80524346",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "archiveName": "uiflow1-guide.html",
+      "title": "Exact official M124 uiflow1-guide",
+      "kind": "host-software-docs",
+      "notes": "ActualHTTPbody acquiredprivately. Publicreport keepsminimaltechnicalfindings, notfullpage/footer/binarymirror. Originalacquisition: {\"id\": \"uiflow1-guide\", \"url\": \"https://docs.m5stack.com/en/uiflow/blockly/module/2relay\", \"resolvedUrl\": \"https://docs.m5stack.com/en/uiflow/blockly/module/2relay\", \"fetchedAt\": \"2026-11-30T14:42:08.056307Z\", \"httpStatus\": 200, \"bytes\": 262644, \"sha256\": \"2077e0ab98d65f00a1a36d19bb5470f68e58b096c269a892fd8580ef80524346\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"archiveName\": \"uiflow1-guide.html\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:42:08.056307Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "Exact official M124 manufacturer-burner-device-metadata",
+      "kind": "firmware-metadata",
+      "notes": "ActualHTTPbody acquiredprivately. Publicreport keepsminimaltechnicalfindings, notfullpage/footer/binarymirror. Originalacquisition: {\"id\": \"manufacturer-burner-device-metadata\", \"url\": \"https://burner.m5stack.com/api/v1/devices\", \"resolvedUrl\": \"https://burner.m5stack.com/api/v1/devices\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:00:14Z\", \"mediaType\": \"application/json\", \"bytes\": 13272, \"sha256\": \"9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee\", \"archiveName\": \"burner-devices.json\", \"retention\": \"private-acquisition-cache-only\"}"
+    },
+    {
+      "id": "arduino-sdk-survey",
+      "title": "PinnedM124SDK actualGitobjects",
+      "url": "https://github.com/m5stack/M5Module-2Relay-13.2/tree/8af0eddb02264bfc3dd4ed93640eab19cbec27ca",
+      "kind": "source-control-survey",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:46:44Z",
+      "archiveName": "arduino-sdk-git-survey.json",
+      "bytes": 4466,
+      "sha256": "6859829865e0575e71d883059a6aa2dcc45086db59f3312b3116954d24bb98ab",
+      "mediaType": "application/json",
+      "revision": {
+        "commit": "8af0eddb02264bfc3dd4ed93640eab19cbec27ca"
+      },
+      "notes": "Retainedartifact isminimalderivedGit tree/blobreadreport, notGitHubHTTPbody. ActualpublicGitclone exactcommit, selectedactualblobsverifiedSHA1+SHA256. SDKisMIT; hostsource isnotinternalMCUfactoryimage. {\"id\": \"arduino-sdk\", \"repository\": \"https://github.com/m5stack/M5Module-2Relay-13.2\", \"commit\": \"8af0eddb02264bfc3dd4ed93640eab19cbec27ca\", \"observedAt\": \"2026-11-30T14:46:44.506977Z\", \"entryCount\": 13, \"completeTree\": true, \"manifestSha256\": \"d1745ef1fe5b98be885ce9eb92553f9812e4fcda0e68d13a17a0408ff3356d22\", \"selectedActualBlobReads\": [{\"path\": \"LICENSE\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-2Relay-13.2/8af0eddb02264bfc3dd4ed93640eab19cbec27ca/LICENSE\", \"gitBlobSha1\": \"8048a38de03e5d6be2f60882a253199acde3ac00\", \"sha256\": \"933b145df9ba4be240ab6c43d39588b2d8cc808f51f0235d240a5c06038cd0ac\", \"bytes\": 1063, \"acquiredAt\": \"2026-11-30T14:46:44.509653Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"README.md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-2Relay-13.2/8af0eddb02264bfc3dd4ed93640eab19cbec27ca/README.md\", \"gitBlobSha1\": \"f94ab498bcf11de33bf01c35a551e95e58ebaa13\", \"sha256\": \"54adfc6320d2f4931a67121c7263e188afc9022459aeaf7e6295475ae87a65ca\", \"bytes\": 335, \"acquiredAt\": \"2026-11-30T14:46:44.511438Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"docs/2RELAY.pdf\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-2Relay-13.2/8af0eddb02264bfc3dd4ed93640eab19cbec27ca/docs/2RELAY.pdf\", \"gitBlobSha1\": \"1bdd8dbd235073c52ec4aa415454a9561bb392c3\", \"sha256\": \"d19aaac921e262d647de1c0b5496ba0c256966325552b469a8dbb3a7161a8e32\", \"bytes\": 51272, \"acquiredAt\": \"2026-11-30T14:46:44.513271Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"examples/M5Core_2RELAY_ADDR_CONFIG/M5Core_2RELAY_ADDR_CONFIG.ino\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-2Relay-13.2/8af0eddb02264bfc3dd4ed93640eab19cbec27ca/examples/M5Core_2RELAY_ADDR_CONFIG/M5Core_2RELAY_ADDR_CONFIG.ino\", \"gitBlobSha1\": \"a469f72daaa9059ff07ca856bd320c44de6225e0\", \"sha256\": \"aaef3dcc027b0c44658fe55f6fe2f0e149118c7c9ce1e343add63c706f65406d\", \"bytes\": 1636, \"acquiredAt\": \"2026-11-30T14:46:44.516161Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"examples/M5Core_2RELAY_CONTROL/M5Core_2RELAY_CONTROL.ino\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-2Relay-13.2/8af0eddb02264bfc3dd4ed93640eab19cbec27ca/examples/M5Core_2RELAY_CONTROL/M5Core_2RELAY_CONTROL.ino\", \"gitBlobSha1\": \"6e9d57fe689ba4d065d5aad79b3dfc9a9b181f3b\", \"sha256\": \"de42e4636b9eb0ff6f65639b2e76da0bcec9a0dbe09d3a8fb581d4bd568cb453\", \"bytes\": 3651, \"acquiredAt\": \"2026-11-30T14:46:44.517681Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"src/MODULE_2RELAY.cpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-2Relay-13.2/8af0eddb02264bfc3dd4ed93640eab19cbec27ca/src/MODULE_2RELAY.cpp\", \"gitBlobSha1\": \"c5ca959b61e4e19c0663ed7aca57918f18cdb232\", \"sha256\": \"612941c2bbe8196843d1d13c4c95b124bbc58ab179af4981200eeb95243354a2\", \"bytes\": 4524, \"acquiredAt\": \"2026-11-30T14:46:44.520143Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}, {\"path\": \"src/MODULE_2RELAY.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-2Relay-13.2/8af0eddb02264bfc3dd4ed93640eab19cbec27ca/src/MODULE_2RELAY.h\", \"gitBlobSha1\": \"1c07acb768e3a8c0c0ca04d768be3883ebb045da\", \"sha256\": \"4200d9e72be2232cf7fad118f1f7825148248d5b4b75d2530ff85ddeec81ec77\", \"bytes\": 1355, \"acquiredAt\": \"2026-11-30T14:46:44.522033Z\", \"method\": \"Read actual fetched public Git commit blob; SHA1 Git identity and full SHA256 both validated.\"}], \"limitations\": [\"GitHub HTTP tree API actually403; no successful API receipt claimed.\", \"Clone retained actual repository objects privately; safe report contains minimal path/hash metadata and findings only.\", \"Availability of source/HEX does not prove identity of firmware flashed to a physical product.\"]}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:46:44.506977Z"
+    },
+    {
+      "id": "http-arduino-sdk-tree",
+      "title": "ActualunsuccessfulM124GitHubtreeAPI",
+      "url": "https://api.github.com/repos/m5stack/M5Module-2Relay-13.2/git/trees/8af0eddb02264bfc3dd4ed93640eab19cbec27ca?recursive=1",
+      "kind": "source-control-tree",
+      "status": "failed",
+      "attemptedAt": "2026-11-30T14:41:06Z",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "notes": "Actualfailure preserved. Separate normalpublicGittransport succeeded; notsuccessfulAPIclaim."
+    },
+    {
+      "id": "schematic",
+      "title": "ExactM124officialschematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/551/Sch_Module13.2_2Relay.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/551/Sch_Module13.2_2Relay.pdf",
+      "kind": "schematic",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:41:57Z",
+      "archiveName": "schematic.pdf",
+      "mediaType": "application/pdf",
+      "bytes": 166503,
+      "sha256": "2f31f0ad5890acd1bd5dc1790c2a84600f52aee1e8b821aea9c8ff3970e5e034",
+      "notes": "Actualone-pagePDF source acquiredandtextinspectedprivately. SchematicsupplyMCU3V3/coil5V andSPSTloadnetsretainedasfacts; rawauthor/desktopmetadata andfullpage notmirrored. Originalreceipt: {\"id\": \"schematic\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/551/Sch_Module13.2_2Relay.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/551/Sch_Module13.2_2Relay.pdf\", \"fetchedAt\": \"2026-11-30T14:41:57.583513Z\", \"httpStatus\": 200, \"bytes\": 166503, \"sha256\": \"2f31f0ad5890acd1bd5dc1790c2a84600f52aee1e8b821aea9c8ff3970e5e034\", \"mediaType\": \"application/pdf\", \"status\": \"fetched\", \"archiveName\": \"schematic.pdf\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:41:57.583513Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-07c98873-5b75-4c92-ab16-64c890c6166e.webp",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-1f94db97-1280-4697-980d-0712e26662cc.webp",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-12ba1c85-c34b-4056-9855-b9f46ce24108.webp",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-a34c238a-a507-4798-845d-1dbfdb2c618c.webp",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-e0e8f9d8-fbfd-4a79-8be1-513ec4c142fd.webp",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-2ac016c2-b7c0-4a76-b3c7-8c82b4331cf6.webp",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-72857c9c-2fc6-4030-a2cc-33755599fd51.webp",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-7a79ca72-16bd-41f9-8aa1-75f17c598681.webp",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-photo-8.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/2Relay/img-f508ceef-20b6-4400-a00c-3d452707197a.png",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-dimensions.png"
+    },
+    {
+      "id": "protocol",
+      "sourceId": "protocol",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/2Relay/2relay.png",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-protocol.png"
+    },
+    {
+      "id": "relay-datasheet",
+      "sourceId": "relay-datasheet",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/932-5VDC-SL-AG%20.pdf",
+      "localUrl": "./assets/m5stack-2relay-m124/reference-relay-datasheet.pdf"
+    },
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/module/Module13.2_2Relay",
+      "localUrl": "./assets/m5stack-2relay-m124/official-product-technical.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/2-relay-13-2-module.json",
+      "localUrl": "./assets/m5stack-2relay-m124/official-product-technical.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M124单张主板正白背黑、2个侧卧继电器、STM32F030F4与2个随附接线功能端子有界重建；主板隐藏走线/灌封褶皱/精确插合与客体继电器行为未核或未实现。",
+    "官方主模块54×54×19.7mm，尺寸图分出框13.2/板面14.2/针顶另5.5；纸面0.012mm显示间隙计入实际整装包围盒。2个随附端子独立旁置，完整资源场景另报，不假装已插合。",
+    "继电器按自身背面可见15.6×18.3侧卧面和数据手册10.2深度建体积，不把15.6当竖直高度塞进13.2框。封装印刷/家族datasheet16A不提升模块AC250V5A额定。",
+    "只建1张双面主板；正面STM32是源印字标记，实际芯片只位于自身背面可见处。隐藏布线/灌封内器件未知，UNKNOWN独立可见。",
+    "M5Bus5V线圈与3V3MCU供电分域，负载2针口不当电源输入或Grove/Qwiic数据口，交流接点标称不能当模块交流供电。",
+    "产品说明默认I2C26；产品协议图/固定SDK/UiFlow默认25。协议矩阵行基址F0加E/F列分别为FE版本/FF地址，与当前header一致，不能误读成重复F0绝对寄存器；实际已刷写版次未知。",
+    "源Includes称HT3.96-2P，hero称VH3.96-2P；两功能mate保留，物理vendor/key/局部pin1/镜像/插入深度未核，全部锚点禁连。",
+    "无本SKU原厂CAD通过精确身份审查，未套用通用TypeA/B框或其他继电器SKU模型；可见位置约±0.8mm、隐藏深度约±1.5mm，无GPU/物理插合/校准1:1或客体负载电源热验证。"
+  ]
+}

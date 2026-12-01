@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-comx-lte-m031-a",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-comx-lte-m031-a",
+  "title": "M5Stack Module COMX LTE · M031-A",
+  "summary": "PARTIAL：M031-A COMX LTE主模块、定制13触点子板及随附SMA天线的有界外观；隐藏PCB/RF/119焊点、SIM/开关/网络/供电和插合未实现。",
+  "summarySourceIds": [
+    "docs",
+    "interface-review"
+  ],
+  "updatedAt": "2026-11-30T16:38:00Z",
+  "hardwareRevision": "M031-A; articleSIM7600G / photoSIM7600G-H suffix and carrier/modemfirmware correspondence unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M031-A",
+    "roles": [
+      "lte-uart-module",
+      "micro-sim-rf-audio",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/器件版次",
+      "value": {
+        "sku": "M031-A",
+        "articleModem": "SIM7600G",
+        "photoModelDesignation": "SIM7600G-H",
+        "suffixAndFirmwareCorrespondenceVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review",
+        "modem-datasheet"
+      ],
+      "notes": "Ordinary modeldesignation retained as structuredfact only; full unitidentity/packagepanel pixels cleared. G/H versioncorrelation is not inferred."
+    },
+    {
+      "id": "dimensions",
+      "label": "官方主模块尺寸",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "depth": 13.2
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "dimensions"
+      ],
+      "unit": "mm",
+      "notes": "Official case envelope; includedantenna and upperposts exceed this height. CompleteestimatedvisualAABB separately in model dimensions."
+    },
+    {
+      "id": "source-drawing",
+      "label": "自身接口/安装尺寸",
+      "value": {
+        "manufacturerModuleBodyMm": [
+          54,
+          54,
+          13.2
+        ],
+        "mountingPitchMm": 44,
+        "mountingHoleDiameterMm": 3.1,
+        "sourceSMAExtensionMm": 9,
+        "sourceSMAHoleMark": "M6",
+        "sourceSMAAxisOffsetXFromLeftMm": 32,
+        "sourceSMAAxisHeightFromBottomMm": 4.2,
+        "sourceHeadphoneHoleDiameterMm": 5.4,
+        "sourceHeadphoneAxisOffsetXFromLeftMm": 24,
+        "sourceHeadphoneAxisBelowTopMm": 2.45,
+        "fullAntennaAndPostEnvelopeNotSpecified": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions",
+        "interface-review"
+      ],
+      "unit": "mm",
+      "notes": "SMA extension9, mountpitch44/Ø3.1 andaudioholeØ5.4 from targetdrawing; no vendorCAD or physicalmate accepted."
+    },
+    {
+      "id": "mass",
+      "label": "官方净重",
+      "value": 55,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "functional-includes",
+      "label": "原厂随附功能件",
+      "value": [
+        "1 x Module COMX LTE",
+        "1 x SMA antenna",
+        "1 x Hex wrench"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "CompleteModule and SMAantenna boundedouterresources modeled; ordinaryhexwrench excluded. Hiddeninterconnect/radiator not reconstructed."
+    },
+    {
+      "id": "interfaces",
+      "label": "自身接口观察和逻辑来源",
+      "value": {
+        "MBusPositions": 30,
+        "upperMalePosts": 30,
+        "upperInsulatorLongBarEstablished": false,
+        "upperSourceProof": "Own safe mainbody oblique crop clearly reveals silverposts; normalfront smallsilvercaps alone do not determine postheight.",
+        "daughterCustomContactGroups": [
+          2,
+          2,
+          3,
+          2,
+          4
+        ],
+        "observedDaughterPinsByEdge": [
+          9,
+          4
+        ],
+        "daughterTotal": 13,
+        "sourceDaughterNames": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "notGenericMiniPCIe": true,
+        "SIMCard": "MicroSIM; no subscriberSIM included/modelidentity",
+        "audio": "3.5mm headset/mic source; schematicJ3 has5logicalpins incl switches, no CTIA/TRRSphysicalcontact mapping certified",
+        "RF": "SMA stated; localgender/RPvariant/thread/mating unverified",
+        "onboardMic": true,
+        "UARTDIP": "S2 sixpositions; sourcehostTXchoices17/0/13 andRX16/5/15, physicalpin1 not mapped",
+        "auxDIP": "S3 sixpositions for EN/MIC/G25/G26/audio paths; no behavior"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "interface-review",
+        "photo-0",
+        "photo-1",
+        "photo-5",
+        "photo-6",
+        "schematic"
+      ],
+      "notes": "30bare upperposts and30rearwells; customdaughter13contacts observed9+4, schematic2+2+3+2+4. These are not package119pins or genericminiPCIe52. All local3Dpin1/face mappings remain unverified."
+    },
+    {
+      "id": "host-uart",
+      "label": "宿主UART/PSRAM资源",
+      "value": {
+        "baud": 115200,
+        "hostCompatibility": {
+          "FirePSRAMConflictGPIO": [
+            16,
+            17
+          ],
+          "sourceRecommendedAlternativeHostTXGPIO": [
+            0,
+            13
+          ],
+          "sourceRecommendedAlternativeHostRXGPIO": [
+            5,
+            15
+          ],
+          "physicalHostVariantMatrixVerified": false
+        },
+        "example": {
+          "path": "examples/Modules/COM_LTE/COM_LTE.ino",
+          "gitBlobSHA": "bcc9553b24b59928355f0af8d8f8e99a722cf73b",
+          "hostUART": {
+            "baud": 115200,
+            "dataBits": 8,
+            "parity": "none",
+            "stopBits": 1,
+            "RXGPIO": 5,
+            "TXGPIO": 13
+          },
+          "scope": "Actual source matches one Fire-safe alternativeUART pair, not any physicalhost/firmware execution certification."
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review",
+        "host-example"
+      ],
+      "notes": "Actual source Serial2 RX5/TX13 is one Fire-safe alternative. Fire GPIO16/17 conflict withPSRAM; no hostvariant fit/guest startup accepted."
+    },
+    {
+      "id": "mbus-table",
+      "label": "官方MBus30逻辑表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          ""
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          ""
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          ""
+        ],
+        [
+          "",
+          "7",
+          "8",
+          ""
+        ],
+        [
+          "",
+          "9",
+          "10",
+          ""
+        ],
+        [
+          "",
+          "11",
+          "12",
+          "3V3"
+        ],
+        [
+          "",
+          "13",
+          "14",
+          ""
+        ],
+        [
+          "TXD (SW)",
+          "15",
+          "16",
+          "RXD (SW)"
+        ],
+        [
+          "",
+          "17",
+          "18",
+          ""
+        ],
+        [
+          "",
+          "19",
+          "20",
+          "TXD (SW)"
+        ],
+        [
+          "",
+          "21",
+          "22",
+          "RXD (SW)"
+        ],
+        [
+          "TXD (SW)",
+          "23",
+          "24",
+          "RXD (SW)"
+        ],
+        [
+          "",
+          "25",
+          "26",
+          ""
+        ],
+        [
+          "",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "",
+          "29",
+          "30",
+          ""
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "LogicalLEFT/RIGHT source table only; no localpin1/30position3Dmap, mirror or physicalstacking claim."
+    },
+    {
+      "id": "carrier-power",
+      "label": "模块外部和载板电源域",
+      "value": {
+        "sourceInputV": [
+          5,
+          12
+        ],
+        "sourceDCNominal": "DC5521 5.5x2.1mm centerpositive",
+        "schematicRailNames": [
+          "+12V",
+          "+5.4V",
+          "+5V",
+          "+3.3V",
+          "GND"
+        ],
+        "schematicBuck": "JW5033H",
+        "schematicPowerSelection": "S1 selects +12V or +5.4V for P1 supply; carrier-to-host diode/current/arbitration not implemented."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "ExternalDC5–12Vcenterpositive -> source+12V/JW5033H+5.4V; S1 selectsP1supply. Host5V/3.3V remain separate named domains. No arbitration/current/thermal model."
+    },
+    {
+      "id": "modem-package",
+      "label": "精确G-H封装与核心供电",
+      "value": {
+        "exactColumn": "SIM7600G-H",
+        "sourceDocument": "SIM7600-H Series_SPEC_20200528",
+        "page": 3,
+        "package": "LCC+LGA",
+        "packagePinCount": 119,
+        "dimensionsMm": [
+          30,
+          30,
+          2.9
+        ],
+        "componentSupplyV": [
+          3.4,
+          4.2
+        ],
+        "LTE_FDD": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          12,
+          13,
+          18,
+          19,
+          20,
+          25,
+          26,
+          28,
+          66
+        ],
+        "LTE_TDD": [
+          34,
+          38,
+          39,
+          40,
+          41
+        ],
+        "WCDMA": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          19
+        ],
+        "GSM_MHz": [
+          850,
+          900,
+          1800,
+          1900
+        ],
+        "LTEmaxMbps": {
+          "downlink": 150,
+          "uplink": 50
+        },
+        "B71ListedForGH": false,
+        "B71AppearsInNeighborNAHColumn": true,
+        "scope": "Actual vendorPDF page3 specificG-H column; not87PIN neighboring variants or customCOMX13-pin daughter layout.3.4–4.2V is modempackage supply, not module externalDC5–12V or customdaughterP1 rating. No hiddenLGA map, carriercertification or baseband firmware accepted."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "modem-datasheet"
+      ],
+      "notes": "Specific vendorPDFpage3 G-Hcolumn: LCC+LGA119PIN30x30x2.9mm,3.4–4.2V packagecore. Not87PINneighborvariants, carrierexternalDC5–12V or custom13P1rating. Hidden119pattern unknown."
+    },
+    {
+      "id": "switch-audio",
+      "label": "双六位DIP/音频/RF边界",
+      "value": {
+        "S2": "S2 sixpositions; sourcehostTXchoices17/0/13 andRX16/5/15, physicalpin1 not mapped",
+        "S3": "S3 sixpositions for EN/MIC/G25/G26/audio paths; no behavior",
+        "audio": "3.5mm headset/mic source; schematicJ3 has5logicalpins incl switches, no CTIA/TRRSphysicalcontact mapping certified",
+        "RF": "SMA stated; localgender/RPvariant/thread/mating unverified"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "photo-1",
+        "photo-6",
+        "interface-review"
+      ],
+      "notes": "Twelve fixedsliders, source3ventslits andbuiltinmic shown; no DIP/audio/EN/state behavior. J3five logicalschematicpins include switches, not provenCTIA/TRRSphysicalmap. SourceSMA does not establish gender/RP/centercontact or MAIN/GNSSroute."
+    },
+    {
+      "id": "sim",
+      "label": "SIM外观范围",
+      "value": {
+        "holder": "MicroSIM",
+        "visibleGoldLeaves": 6,
+        "subscriberCardIncluded": false,
+        "identityModeled": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-5",
+        "docs"
+      ],
+      "notes": "Six visiblegoldleaves and sourceholderplate openings only; no C1–C8 assignment, SIMinsertion/force/account behavior."
+    },
+    {
+      "id": "radio-source-conflict",
+      "label": "频段/证书来源冲突",
+      "value": {
+        "bands": {
+          "LTE_TDD": [
+            34,
+            38,
+            39,
+            40,
+            41
+          ],
+          "LTE_FDD": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            12,
+            13,
+            18,
+            19,
+            20,
+            25,
+            26,
+            28,
+            66
+          ],
+          "WCDMA": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            8,
+            19
+          ],
+          "GSM_MHz": [
+            850,
+            900,
+            1800,
+            1900
+          ],
+          "regionalTableMentionsB71": true,
+          "B71NotInOwnListedSupportedBands": true,
+          "carrierCertificationNotEstablished": true
+        },
+        "certificateScope": "SIM7600E-PCIE certificate link is different model designation; not accepted as SIM7600G certification."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "modem-datasheet",
+        "interface-review"
+      ],
+      "notes": "Ownsupportedbandlist and exactG-H PDFcolumn omitB71 while article regionaltable mentionsit. B71belongs neighboringNA-H PDFcolumn. E-PCIE certificate not accepted forG-H; no carrier/countrycertification or linkbudget/radio behavior."
+    },
+    {
+      "id": "network-capabilities",
+      "label": "原厂协议/速率声明",
+      "value": {
+        "articleProtocols": "TCP/IP/IPV4/IPV6/ Multi-PDP/FTP/FTPS/HTTP/ HTTPS/DNS",
+        "vendorLTEmaxMbps": {
+          "downlink": 150,
+          "uplink": 50
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "modem-datasheet"
+      ],
+      "notes": "Manufacturercapabilities only; no implementednetwork/SIM/UARTprotocoltiming, throughput, voice or GNSSmodel."
+    },
+    {
+      "id": "topology",
+      "label": "多模块/菊链/Hub/跨品牌方案边界",
+      "value": {
+        "stack": "SharedM5Bus30 requires explicit hostUARTGPIO/memory/power/physicalclearance arbitration. Antenna/SMA extend beyond54mmcase; actualstackfit unknown.",
+        "daisyChain": "Rear/topheaders are sharedhostbus access, not an independentUARTswitch/router; no arbitrarymultipleLTE modules on oneUART accepted.",
+        "hub": "No onboardGrove/Qwiic/I2CHub. GPIO/I2CHub cannot substituteUART/RF/SIM or supplytranslation.",
+        "crossBrand": "No nativeGrove/Qwiic connector; fourwire similarity does not establishUART5–12V/MBus/SMA compatibility.",
+        "power": "External5–12V and package3.4–4.2V cannot be merged with Grove/Qwiic3.3/5V domains.",
+        "simulator": "Visualinspection only. Allanchors disabled until exactpin1/hostroute/voltage/fit verified; no guest or networkbackend."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review",
+        "schematic",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "host-fixture",
+      "label": "原厂宿主EasyLoader静态证据",
+      "value": {
+        "format": "WindowsPE .NET byte resources statically parsed; never executed",
+        "embeddedByteResources": [
+          {
+            "name": "firmware",
+            "resourceType": 32,
+            "originalExeDataOffset": 4996423,
+            "bytes": 429712,
+            "sha256": "f522d56f9c378e84de9530650bae36a55ebc5d26497ed42a1a31c5d7a54abf66"
+          },
+          {
+            "name": "esptool",
+            "resourceType": 32,
+            "originalExeDataOffset": 14002,
+            "bytes": 4982416,
+            "sha256": "7afe4789e619f0481edf25ff2a2d937ab16f3a1b72c4ba79bec6cfa496bd0a5f"
+          }
+        ],
+        "mergedHostFlash": {
+          "bytes": 429712,
+          "sha256": "f522d56f9c378e84de9530650bae36a55ebc5d26497ed42a1a31c5d7a54abf66",
+          "images": [
+            {
+              "role": "bootloader",
+              "relativeOffsetHex": "0x0",
+              "flashOffsetHex": "0x1000",
+              "bytes": 18608,
+              "sha256": "da6a1e3206114f0d70281be1b4c17aab9fb00ead5b12f463c986b18f7ffacc11",
+              "segments": [
+                {
+                  "loadAddressHex": "0x3fff0018",
+                  "bytes": 4,
+                  "dataSha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+                },
+                {
+                  "loadAddressHex": "0x3fff001c",
+                  "bytes": 1216,
+                  "dataSha256": "bfc0689867c6199b1fc0a93fd0353e400fcfad102f73b7a1ee414fb9d20cbe74"
+                },
+                {
+                  "loadAddressHex": "0x40078000",
+                  "bytes": 10864,
+                  "dataSha256": "38635b77de13f4584cb83eb87ebcd7c3289cdfa957d5ba71bd2d3f8f14a997b9"
+                },
+                {
+                  "loadAddressHex": "0x40080400",
+                  "bytes": 6432,
+                  "dataSha256": "318490f4f49eb5b2bf106de35714922144a6a71c69d66854676849fff0af6bd7"
+                }
+              ],
+              "entryAddressHex": "0x400806b8",
+              "imageXorChecksumVerified": true,
+              "appendedSha256Verified": true
+            },
+            {
+              "role": "application",
+              "relativeOffsetHex": "0xf000",
+              "flashOffsetHex": "0x10000",
+              "bytes": 368272,
+              "sha256": "eaa6226f8d66395653b14b6748ea7df913a26b9785e2a86e018826dcb84e7186",
+              "segments": [
+                {
+                  "loadAddressHex": "0x3f400020",
+                  "bytes": 150048,
+                  "dataSha256": "cb1de534ceecd749c47310ebf4cfad614fd13f6e632e1b2b76e3f717abfcea39"
+                },
+                {
+                  "loadAddressHex": "0x3ffbdb60",
+                  "bytes": 8960,
+                  "dataSha256": "bb0ae68b2a2a95e9d496dc6bdb81aa10a6cfa350a8c5d21cca5ed6ebd6997079"
+                },
+                {
+                  "loadAddressHex": "0x40080000",
+                  "bytes": 1024,
+                  "dataSha256": "e1237c575239878923e4ed28c45f46eab0bc7c0ef8bec6317bf9bb8269cfbdbd"
+                },
+                {
+                  "loadAddressHex": "0x40080400",
+                  "bytes": 36536,
+                  "dataSha256": "886e7d3d7e73f5180fa6d0dcc12dfc13ed04d79d4d40715519ceba80cdfce1b7"
+                },
+                {
+                  "loadAddressHex": "0x400d0018",
+                  "bytes": 163020,
+                  "dataSha256": "0483fd510bce20aebf3c2cfece62ada146e7a38824174022fae0a206d681e4d4"
+                },
+                {
+                  "loadAddressHex": "0x400892b8",
+                  "bytes": 8568,
+                  "dataSha256": "463e56f4dbbf8727f9d719cbde6d1e565a5550af4b24c295071ebe8f930f2e8e"
+                }
+              ],
+              "entryAddressHex": "0x40081b60",
+              "imageXorChecksumVerified": true,
+              "appendedSha256Verified": true
+            }
+          ],
+          "partitions": [
+            {
+              "type": 1,
+              "subtype": 2,
+              "offsetHex": "0x9000",
+              "bytes": 20480,
+              "label": "nvs",
+              "flags": 0
+            },
+            {
+              "type": 1,
+              "subtype": 0,
+              "offsetHex": "0xe000",
+              "bytes": 8192,
+              "label": "otadata",
+              "flags": 0
+            },
+            {
+              "type": 0,
+              "subtype": 16,
+              "offsetHex": "0x10000",
+              "bytes": 1310720,
+              "label": "app0",
+              "flags": 0
+            },
+            {
+              "type": 0,
+              "subtype": 17,
+              "offsetHex": "0x150000",
+              "bytes": 1310720,
+              "label": "app1",
+              "flags": 0
+            },
+            {
+              "type": 1,
+              "subtype": 130,
+              "offsetHex": "0x290000",
+              "bytes": 1507328,
+              "label": "spiffs",
+              "flags": 0
+            }
+          ]
+        },
+        "espImageChipId": 0,
+        "exeExplicitESP32FlashArgument": true,
+        "containsATCommandToken": true,
+        "containsSIM7600Token": false,
+        "executed": false,
+        "flashed": false,
+        "guestExecuted": false,
+        "source": {
+          "id": "host-easyloader",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_COM_LTE.exe",
+          "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_COM_LTE.exe",
+          "status": "fetched",
+          "httpStatus": 200,
+          "fetchedAt": "2026-11-30T14:58:32.584346Z",
+          "mediaType": "application/octet-stream",
+          "bytes": 10445312,
+          "sha256": "50cb9e4823d61eed2249da46fee82cf0d5ea6a128b3554dba2a875e37b045e5e",
+          "archiveName": "host-easyloader.exe"
+        },
+        "reproducer": {
+          "file": "inspect-stack054-host-resources.py",
+          "sha256": "89f96659858b50ee6e3f1770aa98f7bce09481fe8e9a95845a968d2bbe417818"
+        },
+        "identityScope": "ExactM031-A article links this ESP32host utility; no SIM7600G-H baseband image identity or firmwareversion/run equivalence established."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-easyloader"
+      ],
+      "notes": "ExactlinkedWindowsPE downloaded10445312bytes and staticallyparsed, neverexecuted. Embedded429712byteESP32mergedflash with boot/app XOR+appendedSHA verified. This is hostfixture, not SIM7600baseband or guestboot acceptance."
+    },
+    {
+      "id": "host-api",
+      "label": "宿主Arduino/UIFlow来源范围",
+      "value": {
+        "exactSKU": "M031-A",
+        "hostExample": {
+          "path": "examples/Modules/COM_LTE/COM_LTE.ino",
+          "gitBlobSHA": "bcc9553b24b59928355f0af8d8f8e99a722cf73b",
+          "hostUART": {
+            "baud": 115200,
+            "dataBits": 8,
+            "parity": "none",
+            "stopBits": 1,
+            "RXGPIO": 5,
+            "TXGPIO": 13
+          },
+          "scope": "Actual source matches one Fire-safe alternativeUART pair, not any physicalhost/firmware execution certification."
+        },
+        "arduinoGuide": {
+          "title": "Module COMX LTE Arduino Tutorial",
+          "scope": "Exact linked tutorial retrieved; full article/code, samplephone/APN/network fields omitted."
+        },
+        "uiFlow1": {
+          "observedMethodNames": [
+            "lte.check_status",
+            "lte.enable_PDP_context",
+            "lte.get_gprs_network_registration",
+            "lte.get_network_registration",
+            "lte.get_single_quality",
+            "lte.http_get",
+            "lte.http_post",
+            "lte.http_terminate",
+            "lte.poweroff",
+            "lte.reset",
+            "lte.set_command_echo_mode"
+          ],
+          "scope": "Host API page only, not exact image or guest startup."
+        },
+        "uiFlow2": {
+          "className": "module.lte.LTEModule",
+          "constructorParameters": [
+            "id",
+            "tx",
+            "rx",
+            "verbose=False"
+          ],
+          "observedMethodNames": [
+            "active",
+            "connect",
+            "isconnected",
+            "ifconfig",
+            "chat",
+            "chat2",
+            "deinit"
+          ],
+          "scope": "UART/PPP API page, library/imageversion and modem/baseband firmware correspondence unknown; credential/example network values omitted."
+        },
+        "firmwareScope": {
+          "hostFixtureDownloadedAndStaticallyInspected": true,
+          "hostExampleCompiled": false,
+          "hostOrGuestExecuted": false,
+          "modemBasebandImageEstablished": false,
+          "exactUIFlowImageDownloaded": false,
+          "exactXiaozhiImageEstablished": false,
+          "radioSIMVoicePowerRoutesImplemented": false,
+          "scope": "Exact product linked sources plus separate category snapshot only, no global absence claim."
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-arduino-guide",
+        "host-example",
+        "host-uiflow1-docs",
+        "host-uiflow2-docs"
+      ],
+      "notes": "UART1152008N1RX5/TX13 actualsource; UIFlow1/2 API names only. No image/library/modemfirmware correspondence, build or startup. ExampleAPN/phone/network values excluded."
+    },
+    {
+      "id": "cad-audit",
+      "label": "原厂结构库实查",
+      "value": {
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "treeEntries": 1002,
+        "truncated": false,
+        "queries": [
+          "M031-A",
+          "Module COMX LTE",
+          "COM.LTE"
+        ],
+        "exactMatches": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-hardware-tree-audit"
+      ],
+      "notes": "Actual complete1002-entrypinnedtree reusedreadonly at originalUTC/SHA. No exactCAD accepted; not a global repositoryabsence claim."
+    },
+    {
+      "id": "burner-audit",
+      "label": "M5Burner精确类别调查",
+      "value": {
+        "snapshotCategories": 55,
+        "queries": [
+          "M031-A",
+          "Module COMX LTE",
+          "COM.LTE"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Categorylayer only, no firmware-list traversal or globalabsence claim."
+    },
+    {
+      "id": "privacy",
+      "label": "参考源最小化",
+      "value": "Raw unit-coded detached-card photos/poster and package/application images excluded. Own mainbody oblique kept by source-pixel crop; grayinstalledshield has identitypanelRGBAzero including all modelname pixels and adjacentpadrows; only outercontext/codefreegreenback remain.",
+      "basis": "official",
+      "sourceIds": [
+        "interface-review",
+        "photo-2",
+        "photo-6"
+      ],
+      "notes": "Safev3 entiregraypackage+adjacentpadpanel[252,292,544,586]RGBAzero; no hiddenRGB or modelnamewindow retained. Mainbodycrop excludes detachedunitcodedcard. No unmaskedoldphoto negative retained."
+    },
+    {
+      "id": "model-scope",
+      "label": "完整度",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "includedFunctionalResources": [
+          {
+            "item": "M031-A completecarrier+customSIM7600G-Hbreakout",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "scope": "Visibleenvelopes only, hiddeninterconnect/RF/PCBunknown"
+          },
+          {
+            "item": "SMAantenna",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "scope": "Bounded exterior, size/hinge/thread/contact/radiator unknown"
+          }
+        ],
+        "ordinaryMechanicalResourceExcluded": "hexwrench",
+        "unmodeledFunctionalDetails": [
+          "HiddenwholeRFlead path andinterconnect",
+          "119pinLCC/LGAhiddenpattern andbaseband",
+          "SIM insertion/contactmapping",
+          "Switch/voice/network/power/current/thermal behavior"
+        ],
+        "noBehaviorImplemented": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "source-estimates",
+      "label": "照片有界估计",
+      "value": {
+        "topRowsXmm": [
+          17.8,
+          20.34
+        ],
+        "rearRowsXmm": [
+          18.5,
+          21.04
+        ],
+        "upperPostHeightMm": 6.0,
+        "poseDepthUncertaintyMm": 1.5,
+        "antennaPaddleMm": [
+          90,
+          12,
+          5.5
+        ],
+        "antennaUncertainty": "Approx±20%",
+        "completeVisualSizeMm": [
+          54.012,
+          72.8,
+          118.1
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-3",
+        "photo-4",
+        "photo-6",
+        "dimensions"
+      ],
+      "method": "Independent own44mmhole registration perface; custom13geometricpattern for greenboard. Finite sourceplanes exclude privacyregion/blueannotations and raisedcomponents.",
+      "uncertainty": "Hiddenlayout, cavitiesshape, postheight, antenna/routing/pose estimates; no calibrated1:1photo fit or physicalmating."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-pcb",
+      "label": "完整主/子PCB和119LGA隐藏焊点",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-2",
+        "modem-datasheet"
+      ]
+    },
+    {
+      "id": "local-pin1",
+      "label": "30P/定制13P/SIM/DC/音频/RF逐触点和镜像",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "interface-review",
+        "schematic"
+      ]
+    },
+    {
+      "id": "rf-route",
+      "label": "隐藏全RF路径、MAIN/GNSS、SMA性别/RP/螺纹/天线辐射",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-2",
+        "photo-3",
+        "photo-6"
+      ]
+    },
+    {
+      "id": "switch-behavior",
+      "label": "12DIP及供电选择行为/接点与宿主资源",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "interface-review"
+      ]
+    },
+    {
+      "id": "power-current",
+      "label": "多电源仲裁、限流、电流、热和瞬态",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "modem-datasheet"
+      ]
+    },
+    {
+      "id": "sim-network",
+      "label": "SIM/PPP/注册/语音/频段/运营商行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "modem-datasheet"
+      ]
+    },
+    {
+      "id": "host-fit",
+      "label": "具体宿主/堆叠间隙、真实插合和电气兼容",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "interface-review"
+      ]
+    },
+    {
+      "id": "firmware-version",
+      "label": "G/H后缀、宿主/UIFlow/基带版本对应及客体执行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-easyloader",
+        "host-uiflow2-docs",
+        "interface-review"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M031-A",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_COMX_LTE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:55:17Z",
+      "mediaType": "application/json",
+      "bytes": 13247,
+      "sha256": "7477b081ec422b341e9c09054cba869c518f7990d4f22fa9aa86c3c7773b5014",
+      "archiveName": "official-docs-excerpt.json",
+      "title": "M031-A docs",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M031-A\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module_COMX_LTE\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:55:17.824109Z\", \"mediaType\": \"text/html\", \"bytes\": 142619, \"sha256\": \"7c34a937729d950423ba1f3bbc47c4fdb54455df0f179af92c080705e7895b17\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum exact technical fields; full HTML private only.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:55:17.824109Z",
+      "kind": "product-page"
+    },
+    {
+      "id": "official-shop",
+      "url": "https://shop.m5stack.com/products/com-lte-modulesim7600g.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/com-lte-modulesim7600g.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:02Z",
+      "mediaType": "application/json",
+      "bytes": 1764,
+      "sha256": "bb5c4cc1677ffe592187e73ac4fd3ccd58c7a1445554d2d775d6a9220f43d34f",
+      "archiveName": "shop-image-assignment.json",
+      "title": "M031-A official-shop",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/com-lte-modulesim7600g.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/com-lte-modulesim7600g.json\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:02.967129Z\", \"mediaType\": \"application/json\", \"bytes\": 15306, \"sha256\": \"98143f6bf797a020215f9e37793576f07bf55a555002d968e22b91c2a831753c\", \"archiveName\": \"shop-product.json\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum SKU/photo assignment, commerce payload private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:02.967129Z",
+      "kind": "product-page"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_4b064398-edd9-4036-966e-62119c5dce3a.webp?v=1753763147",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_4b064398-edd9-4036-966e-62119c5dce3a.webp?v=1753763147",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:00Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43537,
+      "sha256": "f219984fc6a7993b043278a60606dca71e4718cfa3c1b076a80d9928a52cc99b",
+      "archiveName": "reference-photo-0.webp",
+      "title": "M031-A photo-0",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_4b064398-edd9-4036-966e-62119c5dce3a.webp?v=1753763147\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_4b064398-edd9-4036-966e-62119c5dce3a.webp?v=1753763147\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:00.560133Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 43713, \"sha256\": \"d7f96584175ed2972f0381bd22d128d9fd7b15d5ea8a83b8929ee8c28b2d9d3e\", \"archiveName\": \"shop-photo-4.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact technical target image; metadata removed with everyRGBA byte identical. Barecarrier is annotated reference, bluearrows are not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:00.560133Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_193abf37-b040-458f-98cc-55885343fdd1.webp?v=1753763147",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_193abf37-b040-458f-98cc-55885343fdd1.webp?v=1753763147",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 96806,
+      "sha256": "e895e75a379459399ec775c0f46794a645dcd09cf85c8df115d5f0962554c32d",
+      "archiveName": "reference-photo-1.webp",
+      "title": "M031-A photo-1",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_193abf37-b040-458f-98cc-55885343fdd1.webp?v=1753763147\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_193abf37-b040-458f-98cc-55885343fdd1.webp?v=1753763147\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:55.829832Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 96982, \"sha256\": \"46a660eb541e8317cdbcb709ea7bb87b740796d699465fbe78c50031f9349a44\", \"archiveName\": \"shop-photo-2.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact technical target image; metadata removed with everyRGBA byte identical. Barecarrier is annotated reference, bluearrows are not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:55.829832Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ddc68a36-1f0d-48b2-9488-404c1fc88f4a.webp?v=1753763147",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ddc68a36-1f0d-48b2-9488-404c1fc88f4a.webp?v=1753763147",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:56Z",
+      "mediaType": "image/png",
+      "bytes": 254673,
+      "sha256": "d943e7d48c87d9b35994e36d5baa9fdc75e785196bcd0d59e5fb0bc79d90af0c",
+      "archiveName": "reference-photo-2.png",
+      "title": "M031-A photo-2",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ddc68a36-1f0d-48b2-9488-404c1fc88f4a.webp?v=1753763147\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ddc68a36-1f0d-48b2-9488-404c1fc88f4a.webp?v=1753763147\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:56.887882Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 72388, \"sha256\": \"4915cab660ef9fb816787724b30e72b32850692335522fca42051d3b3b99f393\", \"archiveName\": \"shop-photo-3.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Privacy minimum derivative: identity panelRGBAzero, all other sourceRGBA unchanged. This is not a metadata-onlywholeimage equality claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:56.887882Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_31ac690f-7116-40b4-a078-000ccefb1d52.webp?v=1753763147",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_31ac690f-7116-40b4-a078-000ccefb1d52.webp?v=1753763147",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:00Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21619,
+      "sha256": "cca896f8597eb925d1f421283895427933c1081a134076e17b78ecc0c75e8c4e",
+      "archiveName": "reference-photo-3.webp",
+      "title": "M031-A photo-3",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_31ac690f-7116-40b4-a078-000ccefb1d52.webp?v=1753763147\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_31ac690f-7116-40b4-a078-000ccefb1d52.webp?v=1753763147\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:00.591825Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 21795, \"sha256\": \"94c41c284a4f6ddc74e215ac15dcd73360035ee0a6bb0b5b1b7981252cd1b489\", \"archiveName\": \"shop-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact technical target image; metadata removed with everyRGBA byte identical. Barecarrier is annotated reference, bluearrows are not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:00.591825Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_68c866d4-43f0-4266-8f57-fb0d90537da7.webp?v=1753763147",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_68c866d4-43f0-4266-8f57-fb0d90537da7.webp?v=1753763147",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:00Z",
+      "mediaType": "image/jpeg",
+      "bytes": 21144,
+      "sha256": "a881121945e250285abca5a7737eda9296d5bddd81a42be2a8e6e1a920f9c1f7",
+      "archiveName": "reference-photo-4.webp",
+      "title": "M031-A photo-4",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_68c866d4-43f0-4266-8f57-fb0d90537da7.webp?v=1753763147\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_68c866d4-43f0-4266-8f57-fb0d90537da7.webp?v=1753763147\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:00.615457Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 21320, \"sha256\": \"12b640dcfff661faddc8c8ca5af2434ffc9213c809a142a3f7a45eb26aa4ff77\", \"archiveName\": \"shop-photo-6.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact technical target image; metadata removed with everyRGBA byte identical. Barecarrier is annotated reference, bluearrows are not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:00.615457Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/942/M031-A-module.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/942/M031-A-module.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:15Z",
+      "mediaType": "image/jpg",
+      "bytes": 345138,
+      "sha256": "5d27107f87908b23a213e691476b2537ecfa84021864b05449fe15688f240d9d",
+      "archiveName": "reference-photo-5.jpg",
+      "title": "M031-A photo-5",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-5\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/942/M031-A-module.jpg\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/942/M031-A-module.jpg\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:15.671162Z\", \"mediaType\": \"image/jpg\", \"bytes\": 345138, \"sha256\": \"5d27107f87908b23a213e691476b2537ecfa84021864b05449fe15688f240d9d\", \"archiveName\": \"doc-image-5.jpg\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Exact technical target image; metadata removed with everyRGBA byte identical. Barecarrier is annotated reference, bluearrows are not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:15.671162Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:26Z",
+      "mediaType": "image/webp",
+      "bytes": 71164,
+      "sha256": "2af2c8cc6c5778a3cd6142f2eec8bb229a9448b56cbe1de6f73b3a8c1d11364b",
+      "archiveName": "reference-schematic.webp",
+      "title": "M031-A schematic",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-21\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_sch_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_sch_01.webp\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:26.343523Z\", \"mediaType\": \"image/webp\", \"bytes\": 71164, \"sha256\": \"2af2c8cc6c5778a3cd6142f2eec8bb229a9448b56cbe1de6f73b3a8c1d11364b\", \"archiveName\": \"doc-image-21.webp\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Exact technical target image; metadata removed with everyRGBA byte identical. Barecarrier is annotated reference, bluearrows are not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:26.343523Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:26Z",
+      "mediaType": "image/png",
+      "bytes": 349551,
+      "sha256": "2290a740d4736447f1d752e58006b47034a100e41135c15b6745b812b33be4b2",
+      "archiveName": "reference-dimensions.png",
+      "title": "M031-A dimensions",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-22\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX_page_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX_page_01.png\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:26.833047Z\", \"mediaType\": \"image/jpg\", \"bytes\": 349551, \"sha256\": \"2290a740d4736447f1d752e58006b47034a100e41135c15b6745b812b33be4b2\", \"archiveName\": \"doc-image-22.png\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Exact technical target image; metadata removed with everyRGBA byte identical. Barecarrier is annotated reference, bluearrows are not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:26.833047Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "connector-guide",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_dc_power.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_dc_power.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:21Z",
+      "mediaType": "image/webp",
+      "bytes": 93548,
+      "sha256": "616f84e244b83d4549cfff5032a74b7a2ee06e360183abea7c9e710a3b281eb0",
+      "archiveName": "reference-connector-guide.webp",
+      "title": "M031-A connector-guide",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-18\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_dc_power.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_dc_power.webp\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:21.479824Z\", \"mediaType\": \"image/webp\", \"bytes\": 93548, \"sha256\": \"616f84e244b83d4549cfff5032a74b7a2ee06e360183abea7c9e710a3b281eb0\", \"archiveName\": \"doc-image-18.webp\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Exact technical target image; metadata removed with everyRGBA byte identical. Barecarrier is annotated reference, bluearrows are not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:21.479824Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_606de91f-f400-46b5-9c5d-380002fb3d2b.webp?v=1689322821",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_606de91f-f400-46b5-9c5d-380002fb3d2b.webp?v=1689322821",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:55Z",
+      "mediaType": "image/png",
+      "bytes": 115875,
+      "sha256": "767824aff9eb2d73eda8fac6377298aa8be15675f824b5a61c05496545160052",
+      "archiveName": "reference-photo-6.png",
+      "title": "M031-A photo-6",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-0\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_606de91f-f400-46b5-9c5d-380002fb3d2b.webp?v=1689322821\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_606de91f-f400-46b5-9c5d-380002fb3d2b.webp?v=1689322821\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:55.282755Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 54695, \"sha256\": \"c69f8f6e347306a382805b7ecfe10d00b3faf78fc63ac8682ffed343d78b3382\", \"archiveName\": \"shop-photo-0.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact mainbody convex-silhouette crop; detached whitecoded modem, logo/footer/background outside mainbody excluded. Original keptRGB/RGBA unchanged, outsidehull transparent. No sourceprinting reconstructed.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:55.282755Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "interface-review",
+      "url": "https://docs.m5stack.com/en/products/sku/M031-A",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_COMX_LTE",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:55:17Z",
+      "mediaType": "application/json",
+      "bytes": 3665,
+      "sha256": "e3afd4a6bfa151ec177f9520ba9257a2c07ddc50a4a37ecca385bb746a8019ee",
+      "archiveName": "reference-interface-review.json",
+      "title": "M031-A interface-review",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M031-A\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module_COMX_LTE\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:55:17.824109Z\", \"mediaType\": \"text/html\", \"bytes\": 142619, \"sha256\": \"7c34a937729d950423ba1f3bbc47c4fdb54455df0f179af92c080705e7895b17\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Own minimum article/schematic/drawing/photo facts. Source IDs docs/schematic/dimensions/photo0-6 provide individual context; no fullarticle mirror.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:55:17.824109Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-easyloader",
+      "title": "Exact linked M031-A host test utility, static resource inspection",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_COM_LTE.exe",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_COM_LTE.exe",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:32Z",
+      "mediaType": "application/json",
+      "bytes": 5250,
+      "sha256": "836da5fd3f76fd5eca3e7d6dc5cb0fb0169ec569df4d77a8d137d9a63a0f609e",
+      "archiveName": "reference-host-fixture-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-easyloader\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_COM_LTE.exe\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_COM_LTE.exe\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:32.584346Z\", \"mediaType\": \"application/octet-stream\", \"bytes\": 10445312, \"sha256\": \"50cb9e4823d61eed2249da46fee82cf0d5ea6a128b3554dba2a875e37b045e5e\", \"archiveName\": \"host-easyloader.exe\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Only numeric/configuration/package fields retained; original raw HTML/code/PDF/exe private, no user/network identifiers or sourcefooter.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:32.584346Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-example",
+      "title": "M031-A linked host-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/COM_LTE/COM_LTE.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/COM_LTE/COM_LTE.ino",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:53:28Z",
+      "mediaType": "application/json",
+      "bytes": 1964,
+      "sha256": "ab2ed36d440f9adc7029435063a30c72c078133930cc0031907f662adfaae340",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-example\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/COM_LTE/COM_LTE.ino\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/COM_LTE/COM_LTE.ino\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T15:53:28.071051Z\", \"mediaType\": \"text/plain\", \"bytes\": 10641, \"sha256\": \"2af4c0bcfb7d906ab5b46319495d5fe391e09a26866fbb86068d67e8f49da2e6\", \"archiveName\": \"host-example.ino\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Only numeric/configuration/package fields retained; original raw HTML/code/PDF/exe private, no user/network identifiers or sourcefooter.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T15:53:28.071051Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-arduino-guide",
+      "title": "M031-A linked host-arduino-guide",
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module_comx_lte",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/module/module_comx_lte",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:53:18Z",
+      "mediaType": "application/json",
+      "bytes": 1964,
+      "sha256": "ab2ed36d440f9adc7029435063a30c72c078133930cc0031907f662adfaae340",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-arduino-guide\", \"url\": \"https://docs.m5stack.com/en/arduino/projects/module/module_comx_lte\", \"resolvedUrl\": \"https://docs.m5stack.com/en/arduino/projects/module/module_comx_lte\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T15:53:18.225646Z\", \"mediaType\": \"text/html\", \"bytes\": 440321, \"sha256\": \"bebd80442fef43b6b3fcd4d3923b31f81d489c0289f4620742ae72ab86c557b2\", \"archiveName\": \"host-arduino-guide.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Only numeric/configuration/package fields retained; original raw HTML/code/PDF/exe private, no user/network identifiers or sourcefooter.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T15:53:18.225646Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-uiflow1-docs",
+      "title": "M031-A linked host-uiflow1-docs",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/comx_lte",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/comx_lte",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:53:18Z",
+      "mediaType": "application/json",
+      "bytes": 1964,
+      "sha256": "ab2ed36d440f9adc7029435063a30c72c078133930cc0031907f662adfaae340",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-uiflow1-docs\", \"url\": \"https://docs.m5stack.com/en/uiflow/blockly/module/comx_lte\", \"resolvedUrl\": \"https://docs.m5stack.com/en/uiflow/blockly/module/comx_lte\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T15:53:18.227399Z\", \"mediaType\": \"text/html\", \"bytes\": 271023, \"sha256\": \"789a0c7f0183c7fa703ceec1040826f065eac9e61a72e944346f51bab47320fc\", \"archiveName\": \"host-uiflow1-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Only numeric/configuration/package fields retained; original raw HTML/code/PDF/exe private, no user/network identifiers or sourcefooter.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T15:53:18.227399Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-uiflow2-docs",
+      "title": "M031-A linked host-uiflow2-docs",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/lte.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/lte.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:53:18Z",
+      "mediaType": "application/json",
+      "bytes": 1964,
+      "sha256": "ab2ed36d440f9adc7029435063a30c72c078133930cc0031907f662adfaae340",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-uiflow2-docs\", \"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/lte.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/lte.html\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T15:53:18.227842Z\", \"mediaType\": \"text/html\", \"bytes\": 79127, \"sha256\": \"398e068873a30045116c7fcb81a572bfdb3c732a0467ce90f58f8d8eceb0aecd\", \"archiveName\": \"host-uiflow2-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Only numeric/configuration/package fields retained; original raw HTML/code/PDF/exe private, no user/network identifiers or sourcefooter.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T15:53:18.227842Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "modem-datasheet",
+      "title": "Actual vendor SIM7600G-H package/bands minimum fields",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/SIM7600-H%20Series_SPEC_20200528.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/SIM7600-H%20Series_SPEC_20200528.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:58:30Z",
+      "mediaType": "application/json",
+      "bytes": 983,
+      "sha256": "3565f9fa802a0f13c2e63c0f066e305e1ff76abdd78b06046859d5646c2cc2b6",
+      "archiveName": "reference-sim7600gh-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-resource-2\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/SIM7600-H%20Series_SPEC_20200528.pdf\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/SIM7600-H%20Series_SPEC_20200528.pdf\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:58:30.538305Z\", \"mediaType\": \"application/pdf\", \"bytes\": 582607, \"sha256\": \"3a76026da3a9aaa90e4a05770323a945c842b1f40b4f4c2501569f94fe82228f\", \"archiveName\": \"doc-resource-2.pdf\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Only numeric/configuration/package fields retained; original raw HTML/code/PDF/exe private, no user/network identifiers or sourcefooter.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:58:30.538305Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:20Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "a078a994d2381f0576275aa9810b0549a3327e30f9c21c0876babdbd7411752b",
+      "archiveName": "burner-devices.json",
+      "title": "Official M5Burner public category metadata",
+      "kind": "firmware-metadata",
+      "notes": "Read-only category layer snapshot at original fetchedAt. Exact folded target aliases queried now; no firmware-list traversal, no global absence claim. Original completeJSON private; queried aliases/categories only, no firmware-list traversal.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:20.136470Z"
+    },
+    {
+      "id": "manufacturer-hardware-tree-audit",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "title": "Official M5_Hardware complete pinned tree",
+      "kind": "technical-resource",
+      "notes": "Read-only reuse of actual1002-entry pinnedtree at original fetchedAt. ExactSKU/name folded path queries; no external/global CAD absence claim. Complete originalJSON remains private; exact minimum audit receipt/matches in research/cad-search.json.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "docs",
+      "sourceId": "docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M031-A",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/com-lte-modulesim7600g.json",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/shop-image-assignment.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_4b064398-edd9-4036-966e-62119c5dce3a.webp?v=1753763147",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_193abf37-b040-458f-98cc-55885343fdd1.webp?v=1753763147",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ddc68a36-1f0d-48b2-9488-404c1fc88f4a.webp?v=1753763147",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-photo-2.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_31ac690f-7116-40b4-a078-000ccefb1d52.webp?v=1753763147",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_68c866d4-43f0-4266-8f57-fb0d90537da7.webp?v=1753763147",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/942/M031-A-module.jpg",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-photo-5.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_sch_01.webp",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-schematic.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/935/MODLUE-COMX_page_01.png",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-dimensions.png"
+    },
+    {
+      "id": "connector-guide",
+      "sourceId": "connector-guide",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/comx_lte/comx_lte_dc_power.webp",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-connector-guide.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_606de91f-f400-46b5-9c5d-380002fb3d2b.webp?v=1689322821",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-photo-6.png"
+    },
+    {
+      "id": "interface-review",
+      "sourceId": "interface-review",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M031-A",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-interface-review.json"
+    },
+    {
+      "id": "host-easyloader",
+      "sourceId": "host-easyloader",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_COM_LTE.exe",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-host-fixture-excerpt.json"
+    },
+    {
+      "id": "host-example",
+      "sourceId": "host-example",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Modules/COM_LTE/COM_LTE.ino",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-arduino-guide",
+      "sourceId": "host-arduino-guide",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module_comx_lte",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-uiflow1-docs",
+      "sourceId": "host-uiflow1-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/comx_lte",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-uiflow2-docs",
+      "sourceId": "host-uiflow2-docs",
+      "role": "source-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/lte.html",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "modem-datasheet",
+      "sourceId": "modem-datasheet",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/module/SIM7600-H%20Series_SPEC_20200528.pdf",
+      "localUrl": "./assets/m5stack-module-comx-lte-m031-a/reference-sim7600gh-excerpt.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M031-A主体/13位自定义SIM7600G-H子板/可见RF引线/随附SMA天线的有界外观；隐藏电路、PCB层叠、接触/基带固件与RF路线未知，未实现网络/电话/SIM/客体/开关/电源路由。",
+    "官方54×54×13.2mm按自身尺寸图为模块壳体，SMA向外9mm、上针和完整天线包围另列；天线/线缆/元件姿态和隐藏深度为照片估计，非制造/插合公差。",
+    "自身轮廓裁切斜照证实30根裸银色上公针；无M139黑色上绝缘条复用，正背各自注册，pin1/镜像/宿主逐脚对应未核，锚点全禁连。",
+    "子板13位为自身9+4观察及COMX图P1–P5的2+2+3+2+4，不是通用miniPCIe；G-H封装119pin不表示已重建隐藏LGA或信号模型。",
+    "Fire的G16/G17与PSRAM冲突，原文替代TX0/13、RX5/15；源host例RX5/TX13不构成实际运行、跨宿主兼容或接触验证。",
+    "外部5–12V、carrier+5.4V、宿主5V/3.3V和modem3.4–4.2V分开，S1/DIP选择和限流/电流/热未实现；不提供Grove/Qwiic/I2CHub直连。",
+    "灰盾完整金属封装及邻接pad行RGBA清零，不保留任何单位码/QR/型号像素；普通SIM7600G-H型号只记结构事实，独立金属材质不冒充源制造印字。蓝色教程箭头从物理贴图裁去，无未脱敏负例。",
+    "原文SIM7600G、照片G-H、邻型号SIM7600E-PCIE证书各自限定；区域表B71不在自身G/G-H列，不假定载波/地区/证书通用兼容。",
+    "真实PCB/子板未知面保UNKNOWN；仅source-bounded视觉，无浏览器GPU、1:1相机拟合、实机插合或宿主/基带guest启动验收。"
+  ]
+}

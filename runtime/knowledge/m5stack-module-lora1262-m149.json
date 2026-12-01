@@ -1,0 +1,1332 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-lora1262-m149",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-lora1262-m149",
+  "title": "M5Stack Module13.2 LoRa-1262 · M149",
+  "summary": "PARTIAL：M149自身壳/双MBus/13位选择开关/DC/MX1.25/RP-SMA及独立108mm天线外观；主板/Stamp未知内部、SPI/I2C/RF/供电与客体未实现，全部连接禁用。",
+  "summarySourceIds": [
+    "docs",
+    "interface-review"
+  ],
+  "updatedAt": "2026-11-30T19:30:59Z",
+  "hardwareRevision": "Exact M149 sourcePCB V1.0 / LoRa1262H; linked schematic MainV1.0 20260902, no shippedserial/revision inferred",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M149",
+    "roles": [
+      "SPI-LoRa-radio-module",
+      "I2C-IO-management",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确M149与两级功能芯片",
+      "value": {
+        "sku": "M149",
+        "product": "Module13.2 LoRa-1262",
+        "radio": "SX1262 on Stamp LoRa-1262",
+        "manager": "M5IOE1 fixedcustomIOfirmware",
+        "architecture": "Host MCU separate; SX1262 is RFtransceiver; M5IOE1 internalMCUarchitecture unspecified ininspectedmanual",
+        "notLoRaWANAcceptance": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "sx1262-datasheet",
+        "ioe1-datasheet"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "原厂裸壳、板高、整高与资源排布分开",
+      "value": {
+        "caseFootprintMm": [
+          54,
+          54
+        ],
+        "caseHeightMm": 13.2,
+        "casePlusPCBHeightMm": 14.2,
+        "completeWithoutAntennaMm": [
+          59.1,
+          54,
+          20.21
+        ],
+        "articleHeightMm": 20.2,
+        "antennaProjectionMm": 5.1,
+        "holePitchMm": 44,
+        "holeDiameterMm": 3
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "dimensions",
+        "interface-review"
+      ],
+      "unit": "mm",
+      "notes": "原图整高20.21，文案20.2；13.2壳、14.2含板均非针高。模型原生坐标实际54×59.1模块轴与文案59.1×54轴定义不同，未认定插合；整体约78.312×108×20.21是独立天线检查排布。"
+    },
+    {
+      "id": "resources",
+      "label": "随附功能件",
+      "value": {
+        "included": [
+          {
+            "item": "Module",
+            "quantity": 1
+          },
+          {
+            "item": "868MHz RP-SMA rubberantenna",
+            "quantity": 1,
+            "lengthMm": 108
+          }
+        ],
+        "batteryIncluded": false,
+        "antennaPose": "Detached visual inspection at all times; sourceestimated allocation andfold, no acceptedinsertion/RF"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-6",
+        "interface-review"
+      ]
+    },
+    {
+      "id": "radio",
+      "label": "原厂频段、调制和功率声明",
+      "value": {
+        "frequencyMHz": [
+          868,
+          923
+        ],
+        "antenna868MHzGainDbi": 3,
+        "TXMaximumDbm": 22,
+        "LoRaLowRateSensitivityDbm": -147,
+        "articleClaimedModes": [
+          "LoRa",
+          "FSK",
+          "GFSK",
+          "MSK",
+          "GMSK"
+        ],
+        "implementedModes": []
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "sx1262-datasheet"
+      ],
+      "notes": "原厂声明与RadioLib通用能力不当作本模拟器客体验收；非LoRaWAN/无线传播放行。"
+    },
+    {
+      "id": "pinmap",
+      "label": "原厂逐SKU逻辑MBus与Core列",
+      "value": {
+        "articleTables": [
+          [
+            [
+              "PIN",
+              "LEFT",
+              "RIGHT",
+              "PIN"
+            ],
+            [
+              "GND",
+              "1",
+              "2",
+              "IRQ (SW3)"
+            ],
+            [
+              "GND",
+              "3",
+              "4",
+              "BUSY (SW1)"
+            ],
+            [
+              "GND",
+              "5",
+              "6",
+              "EN"
+            ],
+            [
+              "MOSI",
+              "7",
+              "8",
+              "BUSY (SW1)"
+            ],
+            [
+              "MISO",
+              "9",
+              "10",
+              "IRQ (SW3)"
+            ],
+            [
+              "SCK",
+              "11",
+              "12",
+              "3V3"
+            ],
+            [
+              "",
+              "13",
+              "14",
+              ""
+            ],
+            [
+              "",
+              "15",
+              "16",
+              ""
+            ],
+            [
+              "SDA",
+              "17",
+              "18",
+              "SCL"
+            ],
+            [
+              "BUSY (SW1)",
+              "19",
+              "20",
+              "NSS (SW1)"
+            ],
+            [
+              "NSS (SW1)",
+              "21",
+              "22",
+              "BUSY (SW1)"
+            ],
+            [
+              "NSS (SW1)",
+              "23",
+              "24",
+              "NSS (SW1)"
+            ],
+            [
+              "HPWR",
+              "25",
+              "26",
+              "IRQ (SW3)"
+            ],
+            [
+              "HPWR",
+              "27",
+              "28",
+              "5V"
+            ],
+            [
+              "HPWR",
+              "29",
+              "30",
+              "VBAT"
+            ]
+          ],
+          [
+            [
+              "M5IOE1 Pin",
+              "Connected Signal",
+              "Function Description"
+            ],
+            [
+              "IO2",
+              "PY_IO2_LORA_RST",
+              "LoRa module reset"
+            ],
+            [
+              "IO3",
+              "PY_IO3_BYPASS",
+              "LoRa Bypass control"
+            ],
+            [
+              "IO5",
+              "PY_IO5_PWR_EN",
+              "3.3V power enable"
+            ],
+            [
+              "I2C_SDA",
+              "SDA",
+              "I2C data"
+            ],
+            [
+              "I2C_SCL",
+              "SCL",
+              "I2C clock"
+            ],
+            [
+              "ADD_SEL",
+              "ADD_SEL",
+              "I2C address selection"
+            ]
+          ],
+          [
+            [
+              "A",
+              "B",
+              "I2C Address"
+            ],
+            [
+              "0",
+              "0",
+              "0x74"
+            ],
+            [
+              "1",
+              "0",
+              "0x73"
+            ],
+            [
+              "0",
+              "1",
+              "0x72"
+            ],
+            [
+              "1",
+              "1",
+              "0x71"
+            ]
+          ]
+        ],
+        "switchPositions": {
+          "SW1": 8,
+          "SW3": 3,
+          "SW2": 2,
+          "I2CAddressTable": [
+            {
+              "A": 0,
+              "B": 0,
+              "address": "0x74"
+            },
+            {
+              "A": 1,
+              "B": 0,
+              "address": "0x73"
+            },
+            {
+              "A": 0,
+              "B": 1,
+              "address": "0x72"
+            },
+            {
+              "A": 1,
+              "B": 1,
+              "address": "0x71"
+            }
+          ]
+        },
+        "physicalPin1AndMirror": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-4",
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "自身PCB的Core/Core2/Core3列与M5Bus逻辑针号分别保，背视不直接当正视；未选定有效NSS/BUSY/IRQ组合。"
+    },
+    {
+      "id": "io-manager",
+      "label": "M5IOE1能力与本模块用途",
+      "value": {
+        "componentManual": {
+          "version": "V1.4",
+          "GPIO": 14,
+          "protectedRAMBytes": 32,
+          "defaultI2Ckhz": 100,
+          "optionalI2Ckhz": 400,
+          "componentAddressRange": [
+            "0x6F",
+            "0x76"
+          ]
+        },
+        "moduleSwitchSubset": [
+          {
+            "A": 0,
+            "B": 0,
+            "address": "0x74"
+          },
+          {
+            "A": 1,
+            "B": 0,
+            "address": "0x73"
+          },
+          {
+            "A": 0,
+            "B": 1,
+            "address": "0x72"
+          },
+          {
+            "A": 1,
+            "B": 1,
+            "address": "0x71"
+          }
+        ],
+        "moduleGPIO": {
+          "IO2": "LoRaRST",
+          "IO3": "BYPASS",
+          "IO5": "PWR_EN"
+        },
+        "internalFactoryImage": "not identified",
+        "hostFirmware": "separate"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "ioe1-datasheet",
+        "host-m5ioe1-src-m5ioe1-h",
+        "host-m5ioe1-src-m5ioe1-cpp"
+      ],
+      "notes": "不是把M5IOE1当无MCU被动Hub；32字节保护RAM不当其全芯片内存规格。"
+    },
+    {
+      "id": "power",
+      "label": "DC与电池和逻辑电源分域",
+      "value": {
+        "DC": "9-24V centerpositive DC5521",
+        "battery": "MX1.25-2P nominal3.7V tiedMBusBAT; hostboost required for wholehost",
+        "independentDomains": [
+          "BUS_5V",
+          "BUS_3V3",
+          "VCC_3V3",
+          "VBAT",
+          "HPWR",
+          "GND"
+        ],
+        "managerControls": {
+          "IO2": "LoRaRST",
+          "IO3": "BYPASS",
+          "IO5": "PWR_EN"
+        },
+        "boostNotInvented": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "DC9–24V/中心正极为原厂声明，MX1.25电池接M5Bus BAT，整机供电需主控升压；未实现电池、充电/升压、二极管/掉电/电流热路由。"
+    },
+    {
+      "id": "source-current",
+      "label": "原厂工况电流保留",
+      "value": {
+        "rawSpecificationTable": [
+          [
+            "Specification",
+            "Parameter"
+          ],
+          [
+            "LoRa Module",
+            "Stamp LoRa-1262"
+          ],
+          [
+            "Operating Frequency Band",
+            "868 ~ 923 MHz"
+          ],
+          [
+            "Communication Interface",
+            "SPI"
+          ],
+          [
+            "Antenna Specification",
+            "Length 108mm, Connector Type RP-SMA (Inner Thread Inner Hole), Operating Frequency Band 868 MHz, Gain 3dBi"
+          ],
+          [
+            "Supported Modulation Modes",
+            "LoRa / FSK / GFSK / MSK / GMSK"
+          ],
+          [
+            "Transmit Power",
+            "Maximum approximately +22 dBm"
+          ],
+          [
+            "Receive Sensitivity",
+            "-147 dBm (LoRa Low-Rate Mode)"
+          ],
+          [
+            "Antenna Connector",
+            "RP-SMA Female"
+          ],
+          [
+            "Operating Power Consumption",
+            "LoRa module maximum power data transmission:Transmit: 4.2V @ 277.45 mA / 5V @ 137.10 mA / 12V @ 71.38 mAReceive: 4.2V @ 174.52 mA / 5V @ 9.94 mA / 12V @ 4.5 mA"
+          ],
+          [
+            "IO Expansion Chip I2C Address",
+            "0x71 ~ 0x74, controlled by DIP switch"
+          ],
+          [
+            "Standby Power Consumption",
+            "LoRa module standby or sleep: 4.2V @ 79.4 uA / 5V @ 693.03 uA / 12V @ 1.06 mALoRa module power off: 5V @ 2.76 uA"
+          ],
+          [
+            "DC Power Port",
+            "Input: DC 9–24V, compatible with DC5521 (5.5 × 2.1 mm) plug, center positive"
+          ],
+          [
+            "Battery Holder Specification",
+            "MX1.25-2P"
+          ],
+          [
+            "Product Size",
+            "59.1 x 54.0 x 20.2mm"
+          ],
+          [
+            "Product Weight",
+            "23.5g (excluding antenna)"
+          ],
+          [
+            "Package Size",
+            "65.0 x 90.0 x 25.0mm"
+          ],
+          [
+            "Gross Weight",
+            "38.3g"
+          ]
+        ],
+        "acceptedCurrentBudget": null
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "4.2V RX174.52mA与5V RX9.94mA等原始工况不擅自改值，不能从表推总线供电或多堆叠安全预算。"
+    },
+    {
+      "id": "topology",
+      "label": "堆叠与跨品牌边界",
+      "value": {
+        "MBus": "Exact own SPI/power logicalpin table retained, no accepted3Dpin1/mirror",
+        "stacking": "Different M5IOE1 I2C address alone does not isolate SPI select/busy/irq or avoid shared pin/current conflicts",
+        "otherBrands": "No Grove/Qwiic connector; MBus/RP-SMA/analog battery cannot imply crossbrand adapter compatibility",
+        "guestImplemented": false,
+        "physicalFit": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "不同I2C扩展地址并不自动隔离SPI片选/BUSY/IRQ和电源争用；没有Grove/Qwiic口，不通过外观或天线螺纹推跨品牌电气兼容。"
+    },
+    {
+      "id": "host-and-factory",
+      "label": "真实官方链接与出厂调查",
+      "value": {
+        "arduino": "Exact linkedhostguide and fixedRadioLibdriver",
+        "m5ioe1": "Exact fixedM5StackM5IOE1source+license retained",
+        "UIFlow": "Exactlinkedmodule API docs",
+        "xiaozhi": "No exactM149factory mapping identified inactualinspected sources",
+        "factoryImage": "No M149/M5IOE1 image identified ininspected linked docs/code or finite55Burnercategories; not a globalabsence claim",
+        "watchlistRole": "Referenceonly, no guestboard/imageaccepted"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-guide",
+        "uiflow-guide",
+        "host-radiolib-src-modules-sx126x-sx1262-h",
+        "host-m5ioe1-library-properties",
+        "manufacturer-burner-category-audit"
+      ]
+    },
+    {
+      "id": "host-pins",
+      "label": "官方CoreS3示例只作主机参考",
+      "value": {
+        "IOE1Address": "0x74",
+        "NSS": 1,
+        "BUSY": 2,
+        "IRQ": 10,
+        "radioReset": "M5IOE1 IO2; RadioLib RADIOLIB_NC",
+        "bypass": "IO3",
+        "powerEnable": "IO5",
+        "example": {
+          "frequencyMHz": 868,
+          "bandwidthKhz": 125,
+          "spreadingFactor": 12,
+          "codingRate": "4/5",
+          "syncWord": "0x34",
+          "preambleSymbols": 20
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-guide"
+      ],
+      "notes": "仅该主机/开关例程，未从其推出其他Core、扩展GPIO、factory镜像或客体运行通过。"
+    },
+    {
+      "id": "source-geometry",
+      "label": "可复现外观与未知范围",
+      "value": {
+        "method": "Ownphotos andonepagesizedrawing; noexactmatchingCADinfixedtree",
+        "producer": {
+          "file": "tools/rebuild-stack058-m149.py",
+          "sha256": "49659927adec0fbb4a108af9f2813af5e14fadc6ba5bb90fefd4de75ccfb1bf0",
+          "helperFile": "tools/rebuild-stack051-k012c.py",
+          "helperSha256": "cc33fb422e76ecfe7ba307126acfb3fee8a067d7cd88f9fcd42be545d0df1403",
+          "upstreamHelperFile": "tools/resume-k116-common-v1.py",
+          "upstreamHelperSha256": "0329c1eff5a9eae4570ee5e0bac071d4068a2b824611b2556a2a15ba18660b56"
+        },
+        "completeResources": [
+          {
+            "module": 1
+          },
+          {
+            "antenna": 1
+          }
+        ],
+        "fullIncludedProductModeled": false,
+        "unknowns": [
+          "mainPCBhiddenface",
+          "Stampcarrierhiddenface",
+          "actualcopper/routes/internalantenna"
+        ],
+        "mating": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "manufacturer-fixed-tree-audit"
+      ],
+      "uncertainty": "XY anddepthphotoestimates ±1.4mm; no calibratedcamera/shape or manufacturingfit",
+      "method": "Own normalphoto44mmhole registration; finiteestimatedbodies andsourceUV/alpha, no manufacturingCAD/fit acceptance."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "physical-pin1",
+      "label": "逐口pin1、镜像、插入深度、螺纹插合与主机堆叠",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-4",
+        "photo-5",
+        "dimensions"
+      ],
+      "notes": "Unknown, not runtime or physical compatibility acceptance."
+    },
+    {
+      "id": "internal-pcb",
+      "label": "真实PCB层叠、铜路、隐藏器件和M5IOE1内部实现",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "ioe1-datasheet"
+      ],
+      "notes": "Unknown, not runtime or physical compatibility acceptance."
+    },
+    {
+      "id": "power-routing",
+      "label": "BAT/HPWR/3V3/5V/转换与多板供电电流热行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "docs"
+      ],
+      "notes": "Unknown, not runtime or physical compatibility acceptance."
+    },
+    {
+      "id": "rf-antenna",
+      "label": "天线导体/辐射、链路损耗、区域参数与网络协议",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "sx1262-datasheet"
+      ],
+      "notes": "Unknown, not runtime or physical compatibility acceptance."
+    },
+    {
+      "id": "factory",
+      "label": "独立M5IOE1 factory完整镜像/版本与本板相关性",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-guide",
+        "manufacturer-burner-category-audit"
+      ],
+      "notes": "Unknown, not runtime or physical compatibility acceptance."
+    },
+    {
+      "id": "guest",
+      "label": "SPI/I2C/DIP/IO管理/RF/主控和guest完整行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "host-guide"
+      ],
+      "notes": "Unknown, not runtime or physical compatibility acceptance."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M149",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_LoRa-1262",
+      "fetchedAt": "2026-11-30T16:20:12Z",
+      "mediaType": "application/json",
+      "id": "docs",
+      "title": "Exact M149 docs",
+      "status": "fetched",
+      "kind": "product-page",
+      "archiveName": "official-docs-excerpt.json",
+      "bytes": 5356,
+      "sha256": "8648ad162d5b087b5388ee46a477d163e131c5bf75fa6b9295daf53187a1a609",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/products/sku/M149\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_LoRa-1262\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:20:12.348284+00:00\", \"mediaType\": \"text/html\", \"bytes\": 141881, \"sha256\": \"072c816f50c28bcafdd3ec41bdf33247dcca20e7169a1327412df8115d2e08d9\", \"file\": \"official-docs.html\", \"kind\": \"official-docs\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum source tables and included quantities; no marketing paragraphs/footer.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:20:12.348284+00:00"
+    },
+    {
+      "url": "https://shop.m5stack.com/products/lora-module-13-2-sx1262.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/lora-module-13-2-sx1262.json",
+      "fetchedAt": "2026-11-30T16:20:27Z",
+      "mediaType": "application/json",
+      "id": "official-shop",
+      "title": "Exact M149 official-shop",
+      "status": "fetched",
+      "kind": "product-page",
+      "archiveName": "shop-image-assignment.json",
+      "bytes": 2488,
+      "sha256": "3e77ef65c2115930e681c76b5d4c2ab45b5bb1a4b0f0c96885313a2110af6f61",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://shop.m5stack.com/products/lora-module-13-2-sx1262.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/lora-module-13-2-sx1262.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:20:27.624439+00:00\", \"mediaType\": \"application/json\", \"bytes\": 17001, \"sha256\": \"770d9d788eb7550bfa7b3c899b477249a07e146ec5b6a45f6599f9d54b88f260\", \"file\": \"shop-product.json\", \"kind\": \"official-shop\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum exact SKU/image identity.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:20:27.624439+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_01.png",
+      "fetchedAt": "2026-11-30T16:20:34Z",
+      "mediaType": "image/png",
+      "id": "photo-0",
+      "title": "Exact M149 photo-0",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-0.png",
+      "bytes": 1487087,
+      "sha256": "31187904284e09fca0acd3da896818d3e7bdd41ac4cbbe66acd66054415acc89",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_01.png\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:20:34.963669+00:00\", \"mediaType\": \"image/jpg\", \"bytes\": 993855, \"sha256\": \"26792424a1cd1079a5ea49b97edc8cf70c8c012780337d5acb5c388807e4ccc5\", \"file\": \"docs-image-0.png\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:20:34.963669+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_02.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_02.webp",
+      "fetchedAt": "2026-11-30T16:20:45Z",
+      "mediaType": "image/png",
+      "id": "photo-1",
+      "title": "Exact M149 photo-1",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-1.png",
+      "bytes": 928563,
+      "sha256": "bd27b1015b733add96ee5a14b4e98b754cb294bae094f5d7edcb8a49e42ce369",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_02.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_02.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:20:45.658090+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 164316, \"sha256\": \"56f03f3563fbe9f15d00a0e836939af236c9e6e28f39074f0dd7c4fb5ab30a7e\", \"file\": \"docs-image-1.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:20:45.658090+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_04.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_04.webp",
+      "fetchedAt": "2026-11-30T16:21:01Z",
+      "mediaType": "image/png",
+      "id": "photo-2",
+      "title": "Exact M149 photo-2",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-2.png",
+      "bytes": 1011226,
+      "sha256": "cd3e2d145761dffa8bc9d7f4a6fddcb8a9316b006e1565b097538633d630bca4",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_04.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_04.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:01.361298+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 155944, \"sha256\": \"806af5724307995331ee2ba04419820c42bc319d046c35a7508af8017035e475\", \"file\": \"docs-image-3.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:01.361298+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_05.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_05.webp",
+      "fetchedAt": "2026-11-30T16:21:08Z",
+      "mediaType": "image/png",
+      "id": "photo-3",
+      "title": "Exact M149 photo-3",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-3.png",
+      "bytes": 829440,
+      "sha256": "f53947213f848ac46da4b9c316741e02ba84742dc442e48823d8c844f0d678dd",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_05.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_05.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:08.584109+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 122764, \"sha256\": \"582479d61724918884b41a1936ca4b0b9e5eac247930a60ecac3a7bedfcc7f49\", \"file\": \"docs-image-4.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:08.584109+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_06.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_06.webp",
+      "fetchedAt": "2026-11-30T16:21:17Z",
+      "mediaType": "image/png",
+      "id": "photo-4",
+      "title": "Exact M149 photo-4",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-4.png",
+      "bytes": 942729,
+      "sha256": "ccdf802ce893f41fa7065a6a1b62e61de912aa9ba7b15df98205acf66b94bd00",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_06.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_06.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:17.373744+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 167066, \"sha256\": \"8e00272a444d50cddd3cab80340ba42313e0c7e9b6b60b49fc71312e008e0ef9\", \"file\": \"docs-image-5.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:17.373744+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_07.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_07.webp",
+      "fetchedAt": "2026-11-30T16:21:22Z",
+      "mediaType": "image/png",
+      "id": "photo-5",
+      "title": "Exact M149 photo-5",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-5.png",
+      "bytes": 1089718,
+      "sha256": "d35c91cff6b8dad5406d0d8479810e4dc8d22653103568881222c8314f2ec522",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_07.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_07.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:22.359162+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 169706, \"sha256\": \"50fbe0ed9ba93881cc046c0c5b6d2a57a8e06fd15f5358a427f97e417f4f7015\", \"file\": \"docs-image-6.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:22.359162+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_08.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_08.webp",
+      "fetchedAt": "2026-11-30T16:21:27Z",
+      "mediaType": "image/png",
+      "id": "photo-6",
+      "title": "Exact M149 photo-6",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-6.png",
+      "bytes": 639470,
+      "sha256": "ebb318c5301b77f8c598ec3d772e5e2074eb722efbbb5f5dc4bc75a8aba5861b",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_08.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_08.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:27.185091+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 103424, \"sha256\": \"cc3b713d929e52ca6358eb00984809d189d5678032e66d46481f6493aada1c5f\", \"file\": \"docs-image-7.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:27.185091+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_09.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_09.webp",
+      "fetchedAt": "2026-11-30T16:21:32Z",
+      "mediaType": "image/png",
+      "id": "photo-7",
+      "title": "Exact M149 photo-7",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-7.png",
+      "bytes": 423619,
+      "sha256": "b4d116fc6e65bd821d383dddc90f18f67eac84abd669e3c9f64a334c927d7d7b",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_09.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_09.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:32.383296+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 73426, \"sha256\": \"3e67352bed5c46d8ba0ac05886f88ce06e41aed1e2e3664e81aa84747e1c1c78\", \"file\": \"docs-image-8.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:32.383296+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_10.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_10.webp",
+      "fetchedAt": "2026-11-30T16:21:37Z",
+      "mediaType": "image/png",
+      "id": "photo-8",
+      "title": "Exact M149 photo-8",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-8.png",
+      "bytes": 364375,
+      "sha256": "bc1dd08bbd0ef35ea617500d54b6dc91e037637058bbb3249b1b4fdeb4a5e4c4",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_10.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_10.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:37.389859+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 59406, \"sha256\": \"967bf460fe9eab8f3f75b33ad65e1647271d574402f025b36461f9d90eb6e277\", \"file\": \"docs-image-9.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:37.389859+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_11.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_11.webp",
+      "fetchedAt": "2026-11-30T16:21:42Z",
+      "mediaType": "image/png",
+      "id": "photo-9",
+      "title": "Exact M149 photo-9",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-9.png",
+      "bytes": 384581,
+      "sha256": "f73ee73cd2bb73897f445bee575add14d26149f13028f3ed36cbabd0ebfccfee",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_11.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_11.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:42.258668+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 69508, \"sha256\": \"8010f4d9f3a88130259459ee462d5160d0353b85c4863074325116e9abf73503\", \"file\": \"docs-image-10.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:42.258668+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_12.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_12.webp",
+      "fetchedAt": "2026-11-30T16:21:47Z",
+      "mediaType": "image/png",
+      "id": "photo-10",
+      "title": "Exact M149 photo-10",
+      "status": "fetched",
+      "kind": "reference-photo",
+      "archiveName": "reference-photo-10.png",
+      "bytes": 392607,
+      "sha256": "15f913bb8bb8b87d9184f95f8662c10412854803f25168998418c4dafcdce4fc",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_12.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_12.webp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:21:47.262947+00:00\", \"mediaType\": \"image/webp\", \"bytes\": 66480, \"sha256\": \"6f3deeea584d72aae3719828f304d5859cc7c72825504d978c2e524a6fbb741d\", \"file\": \"docs-image-11.webp\", \"kind\": \"official-docs-image\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Metadata-free lossless PNG; every original decoded RGBA byte unchanged. Product Stamp FCC/certification printing is not a decoded per-unit identifier.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:21:47.262947+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/SCH_Module13.2_LoRa1262_V1.0_2026_09_02_17_15_18.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/SCH_Module13.2_LoRa1262_V1.0_2026_09_02_17_15_18.pdf",
+      "fetchedAt": "2026-11-30T16:22:20Z",
+      "mediaType": "application/pdf",
+      "id": "schematic",
+      "title": "Exact M149 schematic",
+      "status": "fetched",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.pdf",
+      "bytes": 453900,
+      "sha256": "ac12e7fc58de0798b06186e5c2339f553d70f6d34e533a58b401c3d509feba84",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/SCH_Module13.2_LoRa1262_V1.0_2026_09_02_17_15_18.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/SCH_Module13.2_LoRa1262_V1.0_2026_09_02_17_15_18.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:22:20.313539+00:00\", \"mediaType\": \"application/pdf\", \"bytes\": 453900, \"sha256\": \"ac12e7fc58de0798b06186e5c2339f553d70f6d34e533a58b401c3d509feba84\", \"file\": \"linked-resource-0.pdf\", \"kind\": \"official-linked-resource\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Unmodified exact-target manufacturer one-page technical drawing, no package layout substituted.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:20.313539+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_model_size.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_model_size.pdf",
+      "fetchedAt": "2026-11-30T16:22:25Z",
+      "mediaType": "application/pdf",
+      "id": "dimensions",
+      "title": "Exact M149 dimensions",
+      "status": "fetched",
+      "kind": "technical-resource",
+      "archiveName": "reference-dimensions.pdf",
+      "bytes": 654813,
+      "sha256": "77d545867326141f75cde7332f0d040e0e4c8a7b67d1c5edc84027adcbb11c35",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_model_size.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_model_size.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:22:25.240743+00:00\", \"mediaType\": \"application/pdf\", \"bytes\": 654813, \"sha256\": \"77d545867326141f75cde7332f0d040e0e4c8a7b67d1c5edc84027adcbb11c35\", \"file\": \"linked-resource-1.pdf\", \"kind\": \"official-linked-resource\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Unmodified exact-target manufacturer one-page technical drawing, no package layout substituted.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:25.240743+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1177/DS_SX1261_2_V2-2.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1177/DS_SX1261_2_V2-2.pdf",
+      "fetchedAt": "2026-11-30T16:22:30Z",
+      "mediaType": "application/json",
+      "id": "sx1262-datasheet",
+      "title": "Exact M149 sx1262-datasheet",
+      "status": "fetched",
+      "kind": "technical-resource",
+      "archiveName": "reference-sx1262-datasheet-excerpt.json",
+      "bytes": 168,
+      "sha256": "8495f4d039a5abe421dc77405ef7bec000788ec75ee23e54f22b2d3d7717e307",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1177/DS_SX1261_2_V2-2.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1177/DS_SX1261_2_V2-2.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:22:30.515851+00:00\", \"mediaType\": \"application/pdf\", \"bytes\": 4459535, \"sha256\": \"6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2\", \"file\": \"linked-resource-2.pdf\", \"kind\": \"official-linked-resource\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum paraphrased component facts only; full PDF retained privately, no third-party full datasheet mirror.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:30.515851+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/IO_Expander_Datasheet_CN.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/IO_Expander_Datasheet_CN.pdf",
+      "fetchedAt": "2026-11-30T16:22:35Z",
+      "mediaType": "application/json",
+      "id": "ioe1-datasheet",
+      "title": "Exact M149 ioe1-datasheet",
+      "status": "fetched",
+      "kind": "technical-resource",
+      "archiveName": "reference-ioe1-datasheet-excerpt.json",
+      "bytes": 454,
+      "sha256": "a87e0decdf54e7c4ac55bdb18be1d152a08a76d989b8265ae37403fedb513fc2",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/IO_Expander_Datasheet_CN.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/IO_Expander_Datasheet_CN.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:22:35.654984+00:00\", \"mediaType\": \"application/pdf\", \"bytes\": 536628, \"sha256\": \"4848442f1eee4b7a163ea4305824dbe4548a1e1728fa7b66dfd4365727a4b74d\", \"file\": \"linked-resource-3.pdf\", \"kind\": \"official-linked-resource\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum paraphrased component facts only; full PDF retained privately, no third-party full datasheet mirror.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:35.654984+00:00"
+    },
+    {
+      "url": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/license.txt",
+      "resolvedUrl": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/license.txt",
+      "fetchedAt": "2026-11-30T19:02:06Z",
+      "mediaType": "text/plain",
+      "id": "host-radiolib-license-txt",
+      "title": "Exact M149 host-radiolib-license-txt",
+      "status": "fetched",
+      "kind": "source-code",
+      "archiveName": "host-radiolib-license.txt",
+      "bytes": 1068,
+      "sha256": "025378110a5679f82e8a59c19cf91b8ed760dc8752e5504596ef0c0592b8a3e8",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/license.txt\", \"resolvedUrl\": \"https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/license.txt\", \"fetchedAt\": \"2026-11-30T19:02:06.737Z\", \"mediaType\": \"text/plain\", \"bytes\": 1068, \"sha256\": \"025378110a5679f82e8a59c19cf91b8ed760dc8752e5504596ef0c0592b8a3e8\", \"file\": \"radiolib-license.txt\", \"gitBlobSha1\": \"201215f256b25b620461ad16e227ae2a5b32303f\", \"immutableRef\": \"5ff03caae22fe358e177ec59880a86a22bf08d5b\", \"repository\": \"jgromes/RadioLib\", \"retrievalMethod\": \"ActualGitHubconnectorUTF8response losslesslyreencoded andverified againstimmutableGitblob; no HTTPbody/header equivalenceclaimed.\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Actual UTF8 connector payload independently Git-blob-verified; licenses retained. Not an HTTP body equivalence claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T19:02:06.737Z"
+    },
+    {
+      "url": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.h",
+      "resolvedUrl": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.h",
+      "fetchedAt": "2026-11-30T19:02:06Z",
+      "mediaType": "text/plain",
+      "id": "host-radiolib-src-modules-sx126x-sx1262-h",
+      "title": "Exact M149 host-radiolib-src-modules-sx126x-sx1262-h",
+      "status": "fetched",
+      "kind": "source-code",
+      "archiveName": "host-radiolib-src-modules-SX126x-SX1262.h",
+      "bytes": 4594,
+      "sha256": "a2bfd6551cee569c2236175ac1b185cd2f631ac172bdd34ad6813c949a25c185",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.h\", \"resolvedUrl\": \"https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.h\", \"fetchedAt\": \"2026-11-30T19:02:06.738Z\", \"mediaType\": \"text/plain\", \"bytes\": 4594, \"sha256\": \"a2bfd6551cee569c2236175ac1b185cd2f631ac172bdd34ad6813c949a25c185\", \"file\": \"radiolib-src-modules-SX126x-SX1262.h\", \"gitBlobSha1\": \"d46db827f6830e9278614c0f77ea262b12affc70\", \"immutableRef\": \"5ff03caae22fe358e177ec59880a86a22bf08d5b\", \"repository\": \"jgromes/RadioLib\", \"retrievalMethod\": \"ActualGitHubconnectorUTF8response losslesslyreencoded andverified againstimmutableGitblob; no HTTPbody/header equivalenceclaimed.\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Actual UTF8 connector payload independently Git-blob-verified; licenses retained. Not an HTTP body equivalence claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T19:02:06.738Z"
+    },
+    {
+      "url": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.cpp",
+      "resolvedUrl": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.cpp",
+      "fetchedAt": "2026-11-30T19:02:07Z",
+      "mediaType": "text/plain",
+      "id": "host-radiolib-src-modules-sx126x-sx1262-cpp",
+      "title": "Exact M149 host-radiolib-src-modules-sx126x-sx1262-cpp",
+      "status": "fetched",
+      "kind": "source-code",
+      "archiveName": "host-radiolib-src-modules-SX126x-SX1262.cpp",
+      "bytes": 5926,
+      "sha256": "0fb89a9163769ba98dc845d25f32d0ef748d23d424a6d3d22bfce888178533a7",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.cpp\", \"resolvedUrl\": \"https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.cpp\", \"fetchedAt\": \"2026-11-30T19:02:07.859Z\", \"mediaType\": \"text/plain\", \"bytes\": 5926, \"sha256\": \"0fb89a9163769ba98dc845d25f32d0ef748d23d424a6d3d22bfce888178533a7\", \"file\": \"radiolib-src-modules-SX126x-SX1262.cpp\", \"gitBlobSha1\": \"9a4e53072d37e4c89a6bc425e1d4b92f14437835\", \"immutableRef\": \"5ff03caae22fe358e177ec59880a86a22bf08d5b\", \"repository\": \"jgromes/RadioLib\", \"retrievalMethod\": \"ActualGitHubconnectorUTF8response losslesslyreencoded andverified againstimmutableGitblob; no HTTPbody/header equivalenceclaimed.\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Actual UTF8 connector payload independently Git-blob-verified; licenses retained. Not an HTTP body equivalence claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T19:02:07.859Z"
+    },
+    {
+      "url": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX126x.h",
+      "resolvedUrl": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX126x.h",
+      "fetchedAt": "2026-11-30T19:02:07Z",
+      "mediaType": "text/plain",
+      "id": "host-radiolib-src-modules-sx126x-sx126x-h",
+      "title": "Exact M149 host-radiolib-src-modules-sx126x-sx126x-h",
+      "status": "fetched",
+      "kind": "source-code",
+      "archiveName": "host-radiolib-src-modules-SX126x-SX126x.h",
+      "bytes": 39115,
+      "sha256": "85efd9eb002ee5043866593c5b99ac19d2557fe0e70b1c7a8e554819cec0447f",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX126x.h\", \"resolvedUrl\": \"https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX126x.h\", \"fetchedAt\": \"2026-11-30T19:02:07.859Z\", \"mediaType\": \"text/plain\", \"bytes\": 39115, \"sha256\": \"85efd9eb002ee5043866593c5b99ac19d2557fe0e70b1c7a8e554819cec0447f\", \"file\": \"radiolib-src-modules-SX126x-SX126x.h\", \"gitBlobSha1\": \"527af167cc81cbe38103621c05d17fa2b4688718\", \"immutableRef\": \"5ff03caae22fe358e177ec59880a86a22bf08d5b\", \"repository\": \"jgromes/RadioLib\", \"retrievalMethod\": \"ActualGitHubconnectorUTF8response losslesslyreencoded andverified againstimmutableGitblob; no HTTPbody/header equivalenceclaimed.\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Actual UTF8 connector payload independently Git-blob-verified; licenses retained. Not an HTTP body equivalence claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T19:02:07.859Z"
+    },
+    {
+      "url": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/LICENSE",
+      "resolvedUrl": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/LICENSE",
+      "fetchedAt": "2026-11-30T19:02:08Z",
+      "mediaType": "text/plain",
+      "id": "host-m5ioe1-license",
+      "title": "Exact M149 host-m5ioe1-license",
+      "status": "fetched",
+      "kind": "source-code",
+      "archiveName": "host-m5ioe1-LICENSE",
+      "bytes": 1082,
+      "sha256": "2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/LICENSE\", \"resolvedUrl\": \"https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/LICENSE\", \"fetchedAt\": \"2026-11-30T19:02:08.795Z\", \"mediaType\": \"text/plain\", \"bytes\": 1082, \"sha256\": \"2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f\", \"file\": \"m5ioe1-LICENSE\", \"gitBlobSha1\": \"98d36b65fca012219f52e535a7bead896b23a8f3\", \"immutableRef\": \"8401119bf171cb8f906fbe22e7490989077bbee8\", \"repository\": \"m5stack/M5IOE1\", \"retrievalMethod\": \"ActualGitHubconnectorUTF8response losslesslyreencoded andverified againstimmutableGitblob; no HTTPbody/header equivalenceclaimed.\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Actual UTF8 connector payload independently Git-blob-verified; licenses retained. Not an HTTP body equivalence claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T19:02:08.795Z"
+    },
+    {
+      "url": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/library.properties",
+      "resolvedUrl": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/library.properties",
+      "fetchedAt": "2026-11-30T19:02:08Z",
+      "mediaType": "text/plain",
+      "id": "host-m5ioe1-library-properties",
+      "title": "Exact M149 host-m5ioe1-library-properties",
+      "status": "fetched",
+      "kind": "source-code",
+      "archiveName": "host-m5ioe1-library.properties",
+      "bytes": 301,
+      "sha256": "f4ac3c3557228e1877e3954e6200a74502d33fe795c7e8d0933b267f63bcedb3",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/library.properties\", \"resolvedUrl\": \"https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/library.properties\", \"fetchedAt\": \"2026-11-30T19:02:08.795Z\", \"mediaType\": \"text/plain\", \"bytes\": 301, \"sha256\": \"f4ac3c3557228e1877e3954e6200a74502d33fe795c7e8d0933b267f63bcedb3\", \"file\": \"m5ioe1-library.properties\", \"gitBlobSha1\": \"294ac951807e764a48d8318990f75dc3d0ab6c86\", \"immutableRef\": \"8401119bf171cb8f906fbe22e7490989077bbee8\", \"repository\": \"m5stack/M5IOE1\", \"retrievalMethod\": \"ActualGitHubconnectorUTF8response losslesslyreencoded andverified againstimmutableGitblob; no HTTPbody/header equivalenceclaimed.\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Actual UTF8 connector payload independently Git-blob-verified; licenses retained. Not an HTTP body equivalence claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T19:02:08.795Z"
+    },
+    {
+      "url": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.h",
+      "resolvedUrl": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.h",
+      "fetchedAt": "2026-11-30T19:02:09Z",
+      "mediaType": "text/plain",
+      "id": "host-m5ioe1-src-m5ioe1-h",
+      "title": "Exact M149 host-m5ioe1-src-m5ioe1-h",
+      "status": "fetched",
+      "kind": "source-code",
+      "archiveName": "host-m5ioe1-src-M5IOE1.h",
+      "bytes": 79427,
+      "sha256": "8ec726b0e8c5fe819f9c0534ae77f1c3761e0eb6a21ccf6a8bff45965f0a3410",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.h\", \"resolvedUrl\": \"https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.h\", \"fetchedAt\": \"2026-11-30T19:02:09.512Z\", \"mediaType\": \"text/plain\", \"bytes\": 79427, \"sha256\": \"8ec726b0e8c5fe819f9c0534ae77f1c3761e0eb6a21ccf6a8bff45965f0a3410\", \"file\": \"m5ioe1-src-M5IOE1.h\", \"gitBlobSha1\": \"bed8056612a270eb6607568a562f69436a7a5b89\", \"immutableRef\": \"8401119bf171cb8f906fbe22e7490989077bbee8\", \"repository\": \"m5stack/M5IOE1\", \"retrievalMethod\": \"ActualGitHubconnectorUTF8response losslesslyreencoded andverified againstimmutableGitblob; no HTTPbody/header equivalenceclaimed.\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Actual UTF8 connector payload independently Git-blob-verified; licenses retained. Not an HTTP body equivalence claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T19:02:09.512Z"
+    },
+    {
+      "url": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.cpp",
+      "resolvedUrl": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.cpp",
+      "fetchedAt": "2026-11-30T19:02:09Z",
+      "mediaType": "text/plain",
+      "id": "host-m5ioe1-src-m5ioe1-cpp",
+      "title": "Exact M149 host-m5ioe1-src-m5ioe1-cpp",
+      "status": "fetched",
+      "kind": "source-code",
+      "archiveName": "host-m5ioe1-src-M5IOE1.cpp",
+      "bytes": 181328,
+      "sha256": "42fc1ff3b041663d870736426c2aca4b8692d87cedff4c263b5cf4dfe52c15b6",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.cpp\", \"resolvedUrl\": \"https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.cpp\", \"fetchedAt\": \"2026-11-30T19:02:09.512Z\", \"mediaType\": \"text/plain\", \"bytes\": 181328, \"sha256\": \"42fc1ff3b041663d870736426c2aca4b8692d87cedff4c263b5cf4dfe52c15b6\", \"file\": \"m5ioe1-src-M5IOE1.cpp\", \"gitBlobSha1\": \"af98ac0cc5deebf3be18e84a0a42ffcd1e6b7de3\", \"immutableRef\": \"8401119bf171cb8f906fbe22e7490989077bbee8\", \"repository\": \"m5stack/M5IOE1\", \"retrievalMethod\": \"ActualGitHubconnectorUTF8response losslesslyreencoded andverified againstimmutableGitblob; no HTTPbody/header equivalenceclaimed.\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Actual UTF8 connector payload independently Git-blob-verified; licenses retained. Not an HTTP body equivalence claim.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T19:02:09.512Z"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module13.2_lora-1262",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/module/module13.2_lora-1262",
+      "fetchedAt": "2026-11-30T18:57:27Z",
+      "mediaType": "application/json",
+      "id": "host-guide",
+      "title": "Exact M149 host-guide",
+      "status": "fetched",
+      "kind": "firmware-metadata",
+      "archiveName": "reference-host-guide.json",
+      "bytes": 11128,
+      "sha256": "75bc1a4b7fc352cb7ac54f0a1377974aa2ce8663dd4575acc35423a9ec7774ea",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/arduino/projects/module/module13.2_lora-1262\", \"resolvedUrl\": \"https://docs.m5stack.com/en/arduino/projects/module/module13.2_lora-1262\", \"status\": 200, \"fetchedAt\": \"2026-11-30T18:57:27.974300+00:00\", \"mediaType\": \"text/html\", \"bytes\": 461675, \"sha256\": \"941a4d94a99b367b9e939647c1bd4aac7ba6d5cd5ba9781e5800508007fbe846\", \"file\": \"arduino-guide.html\", \"privateOnly\": true}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum exact linked host API/code examples; whole raw HTML remains private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:57:27.974300+00:00"
+    },
+    {
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/lora1262.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/lora1262.html",
+      "fetchedAt": "2026-11-30T18:57:27Z",
+      "mediaType": "application/json",
+      "id": "uiflow-guide",
+      "title": "Exact M149 uiflow-guide",
+      "status": "fetched",
+      "kind": "firmware-metadata",
+      "archiveName": "reference-uiflow-guide.json",
+      "bytes": 2693,
+      "sha256": "53acae0f211174c4f27349f3ed2e7c5f82a8157c50d7b61a6f37aec3cfeb3ce9",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/lora1262.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/lora1262.html\", \"status\": 200, \"fetchedAt\": \"2026-11-30T18:57:27.974927+00:00\", \"mediaType\": \"text/html\", \"bytes\": 80465, \"sha256\": \"be849ac70a4fd8c6b996632b393f593030823503ad6f0fd9e89104e4e074c7e0\", \"file\": \"uiflow-docs.html\", \"privateOnly\": true}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum exact linked host API/code examples; whole raw HTML remains private.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T18:57:27.974927+00:00"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M149",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_LoRa-1262",
+      "fetchedAt": "2026-11-30T16:20:12Z",
+      "mediaType": "application/json",
+      "id": "interface-review",
+      "title": "Exact M149 interface-review",
+      "status": "fetched",
+      "kind": "technical-resource",
+      "archiveName": "reference-interface-review.json",
+      "bytes": 2187,
+      "sha256": "fbcb542b3ef1296baf00b16e1dfb781906b5f738c87fd1d486e32f0b052e0fb4",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/products/sku/M149\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_LoRa-1262\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:20:12.348284+00:00\", \"mediaType\": \"text/html\", \"bytes\": 141881, \"sha256\": \"072c816f50c28bcafdd3ec41bdf33247dcca20e7169a1327412df8115d2e08d9\", \"file\": \"official-docs.html\", \"kind\": \"official-docs\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Cross-review own drawings/normalphotos/source tables; unknown electrical and mechanical insertion remain explicit.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:20:12.348284+00:00"
+    },
+    {
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "id": "manufacturer-fixed-tree-audit",
+      "title": "M149 manufacturer-fixed-tree-audit",
+      "kind": "technical-resource",
+      "notes": "Actual fixed officialGit tree finite search only; no exactM149 geometry/PCB/embeddedfootprint found inthis snapshot; relatedC6LoRa andCAP are otherhardware, not reused. FullprivateJSON notrepublished.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    },
+    {
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:20Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "a078a994d2381f0576275aa9810b0549a3327e30f9c21c0876babdbd7411752b",
+      "archiveName": "burner-devices.json",
+      "id": "manufacturer-burner-category-audit",
+      "title": "M149 manufacturer-burner-category-audit",
+      "kind": "technical-resource",
+      "notes": "Finite55devicecategorymetadata only; absence here is not a globalfirmwarecatalogsearch or proof nofactoryfirmware exists. SX1262host RadioLib andM5IOE1 library/docs were separatelyinspected; no modulefactoryimageidentified.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:20.136470Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "docs",
+      "sourceId": "docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M149",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/lora-module-13-2-sx1262.json",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/shop-image-assignment.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_01.png",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-0.png"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_02.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-1.png"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_04.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-2.png"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_05.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-3.png"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_06.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-4.png"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_07.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-5.png"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_08.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-6.png"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_09.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-7.png"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_10.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-8.png"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_11.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-9.png"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_main_pictures_12.webp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-photo-10.png"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/SCH_Module13.2_LoRa1262_V1.0_2026_09_02_17_15_18.pdf",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-schematic.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1277/M149_Module13.2_LoRa-1262_model_size.pdf",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-dimensions.pdf"
+    },
+    {
+      "id": "sx1262-datasheet",
+      "sourceId": "sx1262-datasheet",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1177/DS_SX1261_2_V2-2.pdf",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-sx1262-datasheet-excerpt.json"
+    },
+    {
+      "id": "ioe1-datasheet",
+      "sourceId": "ioe1-datasheet",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1210/IO_Expander_Datasheet_CN.pdf",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-ioe1-datasheet-excerpt.json"
+    },
+    {
+      "id": "host-radiolib-license-txt",
+      "sourceId": "host-radiolib-license-txt",
+      "role": "source-reference",
+      "url": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/license.txt",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/host-radiolib-license.txt"
+    },
+    {
+      "id": "host-radiolib-src-modules-sx126x-sx1262-h",
+      "sourceId": "host-radiolib-src-modules-sx126x-sx1262-h",
+      "role": "source-reference",
+      "url": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.h",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/host-radiolib-src-modules-SX126x-SX1262.h"
+    },
+    {
+      "id": "host-radiolib-src-modules-sx126x-sx1262-cpp",
+      "sourceId": "host-radiolib-src-modules-sx126x-sx1262-cpp",
+      "role": "source-reference",
+      "url": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX1262.cpp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/host-radiolib-src-modules-SX126x-SX1262.cpp"
+    },
+    {
+      "id": "host-radiolib-src-modules-sx126x-sx126x-h",
+      "sourceId": "host-radiolib-src-modules-sx126x-sx126x-h",
+      "role": "source-reference",
+      "url": "https://github.com/jgromes/RadioLib/blob/5ff03caae22fe358e177ec59880a86a22bf08d5b/src/modules/SX126x/SX126x.h",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/host-radiolib-src-modules-SX126x-SX126x.h"
+    },
+    {
+      "id": "host-m5ioe1-license",
+      "sourceId": "host-m5ioe1-license",
+      "role": "source-reference",
+      "url": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/LICENSE",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/host-m5ioe1-LICENSE"
+    },
+    {
+      "id": "host-m5ioe1-library-properties",
+      "sourceId": "host-m5ioe1-library-properties",
+      "role": "source-reference",
+      "url": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/library.properties",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/host-m5ioe1-library.properties"
+    },
+    {
+      "id": "host-m5ioe1-src-m5ioe1-h",
+      "sourceId": "host-m5ioe1-src-m5ioe1-h",
+      "role": "source-reference",
+      "url": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.h",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/host-m5ioe1-src-M5IOE1.h"
+    },
+    {
+      "id": "host-m5ioe1-src-m5ioe1-cpp",
+      "sourceId": "host-m5ioe1-src-m5ioe1-cpp",
+      "role": "source-reference",
+      "url": "https://github.com/m5stack/M5IOE1/blob/8401119bf171cb8f906fbe22e7490989077bbee8/src/M5IOE1.cpp",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/host-m5ioe1-src-M5IOE1.cpp"
+    },
+    {
+      "id": "host-guide",
+      "sourceId": "host-guide",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module13.2_lora-1262",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-host-guide.json"
+    },
+    {
+      "id": "uiflow-guide",
+      "sourceId": "uiflow-guide",
+      "role": "source-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/lora1262.html",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-uiflow-guide.json"
+    },
+    {
+      "id": "interface-review",
+      "sourceId": "interface-review",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M149",
+      "localUrl": "./assets/m5stack-module-lora1262-m149/reference-interface-review.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL static source-bounded exterior and two functional resources; no RF/SPI/I2C/power/host/guest execution or physical insertion acceptance.",
+    "All connectoranchors disabled: independent real localpin1, mirror, voltage/current path and insertion are unverified.",
+    "Case13.2, case+PCB14.2 and total20.21 drawing versus20.2 article kept separately; connector projection59.1 and108 antenna are not barecase dimensions.",
+    "Visible photos determine finite carriers only; actual PCB copper/layers, component heights/internalStamp/SX1262/IOE1 layout and antenna internal conductor unknown.",
+    "Module/base and detached included antenna all modeled; estimated hinge/shaft/connectormating not certified; no arbitrary stacking just because IOexpander addresses differ."
+  ]
+}

@@ -1,0 +1,1234 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-pwrcan-m139",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-pwrcan-m139",
+  "title": "M5Stack Module13.2 PwrCAN · M139",
+  "summary": "PARTIAL：M139主模块及可拔双8位DIP的PINMAP板有界外观；随附HT4P松配件和XT30线缆未建，客体/电源路由/开关行为/插合未实现。",
+  "summarySourceIds": [
+    "docs",
+    "interface-review",
+    "photo-9"
+  ],
+  "updatedAt": "2026-11-30T15:30:03Z",
+  "hardwareRevision": "M139; linkedschematic V1.0, exact boardphoto revision/hostAPIversion correspondence unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M139",
+    "roles": [
+      "isolated-can-rs485-module",
+      "high-voltage-power-bus",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/独立通道数",
+      "value": {
+        "sku": "M139",
+        "family": "Module13.2 PwrCAN",
+        "isolatedCANBuses": 1,
+        "CANConnectors": 2,
+        "isolatedRS485Buses": 1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review"
+      ],
+      "notes": "Two XT30 connectors share the sameCAN bus. Official shop title2-Ch is not adopted as two independentcontrollers."
+    },
+    {
+      "id": "dimensions",
+      "label": "官方主产品尺寸",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "depth": 19.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "dimensions"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "frame-dimensions",
+      "label": "自身尺寸图区分",
+      "value": {
+        "caseHeight": 13.2,
+        "wholeHeight": 19.7,
+        "cornerRadius": 5,
+        "mountingHolePitch": 44,
+        "mountingHoleDiameter": 3,
+        "XT30FaceSpan": 14,
+        "XT30SourceSideDimension": 5.4
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "unit": "mm",
+      "notes": "Nominal dimensions are independent from own photos; no nonuniform sourceCAD scaling or mating acceptance."
+    },
+    {
+      "id": "mass-temperature",
+      "label": "官方净重/工作温度",
+      "value": {
+        "netMassG": 27.8,
+        "operatingTemperatureC": [
+          0,
+          40
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "functional-includes",
+      "label": "原厂功能件",
+      "value": [
+        "1 x Module13.2 PwrCAN",
+        "1 x HT3.96-4P",
+        "1 x XT30(2+2)PW-M cable"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Both suppliedHT3.96-4P mate and XT30(2+2)PW-M cable are functional resources; explicitly unmodeled, not excluded as consumables."
+    },
+    {
+      "id": "interfaces",
+      "label": "接口/速率/节点来源",
+      "value": {
+        "CAN": {
+          "chip": "CA-IS3050G",
+          "speedMaxKbps": 1000,
+          "sourceNodes": 110,
+          "ports": "2xXT30(2+2)PW-M"
+        },
+        "RS485": {
+          "chip": "CA-IS3082W",
+          "speedMaxKbps": 512,
+          "sourceNodes": 256,
+          "port": "HT3.96-4P"
+        },
+        "DC": {
+          "inputV": [
+            9,
+            24
+          ],
+          "plugNominal": "DC5521 5.5x2.1mm",
+          "polarity": "centerpositive"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Manufacturer capabilities/test statements only; no implemented protocol timing, bus-node solver, real contact or throughput acceptance."
+    },
+    {
+      "id": "direct-high-power-bus",
+      "label": "外部电源直通",
+      "value": {
+        "voltageV": [
+          9,
+          24
+        ],
+        "DC": "DC5521centerpositive",
+        "powerContactsDC_HT_XT30": "Directly connected; output equals external input, no stepdown"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review",
+        "schematic"
+      ],
+      "notes": "DC/HT/XT power contacts are direct9–24V bus; output equals input. Never substitute Grove/Qwiic3.3/5V supply domains."
+    },
+    {
+      "id": "isolated-power-names",
+      "label": "自身电路图电源域",
+      "value": {
+        "rawInput": "HPWR",
+        "externalReturn": "ISO_GND",
+        "externalBuckOutput": "ISO_5V",
+        "isolatedHostOutput": "BUS_5V",
+        "hostReturn": "GND",
+        "hostLDO": "+3.3V",
+        "converter": "F0505S-2WR3",
+        "buck": "ME3116",
+        "hostLDOChip": "ME6211A33M3G",
+        "CAN": "CA-IS3050G",
+        "RS485": "CA-IS3082",
+        "CANTermination": "R7 120R via S1",
+        "RS485Termination": "R6 120R via S2",
+        "sourceIds": [
+          "schematic"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "External HPWR/ISO_GND -> ME3116 ISO_5V -> F0505S-2WR3 isolated BUS_5V/GND; host3.3V via ME6211. Preserve named domains, no simulated route/arbitration/thermal or current-limit claim."
+    },
+    {
+      "id": "manufacturer-load-measurement",
+      "label": "官方负载/功耗测试表",
+      "value": {
+        "outputLoadTable": [
+          [
+            "Parameter Category",
+            "Specifications"
+          ],
+          [
+            "Output Load Capacity",
+            "Isolated output maximum current: DC: 4.70V@218mA Non-isolated output maximum current: DC: 4.70V@1.1A"
+          ]
+        ],
+        "inputCurrentTable": [
+          [
+            "Parameter Category",
+            "Specifications"
+          ],
+          [
+            "Standby Current",
+            "DC 9V@30.94mA DC 12V@23.57mA DC 24V@10mA"
+          ],
+          [
+            "Operating Current (with host)",
+            "DC 9V@78.60mA DC 12V@65.54mA DC 24V@31mA"
+          ]
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Source DC4.70V@218mA isolated and4.70V@1.1A non-isolated test endpoints; these do not establish continuous current/thermal limits. Front paper9–24V@1.5A is a different input marking."
+    },
+    {
+      "id": "termination",
+      "label": "终端选择来源",
+      "value": {
+        "CAN": {
+          "resistor": "R7",
+          "resistanceOhm": 120,
+          "switch": "S1"
+        },
+        "RS485": {
+          "resistor": "R6",
+          "resistanceOhm": 120,
+          "switch": "S2"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "photo-3"
+      ],
+      "notes": "Two redsource selector bodies/sliders have fixed visual pose only. No statefultermination, current, line model or DIP behavior. Bus endpoints would require explicit termination review."
+    },
+    {
+      "id": "mbus-logical-table",
+      "label": "官方M5Bus30逻辑表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          "CAN_RX/485_RX (SW)"
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          ""
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          ""
+        ],
+        [
+          "",
+          "7",
+          "8",
+          ""
+        ],
+        [
+          "",
+          "9",
+          "10",
+          ""
+        ],
+        [
+          "",
+          "11",
+          "12",
+          "3V3"
+        ],
+        [
+          "",
+          "13",
+          "14",
+          ""
+        ],
+        [
+          "CAN_RX/485_RX (SW)",
+          "15",
+          "16",
+          "CAN_TX/485_TX (SW)"
+        ],
+        [
+          "",
+          "17",
+          "18",
+          ""
+        ],
+        [
+          "",
+          "19",
+          "20",
+          ""
+        ],
+        [
+          "CAN_TX/485_TX (SW)",
+          "21",
+          "22",
+          "CAN_RX/485_RX (SW)"
+        ],
+        [
+          "CAN_TX/485_TX (SW)",
+          "23",
+          "24",
+          "CAN_TX/485_TX (SW)"
+        ],
+        [
+          "",
+          "25",
+          "26",
+          "CAN_RX/485_RX (SW)"
+        ],
+        [
+          "",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "",
+          "29",
+          "30",
+          "BAT"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Source logicalLEFT/RIGHT table does not certify local3Dpin1, oppositeface mirror or exact host variant contacts."
+    },
+    {
+      "id": "pinmap-board",
+      "label": "双8位DIP/三宿主源表",
+      "value": {
+        "DIPOnMeans": "Line connected",
+        "CANandRS485MayNotUseDuplicateGPIO": true,
+        "sourceHostNames": [
+          "Core",
+          "Core2",
+          "CoreS3"
+        ],
+        "printedPinmapRows": [
+          {
+            "channel": 1,
+            "Core": 17,
+            "Core2": 14,
+            "CoreS3": 17
+          },
+          {
+            "channel": 2,
+            "Core": 15,
+            "Core2": 2,
+            "CoreS3": 13
+          },
+          {
+            "channel": 3,
+            "Core": 12,
+            "Core2": 27,
+            "CoreS3": 6
+          },
+          {
+            "channel": 4,
+            "Core": 0,
+            "Core2": 0,
+            "CoreS3": 0
+          },
+          {
+            "channel": 5,
+            "Core": 16,
+            "Core2": 13,
+            "CoreS3": 18
+          },
+          {
+            "channel": 6,
+            "Core": 13,
+            "Core2": 19,
+            "CoreS3": 7
+          },
+          {
+            "channel": 7,
+            "Core": 34,
+            "Core2": 34,
+            "CoreS3": 14
+          },
+          {
+            "channel": 8,
+            "Core": 35,
+            "Core2": 35,
+            "CoreS3": 10
+          }
+        ],
+        "printedBanks": [
+          "CAN Select",
+          "RS-485 Select"
+        ],
+        "sourceIds": [
+          "docs",
+          "pinmap-board"
+        ],
+        "physicalContactCorrespondenceVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "pinmap-board",
+        "interface-review"
+      ],
+      "notes": "Printed Core/Core2/CoreS3 CH1–8 source table retained. ON connects a line; CAN/RS485 selectedGPIOs must not duplicate. No simulatorGPIOswitch route/firmware behavior implemented."
+    },
+    {
+      "id": "physical-observations",
+      "label": "自身物理源观察",
+      "value": {
+        "topMalePosts": 30,
+        "rearVisibleWells": 30,
+        "routingSockets": [
+          6,
+          6
+        ],
+        "routingSocketSourceNames": [
+          "P5",
+          "P6"
+        ],
+        "routingDIPBanks": 2,
+        "slidersPerBank": 8,
+        "XT30ContactsPerPort": 4,
+        "HT396Contacts": 4
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-1",
+        "photo-3",
+        "photo-8",
+        "pinmap-board",
+        "schematic"
+      ],
+      "notes": "Both routingrows are Header6 in own schematic and source photograph, not a generic2x5 replacement. All3Dcontact mappings/anchors remain unverified/disabled."
+    },
+    {
+      "id": "topology-review",
+      "label": "多模块/菊链/Hub/跨品牌边界",
+      "value": {
+        "CANDaisyChain": "Two ports are one sharedbus, not separateCANchannels or a routinghub; source nodes/speed limits do not implement an electrical solver",
+        "multipleStackedModules": "Requires independent hostGPIO/nativeCAN/UART resource and power/fit review; no actual topology accepts it",
+        "termination": "Only endpoint-specific120Ω selection after fullbus wiring review, not automatically enable every module",
+        "hostCompatibility": "Printed Core/Core2/CoreS3 selections are source evidence; mechanicalfit, actualversion/rail limits and guest startup unverified",
+        "GroveQwiic": "No native Grove/Qwiic/I2Cport; HT4 carries highvoltage+RS485 and XT30 highvoltage+CAN, not a fourwire adapter assumption",
+        "hubs": "No I2CHub/GroveHub or mixedvoltage bridge implemented"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review",
+        "schematic",
+        "pinmap-board"
+      ],
+      "notes": "Source domain constraints and explicit simulator boundaries, not accepted connections."
+    },
+    {
+      "id": "source-cad-audit",
+      "label": "原厂结构库实查",
+      "value": {
+        "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "treeEntries": 1002,
+        "truncated": false,
+        "queries": [
+          "M139",
+          "Module13.2 PwrCAN",
+          "PWRCAN"
+        ],
+        "exactMatches": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-hardware-tree-audit"
+      ],
+      "notes": "Original complete1002-entry fetchedtree reused readonly at originalUTC/SHA. No targetCAD accepted; not a global externalrepository absence claim."
+    },
+    {
+      "id": "host-can-source-conflict",
+      "label": "链接的UnitCAN宿主例冲突",
+      "value": {
+        "linkTarget": "M5Stack examples/Unit/CAN/CAN.ino",
+        "defaultTXGPIO": 26,
+        "defaultRXGPIO": 36,
+        "speedKbps": 125,
+        "matchesOwnPrintedCoreCore2CoreS3Menu": false,
+        "reason": "GPIO26/36 pair is not in the observed M139 PINMAP board printed hostmenus; linked UnitCAN example is not a certified M139 firmware."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-can-example",
+        "pinmap-board"
+      ],
+      "notes": "Actual linked source has125Kbps/TX26/RX36, unlike own printedmenus. No compile, firmwareidentity or runnableM139 substitution."
+    },
+    {
+      "id": "host-rs485-example",
+      "label": "链接的RS485宿主示例",
+      "value": {
+        "linkTarget": "M5Stack examples/Unit/ISO485/ISO485.ino",
+        "baud": 115200,
+        "dataBits": 8,
+        "parity": "none",
+        "stopBits": 1,
+        "hostRXGPIO": 16,
+        "hostTXGPIO": 17,
+        "menuSource": "Core source menu can select corresponding pins, but no physical/firmware run accepted."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-rs485-example"
+      ],
+      "notes": "RX16/TX17 default1152008N1 source only, not guest execution."
+    },
+    {
+      "id": "uiflow2-source-conflict",
+      "label": "UIFlow2同页版本对应未决",
+      "value": {
+        "observedCANAPISignature": {
+          "parameters": [
+            "id",
+            "mode",
+            "tx",
+            "rx"
+          ],
+          "optional": [
+            "prescaler=32",
+            "sjw=3",
+            "bs1=15",
+            "bs2=4",
+            "triple_sampling=False"
+          ]
+        },
+        "observedCoreS3Example": {
+          "CANPositionalArgs": [
+            0,
+            17,
+            18,
+            "NORMAL"
+          ],
+          "CANKeywordBaudrate": 1000000,
+          "RS485": {
+            "id": 1,
+            "baudrate": 115200,
+            "bits": 8,
+            "parity": null,
+            "stop": 1,
+            "tx": 13,
+            "rx": 7
+          }
+        },
+        "observedMinimalCANExample": {
+          "positionalArgs": [
+            0,
+            "NORMAL",
+            13,
+            14
+          ]
+        },
+        "signatureExampleVersionMatchVerified": false,
+        "conflict": "Same page CoreS3 example uses different positional order and a baudrate keyword absent from shown API signature; exact firmware/library version correspondence unknown.",
+        "observedRS485APIMethodNames": [
+          "init",
+          "deinit",
+          "any",
+          "read",
+          "readinto",
+          "readline",
+          "write",
+          "sendbreak",
+          "flush",
+          "txdone"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-uiflow2-docs"
+      ],
+      "notes": "CoreS3 example constructor positionalorder and baudrate keyword differ from shownAPI signature/minimal example. No library/imageversion equivalence or boot accepted."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "固件身份调查范围",
+      "value": {
+        "exactArticleEasyLoaderLinkFound": false,
+        "independentM139MCUFirmwareEstablished": false,
+        "exactUIFlowHostImageDownloaded": false,
+        "exactXiaozhiImageEstablished": false,
+        "firmwareBinaryDownloads": 0,
+        "hostCompiled": false,
+        "hostExecuted": false,
+        "guestExecuted": false,
+        "busRoutesImplemented": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "host-can-example",
+        "host-rs485-example",
+        "host-uiflow2-docs"
+      ],
+      "notes": "StandaloneM139 programmableMCU/factory image not established by exact product sources. HostArduino/UIFlow references are separate targets; no generic host image substitution or global absence claim."
+    },
+    {
+      "id": "burner-survey",
+      "label": "M5Burner精确类别调查",
+      "value": {
+        "snapshotCategories": 55,
+        "queries": [
+          "M139",
+          "Module13.2 PwrCAN",
+          "PWRCAN"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Category layer only; no firmware-list traversal."
+    },
+    {
+      "id": "model-scope",
+      "label": "完整度",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "includedFunctionalResources": [
+          {
+            "item": "M139 mainmodule incl removablePINMAP board",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "scope": "Visible exterior bounded envelopes only"
+          }
+        ],
+        "unmodeledIncludedFunctionalResources": [
+          {
+            "item": "HT3.96-4P loosemate",
+            "packageQuantity": 1,
+            "modeledQuantity": 0
+          },
+          {
+            "item": "XT30(2+2)PW-M cable",
+            "packageQuantity": 1,
+            "modeledQuantity": 0
+          }
+        ],
+        "noBehaviorImplemented": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-9"
+      ]
+    },
+    {
+      "id": "photo-pose",
+      "label": "照片有界几何",
+      "value": {
+        "topRowsXmm": [
+          17.91,
+          20.45
+        ],
+        "rearRowsXmm": [
+          17.84,
+          20.38
+        ],
+        "rowCenterYmm": -0.4,
+        "routingLocalPitchEstimateMm": 2.08,
+        "registrationAndDepthUncertaintyMm": 1.5
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "photo-3",
+        "photo-8",
+        "dimensions"
+      ],
+      "method": "Each face independently registered to four own44mm hole centers; nominal2.54 MBuspitch, estimated2.08 routingpitch. Finite board/component/paper source patches on modeled carriers.",
+      "uncertainty": "Source parallax, outlines, cavity depths, hiddenheader/slider shapes are estimates; no manufacturing CAD, exact physicalmating or1:1camera calibration."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-pcb",
+      "label": "真实PCB层叠/完整元件布局/隐藏接触和细部",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-3"
+      ]
+    },
+    {
+      "id": "local-pin1",
+      "label": "30P/HT4/XT/DC/12位PINMAP路由的3D逐触点/镜像",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-3",
+        "photo-6"
+      ]
+    },
+    {
+      "id": "loose-includes",
+      "label": "随附HT4P松配件及XT30线缆的模型/隐藏夹持/尺寸",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-9"
+      ]
+    },
+    {
+      "id": "switch-routing",
+      "label": "16个DIP滑块与两120Ω选择开关的实际电气/客体行为",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "pinmap-board"
+      ]
+    },
+    {
+      "id": "power-routing",
+      "label": "HPWR/ISO5V/BUS5V/两地的供电仲裁、限流、电流、热",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic"
+      ]
+    },
+    {
+      "id": "host-fit",
+      "label": "具体宿主型号/多模块资源/机械和电气兼容",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "pinmap-board",
+        "docs"
+      ]
+    },
+    {
+      "id": "firmware-version",
+      "label": "链接Arduino管脚冲突、UIFlow2例/API签名对应版本和仿真启动",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-can-example",
+        "host-uiflow2-docs"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M139",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_PwrCAN",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:55:17Z",
+      "mediaType": "application/json",
+      "bytes": 8690,
+      "sha256": "bc766194a39731d4957ce6b1d992681eb97ab5fdd02839dbd5114bbf2bab7807",
+      "archiveName": "official-docs-excerpt.json",
+      "title": "M139 docs",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M139\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_PwrCAN\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:55:17.823431Z\", \"mediaType\": \"text/html\", \"bytes\": 140100, \"sha256\": \"a3eee74ca8ffe02a94727d02d915cd7a4544f1a02790891b56b580f4fb951be3\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal technical data extraction, full HTML private only.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:55:17.823431Z",
+      "kind": "product-page"
+    },
+    {
+      "id": "official-shop",
+      "url": "https://shop.m5stack.com/products/pwrcan-13-2-module-with-isolated-2-ch-can-1-ch-rs485.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/pwrcan-13-2-module-with-isolated-2-ch-can-1-ch-rs485.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:02Z",
+      "mediaType": "application/json",
+      "bytes": 2591,
+      "sha256": "51cbe6ccc2dc6ddb73f53e518629889b10d2841a6fccdebffeefe9109b46601e",
+      "archiveName": "shop-image-assignment.json",
+      "title": "M139 official-shop",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/pwrcan-13-2-module-with-isolated-2-ch-can-1-ch-rs485.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/pwrcan-13-2-module-with-isolated-2-ch-can-1-ch-rs485.json\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:02.966279Z\", \"mediaType\": \"application/json\", \"bytes\": 16645, \"sha256\": \"7ba20d22d54a3d6abe638064594b5a859f79ab15deac6849f4647ab874864f41\", \"archiveName\": \"shop-product.json\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum exact SKU/photo assignment, complete commerce JSON private only.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:02.966279Z",
+      "kind": "product-page"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_f09ad220-3fe4-4e02-9b70-d14f76eff42e.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_f09ad220-3fe4-4e02-9b70-d14f76eff42e.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 82081,
+      "sha256": "c91fd3ca046f1b13da50b2d1da0b9cfd5b639e66a18b5e29f2a916c97a5edbb6",
+      "archiveName": "reference-photo-0.webp",
+      "title": "M139 photo-0",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-0\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_f09ad220-3fe4-4e02-9b70-d14f76eff42e.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_f09ad220-3fe4-4e02-9b70-d14f76eff42e.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:09.719314Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 82257, \"sha256\": \"cefb19a5ebaf8c7e7aa3aa619830deae82c0a1395c8473bdb9a45872fa055ad7\", \"archiveName\": \"shop-photo-0.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:09.719314Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_f93246d7-df89-47b1-b9f5-c1238b7ae8bd.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_f93246d7-df89-47b1-b9f5-c1238b7ae8bd.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 67815,
+      "sha256": "efacd429f6f95e282104ad93ae1f0475a9362508a9353235c240cafcd02381d6",
+      "archiveName": "reference-photo-1.webp",
+      "title": "M139 photo-1",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_f93246d7-df89-47b1-b9f5-c1238b7ae8bd.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_f93246d7-df89-47b1-b9f5-c1238b7ae8bd.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:09.750693Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 67991, \"sha256\": \"7c86143111e962a6b44ff9353704d72f543bb93295771d7305f512a0ff9a40e6\", \"archiveName\": \"shop-photo-2.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:09.750693Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_8f51b972-4472-464e-b409-08445272008b.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_8f51b972-4472-464e-b409-08445272008b.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34392,
+      "sha256": "d4be8d946711631a9e882c4093d823e431436d7105b7215eea6d09505aa67b1a",
+      "archiveName": "reference-photo-2.webp",
+      "title": "M139 photo-2",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_8f51b972-4472-464e-b409-08445272008b.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_8f51b972-4472-464e-b409-08445272008b.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:09.752516Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 34568, \"sha256\": \"59c1578242461fa31fb40ae5ca361369d4254daf84adb669e3d665f3514452e6\", \"archiveName\": \"shop-photo-3.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:09.752516Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_e6646fb9-4c81-4dca-ada9-62943225cd77.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_e6646fb9-4c81-4dca-ada9-62943225cd77.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 62755,
+      "sha256": "eb78f595fde0df7c832e1b9f72ff85c325d28c0e15e0af33ad2f3509f4d25ac5",
+      "archiveName": "reference-photo-3.webp",
+      "title": "M139 photo-3",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_e6646fb9-4c81-4dca-ada9-62943225cd77.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_e6646fb9-4c81-4dca-ada9-62943225cd77.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:17.007282Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 62931, \"sha256\": \"5226be033a0550a979822b397a7c5923bef44cd856b0dc95bb26f4f4ba5d17d5\", \"archiveName\": \"shop-photo-5.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:17.007282Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_478f06a4-6e97-4f2c-86ce-170e79ba80da.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_478f06a4-6e97-4f2c-86ce-170e79ba80da.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 30363,
+      "sha256": "e069da68922ad10033ac4aacab59ddfd5eb8137f0dd0b258064cebf0e1ef0e80",
+      "archiveName": "reference-photo-4.webp",
+      "title": "M139 photo-4",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_478f06a4-6e97-4f2c-86ce-170e79ba80da.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_478f06a4-6e97-4f2c-86ce-170e79ba80da.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:17.046708Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 30539, \"sha256\": \"f415c6ad24c28bcbab0df7732bad5382cf0490b0f49dcd756630d9c04299d4da\", \"archiveName\": \"shop-photo-6.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:17.046708Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_38c34851-2bde-4e93-ace3-bf525299331e.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_38c34851-2bde-4e93-ace3-bf525299331e.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 61536,
+      "sha256": "d6599b03cbc17a365bd1ef7733735ff24ff842999a3166125e15f1746fa292d4",
+      "archiveName": "reference-photo-5.webp",
+      "title": "M139 photo-5",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-7\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_38c34851-2bde-4e93-ace3-bf525299331e.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_38c34851-2bde-4e93-ace3-bf525299331e.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:17.207340Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 61712, \"sha256\": \"a0cb73499e97268932c71d89282923f621db9688ca5b18b4a0388e6761f75bae\", \"archiveName\": \"shop-photo-7.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:17.207340Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_dbc00d1e-152d-4669-bc8f-dd8bb369f453.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_dbc00d1e-152d-4669-bc8f-dd8bb369f453.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 36091,
+      "sha256": "3baf22e823c1d8b8e699598e3c4f2427c5e7065023bdc7aa82793d16b1d45fd4",
+      "archiveName": "reference-photo-6.webp",
+      "title": "M139 photo-6",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-8\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_dbc00d1e-152d-4669-bc8f-dd8bb369f453.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_dbc00d1e-152d-4669-bc8f-dd8bb369f453.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:24.505706Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 36267, \"sha256\": \"d2b512110ff0981b7533051ad67f366c240ba57c840f1914cd61b57e8874f760\", \"archiveName\": \"shop-photo-8.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:24.505706Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_1c402c1b-66f2-4d60-887c-2cd747c765cd.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_1c402c1b-66f2-4d60-887c-2cd747c765cd.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 74736,
+      "sha256": "41eb03c60c6c55b4c426f0e1442b4cd1b0175f69b7a9a34247ee318ba12d7dac",
+      "archiveName": "reference-photo-7.webp",
+      "title": "M139 photo-7",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-9\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_1c402c1b-66f2-4d60-887c-2cd747c765cd.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_1c402c1b-66f2-4d60-887c-2cd747c765cd.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:24.567137Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 74912, \"sha256\": \"eb01b891b0986fee5ea1dc8024382803dea5b7694c7975ac8ea3a5b4bf5cb4be\", \"archiveName\": \"shop-photo-9.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:24.567137Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_6c9ce616-8f88-47b9-9437-7864c378b73c.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_6c9ce616-8f88-47b9-9437-7864c378b73c.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:24Z",
+      "mediaType": "image/jpeg",
+      "bytes": 67650,
+      "sha256": "48168d96ec987766f9af66fda29db8904fb055fadfa7f302ee2c9a3ecf3d23b7",
+      "archiveName": "reference-photo-8.webp",
+      "title": "M139 photo-8",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-10\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_6c9ce616-8f88-47b9-9437-7864c378b73c.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_6c9ce616-8f88-47b9-9437-7864c378b73c.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:24.595409Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 67826, \"sha256\": \"825fef051931b72203a8e55d09bf73379ce36e111189530534e037a244f80b13\", \"archiveName\": \"shop-photo-10.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:24.595409Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_3eb211e6-0d36-478d-b89e-a89a73641397.webp?v=1719473904",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_3eb211e6-0d36-478d-b89e-a89a73641397.webp?v=1719473904",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:09Z",
+      "mediaType": "image/jpeg",
+      "bytes": 150030,
+      "sha256": "51bc729376f75644929d3e00952626c972abaef167f64a0c637c8f205d29d9e3",
+      "archiveName": "reference-photo-9.webp",
+      "title": "M139 photo-9",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_3eb211e6-0d36-478d-b89e-a89a73641397.webp?v=1719473904\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_3eb211e6-0d36-478d-b89e-a89a73641397.webp?v=1719473904\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:09.744957Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 150206, \"sha256\": \"6df93fd2571cc7116d60d45b2ee4623e196fd5dd4ac4667000fb39e683ef26da\", \"archiveName\": \"shop-photo-1.webp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:09.744957Z",
+      "kind": "product-photo"
+    },
+    {
+      "id": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/565/SCH_Module_PwrCan_V1.0_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/565/SCH_Module_PwrCan_V1.0_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:41Z",
+      "mediaType": "image/jpg",
+      "bytes": 1079732,
+      "sha256": "122fe8e39a988f62179404919dda8fb4804df821a5a099ec60a6727604b04972",
+      "archiveName": "reference-schematic.png",
+      "title": "M139 schematic",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-12\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/565/SCH_Module_PwrCan_V1.0_sch_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/565/SCH_Module_PwrCan_V1.0_sch_01.png\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:41.806036Z\", \"mediaType\": \"image/jpg\", \"bytes\": 1079732, \"sha256\": \"122fe8e39a988f62179404919dda8fb4804df821a5a099ec60a6727604b04972\", \"archiveName\": \"doc-image-12.png\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:41.806036Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "pinmap-board",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module13.2-PwrCAN/38c324f157b3ec044fbe91acfb0571b.png",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module13.2-PwrCAN/38c324f157b3ec044fbe91acfb0571b.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:42Z",
+      "mediaType": "image/png",
+      "bytes": 584242,
+      "sha256": "8b0bdff6a24791f914680a38882195bae60c6d177d59ad4e855821b408c48ce0",
+      "archiveName": "reference-pinmap-board.png",
+      "title": "M139 pinmap-board",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-14\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module13.2-PwrCAN/38c324f157b3ec044fbe91acfb0571b.png\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module13.2-PwrCAN/38c324f157b3ec044fbe91acfb0571b.png\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:42.011171Z\", \"mediaType\": \"image/png\", \"bytes\": 589331, \"sha256\": \"db793dbaa8bb1213a6809544158369f6bbe7af8c54ecc98084ecd04c6e9d4e91\", \"archiveName\": \"doc-image-14.png\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:42.011171Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "dimensions",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module13.2-PwrCAN/img-66ce1d4e-78ae-497f-bd11-ed33e4d5fdcb.jpg",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/Module13.2-PwrCAN/img-66ce1d4e-78ae-497f-bd11-ed33e4d5fdcb.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:57:48Z",
+      "mediaType": "image/jpeg",
+      "bytes": 643545,
+      "sha256": "c7895acdec16f1e4252e0bd0bd25f177fd72c071f29290cf863c5ee576427d1f",
+      "archiveName": "reference-dimensions.jpg",
+      "title": "M139 dimensions",
+      "notes": "{\"originalAcquisition\": {\"id\": \"doc-image-15\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Module13.2-PwrCAN/img-66ce1d4e-78ae-497f-bd11-ed33e4d5fdcb.jpg\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/Module13.2-PwrCAN/img-66ce1d4e-78ae-497f-bd11-ed33e4d5fdcb.jpg\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:57:48.088531Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 657317, \"sha256\": \"7115cfbb7c3c58bd052dcffdcd59e2551f845f27bc86d6fcc1f8cbf25fa10335\", \"archiveName\": \"doc-image-15.jpg\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image, metadata stripped with every decodedRGBA byte equal; package/application and duplicate images excluded.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:57:48.088531Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "interface-review",
+      "url": "https://docs.m5stack.com/en/products/sku/M139",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_PwrCAN",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:55:17Z",
+      "mediaType": "application/json",
+      "bytes": 2453,
+      "sha256": "88324545f607f545b238a3969949421b7fc95661aa328e47efdc407c9f7bdcaf",
+      "archiveName": "reference-interface-review.json",
+      "title": "M139 interface-review",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M139\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_PwrCAN\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T14:55:17.823431Z\", \"mediaType\": \"text/html\", \"bytes\": 140100, \"sha256\": \"a3eee74ca8ffe02a94727d02d915cd7a4544f1a02790891b56b580f4fb951be3\", \"archiveName\": \"official-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Own minimum structured article facts plus separately eye-read own schematic and pinmap-board. SourceIds retained for each table; no article mirror.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T14:55:17.823431Z",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "host-can-example",
+      "title": "M139 linked host-can-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/CAN/CAN.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/CAN/CAN.ino",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:21:40Z",
+      "acquisitionTimestampOriginal": "2026-11-30T15:21:40.970957Z",
+      "mediaType": "application/json",
+      "bytes": 4441,
+      "sha256": "2245cbf4e8e5b02cc14abb03b25164924084043bd9f034f35d225c0b93c32bf6",
+      "archiveName": "reference-host-resource-excerpt.json",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-can-example\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/CAN/CAN.ino\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/CAN/CAN.ino\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T15:21:40.970957Z\", \"mediaType\": \"text/plain\", \"bytes\": 3594, \"sha256\": \"2537b831d3acbe95dbc376d136e6921d1754115e35462ae800324b494f988dc8\", \"archiveName\": \"host-can-example.ino\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Observed minimum host source/API fields, source conflicts explicitly retained; raw bytes private.\"}"
+    },
+    {
+      "id": "host-rs485-example",
+      "title": "M139 linked host-rs485-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/ISO485/ISO485.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/ISO485/ISO485.ino",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:21:40Z",
+      "acquisitionTimestampOriginal": "2026-11-30T15:21:40.971540Z",
+      "mediaType": "application/json",
+      "bytes": 4441,
+      "sha256": "2245cbf4e8e5b02cc14abb03b25164924084043bd9f034f35d225c0b93c32bf6",
+      "archiveName": "reference-host-resource-excerpt.json",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-rs485-example\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/ISO485/ISO485.ino\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/ISO485/ISO485.ino\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T15:21:40.971540Z\", \"mediaType\": \"text/plain\", \"bytes\": 810, \"sha256\": \"488b3e06b84b49d3c039cc65ac9fe5980a9cb05cc1b819e4e328d57bfb210c93\", \"archiveName\": \"host-rs485-example.ino\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Observed minimum host source/API fields, source conflicts explicitly retained; raw bytes private.\"}"
+    },
+    {
+      "id": "host-uiflow2-docs",
+      "title": "M139 linked host-uiflow2-docs",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/pwrcan.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/pwrcan.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:21:33Z",
+      "acquisitionTimestampOriginal": "2026-11-30T15:21:33.843617Z",
+      "mediaType": "application/json",
+      "bytes": 4441,
+      "sha256": "2245cbf4e8e5b02cc14abb03b25164924084043bd9f034f35d225c0b93c32bf6",
+      "archiveName": "reference-host-resource-excerpt.json",
+      "kind": "technical-resource",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-uiflow2-docs\", \"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/pwrcan.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/pwrcan.html\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T15:21:33.843617Z\", \"mediaType\": \"text/html\", \"bytes\": 61672, \"sha256\": \"8316ca2e7d62b3ab13787724ca0b562ef3e5b0cde467e63e17fb36eee93cff5c\", \"archiveName\": \"host-uiflow2-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Observed minimum host source/API fields, source conflicts explicitly retained; raw bytes private.\"}"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:20Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "a078a994d2381f0576275aa9810b0549a3327e30f9c21c0876babdbd7411752b",
+      "archiveName": "burner-devices.json",
+      "title": "Official M5Burner public category metadata",
+      "kind": "firmware-metadata",
+      "notes": "Read-only category layer snapshot at original fetchedAt. Exact folded target aliases queried now; no firmware-list traversal, no global absence claim. Original completeJSON private; queried aliases/categories only, no firmware-list traversal.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:20.136470Z"
+    },
+    {
+      "id": "manufacturer-hardware-tree-audit",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "title": "Official M5_Hardware complete pinned tree",
+      "kind": "technical-resource",
+      "notes": "Read-only reuse of actual1002-entry pinnedtree at original fetchedAt. ExactSKU/name folded path queries; no external/global CAD absence claim. Complete originalJSON remains private; exact minimum audit receipt/matches in research/cad-search.json.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "docs",
+      "sourceId": "docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M139",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/pwrcan-13-2-module-with-isolated-2-ch-can-1-ch-rs485.json",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/shop-image-assignment.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_f09ad220-3fe4-4e02-9b70-d14f76eff42e.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_f93246d7-df89-47b1-b9f5-c1238b7ae8bd.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_8f51b972-4472-464e-b409-08445272008b.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-2.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_e6646fb9-4c81-4dca-ada9-62943225cd77.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_478f06a4-6e97-4f2c-86ce-170e79ba80da.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_38c34851-2bde-4e93-ace3-bf525299331e.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_dbc00d1e-152d-4669-bc8f-dd8bb369f453.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_1c402c1b-66f2-4d60-887c-2cd747c765cd.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_6c9ce616-8f88-47b9-9437-7864c378b73c.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-8.webp"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_3eb211e6-0d36-478d-b89e-a89a73641397.webp?v=1719473904",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-photo-9.webp"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/565/SCH_Module_PwrCan_V1.0_sch_01.png",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-schematic.png"
+    },
+    {
+      "id": "pinmap-board",
+      "sourceId": "pinmap-board",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/module/Module13.2-PwrCAN/38c324f157b3ec044fbe91acfb0571b.png",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-pinmap-board.png"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/Module13.2-PwrCAN/img-66ce1d4e-78ae-497f-bd11-ed33e4d5fdcb.jpg",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-dimensions.jpg"
+    },
+    {
+      "id": "interface-review",
+      "sourceId": "interface-review",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M139",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-interface-review.json"
+    },
+    {
+      "id": "host-can-example",
+      "sourceId": "host-can-example",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/CAN/CAN.ino",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-host-resource-excerpt.json"
+    },
+    {
+      "id": "host-rs485-example",
+      "sourceId": "host-rs485-example",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Stack/master/examples/Unit/ISO485/ISO485.ino",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-host-resource-excerpt.json"
+    },
+    {
+      "id": "host-uiflow2-docs",
+      "sourceId": "host-uiflow2-docs",
+      "role": "source-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/pwrcan.html",
+      "localUrl": "./assets/m5stack-module-pwrcan-m139/reference-host-resource-excerpt.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M139自身有界主模块及可拔两组8位DIP的PINMAP子板外观；原厂随附HT3.96-4P松配件及XT30(2+2)线缆未建，不能称整包完整适配。",
+    "源图明确case13.2mm、完整19.7mm、54×54mm、44mm孔距/Ø3；注册和元件/接触深度约±1.5mm，不是制造或插合公差。",
+    "两个XT30连接器共享一个CAN总线，HT4为独立隔离RS485/直通外电源；不能当两条CAN或Grove/Qwiic/随意Hub接口。",
+    "DC/HT/XT电源直接相连为9–24V无降压；ISO_GND/ISO_5V与宿主GND/BUS_5V及3.3V保留分域，未实现供电仲裁/路由/电流/热客体。",
+    "自身上/下30P、两组1×6路由座和DIP源表不验证3Dpin1/镜像/同版宿主信号，所有3D锚点禁连；两协议不得复用GPIO。",
+    "PCB/子板未知面保留UNKNOWN；小器件/完整PCB层叠/隐藏接触未知，未执行宿主固件，无浏览器GPU、1:1照片拟合或真实插合验收。",
+    "原厂文章链接Unit/CAN示例默认GPIO26/36与自身PINMAP菜单不对应；UIFlow2同页CoreS3例与API签名顺序/baudrate字段不一致，版本未知；没有编译、启动或guest验收。"
+  ]
+}

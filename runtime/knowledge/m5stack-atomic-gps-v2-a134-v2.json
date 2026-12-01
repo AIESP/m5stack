@@ -1,0 +1,757 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-atomic-gps-v2-a134-v2",
+  "kind": "accessory",
+  "catalogId": "m5stack-atomic-gps-v2-a134-v2",
+  "title": "M5Stack Atomic GPS Base v2.0 · A134-V2",
+  "summary": "PARTIAL：A134-V2 自身照片/尺寸图外观、4+5公针与板上陶瓷天线；背面钥匙孔见绿色PCB，隐藏板级未知，未接客体UART/GNSS。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-1",
+    "photo-2"
+  ],
+  "updatedAt": "2026-11-30T14:44:24Z",
+  "hardwareRevision": "A134-V2; currentpaper vsown17.5mmgrille drawing revisionunknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A134-V2",
+    "roles": [
+      "atomic-base",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "A134-V2",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "当前官方主模块尺寸",
+      "value": {
+        "width": 24,
+        "height": 48,
+        "depth": 17.5
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "mass",
+      "label": "当前官方净重",
+      "value": 13.2,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "gnss-module",
+      "label": "接收模块",
+      "value": "ATGM336H-6N-74 @ AT6668",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "front-end",
+      "label": "低噪放与LDO",
+      "value": {
+        "lna": "AT2659",
+        "ldo": "TPAP7343D-33FS4"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "antenna",
+      "label": "陶瓷天线",
+      "value": {
+        "onboard": true,
+        "dimensionsInSchematic": "BWGNSCNX15-15W4",
+        "visiblePose": "Above estimatedPCB; rearkeyhole exposes own greenPCB not ceramic"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-1",
+        "photo-2"
+      ]
+    },
+    {
+      "id": "systems",
+      "label": "文档卫星系统",
+      "value": [
+        "GPS",
+        "QZSS",
+        "BD2",
+        "BD3",
+        "GAL",
+        "GLO"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "frequencies",
+      "label": "文档接收频段",
+      "value": {
+        "BDS": [
+          "B1",
+          "B1C"
+        ],
+        "GPS_QZSS": "L1",
+        "GALILEO": "E1",
+        "GLONASS": "L1"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "uart",
+      "label": "串口及数据协议",
+      "value": {
+        "baud": 115200,
+        "framing": "8N1",
+        "format": "NMEA0183 4.1",
+        "guestImplemented": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "fix",
+      "label": "官方定位指标",
+      "value": {
+        "accuracyMetresCEP50": "<1.5",
+        "channels": 50,
+        "defaultHz": 1,
+        "maxHz": 10
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Source productclaims only, no simulated fix/ephemeris/accuracy acceptance."
+    },
+    {
+      "id": "startup",
+      "label": "文档启动时间",
+      "value": {
+        "coldSeconds": 23,
+        "hotSeconds": 1,
+        "reacquisitionSeconds": 1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "consumption",
+      "label": "当前官方功耗表",
+      "value": {
+        "standby": {
+          "voltageV": 5.01,
+          "currentmA": 4.95
+        },
+        "operating": {
+          "voltageV": 5.02,
+          "currentmA": 35.07
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Do not collapse this into arbitrary5Vrail current or verifiedpower model."
+    },
+    {
+      "id": "includes",
+      "label": "随附功能件",
+      "value": {
+        "base": 1,
+        "host": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No Atom host/display/radio inherited."
+    },
+    {
+      "id": "micro-sd",
+      "label": "V2与旧款卡槽区别",
+      "value": {
+        "thisV2": "No microSD",
+        "oldA134": "Has microSD"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "ExactV2comparison; do not inherit olderbase storage."
+    },
+    {
+      "id": "pin-table",
+      "label": "文档9针逻辑表",
+      "value": {
+        "1": "NC",
+        "2": "NC",
+        "3": "UART_TX",
+        "4": "NC",
+        "5": "UART_RX",
+        "6": "5V",
+        "7": "RST",
+        "8": "GND",
+        "9": "NC"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "Logicaltable only; no local3Dpin1/endview/hostfit. RST is net, not a visiblebutton."
+    },
+    {
+      "id": "own-nine-male",
+      "label": "自有9针可见排列",
+      "value": {
+        "malePosts": 9,
+        "arrangement": "4+5",
+        "physicalPin1Verified": false,
+        "allowConnections": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "software",
+      "label": "精确官方宿主软件调查",
+      "value": {
+        "arduino": {
+          "rx": 5,
+          "tx": 6,
+          "baud": 115200,
+          "library": "MultipleSatellite/TinyGPSPlus",
+          "scope": "Exact current quickstart host example; no universalAtom map"
+        },
+        "uiFlow2": {
+          "applicationExample": "AtomicGPSV2Base(2,port=(22,19))",
+          "APIExample": "AtomicGPSV2Base(id=1,tx=5,rx=6)",
+          "driverExample": "ATGM336H(id=2,tx=5,rx=6)",
+          "conflict": "Examples differ in hostpins and RX/TX assignment; preserve separately, no guessed reconciliation"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "arduino-example",
+        "uiflow2-reference"
+      ],
+      "notes": "Preserve ArduinoRX5/TX6 andUIFlow API tx5/rx6/exampleport22,19 separately; no inventeduniversal mapping."
+    },
+    {
+      "id": "firmware",
+      "label": "独立出厂固件调查",
+      "value": {
+        "onboardController": "ATGM336H-6N-74 GNSS receiver",
+        "factoryBinaryEstablished": false,
+        "hostExamplesOnly": true,
+        "simulationVerified": false,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "arduino-example",
+        "uiflow2-reference",
+        "manufacturer-burner-device-metadata"
+      ]
+    },
+    {
+      "id": "burner",
+      "label": "官方Burner类别层查询",
+      "value": {
+        "categories": 55,
+        "aliases": [
+          "A134-V2",
+          "Atomic GPS Base v2.0",
+          "Atomic GPS Base V2",
+          "Atomic GPS V2"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Shared actually acquired55 publiccategory response only; no community/version enumeration or binarydownload. Zero category match is not globalfactoryabsence."
+    },
+    {
+      "id": "cad-survey",
+      "label": "原厂板级工程调查",
+      "value": {
+        "treeCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "entries": 1002,
+        "truncated": false,
+        "exactTargetDirectoryAccepted": false,
+        "relatedGeometryUsed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "m5-hardware-tree"
+      ],
+      "notes": "Complete fixed tree path survey, own docs linked PDF separately checked; not a globalCADabsenceproof."
+    },
+    {
+      "id": "top-conflict",
+      "label": "自身纸面/尺寸图冲突",
+      "value": {
+        "currentPhoto": "continuousGPSV2paper",
+        "dimensionPDF": "grille",
+        "nominalDepthMm": 17.5
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "dimensions"
+      ],
+      "notes": "Own sources agree envelope; actualmanufactured revision/hiddenroof unknown."
+    },
+    {
+      "id": "model-completeness",
+      "label": "模型边界",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "own visible mainbase exterior only; hiddenPCB/receiver/antenna internals unknown",
+        "includedFunctionalResources": [
+          {
+            "item": "AtomicGPSBaseV2 mainbase",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          }
+        ],
+        "guestBehavior": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-2",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "source-reconstruction",
+      "label": "外观估计边界",
+      "value": {
+        "nativeCAD": false,
+        "unknownPCB": true,
+        "physicalFit": false,
+        "guestGNSS": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "dimensions"
+      ],
+      "method": "Own source visible-feature registration and finite support-bounded photo faces, separate3D case/window/pins/antenna; no independent1:1 photo calibration.",
+      "uncertainty": "Visibleplacements about±.8mm; wall/antenna/board depth estimates separately noted; not manufacturing tolerances."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "real-pcb",
+      "label": "真实PCB轮廓/层叠/接收器布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "photo-0",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "rf-interior",
+      "label": "天线馈电/射频性能/隐藏器件",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-2",
+        "schematic"
+      ]
+    },
+    {
+      "id": "pin1-fit",
+      "label": "局部pin1/端视镜像/实际插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "software-mapping",
+      "label": "例程不同宿主引脚及TX/RX对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "arduino-example",
+        "uiflow2-reference"
+      ]
+    },
+    {
+      "id": "revision",
+      "label": "连续纸面与格栅图版次对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "cross-brand",
+      "label": "跨Atom/跨品牌电气兼容实测",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "A134-V2 official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/A134-V2",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atomic_GPS_Base_v2.0",
+      "kind": "product-page",
+      "archiveName": "official-docs-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:32:25Z",
+      "mediaType": "application/json",
+      "bytes": 10312,
+      "sha256": "caaf549e4c12f6beb185c9c6444460604063470d5326780fd1a70eba01e73ffe",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"title\": \"A134-V2 official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/A134-V2\", \"resolvedUrl\": \"https://docs.m5stack.com/en/atom/Atomic_GPS_Base_v2.0\", \"kind\": \"product-page\", \"archiveName\": \"official-docs.html\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:32:25.185198Z\", \"mediaType\": \"text/html\", \"bytes\": 134874, \"sha256\": \"cdda9a60380f879b31800f3320f3c39cc23792aa6eb7eaee5b6df27633700cfa\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Minimal exactSKU technical excerpt, no footer/navigation/prices/account/package. OriginalHTTP identity retained in notes; raw remains private.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "A134-V2 official-shop",
+      "url": "https://shop.m5stack.com/products/atomic-gps-base-v2-0-atgm336h.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/atomic-gps-base-v2-0-atgm336h.json",
+      "kind": "product-page",
+      "archiveName": "shop-technical-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:33:20Z",
+      "mediaType": "application/json",
+      "bytes": 8540,
+      "sha256": "608c2eb6e3cfcef2f4f3d00e30be4a10afe58b06eeb58210b5775217f90aea61",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"title\": \"A134-V2 official-shop\", \"url\": \"https://shop.m5stack.com/products/atomic-gps-base-v2-0-atgm336h.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/atomic-gps-base-v2-0-atgm336h.json\", \"kind\": \"product-page\", \"archiveName\": \"official-shop.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:33:20.392159Z\", \"mediaType\": \"application/json\", \"bytes\": 14288, \"sha256\": \"c62f6209890c8467d10fcfdecb91a38a054ef4cb2da24380258c043dc30631ca\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Minimal exactSKU technical excerpt, no footer/navigation/prices/account/package. OriginalHTTP identity retained in notes; raw remains private.\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "A134-V2 shop-photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_1e1dc34d-f038-4efb-bfb5-52f6208d2664.webp?v=1751526654",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_1e1dc34d-f038-4efb-bfb5-52f6208d2664.webp?v=1751526654",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:34:54Z",
+      "mediaType": "image/jpeg",
+      "bytes": 75434,
+      "sha256": "2b121d7af41115d8b6fa0706ef95b7a5e5568faa6c3d34dcce931b2c62bcc410",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"title\": \"A134-V2 shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_1e1dc34d-f038-4efb-bfb5-52f6208d2664.webp?v=1751526654\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_1e1dc34d-f038-4efb-bfb5-52f6208d2664.webp?v=1751526654\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-2.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:34:54.935576Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 76052, \"sha256\": \"0d44af0e8d875f48745068d65dc55fe62366c7b5e9b3962202c214afafedaf2a\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "A134-V2 shop-photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_f500831a-cd42-4e3a-808d-60c5abc9e048.webp?v=1751526654",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_f500831a-cd42-4e3a-808d-60c5abc9e048.webp?v=1751526654",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43245,
+      "sha256": "7fd92c35787825010708f8cd2a6c12406ffc72d03726c31de648ef5274d29e2b",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"title\": \"A134-V2 shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_f500831a-cd42-4e3a-808d-60c5abc9e048.webp?v=1751526654\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_f500831a-cd42-4e3a-808d-60c5abc9e048.webp?v=1751526654\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-6.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:02.833793Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 43863, \"sha256\": \"8dd65001bb3da17a6599c0cd989c71a33702999d58d5315c307d6deae6c5babc\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "A134-V2 shop-photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_4fceccef-37cb-4574-a215-06b032549516.webp?v=1751526654",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_4fceccef-37cb-4574-a215-06b032549516.webp?v=1751526654",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:34:54Z",
+      "mediaType": "image/jpeg",
+      "bytes": 42769,
+      "sha256": "32fb48017513689d566c4b503cd94a25318aedc41464964714412059e8b3b6a4",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"title\": \"A134-V2 shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_4fceccef-37cb-4574-a215-06b032549516.webp?v=1751526654\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_4fceccef-37cb-4574-a215-06b032549516.webp?v=1751526654\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-3.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:34:54.936466Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 43387, \"sha256\": \"8fa4ef1d89b4751ac47940cfdad7c56f9232b4f22d7258423f59d2cc9ea51638\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "A134-V2 shop-photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ed4c93f5-15f5-48f0-beda-acdee1f2cf93.webp?v=1751526632",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ed4c93f5-15f5-48f0-beda-acdee1f2cf93.webp?v=1751526632",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:34:54Z",
+      "mediaType": "image/jpeg",
+      "bytes": 97635,
+      "sha256": "590c133deecea5c157e51f875a5668260e979c9bf90007f4ed2d560a1dfe5440",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-0\", \"title\": \"A134-V2 shop-photo-0\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ed4c93f5-15f5-48f0-beda-acdee1f2cf93.webp?v=1751526632\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ed4c93f5-15f5-48f0-beda-acdee1f2cf93.webp?v=1751526632\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-0.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:34:54.933356Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 98253, \"sha256\": \"4c5f3af6411156873238acc5a453dc6cb97d0ab9a55233ea881ae4a38dabd699\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "A134-V2 shop-photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_d28e259c-e013-47a5-96e5-3d69f5cb07ef.webp?v=1751526654",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_d28e259c-e013-47a5-96e5-3d69f5cb07ef.webp?v=1751526654",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 49097,
+      "sha256": "51d64ebc840c972716b25278eb539ebf76759e32edb2138e75484665f1284b61",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"title\": \"A134-V2 shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_d28e259c-e013-47a5-96e5-3d69f5cb07ef.webp?v=1751526654\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_d28e259c-e013-47a5-96e5-3d69f5cb07ef.webp?v=1751526654\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-4.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:02.667788Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 49715, \"sha256\": \"960aa52ee3bd88cb52fdcc52828c82560f7d50bdda28908f36585d59e93c9544\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "A134-V2 shop-photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_9af2b954-20a5-4661-9edd-c80d42be8019.webp?v=1751526654",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_9af2b954-20a5-4661-9edd-c80d42be8019.webp?v=1751526654",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:02Z",
+      "mediaType": "image/jpeg",
+      "bytes": 25230,
+      "sha256": "55775e94d18d23590830fa0c38c7f4b3bdba0a830c2ceab1654fa2762c3c2e85",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"title\": \"A134-V2 shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_9af2b954-20a5-4661-9edd-c80d42be8019.webp?v=1751526654\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_9af2b954-20a5-4661-9edd-c80d42be8019.webp?v=1751526654\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-5.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:02.776025Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 25848, \"sha256\": \"7d53bf5ba71a38a1699e2021d79bc4ab8275fe24389c7e6e37fcf6c911007a82\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "A134-V2 shop-photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_786b6c0f-54e4-4203-aef4-649d9c131bf6.webp?v=1751526654",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_786b6c0f-54e4-4203-aef4-649d9c131bf6.webp?v=1751526654",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:34:54Z",
+      "mediaType": "image/jpeg",
+      "bytes": 190303,
+      "sha256": "fd56effbfceaf8ff9083caa5ba591a83c190bcb014ca56c1bfe5966382a125cf",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"title\": \"A134-V2 shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_786b6c0f-54e4-4203-aef4-649d9c131bf6.webp?v=1751526654\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_786b6c0f-54e4-4203-aef4-649d9c131bf6.webp?v=1751526654\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-1.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:34:54.934546Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 190921, \"sha256\": \"deda2c8b0500ab43f1bc97370cdb416bc18a86e3d78d7258ffd4f1e396c2c6b7\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "A134-V2 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/ATOMGPS-V2.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/ATOMGPS-V2.pdf",
+      "kind": "technical-resource",
+      "archiveName": "reference-dimensions.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:10Z",
+      "mediaType": "application/pdf",
+      "bytes": 128313,
+      "sha256": "67e63d5b7bf64a523154a1e74ee9e975388820dccbeeb4e9a66dcb7a06f27ac9",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"title\": \"A134-V2 dimensions\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/ATOMGPS-V2.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/ATOMGPS-V2.pdf\", \"kind\": \"technical-resource\", \"archiveName\": \"dimensions.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:10.386529Z\", \"mediaType\": \"application/pdf\", \"bytes\": 106979, \"sha256\": \"27bc7db40dc8a5b87f1fdc729179c7d31f989dbc5b369953868b82e7b65bad07\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"PDF Info/XML metadata omitted; all page text/96dpi raster/vector records identical. Own dimension drawing is a separate source, not automatically current manufactured revision.\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "A134-V2 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/SCH-A134-V2.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/SCH-A134-V2.pdf",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:10Z",
+      "mediaType": "application/pdf",
+      "bytes": 102804,
+      "sha256": "2431f3df2abccf4640e511f07950ef5c4281031aba2d5895c2d8b70674d59758",
+      "notes": "{\"originalAcquisition\": {\"id\": \"schematic\", \"title\": \"A134-V2 schematic\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/SCH-A134-V2.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/SCH-A134-V2.pdf\", \"kind\": \"technical-resource\", \"archiveName\": \"schematic.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:10.423678Z\", \"mediaType\": \"application/pdf\", \"bytes\": 127954, \"sha256\": \"45ba51f77028c8b1671d75a346a08406e6f54ee18687d76ffa4b9f21685f6e2f\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"PDF Info/XML metadata omitted; all page text/96dpi raster/vector records identical. Own dimension drawing is a separate source, not automatically current manufactured revision.\"}"
+    },
+    {
+      "id": "arduino-example",
+      "title": "Official A134-V2 host arduino-example",
+      "url": "https://docs.m5stack.com/en/arduino/projects/atomic/atomic_gps_base_v2.0",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/atomic/atomic_gps_base_v2.0",
+      "kind": "host-software-reference",
+      "archiveName": "arduino-example.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:10Z",
+      "mediaType": "text/html",
+      "bytes": 374198,
+      "sha256": "09a6f8642dd1a0591a57a3c1917510fcff50ee43edcae11e232557cb38e01723",
+      "notes": "OriginalHTML cacheidentity only; minimal exactsoftware facts retained in firmware-survey.json; hostexample/API not identified standalonebasefactory image.",
+      "acquisitionTimestampOriginal": "2026-11-30T14:35:10.443706Z"
+    },
+    {
+      "id": "uiflow2-reference",
+      "title": "Official A134-V2 host uiflow2-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/base/gpsv2.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/base/gpsv2.html",
+      "kind": "host-software-reference",
+      "archiveName": "uiflow2-reference.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:10Z",
+      "mediaType": "text/html",
+      "bytes": 50397,
+      "sha256": "abb4d9dd6a3689ba636e91f98e5314f42186d90d39560f141d7678844090b1c9",
+      "notes": "OriginalHTML cacheidentity only; minimal exactsoftware facts retained in firmware-survey.json; hostexample/API not identified standalonebasefactory image.",
+      "acquisitionTimestampOriginal": "2026-11-30T14:35:10.595274Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "Official M5Burner publiccategories",
+      "kind": "firmware-metadata",
+      "notes": "Shared actually acquired55 publiccategory response only; no community/version enumeration or binarydownload. Zero category match is not globalfactoryabsence."
+    },
+    {
+      "id": "m5-hardware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "title": "Official fixed M5_Hardware complete tree",
+      "kind": "hardware-metadata",
+      "notes": "Exacttargetpath survey only; rawtree privately retained. No relatedUnitGPS/CommonAtomic geometry borrowed.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/A134-V2",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/atomic-gps-base-v2-0-atgm336h.json",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/shop-technical-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_1e1dc34d-f038-4efb-bfb5-52f6208d2664.webp?v=1751526654",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_f500831a-cd42-4e3a-808d-60c5abc9e048.webp?v=1751526654",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_4fceccef-37cb-4574-a215-06b032549516.webp?v=1751526654",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_ed4c93f5-15f5-48f0-beda-acdee1f2cf93.webp?v=1751526632",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_d28e259c-e013-47a5-96e5-3d69f5cb07ef.webp?v=1751526654",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_9af2b954-20a5-4661-9edd-c80d42be8019.webp?v=1751526654",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_786b6c0f-54e4-4203-aef4-649d9c131bf6.webp?v=1751526654",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-photo-6.jpg"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/ATOMGPS-V2.pdf",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-dimensions.pdf"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1158/SCH-A134-V2.pdf",
+      "localUrl": "./assets/m5stack-atomic-gps-v2-a134-v2/reference-schematic.pdf"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：当前连续GPS纸面与自身17.5mm尺寸图格栅冲突保留；钥匙孔仅看到绿色PCB，陶瓷天线位于板上方。无microSD/RST按钮。",
+    "PARTIAL：精确SKU自身照片/尺寸图的有界外观；真实PCB轮廓/层叠/隐藏器件未知，UNKNOWN保留。",
+    "未取得精确SKU原厂制造CAD；不借用同族/旧款底座的内部布局或接口。",
+    "9针按自身照片4+5公针；局部pin1/镜像/插合未验证，全部连接锚点禁用。",
+    "照片估计位置/壳厚/PCB/隐藏深度有误差；纸面和连接器保持自身材质。",
+    "无客体总线/卫星定位/扫码/电机/供电/热/实机/GPU验收；宿主无线/固件不能继承给底座。"
+  ]
+}

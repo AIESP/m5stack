@@ -1,0 +1,168 @@
+{
+  "exactSKU": "M121-V11",
+  "controllerSourceConflict": {
+    "articleFeatures": "STM32G030F6",
+    "articleSpecification": "STM32F030F4P6",
+    "schematic": "STM32F030F4P6",
+    "poster": "STM32F030F4",
+    "physicalChipVersionCorrespondenceVerified": false
+  },
+  "relay": {
+    "channels": 4,
+    "exposedContacts": [
+      "COM",
+      "NO"
+    ],
+    "sourceMaximumDCV": 24,
+    "sourceMaximumA": 1,
+    "sourceMaximumW": 24,
+    "DCOnly": true,
+    "coilSourceV": 5,
+    "sourceConsumptionPerRelayMA": 40,
+    "sourceActivationMs": 6,
+    "sourceReleaseMs": 4,
+    "schematicDriver": "SS8050Y1 plus1N4148WSflyback",
+    "switchingAndTimingImplemented": false
+  },
+  "interfaces": {
+    "MBusUpper": 30,
+    "MBusRear": 30,
+    "relayBoardSockets": 4,
+    "powerInputBoardSocket": 1,
+    "socketContactsEach": 2,
+    "boardFamily": "KF2EDGR-2.54-2P",
+    "looseMates": "5xKF2EDGK-2.54-2P",
+    "includedJumpCaps": 10,
+    "headerBlocks2x2": 5,
+    "SWDHeaderLogicalPins": [
+      "VCC",
+      "SWCLK",
+      "SWDIO",
+      "RST",
+      "GND"
+    ],
+    "physicalPin1AndMirrorVerified": false
+  },
+  "modeConflict": {
+    "article": [
+      "Active",
+      "Passive"
+    ],
+    "poster": [
+      "HPWR connecttoMBus",
+      "N.O.",
+      "LOAD powerdirectly"
+    ],
+    "sourceAllJumperPositionsVerified": false,
+    "simulatedStateRouting": false
+  },
+  "power": {
+    "posterInputV": [
+      5,
+      24
+    ],
+    "maximumLoadDCV": 24,
+    "schematicDomains": [
+      "VIN",
+      "HPWR",
+      "3.3V_VCC",
+      "+3.3V",
+      "+5V",
+      "GND"
+    ],
+    "schematicHPWRto3V3": "AOZ1282CI",
+    "schematic3V3to5V": "SY7088",
+    "MCUSupply": "+3.3V",
+    "HPWRADCDividerOhm": [
+      210000,
+      30000
+    ],
+    "sourceADCNode": "PA0",
+    "sourceSeriesOhm": 1000,
+    "TVS": "SMF30CA onVIN",
+    "inputCap": "100uF16V sourceC15 whileposter5–24V, exactassembledrating/routeunresolved",
+    "noArbitrationCurrentThermalImplemented": true
+  },
+  "jumperLogicalNets": {
+    "P3": [
+      "K1COM",
+      "VIN",
+      "K1",
+      "GND"
+    ],
+    "P5": [
+      "K2COM",
+      "VIN",
+      "K2",
+      "GND"
+    ],
+    "P7": [
+      "K3COM",
+      "VIN",
+      "K3",
+      "GND"
+    ],
+    "P9": [
+      "K4COM",
+      "VIN",
+      "K4",
+      "GND"
+    ],
+    "P10": [
+      "HPWR",
+      "VIN",
+      "GND",
+      "GND"
+    ],
+    "notes": "Logicalschematicpin1,2,3,4 only; local3Dpin1/mirror/jumperconfiguration not verified, do not assume allcaps fitted or shortnamedrails."
+  },
+  "I2C": {
+    "defaultAddressHex": "0x26",
+    "hostSource": {
+      "M5CoreSCL": 22,
+      "M5CoreSDA": 21
+    },
+    "sourceHost3V3": true,
+    "protocolRelayControlRegHex": "0x10",
+    "protocolADC8RegHex": "0x20",
+    "protocolADC12RegHex": [
+      "0x30",
+      "0x31"
+    ],
+    "protocolVersionRegHex": "0xfe",
+    "protocolAddressRegHex": "0xff",
+    "protocolMutableAddressRange": [
+      1,
+      127
+    ],
+    "noRuntimeModel": true
+  },
+  "dimensions": {
+    "bodyMm": [
+      54,
+      54,
+      13.2
+    ],
+    "wholeWithPostsMm": [
+      54,
+      54,
+      19.7
+    ],
+    "otherDrawingHeightsMm": [
+      14.2,
+      16.2
+    ],
+    "holePitchMm": 44,
+    "mountHoleDiameterMm": 3,
+    "headMarkDiameterMm": 4,
+    "cornerRadiusMm": 5
+  },
+  "includedFunctionalResources": [
+    "1 x Module13.2 4Relay v1.1",
+    "5 x KF2EDGK-2.54-2P terminal blocks (green)",
+    "10 x jumper caps",
+    "1 x wiring manual"
+  ],
+  "sourcePrivacy": "8puremodulephotos plus boundedincludedparts/3modecrops; fullpackage/poster/manuallog/rawdebug inventory excluded, no observedunitIDs. Metadata-only images retain everyRGBA byte; poster crops separatelyproved.",
+  "scope": "Exactsourcefacts only; controller/mode/inputcapacitorrating discrepancies kept. HiddenPCB, jumperpower/relay/supply/ADC/I2Cbehavior, firmwareversion/fit and all3Dpinmap unknown."
+}

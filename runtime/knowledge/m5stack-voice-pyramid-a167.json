@@ -1,0 +1,918 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-voice-pyramid-a167",
+  "kind": "accessory",
+  "catalogId": "m5stack-voice-pyramid-a167",
+  "title": "M5Stack Voice Pyramid · A167",
+  "summary": "PARTIAL：A167自身照片/尺寸图外观、9针及真实中空电源/I2C口；内部PCB数量/布局、ONLY DATA折尾及音频/RGB/触控行为未知或未实现。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-7",
+    "dimensions"
+  ],
+  "updatedAt": "2026-11-30T14:29:03Z",
+  "hardwareRevision": "A167; exact manufacturing revision unknown, Voice/Echo naming and speaker power conflict retained",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A167",
+    "roles": [
+      "audio-touch-rgb-base",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "A167",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "aliases",
+      "label": "同SKU历史别名",
+      "value": [
+        "Voice Pyramid",
+        "Echo Pyramid"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "sdk-readme-md"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "官方整机尺寸",
+      "value": {
+        "width": 83.6,
+        "height": 83.6,
+        "depth": 56.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "drawing-endpoints",
+      "label": "独立尺寸图高度端点",
+      "value": {
+        "whiteRoofToLowestFoot": 54.7,
+        "maleTipToLowestFoot": 56.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "unit": "mm",
+      "notes": "54.7 is not an isolated white-shell height. Both arrows terminate at lowest foot; generated envelope uses the same endpoints."
+    },
+    {
+      "id": "mass",
+      "label": "官方净重",
+      "value": 100.7,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "includes",
+      "label": "原厂随附",
+      "value": {
+        "voicePyramid": 1,
+        "AtomController": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "completeness",
+      "label": "模型范围",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "bounded own-source visible exterior",
+        "includedFunctionalResources": [
+          {
+            "item": "Voice Pyramid base",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "hiddenDetail": "internal boards/electronics/ONLYDATA foldedtail/hidden mating unknown"
+          }
+        ],
+        "controllerIncluded": false,
+        "noBehaviorImplemented": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-7",
+        "photo-8"
+      ]
+    },
+    {
+      "id": "controller",
+      "label": "基座协处理器",
+      "value": "STM32G030F6P6",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "音频芯片",
+      "value": {
+        "codec": "ES8311",
+        "adc": "ES7210",
+        "microphone": "LMA3729T381-0Y3S",
+        "amplifier": "AW87559",
+        "clock": "SI5351"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "rgb-touch",
+      "label": "LED与触控",
+      "value": {
+        "ws2812": 28,
+        "rgbGroups": 2,
+        "ledsPerGroup": 14,
+        "visibleLightGuides": 4,
+        "touchPoints": 4
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "internal-protocol-v2"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "外部输入",
+      "value": {
+        "voltage": 5,
+        "usbTypeC": "power input",
+        "hy20FourPin": "DC5V input and I2C"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "V",
+      "notes": "Official power note requests bottomUSB-C orHY2.0. ONLY DATA label does not establish host9P supply contacts as NC."
+    },
+    {
+      "id": "source-currents",
+      "label": "官方电流",
+      "value": {
+        "standbyWithoutController": 14.92,
+        "maximumVolumeWithController": 578.47
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mA",
+      "notes": "Published conditions, not this simulator output or thermal verification."
+    },
+    {
+      "id": "host-scope",
+      "label": "宿主范围",
+      "value": "Atom/AtomS3/AtomS3R series except Atom Voice",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Official source explicitly excludes Atom Voice. No generic host GPIO, wireless firmware or physical mating acceptance inherited."
+    },
+    {
+      "id": "logical-dock-nets",
+      "label": "文档9针逻辑表",
+      "value": {
+        "1": "3V3",
+        "2": "SCL",
+        "3": "I2S_DOUT",
+        "4": "SDA",
+        "5": "I2S_SCLK",
+        "6": "5V",
+        "7": "I2S_DIN",
+        "8": "GND",
+        "9": "I2S_LRCK"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Document contact numbers; photographed localpin1/face mirror/mating still unverified."
+    },
+    {
+      "id": "grove-order",
+      "label": "文档HY2.0线色/信号",
+      "value": {
+        "black": "GND",
+        "red": "5V",
+        "yellow": "SCL",
+        "white": "SDA"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Exact SKU source table, no automatic Grove/Qwiic physical or3V3 compatibility claim."
+    },
+    {
+      "id": "i2c-parts",
+      "label": "源图内部I2C地址",
+      "value": {
+        "SI5351": "0x60",
+        "ES8311": "0x18",
+        "ES7210": "0x40",
+        "STM32": "0x1A",
+        "AW87559": "0x5B"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Source circuit addresses; digital peripherals/power routing not implemented. Shared sourcebus is not automatic cross-brand Qwiic approval."
+    },
+    {
+      "id": "power-conflict",
+      "label": "扬声器功率冲突",
+      "value": {
+        "currentBottomPhoto": "2W SPK",
+        "pinnedSDKReadme": "5W @ 3ohm",
+        "adoptedRatedPower": "unresolved; both source values retained"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-8",
+        "sdk-readme-md"
+      ]
+    },
+    {
+      "id": "protocol",
+      "label": "固定内部协议",
+      "value": {
+        "version": "V2",
+        "date": "2026-02-28",
+        "address": "0x1A",
+        "registers": {
+          "touch": "0x00",
+          "brightness": [
+            "0x10",
+            "0x11"
+          ],
+          "channelBGR": [
+            "0x20",
+            "0x60"
+          ],
+          "speakerReset": "0xA0",
+          "usb5vMillivolts": "0xB0",
+          "saveBrightness": "0xF0",
+          "firmwareVersion": "0xFE",
+          "address": "0xFF"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "internal-protocol-v2",
+        "sdk-src-stm32ctrl-h"
+      ],
+      "notes": "Manufacturer protocol facts only; not guest simulation."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "固件调查",
+      "value": {
+        "internalVersions": [
+          {
+            "name": "firmware/2025-12-09-V1/A167-Echo-Pyramid-STM32G030F6P6-FW-TAO-V1-20251209_0x08000000.bin",
+            "gitBlobSha1": "4504bc585b75df2f0a33edbc9916b2cac98f5f96",
+            "bytes": 32768,
+            "status": "linked metadata from actual pinned tree; binary body not fetched"
+          },
+          {
+            "name": "firmware/2025-12-09-V1/A167-Echo-Pyramid-STM32G030F6P6-FW-TAO-V1-20251209_0x08000000.hex",
+            "gitBlobSha1": "207af1fcaa8eb61d9156579a1793cb7c54e1be05",
+            "bytes": 77852,
+            "status": "linked metadata from actual pinned tree; binary body not fetched"
+          },
+          {
+            "name": "firmware/2026-02-28-V2/A167-Echo-Pyramid-STM32G030F6P6-FW-TAO-V2-20260228_0x08000000.bin",
+            "gitBlobSha1": "26d1cd3934392ffda7ab86d2ac33db74b1442e6e",
+            "bytes": 32768,
+            "status": "linked metadata from actual pinned tree; binary body not fetched"
+          },
+          {
+            "name": "firmware/2026-02-28-V2/A167-Echo-Pyramid-STM32G030F6P6-FW-TAO-V2-20260228_0x08000000.hex",
+            "gitBlobSha1": "82fe0c6cb94d24606827b4844a8462c40324d13b",
+            "bytes": 77852,
+            "status": "linked metadata from actual pinned tree; binary body not fetched"
+          }
+        ],
+        "hostExamples": [
+          {
+            "sourceId": "xiaozhi-guide",
+            "host": "AtomS3R",
+            "burnerCategory": "ATOMS3",
+            "firmwareName": "Voice Pyramid Xiaozhi Voice Assistant",
+            "role": "host application example, factory identity not established"
+          },
+          {
+            "sourceId": "bluetooth-guide",
+            "host": "Atom-Matrix",
+            "burnerCategory": "ATOM",
+            "firmwareName": "Voice Pyramid Bluetooth Speaker",
+            "role": "host application example, factory identity not established"
+          }
+        ],
+        "factory": {
+          "exactArticleHasInternalFirmwareLink": true,
+          "factoryRoleEstablished": false,
+          "standaloneMCUFirmwareDefaultEstablished": false,
+          "hostDefaultImageEstablished": false,
+          "simulationVerified": false,
+          "binaryDownloads": 0
+        },
+        "uiFlow2": "Exact product-linked URL attempted once; HTTP403 in this acquisition, source remains failed; no reference-page content or default image inferred"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "internal-protocol-v2",
+        "sdk-readme-md",
+        "fw-readme-md",
+        "xiaozhi-guide",
+        "bluetooth-guide",
+        "uiflow2-guide"
+      ]
+    },
+    {
+      "id": "burner-categories",
+      "label": "Burner精确类别",
+      "value": {
+        "categories": 55,
+        "queries": [
+          "A167",
+          "Voice Pyramid",
+          "Echo Pyramid"
+        ],
+        "matches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "burner-devices"
+      ],
+      "notes": "Actual category list only; no iteration of all firmware entries or binary download, no inference of global absence. Controller Atom category is a distinct host category."
+    },
+    {
+      "id": "visible-reconstruction",
+      "label": "照片有界可见件",
+      "value": {
+        "maleContacts": "left4/right5",
+        "footpods": 4,
+        "blackPads": 4,
+        "goldInserts": 4,
+        "visibleMetalHeads": 4,
+        "speaker": "curvedcone+dome",
+        "ports": "closedroofHY4 and hollowUSB-C",
+        "uncertainFoldOmitted": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-7",
+        "photo-8",
+        "photo-9",
+        "dimensions"
+      ],
+      "method": "Own feature registration and exact drawing silhouette/molded-mark contour; generated solids, finite own paper/photo faces.",
+      "uncertainty": "Visible feature positions approx±0.8mm; hidden heights/cavity±1.5mm. UNKNOWN coverage plane is a visualization envelope, not a physical board-count/location measurement."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "board-layout",
+      "label": "内部PCB真实数量/轮廓/层叠/元件布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "paper-fold",
+      "label": "ONLY DATA折尾/屋顶过渡/粘贴形态",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-7"
+      ]
+    },
+    {
+      "id": "mating",
+      "label": "局部pin1/镜像/插合深度/端子vendor",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-7",
+        "photo-9"
+      ]
+    },
+    {
+      "id": "power-rating",
+      "label": "底标2W与SDK5W的版次/额定对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-8",
+        "sdk-readme-md"
+      ]
+    },
+    {
+      "id": "runtime",
+      "label": "客体音频/RGB/触控/电源热/无线功能",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "cross-brand",
+      "label": "其他品牌Grove/Qwiic接口电气和机械互配",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-shop",
+      "title": "Exact official A167 official-shop",
+      "url": "https://shop.m5stack.com/products/echo-pyramid-smart-speaker-base-without-m5atom.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/echo-pyramid-smart-speaker-base-without-m5atom.json",
+      "kind": "product-page",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:58:14Z",
+      "acquisitionTimestampOriginal": "2026-11-30T13:58:14.522977Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 7660,
+      "sha256": "c0f60f21befdeb1de716620ad688c92a74ee31d37f40dfe4abea8cce48abfb6e",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"url\": \"https://shop.m5stack.com/products/echo-pyramid-smart-speaker-base-without-m5atom.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/echo-pyramid-smart-speaker-base-without-m5atom.json\", \"fetchedAt\": \"2026-11-30T13:58:14.522977Z\", \"mediaType\": \"application/json\", \"bytes\": 17886, \"sha256\": \"25f8cdd8a4273bbfa35835c8a27fc18308052f7a2e56619481097450e0b34fd8\", \"httpStatus\": 200, \"archiveName\": \"shop-product.json\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal joint technical tables/variant identity from exact docs/shop; original raw HTTP pages stay private. This derivative has its own hash, not the raw HTML/JSON hash.\"}"
+    },
+    {
+      "id": "official-docs",
+      "title": "Exact official A167 official-docs",
+      "url": "https://docs.m5stack.com/en/atom/Voice_Pyramid",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Voice_Pyramid",
+      "kind": "product-page",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:58:06Z",
+      "acquisitionTimestampOriginal": "2026-11-30T13:58:06.122576Z",
+      "archiveName": "official-product-technical.json",
+      "mediaType": "application/json",
+      "bytes": 7660,
+      "sha256": "c0f60f21befdeb1de716620ad688c92a74ee31d37f40dfe4abea8cce48abfb6e",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/atom/Voice_Pyramid\", \"resolvedUrl\": \"https://docs.m5stack.com/en/atom/Voice_Pyramid\", \"fetchedAt\": \"2026-11-30T13:58:06.122576Z\", \"mediaType\": \"text/html\", \"bytes\": 145993, \"sha256\": \"b066f788820341c67a4f1ae659eafd03ae685dc6443b82cd134c587d8ac37fc4\", \"httpStatus\": 200, \"archiveName\": \"official-docs.html\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal joint technical tables/variant identity from exact docs/shop; original raw HTTP pages stay private. This derivative has its own hash, not the raw HTML/JSON hash.\"}"
+    },
+    {
+      "id": "photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_30242a9a-6f05-4a1c-a10d-df1752d1a572.webp?v=1775210960",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_30242a9a-6f05-4a1c-a10d-df1752d1a572.webp?v=1775210960",
+      "fetchedAt": "2026-11-30T13:59:31Z",
+      "mediaType": "image/jpeg",
+      "bytes": 66239,
+      "sha256": "3268095da6de8185059d95f66d2c2118ff65d4bbd43a4fd7281925c570696ea8",
+      "archiveName": "reference-photo-0.jpg",
+      "status": "fetched",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-0\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_30242a9a-6f05-4a1c-a10d-df1752d1a572.webp?v=1775210960\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_30242a9a-6f05-4a1c-a10d-df1752d1a572.webp?v=1775210960\", \"fetchedAt\": \"2026-11-30T13:59:31Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 66415, \"sha256\": \"7475ce4b580b0a75720205a2b8c7f4df638e358551c0ad8abda558d268edddf3\", \"httpStatus\": 200, \"archiveName\": \"shop-photo-0.webp\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Remove JPEG APP1(EXIF/XMP)/APP13/COM segments without reencoding entropy/pixel data; retain image ICCprofile. Decoded RGBA exactly equal; no image pixels redacted or synthesized.\"}",
+      "title": "Own official A167 photo-0",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b91cbeee-f812-49c8-98ba-3fc0154457a6.webp?v=1775210960",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b91cbeee-f812-49c8-98ba-3fc0154457a6.webp?v=1775210960",
+      "fetchedAt": "2026-11-30T13:59:31Z",
+      "mediaType": "image/jpeg",
+      "bytes": 201346,
+      "sha256": "c0601e41dd9e6c45477293e6c62986928e3ed1aa21981cf5157211acfd5e0d34",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b91cbeee-f812-49c8-98ba-3fc0154457a6.webp?v=1775210960\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b91cbeee-f812-49c8-98ba-3fc0154457a6.webp?v=1775210960\", \"fetchedAt\": \"2026-11-30T13:59:31Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 201522, \"sha256\": \"16dcab63528db16335292ce9f08e8b314de5031fa3cfc4d4777e21c90ac58966\", \"httpStatus\": 200, \"archiveName\": \"shop-photo-1.webp\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Remove JPEG APP1(EXIF/XMP)/APP13/COM segments without reencoding entropy/pixel data; retain image ICCprofile. Decoded RGBA exactly equal; no image pixels redacted or synthesized.\"}",
+      "title": "Own official A167 photo-1",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_dce7524c-c5bf-4470-aef0-50c913b12797.jpg?v=1775210960",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_dce7524c-c5bf-4470-aef0-50c913b12797.jpg?v=1775210960",
+      "fetchedAt": "2026-11-30T13:59:39Z",
+      "mediaType": "image/jpeg",
+      "bytes": 106267,
+      "sha256": "61e5c263d894042f75e61132ae2f9175e953b200cbe89596eedbb5a8b543e5ac",
+      "archiveName": "reference-photo-3.jpg",
+      "status": "fetched",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_dce7524c-c5bf-4470-aef0-50c913b12797.jpg?v=1775210960\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_dce7524c-c5bf-4470-aef0-50c913b12797.jpg?v=1775210960\", \"fetchedAt\": \"2026-11-30T13:59:39Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 106443, \"sha256\": \"7b13a2cebacf1e77d96b67741783cf4cacbd435997868d8293a01da1bcb784ce\", \"httpStatus\": 200, \"archiveName\": \"shop-photo-3.jpg\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Remove JPEG APP1(EXIF/XMP)/APP13/COM segments without reencoding entropy/pixel data; retain image ICCprofile. Decoded RGBA exactly equal; no image pixels redacted or synthesized.\"}",
+      "title": "Own official A167 photo-3",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_90fee5e6-0577-4d02-9101-acf48d8fc578.webp?v=1775210960",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_90fee5e6-0577-4d02-9101-acf48d8fc578.webp?v=1775210960",
+      "fetchedAt": "2026-11-30T13:59:39Z",
+      "mediaType": "image/jpeg",
+      "bytes": 72417,
+      "sha256": "6a6e15063efe684663ac447c78a98ff29c1a5d7acf9c45bb9d15f878b2d02415",
+      "archiveName": "reference-photo-4.jpg",
+      "status": "fetched",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_90fee5e6-0577-4d02-9101-acf48d8fc578.webp?v=1775210960\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_90fee5e6-0577-4d02-9101-acf48d8fc578.webp?v=1775210960\", \"fetchedAt\": \"2026-11-30T13:59:39Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 72593, \"sha256\": \"beaa693dd3346cb5ea9c6386a72b268972d3c2e5082ff86961d272ca87ae8297\", \"httpStatus\": 200, \"archiveName\": \"shop-photo-4.webp\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Remove JPEG APP1(EXIF/XMP)/APP13/COM segments without reencoding entropy/pixel data; retain image ICCprofile. Decoded RGBA exactly equal; no image pixels redacted or synthesized.\"}",
+      "title": "Own official A167 photo-4",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ff531d6d-d9ad-44dc-80f4-0317132c56ea.webp?v=1775210960",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ff531d6d-d9ad-44dc-80f4-0317132c56ea.webp?v=1775210960",
+      "fetchedAt": "2026-11-30T13:59:47Z",
+      "mediaType": "image/jpeg",
+      "bytes": 56003,
+      "sha256": "9859128c879d5fd9ef8af4ddcf8460ed637a299b9ba2a650aa22a317666457fc",
+      "archiveName": "reference-photo-6.jpg",
+      "status": "fetched",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ff531d6d-d9ad-44dc-80f4-0317132c56ea.webp?v=1775210960\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ff531d6d-d9ad-44dc-80f4-0317132c56ea.webp?v=1775210960\", \"fetchedAt\": \"2026-11-30T13:59:47Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 56179, \"sha256\": \"0ed8fad1b4eb2be80cfa542d30b3f05b516917aa7f43a8c285396449408bb03c\", \"httpStatus\": 200, \"archiveName\": \"shop-photo-6.webp\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Remove JPEG APP1(EXIF/XMP)/APP13/COM segments without reencoding entropy/pixel data; retain image ICCprofile. Decoded RGBA exactly equal; no image pixels redacted or synthesized.\"}",
+      "title": "Own official A167 photo-6",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_03b353c4-b59e-44f6-8547-bf7d80188940.webp?v=1775210960",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_03b353c4-b59e-44f6-8547-bf7d80188940.webp?v=1775210960",
+      "fetchedAt": "2026-11-30T13:59:47Z",
+      "mediaType": "image/jpeg",
+      "bytes": 41913,
+      "sha256": "c093580eeee84eaca6b3b84141f4a70c268c7b7eb3b40db31bfb799e9dfd3380",
+      "archiveName": "reference-photo-7.jpg",
+      "status": "fetched",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-7\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_03b353c4-b59e-44f6-8547-bf7d80188940.webp?v=1775210960\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_03b353c4-b59e-44f6-8547-bf7d80188940.webp?v=1775210960\", \"fetchedAt\": \"2026-11-30T13:59:47Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 42089, \"sha256\": \"c83e6e0ebe3e9f5cc0d8e71dfeba6dbd6eb38fed1046e0d9ffb2eed6dd266d7a\", \"httpStatus\": 200, \"archiveName\": \"shop-photo-7.webp\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Remove JPEG APP1(EXIF/XMP)/APP13/COM segments without reencoding entropy/pixel data; retain image ICCprofile. Decoded RGBA exactly equal; no image pixels redacted or synthesized.\"}",
+      "title": "Own official A167 photo-7",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_c654fd09-ff5a-4770-9669-5c63230488d0.webp?v=1775210960",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_c654fd09-ff5a-4770-9669-5c63230488d0.webp?v=1775210960",
+      "fetchedAt": "2026-11-30T13:59:47Z",
+      "mediaType": "image/jpeg",
+      "bytes": 69555,
+      "sha256": "d0e75f0b81e27907ce4a361382efd6a7b6cdfa5966bc8423137f5c9a4e51d949",
+      "archiveName": "reference-photo-8.jpg",
+      "status": "fetched",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-8\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_c654fd09-ff5a-4770-9669-5c63230488d0.webp?v=1775210960\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_c654fd09-ff5a-4770-9669-5c63230488d0.webp?v=1775210960\", \"fetchedAt\": \"2026-11-30T13:59:47Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 69731, \"sha256\": \"dc441037dd0d5652238719a23c13666e0d4482d1e1c836bb9885765afb6c1dae\", \"httpStatus\": 200, \"archiveName\": \"shop-photo-8.webp\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Remove JPEG APP1(EXIF/XMP)/APP13/COM segments without reencoding entropy/pixel data; retain image ICCprofile. Decoded RGBA exactly equal; no image pixels redacted or synthesized.\"}",
+      "title": "Own official A167 photo-8",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_a8f8d144-772a-4040-a6ee-da19f12481cd.webp?v=1775210960",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_a8f8d144-772a-4040-a6ee-da19f12481cd.webp?v=1775210960",
+      "fetchedAt": "2026-11-30T13:59:55Z",
+      "mediaType": "image/jpeg",
+      "bytes": 23736,
+      "sha256": "b0c11e32d2f0f02652696d14861ffb6bff0d1359147211e2180c72b4a720081d",
+      "archiveName": "reference-photo-9.jpg",
+      "status": "fetched",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-9\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_a8f8d144-772a-4040-a6ee-da19f12481cd.webp?v=1775210960\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_a8f8d144-772a-4040-a6ee-da19f12481cd.webp?v=1775210960\", \"fetchedAt\": \"2026-11-30T13:59:55Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 23912, \"sha256\": \"2aeed5c6c0a11949b63be2ece73d6e8035c617e5cd6310225e3ee01dd2a4bf5f\", \"httpStatus\": 200, \"archiveName\": \"shop-photo-9.webp\", \"status\": \"fetched\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Remove JPEG APP1(EXIF/XMP)/APP13/COM segments without reencoding entropy/pixel data; retain image ICCprofile. Decoded RGBA exactly equal; no image pixels redacted or synthesized.\"}",
+      "title": "Own official A167 photo-9",
+      "kind": "product-photo"
+    },
+    {
+      "id": "dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1214/A167_echo-pyramid_model_size.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1214/A167_echo-pyramid_model_size.pdf",
+      "fetchedAt": "2026-11-30T14:00:37Z",
+      "mediaType": "application/pdf",
+      "bytes": 133898,
+      "sha256": "f0fbd1ae060bf1243eda19b14b1491faafce297398534eae150188fba1f69e45",
+      "archiveName": "reference-dimensions.pdf",
+      "status": "fetched",
+      "title": "Own official A167 dimensions",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1214/sche_ECHOPyramid.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1214/sche_ECHOPyramid.pdf",
+      "fetchedAt": "2026-11-30T14:00:37Z",
+      "mediaType": "application/pdf",
+      "bytes": 693615,
+      "sha256": "ccc80ffa7144b414bed678f608af04db7d0e037429ba378586926e4cc86ede4d",
+      "archiveName": "reference-schematic.pdf",
+      "status": "fetched",
+      "title": "Own official A167 schematic",
+      "kind": "technical-resource"
+    },
+    {
+      "id": "internal-protocol-v2",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/protocol/M5Stack_Echo_Pyramid_I2C_Protocol_V2.pdf",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/protocol/M5Stack_Echo_Pyramid_I2C_Protocol_V2.pdf",
+      "fetchedAt": "2026-11-30T14:03:06Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 659204,
+      "sha256": "e3e3fa0d8a9a90530e1aa1ae97b849ef32d8a422c06eb625a34e23d0bbd564ef",
+      "archiveName": "reference-internal-protocol-v2.pdf",
+      "status": "fetched",
+      "title": "Official pinned A167 STM32 I2C Protocol V2",
+      "kind": "firmware-protocol",
+      "notes": "Pinned internal STM32protocol source, not ESP32host default or factory identity. No binary downloaded. Original acquisitionID=fw-protocol-m5stack_echo_pyramid_i2c_protocol_v2-pdf; canonical platform sourceID uses hyphens."
+    },
+    {
+      "id": "sdk-readme-md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/README.md",
+      "fetchedAt": "2026-11-30T14:02:51Z",
+      "mediaType": "text/plain",
+      "bytes": 2234,
+      "sha256": "f677df2ea7eae5d4203b4b2e658b0218e231b328e8a12dc7d7a8d946fe1e1e14",
+      "archiveName": "sdk-readme-md.md",
+      "status": "fetched",
+      "title": "Official A167 sdk-readme-md",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"sdk-readme-md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/README.md\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/README.md\", \"fetchedAt\": \"2026-11-30T14:02:51Z\", \"mediaType\": \"text/plain\", \"bytes\": 2234, \"sha256\": \"f677df2ea7eae5d4203b4b2e658b0218e231b328e8a12dc7d7a8d946fe1e1e14\", \"gitBlobSha1\": \"ece0d9886d2d50dd0d04fcd846e8093c54901932\", \"httpStatus\": 200, \"archiveName\": \"sdk-readme-md.md\", \"status\": \"fetched\", \"repositoryCommit\": \"773d837cb1e30452a6e4e8b02de1ad6b97eeffd2\", \"repositoryPath\": \"README.md\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "sdk-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/LICENSE",
+      "fetchedAt": "2026-11-30T14:02:51Z",
+      "mediaType": "text/plain",
+      "bytes": 1082,
+      "sha256": "2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f",
+      "archiveName": "sdk-license",
+      "status": "fetched",
+      "title": "Official A167 sdk-license",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"sdk-license\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/LICENSE\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/LICENSE\", \"fetchedAt\": \"2026-11-30T14:02:51Z\", \"mediaType\": \"text/plain\", \"bytes\": 1082, \"sha256\": \"2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f\", \"gitBlobSha1\": \"98d36b65fca012219f52e535a7bead896b23a8f3\", \"httpStatus\": 200, \"archiveName\": \"sdk-license\", \"status\": \"fetched\", \"repositoryCommit\": \"773d837cb1e30452a6e4e8b02de1ad6b97eeffd2\", \"repositoryPath\": \"LICENSE\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "sdk-src-stm32ctrl-h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/src/STM32Ctrl.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/src/STM32Ctrl.h",
+      "fetchedAt": "2026-11-30T14:02:51Z",
+      "mediaType": "text/plain",
+      "bytes": 6441,
+      "sha256": "32f4db0a51437fe98600ca93ec9657b927e0a783d5299ad347dbf77852133415",
+      "archiveName": "sdk-src-stm32ctrl-h.h",
+      "status": "fetched",
+      "title": "Official A167 sdk-src-stm32ctrl-h",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"sdk-src-stm32ctrl-h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/src/STM32Ctrl.h\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/src/STM32Ctrl.h\", \"fetchedAt\": \"2026-11-30T14:02:51Z\", \"mediaType\": \"text/plain\", \"bytes\": 6441, \"sha256\": \"32f4db0a51437fe98600ca93ec9657b927e0a783d5299ad347dbf77852133415\", \"gitBlobSha1\": \"5538acbf126bb333a9f170171e68f8569aea2025\", \"httpStatus\": 200, \"archiveName\": \"sdk-src-stm32ctrl-h.h\", \"status\": \"fetched\", \"repositoryCommit\": \"773d837cb1e30452a6e4e8b02de1ad6b97eeffd2\", \"repositoryPath\": \"src/STM32Ctrl.h\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "sdk-src-m5echopyramid-h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/src/M5EchoPyramid.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/src/M5EchoPyramid.h",
+      "fetchedAt": "2026-11-30T14:02:59Z",
+      "mediaType": "text/plain",
+      "bytes": 4514,
+      "sha256": "dd67cdd92962688f230999ce00cd4332b5e59ccb59a1b647cc25f88eb30ee7c0",
+      "archiveName": "sdk-src-m5echopyramid-h.h",
+      "status": "fetched",
+      "title": "Official A167 sdk-src-m5echopyramid-h",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"sdk-src-m5echopyramid-h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/src/M5EchoPyramid.h\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/src/M5EchoPyramid.h\", \"fetchedAt\": \"2026-11-30T14:02:59Z\", \"mediaType\": \"text/plain\", \"bytes\": 4514, \"sha256\": \"dd67cdd92962688f230999ce00cd4332b5e59ccb59a1b647cc25f88eb30ee7c0\", \"gitBlobSha1\": \"3110abdde78f41ed60257afafda110f653730bcf\", \"httpStatus\": 200, \"archiveName\": \"sdk-src-m5echopyramid-h.h\", \"status\": \"fetched\", \"repositoryCommit\": \"773d837cb1e30452a6e4e8b02de1ad6b97eeffd2\", \"repositoryPath\": \"src/M5EchoPyramid.h\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "sdk-examples-audiostage-readme-md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/examples/AudioStage/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/examples/AudioStage/README.md",
+      "fetchedAt": "2026-11-30T14:02:59Z",
+      "mediaType": "text/plain",
+      "bytes": 3797,
+      "sha256": "f570154976d290ac45a2bf92863db1b751519ff22a890793aab3f61b0ca9a8f1",
+      "archiveName": "sdk-examples-audiostage-readme-md.md",
+      "status": "fetched",
+      "title": "Official A167 sdk-examples-audiostage-readme-md",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"sdk-examples-audiostage-readme-md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/examples/AudioStage/README.md\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid/773d837cb1e30452a6e4e8b02de1ad6b97eeffd2/examples/AudioStage/README.md\", \"fetchedAt\": \"2026-11-30T14:02:59Z\", \"mediaType\": \"text/plain\", \"bytes\": 3797, \"sha256\": \"f570154976d290ac45a2bf92863db1b751519ff22a890793aab3f61b0ca9a8f1\", \"gitBlobSha1\": \"140f7ac2433f42cf52e07c0957967917d20b72d5\", \"httpStatus\": 200, \"archiveName\": \"sdk-examples-audiostage-readme-md.md\", \"status\": \"fetched\", \"repositoryCommit\": \"773d837cb1e30452a6e4e8b02de1ad6b97eeffd2\", \"repositoryPath\": \"examples/AudioStage/README.md\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "fw-readme-md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/README.md",
+      "fetchedAt": "2026-11-30T14:02:59Z",
+      "mediaType": "text/plain",
+      "bytes": 173,
+      "sha256": "0e2c73ebc863576825553becc16f8560e14b6c9cfe83d21e83b417da394a3a54",
+      "archiveName": "fw-readme-md.md",
+      "status": "fetched",
+      "title": "Official A167 fw-readme-md",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"fw-readme-md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/README.md\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/README.md\", \"fetchedAt\": \"2026-11-30T14:02:59Z\", \"mediaType\": \"text/plain\", \"bytes\": 173, \"sha256\": \"0e2c73ebc863576825553becc16f8560e14b6c9cfe83d21e83b417da394a3a54\", \"gitBlobSha1\": \"b3ca6f26c2d667b2f6321b733acd7efd7dd4efd3\", \"httpStatus\": 200, \"archiveName\": \"fw-readme-md.md\", \"status\": \"fetched\", \"repositoryCommit\": \"0cef572224ff065069a60928ae99b9caf41a5495\", \"repositoryPath\": \"README.md\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "fw-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/LICENSE",
+      "fetchedAt": "2026-11-30T14:03:06Z",
+      "mediaType": "text/plain",
+      "bytes": 1082,
+      "sha256": "2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f",
+      "archiveName": "fw-license",
+      "status": "fetched",
+      "title": "Official A167 fw-license",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"fw-license\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/LICENSE\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/LICENSE\", \"fetchedAt\": \"2026-11-30T14:03:06Z\", \"mediaType\": \"text/plain\", \"bytes\": 1082, \"sha256\": \"2b1a9319c51c3da294d4a8373f56cadcabfcbd1fc7290e12cd8700588fc6077f\", \"gitBlobSha1\": \"98d36b65fca012219f52e535a7bead896b23a8f3\", \"httpStatus\": 200, \"archiveName\": \"fw-license\", \"status\": \"fetched\", \"repositoryCommit\": \"0cef572224ff065069a60928ae99b9caf41a5495\", \"repositoryPath\": \"LICENSE\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "arduino-guide",
+      "url": "https://docs.m5stack.com/en/arduino/projects/atomic/echo_pyramid",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/atomic/echo_pyramid",
+      "fetchedAt": "2026-11-30T14:00:44Z",
+      "mediaType": "text/html",
+      "bytes": 443172,
+      "sha256": "7cd5e5a43f7581a073f27f5d96525cda470daf72f01da6657e23e5e0c6b9dbd5",
+      "archiveName": "arduino-guide.html",
+      "status": "fetched",
+      "title": "Official A167 arduino-guide",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"arduino-guide\", \"url\": \"https://docs.m5stack.com/en/arduino/projects/atomic/echo_pyramid\", \"resolvedUrl\": \"https://docs.m5stack.com/en/arduino/projects/atomic/echo_pyramid\", \"fetchedAt\": \"2026-11-30T14:00:44Z\", \"mediaType\": \"text/html\", \"bytes\": 443172, \"sha256\": \"7cd5e5a43f7581a073f27f5d96525cda470daf72f01da6657e23e5e0c6b9dbd5\", \"httpStatus\": 200, \"archiveName\": \"arduino-guide.html\", \"status\": \"fetched\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "uiflow2-guide",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/base/echo_pyramid.html",
+      "attemptedAt": "2026-11-30T14:00:45Z",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "title": "Official A167 uiflow2-guide",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"uiflow2-guide\", \"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/base/echo_pyramid.html\", \"attemptedAt\": \"2026-11-30T14:00:45Z\", \"status\": \"failed\", \"error\": \"HTTPError: HTTP Error 403: Forbidden\", \"archiveName\": \"uiflow2-guide.html\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "xiaozhi-guide",
+      "url": "https://docs.m5stack.com/en/guide/voice_pyramid/xiaozhi_voice_assistant",
+      "resolvedUrl": "https://docs.m5stack.com/en/guide/voice_pyramid/xiaozhi_voice_assistant",
+      "fetchedAt": "2026-11-30T14:00:45Z",
+      "mediaType": "text/html",
+      "bytes": 179048,
+      "sha256": "9ba95836d1983bb5d4c26d4ed99c82066db42881dd48c1268edf70bfa0dcb617",
+      "archiveName": "xiaozhi-guide.html",
+      "status": "fetched",
+      "title": "Official A167 xiaozhi-guide",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"xiaozhi-guide\", \"url\": \"https://docs.m5stack.com/en/guide/voice_pyramid/xiaozhi_voice_assistant\", \"resolvedUrl\": \"https://docs.m5stack.com/en/guide/voice_pyramid/xiaozhi_voice_assistant\", \"fetchedAt\": \"2026-11-30T14:00:45Z\", \"mediaType\": \"text/html\", \"bytes\": 179048, \"sha256\": \"9ba95836d1983bb5d4c26d4ed99c82066db42881dd48c1268edf70bfa0dcb617\", \"httpStatus\": 200, \"archiveName\": \"xiaozhi-guide.html\", \"status\": \"fetched\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "bluetooth-guide",
+      "url": "https://docs.m5stack.com/en/guide/voice_pyramid/audio_playback",
+      "resolvedUrl": "https://docs.m5stack.com/en/guide/voice_pyramid/audio_playback",
+      "fetchedAt": "2026-11-30T14:00:50Z",
+      "mediaType": "text/html",
+      "bytes": 179530,
+      "sha256": "10482326536b4ff1931a31fd5272edd5122145d54eaaf1a9ff8bac0762c53319",
+      "archiveName": "bluetooth-guide.html",
+      "status": "fetched",
+      "title": "Official A167 bluetooth-guide",
+      "kind": "host-or-coprocessor-software-source",
+      "notes": "{\"originalAcquisition\": {\"id\": \"bluetooth-guide\", \"url\": \"https://docs.m5stack.com/en/guide/voice_pyramid/audio_playback\", \"resolvedUrl\": \"https://docs.m5stack.com/en/guide/voice_pyramid/audio_playback\", \"fetchedAt\": \"2026-11-30T14:00:50Z\", \"mediaType\": \"text/html\", \"bytes\": 179530, \"sha256\": \"10482326536b4ff1931a31fd5272edd5122145d54eaaf1a9ff8bac0762c53319\", \"httpStatus\": 200, \"archiveName\": \"bluetooth-guide.html\", \"status\": \"fetched\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    },
+    {
+      "id": "burner-devices",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "fetchedAt": "2026-11-30T13:59:46Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "c4cf6d4bb52eb0bf0dd3d8f93575041a7e976cdaa030afcc1aa50fe8f8116094",
+      "archiveName": "burner-devices.json",
+      "status": "fetched",
+      "title": "Official A167 burner-devices",
+      "kind": "firmware-metadata",
+      "notes": "{\"originalAcquisition\": {\"id\": \"burner-devices\", \"url\": \"https://burner.m5stack.com/api/v1/devices\", \"resolvedUrl\": \"https://burner.m5stack.com/api/v1/devices\", \"fetchedAt\": \"2026-11-30T13:59:46Z\", \"mediaType\": \"application/json\", \"bytes\": 13272, \"sha256\": \"c4cf6d4bb52eb0bf0dd3d8f93575041a7e976cdaa030afcc1aa50fe8f8116094\", \"httpStatus\": 200, \"archiveName\": \"burner-devices.json\", \"status\": \"fetched\"}, \"retention\": \"private acquisition cache; minimal findings public in software-survey.json, no firmware binary mirrors\", \"scope\": \"Source lookup only, no factory/default/guest compatibility established\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/echo-pyramid-smart-speaker-base-without-m5atom.json",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/official-product-technical.json"
+    },
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/atom/Voice_Pyramid",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/official-product-technical.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_30242a9a-6f05-4a1c-a10d-df1752d1a572.webp?v=1775210960",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_b91cbeee-f812-49c8-98ba-3fc0154457a6.webp?v=1775210960",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_dce7524c-c5bf-4470-aef0-50c913b12797.jpg?v=1775210960",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_90fee5e6-0577-4d02-9101-acf48d8fc578.webp?v=1775210960",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_ff531d6d-d9ad-44dc-80f4-0317132c56ea.webp?v=1775210960",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_03b353c4-b59e-44f6-8547-bf7d80188940.webp?v=1775210960",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_c654fd09-ff5a-4770-9669-5c63230488d0.webp?v=1775210960",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-photo-8.jpg"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_a8f8d144-772a-4040-a6ee-da19f12481cd.webp?v=1775210960",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-photo-9.jpg"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1214/A167_echo-pyramid_model_size.pdf",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-dimensions.pdf"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1214/sche_ECHOPyramid.pdf",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-schematic.pdf"
+    },
+    {
+      "id": "internal-protocol-v2",
+      "sourceId": "internal-protocol-v2",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Echo-Pyramid-Internal-FW/0cef572224ff065069a60928ae99b9caf41a5495/protocol/M5Stack_Echo_Pyramid_I2C_Protocol_V2.pdf",
+      "localUrl": "./assets/m5stack-voice-pyramid-a167/reference-internal-protocol-v2.pdf"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：A167自身照片/尺寸图有界外观；内部板级布局/实际PCB数量/触控和音频电路未知，UNKNOWN为可视检查占位。",
+    "原厂83.6×83.6mm，尺寸图54.7为主屋顶到最低脚垫、56.7为针顶到最低脚垫。内部壳厚/微小接触件高度均照片估算，不作制造公差或插合认证。",
+    "上方RGB纸面只保留实底可支撑区域；ONLY DATA折尾及屋顶过渡未知，未猜白色平坦裙边。参考照片保留完整原印刷。",
+    "自身9针为4+5可见接触件；针距/位置按本SKU照片和文档接口列估算，局部pin1/镜像/插合未核，所有连接锚点禁连。",
+    "USB-C只进电源；HY2.0-4P为本机有源I2C/5V接口，不能把内部I2C芯片地址自动视为通用Qwiic兼容。未实现客体audio/RGB/touch/电源热模型。",
+    "原厂底贴2W与固定SDK README 5W@3Ω冲突保留，不擅自选择额定值。Atom主机不包含，不继承无线/主机固件/小智/蓝牙验证。",
+    "相关AI-003/AI-003-Pro CAD不同SKU，未缩放或当成本产品厂家CAD；所有新几何为照片/图纸有界生成。"
+  ]
+}

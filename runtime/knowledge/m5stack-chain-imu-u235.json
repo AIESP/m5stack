@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-chain-imu-u235",
+  "kind": "accessory",
+  "catalogId": "m5stack-chain-imu-u235",
+  "title": "M5Stack Chain IMU · U235",
+  "summary": "PARTIAL：U235原厂壳体、可见传感器/端口和随附1只Bridge有界展示；完整PCB/隐藏连线、插座弹片与内部固定未知，不能称制造整机/整套细节完整。",
+  "summarySourceIds": [
+    "official-docs",
+    "included-resources-photo",
+    "manufacturer-cad"
+  ],
+  "updatedAt": "2026-11-28T14:02:36Z",
+  "hardwareRevision": "U235; own schematic V1.0, full PCB/molding revision unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U235",
+    "roles": [
+      "uart-chain-sensor-node",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U235",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "mcu-sensor",
+      "label": "主控/传感器",
+      "value": {
+        "mcu": "STM32G031G8U6",
+        "sensor": "LSM6DS3TR-C"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "native-source",
+      "label": "精确壳体域",
+      "value": {
+        "installedSourceFaces": 3844,
+        "omittedPrintCopyFaces": 3844,
+        "rigidTransform": {
+          "matrixRows": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              253.5336685180664
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              11.996872528921813
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              4.594933986663818
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "scale": 1,
+          "kind": "rigid Rz(pi) and translation"
+        },
+        "nominalMm": [
+          24,
+          24,
+          16
+        ],
+        "measuredMm": [
+          24.000045776367188,
+          24.00116609572433,
+          16.00235891342163
+        ]
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "method": "Frozen raw binary-STL face identity, rigid Rz(pi)+translation, source closed/opposed/positive volumes. No scaling."
+    },
+    {
+      "id": "completeness",
+      "label": "模型及随附功能件范围",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "modelInstanceRepresents": "oneChainKit",
+        "includedFunctionalResources": [
+          {
+            "item": "Chain sensor node",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "geometryStatus": "exact native shell and finite source-visible electronics, hidden full layout unknown",
+            "sourceIds": [
+              "official-docs",
+              "front-photo",
+              "manufacturer-cad"
+            ]
+          },
+          {
+            "item": "Chain Bridge",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "geometryStatus": "shared exact-type source-backed bounded exterior; hidden contacts/board face unknown",
+            "sourceIds": [
+              "official-docs",
+              "included-resources-photo",
+              "photo-5",
+              "photo-6"
+            ]
+          }
+        ],
+        "unmodeledIncludedFunctionalDetail": [
+          "complete PCB layout/attachment/connector interconnect",
+          "hidden female contact/mating and clip details",
+          "unresolved internal RGB package detail"
+        ],
+        "noBehaviorImplemented": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "front-photo",
+        "included-resources-photo",
+        "photo-5",
+        "photo-6"
+      ],
+      "method": "Own photos/nominalcase/datasheet bound finite visible board and exact supported package; one Bridge frozen shared-source shape.",
+      "uncertainty": "Board8x6x.8 +/-0.6/.6/.3mm, board seatZ12.5 +/-0.7, hidden attachment/layout unknown; connector molding approximate."
+    },
+    {
+      "id": "package",
+      "label": "传感器封装尺寸",
+      "value": {
+        "sensor": "LSM6DS3TR-C",
+        "usedSizeMm": [
+          3,
+          2.5,
+          0.83
+        ],
+        "mechanicalCaptionHeightMm": 0.86
+      },
+      "basis": "official",
+      "sourceIds": [
+        "datasheet"
+      ],
+      "notes": "U235typical.83 versus mechanicalfigurecaption.86 distinguished; U236Liteon physicalPDFpage3 specifies2x2x.7 +/-0.2. Datasheet wrapper is not manufacturer."
+    },
+    {
+      "id": "protocol",
+      "label": "外部/内部总线边界",
+      "value": {
+        "external": "Directional UART1152008N1",
+        "internal": "MCU sensor I2C only",
+        "uartCommand0x13And0x14": "MCU internal I2C register access, NOT external I2C address",
+        "rgb": "One documented WS2812C2020, no new animation"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "firmware-driver-examples-imu-example-imu-example-ino",
+        "firmware-driver-src-chainimu-chainimu-cpp",
+        "firmware-driver-src-chainimu-chainimu-hpp",
+        "firmware-internal-firmware-chain-imu-readme-md",
+        "firmware-internal-firmware-chain-imu-code-app-core-chain-function-base-function-c",
+        "firmware-internal-firmware-chain-imu-code-app-core-chain-function-base-function-h",
+        "firmware-internal-firmware-chain-imu-code-app-core-chain-function-imu-function-c",
+        "firmware-internal-firmware-chain-imu-code-app-core-chain-function-imu-function-h",
+        "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-imu-sensor-c",
+        "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-imu-sensor-h",
+        "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-lsm6ds3tr-c-reg-c",
+        "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-lsm6ds3tr-c-reg-h",
+        "firmware-internal-firmware-chain-imu-code-app-core-src-main-c",
+        "firmware-internal-firmware-chain-imu-code-chain-iap-core-src-main-c",
+        "firmware-internal-firmware-chain-imu-code-readme-md",
+        "firmware-internal-firmware-chain-imu-protocol-m5stack-chain-imu-protocol-v1-cn-pdf"
+      ],
+      "notes": "Manufacturer driver/internal-firmware/protocol investigation retained; no protocol emulator or new guest."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "精确固件来源调查",
+      "value": {
+        "factoryRoleConfirmed": false,
+        "simulationVerified": false,
+        "linkedImages": [
+          {
+            "sku": "U235",
+            "status": "linked-not-downloaded",
+            "gitBlob": "3a2a61a5feefa732b2337e9c3141a61610e89066",
+            "bytes": 65536,
+            "revision": "421e922663bb4d3aad535cf8f24bd4e009fa608c",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/firmware/U235-ChainIMU-STM32G031G8U6-FW-JYY-V1-20260820_0x8000000.bin",
+            "imageSha256": null,
+            "role": "official-internal-MCU-reference",
+            "factoryRoleConfirmed": false,
+            "hostEsp32BootImage": false,
+            "simulationVerified": false
+          },
+          {
+            "sku": "U235",
+            "status": "linked-not-downloaded",
+            "gitBlob": "58097b178d61eb199695b712f1f7ca3f76793387",
+            "bytes": 155676,
+            "revision": "421e922663bb4d3aad535cf8f24bd4e009fa608c",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/firmware/U235-ChainIMU-STM32G031G8U6-FW-JYY-V1-20260820_0x8000000.hex",
+            "imageSha256": null,
+            "role": "official-internal-MCU-reference",
+            "factoryRoleConfirmed": false,
+            "hostEsp32BootImage": false,
+            "simulationVerified": false
+          }
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "firmware-driver-examples-imu-example-imu-example-ino",
+        "firmware-driver-src-chainimu-chainimu-cpp",
+        "firmware-driver-src-chainimu-chainimu-hpp",
+        "firmware-internal-firmware-chain-imu-readme-md",
+        "firmware-internal-firmware-chain-imu-code-app-core-chain-function-base-function-c",
+        "firmware-internal-firmware-chain-imu-code-app-core-chain-function-base-function-h",
+        "firmware-internal-firmware-chain-imu-code-app-core-chain-function-imu-function-c",
+        "firmware-internal-firmware-chain-imu-code-app-core-chain-function-imu-function-h",
+        "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-imu-sensor-c",
+        "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-imu-sensor-h",
+        "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-lsm6ds3tr-c-reg-c",
+        "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-lsm6ds3tr-c-reg-h",
+        "firmware-internal-firmware-chain-imu-code-app-core-src-main-c",
+        "firmware-internal-firmware-chain-imu-code-chain-iap-core-src-main-c",
+        "firmware-internal-firmware-chain-imu-code-readme-md",
+        "firmware-internal-firmware-chain-imu-protocol-m5stack-chain-imu-protocol-v1-cn-pdf"
+      ],
+      "notes": "Four total firmware .bin/.hex links remain linked-not-downloaded; original imageSHA null and factory deployment role unconfirmed. No hostESP32 image assumed."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "physical-pin1",
+      "label": "每口物理pin1/镜像/制造插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "back-photo",
+        "photo-4",
+        "port-side-photo"
+      ]
+    },
+    {
+      "id": "power-budget",
+      "label": "多模块供电总预算/实机级联限制",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "hidden-board",
+      "label": "完整板形/层叠/连接与固定",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "front-photo",
+        "schematic",
+        "manufacturer-cad"
+      ]
+    },
+    {
+      "id": "rgb-physical",
+      "label": "窄槽内RGB实际封装细节/光学",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "front-photo",
+        "oblique-photo"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "included-resources-photo",
+      "title": "U235 included-resources-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_01.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-1.jpg",
+      "fetchedAt": "2026-11-27T12:00:23Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:23.432808+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "0ebec25141787d081edd9938643c53335755c78c8c9c4d497a5dd1de34def56e",
+      "bytes": 710618,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-1\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_01.jpg\", \"file\": \"U235/photo-1.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:23.432808+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_01.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 710618, \"sha256\": \"0ebec25141787d081edd9938643c53335755c78c8c9c4d497a5dd1de34def56e\", \"archiveName\": \"photo-1.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_01.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "title": "U235 oblique-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_02.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-2.jpg",
+      "fetchedAt": "2026-11-27T12:00:23Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:23.436603+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "17e6603485d86060e84958b53673341b7b1882182959325a1f074f661ef92444",
+      "bytes": 197418,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-2\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_02.jpg\", \"file\": \"U235/photo-2.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:23.436603+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_02.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 197418, \"sha256\": \"17e6603485d86060e84958b53673341b7b1882182959325a1f074f661ef92444\", \"archiveName\": \"photo-2.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_02.jpg"
+    },
+    {
+      "id": "photo-4",
+      "title": "U235 photo-4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_04.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-4.jpg",
+      "fetchedAt": "2026-11-27T12:00:23Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:23.444416+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "a85942c6dfa0ed7654c9c11bfc7e7ecc333f04910883c8201417eadbe170c7db",
+      "bytes": 332941,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-4\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_04.jpg\", \"file\": \"U235/photo-4.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:23.444416+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_04.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 332941, \"sha256\": \"a85942c6dfa0ed7654c9c11bfc7e7ecc333f04910883c8201417eadbe170c7db\", \"archiveName\": \"photo-4.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_04.jpg"
+    },
+    {
+      "id": "photo-5",
+      "title": "U235 photo-5",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_05.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-5.jpg",
+      "fetchedAt": "2026-11-27T12:00:23Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:23.448516+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "ff341496010374aed6449b1cac0ac4697eb034bcd6458347cf755fec1e93b24d",
+      "bytes": 347386,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-5\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_05.jpg\", \"file\": \"U235/photo-5.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:23.448516+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_05.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 347386, \"sha256\": \"ff341496010374aed6449b1cac0ac4697eb034bcd6458347cf755fec1e93b24d\", \"archiveName\": \"photo-5.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_05.jpg"
+    },
+    {
+      "id": "photo-6",
+      "title": "U235 photo-6",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_06.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-6.jpg",
+      "fetchedAt": "2026-11-27T12:00:23Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:23.452507+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "9c3eac10fa32b993ab32c437729c79dbf445161c88ffa779ab55a54b1838e459",
+      "bytes": 226666,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-6\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_06.jpg\", \"file\": \"U235/photo-6.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:23.452507+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_06.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 226666, \"sha256\": \"9c3eac10fa32b993ab32c437729c79dbf445161c88ffa779ab55a54b1838e459\", \"archiveName\": \"photo-6.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_06.jpg"
+    },
+    {
+      "id": "front-photo",
+      "title": "U235 front-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_07.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-7.jpg",
+      "fetchedAt": "2026-11-27T12:00:30Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:30.681670+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "c8f61ab303589c212a431dd6a54aa9dc330c7ce512af72f2b7664e16e7bb0392",
+      "bytes": 271941,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-7\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_07.jpg\", \"file\": \"U235/photo-7.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:30.681670+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_07.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 271941, \"sha256\": \"c8f61ab303589c212a431dd6a54aa9dc330c7ce512af72f2b7664e16e7bb0392\", \"archiveName\": \"photo-7.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_07.jpg"
+    },
+    {
+      "id": "back-photo",
+      "title": "U235 back-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_08.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-8.jpg",
+      "fetchedAt": "2026-11-27T12:00:31Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:31.144386+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "30e02567820644aaf12d0ce8ba1d9697304ebf66f702f6683fe5ad820fc48587",
+      "bytes": 317728,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-8\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_08.jpg\", \"file\": \"U235/photo-8.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:31.144386+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_08.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 317728, \"sha256\": \"30e02567820644aaf12d0ce8ba1d9697304ebf66f702f6683fe5ad820fc48587\", \"archiveName\": \"photo-8.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_08.jpg"
+    },
+    {
+      "id": "rgb-side-photo",
+      "title": "U235 rgb-side-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_09.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-9.jpg",
+      "fetchedAt": "2026-11-27T12:00:31Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:31.706179+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "463663e6bdc5064af449ac895b17618957ff7c159f775fe7d26d8b3a5d266d1d",
+      "bytes": 254939,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-9\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_09.jpg\", \"file\": \"U235/photo-9.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:31.706179+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_09.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 254939, \"sha256\": \"463663e6bdc5064af449ac895b17618957ff7c159f775fe7d26d8b3a5d266d1d\", \"archiveName\": \"photo-9.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_09.jpg"
+    },
+    {
+      "id": "photo-10",
+      "title": "U235 photo-10",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_10.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-10.jpg",
+      "fetchedAt": "2026-11-27T12:00:32Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:32.044075+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+      "bytes": 248176,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-10\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_10.jpg\", \"file\": \"U235/photo-10.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:32.044075+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_10.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 248176, \"sha256\": \"e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5\", \"archiveName\": \"photo-10.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_10.jpg"
+    },
+    {
+      "id": "photo-11",
+      "title": "U235 photo-11",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_11.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-11.jpg",
+      "fetchedAt": "2026-11-27T12:00:32Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:32.290586+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+      "bytes": 266648,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-11\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_11.jpg\", \"file\": \"U235/photo-11.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:32.290586+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_11.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 266648, \"sha256\": \"6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be\", \"archiveName\": \"photo-11.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_11.jpg"
+    },
+    {
+      "id": "port-side-photo",
+      "title": "U235 port-side-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_12.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-12.jpg",
+      "fetchedAt": "2026-11-27T12:00:32Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:32.654667+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+      "bytes": 248176,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-12\", \"sku\": \"U235\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_12.jpg\", \"file\": \"U235/photo-12.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:32.654667+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_12.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 248176, \"sha256\": \"e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5\", \"archiveName\": \"photo-12.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_12.jpg"
+    },
+    {
+      "id": "schematic",
+      "title": "U235 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_SCH_V1.0_20260525.pdf",
+      "kind": "official-pdf",
+      "status": "fetched",
+      "archiveName": "Chain_IMU_SCH_V1.0_20260525.pdf",
+      "fetchedAt": "2026-11-27T12:00:36Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:36.821793+00:00",
+      "mediaType": "application/pdf",
+      "sha256": "4db4d11b532dfd54661af63d093e4aa51bb54b69fb0a93dd4fcfe0840d38230a",
+      "bytes": 343146,
+      "notes": "{\"originalRecord\": {\"id\": \"schematic\", \"sku\": \"U235\", \"kind\": \"official-pdf\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_SCH_V1.0_20260525.pdf\", \"file\": \"U235/Chain_IMU_SCH_V1.0_20260525.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:36.821793+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_SCH_V1.0_20260525.pdf\", \"mediaType\": \"application/pdf\", \"bytes\": 343146, \"sha256\": \"4db4d11b532dfd54661af63d093e4aa51bb54b69fb0a93dd4fcfe0840d38230a\", \"archiveName\": \"Chain_IMU_SCH_V1.0_20260525.pdf\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_SCH_V1.0_20260525.pdf"
+    },
+    {
+      "id": "dimensions",
+      "title": "U235 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_model_size.pdf",
+      "kind": "official-pdf",
+      "status": "fetched",
+      "archiveName": "Chain_IMU_model_size.pdf",
+      "fetchedAt": "2026-11-27T12:00:36Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:36.906029+00:00",
+      "mediaType": "application/pdf",
+      "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+      "bytes": 91426,
+      "notes": "{\"originalRecord\": {\"id\": \"dimensions\", \"sku\": \"U235\", \"kind\": \"official-pdf\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_model_size.pdf\", \"file\": \"U235/Chain_IMU_model_size.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:36.906029+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_model_size.pdf\", \"mediaType\": \"application/pdf\", \"bytes\": 91426, \"sha256\": \"73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353\", \"archiveName\": \"Chain_IMU_model_size.pdf\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_model_size.pdf"
+    },
+    {
+      "id": "datasheet",
+      "title": "U235 datasheet",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/LSM6DS3TR-C_datasheet.pdf",
+      "kind": "official-pdf",
+      "status": "fetched",
+      "archiveName": "LSM6DS3TR-C_datasheet.pdf",
+      "fetchedAt": "2026-11-27T12:00:36Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:36.956677+00:00",
+      "mediaType": "application/pdf",
+      "sha256": "352f35643f90772781540cf625ee574eb41d8249707440ac200632294b3b773c",
+      "bytes": 1552311,
+      "notes": "{\"originalRecord\": {\"id\": \"datasheet\", \"sku\": \"U235\", \"kind\": \"official-pdf\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/LSM6DS3TR-C_datasheet.pdf\", \"file\": \"U235/LSM6DS3TR-C_datasheet.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:36.956677+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/LSM6DS3TR-C_datasheet.pdf\", \"mediaType\": \"application/pdf\", \"bytes\": 1552311, \"sha256\": \"352f35643f90772781540cf625ee574eb41d8249707440ac200632294b3b773c\", \"archiveName\": \"LSM6DS3TR-C_datasheet.pdf\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/LSM6DS3TR-C_datasheet.pdf"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "U235 manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U235_Chain_IMU/Structures/Chain_IMU.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "archiveName": "Chain_IMU.stl",
+      "fetchedAt": "2026-11-27T12:00:37Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:37.031541+00:00",
+      "mediaType": "application/octet-stream",
+      "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+      "bytes": 384484,
+      "notes": "{\"originalRecord\": {\"id\": \"manufacturer-cad\", \"sku\": \"U235\", \"kind\": \"manufacturer-cad\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U235_Chain_IMU/Structures/Chain_IMU.stl\", \"file\": \"U235/Chain_IMU.stl\", \"revision\": \"98f478a296bf1cd28f1adf86e13a711c9ebe02fa\", \"gitBlob\": \"fdd585c45004600b184287a307c4c0dc57eea193\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:37.031541+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U235_Chain_IMU/Structures/Chain_IMU.stl\", \"mediaType\": \"application/octet-stream\", \"bytes\": 384484, \"sha256\": \"8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0\", \"archiveName\": \"Chain_IMU.stl\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U235_Chain_IMU/Structures/Chain_IMU.stl"
+    },
+    {
+      "id": "manufacturer-cad-license",
+      "title": "U235 manufacturer-cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-27T12:00:57Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:57.557859+00:00",
+      "mediaType": "text/plain",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "notes": "{\"originalRecord\": {\"id\": \"manufacturer-cad-license\", \"kind\": \"license\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE\", \"file\": \"LICENSE-M5Stack.txt\", \"revision\": \"98f478a296bf1cd28f1adf86e13a711c9ebe02fa\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:57.557859+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE\", \"mediaType\": \"text/plain\", \"bytes\": 1063, \"sha256\": \"44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea\", \"archiveName\": \"LICENSE-M5Stack.txt\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE"
+    },
+    {
+      "id": "official-docs",
+      "title": "U235 official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U235",
+      "kind": "manufacturer-source",
+      "status": "fetched",
+      "archiveName": "source-official-docs.html",
+      "fetchedAt": "2026-11-27T11:57:25Z",
+      "acquisitionTimestampOriginal": "2026-11-27T11:57:25.795908+00:00",
+      "mediaType": "text/html",
+      "sha256": "fa2cf5a4319cdabcd9da65f930d5d7f3134093cd041e503dc4846cb665604f57",
+      "bytes": 142170,
+      "notes": "{\"originalRecord\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/U235\", \"resolvedUrl\": \"https://docs.m5stack.com/en/chain/Chain_IMU\", \"fetchedAt\": \"2026-11-27T11:57:25.795908+00:00\", \"bytes\": 142170, \"sha256\": \"fa2cf5a4319cdabcd9da65f930d5d7f3134093cd041e503dc4846cb665604f57\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"title\": \"U235 official documentation\", \"retention\": \"HTTP identity retained; whole HTML not mirrored. Facts below are a derived summary.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_IMU"
+    },
+    {
+      "id": "firmware-driver-examples-imu-example-imu-example-ino",
+      "title": "U235 firmware-driver-examples-imu_example-imu_example.ino",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/IMU_Example/IMU_Example.ino",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "IMU_Example.ino",
+      "fetchedAt": "2026-11-27T12:29:20Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:20.208568+00:00",
+      "mediaType": "text/plain",
+      "sha256": "7f36234a4898eae5ce55d21b8836171fab883fd9917881612c942ae1cdbb0d41",
+      "bytes": 26727,
+      "notes": "{\"originalRecord\": {\"id\": \"driver-examples-IMU_Example-IMU_Example.ino\", \"repository\": \"https://github.com/m5stack/M5Chain\", \"revision\": \"277dcfe84a5712ef1bb07299f923360c5482d107\", \"gitBlob\": \"a493f35defa5ec7428d5378590e57e1c01bb77a3\", \"sourcePath\": \"examples/IMU_Example/IMU_Example.ino\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/IMU_Example/IMU_Example.ino\", \"file\": \"driver/examples/IMU_Example/IMU_Example.ino\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:20.208568+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/IMU_Example/IMU_Example.ino\", \"mediaType\": \"text/plain\", \"bytes\": 26727, \"sha256\": \"7f36234a4898eae5ce55d21b8836171fab883fd9917881612c942ae1cdbb0d41\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/IMU_Example/IMU_Example.ino"
+    },
+    {
+      "id": "firmware-driver-src-chainimu-chainimu-cpp",
+      "title": "U235 firmware-driver-src-chainimu-chainimu.cpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainIMU/ChainIMU.cpp",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "ChainIMU.cpp",
+      "fetchedAt": "2026-11-27T12:29:27Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:27.270137+00:00",
+      "mediaType": "text/plain",
+      "sha256": "d5f521696558e47b79371626b1a60921910c21f00e88aa0929753c6b1f0ef12d",
+      "bytes": 22946,
+      "notes": "{\"originalRecord\": {\"id\": \"driver-src-ChainIMU-ChainIMU.cpp\", \"repository\": \"https://github.com/m5stack/M5Chain\", \"revision\": \"277dcfe84a5712ef1bb07299f923360c5482d107\", \"gitBlob\": \"356e1a36a964e6376bcc764aaeadcbbefa4185ef\", \"sourcePath\": \"src/ChainIMU/ChainIMU.cpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainIMU/ChainIMU.cpp\", \"file\": \"driver/src/ChainIMU/ChainIMU.cpp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:27.270137+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainIMU/ChainIMU.cpp\", \"mediaType\": \"text/plain\", \"bytes\": 22946, \"sha256\": \"d5f521696558e47b79371626b1a60921910c21f00e88aa0929753c6b1f0ef12d\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainIMU/ChainIMU.cpp"
+    },
+    {
+      "id": "firmware-driver-src-chainimu-chainimu-hpp",
+      "title": "U235 firmware-driver-src-chainimu-chainimu.hpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainIMU/ChainIMU.hpp",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "ChainIMU.hpp",
+      "fetchedAt": "2026-11-27T12:29:27Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:27.289136+00:00",
+      "mediaType": "text/plain",
+      "sha256": "a752c69df0ea206804e399df75d90dc2c0e74b8f4c1043e72db38c331d9a6f26",
+      "bytes": 13215,
+      "notes": "{\"originalRecord\": {\"id\": \"driver-src-ChainIMU-ChainIMU.hpp\", \"repository\": \"https://github.com/m5stack/M5Chain\", \"revision\": \"277dcfe84a5712ef1bb07299f923360c5482d107\", \"gitBlob\": \"78cf8fa1cf2027de964e56bafaec7c9db5b9333d\", \"sourcePath\": \"src/ChainIMU/ChainIMU.hpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainIMU/ChainIMU.hpp\", \"file\": \"driver/src/ChainIMU/ChainIMU.hpp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:27.289136+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainIMU/ChainIMU.hpp\", \"mediaType\": \"text/plain\", \"bytes\": 13215, \"sha256\": \"a752c69df0ea206804e399df75d90dc2c0e74b8f4c1043e72db38c331d9a6f26\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainIMU/ChainIMU.hpp"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-readme-md",
+      "title": "U235 firmware-internal-firmware-chain-imu-readme.md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/README.md",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "README.md",
+      "fetchedAt": "2026-11-27T12:29:45Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:45.655335+00:00",
+      "mediaType": "text/plain",
+      "sha256": "c8ce9b6dc8a85325f22657da56daba469615c71ea753fa5412d80210110e95fd",
+      "bytes": 177,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-README.md\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"7c94c0c6bce31876d27251165f03203fc66d8a72\", \"sourcePath\": \"Chain-IMU/README.md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/README.md\", \"file\": \"internal-firmware/Chain-IMU/README.md\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:45.655335+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/README.md\", \"mediaType\": \"text/plain\", \"bytes\": 177, \"sha256\": \"c8ce9b6dc8a85325f22657da56daba469615c71ea753fa5412d80210110e95fd\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/README.md"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-chain-function-base-function-c",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-chain_function-base_function.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/base_function.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "base_function.c",
+      "fetchedAt": "2026-11-27T12:29:51Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:51.599223+00:00",
+      "mediaType": "text/plain",
+      "sha256": "1bef475eeb211fdcc23532f4e332ccc6b6c6cca8e2da1c6248ca7902cbd0a954",
+      "bytes": 15998,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Chain_Function-base_function.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"f9a3c0cacba887f06b8ef8f1a381c1546de53439\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Chain_Function/base_function.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/base_function.c\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Chain_Function/base_function.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:51.599223+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/base_function.c\", \"mediaType\": \"text/plain\", \"bytes\": 15998, \"sha256\": \"1bef475eeb211fdcc23532f4e332ccc6b6c6cca8e2da1c6248ca7902cbd0a954\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/base_function.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-chain-function-base-function-h",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-chain_function-base_function.h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/base_function.h",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "base_function.h",
+      "fetchedAt": "2026-11-27T12:29:51Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:51.625193+00:00",
+      "mediaType": "text/plain",
+      "sha256": "eda9b6d10b4e2c86ec005806d86794eb999972564b55b61bbf210827aa281a1a",
+      "bytes": 5480,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Chain_Function-base_function.h\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"0bbf72b8204caace6f5eb523fd3433afa0f7c761\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Chain_Function/base_function.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/base_function.h\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Chain_Function/base_function.h\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:51.625193+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/base_function.h\", \"mediaType\": \"text/plain\", \"bytes\": 5480, \"sha256\": \"eda9b6d10b4e2c86ec005806d86794eb999972564b55b61bbf210827aa281a1a\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/base_function.h"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-chain-function-imu-function-c",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-chain_function-imu_function.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/imu_function.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "imu_function.c",
+      "fetchedAt": "2026-11-27T12:29:51Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:51.657379+00:00",
+      "mediaType": "text/plain",
+      "sha256": "c579483d1d3803b3f72c1ca8e929897ab2ea66e0efe94e3bd9d8d47c214a87c7",
+      "bytes": 21999,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Chain_Function-imu_function.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"dd3a2b5558b9b4d48dc3ca5b78a48c4704471f30\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Chain_Function/imu_function.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/imu_function.c\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Chain_Function/imu_function.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:51.657379+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/imu_function.c\", \"mediaType\": \"text/plain\", \"bytes\": 21999, \"sha256\": \"c579483d1d3803b3f72c1ca8e929897ab2ea66e0efe94e3bd9d8d47c214a87c7\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/imu_function.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-chain-function-imu-function-h",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-chain_function-imu_function.h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/imu_function.h",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "imu_function.h",
+      "fetchedAt": "2026-11-27T12:29:51Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:51.894105+00:00",
+      "mediaType": "text/plain",
+      "sha256": "e99268ee44986fc46c2764bb6a162264dad1254dac54bd6fed470690218db3bc",
+      "bytes": 4597,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Chain_Function-imu_function.h\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"c62d556aa57aca2abf8964f0f2d7b9939596a0e5\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Chain_Function/imu_function.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/imu_function.h\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Chain_Function/imu_function.h\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:51.894105+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/imu_function.h\", \"mediaType\": \"text/plain\", \"bytes\": 4597, \"sha256\": \"e99268ee44986fc46c2764bb6a162264dad1254dac54bd6fed470690218db3bc\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Chain_Function/imu_function.h"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-imu-sensor-c",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-sensor_function-imu_sensor.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "imu_sensor.c",
+      "fetchedAt": "2026-11-27T12:29:57Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:57.218608+00:00",
+      "mediaType": "text/plain",
+      "sha256": "09ea48d64386f1c5a25a0dba13459c6be2805d1beb92b0db4d34ef4bab1e0cf7",
+      "bytes": 27006,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Sensor_Function-imu_sensor.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"6d392e0db3eb4569c0a5d54bc9614a3e51a13542\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.c\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:57.218608+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.c\", \"mediaType\": \"text/plain\", \"bytes\": 27006, \"sha256\": \"09ea48d64386f1c5a25a0dba13459c6be2805d1beb92b0db4d34ef4bab1e0cf7\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-imu-sensor-h",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-sensor_function-imu_sensor.h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.h",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "imu_sensor.h",
+      "fetchedAt": "2026-11-27T12:29:57Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:57.257465+00:00",
+      "mediaType": "text/plain",
+      "sha256": "77f9db39abb7f7348c824ef4f6501a9999535698dbae606e3afd217fc8fdf690",
+      "bytes": 4346,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Sensor_Function-imu_sensor.h\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"70546eb3799b236256fa6d87eb58e5b449e7f6b8\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.h\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.h\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:57.257465+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.h\", \"mediaType\": \"text/plain\", \"bytes\": 4346, \"sha256\": \"77f9db39abb7f7348c824ef4f6501a9999535698dbae606e3afd217fc8fdf690\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/imu_sensor.h"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-lsm6ds3tr-c-reg-c",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-sensor_function-lsm6ds3tr-c_reg.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "lsm6ds3tr-c_reg.c",
+      "fetchedAt": "2026-11-27T12:29:57Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:57.298296+00:00",
+      "mediaType": "text/plain",
+      "sha256": "fc6701ef025e9475c8c67193c6b6f94f2147a05223b334067eb98a8b3a21eae5",
+      "bytes": 208786,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Sensor_Function-lsm6ds3tr-c_reg.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"528deb816c24769320fd629bf926fc734aa1d712\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.c\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:57.298296+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.c\", \"mediaType\": \"text/plain\", \"bytes\": 208786, \"sha256\": \"fc6701ef025e9475c8c67193c6b6f94f2147a05223b334067eb98a8b3a21eae5\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-sensor-function-lsm6ds3tr-c-reg-h",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-sensor_function-lsm6ds3tr-c_reg.h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.h",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "lsm6ds3tr-c_reg.h",
+      "fetchedAt": "2026-11-27T12:29:57Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:57.317760+00:00",
+      "mediaType": "text/plain",
+      "sha256": "f9ea20dafd0e5c8089af75c7ba1dc61d594790f6593a408c0816632bf1cc6b2c",
+      "bytes": 81306,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Sensor_Function-lsm6ds3tr-c_reg.h\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"0738c333ab1e69e59aa3dbe27b7a820894ae36f9\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.h\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.h\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:57.317760+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.h\", \"mediaType\": \"text/plain\", \"bytes\": 81306, \"sha256\": \"f9ea20dafd0e5c8089af75c7ba1dc61d594790f6593a408c0816632bf1cc6b2c\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Sensor_Function/lsm6ds3tr-c_reg.h"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-app-core-src-main-c",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-app-core-src-main.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Src/main.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "main.c",
+      "fetchedAt": "2026-11-27T12:30:04Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:30:04.079263+00:00",
+      "mediaType": "text/plain",
+      "sha256": "4fe7a3c3281228ac80cbc27d33fe4b58117be502aa515ff5957b643911a3eb95",
+      "bytes": 17031,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-APP-Core-Src-main.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"cfb34b1796b420f94b5baf1c188a7bc34378577a\", \"sourcePath\": \"Chain-IMU/code/APP/Core/Src/main.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Src/main.c\", \"file\": \"internal-firmware/Chain-IMU/code/APP/Core/Src/main.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:30:04.079263+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Src/main.c\", \"mediaType\": \"text/plain\", \"bytes\": 17031, \"sha256\": \"4fe7a3c3281228ac80cbc27d33fe4b58117be502aa515ff5957b643911a3eb95\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/APP/Core/Src/main.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-chain-iap-core-src-main-c",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-chain_iap-core-src-main.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/Chain_IAP/Core/Src/main.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "main.c",
+      "fetchedAt": "2026-11-27T12:30:04Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:30:04.113295+00:00",
+      "mediaType": "text/plain",
+      "sha256": "3e93634867e6720028c7418c7f432df57c051993fb95e604d6e559480ead5f42",
+      "bytes": 21913,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-Chain_IAP-Core-Src-main.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"6d7b687ed2e4e51f3aec726934e9719ed2bf11c4\", \"sourcePath\": \"Chain-IMU/code/Chain_IAP/Core/Src/main.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/Chain_IAP/Core/Src/main.c\", \"file\": \"internal-firmware/Chain-IMU/code/Chain_IAP/Core/Src/main.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:30:04.113295+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/Chain_IAP/Core/Src/main.c\", \"mediaType\": \"text/plain\", \"bytes\": 21913, \"sha256\": \"3e93634867e6720028c7418c7f432df57c051993fb95e604d6e559480ead5f42\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/Chain_IAP/Core/Src/main.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-code-readme-md",
+      "title": "U235 firmware-internal-firmware-chain-imu-code-readme.md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/README.md",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "README.md",
+      "fetchedAt": "2026-11-27T12:30:04Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:30:04.242071+00:00",
+      "mediaType": "text/plain",
+      "sha256": "3b46a54636879f3576068e9c2a39a6092d6552b42d59f82a20f8b8ff31951ef3",
+      "bytes": 1677,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-code-README.md\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"9bf0b06f6dbe9a88d50be7b85ae8c032d58a693f\", \"sourcePath\": \"Chain-IMU/code/README.md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/README.md\", \"file\": \"internal-firmware/Chain-IMU/code/README.md\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:30:04.242071+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/README.md\", \"mediaType\": \"text/plain\", \"bytes\": 1677, \"sha256\": \"3b46a54636879f3576068e9c2a39a6092d6552b42d59f82a20f8b8ff31951ef3\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/code/README.md"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-protocol-m5stack-chain-imu-protocol-v1-cn-pdf",
+      "title": "U235 firmware-internal-firmware-chain-imu-protocol-m5stack-chain-imu-protocol-v1-cn.pdf",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/protocol/M5Stack-Chain-IMU-Protocol-V1-CN.pdf",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "M5Stack-Chain-IMU-Protocol-V1-CN.pdf",
+      "fetchedAt": "2026-11-27T12:30:04Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:30:04.249088+00:00",
+      "mediaType": "application/octet-stream",
+      "sha256": "21548850c1482d7ecf1e479dae8a09411f4215971d15ea33cf748ea6d54bc683",
+      "bytes": 1059275,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-IMU-protocol-M5Stack-Chain-IMU-Protocol-V1-CN.pdf\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"592a1d4cec0b66f541c6555fab91ce339b0a08a3\", \"sourcePath\": \"Chain-IMU/protocol/M5Stack-Chain-IMU-Protocol-V1-CN.pdf\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/protocol/M5Stack-Chain-IMU-Protocol-V1-CN.pdf\", \"file\": \"internal-firmware/Chain-IMU/protocol/M5Stack-Chain-IMU-Protocol-V1-CN.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:30:04.249088+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/protocol/M5Stack-Chain-IMU-Protocol-V1-CN.pdf\", \"mediaType\": \"application/octet-stream\", \"bytes\": 1059275, \"sha256\": \"21548850c1482d7ecf1e479dae8a09411f4215971d15ea33cf748ea6d54bc683\", \"archiveName\": \"M5Stack-Chain-IMU-Protocol-V1-CN.pdf\", \"retainedFor\": \"U235\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/protocol/M5Stack-Chain-IMU-Protocol-V1-CN.pdf"
+    },
+    {
+      "id": "bridge-official-docs",
+      "title": "M5Stack A155 official-docs",
+      "url": "https://docs.m5stack.com/en/accessory/converter/Chain_Bridge",
+      "resolvedUrl": "https://docs.m5stack.com/en/accessory/converter/Chain_Bridge",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:52:22Z",
+      "mediaType": "text/html; charset=UTF-8",
+      "bytes": 132291,
+      "sha256": "a72f9c774e552cb51be4bff56ee4639da881a1fb2a0ac310cdbbd7517108d7e8",
+      "archiveName": "included-bridge-A155-docs.html",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"official-docs\", \"title\": \"M5Stack A155 official-docs\", \"url\": \"https://docs.m5stack.com/en/accessory/converter/Chain_Bridge\", \"resolvedUrl\": \"https://docs.m5stack.com/en/accessory/converter/Chain_Bridge\", \"kind\": \"official-documentation\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:52:22Z\", \"mediaType\": \"text/html; charset=UTF-8\", \"bytes\": 132291, \"sha256\": \"a72f9c774e552cb51be4bff56ee4639da881a1fb2a0ac310cdbbd7517108d7e8\", \"archiveName\": \"A155-docs.html\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-docs\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:52:22.500110+00:00\\\", \\\"retention\\\": \\\"Acquisition identity only, raw HTML/store JSON intentionally not mirrored. Exact minimal technical tables retained.\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-official-store",
+      "title": "M5Stack A155 official-store",
+      "url": "https://shop.m5stack.com/products/chain-bridge-connector-for-chain-series.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/chain-bridge-connector-for-chain-series.json",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:52:21Z",
+      "mediaType": "application/json; charset=utf-8",
+      "bytes": 13319,
+      "sha256": "e4958455dab3caddf166e52284fb087881af2fad6a8d5d123723733d5523665b",
+      "archiveName": "included-bridge-A155-store.json",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"official-store\", \"title\": \"M5Stack A155 official-store\", \"url\": \"https://shop.m5stack.com/products/chain-bridge-connector-for-chain-series.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/chain-bridge-connector-for-chain-series.json\", \"kind\": \"official-documentation\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:52:21Z\", \"mediaType\": \"application/json; charset=utf-8\", \"bytes\": 13319, \"sha256\": \"e4958455dab3caddf166e52284fb087881af2fad6a8d5d123723733d5523665b\", \"archiveName\": \"A155-store.json\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-store\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:52:21.352989+00:00\\\", \\\"retention\\\": \\\"Acquisition identity only, raw HTML/store JSON intentionally not mirrored. Exact minimal technical tables retained.\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-included-resources-photo",
+      "title": "M5Stack A155 included-resources-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:04Z",
+      "mediaType": "image/webp",
+      "bytes": 132960,
+      "sha256": "b9f692a056424cb7b65d2290fab962029cac12141f663db14f77f2e23b85eb2a",
+      "archiveName": "included-bridge-reference-included-resources-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"included-resources-photo\", \"title\": \"M5Stack A155 included-resources-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:04Z\", \"mediaType\": \"image/webp\", \"bytes\": 132960, \"sha256\": \"b9f692a056424cb7b65d2290fab962029cac12141f663db14f77f2e23b85eb2a\", \"archiveName\": \"reference-included-resources-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-01\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:04.865016+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-back-oblique-photo",
+      "title": "M5Stack A155 back-oblique-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:04Z",
+      "mediaType": "image/webp",
+      "bytes": 32270,
+      "sha256": "04b17d13f4e71efadfd606b65b6895bc0c6fcd0d3a131f074a6ecd2db862ffee",
+      "archiveName": "included-bridge-reference-back-oblique-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"back-oblique-photo\", \"title\": \"M5Stack A155 back-oblique-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:04Z\", \"mediaType\": \"image/webp\", \"bytes\": 32270, \"sha256\": \"04b17d13f4e71efadfd606b65b6895bc0c6fcd0d3a131f074a6ecd2db862ffee\", \"archiveName\": \"reference-back-oblique-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-02\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:04.860715+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-front-oblique-photo",
+      "title": "M5Stack A155 front-oblique-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:04Z",
+      "mediaType": "image/webp",
+      "bytes": 41156,
+      "sha256": "16f00c713d312f9a3c94e1ae25ee64c1248cd06b9c6c798763bfb5716db8a009",
+      "archiveName": "included-bridge-reference-front-oblique-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"front-oblique-photo\", \"title\": \"M5Stack A155 front-oblique-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:04Z\", \"mediaType\": \"image/webp\", \"bytes\": 41156, \"sha256\": \"16f00c713d312f9a3c94e1ae25ee64c1248cd06b9c6c798763bfb5716db8a009\", \"archiveName\": \"reference-front-oblique-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-04\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:04.576685+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-socket-oblique-photo",
+      "title": "M5Stack A155 socket-oblique-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:11Z",
+      "mediaType": "image/webp",
+      "bytes": 42296,
+      "sha256": "fbff3b74df5c5f0747a93a8d02d0dd551ec1ac0ca3ea428508a2d00ce5eec441",
+      "archiveName": "included-bridge-reference-socket-oblique-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"socket-oblique-photo\", \"title\": \"M5Stack A155 socket-oblique-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:11Z\", \"mediaType\": \"image/webp\", \"bytes\": 42296, \"sha256\": \"fbff3b74df5c5f0747a93a8d02d0dd551ec1ac0ca3ea428508a2d00ce5eec441\", \"archiveName\": \"reference-socket-oblique-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-05\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:11.556725+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-side-photo",
+      "title": "M5Stack A155 side-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:11Z",
+      "mediaType": "image/webp",
+      "bytes": 21098,
+      "sha256": "2edd081dad63684a5e5cf5869b7820289fecc74c8041c53b670251c781626a2e",
+      "archiveName": "included-bridge-reference-side-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"side-photo\", \"title\": \"M5Stack A155 side-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:11Z\", \"mediaType\": \"image/webp\", \"bytes\": 21098, \"sha256\": \"2edd081dad63684a5e5cf5869b7820289fecc74c8041c53b670251c781626a2e\", \"archiveName\": \"reference-side-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-06\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:11.544773+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-end-photo",
+      "title": "M5Stack A155 end-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:11Z",
+      "mediaType": "image/webp",
+      "bytes": 33412,
+      "sha256": "335c2208b446243a727664dc376a3c6d9f4be6bb1ba7acc81054ecad133c0315",
+      "archiveName": "included-bridge-reference-end-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"end-photo\", \"title\": \"M5Stack A155 end-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:11Z\", \"mediaType\": \"image/webp\", \"bytes\": 33412, \"sha256\": \"335c2208b446243a727664dc376a3c6d9f4be6bb1ba7acc81054ecad133c0315\", \"archiveName\": \"reference-end-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-07\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:11.536936+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-front-photo",
+      "title": "M5Stack A155 front-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:11Z",
+      "mediaType": "image/webp",
+      "bytes": 28640,
+      "sha256": "09754b75678e28e0e57bf91e3ecf1673719c6b845bd1fb143ed37e6fd89f7300",
+      "archiveName": "included-bridge-reference-front-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"front-photo\", \"title\": \"M5Stack A155 front-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:11Z\", \"mediaType\": \"image/webp\", \"bytes\": 28640, \"sha256\": \"09754b75678e28e0e57bf91e3ecf1673719c6b845bd1fb143ed37e6fd89f7300\", \"archiveName\": \"reference-front-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-08\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:11.548804+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"Exact unchanged sharedBridge photo body copied\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-back-photo",
+      "title": "M5Stack A155 back-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:17Z",
+      "mediaType": "image/webp",
+      "bytes": 47758,
+      "sha256": "62bb7aa4cc2904cadd54d9a97dcbecd10b313acb98aae7fe8deb1f1e322801d3",
+      "archiveName": "included-bridge-reference-back-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"back-photo\", \"title\": \"M5Stack A155 back-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:17Z\", \"mediaType\": \"image/webp\", \"bytes\": 47758, \"sha256\": \"62bb7aa4cc2904cadd54d9a97dcbecd10b313acb98aae7fe8deb1f1e322801d3\", \"archiveName\": \"reference-back-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-09\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:17.952544+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"Exact unchanged sharedBridge photo body copied\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-mass-photo",
+      "title": "M5Stack A155 mass-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 199034,
+      "sha256": "e99766207a05452ca18f4f4bc618544468726a8109aba3c0932f61e6f2b3200f",
+      "archiveName": "included-bridge-reference-mass-photo.jpg",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"mass-photo\", \"title\": \"M5Stack A155 mass-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:18Z\", \"mediaType\": \"image/jpg\", \"bytes\": 199034, \"sha256\": \"e99766207a05452ca18f4f4bc618544468726a8109aba3c0932f61e6f2b3200f\", \"archiveName\": \"reference-mass-photo.jpg\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-10\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:18.117627+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-schematic-image",
+      "title": "M5Stack A155 schematic-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 538755,
+      "sha256": "2a94bdfb31a9a78bbe6e2889b6b10078fb0bf1d1998d5911c080d2ed2f64c66f",
+      "archiveName": "included-bridge-reference-schematic-image.png",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"schematic-image\", \"title\": \"M5Stack A155 schematic-image\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png\", \"kind\": \"official-documentation\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:18Z\", \"mediaType\": \"image/jpg\", \"bytes\": 538755, \"sha256\": \"2a94bdfb31a9a78bbe6e2889b6b10078fb0bf1d1998d5911c080d2ed2f64c66f\", \"archiveName\": \"reference-schematic-image.png\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-11\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:18.516849+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-dimension-image",
+      "title": "M5Stack A155 dimension-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 233261,
+      "sha256": "0dad9caf77a5b1ae1b96b723cbf2273d527dc72108a0b4a104d80fca1120ebef",
+      "archiveName": "included-bridge-reference-dimension-image.png",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"dimension-image\", \"title\": \"M5Stack A155 dimension-image\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png\", \"kind\": \"official-documentation\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:18Z\", \"mediaType\": \"image/jpg\", \"bytes\": 233261, \"sha256\": \"0dad9caf77a5b1ae1b96b723cbf2273d527dc72108a0b4a104d80fca1120ebef\", \"archiveName\": \"reference-dimension-image.png\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-12\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:18.026188+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "included-resources-photo",
+      "sourceId": "included-resources-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_01.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-1.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_02.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-2.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_04.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_05.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_06.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-6.jpg"
+    },
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_07.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-7.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_08.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-8.jpg"
+    },
+    {
+      "id": "rgb-side-photo",
+      "sourceId": "rgb-side-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_09.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-9.jpg"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_10.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-10.jpg"
+    },
+    {
+      "id": "photo-11",
+      "sourceId": "photo-11",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_11.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-11.jpg"
+    },
+    {
+      "id": "port-side-photo",
+      "sourceId": "port-side-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/U235_Chain_IMU_Product_Image_12.jpg",
+      "localUrl": "./assets/m5stack-chain-imu-u235/photo-12.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_SCH_V1.0_20260525.pdf",
+      "localUrl": "./assets/m5stack-chain-imu-u235/Chain_IMU_SCH_V1.0_20260525.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/Chain_IMU_model_size.pdf",
+      "localUrl": "./assets/m5stack-chain-imu-u235/Chain_IMU_model_size.pdf"
+    },
+    {
+      "id": "datasheet",
+      "sourceId": "datasheet",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1298/LSM6DS3TR-C_datasheet.pdf",
+      "localUrl": "./assets/m5stack-chain-imu-u235/LSM6DS3TR-C_datasheet.pdf"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U235_Chain_IMU/Structures/Chain_IMU.stl",
+      "localUrl": "./assets/m5stack-chain-imu-u235/Chain_IMU.stl"
+    },
+    {
+      "id": "manufacturer-cad-license",
+      "sourceId": "manufacturer-cad-license",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "localUrl": "./assets/m5stack-chain-imu-u235/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-imu-protocol-m5stack-chain-imu-protocol-v1-cn-pdf",
+      "sourceId": "firmware-internal-firmware-chain-imu-protocol-m5stack-chain-imu-protocol-v1-cn-pdf",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-IMU/protocol/M5Stack-Chain-IMU-Protocol-V1-CN.pdf",
+      "localUrl": "./assets/m5stack-chain-imu-u235/M5Stack-Chain-IMU-Protocol-V1-CN.pdf"
+    },
+    {
+      "id": "bridge-front-photo",
+      "sourceId": "bridge-front-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp",
+      "localUrl": "./assets/m5stack-chain-imu-u235/included-bridge-reference-front-photo.webp"
+    },
+    {
+      "id": "bridge-back-photo",
+      "sourceId": "bridge-back-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp",
+      "localUrl": "./assets/m5stack-chain-imu-u235/included-bridge-reference-back-photo.webp"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：U235原厂壳体、可见传感器/端口和随附1只Bridge有界展示；完整PCB/隐藏连线、插座弹片与内部固定未知，不能称制造整机/整套细节完整。",
+    "原厂壳体3844原生面仅刚体变换，实测24.000046×24.001166×16.002359mm，不缩到标称24×24×16；旁边随附Bridge为独立检查摆放，不把全布局外框冒充本体尺寸。",
+    "可见传感器直接坐实在有限8×6×0.8mm板面覆盖，不猜完整板形/多层PCB/隐藏支撑；未见面UNKNOWN。LSM6DS3TR-C封装按自身数据手册，照片未校色/未做光学与物理计量认证。",
+    "外部是方向性Chain UART1152008N1；MCU内部I2C和0x13/0x14命令不是外部I2C地址，不默认Qwiic/Grove仅凭外形互配。",
+    "每口只来源支持的几何口沿/法向；pin1/精确端视镜像/供电总预算未知，全禁自动连线；同面Bridge母座不可误作伸出公针/Hub/电平转换。",
+    "随附Bridge数量1已显示，采用明确冻结共享类型有界几何并绑定本SKU自己的Includes与photo1/5/6；A155十只包装/额外9只缺项不复制到本产品。",
+    "一颗文档RGB的实际封装细节在窄槽内未解析，只保留静态源外观；无新guest/LED动画/固件已部署/GPU/实机或制造插合认证。"
+  ]
+}

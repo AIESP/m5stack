@@ -1,0 +1,1798 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-grbl-m035",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-grbl-m035",
+  "title": "M5Stack Module13.2 GRBL · M035",
+  "summary": "PARTIAL：M035 GRBL三轴步进模块有界外观；隐藏PCB/驱动接点未知，AVR/GRBL、马达/限位/微步/调流/电源与客体行为未实现。",
+  "summarySourceIds": [
+    "docs",
+    "interface-review"
+  ],
+  "updatedAt": "2026-12-01T03:20:17Z",
+  "hardwareRevision": "M035; linkedSch_M5GRBL_V1.1, photo/article/AVRfirmware revisioncorrelation unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M035",
+    "roles": [
+      "three-axis-bipolar-stepper-driver",
+      "i2c-grbl-controller",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU/控制器/三驱动",
+      "value": {
+        "sku": "M035",
+        "controller": "ATmega328P-AU",
+        "drivers": {
+          "chip": "DRV8825PWPR",
+          "channels": 3,
+          "bipolarStepper": true,
+          "maximumPerChannelA": 1.5,
+          "microstepsMax": 32
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review",
+        "schematic"
+      ],
+      "notes": "ATmega328P-AU +3DRV8825PWPR，不是ESP32/STM32模块；1.5A/32微步是厂家能力而非模拟验收。"
+    },
+    {
+      "id": "dimensions",
+      "label": "原文/尺寸图冲突",
+      "value": {
+        "articleMm": [
+          54.2,
+          54.2,
+          13.2
+        ],
+        "drawingBodyMm": [
+          54,
+          54,
+          13.2
+        ],
+        "drawingWholeHeightMm": 19.7,
+        "holePitchMm": 44,
+        "holeDiameterMm": 3.1,
+        "cornerRadiusMm": 5,
+        "drawingVersusArticleConflictRetained": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "dimensions",
+        "interface-review"
+      ],
+      "unit": "mm",
+      "notes": "文章54.2平方/壳13.2；自身图54平方/壳13.2/整高19.7，模型按图且保冲突，非制造插合公差。"
+    },
+    {
+      "id": "mass",
+      "label": "官方净重",
+      "value": 22.5,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "includes",
+      "label": "随附产品",
+      "value": [
+        "1 x Module13.2 GRBL"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "仅一主模块；不假设随附外部马达/PSU/限位线，隐藏结构未知。"
+    },
+    {
+      "id": "interfaces",
+      "label": "各接口/触点源范围",
+      "value": {
+        "MBusPositions": 30,
+        "upperMalePosts": 30,
+        "rearFemaleWells": 30,
+        "ISPUnpopulatedPads": 6,
+        "motorSockets": 3,
+        "motorContactsPerPort": 4,
+        "motorSourceFamily": "XH2.54-4P",
+        "limitSocket": 1,
+        "limitContacts": 4,
+        "limitSignals": [
+          "END_X",
+          "END_Y",
+          "END_Z",
+          "GND"
+        ],
+        "limitsActiveLow": true,
+        "sourceISPHeaderLogicalPins": [
+          "GND",
+          "MCU_MOSI",
+          "MCU_MISO",
+          "MCU_SCK",
+          "MCU_RST",
+          "MCU_5V"
+        ],
+        "localPin1PhysicalMappingVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review",
+        "photo-0",
+        "photo-1",
+        "photo-4",
+        "photo-5",
+        "schematic"
+      ],
+      "notes": "30上SMT裸针/30后well；3电机XH4P+1蓝限位XH4P；6裸ISP焊盘非随附header。逐触点pin1/镜像未核。"
+    },
+    {
+      "id": "mbus-table",
+      "label": "文章MBus逻辑表",
+      "value": [
+        [
+          "PIN",
+          "LEFT",
+          "RIGHT",
+          "PIN"
+        ],
+        [
+          "GND",
+          "1",
+          "2",
+          "TXD"
+        ],
+        [
+          "GND",
+          "3",
+          "4",
+          ""
+        ],
+        [
+          "GND",
+          "5",
+          "6",
+          "RST"
+        ],
+        [
+          "",
+          "7",
+          "8",
+          ""
+        ],
+        [
+          "",
+          "9",
+          "10",
+          ""
+        ],
+        [
+          "",
+          "11",
+          "12",
+          "3V3"
+        ],
+        [
+          "",
+          "13",
+          "14",
+          ""
+        ],
+        [
+          "",
+          "15",
+          "16",
+          ""
+        ],
+        [
+          "SDA",
+          "17",
+          "18",
+          "SCL"
+        ],
+        [
+          "",
+          "19",
+          "20",
+          ""
+        ],
+        [
+          "",
+          "21",
+          "22",
+          "RXD"
+        ],
+        [
+          "",
+          "23",
+          "24",
+          ""
+        ],
+        [
+          "",
+          "25",
+          "26",
+          ""
+        ],
+        [
+          "",
+          "27",
+          "28",
+          "5V"
+        ],
+        [
+          "",
+          "29",
+          "30",
+          ""
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "原文SDA/SCL17/18与V1.1图CORE_SCL13/CORE_SDA14冲突，不选默认宿主GPIO。"
+    },
+    {
+      "id": "i2c",
+      "label": "电平/上拉/宿主冲突",
+      "value": {
+        "levelTranslation": "Q1/Q2 2N7002 between CORE_3V3 and MCU_5V",
+        "pullupsOhm": 10000,
+        "hostSDA": "CORE_SDA",
+        "hostSCL": "CORE_SCL",
+        "schematicBusPins": "M5_BUS13 CORE_SCL /14 CORE_SDA",
+        "articleMbusPinTableDisagrees": "Article LEFT/RIGHT logicaltable putsSDA/SCL at17/18, includesTXD/RXD/RST differentpositions",
+        "physicalAndHostVariantMappingVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "interface-review",
+        "docs"
+      ],
+      "notes": "Q1/Q2 2N7002/10k为源事实，未模拟电平/总线或核实具体宿主。"
+    },
+    {
+      "id": "power",
+      "label": "电源及DC源冲突",
+      "value": {
+        "externalInputV": [
+          9,
+          24
+        ],
+        "connector": "DC35135 3.5x1.35mm centerpositive",
+        "schematicJackLabel": "DC5.5",
+        "schematicChip": "SY8205FCC",
+        "schematicRails": [
+          "VIN",
+          "SYS_P050",
+          "MCU_5V",
+          "CORE_3V3",
+          "GND"
+        ],
+        "schematicProtection": "FU1 1A PTC before SYS_P050; D1 1N5819WS to MCU_5V",
+        "currentThermalAndArbitrationImplemented": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "DC35135 3.5×1.35与图J1 DC5.5冲突；VIN9–24、SYS_P050/PTC、MCU_5V、CORE_3V3分域。FU1 1A PTC不是已模拟限流/热或连续功率保证。"
+    },
+    {
+      "id": "dip",
+      "label": "四DIP/共享微步/地址",
+      "value": {
+        "positions": 4,
+        "functions": [
+          "M0",
+          "M1",
+          "M2",
+          "ADDR"
+        ],
+        "sharedMicrostepLinesAcrossThreeDrivers": true,
+        "addressOptionsHex": [
+          "0x70",
+          "0x71"
+        ],
+        "stateBehaviorImplemented": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "interface-review"
+      ],
+      "notes": "M0/M1/M2三驱动共用；ADDR仅0x70/71。固定滑块外观，无开关/调流/脉冲行为。"
+    },
+    {
+      "id": "microstep-table",
+      "label": "微步配置源表",
+      "value": [
+        [
+          "MODE2",
+          "MODE1",
+          "MODE0",
+          "STEP MODE"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "Full step (2-phase excitation) with 71% current"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1/2 step (1-2 phase excitation)"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1/4 step (W1-2 phase excitation)"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "1/8 step"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1/16 step"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1/32 step"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1/32 step"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "1/32 step"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "全步71%电流到1/32均为源说明，无机电执行。"
+    },
+    {
+      "id": "address-table",
+      "label": "I2C地址源表",
+      "value": [
+        [
+          "Switch",
+          "Address"
+        ],
+        [
+          "0",
+          "0x70"
+        ],
+        [
+          "1",
+          "0x71"
+        ]
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "ZIP 0x72/73文件不证明当前硬件可选择更多地址。"
+    },
+    {
+      "id": "motor-order",
+      "label": "电机逻辑脚/相标边界",
+      "value": {
+        "pin1": "AOUT1",
+        "pin2": "AOUT2",
+        "pin3": "BOUT1",
+        "pin4": "BOUT2",
+        "sourceRef": "J4/J5/J6",
+        "sourceOrderIsNotCertifiedFacePin1": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "photo-4",
+        "interface-review"
+      ],
+      "notes": "J4/J5/J6 AOUT1/2/BOUT1/2与对面纸标B-/B+/A-/A+不推断3Dpin1/镜像。"
+    },
+    {
+      "id": "limits",
+      "label": "限位逻辑与正面纸标",
+      "value": {
+        "activeLow": true,
+        "J3": [
+          "END_X",
+          "END_Y",
+          "END_Z",
+          "GND"
+        ],
+        "paperFacingLabels": [
+          "COM",
+          "Z",
+          "Y",
+          "X"
+        ],
+        "sourcePullupsOhm": 10000
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic",
+        "photo-5"
+      ],
+      "notes": "三路限位+地，不是四路任意GPIO/Grove；无去抖、归零、停止行为。"
+    },
+    {
+      "id": "topology",
+      "label": "多模块/菊链/Hub/跨品牌方案",
+      "value": {
+        "stacking": "共享MBusI2C须逐宿主/电平/供电/机械核对，原文与图pin冲突先阻断接线",
+        "addresses": "同段重复0x70/71拒绝；DIP仅两个地址，不提供无限菊链",
+        "hub": "I2C mux隔离仅在电压/上拉/控制地址核实时可研究；0x70/71与常见mux地址重叠，未实现本SKU Hub链路",
+        "motor": "各驱动须核双极线圈相序和VIN/电流；无源Hub不能倍增独立驱动",
+        "crossBrand": "无原生Grove/Qwiic；XH2.54电机/限位四线不等于HY2/QwiicI2C，9–24V与3.3/5V分域",
+        "simulation": "仅视觉检查，所有锚点禁连，未实现GRBL/AVR/马达/限位/电源客体"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "interface-review",
+        "schematic",
+        "photo-4",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "avr-firmware",
+      "label": "实际原厂链接AVR固件调查",
+      "value": {
+        "exactSKU": "M035",
+        "zipFiles": 47,
+        "hexFiles": [
+          {
+            "path": "GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C.ino.with_bootloader.standard.hex",
+            "records": 1726,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27532,
+            "addressRangeHex": [
+              "0x0",
+              "0x7fff"
+            ],
+            "addressValuePairsSha256": "b96cb7814fa7791d033dcd9187a145d2abd6973c50f674d6664bad6ba9dd4aa5",
+            "intelHexBytes": 75784,
+            "intelHexSha256": "5184baae2a9e597f9fe869c3aac380b311ecf60f77fc767f1920e4ddd666d4f7",
+            "executed": false
+          },
+          {
+            "path": "GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x70.hex",
+            "records": 1692,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27030,
+            "addressRangeHex": [
+              "0x0",
+              "0x6995"
+            ],
+            "addressValuePairsSha256": "d89fc9e13dbb2b145f1479c9cbd553c4b8054157edaf1d8c34a667a2a9ee2587",
+            "intelHexBytes": 74364,
+            "intelHexSha256": "2b8a929d952ab1cdfd56789c05b5fe3d6a7590d3dfc12c8186d373c1e4b9c769",
+            "executed": false
+          },
+          {
+            "path": "GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x71.hex",
+            "records": 1692,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27030,
+            "addressRangeHex": [
+              "0x0",
+              "0x6995"
+            ],
+            "addressValuePairsSha256": "06d95534475b8dcdb4528fef449ec9f3f2e5c175cdb892b4fb227410aee64abe",
+            "intelHexBytes": 74364,
+            "intelHexSha256": "2b8f3401ba484f7a636d28aa72812fdf398be4510e3f8dff070d840d21f9ee67",
+            "executed": false
+          },
+          {
+            "path": "GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x72.hex",
+            "records": 1692,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27030,
+            "addressRangeHex": [
+              "0x0",
+              "0x6995"
+            ],
+            "addressValuePairsSha256": "22866881b399ea4fc5fcbc87400dc4eca3eca20bd39a55aac7f5253c6c6c48ae",
+            "intelHexBytes": 74364,
+            "intelHexSha256": "17978f42ed8cf8b8c0b64c3d969bcdb741614965907f21cefe143c7527f75c88",
+            "executed": false
+          },
+          {
+            "path": "GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_I2C_0x73.hex",
+            "records": 1692,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27030,
+            "addressRangeHex": [
+              "0x0",
+              "0x6995"
+            ],
+            "addressValuePairsSha256": "8824afa1afe6c18e251f5e32f03ccecdbe45f8674d14d229968cbeb2482e78e6",
+            "intelHexBytes": 74364,
+            "intelHexSha256": "eb56e2ceeaa015f8917aef51d09b1451751ce1c470e1bcd6d2b1781f93758110",
+            "executed": false
+          },
+          {
+            "path": "GRBL-Arduino-Library/examples/GRBL_I2C/GRBL_UART_9600bps.hex",
+            "records": 1880,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 30058,
+            "addressRangeHex": [
+              "0x0",
+              "0x7569"
+            ],
+            "addressValuePairsSha256": "b7f33f484b998b91b68d1b13bf0a7a9ab55931c8e9c5c7de5b6f6c1e89ebd6ed",
+            "intelHexBytes": 82676,
+            "intelHexSha256": "1df7ab7a0589aa1a5d0920084ff1a9ad66e5dbb7b9956059fa19288721ae13b2",
+            "executed": false
+          }
+        ],
+        "sourceConfiguration": {
+          "controller": "ATmega328P-AU from exactarticle/schematic",
+          "addressSelect": "PB1 high->0x70, low->0x71",
+          "addressFilesHex": [
+            "0x70",
+            "0x71",
+            "0x72",
+            "0x73"
+          ],
+          "UARTAlternativeFile": "GRBL_UART_9600bps.hex",
+          "baudRateMacro": 9600,
+          "sourceI2CLength": 64,
+          "clockHzFromSchematic": 12000000,
+          "compiledClockCorrespondenceVerified": false
+        },
+        "notes": "RawZIP privatelyretained; filenames0x72/73 exist but currentarticle/dip only0x70/71. HEXvalidity not exact factorydevice identity, ABI or clock validation. No AVR/GRBL/pulse/limit/driver/network guest execution, flashing or build."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "avr-firmware-package"
+      ],
+      "notes": "267896byte ZIP六HEX逐记录checksum/EOF/32KiB范围实核；0x72/73/UART替代与现硬件/出厂版本/12MHz对应未知，未编译/执行/刷写。"
+    },
+    {
+      "id": "host-fixture",
+      "label": "实际宿主EasyLoader静态证据",
+      "value": {
+        "format": "WindowsPE .NET byte resources statically parsed; never executed",
+        "embeddedByteResources": [
+          {
+            "name": "firmware",
+            "resourceType": 32,
+            "originalExeDataOffset": 4996427,
+            "bytes": 416832,
+            "sha256": "51bd6acd142883cfe1033066f38e7d0c471b52244fe40850360005adc3d85096"
+          },
+          {
+            "name": "esptool",
+            "resourceType": 32,
+            "originalExeDataOffset": 14006,
+            "bytes": 4982416,
+            "sha256": "7afe4789e619f0481edf25ff2a2d937ab16f3a1b72c4ba79bec6cfa496bd0a5f"
+          }
+        ],
+        "mergedHostFlash": {
+          "bytes": 416832,
+          "sha256": "51bd6acd142883cfe1033066f38e7d0c471b52244fe40850360005adc3d85096",
+          "images": [
+            {
+              "role": "bootloader",
+              "relativeOffsetHex": "0x0",
+              "flashOffsetHex": "0x1000",
+              "bytes": 17392,
+              "sha256": "1f0e9c0bddb1dd5aa17bc939c66d667bf6b46e772a058faf0afe157e8a58395a",
+              "segments": [
+                {
+                  "loadAddressHex": "0x3fff0018",
+                  "bytes": 4,
+                  "dataSha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+                },
+                {
+                  "loadAddressHex": "0x3fff001c",
+                  "bytes": 1216,
+                  "dataSha256": "f524216a38e89d5f37f8b541024756f70d844f66e0f19272306c5b2417f07ed4"
+                },
+                {
+                  "loadAddressHex": "0x40078000",
+                  "bytes": 9720,
+                  "dataSha256": "dd1f15f560aa919e48e45830aa944ada6893f34c4c6cb7740222a698cff6b709"
+                },
+                {
+                  "loadAddressHex": "0x40080400",
+                  "bytes": 6352,
+                  "dataSha256": "a7806f4603dc37dcc2d6944adf13af2df8e8be1d8cb619fa39e804797ee72ea0"
+                }
+              ],
+              "entryAddressHex": "0x400806b8",
+              "imageXorChecksumVerified": true,
+              "appendedSha256Verified": true
+            },
+            {
+              "role": "application",
+              "relativeOffsetHex": "0xf000",
+              "flashOffsetHex": "0x10000",
+              "bytes": 355392,
+              "sha256": "9f666f286bc00e592f070a6e320d08eccf3e57646852c7953c0ad9c23835dec4",
+              "segments": [
+                {
+                  "loadAddressHex": "0x3f400020",
+                  "bytes": 133284,
+                  "dataSha256": "2a29af0ab17a142eb9a4b4a6cea047e3e97675f5dc25039b2cc8270b4937dcef"
+                },
+                {
+                  "loadAddressHex": "0x3ffbdb60",
+                  "bytes": 9692,
+                  "dataSha256": "6d24a73e8743e67a05a16f835723fa84f98366a9570b0908cb3735be9497c03a"
+                },
+                {
+                  "loadAddressHex": "0x40080000",
+                  "bytes": 1024,
+                  "dataSha256": "a94edc4fcdbfbea243597133a4a4d3b0325a6f41150bc3f19c0198ea749891f6"
+                },
+                {
+                  "loadAddressHex": "0x40080400",
+                  "bytes": 52568,
+                  "dataSha256": "be2078ba0038b3829b689f40c319f75eb94290a74450e939f41be928c5dd7bbb"
+                },
+                {
+                  "loadAddressHex": "0x400d0018",
+                  "bytes": 151308,
+                  "dataSha256": "fe7ed8fe6a460605f8dbec9dcb60f703f742f1b8a29c7db58ec5b8c52d557bc8"
+                },
+                {
+                  "loadAddressHex": "0x4008d158",
+                  "bytes": 7408,
+                  "dataSha256": "daecefc1c01e1104d419d5a6f0bc65c1bc01b962fd11cf9919e55c77ea8b3b39"
+                }
+              ],
+              "entryAddressHex": "0x40082740",
+              "imageXorChecksumVerified": true,
+              "appendedSha256Verified": true
+            }
+          ],
+          "partitions": [
+            {
+              "type": 1,
+              "subtype": 2,
+              "offsetHex": "0x9000",
+              "bytes": 20480,
+              "label": "nvs",
+              "flags": 0
+            },
+            {
+              "type": 1,
+              "subtype": 0,
+              "offsetHex": "0xe000",
+              "bytes": 8192,
+              "label": "otadata",
+              "flags": 0
+            },
+            {
+              "type": 0,
+              "subtype": 16,
+              "offsetHex": "0x10000",
+              "bytes": 1310720,
+              "label": "app0",
+              "flags": 0
+            },
+            {
+              "type": 0,
+              "subtype": 17,
+              "offsetHex": "0x150000",
+              "bytes": 1310720,
+              "label": "app1",
+              "flags": 0
+            },
+            {
+              "type": 1,
+              "subtype": 130,
+              "offsetHex": "0x290000",
+              "bytes": 1507328,
+              "label": "spiffs",
+              "flags": 0
+            }
+          ]
+        },
+        "espImageChipId": 0,
+        "exeExplicitESP32FlashArgument": true,
+        "containsGcodeToken": true,
+        "containsGRBLToken": true,
+        "executed": false,
+        "flashed": false,
+        "guestExecuted": false,
+        "source": {
+          "id": "host-easyloader",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_GRBL13.2.exe",
+          "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_GRBL13.2.exe",
+          "status": "fetched",
+          "httpStatus": 200,
+          "fetchedAt": "2026-11-30T16:44:11.940570Z",
+          "mediaType": "application/octet-stream",
+          "bytes": 5957632,
+          "sha256": "f4d430ab1fc2269b4a1898a576363890f4cfa69a2882de2db4fce54294024bc0",
+          "archiveName": "host-easyloader.exe"
+        },
+        "reproducer": {
+          "file": "inspect-stack055-m035-resources.py",
+          "sha256": "02772d3ca40e0823fc3753fee9763fcb71f490bac82f52f206aa777e4f3990dc"
+        },
+        "identityScope": "ExactlinkedESP32host test utility only, separate from ATmega328Pfirmware. Never executed/flashed."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-easyloader"
+      ],
+      "notes": "5957632byte PE，416832byte合并ESP32 hostflash及两image XOR/追加SHA实核；非板上AVR固件，未执行。"
+    },
+    {
+      "id": "host-api",
+      "label": "独立宿主库/UIFlow来源",
+      "value": {
+        "exactSKU": "M035",
+        "library": {
+          "treeSHA": "9321963c0a18856e60d78092b511cc63a5f8e613",
+          "defaultAddressHex": "0x70",
+          "hostTransport": "TwoWire",
+          "endOfGcodeBytesHex": [
+            "0x0d",
+            "0x0a"
+          ],
+          "relativeCommand": "G91",
+          "absoluteCommand": "G90",
+          "hostConstructor": "Module_GRBL(uint8_t addr=0x70)",
+          "initDefaultWire": "Wire",
+          "statusProbe": "@",
+          "idleInitial": "I",
+          "alarmInitial": "A"
+        },
+        "repositoryFirmwareHEX": [
+          {
+            "sourceId": "host-library-10",
+            "records": 1717,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27442,
+            "addressRangeHex": [
+              "0x0",
+              "0x6b31"
+            ],
+            "addressValuePairsSha256": "3647b8593fb5d76f68b618b4bc5e428fd78586dde517a10f1f3127561e270e66",
+            "intelHexBytes": 77205,
+            "intelHexSha256": "ec321f6b0522f2b6b57bde7a222130ab7de9733ab60a31329a0b33783add681a",
+            "executed": false
+          },
+          {
+            "sourceId": "host-library-2",
+            "records": 1725,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27574,
+            "addressRangeHex": [
+              "0x0",
+              "0x6bb5"
+            ],
+            "addressValuePairsSha256": "761d1acb62a3bac6cfa0ba2a8782174f7a3c076f5b4294a1accd7bd6903eeda4",
+            "intelHexBytes": 77573,
+            "intelHexSha256": "533665eb575c0ac637dca77c3448aa9c748c4fcd1c77b6854f59507f005b5545",
+            "executed": false
+          },
+          {
+            "sourceId": "host-library-3",
+            "records": 1759,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 28076,
+            "addressRangeHex": [
+              "0x0",
+              "0x7fff"
+            ],
+            "addressValuePairsSha256": "5160bf03df2fa94e1a521d0c08a3667ef3b9f7d8b74c5d09b167657cf8447b60",
+            "intelHexBytes": 77268,
+            "intelHexSha256": "d85b542b64d45c9203f8a2560c551374b3b34ba743feceb832af3b1d74e76e72",
+            "executed": false
+          },
+          {
+            "sourceId": "host-library-4",
+            "records": 1715,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27412,
+            "addressRangeHex": [
+              "0x0",
+              "0x6b13"
+            ],
+            "addressValuePairsSha256": "627b0a0c6ed1d06a9bb7e2c3ec5948472f8f001c351ccc24f5e431bef64238e1",
+            "intelHexBytes": 77119,
+            "intelHexSha256": "fb907ed1aab8e15d823bb7ede5ef9cd43bb0cacfc3e2a4209a6a333959bbfff2",
+            "executed": false
+          },
+          {
+            "sourceId": "host-library-5",
+            "records": 1715,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27412,
+            "addressRangeHex": [
+              "0x0",
+              "0x6b13"
+            ],
+            "addressValuePairsSha256": "445e6cb6bd1af431788be31346e4d9fed1b48b59f57bc4c81b65be318ec24e7c",
+            "intelHexBytes": 77119,
+            "intelHexSha256": "f1ed23875c913b16d2c4995964bf73d699980c04d9fbfb547850f75651df5463",
+            "executed": false
+          },
+          {
+            "sourceId": "host-library-6",
+            "records": 1714,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27408,
+            "addressRangeHex": [
+              "0x0",
+              "0x6b0f"
+            ],
+            "addressValuePairsSha256": "930f496729d0125ed011dfdbeb375c9bf7699366b8d2aad3006c29d33c2ef0e0",
+            "intelHexBytes": 77098,
+            "intelHexSha256": "3a765fad5d3670237875ae9e59a44cfb972d160ea3c7df96f051e9e133382f2d",
+            "executed": false
+          },
+          {
+            "sourceId": "host-library-7",
+            "records": 1714,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27408,
+            "addressRangeHex": [
+              "0x0",
+              "0x6b0f"
+            ],
+            "addressValuePairsSha256": "bd2b9465c82f7c9ba13e014466e3f954d551a26f889ec2681a273e856fa05456",
+            "intelHexBytes": 77098,
+            "intelHexSha256": "37269eba04ed4176438915d95eff66911b9d4367deab79ec09db600213483a73",
+            "executed": false
+          },
+          {
+            "sourceId": "host-library-8",
+            "records": 1715,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27412,
+            "addressRangeHex": [
+              "0x0",
+              "0x6b13"
+            ],
+            "addressValuePairsSha256": "02859bde12ca9ebf19b0e8559278ebf05200c5a9baa4d1ebb4e8d2d4bf3442fe",
+            "intelHexBytes": 77119,
+            "intelHexSha256": "1bc7665cc2612dc01c4412e8d63ab1c0f1b1fec26fdf2dbb6305214cece9d639",
+            "executed": false
+          },
+          {
+            "sourceId": "host-library-9",
+            "records": 1715,
+            "recordChecksumVerified": true,
+            "EOFVerified": true,
+            "payloadBytes": 27412,
+            "addressRangeHex": [
+              "0x0",
+              "0x6b13"
+            ],
+            "addressValuePairsSha256": "2e9e14d3f0af42b1641b73ed952a524fb97c1b99369807bffe3f66d0d24870ac",
+            "intelHexBytes": 77119,
+            "intelHexSha256": "cd800cd3e958779fe76e242d10fd19835cddc4fb190e725aaeb2fb88850f281e",
+            "executed": false
+          }
+        ],
+        "uiFlow1Methods": [
+          "grbl.g_code",
+          "grbl.in_lock",
+          "grbl.lock_motor",
+          "grbl.read_clean",
+          "grbl.read_idle",
+          "grbl.read_line",
+          "grbl.set_mode",
+          "grbl.turn",
+          "grbl.unlock",
+          "grbl.unlock_motor",
+          "grbl.wait_idle"
+        ],
+        "uiFlow2Signatures": [
+          "class GRBLModule(address)",
+          "GRBLModule.g_code(command)",
+          "GRBLModule.get_code_time(code)",
+          "GRBLModule.turn(x, y, z, speed)",
+          "GRBLModule.set_mode(mode)",
+          "GRBLModule.init(x_step, y_step, z_step, acc)",
+          "GRBLModule.flush()",
+          "GRBLModule.get_message()",
+          "GRBLModule.get_status()",
+          "GRBLModule.get_idle_state()",
+          "GRBLModule.get_lock_state()",
+          "GRBLModule.wait_idle()",
+          "GRBLModule.unlock_alarm_state()",
+          "GRBLModule.lock()",
+          "GRBLModule.unlock()",
+          "GRBLModule.MODE_ABSOLUTE",
+          "GRBLModule.MODE_RELATIVE"
+        ],
+        "sourceVersionScope": "Repositoryexamples include updatedGRBL_6060/ID images distinct from historicalZIP0x70–73. No exact source-to-HEX/devicefirmware version or compiledclock correlation accepted.",
+        "compiled": false,
+        "executed": false,
+        "flashed": false,
+        "guestExecuted": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-library-13",
+        "host-library-14",
+        "host-uiflow1-docs",
+        "host-uiflow2-docs"
+      ],
+      "notes": "pinned9321963c库TwoWire0x70/CRLF/G90/G91/@，九仓库AVRHEX静态校验；无库/镜像/设备版本等价或客体启动。"
+    },
+    {
+      "id": "cad-audit",
+      "label": "原厂CAD目录实查",
+      "value": {
+        "treeCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "entries": 1002,
+        "truncated": false,
+        "queries": [
+          "M035",
+          "Module13.2 GRBL",
+          "GRBL13.2"
+        ],
+        "exactMatches": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-hardware-tree-audit"
+      ],
+      "notes": "复用真实1002项/原UTC/SHA，不是全球仓库缺失声明。"
+    },
+    {
+      "id": "burner-audit",
+      "label": "官方M5Burner类别实查",
+      "value": {
+        "categories": 55,
+        "aliases": [
+          "M035",
+          "Module13.2 GRBL",
+          "GRBL13.2"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "仅类别层，无固件列表遍历或全球缺失推断；链接ZIP/EasyLoader另查。"
+    },
+    {
+      "id": "model-scope",
+      "label": "模型完整度",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "includedFunctionalResources": [
+          {
+            "item": "M035GRBLmodule",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "scope": "Visibleexteriorenvelopes only, hiddenPCB/driver/powercontacts unknown"
+          }
+        ],
+        "unmodeledFunctionalDetails": [
+          "HiddenPCB/DRV8825/ISPcontactmap",
+          "GRBL/AVR/hostfirmware execution",
+          "Motor/limit/microstep/current/thermal/power/DIPbehavior"
+        ],
+        "noBehaviorImplemented": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "photo-estimates",
+      "label": "照片有界尺度",
+      "value": {
+        "upperRowsXmm": [
+          18.1,
+          20.64
+        ],
+        "rearRowsXmm": [
+          18.15,
+          20.69
+        ],
+        "pitchEstimateMm": 2.54,
+        "poseDepthUncertaintyMm": 1.5,
+        "completeVisualAABBmm": [
+          54.024,
+          54.012,
+          19.7
+        ],
+        "heatsinkFinsPerEnvelope": 6
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-2",
+        "dimensions"
+      ],
+      "method": "正背各按44mm孔独立注册，立体器件有限source面；DC纸贴按自身正面重测中心+15.3，保持5mm宽。",
+      "uncertainty": "无制造CAD、隐藏DRV8825布局、1:1相机标定或实际插合验收。"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-pcb",
+      "label": "完整PCB层叠/驱动隐藏布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "schematic"
+      ]
+    },
+    {
+      "id": "pin1",
+      "label": "MBus/XH/ISP/DC逐脚镜像和宿主冲突",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "interface-review",
+        "schematic"
+      ]
+    },
+    {
+      "id": "power-unknowns",
+      "label": "仲裁/限流/电流/热/机电",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "docs"
+      ]
+    },
+    {
+      "id": "behavior",
+      "label": "GRBL/马达/限位/微步/DIP/调流",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "firmware-version",
+      "label": "AVR/宿主/库/12MHz/出厂版本及执行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "avr-firmware-package",
+        "host-easyloader",
+        "host-library-13"
+      ]
+    },
+    {
+      "id": "fit",
+      "label": "实际堆叠/跨品牌接线/插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "photo-4",
+        "photo-5"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M035",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_GRBL",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:17:16Z",
+      "mediaType": "application/json",
+      "bytes": 7901,
+      "sha256": "89141638fc1488f01d12d9ced9b2a77e607519fc66d6958f7ebe8834de784024",
+      "kind": "product-page",
+      "archiveName": "official-docs-excerpt.json",
+      "id": "docs",
+      "title": "M035 docs",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/products/sku/M035\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_GRBL\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:17:16.063314+00:00\", \"mediaType\": \"text/html\", \"bytes\": 138153, \"sha256\": \"643491d7d09cc6272c0cab8397d2bd675ee13d4df8fa57f9e619de08cfba9464\", \"kind\": \"official-docs\", \"archiveName\": \"official-docs.html\", \"id\": \"official-docs\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimal technical data extraction, full HTML private only.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:17:16.063314+00:00"
+    },
+    {
+      "url": "https://shop.m5stack.com/products/grbl-module-13-2-stepmotor-driver-drv8825.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/grbl-module-13-2-stepmotor-driver-drv8825.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:17:33Z",
+      "mediaType": "application/json",
+      "bytes": 2168,
+      "sha256": "4ad2ffceb2413edebbd441444cfd536900f79e03244e5ee141f0699e2c5f7e32",
+      "kind": "product-page",
+      "archiveName": "shop-image-assignment.json",
+      "id": "official-shop",
+      "title": "M035 official-shop",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://shop.m5stack.com/products/grbl-module-13-2-stepmotor-driver-drv8825.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/grbl-module-13-2-stepmotor-driver-drv8825.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:17:33.767943+00:00\", \"mediaType\": \"application/json\", \"bytes\": 14339, \"sha256\": \"b9212322b485528488f9e829c54e6c9b05ba0cdfa9a23197300a972004e06765\", \"kind\": \"official-shop\", \"archiveName\": \"shop-product.json\", \"id\": \"official-shop\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum exact SKU/photo assignment, complete commerce JSON private only.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:17:33.767943+00:00"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_44a457eb-bb8e-4560-9256-79fba58b124f.jpg?v=1611306011",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_44a457eb-bb8e-4560-9256-79fba58b124f.jpg?v=1611306011",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:27Z",
+      "mediaType": "image/jpeg",
+      "bytes": 54046,
+      "sha256": "fa72574a342c0ac563e13f67354e94c11f66eb261a39aac37076f750b66c7cae",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.jpg",
+      "id": "photo-0",
+      "title": "M035 photo-0",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_44a457eb-bb8e-4560-9256-79fba58b124f.jpg?v=1611306011\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_44a457eb-bb8e-4560-9256-79fba58b124f.jpg?v=1611306011\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:27.915106+00:00\", \"mediaType\": \"image/jpeg\", \"bytes\": 54222, \"sha256\": \"b43c893d64a67dfee1eea3a380f44756e2cc5060651533f8960e942a45427f27\", \"kind\": \"official-shop-image\", \"archiveName\": \"shop-photo-4.jpg\", \"id\": \"shop-photo-4\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:27.915106+00:00"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_9b0a93f1-aca6-4deb-88e5-77ffffbea6d7.jpg?v=1611306010",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_9b0a93f1-aca6-4deb-88e5-77ffffbea6d7.jpg?v=1611306010",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 72169,
+      "sha256": "3dd62eb0e024782d048ef6e98c3cd78dec689046dfbd8ecc155628d9fb572077",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "id": "photo-1",
+      "title": "M035 photo-1",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_9b0a93f1-aca6-4deb-88e5-77ffffbea6d7.jpg?v=1611306010\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_9b0a93f1-aca6-4deb-88e5-77ffffbea6d7.jpg?v=1611306010\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:20.323371+00:00\", \"mediaType\": \"image/jpeg\", \"bytes\": 72345, \"sha256\": \"31c4813957a8b3f8f8d60686298af6b4e23add0bc83dc75cd76f0962a5b1fdb1\", \"kind\": \"official-shop-image\", \"archiveName\": \"shop-photo-3.jpg\", \"id\": \"shop-photo-3\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:20.323371+00:00"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_93ad3ed3-4f50-44e7-aac3-f7425e413383.jpg?v=1611306012",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_93ad3ed3-4f50-44e7-aac3-f7425e413383.jpg?v=1611306012",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:00Z",
+      "mediaType": "image/jpeg",
+      "bytes": 68136,
+      "sha256": "7c91b5d90ea86350d4edab96190d87acdcd5462054014008af3aea7fcb8f20ee",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.jpg",
+      "id": "photo-2",
+      "title": "M035 photo-2",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_93ad3ed3-4f50-44e7-aac3-f7425e413383.jpg?v=1611306012\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_93ad3ed3-4f50-44e7-aac3-f7425e413383.jpg?v=1611306012\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:00.968951+00:00\", \"mediaType\": \"image/jpeg\", \"bytes\": 68312, \"sha256\": \"86a8fa652b2597aef5dd849c08190d1872685078f3238712185b2722c304eb2f\", \"kind\": \"official-shop-image\", \"archiveName\": \"shop-photo-0.jpg\", \"id\": \"shop-photo-0\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:00.968951+00:00"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d36153b2-6750-4b81-9ccb-a4420df598c2.jpg?v=1611306010",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d36153b2-6750-4b81-9ccb-a4420df598c2.jpg?v=1611306010",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:14Z",
+      "mediaType": "image/jpeg",
+      "bytes": 90867,
+      "sha256": "f5a6d766d9bb5afee684d8a2a13586c51b22f848b02e5ec2d2048be8c10dc2b2",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.jpg",
+      "id": "photo-3",
+      "title": "M035 photo-3",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d36153b2-6750-4b81-9ccb-a4420df598c2.jpg?v=1611306010\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d36153b2-6750-4b81-9ccb-a4420df598c2.jpg?v=1611306010\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:14.055792+00:00\", \"mediaType\": \"image/jpeg\", \"bytes\": 91043, \"sha256\": \"5ebbfc5c64731b45a9d12a730f2f8871ec425959d98df6ec9a1224186d2288e2\", \"kind\": \"official-shop-image\", \"archiveName\": \"shop-photo-2.jpg\", \"id\": \"shop-photo-2\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:14.055792+00:00"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_35ef6477-42e2-4c86-a50c-6bbb54041629.jpg?v=1611306009",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_35ef6477-42e2-4c86-a50c-6bbb54041629.jpg?v=1611306009",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:35Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24153,
+      "sha256": "8ddc8da1124f67c9c7facd6d2262efa937508c528a7ee4c186c176f8cf9e2a4a",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.jpg",
+      "id": "photo-4",
+      "title": "M035 photo-4",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_35ef6477-42e2-4c86-a50c-6bbb54041629.jpg?v=1611306009\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_35ef6477-42e2-4c86-a50c-6bbb54041629.jpg?v=1611306009\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:35.280339+00:00\", \"mediaType\": \"image/jpeg\", \"bytes\": 24329, \"sha256\": \"a2ea14cbe5bb269818ed6b77d6b0e9ed33b931685a73da31c84ce908923c59b7\", \"kind\": \"official-shop-image\", \"archiveName\": \"shop-photo-5.jpg\", \"id\": \"shop-photo-5\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:35.280339+00:00"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_9b762477-abbc-4f5d-9beb-269264cce91c.jpg?v=1611306010",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_9b762477-abbc-4f5d-9beb-269264cce91c.jpg?v=1611306010",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:42Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24832,
+      "sha256": "981650e5576f01a729f29706f1a7521a2122ba2f9b8733cf013afab2e2bc9eb6",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.jpg",
+      "id": "photo-5",
+      "title": "M035 photo-5",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_9b762477-abbc-4f5d-9beb-269264cce91c.jpg?v=1611306010\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_9b762477-abbc-4f5d-9beb-269264cce91c.jpg?v=1611306010\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:42.663697+00:00\", \"mediaType\": \"image/jpeg\", \"bytes\": 25008, \"sha256\": \"db94331da2353959c6a26c342fcd7d22f72967b4f87f3572658042bae54e5b26\", \"kind\": \"official-shop-image\", \"archiveName\": \"shop-photo-6.jpg\", \"id\": \"shop-photo-6\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:42.663697+00:00"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_a61d030a-548e-44e9-8166-322cc8137d8b.jpg?v=1611306010",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_a61d030a-548e-44e9-8166-322cc8137d8b.jpg?v=1611306010",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:49Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20845,
+      "sha256": "5e77b369a47680de6e84a25cf64e7b055b3663ec7ae1ed14199b23ec32797f96",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.jpg",
+      "id": "photo-6",
+      "title": "M035 photo-6",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_a61d030a-548e-44e9-8166-322cc8137d8b.jpg?v=1611306010\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_a61d030a-548e-44e9-8166-322cc8137d8b.jpg?v=1611306010\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:49.920100+00:00\", \"mediaType\": \"image/jpeg\", \"bytes\": 21021, \"sha256\": \"bb87080469d9e0d13f31d9560d774184d3f0838a0ff390d275885587723812df\", \"kind\": \"official-shop-image\", \"archiveName\": \"shop-photo-7.jpg\", \"id\": \"shop-photo-7\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:49.920100+00:00"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f799ab94-64c2-4008-af6e-e400bc9452a2.jpg?v=1611306011",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f799ab94-64c2-4008-af6e-e400bc9452a2.jpg?v=1611306011",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:57Z",
+      "mediaType": "image/jpeg",
+      "bytes": 19014,
+      "sha256": "e0f2ca20c14ddb6c172d7a2b36f857f650ac25a9764cf5787015ad596e618fb2",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.jpg",
+      "id": "photo-7",
+      "title": "M035 photo-7",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f799ab94-64c2-4008-af6e-e400bc9452a2.jpg?v=1611306011\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f799ab94-64c2-4008-af6e-e400bc9452a2.jpg?v=1611306011\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:19:57.335290+00:00\", \"mediaType\": \"image/jpeg\", \"bytes\": 19190, \"sha256\": \"ef01f9829a56138b37eca2f2369028e5bce9d900bd1f64c69d44135e7abf5777\", \"kind\": \"official-shop-image\", \"archiveName\": \"shop-photo-8.jpg\", \"id\": \"shop-photo-8\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:57.335290+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Sch_M5GRBL_V1.1_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Sch_M5GRBL_V1.1_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:18:22Z",
+      "mediaType": "image/jpg",
+      "bytes": 1133409,
+      "sha256": "5dd266361415f5c5144a04d7056b6448dc1d3997e29c2018ad06a5bdb7999300",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.png",
+      "id": "schematic",
+      "title": "M035 schematic",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Sch_M5GRBL_V1.1_sch_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Sch_M5GRBL_V1.1_sch_01.png\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:18:22.348247+00:00\", \"mediaType\": \"image/jpg\", \"bytes\": 1133409, \"sha256\": \"5dd266361415f5c5144a04d7056b6448dc1d3997e29c2018ad06a5bdb7999300\", \"kind\": \"official-docs-image\", \"archiveName\": \"docs-image-8.png\", \"id\": \"docs-image-8\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:18:22.348247+00:00"
+    },
+    {
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Module-GRBL_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Module-GRBL_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:18:27Z",
+      "mediaType": "image/jpg",
+      "bytes": 324006,
+      "sha256": "5d80cc602bc242c9d41291b4cf90df1a78888db67db0627d27c6b8b9b608e423",
+      "kind": "technical-resource",
+      "archiveName": "reference-dimensions.png",
+      "id": "dimensions",
+      "title": "M035 dimensions",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Module-GRBL_page_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Module-GRBL_page_01.png\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:18:27.920574+00:00\", \"mediaType\": \"image/jpg\", \"bytes\": 324006, \"sha256\": \"5d80cc602bc242c9d41291b4cf90df1a78888db67db0627d27c6b8b9b608e423\", \"kind\": \"official-docs-image\", \"archiveName\": \"docs-image-9.png\", \"id\": \"docs-image-9\"}, \"retainedArtifactIsDerived\": false, \"method\": \"Exact product technical image with no observedunitidentifier; metadata stripped with every decodedRGBA byte equal. Fullpackage/poster/duplicateviews excluded. Bluearrows in annotatedoblique are source reference, not physicalprinting.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:18:27.920574+00:00"
+    },
+    {
+      "url": "https://docs.m5stack.com/en/products/sku/M035",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_GRBL",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:17:16Z",
+      "mediaType": "application/json",
+      "bytes": 2839,
+      "sha256": "0552677b71e7461b50d2ab514f039c6562325b695b9ecd3a7757d5f18e7e5f04",
+      "kind": "technical-resource",
+      "archiveName": "reference-interface-review.json",
+      "id": "interface-review",
+      "title": "M035 interface-review",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://docs.m5stack.com/en/products/sku/M035\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_GRBL\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:17:16.063314+00:00\", \"mediaType\": \"text/html\", \"bytes\": 138153, \"sha256\": \"643491d7d09cc6272c0cab8397d2bd675ee13d4df8fa57f9e619de08cfba9464\", \"kind\": \"official-docs\", \"archiveName\": \"official-docs.html\", \"id\": \"official-docs\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum own article and eye-read exactV1.1schematic/drawing/sourcephotos. Conflicts preserved; not electricalorcontact verification.\"}",
+      "acquisitionTimestampOriginal": "2026-11-30T16:17:16.063314+00:00"
+    },
+    {
+      "id": "avr-firmware-package",
+      "title": "M035 linked avr-firmware-package",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GRBL13.2-Module-Arduino-Library.zip",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GRBL13.2-Module-Arduino-Library.zip",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:18:56Z",
+      "mediaType": "application/json",
+      "bytes": 3875,
+      "sha256": "9ab31e0677dc096063a08dc572d99ef0c382d0bf4f836e081a22efb4ae019347",
+      "archiveName": "reference-avr-firmware-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GRBL13.2-Module-Arduino-Library.zip\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GRBL13.2-Module-Arduino-Library.zip\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T16:18:56.011648+00:00\", \"mediaType\": \"application/zip\", \"bytes\": 267896, \"sha256\": \"e433d098aa41ae19d056b068c38c486bc8d3482b24500440238f811294bc9168\", \"file\": \"linked-resource-3.zip\", \"kind\": \"official-linked-resource\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:18:56.011648+00:00"
+    },
+    {
+      "id": "host-easyloader",
+      "title": "M035 linked host-easyloader",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_GRBL13.2.exe",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_GRBL13.2.exe",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:44:11Z",
+      "mediaType": "application/json",
+      "bytes": 5204,
+      "sha256": "c711d2f41f185c999ebbd2cdf98547e76469926c9f1363382507ac7b7fd99443",
+      "archiveName": "reference-host-fixture-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-easyloader\", \"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_GRBL13.2.exe\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_GRBL13.2.exe\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:44:11.940570Z\", \"mediaType\": \"application/octet-stream\", \"bytes\": 5957632, \"sha256\": \"f4d430ab1fc2269b4a1898a576363890f4cfa69a2882de2db4fce54294024bc0\", \"archiveName\": \"host-easyloader.exe\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:44:11.940570Z"
+    },
+    {
+      "id": "host-library-13",
+      "title": "M035 linked host-library-13",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.cpp",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.cpp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:46:01Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-13\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.cpp\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.cpp\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:46:01.461444Z\", \"mediaType\": \"text/plain\", \"bytes\": 3214, \"sha256\": \"d2a072f908ae1ca9b4a50ed95038127577dc87dcb6ac9c62d1d8d743b744d6ab\", \"archiveName\": \"host-library-13.cpp\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:46:01.461444Z"
+    },
+    {
+      "id": "host-library-14",
+      "title": "M035 linked host-library-14",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.h",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:46:01Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-14\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.h\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.h\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:46:01.474348Z\", \"mediaType\": \"text/plain\", \"bytes\": 753, \"sha256\": \"c60c88360e619aaeade64d3df215843b1f0409d920f2eaf3da7e0fa3e72178f7\", \"archiveName\": \"host-library-14.h\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:46:01.474348Z"
+    },
+    {
+      "id": "host-uiflow1-docs",
+      "title": "M035 linked host-uiflow1-docs",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/grbl",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/grbl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:44:11Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-uiflow1-docs\", \"url\": \"https://docs.m5stack.com/en/uiflow/blockly/module/grbl\", \"resolvedUrl\": \"https://docs.m5stack.com/en/uiflow/blockly/module/grbl\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:44:11.939614Z\", \"mediaType\": \"text/html\", \"bytes\": 264564, \"sha256\": \"a359712801dbca70e78dc1d1a8e062887257ae74e7dedce401039edccfbc9e77\", \"archiveName\": \"host-uiflow1-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:44:11.939614Z"
+    },
+    {
+      "id": "host-uiflow2-docs",
+      "title": "M035 linked host-uiflow2-docs",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/grbl.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/grbl.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:44:11Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-uiflow2-docs\", \"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/grbl.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/grbl.html\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:44:11.940057Z\", \"mediaType\": \"text/html\", \"bytes\": 36977, \"sha256\": \"33f216cc694f0a415ca4e17ad0b6f056d773ca889640ac1804a6f9b116a1dad4\", \"archiveName\": \"host-uiflow2-docs.html\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:44:11.940057Z"
+    },
+    {
+      "id": "host-library-10",
+      "title": "M035 linked host-library-10",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_no_id.ino.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_no_id.ino.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:54Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-10\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_no_id.ino.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_no_id.ino.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:54.147111Z\", \"mediaType\": \"text/plain\", \"bytes\": 77205, \"sha256\": \"ec321f6b0522f2b6b57bde7a222130ab7de9733ab60a31329a0b33783add681a\", \"archiveName\": \"host-library-10.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:54.147111Z"
+    },
+    {
+      "id": "host-library-2",
+      "title": "M035 linked host-library-2",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:38Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-2\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:38.644605Z\", \"mediaType\": \"text/plain\", \"bytes\": 77573, \"sha256\": \"533665eb575c0ac637dca77c3448aa9c748c4fcd1c77b6854f59507f005b5545\", \"archiveName\": \"host-library-2.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:38.644605Z"
+    },
+    {
+      "id": "host-library-3",
+      "title": "M035 linked host-library-3",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.with_bootloader.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.with_bootloader.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:38Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-3\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.with_bootloader.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.with_bootloader.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:38.645060Z\", \"mediaType\": \"text/plain\", \"bytes\": 77268, \"sha256\": \"d85b542b64d45c9203f8a2560c551374b3b34ba743feceb832af3b1d74e76e72\", \"archiveName\": \"host-library-3.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:38.645060Z"
+    },
+    {
+      "id": "host-library-4",
+      "title": "M035 linked host-library-4",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_104.ino.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_104.ino.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:46Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-4\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_104.ino.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_104.ino.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:46.798951Z\", \"mediaType\": \"text/plain\", \"bytes\": 77119, \"sha256\": \"fb907ed1aab8e15d823bb7ede5ef9cd43bb0cacfc3e2a4209a6a333959bbfff2\", \"archiveName\": \"host-library-4.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:46.798951Z"
+    },
+    {
+      "id": "host-library-5",
+      "title": "M035 linked host-library-5",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_105.ino.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_105.ino.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:46Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-5\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_105.ino.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_105.ino.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:46.799692Z\", \"mediaType\": \"text/plain\", \"bytes\": 77119, \"sha256\": \"f1ed23875c913b16d2c4995964bf73d699980c04d9fbfb547850f75651df5463\", \"archiveName\": \"host-library-5.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:46.799692Z"
+    },
+    {
+      "id": "host-library-6",
+      "title": "M035 linked host-library-6",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id100.ino.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id100.ino.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:46Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-6\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id100.ino.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id100.ino.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:46.861311Z\", \"mediaType\": \"text/plain\", \"bytes\": 77098, \"sha256\": \"3a765fad5d3670237875ae9e59a44cfb972d160ea3c7df96f051e9e133382f2d\", \"archiveName\": \"host-library-6.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:46.861311Z"
+    },
+    {
+      "id": "host-library-7",
+      "title": "M035 linked host-library-7",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id101.ino.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id101.ino.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:46Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-7\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id101.ino.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id101.ino.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:46.919487Z\", \"mediaType\": \"text/plain\", \"bytes\": 77098, \"sha256\": \"37269eba04ed4176438915d95eff66911b9d4367deab79ec09db600213483a73\", \"archiveName\": \"host-library-7.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:46.919487Z"
+    },
+    {
+      "id": "host-library-8",
+      "title": "M035 linked host-library-8",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id102.ino.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id102.ino.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:54Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-8\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id102.ino.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id102.ino.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:54.111086Z\", \"mediaType\": \"text/plain\", \"bytes\": 77119, \"sha256\": \"1bc7665cc2612dc01c4412e8d63ab1c0f1b1fec26fdf2dbb6305214cece9d639\", \"archiveName\": \"host-library-8.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:54.111086Z"
+    },
+    {
+      "id": "host-library-9",
+      "title": "M035 linked host-library-9",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id103.ino.standard.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id103.ino.standard.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:45:54Z",
+      "mediaType": "application/json",
+      "bytes": 5967,
+      "sha256": "6bd7dfcc14c0c1197cdb69170343a0d36f6e92370ce576b982ee79e6e4ac5356",
+      "archiveName": "reference-host-api-excerpt.json",
+      "notes": "{\"originalAcquisition\": {\"id\": \"host-library-9\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id103.ino.standard.hex\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id103.ino.standard.hex\", \"status\": \"fetched\", \"httpStatus\": 200, \"fetchedAt\": \"2026-11-30T16:45:54.138888Z\", \"mediaType\": \"text/plain\", \"bytes\": 77119, \"sha256\": \"cd800cd3e958779fe76e242d10fd19835cddc4fb190e725aaeb2fb88850f281e\", \"archiveName\": \"host-library-9.hex\"}, \"retainedArtifactIsDerived\": true, \"method\": \"Minimum technical/firmware numeric fields; no fullarticle/footer/rawcode/exampleprivateIDs. No execution or device-image equivalence.\"}",
+      "kind": "technical-resource",
+      "acquisitionTimestampOriginal": "2026-11-30T16:45:54.138888Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:20Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "a078a994d2381f0576275aa9810b0549a3327e30f9c21c0876babdbd7411752b",
+      "archiveName": "burner-devices.json",
+      "title": "Official M5Burner public category metadata",
+      "kind": "firmware-metadata",
+      "notes": "Read-only category layer snapshot at original fetchedAt. Exact folded target aliases queried now; no firmware-list traversal, no global absence claim. Original completeJSON private; queried aliases/categories only, no firmware-list traversal.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:59:20.136470Z"
+    },
+    {
+      "id": "manufacturer-hardware-tree-audit",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "title": "Official M5_Hardware complete pinned tree",
+      "kind": "technical-resource",
+      "notes": "Read-only reuse of actual1002-entry pinnedtree at original fetchedAt. ExactSKU/name folded path queries; no external/global CAD absence claim. Complete originalJSON remains private; exact minimum audit receipt/matches in research/cad-search.json.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "docs",
+      "sourceId": "docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M035",
+      "localUrl": "./assets/m5stack-module-grbl-m035/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/grbl-module-13-2-stepmotor-driver-drv8825.json",
+      "localUrl": "./assets/m5stack-module-grbl-m035/shop-image-assignment.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_44a457eb-bb8e-4560-9256-79fba58b124f.jpg?v=1611306011",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_9b0a93f1-aca6-4deb-88e5-77ffffbea6d7.jpg?v=1611306010",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_93ad3ed3-4f50-44e7-aac3-f7425e413383.jpg?v=1611306012",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_d36153b2-6750-4b81-9ccb-a4420df598c2.jpg?v=1611306010",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_35ef6477-42e2-4c86-a50c-6bbb54041629.jpg?v=1611306009",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/8_9b762477-abbc-4f5d-9beb-269264cce91c.jpg?v=1611306010",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/9_a61d030a-548e-44e9-8166-322cc8137d8b.jpg?v=1611306010",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/10_f799ab94-64c2-4008-af6e-e400bc9452a2.jpg?v=1611306011",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-photo-7.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Sch_M5GRBL_V1.1_sch_01.png",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-schematic.png"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/546/Module-GRBL_page_01.png",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-dimensions.png"
+    },
+    {
+      "id": "interface-review",
+      "sourceId": "interface-review",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M035",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-interface-review.json"
+    },
+    {
+      "id": "avr-firmware-package",
+      "sourceId": "avr-firmware-package",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GRBL13.2-Module-Arduino-Library.zip",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-avr-firmware-excerpt.json"
+    },
+    {
+      "id": "host-easyloader",
+      "sourceId": "host-easyloader",
+      "role": "source-reference",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/MODULE/EasyLoader_GRBL13.2.exe",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-fixture-excerpt.json"
+    },
+    {
+      "id": "host-library-13",
+      "sourceId": "host-library-13",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.cpp",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-14",
+      "sourceId": "host-library-14",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/src/Module_GRBL_13.2.h",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-uiflow1-docs",
+      "sourceId": "host-uiflow1-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/grbl",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-uiflow2-docs",
+      "sourceId": "host-uiflow2-docs",
+      "role": "source-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/grbl.html",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-10",
+      "sourceId": "host-library-10",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_no_id.ino.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-2",
+      "sourceId": "host-library-2",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-3",
+      "sourceId": "host-library-3",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328.ino.with_bootloader.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-4",
+      "sourceId": "host-library-4",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_104.ino.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-5",
+      "sourceId": "host-library-5",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_105.ino.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-6",
+      "sourceId": "host-library-6",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id100.ino.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-7",
+      "sourceId": "host-library-7",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id101.ino.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-8",
+      "sourceId": "host-library-8",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id102.ino.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    },
+    {
+      "id": "host-library-9",
+      "sourceId": "host-library-9",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-GRBL-13.2/9321963c0a18856e60d78092b511cc63a5f8e613/examples/GRBL_6060_328/GRBL_6060_328_id103.ino.standard.hex",
+      "localUrl": "./assets/m5stack-module-grbl-m035/reference-host-api-excerpt.json"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M035 GRBL主模块的照片/尺寸有界外观，隐藏PCB/DRV8825布局未知，未实现AVR/GRBL/步进脉冲/限位/微步/DIP/调流/电源或客体。",
+    "原文54.2²与自身尺寸图54²冲突保留；模型依自身图54²壳高13.2/整高19.7，源照片位置/深度约±1.5mm，非制造公差。",
+    "30上针/30rearwell、四XH4P、DC35135及6裸ISP焊盘取自身源；正常上针是SMT脚+裸银柱近似，pin1/镜像/MBus宿主逐脚未核，锚点禁连。",
+    "文章MBus SDA/SCL17/18与V1.1电路CORE_SCL13/CORE_SDA14不一致；原文/照片DC35135与电路J1标DC5.5不一致，均不代为猜测修复。",
+    "外部VIN9–24V、SYS_P050/PTC、MCU_5V和CORE_3V3分域；Q1/Q2 2N7002逻辑电平转换是源事实，无供电仲裁/电流/热/马达机理。",
+    "原厂ZIP六HEX与库九HEX实际记录校验通过，地址/版本/clock和设备出厂对应未核；EasyLoader为单独ESP32宿主fixture静态检查，无AVR或宿主执行。",
+    "未提供原生Grove/Qwiic；MBus I2C接Hub须处理0x70/71冲突、源电平/电源/宿主兼容。电机/限位XH4P不是四线Grove/Qwiic或任意无源Hub。",
+    "蓝教学箭头仅为参考图，不进入物理贴图；完整未知面保UNKNOWN，无浏览器GPU、1:1相机拟合或实际插合验收。"
+  ]
+}

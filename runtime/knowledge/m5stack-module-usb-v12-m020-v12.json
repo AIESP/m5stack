@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-usb-v12-m020-v12",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-usb-v12-m020-v12",
+  "title": "M5Stack Module USB v1.2 · M020-V12",
+  "summary": "PARTIAL：M020-V12 自身外观、30针双端/USB-A/各8P扩展口/空电池座/3+2拨码与可见PCB面；全部禁连，隐藏层/插合未知，未接客体USB/SPI/GPIO。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-1"
+  ],
+  "updatedAt": "2026-11-30T16:29:24Z",
+  "hardwareRevision": "M020-V12 currentownphotos; actualmanufacturedPCB/package revisionunknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M020-V12",
+    "roles": [
+      "stack-module",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "M020-V12",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "当前主模块整体",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "depth": 12.8
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "case-boundary",
+      "label": "自身框体与公针整体分开",
+      "value": {
+        "caseDepthMm": 6.6,
+        "currentWholeDepthMm": 12.8
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions",
+        "official-docs"
+      ],
+      "notes": "OwnsizeJPEGshows6.6body,20.4side8Pwidth,2.54pitch,44outerholespacing; overall12.8fromcurrentarticle. No packagingsize/nativefit claim."
+    },
+    {
+      "id": "mass",
+      "label": "主模块官方净重",
+      "value": 13.3,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "controller",
+      "label": "模块控制芯片及宿主边界",
+      "value": {
+        "onboard": "MAX3421E",
+        "hostInterface": "SPI",
+        "hostMCUSeparate": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "OwnschematicU1MAX3421 plusUSB2interface; no onboardapplicationMCU/factoryimage inferred. FrontMAX3421boxisfunctionalsilkscreen, actualpackageonback."
+    },
+    {
+      "id": "usb-claim",
+      "label": "USB接口产品声明",
+      "value": {
+        "type": "USB-A",
+        "standard": "USB2.0",
+        "claimedModes": [
+          "host",
+          "peripheral"
+        ],
+        "sourceJackPins": {
+          "1": "VBUS",
+          "2": "D-",
+          "3": "D+",
+          "4": "GND"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-2"
+      ],
+      "notes": "Claimedcontrollerfunctions/ownschematic logicalpins only; physicalendview/pin1/cablemode/loadbudget/USBenumeration are not tested or enabled."
+    },
+    {
+      "id": "gpio",
+      "label": "自身侧面扩展口",
+      "value": {
+        "banks": 2,
+        "pinsEach": 8,
+        "inputGPIO": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "outputGPIO": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rails": [
+          "5V",
+          "3V3",
+          "GND"
+        ],
+        "connector": "2.54mmrightanglefemale"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-4",
+        "photo-5",
+        "dimensions"
+      ],
+      "notes": "FiveGPIOplus3railsperbank, not8GPIOandnotGrove/Qwiic. Sourcepaper5V/3V3/G/4/3/2/1/0logicallabels; no acceptedphysicalpin1/endview/connectorpowerbudget."
+    },
+    {
+      "id": "battery",
+      "label": "空电池座与随附清单",
+      "value": {
+        "socket": "MX1.25-2P",
+        "includedMain": 1,
+        "batteryIncluded": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-7"
+      ],
+      "notes": "MainonlyinIncludes. Do not inventcell/chargingprotection/holdercircuitry. Ownbatterycontactsvisualonly."
+    },
+    {
+      "id": "dip",
+      "label": "自身拨码数量",
+      "value": {
+        "ssSelectors": 3,
+        "intSelectors": 2,
+        "interactiveControls": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-1",
+        "photo-7",
+        "schematic"
+      ],
+      "notes": "Own3SS/2INTvisiblelevers keptsourcepose, not4+4or inventedsoftwaretoggles/shorts."
+    },
+    {
+      "id": "printed-profiles",
+      "label": "自身前板印刷宿主GPIO表",
+      "value": {
+        "CORE": {
+          "MOSI": 23,
+          "MISO": 19,
+          "SCK": 18,
+          "SS": [
+            13,
+            5,
+            0
+          ],
+          "INT": [
+            35,
+            34
+          ]
+        },
+        "CORE2": {
+          "MOSI": 23,
+          "MISO": 38,
+          "SCK": 18,
+          "SS": [
+            19,
+            33,
+            0
+          ],
+          "INT": [
+            35,
+            34
+          ]
+        },
+        "CORES3": {
+          "MOSI": 37,
+          "MISO": 35,
+          "SCK": 36,
+          "SS": [
+            7,
+            1,
+            0
+          ],
+          "INT": [
+            10,
+            14
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0"
+      ],
+      "notes": "Actualownprinting, eachhostdistinct. Do not treatgenericschematicMbusGPIO names or alternateexamples asuniversalpinmap; switchesmustresolveSPI CS/IRQresources andphysicalstackremainsdisabled."
+    },
+    {
+      "id": "mbus",
+      "label": "官方30针逻辑表",
+      "value": {
+        "1": "GND",
+        "2": "INT(SW)",
+        "3": "GND",
+        "4": null,
+        "5": "GND",
+        "6": "EN",
+        "7": "SPI_MOSI",
+        "8": null,
+        "9": "SPI_MISO",
+        "10": null,
+        "11": "SPI_SCLK",
+        "12": "3V3",
+        "13": null,
+        "14": null,
+        "15": null,
+        "16": null,
+        "17": null,
+        "18": null,
+        "19": null,
+        "20": "SPI_CS(SW)",
+        "21": null,
+        "22": "SPI_CS(SW)",
+        "23": null,
+        "24": "SPI_CS(SW)",
+        "25": null,
+        "26": "INT(SW)",
+        "27": null,
+        "28": "5V",
+        "29": null,
+        "30": "BAT"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Blanksourcecellsunknown; logicaltable not physicalfront/backlocalpin1/hostGPIO/stackpassthrough route approval."
+    },
+    {
+      "id": "power-domains",
+      "label": "电源域来源",
+      "value": {
+        "domains": [
+          "VBUS/MBUS5V",
+          "digital3V3",
+          "BAT",
+          "GND"
+        ],
+        "schematicD1": "B5819W SL",
+        "batteryChargeControllerEstablished": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "Ownschemaobservations only, notpowerload/chargepath/backfeed/safeadapter approval; no railshortsfromvisualcontacts."
+    },
+    {
+      "id": "software",
+      "label": "精确官方软件调查",
+      "value": {
+        "repository": "m5stack/M5-Max3421E-USBShield",
+        "commit": "aea6c8ff84209cf08baa41214a9e8b21ee728dd2",
+        "defaultBranch": "master",
+        "treeEntries": 228,
+        "binaryPathCandidates": [],
+        "roles": {
+          "onboardController": "MAX3421E USBcontroller viaSPI; no applicationMCU established by ownschematic",
+          "hostLibraries": [
+            "M5Unified",
+            "M5GFX",
+            "M5-Max3421E-USBShield",
+            "AdafruitTinyUSB-derived stack"
+          ]
+        },
+        "officialHostExample": {
+          "constructor": "M5_USBH_Host USBHost(&SPI,18,23,19,5,35)",
+          "begin": "USBHost.begin(0)",
+          "poll": "USBHost.task()",
+          "gpioInputRange": [
+            0,
+            4
+          ],
+          "gpioOutputRange": [
+            0,
+            4
+          ]
+        },
+        "currentArduinoArticle": {
+          "host": "CoreS3",
+          "constructor": "M5_USBH_Host USBHost(&SPI,36,37,35,1,10)",
+          "roles": [
+            "MouseHIDhost",
+            "KeyboardHIDhost"
+          ]
+        },
+        "uiFlow1": {
+          "constructor": "module.get(module.USBHOST)",
+          "spi": {
+            "sclk": 18,
+            "mosi": 23,
+            "miso": 19,
+            "cs": 5,
+            "irq": 35
+          },
+          "getters": [
+            "mouse_cursor_x",
+            "mouse_cursor_y",
+            "mouse_button_status",
+            "read_input_pin",
+            "read_output_pin"
+          ],
+          "writers": [
+            "write_output_pin"
+          ]
+        },
+        "scope": "Actualfixedhostsource andexactownmoduleguide only. Not flashed/run, no moduleMCUfactorybinary or guestUSB/HID/storage/device-mode acceptance. Genericdeviceclass headers do not prove thisboardperipheralmode/physicalcablefit."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "host-library-repository",
+        "host-library-fixed-tree",
+        "host-library-readme",
+        "host-library-header",
+        "host-gpin-example",
+        "host-gpout-example",
+        "host-mouse-example",
+        "arduino-example",
+        "uiflow1-reference"
+      ],
+      "notes": "Fixedhostsource andfreshexactcurrentArduinoarticle separately; CoreS3 uses36/37/35/1/10 vsclassicexample18/23/19/5/35. No imageflashed/run, no guestHID/GPIO/USBstorage/device-mode approval."
+    },
+    {
+      "id": "factory-scope",
+      "label": "出厂固件调查边界",
+      "value": {
+        "onboardApplicationMCUEstablished": false,
+        "hostLibraryFixedTreeBinaryCandidates": 0,
+        "binaryDownloads": 0,
+        "guestFirmwareRegistered": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "host-library-fixed-tree"
+      ],
+      "notes": "MAX3421E iscontrolled viaSPI; hostlibraryapplications are not onboardfactorybinaries. Treeabsence limitedtofixedexactofficialhostlibrary, no globalabsenceclaim."
+    },
+    {
+      "id": "burner",
+      "label": "官方M5Burner类别层精确查询",
+      "value": {
+        "categories": 55,
+        "aliases": [
+          "M020-V12",
+          "Module USB v1.2",
+          "USB Module v1.2"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Exact55categorynames/codes/slugs/docURL comparison only; no community/version/binaryenumeration, zeroexactmatch is notglobalfactoryabsence."
+    },
+    {
+      "id": "cad",
+      "label": "原厂板级工程调查",
+      "value": {
+        "treeCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "entries": 1002,
+        "exactM020V12DirectoryAccepted": false,
+        "relatedU078USBUnitUsed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "m5-hardware-tree"
+      ],
+      "notes": "Fixedcompleteofficialtree pathsurvey only; exactownsizeJPEG/schematic separate, no relatedUnitmodelinheritance."
+    },
+    {
+      "id": "revision",
+      "label": "自身修订表",
+      "value": {
+        "v12": "2024.3 DIPswitchesforbasic/Core2/CoreS3",
+        "v11": "2023.1 MAX3421EEHJ+ changedtoMAX3421EETJ+",
+        "firstReleaseDateUnknown": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Monthprecision notfabricatedasfullreleasedate; packageversionnotusedasgeometryproof."
+    },
+    {
+      "id": "temperature",
+      "label": "官方工作温度",
+      "value": {
+        "minimum": 0,
+        "maximum": 40
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "°C"
+    },
+    {
+      "id": "model-completeness",
+      "label": "模型边界",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "Ownvisibleexterior/boardfaces/components; hiddenPCB/contacts/routes unknown",
+        "includedFunctionalResources": [
+          {
+            "item": "M020-V12mainmodule",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          }
+        ],
+        "batteryIncluded": false,
+        "guestBehavior": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "source-model",
+      "label": "自身模型估计边界",
+      "value": {
+        "nativeCAD": false,
+        "hiddenPCB": "UNKNOWN",
+        "allCablingDisabled": true,
+        "guestUSB": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "dimensions"
+      ],
+      "method": "Ownfinitefront/backbareboard carrier, separatelymodeledvisiblecomponents/connectors andownpaperpixels; 30+30/8+8/4/2realviewingmouth/contactgeometry.",
+      "uncertainty": "Ownsourceestimatedposes/wall/depths about±.8..1.5mm, notmanufacturingtolerances or calibrated1:1 photogrammetry."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb",
+      "label": "实际PCB轮廓/层叠/反面路线",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "pin1",
+      "label": "各口局部pin1/镜像/真实插合及隐藏触点",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-2",
+        "photo-4",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "USB负载预算/充电保护/电源共享及反灌",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic"
+      ]
+    },
+    {
+      "id": "device-mode",
+      "label": "实际外围模式与线缆/协议运行",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "host-library-readme"
+      ]
+    },
+    {
+      "id": "factory",
+      "label": "精确宿主出厂image及板卡出厂批次",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "host-library-fixed-tree",
+        "schematic"
+      ]
+    },
+    {
+      "id": "cross-host",
+      "label": "不同宿主/跨品牌SPI与机械堆叠互配",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "arduino-example"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "M020-V12 official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M020-V12",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module_USB_v1.2",
+      "kind": "product-page",
+      "archiveName": "official-docs-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:14:47Z",
+      "mediaType": "application/json",
+      "bytes": 8872,
+      "sha256": "5d053f54f57c9a468106643ed682446aa7393b033010e215eb760c8e9b44491a",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"title\": \"M020-V12 official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M020-V12\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module_USB_v1.2\", \"kind\": \"product-page\", \"archiveName\": \"official-docs.html\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:14:47.891564Z\", \"mediaType\": \"text/html\", \"bytes\": 136634, \"sha256\": \"de4638f103790dd34325eb7aa040a9112bbf017532a090a83a9a7c0a77001a3f\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"MinimalexactSKUtechnicalexcerpt; rawHTML/ShopifyJSON/navigation/footer/prices/package remainprivate.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "M020-V12 official-shop",
+      "url": "https://shop.m5stack.com/products/usb-module-with-max3421e-v1-2.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/usb-module-with-max3421e-v1-2.json",
+      "kind": "product-page",
+      "archiveName": "shop-technical-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:17:22Z",
+      "mediaType": "application/json",
+      "bytes": 8309,
+      "sha256": "308bdd0c2bb035de8751d3274ed3182ac7bad541b2869a04d69f6746389ff368",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"title\": \"M020-V12 official-shop\", \"url\": \"https://shop.m5stack.com/products/usb-module-with-max3421e-v1-2.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/usb-module-with-max3421e-v1-2.json\", \"kind\": \"product-page\", \"archiveName\": \"official-shop.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:17:22.859514Z\", \"mediaType\": \"application/json\", \"bytes\": 13791, \"sha256\": \"4a1690926aef0afcefd75f8a16a86a15d2e1d7621a2639336f2aa1a2b28fc8ce\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"MinimalexactSKUtechnicalexcerpt; rawHTML/ShopifyJSON/navigation/footer/prices/package remainprivate.\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "M020-V12 shop-photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_1aff7af5-0697-4a41-b515-5c22711667c2.webp?v=1709264843",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_1aff7af5-0697-4a41-b515-5c22711667c2.webp?v=1709264843",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:14Z",
+      "mediaType": "image/jpeg",
+      "bytes": 65188,
+      "sha256": "e373cf06e3186567d61afa3a6976705f26b576fcb9944b314fecaf3699031377",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"title\": \"M020-V12 shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_1aff7af5-0697-4a41-b515-5c22711667c2.webp?v=1709264843\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_1aff7af5-0697-4a41-b515-5c22711667c2.webp?v=1709264843\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-4.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:14.048375Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 65806, \"sha256\": \"d635b655788ba7b2166e0d4cfb0a4c1080d1f69831d0d85dd9892ef4a0498ce0\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "M020-V12 shop-photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_acab504b-cde8-4819-bb5a-79de157cc0af.webp?v=1709264843",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_acab504b-cde8-4819-bb5a-79de157cc0af.webp?v=1709264843",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 63828,
+      "sha256": "39627b855cf52aa2242080c8dee0d14a1fc9a702bc78544445b15f6ac36b8aab",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"title\": \"M020-V12 shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_acab504b-cde8-4819-bb5a-79de157cc0af.webp?v=1709264843\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_acab504b-cde8-4819-bb5a-79de157cc0af.webp?v=1709264843\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-6.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:17.047415Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 64446, \"sha256\": \"ae068b6114aad5c79d9d0b1e78a39d839d2eff6644d0a35ec1240c94c810ae4b\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "M020-V12 shop-photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_2f66e824-b188-4020-911e-c4bf0acdd9de.webp?v=1709264843",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_2f66e824-b188-4020-911e-c4bf0acdd9de.webp?v=1709264843",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:12Z",
+      "mediaType": "image/jpeg",
+      "bytes": 14538,
+      "sha256": "6dbebd1f704969cea72ea93a68ea1ef5f1c9a76ebbc4d0a171d11f4bf83fb0c1",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"title\": \"M020-V12 shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_2f66e824-b188-4020-911e-c4bf0acdd9de.webp?v=1709264843\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_2f66e824-b188-4020-911e-c4bf0acdd9de.webp?v=1709264843\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-3.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:12.935413Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 15156, \"sha256\": \"fbae45649290b81e1b198a1235e0aed1a451cf45a3489fc60d3d02e9eaabef92\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "M020-V12 shop-photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b38e2bd3-5ad6-4112-aa89-faf552029e5f.webp?v=1709264843",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b38e2bd3-5ad6-4112-aa89-faf552029e5f.webp?v=1709264843",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20002,
+      "sha256": "3272ab79cbdc43e44d2c25414fcffe0e72a4414a37f920928d4f995b01d2d009",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"title\": \"M020-V12 shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b38e2bd3-5ad6-4112-aa89-faf552029e5f.webp?v=1709264843\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b38e2bd3-5ad6-4112-aa89-faf552029e5f.webp?v=1709264843\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-5.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:17.043039Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 20620, \"sha256\": \"e3223d8520d081165e46f06f868027fd4d41850264a68a2a0cf07353b67deffe\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "M020-V12 shop-photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_8462f0e8-25a6-41aa-987e-fc6eaf3eb066.webp?v=1709264843",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_8462f0e8-25a6-41aa-987e-fc6eaf3eb066.webp?v=1709264843",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 17703,
+      "sha256": "ea51bbf2bce69c628cc96fab9832de0d1288b232e01d85b313396e96df861197",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-7\", \"title\": \"M020-V12 shop-photo-7\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_8462f0e8-25a6-41aa-987e-fc6eaf3eb066.webp?v=1709264843\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_8462f0e8-25a6-41aa-987e-fc6eaf3eb066.webp?v=1709264843\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-7.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:17.087028Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 18321, \"sha256\": \"4346718834a96a03b5d4b62d7b1d8ddfee9e3eaf20531511eb37bdb6d6cf0953\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "M020-V12 shop-photo-9",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_b39c331b-bcb0-4383-9319-cac9aebfeb1b.webp?v=1709264804",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_b39c331b-bcb0-4383-9319-cac9aebfeb1b.webp?v=1709264804",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:23Z",
+      "mediaType": "image/jpeg",
+      "bytes": 19404,
+      "sha256": "c8ef566713de49d38a9481d2487c316e7cdee24e3caa1a3f25f567288af364ef",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-9\", \"title\": \"M020-V12 shop-photo-9\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_b39c331b-bcb0-4383-9319-cac9aebfeb1b.webp?v=1709264804\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_b39c331b-bcb0-4383-9319-cac9aebfeb1b.webp?v=1709264804\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-9.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:23.603020Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 20022, \"sha256\": \"14f10072cce65405f8121705192fd3cdd4e3a93f8c4c888e4cbe97a4cef563e4\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "M020-V12 shop-photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_e07883bf-4498-4e98-bcbe-753c9ace71e5.webp?v=1709264843",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_e07883bf-4498-4e98-bcbe-753c9ace71e5.webp?v=1709264843",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 52564,
+      "sha256": "c8c1de46f835a1a8d63f189276e761ee60bc2b0b4fdb84ec932d6a4438619abd",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-8\", \"title\": \"M020-V12 shop-photo-8\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_e07883bf-4498-4e98-bcbe-753c9ace71e5.webp?v=1709264843\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_e07883bf-4498-4e98-bcbe-753c9ace71e5.webp?v=1709264843\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-8.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:17.104878Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 53182, \"sha256\": \"18b37c81e8794c13d05b5dab480288175166ff279644acf4e3943f8439d2a763\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-7",
+      "title": "M020-V12 shop-photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_7f0f06f7-20ab-41c9-a323-a059d3525db5.webp?v=1709264843",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_7f0f06f7-20ab-41c9-a323-a059d3525db5.webp?v=1709264843",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:12Z",
+      "mediaType": "image/jpeg",
+      "bytes": 136768,
+      "sha256": "67f948041b6d4c7c80eed8381e2156870193b3ccbb4615fad23b779720933624",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"title\": \"M020-V12 shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_7f0f06f7-20ab-41c9-a323-a059d3525db5.webp?v=1709264843\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_7f0f06f7-20ab-41c9-a323-a059d3525db5.webp?v=1709264843\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-1.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:12.526291Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 137386, \"sha256\": \"be73cc881f6c7d52cf0ac9048b4c4485d04e6cd30af193af9f9fdd027d829119\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-8",
+      "title": "M020-V12 shop-photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_4daa5f18-de31-4f95-9fd7-2d809dca6edf.webp?v=1709264843",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_4daa5f18-de31-4f95-9fd7-2d809dca6edf.webp?v=1709264843",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-8.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:12Z",
+      "mediaType": "image/jpeg",
+      "bytes": 56145,
+      "sha256": "53cb7463f0230346b7247c6c61ddc45b73a7e104cd524be384c8b7ae08cbe825",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"title\": \"M020-V12 shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_4daa5f18-de31-4f95-9fd7-2d809dca6edf.webp?v=1709264843\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_4daa5f18-de31-4f95-9fd7-2d809dca6edf.webp?v=1709264843\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-2.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:12.570984Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 56763, \"sha256\": \"e4d3bf497f300df6d168fe59f448e38e37b408c2b4615a011308d5680835e07b\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "M020-V12 dimensions",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/USB%20v1.2%20Module/img-76853f1e-17c5-4a94-9c66-74e1b150a27c.jpg",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/USB%20v1.2%20Module/img-76853f1e-17c5-4a94-9c66-74e1b150a27c.jpg",
+      "kind": "dimension-resource",
+      "archiveName": "reference-dimensions.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:23Z",
+      "mediaType": "image/jpeg",
+      "bytes": 582026,
+      "sha256": "76bb30e68bbba2b2263d58ec08ba0db8504abbd2c681806ba5e39d6d67ae0aef",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"title\": \"M020-V12 dimensions\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/USB%20v1.2%20Module/img-76853f1e-17c5-4a94-9c66-74e1b150a27c.jpg\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/USB%20v1.2%20Module/img-76853f1e-17c5-4a94-9c66-74e1b150a27c.jpg\", \"kind\": \"dimension-resource\", \"archiveName\": \"dimensions.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:23.811134Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 595886, \"sha256\": \"904223cb5b5913b4ed81f3b22f427c258dccb46529ec5e6b03682a4365b29723\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Raster metadata omitted; every decodedRGBA byte identical, no inventedmarkings.\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "M020-V12 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/544/SCH_USBHost_V1.2.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/544/SCH_USBHost_V1.2.pdf",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:23Z",
+      "mediaType": "application/pdf",
+      "bytes": 44419,
+      "sha256": "6382e481a044a2e9bcec04b799ff29f3350c844e45fe27a279d3771e01bc6d98",
+      "notes": "{\"originalAcquisition\": {\"id\": \"schematic\", \"title\": \"M020-V12 schematic\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/544/SCH_USBHost_V1.2.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/544/SCH_USBHost_V1.2.pdf\", \"kind\": \"technical-resource\", \"archiveName\": \"schematic.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:23.857080Z\", \"mediaType\": \"application/pdf\", \"bytes\": 46274, \"sha256\": \"bfcf7d84c1b873d5a7590f5ab92cd0fbb1d1c5d075aea1a845de066186b6b320\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Only PDFInfo/XML metadata removed; allpage text/96dpi raster/vector records identical. Sourcebody/whole dimensions and revisiondifferences preserved separately.\"}"
+    },
+    {
+      "id": "arduino-example",
+      "title": "M020-V12 arduino-example",
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module_usb_v1.2",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/module/module_usb_v1.2",
+      "kind": "host-software-reference",
+      "archiveName": "arduino-example.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:28Z",
+      "mediaType": "text/html",
+      "bytes": 499878,
+      "sha256": "39508503fd96621e275bb04e772965d4d2aa119910c467d268e84e3cfb5b184f",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:19:28.652009Z"
+    },
+    {
+      "id": "uiflow1-reference",
+      "title": "M020-V12 uiflow1-reference",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/usb",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/usb",
+      "kind": "host-software-reference",
+      "archiveName": "uiflow1-reference.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:29Z",
+      "mediaType": "text/html",
+      "bytes": 264565,
+      "sha256": "7880ec2bc62487c8ddc1e4c0400c1bd61f88b5c493d5ae2e5f9230f55482f14c",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:19:29.873844Z"
+    },
+    {
+      "id": "host-library-repository",
+      "title": "M020-V12 host-library-repository",
+      "url": "https://api.github.com/repos/m5stack/M5-Max3421E-USBShield",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5-Max3421E-USBShield",
+      "kind": "firmware-metadata",
+      "archiveName": "host-library-repository.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:19:53Z",
+      "mediaType": "application/json",
+      "bytes": 6777,
+      "sha256": "58fca37ef55c78a81288c7fa4ef9abc7433148721b902634dad2f9d32f2399fc",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:19:53.848794Z"
+    },
+    {
+      "id": "host-library-fixed-tree",
+      "title": "M020-V12 host-library-fixed-tree",
+      "url": "https://api.github.com/repos/m5stack/M5-Max3421E-USBShield/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5-Max3421E-USBShield/git/trees/master?recursive=1",
+      "kind": "firmware-metadata",
+      "archiveName": "host-library-fixed-tree.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:20:03Z",
+      "mediaType": "application/json",
+      "bytes": 56221,
+      "sha256": "9a26c1d19782afd86a406f64e574be33bf0596642f35ac4a44caa2b4e9775a49",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:20:03.047218Z"
+    },
+    {
+      "id": "host-library-readme",
+      "title": "M020-V12 host-library-readme",
+      "url": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/README.md",
+      "kind": "host-software-source",
+      "archiveName": "host-library-readme.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:22:12Z",
+      "mediaType": "text/plain",
+      "bytes": 1642,
+      "sha256": "5fcd8f9ef9cfccc09f84375003435f877801592a6a66e6baa30575986b14c84f",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:12.290663Z"
+    },
+    {
+      "id": "host-library-header",
+      "title": "M020-V12 host-library-header",
+      "url": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/src/M5_Max3421E_Usb.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/src/M5_Max3421E_Usb.h",
+      "kind": "host-software-source",
+      "archiveName": "host-library-header.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:22:12Z",
+      "mediaType": "text/plain",
+      "bytes": 2213,
+      "sha256": "77e5ea609a9340091616dca61b4b4e597aa9ebf5b6b5a8da16ce540be6a374c2",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:12.291069Z"
+    },
+    {
+      "id": "host-gpin-example",
+      "title": "M020-V12 host-gpin-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/examples/GPIN/GPIN.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/examples/GPIN/GPIN.ino",
+      "kind": "host-software-source",
+      "archiveName": "host-gpin-example.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:22:18Z",
+      "mediaType": "text/plain",
+      "bytes": 2818,
+      "sha256": "3e1c8c626439b20f069a564b1636ca2d527a7539c1496c006bf4e9bc257e9f4e",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:18.919898Z"
+    },
+    {
+      "id": "host-gpout-example",
+      "title": "M020-V12 host-gpout-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/examples/GPOUT/GPOUT.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/examples/GPOUT/GPOUT.ino",
+      "kind": "host-software-source",
+      "archiveName": "host-gpout-example.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:22:18Z",
+      "mediaType": "text/plain",
+      "bytes": 3571,
+      "sha256": "6cb888648b94c40502436746cfb87a6265914bc7dc2645c0104a011aaa49f922",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:18.927972Z"
+    },
+    {
+      "id": "host-mouse-example",
+      "title": "M020-V12 host-mouse-example",
+      "url": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/examples/M5USBMouse/M5USBMouse.ino",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5-Max3421E-USBShield/aea6c8ff84209cf08baa41214a9e8b21ee728dd2/examples/M5USBMouse/M5USBMouse.ino",
+      "kind": "host-software-source",
+      "archiveName": "host-mouse-example.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:22:26Z",
+      "mediaType": "text/plain",
+      "bytes": 11825,
+      "sha256": "5c99f2886b228b35ddda978a1bfc4a0c24137e6b81d579a3e648be77dbbdbba8",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:22:26.303671Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "OfficialM020-V12source manufacturer-burner-device-metadata",
+      "kind": "firmware-metadata",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance."
+    },
+    {
+      "id": "m5-hardware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "title": "OfficialM020-V12source m5-hardware-tree",
+      "kind": "hardware-metadata",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M020-V12",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/usb-module-with-max3421e-v1-2.json",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/shop-technical-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_1aff7af5-0697-4a41-b515-5c22711667c2.webp?v=1709264843",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_acab504b-cde8-4819-bb5a-79de157cc0af.webp?v=1709264843",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_2f66e824-b188-4020-911e-c4bf0acdd9de.webp?v=1709264843",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b38e2bd3-5ad6-4112-aa89-faf552029e5f.webp?v=1709264843",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_8462f0e8-25a6-41aa-987e-fc6eaf3eb066.webp?v=1709264843",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_b39c331b-bcb0-4383-9319-cac9aebfeb1b.webp?v=1709264804",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_e07883bf-4498-4e98-bcbe-753c9ace71e5.webp?v=1709264843",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_7f0f06f7-20ab-41c9-a323-a059d3525db5.webp?v=1709264843",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/3_4daa5f18-de31-4f95-9fd7-2d809dca6edf.webp?v=1709264843",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-photo-8.jpg"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/USB%20v1.2%20Module/img-76853f1e-17c5-4a94-9c66-74e1b150a27c.jpg",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-dimensions.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/544/SCH_USBHost_V1.2.pdf",
+      "localUrl": "./assets/m5stack-module-usb-v12-m020-v12/reference-schematic.pdf"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M020-V12 自身6.6mm框体、双端30针、USB-A深口、输入/输出各8P、空2P电池座和3+2位DIP/可见元件外观；隐藏PCB层/触点夹持/真实插合未知。",
+    "54×54×12.8为当前主模块整体；自身图纸框体6.6独立，公针突出和器件观看深度为约±.8–1.5mm估计，不是制造公差。",
+    "无精确M020-V12原厂制造CAD；U078 USB Unit等相近产品不作本SKU来源。",
+    "自身前PCB丝印与后可见PCB有限载体/器件自身纸面保持，未采用整机照片拉伸；器件隐藏焊接/反面路线未知。",
+    "USB2 host/peripheral为产品声明，SPI宿主软件与本模块MAX3421E分开，未运行客体USB/HID/存储或宿主固件。",
+    "MBUS/8P输入输出/USB-A/MX1.25均禁连；局部pin1/物理插合/电源预算未知，不与Grove/Qwiic混接。",
+    "包装仅主模块，无电池随附；空电池座不生造电芯、充电保护/内部线路或MCU出厂image。",
+    "无客体SPI/USB/GPIO、电气物理fit或浏览器GPU验收。"
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1",
+  "sku": "A014-C",
+  "identity": {
+    "officialDocHeader": "A014-C",
+    "storefrontProductId": 6079025578156,
+    "variantId": 37525141815468,
+    "matched": true,
+    "host": "Core2 only; not Bottom3 forCoreS3"
+  },
+  "manufacturerSpec": {
+    "sizeMmAsPublished": [
+      54,
+      54,
+      15
+    ],
+    "weightG": 30,
+    "batteryComparison": "500mAh",
+    "micCurrentText": "LMD4737",
+    "imu": "MPU6886",
+    "LED": "10SK6812"
+  },
+  "includes": [
+    {
+      "quantity": 1,
+      "item": "BaseM5GOBottom2",
+      "role": "functionalbase"
+    },
+    {
+      "quantity": 2,
+      "item": "M3x16screw",
+      "role": "assemblyresource; not standalonemodel"
+    },
+    {
+      "quantity": 2,
+      "item": "M3x18screw",
+      "role": "assemblyresource; not standalonemodel"
+    }
+  ],
+  "revisionBoundary": {
+    "officialUpdateDate": "2025-09-01",
+    "officialChange": "Microphone changedSPM1423→LMD4737",
+    "sourceIds": [
+      "official-docs"
+    ],
+    "oldVisibleEvidence": [
+      "photo-1 poster explicitlySPM1423",
+      "technical-0 linked schematicSPM1423HM4H-B"
+    ],
+    "decision": "Keep oldstockphoto appearance identified as publishedsourceview, not proof of currentLMD4737board layout/revision. The exactuserpart/hardware revision remainsunknown."
+  },
+  "drawingApplicability": {
+    "sourceId": "doc-image-6",
+    "URL": "https://static-cdn.m5stack.com/resource/docs/products/module/M5GO3 Bottom/img-c2558938-5e94-482b-9c59-02df14bb3088.jpg",
+    "status": "linkedfrom exactA014-C ModelSize section but URLpathM5GO3Bottom, with no exactA014-C identifier in drawing",
+    "decision": "Retain for challenge; no Bottom3 CAD/model/boardgeometry inherited. Ownphotos/specifications required independently before geometry."
+  },
+  "cadSearch": {
+    "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+    "tree": "837fdeba5f389698e5e311e479f1b56339038779",
+    "entryCount": 1002,
+    "truncated": false,
+    "exactSKUPaths": [],
+    "rejectedNearMatch": "Products/A014-D_Base_M5GO_Bottom3/Structures/Base_M5GO_Bottom3_Bottom_Shell.stl",
+    "decision": "DifferentSKU/hostgeneration; no exactA014-C CAD/footprint/embeddedSTEP accepted."
+  },
+  "electricalSourceFacts": [
+    {
+      "sources": [
+        "official-docs",
+        "technical-0"
+      ],
+      "fact": "Core2only. LEDdataG25, microphoneDATA G34/CLOCK G0; oldschematicSPM1423, currentdocumentLMD4737revisionchange retained."
+    },
+    {
+      "sources": [
+        "official-docs",
+        "technical-0"
+      ],
+      "fact": "MPU6886/PogoI2C share Core2SDA21/SCL22; schematicR2/R3=4.7k pullups to3.3V. Sharedbus, no mux or newI2Caddressisolation."
+    },
+    {
+      "sources": [
+        "technical-0"
+      ],
+      "fact": "PogoJ3 pin1GND,pin2VIN(label+5V),pin3I2C_SDA,pin4I2C_SCL. VINfeeds TP4057chargeVCC; MBus+5V is separately named. Do not infer passiveparallelcharge/supply or 5V I2Clevels."
+    },
+    {
+      "sources": [
+        "official-docs",
+        "technical-0"
+      ],
+      "fact": "PORTB carries Core2G26DAC/G36ADC plus5V/GND; PORTC G13RX/G14TX plus5V/GND. Neither is an I2Chub/Qwiicautoadapter."
+    },
+    {
+      "sources": [
+        "technical-0"
+      ],
+      "fact": "RGBGPIO net hasR7=1k to3.3V andR8=1k toQ1base; LEDDIN hasR1=4.7k to5V. Q1 is labeledSS8550Y2. Preserve circuitasdrawn; actualpart/polarity/logicinversion/population not inferred from name."
+    },
+    {
+      "sources": [
+        "technical-0"
+      ],
+      "fact": "BAT+net linksTP4057BAT andMBuspin30. Chargeconfiguration/parallelbatteryapproval/runtimecapacity behavior not implemented or physicallyverified."
+    }
+  ],
+  "firmwareInvestigation": {
+    "officialExampleRepoCommit": "1bc38736e61a362080d1dffc4020b3a2a1dff6ae",
+    "path": "Base/M5GO_BOTTOM2/M5GO_BOTTOM2.ino",
+    "gitBlob": "1920e4d5cdd98e4a560dede24085de6b74c3644f",
+    "observed": "Core2testexample usesPDMclock0/data34 andFastLEDdata25; not factoryidentity.",
+    "easyloader": {
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/EasyLoader/Windows/BASE/EasyLoader_M5GO_BOTTOM2.exe",
+      "status": "linked",
+      "role": "documentdescribes testEasyloader, not factory; no binary mirrored"
+    },
+    "binaryDownloads": 0,
+    "factoryStatus": "notestablished; accessory itself is not a newESPcontroller/hostfirmwaretarget"
+  },
+  "geometryRequiredBeforeModel": [
+    "Measure own30pin MBus2columnbases atPCBplane independently. No20.3/19.05globalcenterinheritance.",
+    "Ownrear bores/blindfloors/magnetcovers/pogocontacts/transparentlightrail/cellwindow support. Hiddenbattery/reverseboard remainunknown.",
+    "CurrentLMD4737 layout unproven; stockphotos/schematic oldSPM1423 revision clearlymarked."
+  ],
+  "retainedSourceInputs": [
+    {
+      "sourceId": "photo-0",
+      "originalHTTP": {
+        "id": "photo-0",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bef433ad-14e4-4666-80cd-6162f3e3c784.jpg?v=1605486316",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bef433ad-14e4-4666-80cd-6162f3e3c784.jpg?v=1605486316",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_bef433ad-14e4-4666-80cd-6162f3e3c784.jpg?v=1605486316",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:56:23Z",
+        "mediaType": "image/jpeg",
+        "bytes": 56498,
+        "sha256": "26492c1917844198918c11feefca522721e022b16f49853073bb6e3492c1ebe5",
+        "archiveName": "photo-0.jpg",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-0.jpg",
+      "retainedSha256": "26492c1917844198918c11feefca522721e022b16f49853073bb6e3492c1ebe5",
+      "retainedBytes": 56498,
+      "transform": "none; originalHTTPbytes",
+      "review": "Manuallyreviewed sourcephotos0..4, linked ModelSize drawing and schematic; no visible individualSN/IMEI/opaque code. Genericbattery model/voltage/capacity/dateprint retained; no inferred installed revision."
+    },
+    {
+      "sourceId": "photo-1",
+      "originalHTTP": {
+        "id": "photo-1",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6d1c790d-09ab-43bc-8894-7b4e5fc296fa.jpg?v=1605486316",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6d1c790d-09ab-43bc-8894-7b4e5fc296fa.jpg?v=1605486316",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/3_6d1c790d-09ab-43bc-8894-7b4e5fc296fa.jpg?v=1605486316",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:56:23Z",
+        "mediaType": "image/jpeg",
+        "bytes": 96814,
+        "sha256": "d21b143f02e73cc2303b5a7dd1da7e8b8f8cd8eda6a832a7afbac6ecafae555b",
+        "archiveName": "photo-1.jpg",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-1.jpg",
+      "retainedSha256": "d21b143f02e73cc2303b5a7dd1da7e8b8f8cd8eda6a832a7afbac6ecafae555b",
+      "retainedBytes": 96814,
+      "transform": "none; originalHTTPbytes",
+      "review": "Manuallyreviewed sourcephotos0..4, linked ModelSize drawing and schematic; no visible individualSN/IMEI/opaque code. Genericbattery model/voltage/capacity/dateprint retained; no inferred installed revision."
+    },
+    {
+      "sourceId": "photo-2",
+      "originalHTTP": {
+        "id": "photo-2",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_9b57fb14-5433-4f76-ba48-4f8daf07f44a.jpg?v=1605486316",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_9b57fb14-5433-4f76-ba48-4f8daf07f44a.jpg?v=1605486316",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/4_9b57fb14-5433-4f76-ba48-4f8daf07f44a.jpg?v=1605486316",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:56:23Z",
+        "mediaType": "image/jpeg",
+        "bytes": 48601,
+        "sha256": "cb3f3dca55244a2678de66ecb45080e3bd473c0b7c4ad7b2f6e4eb08607894a0",
+        "archiveName": "photo-2.jpg",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-2.jpg",
+      "retainedSha256": "cb3f3dca55244a2678de66ecb45080e3bd473c0b7c4ad7b2f6e4eb08607894a0",
+      "retainedBytes": 48601,
+      "transform": "none; originalHTTPbytes",
+      "review": "Manuallyreviewed sourcephotos0..4, linked ModelSize drawing and schematic; no visible individualSN/IMEI/opaque code. Genericbattery model/voltage/capacity/dateprint retained; no inferred installed revision."
+    },
+    {
+      "sourceId": "photo-3",
+      "originalHTTP": {
+        "id": "photo-3",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_102b05b3-0bd1-4b7e-8e0d-571e2a7be32f.jpg?v=1605486316",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_102b05b3-0bd1-4b7e-8e0d-571e2a7be32f.jpg?v=1605486316",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/5_102b05b3-0bd1-4b7e-8e0d-571e2a7be32f.jpg?v=1605486316",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:56:23Z",
+        "mediaType": "image/jpeg",
+        "bytes": 50262,
+        "sha256": "9a757434ac59dc0c07041563653273094bb9e2f8a443fd8e28c518e20597a458",
+        "archiveName": "photo-3.jpg",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-3.jpg",
+      "retainedSha256": "9a757434ac59dc0c07041563653273094bb9e2f8a443fd8e28c518e20597a458",
+      "retainedBytes": 50262,
+      "transform": "none; originalHTTPbytes",
+      "review": "Manuallyreviewed sourcephotos0..4, linked ModelSize drawing and schematic; no visible individualSN/IMEI/opaque code. Genericbattery model/voltage/capacity/dateprint retained; no inferred installed revision."
+    },
+    {
+      "sourceId": "photo-4",
+      "originalHTTP": {
+        "id": "photo-4",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_78302be0-ce8e-4b82-ad75-2fb55cdfa058.jpg?v=1605486316",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_78302be0-ce8e-4b82-ad75-2fb55cdfa058.jpg?v=1605486316",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/6_78302be0-ce8e-4b82-ad75-2fb55cdfa058.jpg?v=1605486316",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:56:27Z",
+        "mediaType": "image/jpeg",
+        "bytes": 42332,
+        "sha256": "1004b86ce8ad0e0630ac797b27d4bca45013e29ef13aafac9b1543130c94b2a1",
+        "archiveName": "photo-4.jpg",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-4.jpg",
+      "retainedSha256": "1004b86ce8ad0e0630ac797b27d4bca45013e29ef13aafac9b1543130c94b2a1",
+      "retainedBytes": 42332,
+      "transform": "none; originalHTTPbytes",
+      "review": "Manuallyreviewed sourcephotos0..4, linked ModelSize drawing and schematic; no visible individualSN/IMEI/opaque code. Genericbattery model/voltage/capacity/dateprint retained; no inferred installed revision."
+    },
+    {
+      "sourceId": "doc-image-6",
+      "originalHTTP": {
+        "id": "doc-image-6",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/module/M5GO3 Bottom/img-c2558938-5e94-482b-9c59-02df14bb3088.jpg",
+        "requestUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/M5GO3%20Bottom/img-c2558938-5e94-482b-9c59-02df14bb3088.jpg",
+        "finalUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/M5GO3%20Bottom/img-c2558938-5e94-482b-9c59-02df14bb3088.jpg",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:56:37Z",
+        "mediaType": "image/jpeg",
+        "bytes": 641847,
+        "sha256": "c12431ceb5ae401eec1cfa53803fbf1e0489291e6c3eb03aa2026ead63bc64b6",
+        "archiveName": "doc-image-6.jpg",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/doc-image-6.jpg",
+      "retainedSha256": "c12431ceb5ae401eec1cfa53803fbf1e0489291e6c3eb03aa2026ead63bc64b6",
+      "retainedBytes": 641847,
+      "transform": "none; originalHTTPbytes",
+      "review": "Manuallyreviewed sourcephotos0..4, linked ModelSize drawing and schematic; no visible individualSN/IMEI/opaque code. Genericbattery model/voltage/capacity/dateprint retained; no inferred installed revision."
+    },
+    {
+      "sourceId": "technical-0",
+      "originalHTTP": {
+        "id": "technical-0",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_Sch_M5GO2.pdf",
+        "requestUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_Sch_M5GO2.pdf",
+        "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1007/A014-C_Sch_M5GO2.pdf",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:56:40Z",
+        "mediaType": "application/pdf",
+        "bytes": 233102,
+        "sha256": "ad57727f9c985ec61dd3ac8b5dc34d64db0d95deffe0f0a442a251dfe716ddd5",
+        "archiveName": "technical-0.pdf",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/technical-0.pdf",
+      "retainedSha256": "ad57727f9c985ec61dd3ac8b5dc34d64db0d95deffe0f0a442a251dfe716ddd5",
+      "retainedBytes": 233102,
+      "transform": "none; originalHTTPbytes",
+      "review": "Manuallyreviewed sourcephotos0..4, linked ModelSize drawing and schematic; no visible individualSN/IMEI/opaque code. Genericbattery model/voltage/capacity/dateprint retained; no inferred installed revision."
+    }
+  ],
+  "rawHTMLJSONPublic": false,
+  "sourceOnly": true,
+  "modelsGenerated": 0,
+  "ready": false,
+  "countAsAdapted": false
+}

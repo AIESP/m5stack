@@ -1,0 +1,1108 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-module-stepmotor-driver-v11-m039-v11",
+  "kind": "accessory",
+  "catalogId": "m5stack-module-stepmotor-driver-v11-m039-v11",
+  "title": "M5Stack Module13.2 Stepmotor Driver v1.1 · M039-V11",
+  "summary": "PARTIAL：M039-V11 自身外观、端口/三散热片与一套8只随附端子；全部禁连，隐藏层/夹持未知，宿主STEP/DIR与0x27 IO分开，未执行客体电机或固件。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-1",
+    "photo-5"
+  ],
+  "updatedAt": "2026-11-30T16:45:42Z",
+  "hardwareRevision": "M039-V11 owncurrentphotos; protocol/source/shippedfirmware revisionunresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M039-V11",
+    "roles": [
+      "stack-module",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "M039-V11",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "主模块当前官方整体",
+      "value": {
+        "width": 54,
+        "height": 54,
+        "depth": 19.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "case-boundary",
+      "label": "框体与公针整体分开",
+      "value": {
+        "caseDepthMm": 13.2,
+        "wholeDepthMm": 19.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "notes": "Looseincluded8mateinspectionlayout measuredseparately, not packaging or manufacturingfit."
+    },
+    {
+      "id": "mass",
+      "label": "官方主模块净重",
+      "value": 40,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "controllers",
+      "label": "自身控制芯片分工",
+      "value": {
+        "ioExpander": "STM32F030F4P6",
+        "motorDriver": "HR8825 x3",
+        "trajectoryGenerator": "Host suppliesSTEP/DIR"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "STM32onlyI2CIOexpansion for4inputs/enable/reset/fault. No onboardGRBLorATmega/TCA9554or softwaremicrostep inheritedfromolderproducts."
+    },
+    {
+      "id": "motor",
+      "label": "电机能力来源",
+      "value": {
+        "channels": 3,
+        "motorType": "bipolarstepper",
+        "maximumClaimedPerChannelA": 1.5,
+        "currentAdjustment": "eachchannelpotentiometer",
+        "guestBehavior": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ],
+      "notes": "Manufacturerclaim only, no calibratedcurrent/thermal/load/torque/scheduler simulation."
+    },
+    {
+      "id": "microstep",
+      "label": "共享焊接跳线",
+      "value": {
+        "sourceHeaderOrder": [
+          "M2",
+          "M1",
+          "M0"
+        ],
+        "table": [
+          [
+            "0",
+            "0",
+            "0",
+            "FULL"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1/2"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1/4"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1/8"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1/16"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1/32"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1/32"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1/32"
+          ]
+        ],
+        "sharedAcrossAxes": true,
+        "interactiveControl": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-0"
+      ],
+      "notes": "Actualcurrenthardwareuses solderjumpers; UIFlow2stilldocuments set_microstep, unresolvedrevision/APIcorrespondence. Do not addfakeDIP/button or softwarejumpercontrol."
+    },
+    {
+      "id": "fixed-ports",
+      "label": "固定接口与电源",
+      "value": {
+        "inputs": {
+          "count": 4,
+          "type": "KF2EDGR-2.54-2P"
+        },
+        "motors": {
+          "count": 3,
+          "type": "KF2EDGR-2.54-4P"
+        },
+        "pwr485": {
+          "type": "HT3.96-4P",
+          "signal": "RS485",
+          "powerV": [
+            9,
+            24
+          ]
+        },
+        "dc": {
+          "type": "DC5521",
+          "sizeMm": [
+            5.5,
+            2.1
+          ],
+          "center": "positive",
+          "inputV": [
+            9,
+            24
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-2",
+        "photo-3"
+      ],
+      "notes": "Currentinputs aredigitallimits; PWR485combinesRS485andexternalpower, not Grove/Qwiic/I2C5V. Each30front/backandfixedsocketvisualdoes not establishphysicalpin1/endview/fit/passthrough/powerbudget."
+    },
+    {
+      "id": "includes",
+      "label": "一套随附功能件",
+      "value": {
+        "main": 1,
+        "green2PinMates": 4,
+        "green4PinMates": 3,
+        "orangeHT3964PinMate": 1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-5"
+      ],
+      "notes": "All8loosefunctionalmatemodels externalviewinggeometry represented once. Hiddenclamp/conductor/actualmating unverified; no duplicatedinstalledstate."
+    },
+    {
+      "id": "mbus",
+      "label": "当前30针逻辑表",
+      "value": {
+        "1": "GND",
+        "2": null,
+        "3": "GND",
+        "4": null,
+        "5": "GND",
+        "6": null,
+        "7": null,
+        "8": "RS485_TX",
+        "9": null,
+        "10": null,
+        "11": null,
+        "12": "3V3",
+        "13": null,
+        "14": null,
+        "15": "STEP_X",
+        "16": "DIR_X",
+        "17": "SDA",
+        "18": "SCL",
+        "19": null,
+        "20": null,
+        "21": "STEP_Y",
+        "22": "DIR_Y",
+        "23": "STEP_Z",
+        "24": "DIR_Z",
+        "25": "HPWR",
+        "26": "RS485_RX",
+        "27": "HPWR",
+        "28": "5V",
+        "29": "HPWR",
+        "30": null
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "Unknownblankcells preserved. STEP/DIR/I2C/RS485/powerresources distinct; currenttable is not local3Dpin1, hostuniversalGPIOor mechanicalstackapproval."
+    },
+    {
+      "id": "i2c",
+      "label": "默认地址与多模块资源方案",
+      "value": {
+        "default": "0x27",
+        "addressingBits": 7,
+        "sourceAddressRegister": "0xFF",
+        "guestRegistered": false,
+        "planning": "PerhostI2Csegment avoidequalpersistedaddresses; passivehub doesnot resolveaddressconflicts."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "factory-main",
+        "factory-main-header",
+        "protocol"
+      ],
+      "notes": "Defaults donotproveactualpersistedaddress. Firmwareaccepts1..127staticrange, notsafe/reservedaddressallocator approval."
+    },
+    {
+      "id": "power-domains",
+      "label": "电源域边界",
+      "value": {
+        "domains": [
+          "external9–24V/DC/PWR485/HPWR",
+          "MBUS5V",
+          "digital3V3",
+          "GND"
+        ],
+        "wholeKitLoadBudgetEstablished": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "No generic5Vportsubstitution or automaticallycommonallrails. Isolation/thermalrating notinvented."
+    },
+    {
+      "id": "firmware-source",
+      "label": "精确内部固件与协议调查",
+      "value": {
+        "repository": "m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW",
+        "commit": "d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022",
+        "sourceFirmwareVersionMacro": 2,
+        "defaultI2CAddress": "0x27",
+        "addressingBits": 7,
+        "registerSource": {
+          "0x00": "Limit_State read",
+          "0x01": "Enable_State read / len2 Enable_Outputwrite",
+          "0x04": "Fault_State read",
+          "0x05": "Reset_State read / len2 Reset_Outputwrite",
+          "0xFE": "firmware_version read",
+          "0xFF": "persistedI2Caddress read/write, 1..127len2"
+        },
+        "sourceAddressGuard": "bitwise & ofboolean comparisons >0 and<128, not routability/reservedaddress approval",
+        "protocol": {
+          "documentVersion": "V3 (FW Version)",
+          "documentDatePrinted": "20/04/2022",
+          "address": "0x27",
+          "limitBits": "LSB4",
+          "enable": {
+            "enabledByte": "0x00",
+            "disabledByte": "0x10"
+          },
+          "faultBits": "LSB3",
+          "resetBits": "LSB3 read/write",
+          "firmwareVersionRegister": "0xFE",
+          "addressRegister": "0xFF"
+        },
+        "unresolvedConflicts": [
+          "ProtocolPDFV3 vsfixedsourceFIRMWARE_VERSION2; HEXfilenameV1_1doesnot establishcompiledversion or shippedrevision.",
+          "Currentproductsource/ownschematic uses sharedM0/M1/M2solderjumpers; UIFlow2reference still exposes set_microstep API. No verifiedfunction/wirebinding, do not enable this assoftwaremicrostepcontrol."
+        ],
+        "hostUIFlow2": {
+          "className": "StepMotorDriverModule",
+          "address": "0x27",
+          "exampleStepPins": [
+            16,
+            12,
+            15
+          ],
+          "exampleDirPins": [
+            17,
+            13,
+            0
+          ],
+          "apiMicrostepDeclared": true
+        },
+        "hostUIFlow1": {
+          "module": "module.STEPMOTORDRIVER",
+          "initDevice": "0x27",
+          "stepPulseExample": [
+            500,
+            500,
+            500
+          ],
+          "modbusExample": {
+            "tx": 26,
+            "rx": 34,
+            "baudrate": 115200
+          },
+          "scope": "Hostwrappers/softwareexamples only; not onboardscheduler or verifiedPWRphysicalpin1/hostprofile."
+        },
+        "scope": "Exactfixedsource/protocol staticobservation only; no burned/runimage/currentguestSTM32/motor/RS485/power approval. SourceHEX metadata independentlyretained. Testing_Firmware.bin distinct/notdownloaded or inferredfromfilename."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-repository",
+        "factory-fixed-tree",
+        "factory-releases",
+        "factory-main",
+        "factory-main-header",
+        "factory-project",
+        "protocol",
+        "uiflow1-reference",
+        "uiflow2-reference"
+      ],
+      "notes": "V3protocolPDF/fixedsourceversion2/HEXfilenameV1_1 remainseparateunresolved. DirecthostSTEP/DIR, I2CIOonly, no currentguest/physicaldeviceexecution."
+    },
+    {
+      "id": "factory-hex",
+      "label": "实际官方IntelHEX静态验证",
+      "value": {
+        "source": {
+          "id": "official-internal-hex",
+          "title": "M039-V11 official-internal-hex",
+          "url": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/firmware/Step_Motor_Internal_FW_V1_1.hex",
+          "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/firmware/Step_Motor_Internal_FW_V1_1.hex",
+          "kind": "official-internal-firmware",
+          "archiveName": "official-internal-hex.hex",
+          "status": "fetched",
+          "fetchedAt": "2026-11-30T15:33:12.277211Z",
+          "mediaType": "text/plain",
+          "bytes": 22146,
+          "sha256": "00b6b8827f5e788e74621bbbaa82934da1e8034895209075deb75b9ae6fd08de"
+        },
+        "recordTypes": {
+          "4": 1,
+          "0": 491,
+          "5": 1,
+          "1": 1
+        },
+        "allLineLengthsAndChecksumsValid": true,
+        "eofRecords": 1,
+        "decodedBytes": 7856,
+        "sparseSegments": [
+          {
+            "start": "0x8000000",
+            "endExclusive": "0x8001eb0",
+            "bytes": 7856
+          }
+        ],
+        "decodedSparseByteSha256": "bf7353cdae0178f7e34e0300ce05361913117628a0ee8e723a30748eadfcb060",
+        "initialSP": "0x20000548",
+        "resetVector": "0x80000c5",
+        "startLinearAddress": "0x80000b1",
+        "project": {
+          "mcu": "STM32F030F4Px",
+          "flashStart": "0x08000000",
+          "flashBytes": 16384,
+          "sramStart": "0x20000000",
+          "sramBytes": 4096,
+          "projectClockDeclarationHz": 8000000
+        },
+        "scope": "ActualofficialfixedinternalrepositoryIntelHEX validatedstaticmetadata only. Not downloadedTesting_Firmware.bin/hostexample, not burned/run/shippedrevision or guestSTM32execution approval."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-internal-hex",
+        "factory-project",
+        "factory-fixed-tree"
+      ],
+      "notes": "22146transportbytes,7856decodedbytes,alllinechecksums,SP/reset/projectmemory validatedstaticmetadata only. Not flashed/run or verifiedshippedversion; startlinearentry andresetvector keptdistinct."
+    },
+    {
+      "id": "factory-paths",
+      "label": "精确仓库二进制候选边界",
+      "value": {
+        "commit": "d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022",
+        "entries": 179,
+        "candidates": [
+          {
+            "path": "StepMotor-Driver/MDK-ARM/Direct_Step_Motor_V1_1/Direct_Step_Motor_V1_1.axf",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f50d9cf97d419d54a097c7d87ecaa11ddab8877",
+            "size": 371584,
+            "url": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/git/blobs/3f50d9cf97d419d54a097c7d87ecaa11ddab8877"
+          },
+          {
+            "path": "StepMotor-Driver/MDK-ARM/Direct_Step_Motor_V1_1/Direct_Step_Motor_V1_1.hex",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4731f164094eda49d4a8ecb1f3a255e7476e5010",
+            "size": 22146,
+            "url": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/git/blobs/4731f164094eda49d4a8ecb1f3a255e7476e5010"
+          },
+          {
+            "path": "firmware/Step_Motor_Internal_FW_V1_1.hex",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4731f164094eda49d4a8ecb1f3a255e7476e5010",
+            "size": 22146,
+            "url": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/git/blobs/4731f164094eda49d4a8ecb1f3a255e7476e5010"
+          },
+          {
+            "path": "firmware/Step_Motor_V1_1_Testing_Firmware.bin",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "643f3b040ab5ad2a665a45ddca7f64bafb15baee",
+            "size": 426416,
+            "url": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/git/blobs/643f3b040ab5ad2a665a45ddca7f64bafb15baee"
+          }
+        ],
+        "downloaded": [
+          "firmware/Step_Motor_Internal_FW_V1_1.hex"
+        ],
+        "testingFirmwareDownloaded": false,
+        "releasesObserved": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-fixed-tree",
+        "factory-releases"
+      ],
+      "notes": "TwoHEXpaths shareoneGitblob. AXF/Testing_Firmware.bin notdownloaded/run; filenamecannotprovehostCPU/architecture. No globalabsenceclaim."
+    },
+    {
+      "id": "burner",
+      "label": "官方M5Burner类别层精确查询",
+      "value": {
+        "categories": 55,
+        "aliases": [
+          "M039-V11",
+          "Module13.2 Stepmotor Driver v1.1",
+          "StepMotor-Driver V1.1"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Exact55categorynames/codes/slugs/docURLcomparison only; no community/version/binaryenumeration, zeroexactmatch isnotglobalfactoryabsence."
+    },
+    {
+      "id": "cad",
+      "label": "原厂板级工程调查",
+      "value": {
+        "treeCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "entries": 1002,
+        "exactM039V11DirectoryAccepted": false,
+        "olderM039OrGRBLGeometryUsed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "m5-hardware-tree"
+      ],
+      "notes": "Completefixedofficialtreepaths only; actualownPDFdimensions independent, no guessedexactCAD."
+    },
+    {
+      "id": "temperature",
+      "label": "官方工作温度",
+      "value": {
+        "minimum": 0,
+        "maximum": 40
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "°C"
+    },
+    {
+      "id": "model-completeness",
+      "label": "模型边界",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "Ownvisibleexterior/components; hiddenPCB/contactclamps/routes unknown",
+        "includedFunctionalResources": [
+          {
+            "item": "M039-V11mainmodule",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          },
+          {
+            "item": "green2Pmate",
+            "packageQuantity": 4,
+            "modeledQuantity": 4
+          },
+          {
+            "item": "green4Pmate",
+            "packageQuantity": 3,
+            "modeledQuantity": 3
+          },
+          {
+            "item": "orangeHT3.96-4Pmate",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          }
+        ],
+        "guestBehavior": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-1",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "source-reconstruction",
+      "label": "自身估计边界",
+      "value": {
+        "nativeCAD": false,
+        "hiddenPCB": "UNKNOWN",
+        "allCablingDisabled": true,
+        "guestI2COrMotors": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "dimensions"
+      ],
+      "method": "OwnfrontPCBprojectiveplane from4sourceM3centers, finitecarrier/portand8mateexterior, sourcehead/cap/paperpixels independentlybounded; actualThreeallvertices/triangle support.",
+      "uncertainty": "Ownphoto/dimensionposes/walls/componentheights/mouths about±.8..2mm; hiddenclamps/CAD/thermal/mating unknown, not manufacturingtolerances or independentlycalibrated1:1 fit."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb",
+      "label": "真实PCB层叠/隐藏路径/器件制造封装",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "photo-1"
+      ]
+    },
+    {
+      "id": "pin1",
+      "label": "局部pin1/镜像/插合公差/夹持弹片",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-5"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "总电源预算/驱动器热学/真实电流校准",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "firmware-revision",
+      "label": "协议V3/源码2/实际HEX和出厂版对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "protocol",
+        "factory-main-header",
+        "official-internal-hex"
+      ]
+    },
+    {
+      "id": "microstep-api",
+      "label": "UIFlow2软件细分API与共享焊桥实物版次对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "uiflow2-reference",
+        "factory-main"
+      ]
+    },
+    {
+      "id": "cross-host",
+      "label": "多宿主或跨品牌物理电气适配",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "M039-V11 official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M039-V11",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_Stepmotor_Driver_v1.1",
+      "kind": "product-page",
+      "archiveName": "official-docs-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:14:47Z",
+      "mediaType": "application/json",
+      "bytes": 15889,
+      "sha256": "7a0b0b31bf12795fabb18f909ff2a3c673c09a9f6f60ba626a31ae98d9a5647b",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"title\": \"M039-V11 official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M039-V11\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_Stepmotor_Driver_v1.1\", \"kind\": \"product-page\", \"archiveName\": \"official-docs.html\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:14:47.891893Z\", \"mediaType\": \"text/html\", \"bytes\": 143990, \"sha256\": \"62be177804763ad6304e1a2c5cf6c6bcb67a3099310b0f026cb326593bfb7e2f\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"MinimalexactSKUtechnicalexcerpt; rawHTML/ShopifyJSON/navigation/footer/prices/package remainprivate.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "M039-V11 official-shop",
+      "url": "https://shop.m5stack.com/products/stepmotor-driver-module-v1-1-hr8825.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/stepmotor-driver-module-v1-1-hr8825.json",
+      "kind": "product-page",
+      "archiveName": "shop-technical-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:17:22Z",
+      "mediaType": "application/json",
+      "bytes": 8637,
+      "sha256": "bad7963c0de4cee78e75c88cdf0f09dbfa546fc6e3edb9ec4fefe321e2f3478f",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"title\": \"M039-V11 official-shop\", \"url\": \"https://shop.m5stack.com/products/stepmotor-driver-module-v1-1-hr8825.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/stepmotor-driver-module-v1-1-hr8825.json\", \"kind\": \"product-page\", \"archiveName\": \"official-shop.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:17:22.847786Z\", \"mediaType\": \"application/json\", \"bytes\": 15160, \"sha256\": \"66b344e628cb2d7db1bdb27cefd22230104b7dc37d00baf1fba34c70b286e9d3\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"MinimalexactSKUtechnicalexcerpt; rawHTML/ShopifyJSON/navigation/footer/prices/package remainprivate.\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "M039-V11 shop-photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/2.webp?v=1682577080",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/2.webp?v=1682577080",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:33Z",
+      "mediaType": "image/jpeg",
+      "bytes": 100909,
+      "sha256": "66c5bff45f84bca2def28f9c760107b96813711b068c729622069fe67785a483",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"title\": \"M039-V11 shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/2.webp?v=1682577080\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/2.webp?v=1682577080\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-2.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:33.746307Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 101527, \"sha256\": \"6c13acc9ea54fe9818addfee1a6c4d38b421410f459f4f1012d595989e54b220\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "M039-V11 shop-photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5.webp?v=1682577067",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5.webp?v=1682577067",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:35Z",
+      "mediaType": "image/jpeg",
+      "bytes": 78471,
+      "sha256": "c96a3ae1ba4ce2b715f9333efdb4aed9bce87c0e8307681221f521aa83fc81f5",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"title\": \"M039-V11 shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5.webp?v=1682577067\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5.webp?v=1682577067\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-3.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:35.412088Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 79089, \"sha256\": \"bf634b53fb7d8e11a5c8ab3e7d8d7b05903bc17f1c9d9c91b1e76ae5d9e537e1\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "M039-V11 shop-photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8.webp?v=1682577067",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8.webp?v=1682577067",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:37Z",
+      "mediaType": "image/jpeg",
+      "bytes": 39776,
+      "sha256": "74dfc9833bc6e62bbc06ac90522a30653d5a2630e1887bf539473ca9d3334fb7",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"title\": \"M039-V11 shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8.webp?v=1682577067\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8.webp?v=1682577067\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-4.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:37.918081Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 40394, \"sha256\": \"ede444ff77f9d11a5a2c4c7e74002b2f34c0a30764798cf4cfa24d58cd59994c\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "M039-V11 shop-photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11.webp?v=1682577067",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11.webp?v=1682577067",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:37Z",
+      "mediaType": "image/jpeg",
+      "bytes": 49749,
+      "sha256": "ee33d2ca3185f99861026ef9ccc10320f6526064a7aa48d8310b3ea463bc302f",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"title\": \"M039-V11 shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11.webp?v=1682577067\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11.webp?v=1682577067\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-6.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:37.997742Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 50367, \"sha256\": \"2fb13a98be30bc110e1ba75f78a18e974b73f8f1b957de1f708ae0008341afc2\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "M039-V11 shop-photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9.webp?v=1682577067",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9.webp?v=1682577067",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:37Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40392,
+      "sha256": "08fa4b7c32660789d93028c7a49b753b3cf9c0959383bef21e31657e78617966",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"title\": \"M039-V11 shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9.webp?v=1682577067\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9.webp?v=1682577067\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-5.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:37.983710Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 41010, \"sha256\": \"17eee2ab6b382c074d01217a4798259df1385afa0daeace0913c4b688f2233db\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "M039-V11 shop-photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4.webp?v=1682577080",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4.webp?v=1682577080",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:30Z",
+      "mediaType": "image/jpeg",
+      "bytes": 135075,
+      "sha256": "03f91d756fc78013c591fc7bd21567d1f21088a73c05fdae55ab427707768cb4",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"title\": \"M039-V11 shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4.webp?v=1682577080\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4.webp?v=1682577080\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-1.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:30.443100Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 135693, \"sha256\": \"7cd81213446f5c2d0117c0f06becfa3c2c611c9b4ae5f64be89241a7aa9ee605\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"ExactownSKUproductphoto; package excluded. JPEGcompressedscan preserved with EXIF/XMP/ICC/Photoshop/comment metadata removed; all decodedRGBA bytes identical. Ordinaryproductprinting unchanged.\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "M039-V11 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/972/stepmotorDriver.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/972/stepmotorDriver.pdf",
+      "kind": "dimension-resource",
+      "archiveName": "reference-dimensions.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:44Z",
+      "mediaType": "application/pdf",
+      "bytes": 225645,
+      "sha256": "78bd108251245db5addddabcc8c5bf6fc3d0d05aed0ac123e0e25bd51d7db837",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"title\": \"M039-V11 dimensions\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/972/stepmotorDriver.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/972/stepmotorDriver.pdf\", \"kind\": \"dimension-resource\", \"archiveName\": \"dimensions.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:44.642119Z\", \"mediaType\": \"application/pdf\", \"bytes\": 204363, \"sha256\": \"8c2a48f636cad8d4a05c2329c82befb02e6755975a9ff079948db3e58a6eaaa1\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Only PDFInfo/XML metadata removed; allpage text/96dpi raster/vector records identical. Sourcebody/whole dimensions and revisiondifferences preserved separately.\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "M039-V11 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/547/SCH_DirectStepMotor_V1.1.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/547/SCH_DirectStepMotor_V1.1.pdf",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:44Z",
+      "mediaType": "application/pdf",
+      "bytes": 395698,
+      "sha256": "340dd05ff3026fd0aea0c547d777d842f36a27cc5da27ad8c29ddebca16702cf",
+      "notes": "{\"originalAcquisition\": {\"id\": \"schematic\", \"title\": \"M039-V11 schematic\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/547/SCH_DirectStepMotor_V1.1.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/547/SCH_DirectStepMotor_V1.1.pdf\", \"kind\": \"technical-resource\", \"archiveName\": \"schematic.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T15:19:44.711868Z\", \"mediaType\": \"application/pdf\", \"bytes\": 478136, \"sha256\": \"0fd2811d0299132d9e6f81b79934e1f58fcd4320484a23828bfb187b592306a1\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Only PDFInfo/XML metadata removed; allpage text/96dpi raster/vector records identical. Sourcebody/whole dimensions and revisiondifferences preserved separately.\"}"
+    },
+    {
+      "id": "uiflow2-reference",
+      "title": "M039-V11 uiflow2-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/step_motor_driver.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/step_motor_driver.html",
+      "kind": "host-software-reference",
+      "archiveName": "uiflow2-reference.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:44Z",
+      "mediaType": "text/html",
+      "bytes": 54339,
+      "sha256": "1a54bb3c2c5ac3a76352d4ed8324ef46598210049ab9d3c884cc4dbb78ba9fd7",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:19:44.747364Z"
+    },
+    {
+      "id": "uiflow1-reference",
+      "title": "M039-V11 uiflow1-reference",
+      "url": "https://docs.m5stack.com/en/uiflow/blockly/module/stepmotor_driver",
+      "resolvedUrl": "https://docs.m5stack.com/en/uiflow/blockly/module/stepmotor_driver",
+      "kind": "host-software-reference",
+      "archiveName": "uiflow1-reference.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:49Z",
+      "mediaType": "text/html",
+      "bytes": 284133,
+      "sha256": "06ae57ee8131ebf9010c8ca348010f8ab90420be27c29d551345e735347bf185",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:19:49.140306Z"
+    },
+    {
+      "id": "factory-repository",
+      "title": "M039-V11 factory-repository",
+      "url": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW",
+      "kind": "official-firmware-repository-metadata",
+      "archiveName": "factory-repository.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:19:49Z",
+      "mediaType": "application/json",
+      "bytes": 12952,
+      "sha256": "d24ba005cb7905df0e5294113986b4042e6ae1dc736c7d64cc09111640e2a27f",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:19:49.969487Z"
+    },
+    {
+      "id": "factory-fixed-tree",
+      "title": "M039-V11 factory-fixed-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/git/trees/main?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/git/trees/main?recursive=1",
+      "kind": "official-firmware-repository-tree",
+      "archiveName": "factory-fixed-tree.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:25:58Z",
+      "mediaType": "application/json",
+      "bytes": 52863,
+      "sha256": "980a1a0acaf3fc6e550bd279a8ce1e854c2f217de998b4d59f3ba8342d3adef7",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:25:58.876984Z"
+    },
+    {
+      "id": "factory-releases",
+      "title": "M039-V11 factory-releases",
+      "url": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/releases?per_page=100",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/releases?per_page=100",
+      "kind": "official-firmware-release-metadata",
+      "archiveName": "factory-releases.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:33:12Z",
+      "mediaType": "application/json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:33:12.274732Z"
+    },
+    {
+      "id": "factory-main",
+      "title": "M039-V11 factory-main",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/StepMotor-Driver/Core/Src/main.c",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/StepMotor-Driver/Core/Src/main.c",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-main.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:36:00Z",
+      "mediaType": "text/plain",
+      "bytes": 8145,
+      "sha256": "f0546f1d24ded476571724d6e1e7269efdd47bf5c636f2c2a32f502be2c248e0",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:36:00.776303Z"
+    },
+    {
+      "id": "factory-project",
+      "title": "M039-V11 factory-project",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/StepMotor-Driver/MDK-ARM/Direct_Step_Motor_V1_1.uvprojx",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/StepMotor-Driver/MDK-ARM/Direct_Step_Motor_V1_1.uvprojx",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-project.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:36:07Z",
+      "mediaType": "text/plain",
+      "bytes": 20518,
+      "sha256": "a2c2d67d5d0ee2e1923e14b9b1cc4c21c0df74bfc465384ee5136f33876380a2",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:36:07.129248Z"
+    },
+    {
+      "id": "factory-readme",
+      "title": "M039-V11 factory-readme",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/README.md",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-readme.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:36:00Z",
+      "mediaType": "text/plain",
+      "bytes": 142,
+      "sha256": "c2ce956fc6f2188c99da2ad7054a800d70bfad3dd9a1850da3bdecc3c81ac09e",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:36:00.775417Z"
+    },
+    {
+      "id": "factory-main-header",
+      "title": "M039-V11 factory-main-header",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/StepMotor-Driver/Core/Inc/main.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/StepMotor-Driver/Core/Inc/main.h",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-main-header.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:40:11Z",
+      "mediaType": "text/plain",
+      "bytes": 2840,
+      "sha256": "4db7adab59bd2c8300de6af7d074c26df457b75ddd7abbf1eef153601f2934a0",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:40:11.347906Z"
+    },
+    {
+      "id": "factory-io-header",
+      "title": "M039-V11 factory-io-header",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/StepMotor-Driver/Core/IO_drive/io_drive.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/StepMotor-Driver/Core/IO_drive/io_drive.h",
+      "kind": "official-firmware-source",
+      "archiveName": "factory-io-header.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T16:40:11Z",
+      "mediaType": "text/plain",
+      "bytes": 347,
+      "sha256": "687bbd0b1f732d479f9147fd32b6d92d044d1a11ad08c33bbe441967b18bcb54",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T16:40:11.348379Z"
+    },
+    {
+      "id": "official-internal-hex",
+      "title": "M039-V11 official-internal-hex",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/firmware/Step_Motor_Internal_FW_V1_1.hex",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Module-StepMotor-Driver-V1.1-Internal-FW/d96cb8cb66d8a53ecf3d2df7dc9b66448e20c022/firmware/Step_Motor_Internal_FW_V1_1.hex",
+      "kind": "official-internal-firmware",
+      "archiveName": "official-internal-hex.hex",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:33:12Z",
+      "mediaType": "text/plain",
+      "bytes": 22146,
+      "sha256": "00b6b8827f5e788e74621bbbaa82934da1e8034895209075deb75b9ae6fd08de",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:33:12.277211Z"
+    },
+    {
+      "id": "protocol",
+      "title": "M039-V11 protocol",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/972/M039_V11_M5Stack_Step-Motor-Driver_V1_1_I2C.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/972/M039_V11_M5Stack_Step-Motor-Driver_V1_1_I2C.pdf",
+      "kind": "technical-resource",
+      "archiveName": "protocol.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:36:07Z",
+      "mediaType": "application/pdf",
+      "bytes": 49818,
+      "sha256": "3c33f5c1ccc028cedad26292dc1bcf35e560c76e88e6fddf7f770b00bc691927",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:36:07.143710Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "OfficialM039-V11source manufacturer-burner-device-metadata",
+      "kind": "firmware-metadata",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance."
+    },
+    {
+      "id": "m5-hardware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "title": "OfficialM039-V11source m5-hardware-tree",
+      "kind": "hardware-metadata",
+      "notes": "Originalactual acquisitionidentity; rawHTML/API/code private. Minimalfacts retained inresearch, not binary/run/guest/physicalfit acceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/M039-V11",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/stepmotor-driver-module-v1-1-hr8825.json",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/shop-technical-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/2.webp?v=1682577080",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5.webp?v=1682577067",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8.webp?v=1682577067",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11.webp?v=1682577067",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9.webp?v=1682577067",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4.webp?v=1682577080",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/reference-photo-5.jpg"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/972/stepmotorDriver.pdf",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/reference-dimensions.pdf"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/547/SCH_DirectStepMotor_V1.1.pdf",
+      "localUrl": "./assets/m5stack-module-stepmotor-driver-v11-m039-v11/reference-schematic.pdf"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：M039-V11自身外观、30针双端、4组2P输入/3组4P电机口/4PPWR485/DC5521、三散热片及可见器件；随附4只2P+3只4P绿色mate和1只橙色HT3.96 mate各一套有界外观。",
+    "54×54×19.7mm整体与13.2框体独立；松散端子检视摆放的包围盒不是包装尺寸，未复制安装/游离双套。",
+    "无精确M039-V11原厂制造CAD；旧M039或GRBL不作替代，实际PCB隐藏层/路径/夹持/弹片与公差未知。",
+    "自身前PCB四个源图M3中心手工单应标定/局部有界纸面和可见器件约±.8–2mm估计，不是整机照片贴方盒、真实插合或制造公差。",
+    "STM32F030F4P6是0x27 I2C IO扩展，STEP/DIR来自宿主；不冒充GRBL轨迹控制/客体电机执行。",
+    "PWR485是HT3.96-4P的RS485与9–24V电源组合，与Grove/Qwiic/通用5V口分开；局部pin1/镜像/fit/预算未知，所有锚点禁连。",
+    "每轴1.5A是源产品声明，电流调节/共用M0 M1 M2焊桥未作为交互控制/热模型执行。",
+    "已调查精确内部STM32源码/IntelHEX，只验证静态校验与内存元数据，未烧写/执行/证明出厂批次；宿主Testing_Firmware不混同本板factory。",
+    "无客体I2C/STEP/DIR/RS485/电源/热/GPU/真实电气物理fit验收。"
+  ]
+}

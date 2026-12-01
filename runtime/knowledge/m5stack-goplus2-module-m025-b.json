@@ -1,0 +1,937 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-goplus2-module-m025-b",
+  "kind": "accessory",
+  "catalogId": "m5stack-goplus2-module-m025-b",
+  "title": "M5Stack Module13.2 GoPlus2 · M025-B",
+  "summary": "M025-B按自身13.2框、19.9整体尺寸及白/红PCB照片有限重建，保留双30针、三PortB、两电机口、四舵机输出、DC与IR外观及功能电池和红黑引线。PortB为STM32资源，IR_OUT编号冲突、电池固定及电源传播仍未核定。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-1",
+    "photo-3",
+    "photo-4",
+    "dimensions",
+    "schematic-netlist"
+  ],
+  "updatedAt": "2026-11-30T18:32:35Z",
+  "hardwareRevision": "unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "M025-B",
+    "productFamily": "GoPlus2",
+    "hostCompatibility": "M5Core host example/old Basic IR maps; UIFlow Core2 example present, actual revision/fit/current/IR mapping conditional"
+  },
+  "facts": [
+    {
+      "id": "envelope-conflict",
+      "label": "自身尺寸与来源冲突",
+      "value": {
+        "drawing": {
+          "frameMm": [
+            54,
+            54,
+            13.2
+          ],
+          "wholeHeaderMm": 19.9,
+          "cornerRadiusMm": 5,
+          "holeGridMm": [
+            44,
+            44
+          ],
+          "throughDiameterMm": 3.1
+        },
+        "articleBodyMm": [
+          54,
+          54,
+          13.0
+        ],
+        "previewUses": "Own drawing13.2frame/19.9whole"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions",
+        "pdf-0",
+        "official-docs",
+        "storefront"
+      ],
+      "notes": "Do not silently call19.9whole13.0. Own R5/44grid/Phi3.1 visiblePCB bores, no unverified fullheight caseboss. PCBthickness/ports/depths/innerhead spacing estimated. Actual physical/user revision and mating unknown."
+    },
+    {
+      "id": "controller",
+      "label": "内部控制器和接口能力",
+      "value": {
+        "controller": "STM32F030C8T6",
+        "address": "0x38",
+        "motorDriver": "DRV8833",
+        "dcMotorOutputs": 2,
+        "servoOutputs": 4,
+        "portBResources": 3,
+        "infrared": "transmit and receive"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "schematic-netlist"
+      ],
+      "notes": "Source product capabilities only. Motor/servo/PortB are downstream controller resources, IR source hostdirect path separate. No new guest behavior or electrical route enabled."
+    },
+    {
+      "id": "functional-battery",
+      "label": "内置功能电池及线段",
+      "value": {
+        "manufacturerCapacityMah": 500,
+        "ownPhotoInk": {
+          "voltageV": 3.7,
+          "energyWh": 1.85
+        },
+        "ordinaryMotorCablesExcluded": 2,
+        "batteryLeadsRetained": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-4",
+        "storefront"
+      ],
+      "notes": "Functional battery is not a consumable. Own source4 relative back-board pose and redblack visible lead segments retained in independent inspection group. Printed703030/model/date are appearance only, not accepted vendor3D dimensions; hidden terminal/mating/charging/attachment unknown."
+    },
+    {
+      "id": "dc-input",
+      "label": "DC输入标称",
+      "value": {
+        "voltageV": [
+          6,
+          12
+        ],
+        "compatiblePlug": "DC5521",
+        "plugOuterMm": 5.5,
+        "plugInnerMm": 2.1,
+        "polarity": "center-positive"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-6"
+      ],
+      "notes": "Nominal manufacturer connector compatibility only. Socket contact depth/hidden switching/plug fit/current/load unknown;3D anchor disabled."
+    },
+    {
+      "id": "current-mbus",
+      "label": "当前文章MBus逻辑表",
+      "value": {
+        "GND": [
+          1,
+          3,
+          5
+        ],
+        "IR_IN": 2,
+        "RST": 6,
+        "V3V3": 12,
+        "SDA": 17,
+        "SCL": 18,
+        "IR_OUT": 22,
+        "HPWR": [
+          25,
+          27,
+          29
+        ],
+        "V5": 28,
+        "BAT": 30
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Unusedcells not inferredNC. Sourcecurrentpositions are not local3D pin1; IR_OUT conflicts with older own sheet/hero as separate fact, no automatic routing."
+    },
+    {
+      "id": "old-view-numbering",
+      "label": "旧图编号与IR例外",
+      "value": {
+        "verifiedCurrentToOldPairs": {
+          "GND": [
+            [
+              1,
+              30
+            ],
+            [
+              3,
+              28
+            ],
+            [
+              5,
+              26
+            ]
+          ],
+          "RST": [
+            [
+              6,
+              25
+            ]
+          ],
+          "V3V3": [
+            [
+              12,
+              19
+            ]
+          ],
+          "SDA": [
+            [
+              17,
+              14
+            ]
+          ],
+          "SCL": [
+            [
+              18,
+              13
+            ]
+          ],
+          "IR_IN": [
+            [
+              2,
+              29
+            ]
+          ],
+          "HPWR": [
+            [
+              25,
+              6
+            ],
+            [
+              27,
+              4
+            ],
+            [
+              29,
+              2
+            ]
+          ],
+          "V5": [
+            [
+              28,
+              3
+            ]
+          ],
+          "BAT": [
+            [
+              30,
+              1
+            ]
+          ]
+        },
+        "relationForListedPairs": "old =31-current",
+        "IR_OUT_conflict": {
+          "currentArticle": 22,
+          "oldSheet": 11,
+          "oldBasicGPIO": 5,
+          "ownHeroTXGPIO": 5,
+          "formulaWouldGive": 20
+        },
+        "allSignalsNormalized": false,
+        "local3DPin1Unverified": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic-netlist",
+        "official-docs",
+        "photo-0"
+      ],
+      "notes": "Listed verified power/GND/reset/I2C/IR_IN pairs obey old=31-current. Do not extend relation to allsignals: current article IR_OUT22, older BUS1 IR_OUT11/G5 and own hero TX/G5; reversing old11 would yield current20. Keep originalsource numbers and conflict, not a fabricated physicalpin map."
+    },
+    {
+      "id": "ir-host-path",
+      "label": "红外宿主直连范围",
+      "value": {
+        "receive": "HR1→IR_IN→oldBUS1pin29/G35",
+        "transmit": "IR_OUT→oldBUS1pin11/G5→Q1→LED1",
+        "hostDirectNotStm32PortB": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic-netlist",
+        "photo-0"
+      ],
+      "notes": "Old source Basic receiveG35/transmitG5, not STM32 PortB I2Cregisters. Current IR_OUT numbering conflict/userhostrevision means no automatic currenthost routing or IR guest behavior."
+    },
+    {
+      "id": "gpio-ports",
+      "label": "三PortB下游资源",
+      "value": {
+        "controllerPins": [
+          {
+            "port": 1,
+            "I": "PA0",
+            "O": "PB14"
+          },
+          {
+            "port": 2,
+            "I": "PA1",
+            "O": "PB13"
+          },
+          {
+            "port": 3,
+            "I": "PA2",
+            "O": "PB12"
+          }
+        ],
+        "powerRail": "VCC_5V",
+        "signalSeriesOhm": 4700,
+        "controllerSupply": "VCC_3V3",
+        "levelConverterShown": false,
+        "local3DContactOrder": "unverified"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic-netlist",
+        "photo-7",
+        "i2c-protocol"
+      ],
+      "notes": "Own visible I/O/V/G labeling, I input-only analog/digital and O digital input/output.4.7kseries is not a level shifter; external voltage/current/input tolerance not established. Grove shell does not make a PortB I2C/Qwiic hub."
+    },
+    {
+      "id": "i2c-protocol",
+      "label": "实读寄存器与范围",
+      "value": {
+        "address": "0x38",
+        "servo": {
+          "angleRegisters": [
+            "0x00",
+            "0x01",
+            "0x02",
+            "0x03"
+          ],
+          "angleRange": [
+            0,
+            180
+          ],
+          "pulseRegisters": [
+            "0x10",
+            "0x12",
+            "0x14",
+            "0x16"
+          ],
+          "pulseRange": [
+            500,
+            2500
+          ],
+          "pulseUnitInThisDoc": "not stated; UIFlow method independently says microseconds"
+        },
+        "motors": {
+          "registers": [
+            "0x30",
+            "0x31"
+          ],
+          "signedControlRange": [
+            -127,
+            127
+          ]
+        },
+        "portB": [
+          {
+            "port": 1,
+            "analogI": "0x40",
+            "digitalI": "0x50",
+            "digitalO": "0x60",
+            "readO": "0x70",
+            "configureO": "0x80"
+          },
+          {
+            "port": 2,
+            "analogI": "0x42",
+            "digitalI": "0x51",
+            "digitalO": "0x61",
+            "readO": "0x71",
+            "configureO": "0x81"
+          },
+          {
+            "port": 3,
+            "analogI": "0x44",
+            "digitalI": "0x52",
+            "digitalO": "0x62",
+            "readO": "0x72",
+            "configureO": "0x82"
+          }
+        ],
+        "portDirection": {
+          "I": "analog or digital input only",
+          "O": "digital input or output",
+          "configurationInput": 1,
+          "configurationOutput": 0,
+          "documentedODefault": "output0; readO default1 documented separately"
+        },
+        "pulseUnitConfirmedByUiFlow": "microseconds"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "i2c-protocol",
+        "uiflow-api"
+      ],
+      "notes": "DOCX range500..2500 has no unit text; actual UIFlow method independently specifies microseconds. Register grouping/ranges are documentary facts, bytewidth/endianness/default actualshipping version and simulation not established. No default writes forced."
+    },
+    {
+      "id": "power-rail-scope",
+      "label": "电源网络保持区分",
+      "value": {
+        "groveAndMBus": "VCC_5V",
+        "servoMotorAndIrLed": "VCC_P5V",
+        "controllerAndI2cPullups": "VCC_3V3",
+        "i2cPullupsOhm": 4700,
+        "batteryConn": {
+          "connectorReference": "JP4",
+          "schematicPads": {
+            "VBAT": [
+              1,
+              2
+            ],
+            "GND": [
+              3,
+              4
+            ]
+          },
+          "physicalSpringCountNotEstablished": true,
+          "chargingRouteNotEstablished": true
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic-netlist",
+        "official-docs"
+      ],
+      "notes": "Distinct source net names retained. No automatic all5V merge, battery-to-every-port propagation, backpower/charging route or motor/servo peak current budget certified. JP4 duplicate power pad indices do not establish physical socket spring count."
+    },
+    {
+      "id": "topology",
+      "label": "多模块与跨品牌约束",
+      "value": {
+        "fixedAddress": "0x38",
+        "multipleControllers": "Address/bus isolation or a separately verified address-change mechanism required",
+        "multipleDownstream": "PortB/motor/servo/IR resources differ, not a generic shared I2C branch",
+        "crossBrand": "Only protocol/direction/power/voltage/pinout-compatible sensors with separately verified routing",
+        "passiveHubApproval": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic-netlist",
+        "i2c-protocol"
+      ],
+      "notes": "Stacking consumes host I2C/pullups/power and IR allocations. ThreeSTM32 GPIO ports cannot passively connect Qwiic I2C peripherals; Grove mechanical fit alone cannot approve signal voltage or source/sink current. All anchors disabled."
+    },
+    {
+      "id": "software-factory",
+      "label": "宿主示例与出厂范围",
+      "value": {
+        "hostSources": [
+          {
+            "sku": "M025-B",
+            "id": "uiflow2",
+            "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/goplus2.html",
+            "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/goplus2.html",
+            "fetchedAt": "2026-11-30T14:50:52Z",
+            "status": "fetched",
+            "mediaType": "text/html",
+            "archiveName": "uiflow2.html",
+            "bytes": 38789,
+            "sha256": "9ff0e068313b65dc3a194b5b07640fd9c9a02ad36868b99e0770faa703ad1d54",
+            "retainedPublic": false,
+            "notes": "Actual HTTP body retained in private acquisition cache; public minimal facts separately derived. No firmware binary fetched, guest run or default/factory role invented."
+          },
+          {
+            "sku": "M025-B",
+            "id": "protocol-docx",
+            "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GO%20PLUS2%20Guide.docx",
+            "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GO%20PLUS2%20Guide.docx",
+            "fetchedAt": "2026-11-30T14:50:52Z",
+            "status": "fetched",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "archiveName": "protocol-docx.docx",
+            "bytes": 19192,
+            "sha256": "46ac29a98166e06153ffb44c05255cea57a399a152429aa876144ea985cd3ae8",
+            "retainedPublic": false,
+            "notes": "Actual HTTP body retained in private acquisition cache; public minimal facts separately derived. No firmware binary fetched, guest run or default/factory role invented."
+          }
+        ],
+        "easyloaderRole": "Exact product names M5Core host example; executable link not downloaded/run",
+        "uiFlow": "Actual host API/0x38/protocol docs read",
+        "burnerScope": {
+          "source": {
+            "id": "manufacturer-burner-device-metadata",
+            "url": "https://burner.m5stack.com/api/v1/devices",
+            "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+            "status": "fetched",
+            "httpStatus": 200,
+            "fetchedAt": "2026-11-30T14:00:14Z",
+            "mediaType": "application/json",
+            "bytes": 13272,
+            "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+            "archiveName": "burner-devices.json",
+            "retention": "private-acquisition-cache-only"
+          },
+          "categories": 55,
+          "exactSku": "M025-B",
+          "matchedCategories": [],
+          "scope": "Device categories only; no global firmware/factory absence claim."
+        },
+        "internalFactoryOrShippingDefaultEstablished": false,
+        "newGuestExecution": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "uiflow-api",
+        "i2c-protocol"
+      ],
+      "notes": "Host M5Stack example/EasyLoader/UIFlow is not proof of internal STM32 shipping firmware. Limited55device categories has no exacthit and is not global factory absence. No standalone ESPfactory/default or Xiaozhi mapping established in examined sources."
+    },
+    {
+      "id": "visual-scope",
+      "label": "自身有限重建",
+      "value": {
+        "nativeManufacturerFacets": 0,
+        "frameMm": [
+          54,
+          54,
+          13.2
+        ],
+        "wholeHeaderMm": 19.9,
+        "maleNeedles": 30,
+        "femaleWells": 30,
+        "portBMouths": 3,
+        "visiblePortBBlades": 12,
+        "motorMouths": 2,
+        "visibleMotorBlades": 4,
+        "servoLeads": 12,
+        "dcOpenCenterPin": true,
+        "functionalBatteryRepresented": true,
+        "allAnchorsDisabled": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7",
+        "dimensions"
+      ],
+      "method": "Own white/red finite PCB faces, no invented black male spacer; individual actual port mouths and visible metal leads, own heads/partial rear lugs, photo4 battery/visible lead relative pose. All unannotated body/package/battery depths are estimates; no borrowed generic shell or component CAD.",
+      "uncertainty": "At least±.7mm XY/±.7mm body heights; battery depth±2mm/XY±1.5; photo points±1.5px. Hidden attachment/mating unknown."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/M025-B",
+      "resolvedUrl": "https://docs.m5stack.com/en/module/Module13.2_GoPlus2",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:04Z",
+      "mediaType": "application/json",
+      "bytes": 6652,
+      "sha256": "d3b8131c61f525532b55fe08d4181a45eca2212777c736edea268e8c151b2f06",
+      "archiveName": "docs-technical-excerpt.json",
+      "title": "Exact M025-B manufacturer technical excerpt",
+      "kind": "product-documentation-extract",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/M025-B\", \"resolvedUrl\": \"https://docs.m5stack.com/en/module/Module13.2_GoPlus2\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:04Z\", \"mediaType\": \"text/html\", \"bytes\": 132814, \"sha256\": \"b62b058634339127972e2c6fe369b6a820cf5138fbfd3bf56c05bed2ca8e5453\", \"archiveName\": \"product.html\"}, \"retainedArtifactIsDerived\": true, \"originalFullBodyPrivate\": true}"
+    },
+    {
+      "id": "storefront",
+      "url": "https://shop.m5stack.com/products/goplus2-dc-motor-and-servo-driver-module-stm32f0.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/goplus2-dc-motor-and-servo-driver-module-stm32f0.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:49:12Z",
+      "mediaType": "application/json",
+      "bytes": 3460,
+      "sha256": "8ab7ba2cfe01ec63a4aa4ca6b7ca3ca33844412642b0744984db278ef369f16e",
+      "archiveName": "shop-technical-excerpt.json",
+      "title": "Exact M025-B manufacturer technical excerpt",
+      "kind": "product-documentation-extract",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop\", \"sku\": \"M025-B\", \"url\": \"https://shop.m5stack.com/products/goplus2-dc-motor-and-servo-driver-module-stm32f0.json\", \"discoveredUrl\": \"https://shop.m5stack.com/products/goplus2-dc-motor-and-servo-driver-module-stm32f0.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/goplus2-dc-motor-and-servo-driver-module-stm32f0.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:49:12Z\", \"mediaType\": \"application/json\", \"bytes\": 13745, \"sha256\": \"859a034b00f2ca2a332ad618f2b261549bdb94b9bba34a52c514ee8ecd16bf23\", \"archiveName\": \"shop.json\"}, \"retainedArtifactIsDerived\": true, \"originalFullBodyPrivate\": true}"
+    },
+    {
+      "id": "photo-0",
+      "title": "Own M025-B photo-0",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:48:53Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-0.webp",
+      "bytes": 147312,
+      "sha256": "7b53d25828a29ff8467a4c9ff4a92ce755ed41ebdfdaa5f5aeb9ff347dba482d",
+      "notes": "{\"originalHTTP\": {\"bytes\": 154446, \"sha256\": \"e57ab3e88d917b9eb9affae3940f7ea3763923e5b391dc0500505b6d540b6660\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_01.webp\", \"fetchedAt\": \"2026-11-30T14:48:53Z\"}, \"publicDerivative\": {\"file\": \"image-0.webp\", \"bytes\": 147312, \"sha256\": \"7b53d25828a29ff8467a4c9ff4a92ce755ed41ebdfdaa5f5aeb9ff347dba482d\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"c255b8396ed86a42216ffa24f1b347ef9118b06321f171ca0a8f1b0405e0d2eb\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-1",
+      "title": "Own M025-B photo-1",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_02.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_02.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:48:57Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-1.webp",
+      "bytes": 73594,
+      "sha256": "0eb78372dfa50cde8cabdf757a163b8a5728a11b04758fe328f8cef4a5d36579",
+      "notes": "{\"originalHTTP\": {\"bytes\": 80734, \"sha256\": \"a46443c12982d8a90e49f23154d5ffdb1e0ee46f5f9e5945982b5408e5838a56\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_02.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_02.webp\", \"fetchedAt\": \"2026-11-30T14:48:57Z\"}, \"publicDerivative\": {\"file\": \"image-1.webp\", \"bytes\": 73594, \"sha256\": \"0eb78372dfa50cde8cabdf757a163b8a5728a11b04758fe328f8cef4a5d36579\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"4cd3d382a71b8a6cdc3d32eb9fb74bbffdff6a1c429f80a7b180cf28a844f01c\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-3",
+      "title": "Own M025-B photo-3",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_03.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:48:59Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-3.webp",
+      "bytes": 108506,
+      "sha256": "7a6d3594db5d204578d365141e675cb31231a8beb461b9f65340846d57e6b34f",
+      "notes": "{\"originalHTTP\": {\"bytes\": 115640, \"sha256\": \"12b33f7ce3e91bf8b24cac459583ecefe8216a3619b9d7b0e2bfaabef5c7fb41\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_03.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_03.webp\", \"fetchedAt\": \"2026-11-30T14:48:59Z\"}, \"publicDerivative\": {\"file\": \"image-3.webp\", \"bytes\": 108506, \"sha256\": \"7a6d3594db5d204578d365141e675cb31231a8beb461b9f65340846d57e6b34f\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"9ba638640aac23dd222ea6ddaf785a440eb5a32642f8f1d91144b0e1fc64ebc1\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-4",
+      "title": "Own M025-B photo-4",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_06.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_06.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:48:59Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-4.webp",
+      "bytes": 106402,
+      "sha256": "799cb297c948b258acfd32cd3bdf2588012dd8f51e266b35b3f98652b09d52ed",
+      "notes": "{\"originalHTTP\": {\"bytes\": 113536, \"sha256\": \"77f9d1b0ba5aa8ee35b1e24f453c225d4f3cec9688602228a0b2bc149496ed34\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_06.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_06.webp\", \"fetchedAt\": \"2026-11-30T14:48:59Z\"}, \"publicDerivative\": {\"file\": \"image-4.webp\", \"bytes\": 106402, \"sha256\": \"799cb297c948b258acfd32cd3bdf2588012dd8f51e266b35b3f98652b09d52ed\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"583fc7413652ce105a4bd9a11ea3bb09e5fce7888eef5b47472f0056bf898441\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-5",
+      "title": "Own M025-B photo-5",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_07.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_07.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:48:59Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-5.webp",
+      "bytes": 56612,
+      "sha256": "6f0bf75b9f2de2eeae03928a2dd8f53818efede9158ee9f223c12439c68ccb2e",
+      "notes": "{\"originalHTTP\": {\"bytes\": 63746, \"sha256\": \"c1503fa2e8340f103cd815233722f06a38dd8bd7b7e33f348d5d05f7c1f3007c\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_07.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_07.webp\", \"fetchedAt\": \"2026-11-30T14:48:59Z\"}, \"publicDerivative\": {\"file\": \"image-5.webp\", \"bytes\": 56612, \"sha256\": \"6f0bf75b9f2de2eeae03928a2dd8f53818efede9158ee9f223c12439c68ccb2e\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"adb806f10c27cce1b866d90e8f9ee0f444591305147afa4140250f4775d7d1f8\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-6",
+      "title": "Own M025-B photo-6",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_08.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_08.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:48:59Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-6.webp",
+      "bytes": 62788,
+      "sha256": "2255302d01f1bd448c4b2437435ff0a18c6adabd99491e707df3e03583fbe1c1",
+      "notes": "{\"originalHTTP\": {\"bytes\": 69922, \"sha256\": \"a562a214434213e119020af7f1f41c6d8bda70686944da902adfe475f36be432\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_08.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_08.webp\", \"fetchedAt\": \"2026-11-30T14:48:59Z\"}, \"publicDerivative\": {\"file\": \"image-6.webp\", \"bytes\": 62788, \"sha256\": \"2255302d01f1bd448c4b2437435ff0a18c6adabd99491e707df3e03583fbe1c1\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"e702f464069693da90e5affaa9333af60e31819ac07f18c596809555084aa44e\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "photo-7",
+      "title": "Own M025-B photo-7",
+      "kind": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_09.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_09.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:49:07Z",
+      "mediaType": "image/webp",
+      "archiveName": "reference-photo-7.webp",
+      "bytes": 60852,
+      "sha256": "3800105126f8417cb19757c69dda2bcd2706c15e74ef3241e08d32d930dbc670",
+      "notes": "{\"originalHTTP\": {\"bytes\": 67986, \"sha256\": \"afb7c7ceac12d8b9093081ab52227cc24cd58441f3848ba92009ada657824169\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_09.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_09.webp\", \"fetchedAt\": \"2026-11-30T14:49:07Z\"}, \"publicDerivative\": {\"file\": \"image-7.webp\", \"bytes\": 60852, \"sha256\": \"3800105126f8417cb19757c69dda2bcd2706c15e74ef3241e08d32d930dbc670\", \"dimensions\": [800, 800], \"decodedRgbaSha256\": \"ad8308994c5b78b8a1588d39161e2740a1166742490b235688bafacf9945f969\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "dimensions",
+      "title": "Own M025-B dimensions",
+      "kind": "product-dimension-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:49:07Z",
+      "mediaType": "image/jpg",
+      "archiveName": "reference-dimensions.png",
+      "bytes": 433953,
+      "sha256": "bead7d6222f70f294fbef25c7d17972eebd667f12b10e9d07bf1b4f102758b21",
+      "notes": "{\"originalHTTP\": {\"bytes\": 433953, \"sha256\": \"bead7d6222f70f294fbef25c7d17972eebd667f12b10e9d07bf1b4f102758b21\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2_page_01.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2_page_01.png\", \"fetchedAt\": \"2026-11-30T14:49:07Z\"}, \"publicDerivative\": {\"file\": \"image-17.png\", \"bytes\": 433953, \"sha256\": \"bead7d6222f70f294fbef25c7d17972eebd667f12b10e9d07bf1b4f102758b21\", \"dimensions\": [5847, 4134], \"decodedRgbaSha256\": \"03a412705aa309c15c2f19092a90f639aa73402b38a640ce670290129c953b8f\", \"allDecodedPixelsExactlyEqual\": true, \"method\": \"Remove EXIF/XMP/text/comments/Photoshop container metadata only; preserve compressed image samples and colour interpretation. Original HTTP body stays private.\", \"retainedInSourceCheckpoint\": true}}"
+    },
+    {
+      "id": "pdf-0",
+      "title": "Exact own model-size PDF inspection",
+      "kind": "source-inspection-extract",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:49:09Z",
+      "mediaType": "application/json",
+      "archiveName": "pdf-0-pdf-inspection.json",
+      "bytes": 755,
+      "sha256": "48eb05a50f5ec51cac469286ba7d3b0b03e82b2154362ca49637650f3efcc5fe",
+      "notes": "{\"originalHTTP\": {\"id\": \"pdf-0\", \"sku\": \"M025-B\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2.pdf\", \"discoveredUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:49:09Z\", \"mediaType\": \"application/pdf\", \"bytes\": 1221565, \"sha256\": \"b229966cc6d1fc58505df822efd6595f5e33c354b2277efd26debe5bafc3d99c\", \"archiveName\": \"pdf-0.pdf\", \"resourceKind\": \"pdf\", \"inspectedPdf\": {\"pageCount\": 1, \"embeddedFiles\": 0, \"threeDObjectCount\": 0, \"scope\": \"Exact fetched linked product PDF only; full source remains private. No supplier-wide CAD absence claim.\"}}, \"retainedArtifactIsDerived\": true, \"originalFullBodyPrivate\": true}"
+    },
+    {
+      "id": "i2c-protocol",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GO%20PLUS2%20Guide.docx",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GO%20PLUS2%20Guide.docx",
+      "fetchedAt": "2026-11-30T14:50:52Z",
+      "status": "fetched",
+      "mediaType": "application/json",
+      "archiveName": "protocol-minimal-facts.json",
+      "bytes": 2390,
+      "sha256": "e1d1e65f36c887a906f2b122b5a7b136ea7127cfdab072f77fb016e04f4fe6d9",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GO%20PLUS2%20Guide.docx\", \"resolvedUrl\": \"https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GO%20PLUS2%20Guide.docx\", \"fetchedAt\": \"2026-11-30T14:50:52Z\", \"mediaType\": \"application/vnd.openxmlformats-officedocument.wordprocessingml.document\", \"bytes\": 19192, \"sha256\": \"46ac29a98166e06153ffb44c05255cea57a399a152429aa876144ea985cd3ae8\"}, \"retainedArtifactIsDerived\": true, \"originalFullBodyPrivate\": true}",
+      "title": "Own M025-B I2C protocol DOCX structured extract",
+      "kind": "source-inspection-extract"
+    },
+    {
+      "id": "uiflow-api",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/goplus2.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/module/goplus2.html",
+      "fetchedAt": "2026-11-30T14:50:52Z",
+      "status": "fetched",
+      "mediaType": "application/json",
+      "archiveName": "uiflow-minimal-facts.json",
+      "bytes": 1215,
+      "sha256": "b4897685d0a7924edbccce280af10dc9ea78fc0f14f5099a3ba65bd3f6ab3997",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/goplus2.html\", \"resolvedUrl\": \"https://uiflow-micropython.readthedocs.io/en/latest/module/goplus2.html\", \"fetchedAt\": \"2026-11-30T14:50:52Z\", \"mediaType\": \"text/html\", \"bytes\": 38789, \"sha256\": \"9ff0e068313b65dc3a194b5b07640fd9c9a02ad36868b99e0770faa703ad1d54\"}, \"retainedArtifactIsDerived\": true, \"originalFullBodyPrivate\": true}",
+      "title": "Actual host UIFlow API structured extract",
+      "kind": "source-inspection-extract"
+    },
+    {
+      "id": "schematic-netlist",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:49:07Z",
+      "mediaType": "application/json",
+      "bytes": 3318,
+      "sha256": "75b11167cfad911d28356d6b986fb6f72af1bedfdb4c054ddee15292469ff523",
+      "archiveName": "schematic-minimal-facts.json",
+      "title": "Own GoPlus2 schematic bounded net facts",
+      "kind": "source-inspection-extract",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_sch_01.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_sch_01.webp\", \"fetchedAt\": \"2026-11-30T14:49:07Z\", \"mediaType\": \"image/webp\", \"bytes\": 254042, \"sha256\": \"f87a7d5dae17a0bdcab9075cd7589bab04075aa11049a2d8fec4c3ae5b8dab87\"}, \"retainedArtifactIsDerived\": true, \"originalFullBodyPrivate\": true}"
+    },
+    {
+      "id": "manufacturer-cad-survey",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25.027982Z",
+      "mediaType": "application/json",
+      "bytes": 922,
+      "sha256": "6ecd3a48c08d674abb1324e15a0c57aa50cbce96b3636c16c47ba7da5f5e8146",
+      "archiveName": "cad-survey-scope.json",
+      "title": "Fixed manufacturer complete-tree exact/GoPlus alias survey",
+      "kind": "source-inspection-extract",
+      "notes": "{\"originalAcquisition\": {\"url\": \"https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1\", \"resolvedUrl\": \"https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1\", \"fetchedAt\": \"2026-11-30T13:57:25.027982Z\", \"mediaType\": \"application/json\", \"bytes\": 246017, \"sha256\": \"4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107\"}, \"retainedArtifactIsDerived\": true, \"originalFullBodyPrivate\": true}"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "product-documentation-extract",
+      "url": "https://docs.m5stack.com/en/products/sku/M025-B",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/docs-technical-excerpt.json"
+    },
+    {
+      "id": "storefront",
+      "sourceId": "storefront",
+      "role": "product-documentation-extract",
+      "url": "https://shop.m5stack.com/products/goplus2-dc-motor-and-servo-driver-module-stm32f0.json",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/shop-technical-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_01.webp",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/reference-photo-0.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_02.webp",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_03.webp",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_06.webp",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/reference-photo-4.webp"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_07.webp",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/reference-photo-5.webp"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_08.webp",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/reference-photo-6.webp"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo-derivative",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_09.webp",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/reference-photo-7.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "product-dimension-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2_page_01.png",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/reference-dimensions.png"
+    },
+    {
+      "id": "pdf-0",
+      "sourceId": "pdf-0",
+      "role": "source-inspection-extract",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/977/goplus2.pdf",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/pdf-0-pdf-inspection.json"
+    },
+    {
+      "id": "i2c-protocol",
+      "sourceId": "i2c-protocol",
+      "role": "source-inspection-extract",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/GO%20PLUS2%20Guide.docx",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/protocol-minimal-facts.json"
+    },
+    {
+      "id": "uiflow-api",
+      "sourceId": "uiflow-api",
+      "role": "source-inspection-extract",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/module/goplus2.html",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/uiflow-minimal-facts.json"
+    },
+    {
+      "id": "schematic-netlist",
+      "sourceId": "schematic-netlist",
+      "role": "source-inspection-extract",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/module/goplus2/goplus2_sch_01.webp",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/schematic-minimal-facts.json"
+    },
+    {
+      "id": "manufacturer-cad-survey",
+      "sourceId": "manufacturer-cad-survey",
+      "role": "source-inspection-extract",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "localUrl": "./assets/m5stack-goplus2-module-m025-b/cad-survey-scope.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hardware-revision",
+      "label": "实际版次和尺寸差异",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "dimensions",
+        "official-docs"
+      ],
+      "notes": "Own bare rear GoPlusII V1.0 and frame13.2/whole19.9 versus article13.0 are preserved. Actual stock/userrevision/fit unknown."
+    },
+    {
+      "id": "ir-out-conflict",
+      "label": "IR_OUT来源冲突",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic-netlist",
+        "photo-0"
+      ],
+      "notes": "Current22 conflicts with old11/G5 and own heroG5; not silently normalized or enabled."
+    },
+    {
+      "id": "pcb-hidden",
+      "label": "完整PCB与细部焊点",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-3"
+      ],
+      "notes": "Finite own faces and major carriers only. Undercontroller/layers/routing/hidden mounting/fine soldermeniscus relief unknown, not PCB CAD."
+    },
+    {
+      "id": "local-mating",
+      "label": "本地触点和插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-5",
+        "photo-6",
+        "photo-7"
+      ],
+      "notes": "Counts/nominals do not establish localpin1, depth/latches/insertion/contact electrical mapping. All anchors false."
+    },
+    {
+      "id": "battery-physical",
+      "label": "电池内部和固定",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-4",
+        "official-docs"
+      ],
+      "notes": "Visible500mAh functional pouch retained with approximate sourcepose. Depth±2mm, XY±1.5mm; printedmodel not dimensiondrawing. Chemistry/hidden tabs/attachment/actual connector route/charging not established."
+    },
+    {
+      "id": "power-sharing",
+      "label": "电源传播与载流",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-netlist",
+        "official-docs"
+      ],
+      "notes": "VCC_5V and VCC_P5V remain distinct source nets. Actual limits/backpower/pullup loading and battery supply of allports not established."
+    },
+    {
+      "id": "internal-shipping",
+      "label": "内部出厂版本",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "uiflow-api"
+      ],
+      "notes": "Exacthost example/EasyLoader link and protocol do not identify actual STM32 shipping image/default. No executable download/flash/guest or globalabsence claim."
+    }
+  ],
+  "collectionNotes": [
+    "Own M025-B partial visual only. Source article/store say54x54x13.0, exact own drawing13.2frame/19.9whole/R5/44grid/Phi3.1 controls bounded preview. Physical/user revision and fit unknown, no accepted manufacturer CAD.",
+    "Own white printed front and red rear board, bare long MBus male needles without invented black male spacer. Finite faces exclude major raised packages/headers/bores/heads; fine solder meniscus relief is appearance only; full hidden PCB layers/contacts/mounting unknown.",
+    "Included functional500mAh battery/visible redblack lead segments remain in own photo4 estimated sourcepose with separate inspection group. Photo-estimated pouch envelope/thickness, not 703030 vendor dimensions; hidden terminal/attachment/chemistry/plug mating/charging route unverified. Ordinary two loose DCmotor cables excluded as consumables, attached battery leads retained.",
+    "Three black HY2.0 PortB sockets are downstream STM32 analog/digital I/O resources, not a passive I2C/Grove/Qwiic hub. Own netlist VCC_5V power/3.3V MCU and4.7k series do not prove voltage-level compatibility.",
+    "Own netlist separates VCC_5V from VCC_P5V; do not merge all5V sources or assume battery powers every port. Host address0x38/pullups/current/servo and motor load need independent verification.",
+    "Current MBus numbering reverses listed old-sheet power/I2C/IR_IN positions, but IR_OUT is an explicit exception: article22 versus old11/G5 and own heroG5; do not normalize or enable local3D routing. IR is source hostdirect, not STM32 PortB register behavior.",
+    "Schematic JP4 four duplicated power pads and own two visible windows/four solderfeet do not establish hidden physical spring count/connector family. All MBus/PortB/motor/servo/DC anchors disabled; no guest I2C/GPIO/motor/servo/IR/power/battery or GPU/physicalfit verification.",
+    "Full original HTTP/DOCX/schematic/titleblock remain private; bounded structured extracts have their own bytes/SHA separately from original acquisition identity. No photo or drawing is relicensed as project MIT.",
+    "Sourceproposal048;1newcandidate/0processed until actual five-item integration."
+  ]
+}

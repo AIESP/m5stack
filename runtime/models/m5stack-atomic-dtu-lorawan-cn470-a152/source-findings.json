@@ -1,0 +1,651 @@
+{
+  "schemaVersion": "1",
+  "sku": "A152-CN470",
+  "sourceGroup": "ExpSource045",
+  "reviewedAt": "2026-11-28T12:54:30Z",
+  "identity": {
+    "officialHeaderSKU": "A152-CN470",
+    "shopifyProductId": 8770843836673,
+    "shopifyVariantId": 46223241117953,
+    "shopifyVariantSKU": "A152-CN470",
+    "visibleCurrentModule": "RAK3172 / STM32WLE5; exact gallery source family",
+    "unverified": "No user hardware/firmware revision or current installed firmware was observed."
+  },
+  "includes": [
+    {
+      "quantity": 1,
+      "item": "Atom DTU LoRaWAN-CN470",
+      "role": "functional body",
+      "sourceIds": [
+        "official-docs",
+        "storefront"
+      ]
+    },
+    {
+      "quantity": 1,
+      "item": "Stick antenna, 5 dBi, total length 195 mm, 50 ohm, RP-SMA male (internal thread/inner hole)",
+      "role": "functional RF accessory",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "geometryBoundary": "Length is published; hinge, coupling and varying section diameters require explicitly bounded photo estimates. Not physical RF/mating validation."
+    },
+    {
+      "quantity": 1,
+      "item": "HT3.96-4P wiring terminal",
+      "role": "functional loose mating terminal",
+      "sourceIds": [
+        "official-docs",
+        "photo-1"
+      ],
+      "geometryBoundary": "Exact enclosure depth, terminal/metal geometry and fit not annotated. If omitted from a body model, declare partial and quantity one prominently."
+    }
+  ],
+  "dimensionFacts": [
+    {
+      "sourceId": "official-docs",
+      "basis": "manufacturer specification text",
+      "value": "65.3 x 28.7 x 24.0 mm",
+      "scope": "Published product size; axes not assigned by text."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "basis": "manufacturer drawing annotation",
+      "valueMm": 64.3,
+      "scope": "Longitudinal overall span shown from lower bracket to upper RF projection; bare product, no detached antenna."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "basis": "manufacturer drawing annotation",
+      "valueMm": 60,
+      "scope": "Longitudinal case/body span in the same front view."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "basis": "manufacturer drawing annotation",
+      "valueMm": 28.7,
+      "scope": "Full cross section span in end view."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "basis": "manufacturer drawing annotation",
+      "valueMm": 19.2,
+      "scope": "Partial cross section span from underside datum to main case front in end view."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "basis": "manufacturer drawing annotation",
+      "valueMm": 16,
+      "scope": "Two rear mounting-hole centers transverse pitch."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "basis": "manufacturer drawing annotation",
+      "valueMm": 24,
+      "scope": "Rear lower-edge datum to mounting-hole center longitudinal offset."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "basis": "manufacturer drawing annotation",
+      "valueMm": 32,
+      "scope": "Rear lower-edge datum to circular-pattern center longitudinal offset."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "basis": "manufacturer drawing annotation",
+      "valueMm": 12,
+      "scope": "Diameter of segmented rear circular pattern; not a solid through-bore claim."
+    }
+  ],
+  "sourceConflicts": [
+    {
+      "kind": "nominal-size-vs-drawing",
+      "sourceIds": [
+        "official-docs",
+        "doc-image-14"
+      ],
+      "observed": "Published product length 65.3 mm differs from drawing overall annotation 64.3 mm. Preserve both. A future model must state which source controls each extent, its inspection envelope separately and no manufacturing-fit claim."
+    },
+    {
+      "kind": "comparison-image-different-generation",
+      "sourceIds": [
+        "doc-image-15"
+      ],
+      "observed": "Official page includes an ASR6501 Atom DTU LoRaWAN470 comparison image. It is not accepted as RAK3172/STM32WLE5 case/PCB evidence."
+    },
+    {
+      "kind": "power-table-unit-ambiguity",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "observed": "Operating-current rows are printed as 500 kbps and 125 kbps. They are not silently reinterpreted as LoRa bitrate or bandwidth."
+    }
+  ],
+  "electricalSourceFacts": [
+    {
+      "sourceIds": [
+        "official-docs",
+        "technical-0"
+      ],
+      "fact": "LoRa RAK3172/STM32WLE5 is controlled by UART AT commands; default 115200 is the document value. LoRaWAN 1.0.3 A/B/C and P2P are source-advertised features, not simulator implementation."
+    },
+    {
+      "sourceIds": [
+        "technical-0"
+      ],
+      "fact": "P1 four-way schematic terminal order is B, A, +VIN (12V+ symbol), GND (12V- symbol). This schematic order alone is not a physical pin1/view mapping."
+    },
+    {
+      "sourceIds": [
+        "photo-2",
+        "official-docs"
+      ],
+      "fact": "Visible label gives 485B/485A/9-24V/GND. The RS485 port is not a four-wire Grove/I2C port."
+    },
+    {
+      "sourceIds": [
+        "technical-0"
+      ],
+      "fact": "MP1584EN input path has F1 marked1.5A/24V; buck output feeds host +5V through D7 SS54. RAK3172 VDD and SP3485EN VCC are on +3.3V. These domains must not be collapsed into the 9-24V terminal."
+    },
+    {
+      "sourceIds": [
+        "technical-0"
+      ],
+      "fact": "R14 is marked120ohm/NC across RS485 A/B. Do not assume an installed120ohm terminator. Bias schematic shows R11 B-to-GND4.7k and R16 A-to-3.3V4.7k; hardware revision match and bus measurement unknown."
+    },
+    {
+      "sourceIds": [
+        "technical-0"
+      ],
+      "fact": "P2 schematic nets G22 connect via R18=22ohm to module U2_RX; G19 via R19=22ohm to U2_TX. G23 is RS485 TX and G33 is RS485 RX in this original Atom net naming."
+    },
+    {
+      "sourceIds": [
+        "official-docs"
+      ],
+      "fact": "Host LoRa RX/TX: Lite/Matrix19/22; S3/S3Lite6/5; S3R/S3R-CAM/S3R-M12 6/5. Host RS485 RX/TX: Lite/Matrix33/23; S3/S3Lite8/7; S3R/S3R-CAM/S3R-M12 8/7. Do not transplant GPIO numbering between hosts."
+    },
+    {
+      "sourceIds": [
+        "technical-0",
+        "official-docs"
+      ],
+      "fact": "Grove J1/P3 carry original Atom G21/G25,+5V,GND. Source color table gives black GND/red5V/yellowG25/whiteG21 for Atom Lite. A Grove shape does not prove Qwiic3.3V suitability, default host I2C assignment or autonomous hub routing."
+    }
+  ],
+  "cadSearch": {
+    "commit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+    "tree": "837fdeba5f389698e5e311e479f1b56339038779",
+    "entries": 1002,
+    "complete": true,
+    "sourceId": "manufacturer-hardware-complete-tree",
+    "exactA152Matches": 0,
+    "rejectedCandidate": "Products/U184-CN470_Unit_LoRaWAN-CN470/Structures/Unit_LoRaWAN-CN470.stl",
+    "rejectionReason": "U184 Unit is a different exact SKU and housing. No accepted exact A152 CAD/footprint/embeddedSTEP was found in this pinned complete tree. This is not a claim that no CAD exists anywhere.",
+    "genericCommonCandidateReview": "See cad-common-review-source.json: generic20x43.8mm AtomicTypeA carrier is not accepted as an exactA152 board/assembly."
+  },
+  "visibleGeometryScope": {
+    "reviewedSourceIds": [
+      "photo-0",
+      "photo-1",
+      "photo-2",
+      "photo-3",
+      "photo-4",
+      "photo-5",
+      "photo-6",
+      "photo-7",
+      "photo-8",
+      "photo-9",
+      "photo-10",
+      "doc-image-14",
+      "technical-0"
+    ],
+    "observed": "Grey case with open Atom seating bay, exposed green PCB, two opposed black socket banks, orange four-position board terminal, red Grove socket, RF connector, DIN rear clip, paired rear bores, segmented rear circular relief, hooked/keyed rear features and lower open fork. Antenna and loose mate shown in exact product poster.",
+    "unknown": [
+      "Unannotated wall thickness, recess depth and hidden rib/latch structure.",
+      "PCB underside and exact installed component footprints/values not visible.",
+      "9-pin socket pin1, physical mating-view mapping and measured fit.",
+      "Loose HT3.96-4P mate hidden depth/metal profile.",
+      "Antenna hinge/back/section thickness; only total195mm is manufacturer annotated."
+    ]
+  },
+  "retainedSourceInputs": [
+    {
+      "sourceId": "photo-0",
+      "originalHTTP": {
+        "id": "photo-0",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_e53e294a-ac62-4a48-a6bf-ec1559a8df81.webp?v=1744885702",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_e53e294a-ac62-4a48-a6bf-ec1559a8df81.webp?v=1744885702",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_e53e294a-ac62-4a48-a6bf-ec1559a8df81.webp?v=1744885702",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 69213,
+        "sha256": "5be465f59c4248d0deb814fa4d39a3ff8769c62ee7ca3ad4262b67b43213ee16",
+        "archiveName": "photo-0.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-0.webp",
+      "retainedBytes": 69213,
+      "retainedSha256": "5be465f59c4248d0deb814fa4d39a3ff8769c62ee7ca3ad4262b67b43213ee16",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-1",
+      "originalHTTP": {
+        "id": "photo-1",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/470.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/470.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/470.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 123607,
+        "sha256": "d54506dc62a5275e5226dcd010662d7848a25a797288be23a56bdc421f8a3216",
+        "archiveName": "photo-1.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-1.webp",
+      "retainedBytes": 123607,
+      "retainedSha256": "d54506dc62a5275e5226dcd010662d7848a25a797288be23a56bdc421f8a3216",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-2",
+      "originalHTTP": {
+        "id": "photo-2",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4377c149-872c-4ad6-ab85-fba9dc6667d9.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4377c149-872c-4ad6-ab85-fba9dc6667d9.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_4377c149-872c-4ad6-ab85-fba9dc6667d9.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 53643,
+        "sha256": "0335932e3bcad4bfc1bd53c1de42fb2f776b28fe628eeab84f51d075685cda78",
+        "archiveName": "photo-2.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-2.webp",
+      "retainedBytes": 53643,
+      "retainedSha256": "0335932e3bcad4bfc1bd53c1de42fb2f776b28fe628eeab84f51d075685cda78",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-3",
+      "originalHTTP": {
+        "id": "photo-3",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_7b8db8b9-dfdc-4e5d-9511-3f08c77e1cf0.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_7b8db8b9-dfdc-4e5d-9511-3f08c77e1cf0.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_7b8db8b9-dfdc-4e5d-9511-3f08c77e1cf0.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:47Z",
+        "mediaType": "image/jpeg",
+        "bytes": 42201,
+        "sha256": "d8e632a7af9c6aca67dd8a19270a38ad558f817e2cd1f0f652a8802614525fd6",
+        "archiveName": "photo-3.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-3.webp",
+      "retainedBytes": 42201,
+      "retainedSha256": "d8e632a7af9c6aca67dd8a19270a38ad558f817e2cd1f0f652a8802614525fd6",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-4",
+      "originalHTTP": {
+        "id": "photo-4",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_37408f41-d7f7-48d7-bd8f-dd5f0fc250fc.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_37408f41-d7f7-48d7-bd8f-dd5f0fc250fc.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_37408f41-d7f7-48d7-bd8f-dd5f0fc250fc.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:51Z",
+        "mediaType": "image/jpeg",
+        "bytes": 21788,
+        "sha256": "e59540ff10798a2aa5ff94af0a28dbdf06e3bbddceafd3acfef9be4c5c3a1994",
+        "archiveName": "photo-4.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-4.webp",
+      "retainedBytes": 21788,
+      "retainedSha256": "e59540ff10798a2aa5ff94af0a28dbdf06e3bbddceafd3acfef9be4c5c3a1994",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-5",
+      "originalHTTP": {
+        "id": "photo-5",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2b6d6165-fe86-4482-a490-86c208445c4c.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2b6d6165-fe86-4482-a490-86c208445c4c.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2b6d6165-fe86-4482-a490-86c208445c4c.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:51Z",
+        "mediaType": "image/jpeg",
+        "bytes": 25675,
+        "sha256": "283db10100823373fd28db949de709c7f9d8b7a35b6906e28d859f84dc5bc962",
+        "archiveName": "photo-5.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-5.webp",
+      "retainedBytes": 25675,
+      "retainedSha256": "283db10100823373fd28db949de709c7f9d8b7a35b6906e28d859f84dc5bc962",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-6",
+      "originalHTTP": {
+        "id": "photo-6",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_42b74d48-3a21-4f2d-804d-62e4ca64c553.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_42b74d48-3a21-4f2d-804d-62e4ca64c553.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_42b74d48-3a21-4f2d-804d-62e4ca64c553.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:51Z",
+        "mediaType": "image/jpeg",
+        "bytes": 24288,
+        "sha256": "c8bb0274be4ecfb55dc10786d3715d3512edc9972fa18a4cd3de352acc10ac3c",
+        "archiveName": "photo-6.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-6.webp",
+      "retainedBytes": 24288,
+      "retainedSha256": "c8bb0274be4ecfb55dc10786d3715d3512edc9972fa18a4cd3de352acc10ac3c",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-7",
+      "originalHTTP": {
+        "id": "photo-7",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_cbcc6731-9c58-4730-91b4-81bb905edcfc.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_cbcc6731-9c58-4730-91b4-81bb905edcfc.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_cbcc6731-9c58-4730-91b4-81bb905edcfc.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:51Z",
+        "mediaType": "image/jpeg",
+        "bytes": 40067,
+        "sha256": "f82022767c68d605b7dd7ae9ab83c2b6a05111e07736cc86106ec1d6225ff5c7",
+        "archiveName": "photo-7.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-7.webp",
+      "retainedBytes": 40067,
+      "retainedSha256": "f82022767c68d605b7dd7ae9ab83c2b6a05111e07736cc86106ec1d6225ff5c7",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-8",
+      "originalHTTP": {
+        "id": "photo-8",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_5daf9c7d-6b70-4ccf-aee0-4ab16f324963.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_5daf9c7d-6b70-4ccf-aee0-4ab16f324963.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_5daf9c7d-6b70-4ccf-aee0-4ab16f324963.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:55Z",
+        "mediaType": "image/jpeg",
+        "bytes": 24432,
+        "sha256": "47e04f005b94916ef8b99fe442796a32141c4c301538c0451f4cec4b33e7cf4c",
+        "archiveName": "photo-8.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-8.webp",
+      "retainedBytes": 24432,
+      "retainedSha256": "47e04f005b94916ef8b99fe442796a32141c4c301538c0451f4cec4b33e7cf4c",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-9",
+      "originalHTTP": {
+        "id": "photo-9",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_bab3d259-ccd2-44c0-aabd-302f1c690fdd.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_bab3d259-ccd2-44c0-aabd-302f1c690fdd.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_bab3d259-ccd2-44c0-aabd-302f1c690fdd.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:55Z",
+        "mediaType": "image/jpeg",
+        "bytes": 58472,
+        "sha256": "66c22b8d9859345bf99a938c6031b9e1e28f7957b2634f8cdb30770626cdef17",
+        "archiveName": "photo-9.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-9.webp",
+      "retainedBytes": 58472,
+      "retainedSha256": "66c22b8d9859345bf99a938c6031b9e1e28f7957b2634f8cdb30770626cdef17",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "photo-10",
+      "originalHTTP": {
+        "id": "photo-10",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_8b0cecc7-e223-4140-9f76-4cae3eb4cb4d.webp?v=1744957859",
+        "requestUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_8b0cecc7-e223-4140-9f76-4cae3eb4cb4d.webp?v=1744957859",
+        "finalUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/13_8b0cecc7-e223-4140-9f76-4cae3eb4cb4d.webp?v=1744957859",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:49:55Z",
+        "mediaType": "image/jpeg",
+        "bytes": 40151,
+        "sha256": "1de759d1c93d2d31ff735980924c1c6fe94022b9fc474002e10b1ba7b912a54b",
+        "archiveName": "photo-10.webp",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/photo-10.webp",
+      "retainedBytes": 40151,
+      "retainedSha256": "1de759d1c93d2d31ff735980924c1c6fe94022b9fc474002e10b1ba7b912a54b",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "doc-image-14",
+      "originalHTTP": {
+        "id": "doc-image-14",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1138/A152_Model_Size_page_01.png",
+        "requestUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1138/A152_Model_Size_page_01.png",
+        "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1138/A152_Model_Size_page_01.png",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:50:18Z",
+        "mediaType": "image/jpg",
+        "bytes": 379331,
+        "sha256": "b650fe051af55f3d28982a78d6ad4d1d87f6cf92aaee3aa57b4009f0f3021077",
+        "archiveName": "doc-image-14.png",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/doc-image-14.png",
+      "retainedBytes": 379331,
+      "retainedSha256": "b650fe051af55f3d28982a78d6ad4d1d87f6cf92aaee3aa57b4009f0f3021077",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    },
+    {
+      "sourceId": "technical-0",
+      "originalHTTP": {
+        "id": "technical-0",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1138/A152_CN470_Sch.pdf",
+        "requestUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1138/A152_CN470_Sch.pdf",
+        "finalUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1138/A152_CN470_Sch.pdf",
+        "status": "fetched",
+        "httpStatus": 200,
+        "fetchedAt": "2026-11-28T12:50:19Z",
+        "mediaType": "application/pdf",
+        "bytes": 303970,
+        "sha256": "c0b2b499dc7ba4e27f08eb4c7854a50c554d376dea55769a057be9b11ec14f8b",
+        "archiveName": "technical-0.pdf",
+        "retention": "private-acquisition-cache-only"
+      },
+      "retainedPath": "reviewed-source/technical-0.pdf",
+      "retainedBytes": 303970,
+      "retainedSha256": "c0b2b499dc7ba4e27f08eb4c7854a50c554d376dea55769a057be9b11ec14f8b",
+      "transform": "none; original HTTP bytes",
+      "visualReview": "Reviewed all 11 current gallery images and exact Model Size image. No visible individual sample serial/IMEI/opaque code was found in these retained views. Schematic page reviewed for circuit labels; no irrelevant page footer archived. QR detector is supporting evidence only.",
+      "licenseScope": "Manufacturer source retained as product evidence; not relicensed as project MIT or claimed as project-authored artwork."
+    }
+  ],
+  "imageCodeScan": [
+    {
+      "sourceId": "photo-0",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-1",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-2",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-3",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-4",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-5",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-6",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-7",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-8",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-9",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "photo-10",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        800,
+        800
+      ]
+    },
+    {
+      "sourceId": "doc-image-14",
+      "method": "OpenCV QRCodeDetector.detectAndDecodeMulti",
+      "qrDetected": false,
+      "decodedCount": 0,
+      "dimensionsPx": [
+        5847,
+        4134
+      ]
+    }
+  ],
+  "derivedContactSheet": {
+    "path": "source-contact.webp",
+    "bytes": 86930,
+    "sha256": "73753d2daf7ff7720202112042c20aee60489d5c43764e984a973af65de73ef7",
+    "method": "Pillow RGB contact sheet from11 reviewed gallery originals; max365x308 thumbnails; source name labels; WEBP quality90/method6. Not a source photograph or calibration."
+  },
+  "publicRawHTMLOrJSON": false,
+  "modelsGenerated": 0,
+  "ready": false,
+  "countAsAdapted": false,
+  "remainingWork": [
+    "Complete per-device factory/Burner metadata investigation if an actual host firmware target is later introduced; current source roles are in software-role-findings.json. SDK/API references are not factory images.",
+    "Create per-SKU measured plan with drawing and photo estimates explicitly separated; current evidence is not a model.",
+    "Build real geometry/textures, perform actual Object3D/occlusion/UV/support/wholebounds checks, strict schema and fresh CPU states from restored actual047 isolated tree."
+  ]
+}

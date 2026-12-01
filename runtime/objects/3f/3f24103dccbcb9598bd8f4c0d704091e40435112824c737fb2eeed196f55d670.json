@@ -1,0 +1,1856 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-angle-u005",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "shell-front",
+      "role": "shell",
+      "color": "#e8e9e2",
+      "byteOffset": 0,
+      "vertexCount": 4650,
+      "boundsMm": [
+        [
+          -12.00000000429685,
+          -15.999999995390624,
+          -1.9999989749978795
+        ],
+        [
+          11.99999999570315,
+          16.000000004609376,
+          4.000000953674316
+        ]
+      ]
+    },
+    {
+      "sourceComponent": 3,
+      "name": "shell-back",
+      "role": "shell",
+      "color": "#e8e9e2",
+      "byteOffset": 111600,
+      "vertexCount": 4980,
+      "boundsMm": [
+        [
+          -12.00000000429685,
+          -15.999999995390624,
+          -3.999998927116394
+        ],
+        [
+          11.99999999570315,
+          16.000000004609376,
+          -0.3999990224838257
+        ]
+      ]
+    }
+  ],
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        1,
+        0,
+        0,
+        -353.26882935
+      ],
+      [
+        0,
+        1,
+        0,
+        -269.22348022
+      ],
+      [
+        0,
+        0,
+        1,
+        -2
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "scale": 1,
+    "note": "Keep already assembled CAD components [0, 3]; rigid center translation and original orientation. Omit spatially separated print-layout duplicates. No scaling. +Z front, +Y top, inlet at -Y."
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "duplicate print-layout part; retain assembled counterpart"
+    },
+    {
+      "index": 2,
+      "reason": "duplicate print-layout part; retain assembled counterpart"
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 32,
+    "depth": 22,
+    "unit": "mm",
+    "sourceId": "official-docs"
+  },
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      32,
+      22
+    ],
+    "potentiometers": [
+      {
+        "id": "knob",
+        "parts": [
+          "knob-grip",
+          "knob-blue-cap",
+          "knob-pointer",
+          "knob-flute-0",
+          "knob-flute-1",
+          "knob-flute-2",
+          "knob-flute-3",
+          "knob-flute-4",
+          "knob-flute-5",
+          "knob-flute-6",
+          "knob-flute-7",
+          "knob-flute-8",
+          "knob-flute-9",
+          "knob-flute-10",
+          "knob-flute-11",
+          "knob-flute-12",
+          "knob-flute-13",
+          "knob-flute-14",
+          "knob-flute-15",
+          "knob-flute-16",
+          "knob-flute-17",
+          "knob-flute-18",
+          "knob-flute-19"
+        ],
+        "centerMm": [
+          0,
+          8,
+          11.4
+        ],
+        "visualSweepRadians": 4.71238898038469,
+        "notes": "270-degree presentation range only, clockwise raises Rp/R2 by UI convention. No mechanical angle/direction calibration; nominal midpoint retains prior geometry pose."
+      }
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-case-inspection",
+        "parts": [
+          "shell-front",
+          "knob-base",
+          "potentiometer:knob"
+        ],
+        "offsetMm": [
+          32,
+          0,
+          12
+        ],
+        "sourceIds": [
+          "legacy-a-front-photo",
+          "legacy-a-oblique-photo",
+          "legacy-a-manufacturer-cad-current"
+        ],
+        "notes": "Frontshell/base andactualexistingknobpivot moveasoneviewinggroup; knobs childIDs/pivot/rotationsemantics preserved. PCB/Grove stayfixed, not certifiedremovalpath."
+      },
+      {
+        "id": "rear-case-inspection",
+        "parts": [
+          "shell-back",
+          "rear-sticker",
+          "rear-screw",
+          "rear-head-shallow-detail",
+          "rear-head-source-visible-face"
+        ],
+        "offsetMm": [
+          -32,
+          0,
+          -10
+        ],
+        "sourceIds": [
+          "legacy-a-back-photo",
+          "legacy-a-manufacturer-cad-current"
+        ],
+        "notes": "Supportedrearcover/paper/head/detail moveasone; no newpin1/wire/guestcapability."
+      }
+    ]
+  },
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          10,
+          23,
+          1
+        ],
+        "centerMm": [
+          0,
+          1,
+          0
+        ],
+        "labelSizeMm": [
+          10,
+          2.5
+        ]
+      },
+      "color": "#44494b",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ],
+      "notes": "Neutral UNKNOWN blank; 10×23×1 mm internal fit estimate avoids known mounting holes. The narrow estimate is not the actual PCB outline; no component layout is claimed."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "geometry": {
+        "centerMm": [
+          0,
+          -16,
+          0.6
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "color": "#44494b",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-14"
+      ],
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#202626",
+      "allowConnections": true,
+      "pinOrder": [
+        "gnd",
+        "vcc",
+        "signal1",
+        "signal2"
+      ],
+      "notes": "Front view: bottom inlet, x left-to-right black/red/yellow/white. Back photo is mirrored: white/yellow/red/black. Mouth at y=-16 from CAD envelope; hidden moulding depth and center z are photo estimates, not socket CAD."
+    },
+    {
+      "id": "rear-sticker",
+      "kind": "label",
+      "geometry": {
+        "sizeMm": [
+          16,
+          12
+        ],
+        "centerMm": [
+          0,
+          7,
+          -4.025
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ]
+      },
+      "color": "#44494b",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-1"
+      ],
+      "texture": "back-label.webp",
+      "notes": "Only paper rectangle; holes, plastic M5 logo and screw remain geometry."
+    },
+    {
+      "id": "rear-screw",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 1.55,
+        "depthMm": 0.25,
+        "centerMm": [
+          0,
+          -4,
+          -4.12
+        ]
+      },
+      "color": "#989b98",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ],
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.4
+      },
+      "notes": "Visible screw location from dimension drawing; screw head is approximate."
+    },
+    {
+      "id": "knob-base",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          10,
+          10,
+          0.6
+        ],
+        "centerMm": [
+          0,
+          8,
+          4.3
+        ]
+      },
+      "color": "#a6a7a0",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-grip",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 4.7,
+        "depthMm": 12.8,
+        "centerMm": [
+          0,
+          8,
+          11.4
+        ]
+      },
+      "color": "#282c2e",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-blue-cap",
+      "kind": "cylinder",
+      "geometry": {
+        "radiusMm": 3.75,
+        "depthMm": 0.3,
+        "centerMm": [
+          0,
+          8,
+          17.85
+        ]
+      },
+      "color": "#168ccc",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-pointer",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.8,
+          1.2,
+          0.02
+        ],
+        "centerMm": [
+          0,
+          11.25,
+          18.01
+        ]
+      },
+      "color": "#232629",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "legacy-a-front-photo",
+        "legacy-a-oblique-photo"
+      ],
+      "notes": "Ownsource showsblackindicatorflushwithbluecap, not.45mmraisedblock. KeepID/XYphase/pivot/270deg convention; .02±.02mm visualmark liesonbluecapsurface18mm. Markheight unmeasured, no mechanicalanglecalibration; nativeCAD untouched."
+    },
+    {
+      "id": "knob-flute-0",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          0.0,
+          12.7,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.0
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-1",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          1.4523798735622528,
+          12.469965626587221,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.3141592653589793
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-2",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          2.7625906857746236,
+          11.802379873562254,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.6283185307179586
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-3",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          3.8023798735622534,
+          10.762590685774624,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.9424777960769379
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-4",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          4.469965626587221,
+          9.452379873562252,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.2566370614359172
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-5",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          4.7,
+          8.0,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-6",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          4.469965626587222,
+          6.547620126437748,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.8849555921538759
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-7",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          3.8023798735622534,
+          5.237409314225377,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -2.199114857512855
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-8",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          2.7625906857746245,
+          4.197620126437748,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -2.5132741228718345
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-9",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          1.4523798735622533,
+          3.5300343734127786,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -2.827433388230814
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-10",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          5.755839955992561e-16,
+          3.3,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -3.141592653589793
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-11",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -1.4523798735622504,
+          3.530034373412777,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -3.455751918948772
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-12",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -2.762590685774623,
+          4.197620126437746,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -3.7699111843077517
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-13",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -3.8023798735622525,
+          5.237409314225376,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -4.084070449666731
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-14",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -4.469965626587221,
+          6.547620126437747,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -4.39822971502571
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-15",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -4.7,
+          7.999999999999999,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -4.71238898038469
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-16",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -4.469965626587222,
+          9.452379873562252,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -5.026548245743669
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-17",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -3.802379873562254,
+          10.762590685774622,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -5.340707511102648
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-18",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -2.762590685774625,
+          11.802379873562252,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -5.654866776461628
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "knob-flute-19",
+      "kind": "box",
+      "geometry": {
+        "sizeMm": [
+          0.42,
+          0.7,
+          10.3
+        ],
+        "centerMm": [
+          -1.4523798735622542,
+          12.469965626587221,
+          11.4
+        ],
+        "rotation": [
+          0,
+          0,
+          -5.969026041820607
+        ]
+      },
+      "color": "#333638",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-3",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "rear-head-shallow-detail",
+      "kind": "plate",
+      "role": "fastener",
+      "color": "#b5b9b3",
+      "material": {
+        "metalness": 0.45,
+        "roughness": 0.5
+      },
+      "geometry": {
+        "outlineMm": [
+          [
+            1.55,
+            0.0
+          ],
+          [
+            1.5367395351294062,
+            0.20231559794107995
+          ],
+          [
+            1.4971850307480559,
+            0.40116951990890715
+          ],
+          [
+            1.4320132753924946,
+            0.5931593201658891
+          ],
+          [
+            1.34233937586588,
+            0.7749999999999999
+          ],
+          [
+            1.2296976774514146,
+            0.9435802149635171
+          ],
+          [
+            1.0960155108391487,
+            1.0960155108391485
+          ],
+          [
+            0.9435802149635171,
+            1.2296976774514146
+          ],
+          [
+            0.7750000000000002,
+            1.34233937586588
+          ],
+          [
+            0.5931593201658892,
+            1.4320132753924946
+          ],
+          [
+            0.40116951990890715,
+            1.4971850307480559
+          ],
+          [
+            0.20231559794108017,
+            1.5367395351294062
+          ],
+          [
+            9.491012693391987e-17,
+            1.55
+          ],
+          [
+            -0.20231559794107998,
+            1.5367395351294062
+          ],
+          [
+            -0.401169519908907,
+            1.4971850307480559
+          ],
+          [
+            -0.5931593201658888,
+            1.4320132753924946
+          ],
+          [
+            -0.7749999999999997,
+            1.34233937586588
+          ],
+          [
+            -0.9435802149635171,
+            1.2296976774514146
+          ],
+          [
+            -1.0960155108391485,
+            1.0960155108391487
+          ],
+          [
+            -1.2296976774514143,
+            0.9435802149635174
+          ],
+          [
+            -1.34233937586588,
+            0.7749999999999999
+          ],
+          [
+            -1.4320132753924946,
+            0.5931593201658893
+          ],
+          [
+            -1.4971850307480556,
+            0.4011695199089076
+          ],
+          [
+            -1.5367395351294062,
+            0.2023155979410806
+          ],
+          [
+            -1.55,
+            1.8982025386783975e-16
+          ],
+          [
+            -1.5367395351294062,
+            -0.20231559794108026
+          ],
+          [
+            -1.4971850307480559,
+            -0.40116951990890726
+          ],
+          [
+            -1.4320132753924946,
+            -0.593159320165889
+          ],
+          [
+            -1.3423393758658801,
+            -0.7749999999999996
+          ],
+          [
+            -1.2296976774514146,
+            -0.9435802149635171
+          ],
+          [
+            -1.0960155108391494,
+            -1.096015510839148
+          ],
+          [
+            -0.9435802149635174,
+            -1.2296976774514141
+          ],
+          [
+            -0.7750000000000007,
+            -1.3423393758658795
+          ],
+          [
+            -0.5931593201658888,
+            -1.4320132753924946
+          ],
+          [
+            -0.401169519908907,
+            -1.4971850307480559
+          ],
+          [
+            -0.20231559794108003,
+            -1.5367395351294062
+          ],
+          [
+            -2.847303808017596e-16,
+            -1.55
+          ],
+          [
+            0.20231559794107948,
+            -1.5367395351294062
+          ],
+          [
+            0.4011695199089065,
+            -1.497185030748056
+          ],
+          [
+            0.5931593201658882,
+            -1.4320132753924948
+          ],
+          [
+            0.7750000000000002,
+            -1.34233937586588
+          ],
+          [
+            0.9435802149635159,
+            -1.2296976774514154
+          ],
+          [
+            1.0960155108391485,
+            -1.096015510839149
+          ],
+          [
+            1.2296976774514141,
+            -0.9435802149635174
+          ],
+          [
+            1.3423393758658795,
+            -0.7750000000000007
+          ],
+          [
+            1.4320132753924946,
+            -0.5931593201658888
+          ],
+          [
+            1.4971850307480556,
+            -0.4011695199089084
+          ],
+          [
+            1.5367395351294062,
+            -0.20231559794108012
+          ]
+        ],
+        "holesMm": [],
+        "depthMm": 0.05,
+        "centerMm": [
+          0,
+          -4,
+          -4.27
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "legacy-a-back-photo"
+      ],
+      "notes": "Retained bounded metal cap and existing head support. Previous inferred cross-shaped cut removed; drive standard and recess depth are unknown. Own unchanged rear photograph records visible appearance on a separate metal face."
+    },
+    {
+      "id": "rear-head-source-visible-face",
+      "kind": "photo-surface",
+      "role": "fastener",
+      "texture": "reference-photo-1.webp",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "legacy-a-back-photo"
+      ],
+      "geometry": {
+        "outlineMm": [
+          [
+            1.5100000000000002,
+            0.0
+          ],
+          [
+            1.4970817406744539,
+            0.1970945502522779
+          ],
+          [
+            1.4585479976964935,
+            0.39081675810480637
+          ],
+          [
+            1.3950580940920432,
+            0.5778519828712857
+          ],
+          [
+            1.3076983597145027,
+            0.755
+          ],
+          [
+            1.1979635438397653,
+            0.9192297578031683
+          ],
+          [
+            1.067731239591687,
+            1.067731239591687
+          ],
+          [
+            0.9192297578031683,
+            1.1979635438397653
+          ],
+          [
+            0.7550000000000003,
+            1.3076983597145024
+          ],
+          [
+            0.5778519828712857,
+            1.3950580940920432
+          ],
+          [
+            0.39081675810480637,
+            1.4585479976964935
+          ],
+          [
+            0.19709455025227812,
+            1.4970817406744539
+          ],
+          [
+            9.246083333562518e-17,
+            1.5100000000000002
+          ],
+          [
+            -0.19709455025227796,
+            1.4970817406744539
+          ],
+          [
+            -0.3908167581048062,
+            1.4585479976964935
+          ],
+          [
+            -0.5778519828712853,
+            1.3950580940920434
+          ],
+          [
+            -0.7549999999999998,
+            1.3076983597145027
+          ],
+          [
+            -0.9192297578031683,
+            1.1979635438397653
+          ],
+          [
+            -1.067731239591687,
+            1.067731239591687
+          ],
+          [
+            -1.197963543839765,
+            0.9192297578031686
+          ],
+          [
+            -1.3076983597145027,
+            0.755
+          ],
+          [
+            -1.3950580940920432,
+            0.5778519828712858
+          ],
+          [
+            -1.4585479976964932,
+            0.3908167581048068
+          ],
+          [
+            -1.4970817406744539,
+            0.19709455025227854
+          ],
+          [
+            -1.5100000000000002,
+            1.8492166667125037e-16
+          ],
+          [
+            -1.4970817406744539,
+            -0.1970945502522782
+          ],
+          [
+            -1.4585479976964935,
+            -0.3908167581048065
+          ],
+          [
+            -1.3950580940920434,
+            -0.5778519828712855
+          ],
+          [
+            -1.3076983597145029,
+            -0.7549999999999997
+          ],
+          [
+            -1.1979635438397653,
+            -0.9192297578031683
+          ],
+          [
+            -1.0677312395916876,
+            -1.0677312395916863
+          ],
+          [
+            -0.9192297578031686,
+            -1.1979635438397649
+          ],
+          [
+            -0.7550000000000008,
+            -1.3076983597145022
+          ],
+          [
+            -0.5778519828712853,
+            -1.3950580940920434
+          ],
+          [
+            -0.3908167581048062,
+            -1.4585479976964935
+          ],
+          [
+            -0.19709455025227798,
+            -1.4970817406744539
+          ],
+          [
+            -2.7738250000687554e-16,
+            -1.5100000000000002
+          ],
+          [
+            0.19709455025227746,
+            -1.497081740674454
+          ],
+          [
+            0.3908167581048057,
+            -1.4585479976964935
+          ],
+          [
+            0.5778519828712847,
+            -1.3950580940920436
+          ],
+          [
+            0.7550000000000003,
+            -1.3076983597145024
+          ],
+          [
+            0.9192297578031672,
+            -1.1979635438397662
+          ],
+          [
+            1.0677312395916867,
+            -1.0677312395916871
+          ],
+          [
+            1.1979635438397649,
+            -0.9192297578031686
+          ],
+          [
+            1.3076983597145022,
+            -0.7550000000000008
+          ],
+          [
+            1.3950580940920434,
+            -0.5778519828712854
+          ],
+          [
+            1.458547997696493,
+            -0.39081675810480765
+          ],
+          [
+            1.4970817406744539,
+            -0.19709455025227807
+          ]
+        ],
+        "holesMm": [],
+        "centerMm": [
+          0,
+          -4,
+          -4.305
+        ],
+        "side": "back",
+        "uvFromMm": [
+          -0.02120853101970344,
+          0,
+          0.49753604412078856,
+          0,
+          0.02120853101970344,
+          0.437600154876709
+        ]
+      },
+      "notes": "Own original image projected only inside the fitted metal head, with 1.5 source-pixel inner margin and 0.04mm cap-rim margin. Back-view X is mirrored and image Y is inverted by UV/flipY. 0.01mm rendering offset from retained cap; no paper, inferred drive geometry, physical fit or lighting calibration claim."
+    }
+  ],
+  "derivedSurfaces": [],
+  "referencePhotos": [
+    {
+      "sourceId": "photo-4",
+      "view": "front",
+      "cropXYXY": [
+        40,
+        225,
+        390,
+        575
+      ],
+      "originalFile": "reference-photo-4.webp",
+      "cropNotes": "Fixed documented ROI excludes unrelated cable/coin/packaging; original source is retained.",
+      "file": "reference-crop-front.webp",
+      "sourceSha256": "d7cfb6508f36c1a8f20d812ad11a50e779b14a14133e3f3230f446a0b48339ff"
+    },
+    {
+      "sourceId": "photo-1",
+      "view": "back",
+      "file": "reference-photo-1.webp",
+      "sourceSha256": "837ebd7aa50ed70e50db0a045a0ee0af963bd298982c7b11454af5f134705ba6"
+    },
+    {
+      "sourceId": "photo-3",
+      "view": "oblique",
+      "file": "reference-photo-3.webp",
+      "sourceSha256": "e5f4085018e47e90f8c3c876a3762c599ab1c31ae86e1f2ef961ce9aada58035"
+    }
+  ],
+  "textures": [
+    {
+      "sourceId": "photo-1",
+      "file": "back-label.webp",
+      "cropXYXY": [
+        289,
+        220,
+        510,
+        390
+      ],
+      "alphaMask": {
+        "includeRoundedRects": [
+          {
+            "xyxy": [
+              292,
+              223,
+              507,
+              387
+            ],
+            "radiusPx": 5
+          }
+        ]
+      },
+      "notes": "Paper only, independent plane; body plastic, screw, holes and M5 emboss are excluded.",
+      "sourceSha256": "837ebd7aa50ed70e50db0a045a0ee0af963bd298982c7b11454af5f134705ba6",
+      "outputPixels": [
+        221,
+        170
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 34.25076452599389,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "calibration": "Uniform scale from independent photo body height versus documented 32 mm; no mesh scaling. Front view is approximate; photographic perspective remains."
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 61,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        70,
+        -95,
+        130
+      ],
+      "span": 48,
+      "target": [
+        0,
+        0,
+        3
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -80,
+        35
+      ],
+      "span": 24,
+      "target": [
+        0,
+        -12,
+        0
+      ]
+    }
+  },
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "e29c139cbc7c80b5ccc5557e5ab8025a7a19a109",
+    "sourceUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U005_Unit_Angle/Structures/Unit_Angle.stl",
+    "sourceSha256": "d032503d8c8604bca552cb28e18e6ca044276e572d544b40403952deffac5a12",
+    "tessellation": {
+      "step": "OpenCascade 7.8.1.1; absolute deflection0.05mm, angle0.2rad, native solids plus orphan shells/faces; units converted by STEP reader to millimetres",
+      "stl": "Original triangles"
+    },
+    "sourceLicense": "MIT; Copyright (c) 2021 M5Stack; see LICENSE-M5Stack.txt",
+    "photoRights": "Official product photographs copyright M5Stack / named manufacturer. No separate open photo license verified; retained for product reference, not relicensed under project MIT.",
+    "sources": [
+      {
+        "id": "official-docs",
+        "kind": "product-page",
+        "title": "Official Unit Angle",
+        "url": "https://docs.m5stack.com/en/unit/Unit_Angle",
+        "archiveName": "official-docs.html",
+        "status": "fetched",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Angle",
+        "fetchedAt": "2026-10-26T23:50:50Z",
+        "bytes": 128816,
+        "mediaType": "text/html; charset=UTF-8",
+        "sha256": "881dfeb8194b42e6253df3e02c3c52959220e6a59eb8df35ab18d4e8cff8284c"
+      },
+      {
+        "id": "photo-0",
+        "kind": "product-photo",
+        "title": "Unit Angle image 0",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_01.webp",
+        "archiveName": "photo-0.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_01.webp",
+        "fetchedAt": "2026-10-26T23:50:51Z",
+        "bytes": 106150,
+        "mediaType": "image/webp",
+        "sha256": "18286326c79ed6d161b05bf3ae7a67e6f0300a74edac5caf565da9208f5e8c67"
+      },
+      {
+        "id": "photo-1",
+        "kind": "product-photo",
+        "title": "Unit Angle image 1",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_02.webp",
+        "archiveName": "photo-1.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_02.webp",
+        "fetchedAt": "2026-10-26T23:50:51Z",
+        "bytes": 34766,
+        "mediaType": "image/webp",
+        "sha256": "837ebd7aa50ed70e50db0a045a0ee0af963bd298982c7b11454af5f134705ba6"
+      },
+      {
+        "id": "photo-3",
+        "kind": "product-photo",
+        "title": "Unit Angle image 3",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_05.webp",
+        "archiveName": "photo-3.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_05.webp",
+        "fetchedAt": "2026-10-26T23:50:50Z",
+        "bytes": 35144,
+        "mediaType": "image/webp",
+        "sha256": "e5f4085018e47e90f8c3c876a3762c599ab1c31ae86e1f2ef961ce9aada58035"
+      },
+      {
+        "id": "photo-4",
+        "kind": "product-photo",
+        "title": "Unit Angle image 4",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_06.webp",
+        "archiveName": "photo-4.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_06.webp",
+        "fetchedAt": "2026-10-26T23:50:50Z",
+        "bytes": 52912,
+        "mediaType": "image/webp",
+        "sha256": "d7cfb6508f36c1a8f20d812ad11a50e779b14a14133e3f3230f446a0b48339ff"
+      },
+      {
+        "id": "photo-12",
+        "kind": "schematic",
+        "title": "Schematics image 12",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Sche.jpg",
+        "archiveName": "photo-12.jpg",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Sche.jpg",
+        "fetchedAt": "2026-10-26T23:50:51Z",
+        "bytes": 829824,
+        "mediaType": "image/jpg",
+        "sha256": "874d0912c82b1a0ce63d2bb1e3fee96f311a91832b47a07d64fd99cfaaeeeed2"
+      },
+      {
+        "id": "photo-13",
+        "kind": "schematic",
+        "title": "Schematics image 13",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_sch_02.webp",
+        "archiveName": "photo-13.webp",
+        "status": "fetched",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_sch_02.webp",
+        "fetchedAt": "2026-10-26T23:50:51Z",
+        "bytes": 18016,
+        "mediaType": "image/webp",
+        "sha256": "64d6af1fd1e63f29c0b823ff634b2e935e65e5064f07ce9cc9aadb0a96cf72c6"
+      },
+      {
+        "id": "photo-14",
+        "kind": "dimension-drawing",
+        "title": "Model Size image 14",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Model_Size_page_01.png",
+        "archiveName": "photo-14.png",
+        "status": "fetched",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Model_Size_page_01.png",
+        "fetchedAt": "2026-10-26T23:50:51Z",
+        "bytes": 345759,
+        "mediaType": "image/jpg",
+        "sha256": "04f501deb4394853a90dcb775e2b461b5077f2d5023a7928db552fa83ef96180"
+      },
+      {
+        "id": "manufacturer-cad",
+        "kind": "manufacturer-cad",
+        "title": "Official U005 STL",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U005_Unit_Angle/Structures/Unit_Angle.stl",
+        "archiveName": "source.stl",
+        "status": "fetched",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U005_Unit_Angle/Structures/Unit_Angle.stl",
+        "fetchedAt": "2026-10-26T23:50:51Z",
+        "bytes": 321084,
+        "mediaType": "application/octet-stream",
+        "sha256": "d032503d8c8604bca552cb28e18e6ca044276e572d544b40403952deffac5a12"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "mediaType": "text/plain; charset=utf-8",
+        "fetchedAt": "2026-10-26T16:50:07Z",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "id": "cad-license",
+        "title": "M5_Hardware MIT license",
+        "kind": "license",
+        "status": "fetched",
+        "archiveName": "license.txt"
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_06.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_06.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:44:07Z",
+        "sha256": "d7cfb6508f36c1a8f20d812ad11a50e779b14a14133e3f3230f446a0b48339ff",
+        "bytes": 52912,
+        "mediaType": "image/webp",
+        "id": "legacy-a-front-photo",
+        "title": "Fresh exactU005 front-photo",
+        "archiveName": "reference-photo-4.webp",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_02.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_02.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:43:58Z",
+        "sha256": "837ebd7aa50ed70e50db0a045a0ee0af963bd298982c7b11454af5f134705ba6",
+        "bytes": 34766,
+        "mediaType": "image/webp",
+        "id": "legacy-a-back-photo",
+        "title": "Fresh exactU005 back-photo",
+        "archiveName": "reference-photo-1.webp",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_05.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_05.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:43:59Z",
+        "sha256": "e5f4085018e47e90f8c3c876a3762c599ab1c31ae86e1f2ef961ce9aada58035",
+        "bytes": 35144,
+        "mediaType": "image/webp",
+        "id": "legacy-a-oblique-photo",
+        "title": "Fresh exactU005 oblique-photo",
+        "archiveName": "reference-photo-3.webp",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_01.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_01.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:43:59Z",
+        "sha256": "18286326c79ed6d161b05bf3ae7a67e6f0300a74edac5caf565da9208f5e8c67",
+        "bytes": 106150,
+        "mediaType": "image/webp",
+        "id": "legacy-a-included-resources-photo",
+        "title": "Fresh exactU005 included-resources-photo",
+        "archiveName": "reference-photo-0.webp",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Sche.jpg",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Sche.jpg",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:46:15Z",
+        "sha256": "874d0912c82b1a0ce63d2bb1e3fee96f311a91832b47a07d64fd99cfaaeeeed2",
+        "bytes": 829824,
+        "mediaType": "image/jpg",
+        "id": "legacy-a-schematic-image",
+        "title": "Fresh exactU005 schematic-image",
+        "archiveName": "reference-photo-12.jpg",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": [{\"id\": \"article-image-6\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Sche.jpg\", \"archiveName\": \"article-image-6.jpg\", \"kind\": \"documentation-image\", \"attemptedAt\": \"2026-11-27T12:43:59Z\", \"status\": \"failed\", \"error\": \"HTTP Error 503: Service Unavailable\"}]}"
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_sch_02.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/angle/angle_sch_02.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:44:05Z",
+        "sha256": "64d6af1fd1e63f29c0b823ff634b2e935e65e5064f07ce9cc9aadb0a96cf72c6",
+        "bytes": 18016,
+        "mediaType": "image/webp",
+        "id": "legacy-a-schematic-alternate-image",
+        "title": "Fresh exactU005 schematic-alternate-image",
+        "archiveName": "reference-photo-13.webp",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Model_Size_page_01.png",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/800/U005_Model_Size_page_01.png",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:44:15Z",
+        "sha256": "04f501deb4394853a90dcb775e2b461b5077f2d5023a7928db552fa83ef96180",
+        "bytes": 345759,
+        "mediaType": "image/jpg",
+        "id": "legacy-a-dimension-image",
+        "title": "Fresh exactU005 dimension-image",
+        "archiveName": "reference-photo-14.png",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U005_Unit_Angle/Structures/Unit_Angle.stl",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U005_Unit_Angle/Structures/Unit_Angle.stl",
+        "kind": "manufacturer-cad",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:43:51Z",
+        "sha256": "d032503d8c8604bca552cb28e18e6ca044276e572d544b40403952deffac5a12",
+        "bytes": 321084,
+        "mediaType": "application/octet-stream",
+        "id": "legacy-a-manufacturer-cad",
+        "title": "Fresh exactU005 manufacturer-cad",
+        "archiveName": "source.stl",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U005_Unit_Angle/Structures/Unit_Angle.stl",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U005_Unit_Angle/Structures/Unit_Angle.stl",
+        "kind": "manufacturer-cad",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:43:51Z",
+        "sha256": "d032503d8c8604bca552cb28e18e6ca044276e572d544b40403952deffac5a12",
+        "bytes": 321084,
+        "mediaType": "application/octet-stream",
+        "id": "legacy-a-manufacturer-cad-current",
+        "title": "Fresh exactU005 manufacturer-cad-current",
+        "archiveName": "source.stl",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "kind": "license",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:43:51Z",
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "bytes": 1063,
+        "mediaType": "text/plain",
+        "id": "legacy-a-cad-license",
+        "title": "Fresh exactU005 cad-license",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+        "kind": "license",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:43:51Z",
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "bytes": 1063,
+        "mediaType": "text/plain",
+        "id": "legacy-a-cad-license-current",
+        "title": "Fresh exactU005 cad-license-current",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "notes": "{\"description\": \"Freshly acquired bytes equal retainedartifact; oldreceipts preserved.\", \"priorAttempts\": []}"
+      },
+      {
+        "id": "legacy-a-official-docs",
+        "title": "Fresh U005 exactSKU technicalextract",
+        "kind": "product-documentation-extract",
+        "url": "https://docs.m5stack.com/en/unit/Unit_Angle",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Angle",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T12:43:45Z",
+        "archiveName": "legacy-a-official-docs.json",
+        "sha256": "5a60cc9768cf9c511534ca1ed43646e4e26550b7e0f1fc78feb232d8af003f01",
+        "bytes": 1759,
+        "mediaType": "application/json",
+        "notes": "{\"rawAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/unit/Unit_Angle\", \"archiveName\": \"official-docs.html\", \"kind\": \"product-documentation\", \"attemptedAt\": \"2026-11-27T12:43:37Z\", \"status\": \"fetched\", \"resolvedUrl\": \"https://docs.m5stack.com/en/unit/Unit_Angle\", \"fetchedAt\": \"2026-11-27T12:43:45Z\", \"bytes\": 133245, \"sha256\": \"983a9eb81ae5cdc74b277efa6b4b917c43f31134c22328c0ac090382e29cc166\", \"mediaType\": \"text/html\"}, \"redaction\": \"Sharedfooter/contact omitted; exactSKU tables/includes/technicallinks retained.\"}"
+      }
+    ],
+    "legacyVisualReview": {
+      "recipe": "legacy-a-visual-recipe.json",
+      "recipeSha256": "8ac556d8cef124f3e85949066b717ae7ef2d83a268cee5ce1442ab8be89956ed",
+      "builder": "tools/rebuild-m5-legacy-visual-review-v6.py",
+      "builderSha256": "d967eab33cc8f350968211d203ebda2c2b7fc75784021af4341e4106f663f99e",
+      "retainedNativeInputSha256": "e05cd209467e06ef9dea754e4249ef1962ba29d1ec61d7744e10c380fda33a94",
+      "generatedPartTranslations": [],
+      "rawStlFacetProofSha256": "72f98067bc04416f4456acdea18e2b9d59cd2f59ae238e4a34cba641015e2a9f",
+      "derivedOverrides": [
+        "knob-pointer"
+      ],
+      "additionalDerivedParts": [
+        "rear-head-shallow-detail",
+        "rear-head-source-visible-face"
+      ],
+      "generatedTextures": [],
+      "scope": "Source/visual metadata and explicitinspection arrangement only; sourceverifiednative buffers, interactionIDs, LEDzones/knob geometry and existing guest capability retained. No newpin1/guest/hardware/GPUcertification."
+    }
+  },
+  "limitations": [
+    "已支持 StopWatch Port A 白线 G11 / ADC2_CH0：官方 10k 标称曲线，实际由客体 ADC 驱动采样；需客体开启 Grove 5V。",
+    "官网两张电路图的 R1=4.7k/10k 不一致，三端绘法与所示公式也有差异；本模型明确采用公布的 Uo=5000mV×Rp/(Rp+10k)，不声称代表所有实物版次。",
+    "输入 position/value 为 Rp/R2 的归一化值，机械转角和顺逆方向未实机校准；3D 转角仅作操作展示。",
+    "断开和断电按 0V 数字边界处理；未模拟悬空噪声、阻抗、RC、ADC 非线性误差及实物校准。",
+    "厂家 STL 保留原始尺寸，打印排版重复件已剔除；插座、螺钉及无 CAD 的外露部件为照片近似。",
+    "未公开 PCB 布局，内部采用 UNKNOWN 占位；贴纸使用官方照片真实印刷区域。",
+    "螺钉头纹和无厂家 CAD 的旋钮为简化，照片视角存在透视误差，不声称完整 1:1 通过。"
+  ],
+  "artifacts": {
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "back-label.webp": "bae72afde2380f26ca9f3c9428e650cafe3db00bc2417623fd4f51f280270b6c",
+    "geometry.bin": "e05cd209467e06ef9dea754e4249ef1962ba29d1ec61d7744e10c380fda33a94",
+    "legacy-a-baseline-knowledge.json": "2e862cc5c27cde8ddfc64d348fc7547aba022c94b2fe81e065a6275f08fc4077",
+    "legacy-a-baseline-model.json": "48e01ada4620bcbbf988f223a8c46e9c864a595b9c60a9927bdd90506a4b746f",
+    "legacy-a-baseline-plan.json": "eb3b90cb19a69aee5bd9aea7eaca3e9adabf5a5802fafdd849c1391830b22ba1",
+    "legacy-a-official-docs.json": "5a60cc9768cf9c511534ca1ed43646e4e26550b7e0f1fc78feb232d8af003f01",
+    "legacy-a-visual-recipe.json": "8ac556d8cef124f3e85949066b717ae7ef2d83a268cee5ce1442ab8be89956ed",
+    "reference-crop-front.webp": "92d0581fa2be4775b51f57182f39118ab9f97d04849ab0c561cdb408df55d344",
+    "reference-photo-0.webp": "18286326c79ed6d161b05bf3ae7a67e6f0300a74edac5caf565da9208f5e8c67",
+    "reference-photo-1.webp": "837ebd7aa50ed70e50db0a045a0ee0af963bd298982c7b11454af5f134705ba6",
+    "reference-photo-12.jpg": "874d0912c82b1a0ce63d2bb1e3fee96f311a91832b47a07d64fd99cfaaeeeed2",
+    "reference-photo-13.webp": "64d6af1fd1e63f29c0b823ff634b2e935e65e5064f07ce9cc9aadb0a96cf72c6",
+    "reference-photo-14.png": "04f501deb4394853a90dcb775e2b461b5077f2d5023a7928db552fa83ef96180",
+    "reference-photo-3.webp": "e5f4085018e47e90f8c3c876a3762c599ab1c31ae86e1f2ef961ce9aada58035",
+    "reference-photo-4.webp": "d7cfb6508f36c1a8f20d812ad11a50e779b14a14133e3f3230f446a0b48339ff",
+    "source.stl": "d032503d8c8604bca552cb28e18e6ca044276e572d544b40403952deffac5a12"
+  }
+}
