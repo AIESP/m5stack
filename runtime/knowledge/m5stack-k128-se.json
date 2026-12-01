@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-23T05:25:46Z",
+  "updatedAt": "2026-12-01T12:45:00Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -835,6 +835,223 @@
         "checked-factory-image"
       ],
       "group": "firmware"
+    },
+    {
+      "id": "physical-mouth-review-20261201",
+      "label": "实体口沿与稳定接口映射",
+      "group": "mechanical",
+      "value": {
+        "modelSha256": "9a12947ad6115ddc72224bfa59fa2b8981978331c2c41560e5af9190d13d1058",
+        "ports": [
+          {
+            "portId": "port-a",
+            "modelAnchorId": "grove-a",
+            "modelAnchorType": "HY2.0-4P",
+            "frame": {
+              "rootCenterMm": [
+                -27.03,
+                -14,
+                -0.87
+              ],
+              "eulerXYZrad": [
+                0,
+                -1.5707963267948966,
+                1.5707963267948966
+              ],
+              "connectorType": "HY2.0-4P",
+              "sourceIds": [
+                "product-photo-4320b335d4"
+              ]
+            },
+            "allowConnections": false
+          },
+          {
+            "portId": "micro-sd",
+            "modelAnchorId": "micro-sd",
+            "modelAnchorType": "microSD",
+            "frame": {
+              "rootCenterMm": [
+                -6.6,
+                -27,
+                0.3
+              ],
+              "eulerXYZrad": [
+                1.5707963267948966,
+                0,
+                0
+              ],
+              "connectorType": "microSD",
+              "sourceIds": [
+                "manufacturer-cad-24a13c9912",
+                "product-photo-368eb5776a"
+              ]
+            },
+            "allowConnections": false
+          },
+          {
+            "portId": "m5-bus",
+            "modelAnchorId": "m5-bus",
+            "modelAnchorType": "M-BUS",
+            "frame": {
+              "id": "m5-bus",
+              "type": "M-BUS",
+              "parentPart": "pcb-main",
+              "positionMm": [
+                18.57,
+                0,
+                -8.25
+              ],
+              "normal": [
+                0,
+                0,
+                -1
+              ],
+              "tangent": [
+                0,
+                1,
+                0
+              ],
+              "sourceIds": [
+                "product-photo-774eb24563",
+                "manufacturer-cad-24a13c9912"
+              ],
+              "allowConnections": false,
+              "basis": "image-measurement",
+              "notes": "Existing30 individual female socket mouths are retained. Exact rear photo independently puts aggregate center near[18.83,0.17]mm; residual≈0.31mm within predeclared±0.8mm photo uncertainty. Rear plane is sourcez-8.25mm. Pin1 and complete mating unverified."
+            },
+            "allowConnections": false
+          },
+          {
+            "portId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C",
+            "frame": {
+              "rootCenterMm": [
+                -27.03,
+                0,
+                0.1
+              ],
+              "eulerXYZrad": [
+                0,
+                -1.5707963267948966,
+                1.5707963267948966
+              ],
+              "connectorType": "USB-C",
+              "sourceIds": [
+                "product-photo-4320b335d4"
+              ]
+            },
+            "allowConnections": false
+          }
+        ],
+        "status": "source-bound observing frames; pin1/complete mating unverified"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "product-photo-1e2f137118",
+        "product-photo-774eb24563",
+        "product-photo-368eb5776a",
+        "product-photo-72ae2aefdc",
+        "product-photo-3734ff3126",
+        "product-photo-4320b335d4",
+        "manufacturer-cad-24a13c9912"
+      ],
+      "method": "Explicit existing graph IDs matched to actual model connector mouth objects; source CAD/photo frame checks, root rotation, explosion and reset recorded in cores3-flat-browser.json.",
+      "uncertainty": "CAD centers follow retained source coordinates; photo location/hidden housing dimensions are estimates. Pin1, full mating and board tolerances unverified."
+    },
+    {
+      "id": "screen-shell-fit-20261201",
+      "label": "屏幕有效区、模组周边与外壳开口",
+      "group": "mechanical",
+      "value": {
+        "screen": {
+          "sizeMm": [
+            40.6,
+            30.5
+          ],
+          "positionMm": [
+            0,
+            0,
+            8.27
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "basis": "image-measurement",
+          "sourceIds": [
+            "official-docs",
+            "product-photo-1e2f137118"
+          ],
+          "notes": "Own orthographic manufacturer front photo places the LCD window at body center. Previous+2.5/+2.8mm offset rejected. Retained nominal active size; independent center uncertainty±0.5mm, not a manufacturing-tolerance claim."
+        },
+        "sourceEvidence": "cores3-flat-source-check.json",
+        "finalModelSha256": "9a12947ad6115ddc72224bfa59fa2b8981978331c2c41560e5af9190d13d1058",
+        "staticSourcePhotoOverFramebuffer": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-24a13c9912",
+        "product-photo-1e2f137118"
+      ],
+      "method": "Native aperture sections and independent exact-SKU front-photo landmarks, followed by actual renderer aperture/active-area rays and rotated/exploded/reset fit checks. See cores3-flat-source-check.json and frozen browser evidence.",
+      "uncertainty": "CoreS3 SE/Lite photo center±0.5mm; Cardputer photo/CAD-constrained active footprint is estimated, nominal diagonal is not a module drawing. Hidden glass/backing thickness and manufacturing tolerances unverified."
+    },
+    {
+      "id": "standalone-external-ports-20261201",
+      "label": "SE 单机端口与旧 B/C 身份",
+      "group": "mechanical",
+      "value": {
+        "externalGroveIds": [
+          "port-a"
+        ],
+        "legacySignalIds": [
+          "port-b",
+          "port-c"
+        ],
+        "discreteBCSockets": false,
+        "MbusSignalsRetained": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "product-photo-774eb24563",
+        "product-photo-4320b335d4",
+        "product-photo-368eb5776a",
+        "product-photo-72ae2aefdc",
+        "product-photo-3734ff3126"
+      ],
+      "method": "Independent complete standalone SE exterior gallery and Includes; original B/C graph IDs/electrical table retained as internal legacy entries.",
+      "uncertainty": "Gallery establishes standalone casing has no separate B/C Grove sockets; no claim that B/C electrical signals are absent from M-BUS."
+    },
+    {
+      "id": "cores3-se-mbus-compound-mouth-observation-20261201",
+      "label": "M-BUS复合口观察采样",
+      "group": "mechanical",
+      "value": {
+        "previousModelSha256": "18675bef82b5411debf9e8a081c9ea69aa558d06d4e0fbef2f7c04c2bbc7c2a0",
+        "modelSha256": "9a12947ad6115ddc72224bfa59fa2b8981978331c2c41560e5af9190d13d1058",
+        "sourcePlan": "cores3-se-mbus-after-plan.json",
+        "sampleCount": 150,
+        "holeCount": 30,
+        "sampleFrame": "Absolute parentPart pcb-main local mm, same frame as positionMm; do not apply anchor rotation or offset.",
+        "datumNormalAndGeometryUnchanged": true,
+        "limits": [
+          "Proxy contact layout and full mating remain unverified.",
+          "Header center datum is intentionally not a bore.",
+          "Lite already receives150 samples from generic header loader; no duplicate Lite metadata anchor or asset rewrite.",
+          "Transparent paper ray hits require alpha-aware visibility; check separately in real browser."
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "product-photo-774eb24563",
+        "manufacturer-cad-24a13c9912"
+      ],
+      "method": "Derive 30 bore centers from paired L/R/T/B bars of retained source-backed 2x15 female proxy; sample each center plus +/-0.3mm along modelX/Y. Existing exact-SKU rear photo/CAD source IDs preserved.",
+      "uncertainty": "孔内采样基于有来源的代理排孔，位置±0.8mm；并非原生触点布局或插合公差认证。"
     }
   ],
   "revisions": [],
@@ -851,7 +1068,8 @@
       "bytes": 150247,
       "mediaType": "text/html",
       "archiveName": "official-docs.html",
-      "notes": "Reused actual corpus receipt 2026-10-26T15:19:22.786119Z; no new fetch timestamp invented."
+      "notes": "Reused actual corpus receipt 2026-10-26T15:19:22.786119Z; no new fetch timestamp invented.",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "manufacturer-source-ac277aafd2",
@@ -889,7 +1107,8 @@
       "fetchedAt": "2026-10-26T17:25:38Z",
       "bytes": 1435084,
       "mediaType": "application/octet-stream",
-      "sha256": "529349b80662f2bb83e87a3d59075d91ab54aa3e2d5356d72d69fded36767354"
+      "sha256": "529349b80662f2bb83e87a3d59075d91ab54aa3e2d5356d72d69fded36767354",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-4d3f2689b0",
@@ -903,7 +1122,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 82824,
       "mediaType": "image/webp",
-      "sha256": "5705df7b02dab76565d4bc098014a118317e86876d29c1ac050812b401e33695"
+      "sha256": "5705df7b02dab76565d4bc098014a118317e86876d29c1ac050812b401e33695",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-1e2f137118",
@@ -917,7 +1137,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 15716,
       "mediaType": "image/webp",
-      "sha256": "8beaaa7cbd1b63b1e0eb41829b3cb79baab9c534435b3b50638832cfdace4167"
+      "sha256": "8beaaa7cbd1b63b1e0eb41829b3cb79baab9c534435b3b50638832cfdace4167",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-4b65e863d2",
@@ -931,7 +1152,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 25112,
       "mediaType": "image/webp",
-      "sha256": "87dcf4a012b3fc790e5c0b8fd0185a782af30cf6c1f24fa11402b5a525e41838"
+      "sha256": "87dcf4a012b3fc790e5c0b8fd0185a782af30cf6c1f24fa11402b5a525e41838",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-71eec8d4bc",
@@ -945,7 +1167,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 32317,
       "mediaType": "image/jpg",
-      "sha256": "61851a02338e62a25e879b9efbe7501ff1c2dd433032d436a745ea98e85d1af0"
+      "sha256": "61851a02338e62a25e879b9efbe7501ff1c2dd433032d436a745ea98e85d1af0",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-774eb24563",
@@ -959,7 +1182,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 91254,
       "mediaType": "image/jpg",
-      "sha256": "19710c9bda5da1aff367bc697e07892dcc3c2141659b1413d26c6a96645e5bc9"
+      "sha256": "19710c9bda5da1aff367bc697e07892dcc3c2141659b1413d26c6a96645e5bc9",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-80b91a88f6",
@@ -973,7 +1197,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 88523,
       "mediaType": "image/jpg",
-      "sha256": "4c82b6cc3de5a2448f5e48755935188e30420026f7481d00d5bc241ddf3cf411"
+      "sha256": "4c82b6cc3de5a2448f5e48755935188e30420026f7481d00d5bc241ddf3cf411",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-368eb5776a",
@@ -987,7 +1212,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 22624,
       "mediaType": "image/jpg",
-      "sha256": "520e065315ba00f2a45e9a539b3dd0cc03623fbad3526d3533619e27097c198a"
+      "sha256": "520e065315ba00f2a45e9a539b3dd0cc03623fbad3526d3533619e27097c198a",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-72ae2aefdc",
@@ -1001,7 +1227,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 31489,
       "mediaType": "image/jpg",
-      "sha256": "7fce2a0efe13e224d754a6b22bdb604e8869b98a144aa0a2d086e6229d3240e2"
+      "sha256": "7fce2a0efe13e224d754a6b22bdb604e8869b98a144aa0a2d086e6229d3240e2",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-3734ff3126",
@@ -1015,7 +1242,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 27045,
       "mediaType": "image/jpg",
-      "sha256": "906e56cba519e4b1d15246fa1fdd27ecad6139d4375b2853b3ed201e05a7d878"
+      "sha256": "906e56cba519e4b1d15246fa1fdd27ecad6139d4375b2853b3ed201e05a7d878",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-4320b335d4",
@@ -1029,7 +1257,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 50622,
       "mediaType": "image/jpg",
-      "sha256": "91119545b3e44d75195f1af47e465ebd9ad68e5fdd9c1c0d0f9607b34093beff"
+      "sha256": "91119545b3e44d75195f1af47e465ebd9ad68e5fdd9c1c0d0f9607b34093beff",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-68d596b163",
@@ -1043,7 +1272,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 168948,
       "mediaType": "image/jpg",
-      "sha256": "f32a3965d1a8883f890f909be5a8c3c6d770e40e8455935692503cce28e0a784"
+      "sha256": "f32a3965d1a8883f890f909be5a8c3c6d770e40e8455935692503cce28e0a784",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-fbf48b2dca",
@@ -1057,7 +1287,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 424602,
       "mediaType": "image/jpg",
-      "sha256": "67b15f2e0d59864c62e0fe872e9e73924229047389ec81a661b5c4d35b5e5398"
+      "sha256": "67b15f2e0d59864c62e0fe872e9e73924229047389ec81a661b5c4d35b5e5398",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "schematic-a1055e4b58",
@@ -1071,7 +1302,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 1353846,
       "mediaType": "application/pdf",
-      "sha256": "ff105808b6073ab487c63e0af776418a58bcf386c2b63f97e3083f5698847e2f"
+      "sha256": "ff105808b6073ab487c63e0af776418a58bcf386c2b63f97e3083f5698847e2f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-50a1773b20",
@@ -1085,7 +1317,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 87486,
       "mediaType": "application/pdf",
-      "sha256": "e2a72bdaf3d09cd7addb24fe39750675dfb282c514a172a0e67ffa2d32419dff"
+      "sha256": "e2a72bdaf3d09cd7addb24fe39750675dfb282c514a172a0e67ffa2d32419dff",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-c81917c05f",
@@ -1099,7 +1332,8 @@
       "fetchedAt": "2026-10-26T17:25:37Z",
       "bytes": 15492072,
       "mediaType": "application/pdf",
-      "sha256": "56b8f499290a58fdaed610647c316ab26a081c75421fcbca055e333a5de3c818"
+      "sha256": "56b8f499290a58fdaed610647c316ab26a081c75421fcbca055e333a5de3c818",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-f4b130d53d",
@@ -1113,7 +1347,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 1058784,
       "mediaType": "application/pdf",
-      "sha256": "909a13dcd8770835914ef0de0cb5a44aba6d4312daf1d99768e0dab65f0e87e6"
+      "sha256": "909a13dcd8770835914ef0de0cb5a44aba6d4312daf1d99768e0dab65f0e87e6",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-4cd8579789",
@@ -1127,7 +1362,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 793766,
       "mediaType": "application/pdf",
-      "sha256": "f8555ebbe9ab43ed2fafd8cfb56350ef9a8a83e1bff98ebaed287bdae038bcfa"
+      "sha256": "f8555ebbe9ab43ed2fafd8cfb56350ef9a8a83e1bff98ebaed287bdae038bcfa",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-f594c96ffe",
@@ -1141,7 +1377,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 1586117,
       "mediaType": "application/pdf",
-      "sha256": "421011983c56034e1074d28e22826e8414d55f8dc5344cd67967942e3bc8b8d9"
+      "sha256": "421011983c56034e1074d28e22826e8414d55f8dc5344cd67967942e3bc8b8d9",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-4d09943bf0",
@@ -1155,7 +1392,8 @@
       "fetchedAt": "2026-10-26T17:25:36Z",
       "bytes": 1395511,
       "mediaType": "application/pdf",
-      "sha256": "d9060b2d8a19f4bcb85c5e116458dfd53973d9ddfd26b334ff8b149be064a9bf"
+      "sha256": "d9060b2d8a19f4bcb85c5e116458dfd53973d9ddfd26b334ff8b149be064a9bf",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-4052b8b4df",
@@ -1169,7 +1407,8 @@
       "fetchedAt": "2026-10-26T17:25:37Z",
       "bytes": 1452734,
       "mediaType": "application/pdf",
-      "sha256": "91c171524f683581f0840cefa57be9f579d93b9b83bb46a62f05a43bf2aff9e5"
+      "sha256": "91c171524f683581f0840cefa57be9f579d93b9b83bb46a62f05a43bf2aff9e5",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
@@ -1182,7 +1421,8 @@
       "title": "M5_Hardware MIT license",
       "kind": "license",
       "status": "fetched",
-      "archiveName": "license.txt"
+      "archiveName": "license.txt",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "runtime-product-docs",
@@ -1195,7 +1435,8 @@
       "bytes": 154418,
       "sha256": "afcc1bd72855bcb2d911319ef7621c358c272b7bfe4ebb08f8264a3f3dee5b9d",
       "kind": "official-product-document",
-      "archiveName": "cores3-se.html"
+      "archiveName": "cores3-se.html",
+      "checkedAt": "2026-11-23"
     },
     {
       "id": "core-runtime-schematic",
@@ -1208,7 +1449,8 @@
       "bytes": 1353846,
       "sha256": "ff105808b6073ab487c63e0af776418a58bcf386c2b63f97e3083f5698847e2f",
       "kind": "official-schematic",
-      "archiveName": "se-sch.pdf"
+      "archiveName": "se-sch.pdf",
+      "checkedAt": "2026-11-23"
     },
     {
       "id": "axp2101-v1",
@@ -1221,7 +1463,8 @@
       "bytes": 1586117,
       "sha256": "421011983c56034e1074d28e22826e8414d55f8dc5344cd67967942e3bc8b8d9",
       "kind": "manufacturer-datasheet",
-      "archiveName": "axp2101.pdf"
+      "archiveName": "axp2101.pdf",
+      "checkedAt": "2026-11-23"
     },
     {
       "id": "aw9523b-datasheet",
@@ -1234,7 +1477,8 @@
       "bytes": 1452734,
       "sha256": "91c171524f683581f0840cefa57be9f579d93b9b83bb46a62f05a43bf2aff9e5",
       "kind": "manufacturer-datasheet",
-      "archiveName": "aw9523b.pdf"
+      "archiveName": "aw9523b.pdf",
+      "checkedAt": "2026-11-23"
     },
     {
       "id": "checked-factory-image",
@@ -1247,7 +1491,23 @@
       "bytes": 6072032,
       "sha256": "c6990a38bd3c42ab85ad77d377ebf47118b43a126c7623022e102f9f4d60063a",
       "kind": "manufacturer-firmware",
-      "archiveName": "m5stack-k128-se-official-reference.bin"
+      "archiveName": "m5stack-k128-se-official-reference.bin",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "id": "official-accessory-bus-pinmap",
+      "url": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "finalUrl": "https://docs.m5stack.com/compatible/product_core_define.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:10:37.347076Z",
+      "bytes": 19892,
+      "sha256": "d063eb9871a25f0e5399a1bcb80c3e6e59179fc47b07ac919747e6e67cb7ab4e",
+      "mediaType": "application/json",
+      "title": "M5Stack exact-SKU accessory bus pin data: K128-SE",
+      "checkedAt": "2026-11-26",
+      "kind": "official-compatibility-pin-data",
+      "archiveName": "product_core_define.json",
+      "notes": "Archive filename assigned by actual2026-12-01 hash-matching re-fetch; historical2026-11-26 acquisition instant preserved. Independent recheck receipt:sources/combined-core-pinmap-receipt.json."
     }
   ],
   "assets": [
@@ -1268,7 +1528,8 @@
       "id": "product-photo-1e2f137118",
       "sourceId": "product-photo-1e2f137118",
       "role": "product-photo",
-      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5CORES3%20SE/7.webp"
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5CORES3%20SE/7.webp",
+      "localUrl": "./assets/m5stack-k128-se/reference-product-photo-1e2f137118.webp"
     },
     {
       "id": "product-photo-4b65e863d2",
@@ -1286,7 +1547,8 @@
       "id": "product-photo-774eb24563",
       "sourceId": "product-photo-774eb24563",
       "role": "product-photo",
-      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/498/K128-SE_02.jpg"
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/498/K128-SE_02.jpg",
+      "localUrl": "./assets/m5stack-k128-se/reference-product-photo-774eb24563.jpg"
     },
     {
       "id": "product-photo-80b91a88f6",
@@ -1298,7 +1560,8 @@
       "id": "product-photo-368eb5776a",
       "sourceId": "product-photo-368eb5776a",
       "role": "product-photo",
-      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/498/K128-SE_04.jpg"
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/498/K128-SE_04.jpg",
+      "localUrl": "./assets/m5stack-k128-se/reference-product-photo-368eb5776a.jpg"
     },
     {
       "id": "product-photo-72ae2aefdc",
@@ -1316,7 +1579,8 @@
       "id": "product-photo-4320b335d4",
       "sourceId": "product-photo-4320b335d4",
       "role": "product-photo",
-      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/498/K128-SE_07.jpg"
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/498/K128-SE_07.jpg",
+      "localUrl": "./assets/m5stack-k128-se/reference-product-photo-4320b335d4.jpg"
     },
     {
       "id": "product-photo-68d596b163",
@@ -1399,12 +1663,30 @@
         "manufacturer-cad-24a13c9912"
       ],
       "notes": "No complete populated PCB layout or Gerber verified in the audited files. A manufacturer mechanical board outline, when present, does not establish every component or copper trace. Unknown internals remain a neutral UNKNOWN placeholder."
+    },
+    {
+      "id": "hidden-port-mechanics-20261201",
+      "label": "隐藏机械尺寸、针序与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "product-photo-1e2f137118",
+        "product-photo-774eb24563",
+        "product-photo-368eb5776a",
+        "product-photo-72ae2aefdc",
+        "product-photo-3734ff3126",
+        "product-photo-4320b335d4",
+        "manufacturer-cad-24a13c9912"
+      ],
+      "notes": "Visible mouth/source binding does not establish populated PCB layout, exact hidden holder/depth, geometric pin1, screen stack manufacturing tolerances or complete mating. Removable core pads/docks remain uncalibrated on Cardputer models."
     }
   ],
   "collectionNotes": [
     "Specification and pin-map rows preserve factual parameters from the exact documented product, not sibling SKUs.",
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
-    "运行模型、电气路径与固件试运行证据见 docs/platform/cores3-runtime.md。"
+    "运行模型、电气路径与固件试运行证据见 docs/platform/cores3-runtime.md。",
+    "2026-12-01：采用冻结的实体口沿与屏壳修复；模型观察锚点不授予连线、固件或完整机械插合认证。独立来源与负面结果保留在本批证据中。"
   ]
 }

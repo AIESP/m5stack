@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-10-26T20:59:11Z",
+  "updatedAt": "2026-12-01T12:45:00Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -435,6 +435,209 @@
       ],
       "notes": "See keyboard-partition and keyboard-picking receipts. Geometry grouping does not establish complete firmware compatibility.",
       "method": "Split source component11 by connected triangle groups with max viewerZ>6.5 mm: 56 groups of250 faces, sorted by measured cap bounds top-to-bottom/left-to-right. Retain25180 carrier faces; compare sorted triangle+normal byte multiset before/after. See keyboard-partition.json and tools/split-cardputer-classic-keys.py."
+    },
+    {
+      "id": "physical-mouth-review-20261201",
+      "label": "实体口沿与稳定接口映射",
+      "group": "mechanical",
+      "value": {
+        "modelSha256": "58f725b1cba11819d40a782a8ad867d958cb2c2d93c2f63ec1dbfedf65c2b64c",
+        "ports": [
+          {
+            "portId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C",
+            "frame": {
+              "rootCenterMm": [
+                41.85,
+                16.47,
+                7.2
+              ],
+              "eulerXYZrad": [
+                0,
+                1.5707963267948966,
+                1.5707963267948966
+              ],
+              "connectorType": "USB-C",
+              "sourceIds": [
+                "product-photo-544b94ae8e"
+              ]
+            },
+            "allowConnections": false
+          },
+          {
+            "portId": "micro-sd",
+            "modelAnchorId": "micro-sd",
+            "modelAnchorType": "microSD",
+            "frame": {
+              "rootCenterMm": [
+                -12.75,
+                27,
+                0.3451
+              ],
+              "eulerXYZrad": [
+                -1.5707963267948966,
+                0,
+                0
+              ],
+              "connectorType": "microSD",
+              "sourceIds": [
+                "manufacturer-cad-124e5d10c0",
+                "product-photo-6478c9f59d"
+              ]
+            },
+            "allowConnections": false
+          },
+          {
+            "portId": "grove-port-custom",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P",
+            "frame": {
+              "rootCenterMm": [
+                -41,
+                19,
+                1.1
+              ],
+              "eulerXYZrad": [
+                0,
+                -1.5707963267948966,
+                1.5707963267948966
+              ],
+              "connectorType": "HY2.0-4P",
+              "sourceIds": [
+                "product-photo-544b94ae8e"
+              ]
+            },
+            "allowConnections": false
+          }
+        ],
+        "status": "source-bound observing frames; pin1/complete mating unverified"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-544b94ae8e",
+        "product-photo-6478c9f59d",
+        "product-photo-b1f8474dbe",
+        "product-photo-f98c346b6a"
+      ],
+      "method": "Explicit existing graph IDs matched to actual model connector mouth objects; source CAD/photo frame checks, root rotation, explosion and reset recorded in cardputer-original-browser-check.json.",
+      "uncertainty": "CAD centers follow retained source coordinates; photo location/hidden housing dimensions are estimates. Pin1, full mating and board tolerances unverified."
+    },
+    {
+      "id": "screen-shell-fit-20261201",
+      "label": "屏幕有效区、模组周边与外壳开口",
+      "group": "mechanical",
+      "value": {
+        "screen": {
+          "sizeMm": [
+            24.5,
+            13.8
+          ],
+          "positionMm": [
+            -8.75,
+            16.5,
+            8.4
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "basis": "cad-measurement",
+          "sourceIds": [
+            "manufacturer-cad-124e5d10c0",
+            "product-photo-544b94ae8e"
+          ],
+          "notes": "Center follows actual native front-shell optical aperture, not whole LCD-carrier bounding box. Independent exact-SKU photo optical center≈[-8.6,16.52]mm agrees within±0.5mm. Old nominal-diagonal25.24x14.2 footprint crosses the narrowing native bevel. Revised24.5x13.8mm is a CAD/photo-constrained active estimate, not a manufacturing drawing; prior depth8.4mm retained."
+        },
+        "sourceEvidence": "cardputer-original-source-check.json",
+        "finalModelSha256": "58f725b1cba11819d40a782a8ad867d958cb2c2d93c2f63ec1dbfedf65c2b64c",
+        "staticSourcePhotoOverFramebuffer": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-544b94ae8e"
+      ],
+      "method": "Native aperture sections and independent exact-SKU front-photo landmarks, followed by actual renderer aperture/active-area rays and rotated/exploded/reset fit checks. See cardputer-original-source-check.json and frozen browser evidence.",
+      "uncertainty": "CoreS3 SE/Lite photo center±0.5mm; Cardputer photo/CAD-constrained active footprint is estimated, nominal diagonal is not a module drawing. Hidden glass/backing thickness and manufacturing tolerances unverified."
+    },
+    {
+      "id": "paper-carrier-fit-20261201",
+      "label": "纸贴承载面与原图保留",
+      "group": "mechanical",
+      "value": {
+        "keyboardPaperRootZmm": 6.025,
+        "sourceNormalSupportZmm": 6,
+        "estimatedOffsetMm": 0.025,
+        "sourceRgbUnpainted": true,
+        "negativeEvidence": "Old keyboard paper floated1.05mm for original/v1.1; Adv native decal projected false holes through continuous printed legends. Original K132 source alpha endedY302 and clipped Mic icon; corrected own-photo mask endsY318 with screw notch."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-544b94ae8e"
+      ],
+      "method": "Native support-plane intersections and exact original-photo paper boundaries; original RGB/alpha retention or exact mask recipe verified independently; paper checked through explosion/reset.",
+      "uncertainty": "Offset0.025mm is an explicit visual estimate, not measured adhesive thickness; photo paper boundary uncertainty approximately1pixel."
+    },
+    {
+      "id": "m5stack-k132-grove-y-aftercheck-20261201",
+      "label": "Grove口沿Y复核",
+      "group": "mechanical",
+      "value": {
+        "previousModelSha256": "b46d11b60b8d9fbb1df61e1a6596a0ac34653603b2a9b1aa7e784c72ca2d2fdd",
+        "modelSha256": "58f725b1cba11819d40a782a8ad867d958cb2c2d93c2f63ec1dbfedf65c2b64c",
+        "sourcePlan": "cardputer-pair-grove-after-plan.json",
+        "centerYmm": 19,
+        "previousCenterYmm": 17.5,
+        "independentNativeSections": [
+          {
+            "sectionZmm": 2.66,
+            "nativeLipPointsMm": [
+              [
+                -41.79999923706055,
+                13.869627742184708,
+                2.66
+              ],
+              [
+                -41.79999923706055,
+                24.130372257815292,
+                2.66
+              ]
+            ],
+            "centerYmm": 19.0
+          },
+          {
+            "sectionZmm": 3.7,
+            "nativeLipPointsMm": [
+              [
+                -41.79999923706055,
+                13.887781051566504,
+                3.7
+              ],
+              [
+                -41.79999923706055,
+                24.112218948433497,
+                3.7
+              ]
+            ],
+            "centerYmm": 19.0
+          }
+        ],
+        "photoCenterYmm": 18.9,
+        "photoUncertaintyMm": 0.7,
+        "sharedOEMPhotoAcrossEditions": true
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-b1f8474dbe"
+      ],
+      "method": "Native paired aperture lip sections plus approximate own SKU catalog photo",
+      "uncertainty": "照片±0.7mm，仅Y修正。两版厂家复用同一侧照，不算两张独立版次证据；X/Z、针序和完整插合待核。"
     }
   ],
   "revisions": [],
@@ -451,7 +654,8 @@
       "bytes": 143629,
       "mediaType": "text/html",
       "archiveName": "official-docs.html",
-      "notes": "Reused actual corpus receipt 2026-10-26T15:19:25.364656Z; no new fetch timestamp invented."
+      "notes": "Reused actual corpus receipt 2026-10-26T15:19:25.364656Z; no new fetch timestamp invented.",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "manufacturer-source-68b82fc6a5",
@@ -489,7 +693,8 @@
       "fetchedAt": "2026-10-26T17:34:13Z",
       "bytes": 7212284,
       "mediaType": "application/octet-stream",
-      "sha256": "723c44d415832bc77aa52376c5b8a549855d3fd316b073e4cfa1d8135e7a306d"
+      "sha256": "723c44d415832bc77aa52376c5b8a549855d3fd316b073e4cfa1d8135e7a306d",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-7cac1e5e84",
@@ -503,7 +708,8 @@
       "fetchedAt": "2026-10-26T17:33:57Z",
       "bytes": 444207,
       "mediaType": "image/jpg",
-      "sha256": "196d36adb53d014d88b360a4acb4b9a78b8feb2b22c6dcc0e9cb7305e0f80427"
+      "sha256": "196d36adb53d014d88b360a4acb4b9a78b8feb2b22c6dcc0e9cb7305e0f80427",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-544b94ae8e",
@@ -517,7 +723,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 63852,
       "mediaType": "image/webp",
-      "sha256": "6eb1c09c00fca9e629231610c0918b48a8148d2adf09dc161fc67f7384a33801"
+      "sha256": "6eb1c09c00fca9e629231610c0918b48a8148d2adf09dc161fc67f7384a33801",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-73aa326422",
@@ -531,7 +738,8 @@
       "fetchedAt": "2026-10-26T17:33:57Z",
       "bytes": 58906,
       "mediaType": "image/webp",
-      "sha256": "d14dc4e08ca53b4126c906086e51745f295ceff1314e0793f8d0b7c60c7af088"
+      "sha256": "d14dc4e08ca53b4126c906086e51745f295ceff1314e0793f8d0b7c60c7af088",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-48f86656f1",
@@ -545,7 +753,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 62274,
       "mediaType": "image/webp",
-      "sha256": "407951f1d0a9b6387368c8f5efc3ee2e0040801f9dd73f775618580e1adb01e1"
+      "sha256": "407951f1d0a9b6387368c8f5efc3ee2e0040801f9dd73f775618580e1adb01e1",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-1ca4c12bd9",
@@ -559,7 +768,8 @@
       "fetchedAt": "2026-10-26T17:33:57Z",
       "bytes": 30810,
       "mediaType": "image/webp",
-      "sha256": "820d6ef6358f14ae6c052855c98dd2aefd4270dd44c349beb27954959ec97737"
+      "sha256": "820d6ef6358f14ae6c052855c98dd2aefd4270dd44c349beb27954959ec97737",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-f3b664da1d",
@@ -573,7 +783,8 @@
       "fetchedAt": "2026-10-26T17:33:57Z",
       "bytes": 62622,
       "mediaType": "image/webp",
-      "sha256": "c2dd9c051589a1964978ee961fe5e5b7ca83da039cd1f79da8f3292addaeddc2"
+      "sha256": "c2dd9c051589a1964978ee961fe5e5b7ca83da039cd1f79da8f3292addaeddc2",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-6478c9f59d",
@@ -587,7 +798,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 32632,
       "mediaType": "image/webp",
-      "sha256": "40e024dbec88ea5a6b17d91e8ca256ea53d1fc1a68fd10868646f3f20d244474"
+      "sha256": "40e024dbec88ea5a6b17d91e8ca256ea53d1fc1a68fd10868646f3f20d244474",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-b1f8474dbe",
@@ -601,7 +813,8 @@
       "fetchedAt": "2026-10-26T17:33:57Z",
       "bytes": 32482,
       "mediaType": "image/webp",
-      "sha256": "c6ce8eba627a64c2fd8977fe2c5c9de426dbd8450256a10f403411413c32eff4"
+      "sha256": "c6ce8eba627a64c2fd8977fe2c5c9de426dbd8450256a10f403411413c32eff4",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-f98c346b6a",
@@ -615,7 +828,8 @@
       "fetchedAt": "2026-10-26T17:33:57Z",
       "bytes": 34166,
       "mediaType": "image/webp",
-      "sha256": "3e516936de7ae34e2abe9e4aa8645a3349959d7f9de9b1b48b92189dd6bdad4a"
+      "sha256": "3e516936de7ae34e2abe9e4aa8645a3349959d7f9de9b1b48b92189dd6bdad4a",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-be2adb11b4",
@@ -629,7 +843,8 @@
       "fetchedAt": "2026-10-26T17:33:57Z",
       "bytes": 66764,
       "mediaType": "image/webp",
-      "sha256": "9ef3f25d3aa6dfd19ae6120b5d3110df1ab30df37496ceb4217af717ec19f1eb"
+      "sha256": "9ef3f25d3aa6dfd19ae6120b5d3110df1ab30df37496ceb4217af717ec19f1eb",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-219bd2d848",
@@ -643,7 +858,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 67558,
       "mediaType": "image/webp",
-      "sha256": "030dd00cec6945a8d5d80c3239a1ef12efdbf4d7a2a12a2598308261e78d8ad6"
+      "sha256": "030dd00cec6945a8d5d80c3239a1ef12efdbf4d7a2a12a2598308261e78d8ad6",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-c21514dfca",
@@ -657,7 +873,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 34676,
       "mediaType": "image/webp",
-      "sha256": "5da6a4bc09dbd610a3ad6e77069784f00a37ab46bbcaacb79ead22e9281d36e6"
+      "sha256": "5da6a4bc09dbd610a3ad6e77069784f00a37ab46bbcaacb79ead22e9281d36e6",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-cdbb3d1205",
@@ -671,7 +888,8 @@
       "fetchedAt": "2026-10-26T18:35:02Z",
       "bytes": 1157389,
       "mediaType": "image/jpg",
-      "sha256": "357b7181a648833a1883c80e5e8602538ead24efac80074f1942f786b95b7d0a"
+      "sha256": "357b7181a648833a1883c80e5e8602538ead24efac80074f1942f786b95b7d0a",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-ca0f6e344d",
@@ -685,7 +903,8 @@
       "fetchedAt": "2026-10-26T18:35:02Z",
       "bytes": 570484,
       "mediaType": "image/jpg",
-      "sha256": "1437934f56e61ed90222d8a0ed70ed9f82264036223cdea685878320e4cacc12"
+      "sha256": "1437934f56e61ed90222d8a0ed70ed9f82264036223cdea685878320e4cacc12",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-38f7ba217e",
@@ -699,7 +918,8 @@
       "fetchedAt": "2026-10-26T18:35:02Z",
       "bytes": 161583,
       "mediaType": "image/jpg",
-      "sha256": "cc14296e8216974859d827a0530ad8664109317a45da7f2a4a65ba35358fae35"
+      "sha256": "cc14296e8216974859d827a0530ad8664109317a45da7f2a4a65ba35358fae35",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-201c5a2803",
@@ -713,7 +933,8 @@
       "fetchedAt": "2026-10-26T18:35:02Z",
       "bytes": 1456754,
       "mediaType": "image/jpg",
-      "sha256": "aaa7dbf40110a4ec90c6f2dae371394bafe3c0894ae255aca506aba1b636899f"
+      "sha256": "aaa7dbf40110a4ec90c6f2dae371394bafe3c0894ae255aca506aba1b636899f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-f1cb1bcd1f",
@@ -727,7 +948,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 17933,
       "mediaType": "image/png",
-      "sha256": "b73ebd73579db9322954609ec6b9db64dc2f8430a5ee6c8583a2c7c6e4894622"
+      "sha256": "b73ebd73579db9322954609ec6b9db64dc2f8430a5ee6c8583a2c7c6e4894622",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "schematic-8a3b8b4a14",
@@ -741,7 +963,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 717743,
       "mediaType": "application/pdf",
-      "sha256": "6016c1fe6099b9e3f0d0c88f07a3fba1aa44a3da8a7a91dd7040ad0fffa2041e"
+      "sha256": "6016c1fe6099b9e3f0d0c88f07a3fba1aa44a3da8a7a91dd7040ad0fffa2041e",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "schematic-6743a1252d",
@@ -755,7 +978,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 24076,
       "mediaType": "application/pdf",
-      "sha256": "29542fe18b8687e4bd5fe7c533decd6a21e434cac8ac4b3f4cb1a6dd407be2cc"
+      "sha256": "29542fe18b8687e4bd5fe7c533decd6a21e434cac8ac4b3f4cb1a6dd407be2cc",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "schematic-8ae245992f",
@@ -769,7 +993,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 348884,
       "mediaType": "application/pdf",
-      "sha256": "6d92e1aef6577838b9abffcf1adf6c86e1b0c8374fcd372af451bb58ef19eb94"
+      "sha256": "6d92e1aef6577838b9abffcf1adf6c86e1b0c8374fcd372af451bb58ef19eb94",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-86f62afc53",
@@ -783,7 +1008,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 1272831,
       "mediaType": "application/pdf",
-      "sha256": "85ecd7d7a42c7853a77a4dbc903606f7da82cf03abd496b75eb526147e1acbb0"
+      "sha256": "85ecd7d7a42c7853a77a4dbc903606f7da82cf03abd496b75eb526147e1acbb0",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-79df5cbeec",
@@ -797,7 +1023,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 829468,
       "mediaType": "application/pdf",
-      "sha256": "479e75a104f48f31584683e5cd3e0d46843884af9da9137680b57700e6a6aab3"
+      "sha256": "479e75a104f48f31584683e5cd3e0d46843884af9da9137680b57700e6a6aab3",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-7d722506e7",
@@ -811,7 +1038,8 @@
       "fetchedAt": "2026-10-26T17:33:58Z",
       "bytes": 3216854,
       "mediaType": "application/pdf",
-      "sha256": "8937678475e20598c8deb17c3cdd41403da6317a3b6518f86144b8a609de9f46"
+      "sha256": "8937678475e20598c8deb17c3cdd41403da6317a3b6518f86144b8a609de9f46",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
@@ -824,7 +1052,8 @@
       "title": "M5_Hardware MIT license",
       "kind": "license",
       "status": "fetched",
-      "archiveName": "license.txt"
+      "archiveName": "license.txt",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5Cardputer-UserDemo/a34d7ebcd508fb903a2b1123be8c8b54abd55d07/main/hal/keyboard/keyboard.h",
@@ -838,7 +1067,8 @@
       "kind": "software-source",
       "status": "fetched",
       "archiveName": "official-current-keyboard.h",
-      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions."
+      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions.",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5Cardputer-UserDemo/a34d7ebcd508fb903a2b1123be8c8b54abd55d07/main/hal/keyboard/keyboard.cpp",
@@ -852,7 +1082,8 @@
       "kind": "software-source",
       "status": "fetched",
       "archiveName": "official-current-keyboard.cpp",
-      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions."
+      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions.",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5Cardputer-UserDemo/a34d7ebcd508fb903a2b1123be8c8b54abd55d07/main/hal/keyboard/keymap.h",
@@ -866,7 +1097,8 @@
       "kind": "software-source",
       "status": "fetched",
       "archiveName": "official-current-keymap.h",
-      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions."
+      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions.",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5Cardputer-UserDemo/f0b37ae5ebe709925fa54cca643418d96210f216/main/hal/keyboard/keyboard.h",
@@ -880,7 +1112,8 @@
       "kind": "software-source",
       "status": "fetched",
       "archiveName": "official-binary-base-keyboard.h",
-      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions."
+      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions.",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5Cardputer-UserDemo/f0b37ae5ebe709925fa54cca643418d96210f216/main/hal/keyboard/keyboard.cpp",
@@ -894,7 +1127,8 @@
       "kind": "software-source",
       "status": "fetched",
       "archiveName": "official-binary-base-keyboard.cpp",
-      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions."
+      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions.",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5Cardputer-UserDemo/f0b37ae5ebe709925fa54cca643418d96210f216/main/hal/keyboard/keymap.h",
@@ -908,7 +1142,8 @@
       "kind": "software-source",
       "status": "fetched",
       "archiveName": "official-binary-base-keymap.h",
-      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions."
+      "notes": "Physical table and scan evidence only. Binary reports f0b37ae-dirty; neither source tree is asserted to reproduce that modified binary. Fn/HID behavior changed between these versions.",
+      "checkedAt": "2026-10-26"
     }
   ],
   "assets": [
@@ -929,7 +1164,8 @@
       "id": "product-photo-544b94ae8e",
       "sourceId": "product-photo-544b94ae8e",
       "role": "product-photo",
-      "url": "https://static-cdn.m5stack.com/resource/docs/products/core/Cardputer/img-60261bcd-a23f-40e6-994d-ad97477dcec4.webp"
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/core/Cardputer/img-60261bcd-a23f-40e6-994d-ad97477dcec4.webp",
+      "localUrl": "./assets/m5stack-k132/reference-product-photo-544b94ae8e.webp"
     },
     {
       "id": "product-photo-73aa326422",
@@ -953,13 +1189,15 @@
       "id": "product-photo-f3b664da1d",
       "sourceId": "product-photo-f3b664da1d",
       "role": "product-photo",
-      "url": "https://static-cdn.m5stack.com/resource/docs/products/core/Cardputer/img-e3288169-9100-44f4-becd-afe1556f56b0.webp"
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/core/Cardputer/img-e3288169-9100-44f4-becd-afe1556f56b0.webp",
+      "localUrl": "./assets/m5stack-k132/reference-product-photo-f3b664da1d.webp"
     },
     {
       "id": "product-photo-6478c9f59d",
       "sourceId": "product-photo-6478c9f59d",
       "role": "product-photo",
-      "url": "https://static-cdn.m5stack.com/resource/docs/products/core/Cardputer/img-a354b178-8c1e-4e60-8338-77efe96ea8df.webp"
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/core/Cardputer/img-a354b178-8c1e-4e60-8338-77efe96ea8df.webp",
+      "localUrl": "./assets/m5stack-k132/reference-product-photo-6478c9f59d.webp"
     },
     {
       "id": "product-photo-b1f8474dbe",
@@ -1078,11 +1316,27 @@
         "manufacturer-cad-124e5d10c0"
       ],
       "notes": "No complete populated PCB layout or Gerber verified in the audited files. A manufacturer mechanical board outline, when present, does not establish every component or copper trace. Unknown internals remain a neutral UNKNOWN placeholder."
+    },
+    {
+      "id": "hidden-port-mechanics-20261201",
+      "label": "隐藏机械尺寸、针序与插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-544b94ae8e",
+        "product-photo-6478c9f59d",
+        "product-photo-b1f8474dbe",
+        "product-photo-f98c346b6a"
+      ],
+      "notes": "Visible mouth/source binding does not establish populated PCB layout, exact hidden holder/depth, geometric pin1, screen stack manufacturing tolerances or complete mating. Removable core pads/docks remain uncalibrated on Cardputer models."
     }
   ],
   "collectionNotes": [
     "Specification and pin-map rows preserve factual parameters from the exact documented product, not sibling SKUs.",
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
-    "Model import does not establish CPU/board/peripheral firmware support."
+    "Model import does not establish CPU/board/peripheral firmware support.",
+    "2026-12-01：采用冻结的实体口沿与屏壳修复；模型观察锚点不授予连线、固件或完整机械插合认证。独立来源与负面结果保留在本批证据中。"
   ]
 }

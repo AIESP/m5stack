@@ -1465,24 +1465,6 @@
       "name": "shell-front",
       "color": "#9fa29d",
       "role": "shell",
-      "texture": {
-        "file": "front-stickers.png",
-        "projection": "xy",
-        "boundsMm": [
-          -42,
-          -27,
-          42,
-          27
-        ],
-        "side": "front",
-        "minNormalZ": 0.99,
-        "mode": "decal",
-        "zPlanesMm": [
-          6,
-          9.6
-        ],
-        "zToleranceMm": 0.005
-      },
       "byteOffset": 2579616,
       "vertexCount": 53784,
       "boundsMm": [
@@ -4763,12 +4745,12 @@
     ],
     "screen": {
       "sizeMm": [
-        25.24,
-        14.2
+        24.5,
+        13.8
       ],
       "positionMm": [
-        -8.82,
-        17.05,
+        -8.75,
+        16.5,
         8.34
       ],
       "rotation": [
@@ -4776,7 +4758,12 @@
         0,
         0
       ],
-      "basis": "Active area dimensions derived from documented 1.14-inch 240:135 ratio; position estimated from CAD LCD frame. Blank preview, not framebuffer."
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-857d1fe18f",
+        "product-photo-d3ec52b5a4"
+      ],
+      "notes": "Actual native optical opening center[-8.75,16.5] replaces whole-carrier bounds center[-8.82,17.05]. Nominal-diagonal25.24x14.2 active footprint rejected where it crosses narrowing native bevel. Exact-SKU independent photograph active image≈23.87x13.75mm supports revised24.5x13.8 estimate with±0.7mm photo uncertainty; not a manufacturer active-area drawing. PriorZ8.34 retained; no static pixels over framebuffer."
     },
     "inspectionGroups": [
       {
@@ -4785,7 +4772,9 @@
           "shell-front",
           "lcd-frame",
           "live-display",
-          "source-part-6"
+          "source-part-6",
+          "display-module-face",
+          "front-card-paper"
         ],
         "offsetMm": [
           0,
@@ -4863,6 +4852,758 @@
       ],
       "sourceIds": [],
       "notes": "Case-space estimate; no board layout established."
+    },
+    {
+      "id": "display-module-face",
+      "kind": "plate",
+      "geometry": {
+        "centerMm": [
+          -8.75,
+          16.5,
+          8.305
+        ],
+        "depthMm": 0.03,
+        "outlineMm": [
+          [
+            -12.9,
+            -7.9
+          ],
+          [
+            12.9,
+            -7.9
+          ],
+          [
+            12.9,
+            7.9
+          ],
+          [
+            -12.9,
+            7.9
+          ]
+        ]
+      },
+      "color": "#101515",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-857d1fe18f",
+        "product-photo-d3ec52b5a4"
+      ],
+      "notes": "Estimated dark LCD surround25.8x15.8mm bridges exact native optical opening25.48x15.48mm atz9.54. Face top8.32 remains0.02mm behind retained livez8.34; source shell rim9.8 and native LCD carrier unchanged. Exact glass stack/hidden thickness unverified."
+    },
+    {
+      "id": "front-card-paper",
+      "kind": "label",
+      "texture": "front-card-paper.png",
+      "geometry": {
+        "sizeMm": [
+          84,
+          54
+        ],
+        "centerMm": [
+          0,
+          0,
+          9.625
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "product-photo-d3ec52b5a4",
+        "manufacturer-cad-857d1fe18f"
+      ],
+      "notes": "Independent exact front photo shows continuous paper strips across native CAD print-support openings. Paper plane0.025mm above actual source support9.6/6.0mm; no repainting of LCD/keycaps/gray shell. Tiny bridge over unpopulated print hole remains visible paper, not inferred PCB."
+    },
+    {
+      "id": "keyboard-paper-strips",
+      "kind": "label",
+      "texture": "keyboard-paper-strips.png",
+      "geometry": {
+        "sizeMm": [
+          84,
+          54
+        ],
+        "centerMm": [
+          0,
+          0,
+          6.025
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "product-photo-d3ec52b5a4",
+        "manufacturer-cad-857d1fe18f"
+      ],
+      "notes": "Independent exact front photo shows continuous paper strips across native CAD print-support openings. Paper plane0.025mm above actual source support9.6/6.0mm; no repainting of LCD/keycaps/gray shell. Tiny bridge over unpopulated print hole remains visible paper, not inferred PCB."
+    },
+    {
+      "id": "usb-c",
+      "kind": "connector-visual",
+      "connectorType": "USB-C",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          41.85,
+          16.47,
+          7.2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-857d1fe18f",
+        "product-photo-357a048063"
+      ],
+      "notes": "Exact-SKU USB side photo and source Stamp/front opening identify +X mouth; normal+X,width axis+Y. Position constrained by unchanged native Stamp assembly, not a manufacturer receptacle drawing."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          -41,
+          19,
+          1.1
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          1.5707963267948966
+        ]
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad-857d1fe18f",
+        "product-photo-b0238a65eb"
+      ],
+      "notes": "After-check rejects inherited Y17.5mm. Independent native front-shell Grove lip edges atZ2.66mm areY13.86963/24.13037, atZ3.7mm Y13.88778/24.11222: both midpoint19.0mm. Exact-SKU left photo12 independently givesY≈19.11mm±0.6mm. Only Y corrected; originalX-41/Z1.1, rotation, physical normal/tangent, case triangles and all paper alpha/RGB retained. Housing/contact/axial-depth and complete mating remain estimates."
+    },
+    {
+      "id": "micro-sd",
+      "kind": "connector-visual",
+      "connectorType": "microSD",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          -12.75,
+          27,
+          0.3451
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          0,
+          0
+        ],
+        "widthMm": 12.1,
+        "heightMm": 1.65,
+        "depthMm": 5.3
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-857d1fe18f",
+        "product-photo-2103c6b1d7"
+      ],
+      "notes": "Exact-SKU top photo11 labels MICROSD. Native straight lip center[-12.75,27,.3451] excludes the upper thumb notch. Sleeve12.1x1.65/depth5.3mm estimated, reaches existing UNKNOWN board envelope. Full holder/contact pin1/stop unverified."
+    },
+    {
+      "id": "ext-14p",
+      "kind": "connector-visual",
+      "connectorType": "2.54mm-female-header",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          0,
+          26.85,
+          -4.4
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          0,
+          0
+        ],
+        "cols": 7,
+        "rows": 2,
+        "pitchMm": 2.54,
+        "widthMm": 18,
+        "heightMm": 5.08,
+        "depthMm": 5.2
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-857d1fe18f",
+        "product-photo-2103c6b1d7"
+      ],
+      "notes": "Exact-SKU top photo11 independently shows2x7 female holes; official EXT table supplies2.54mm pitch. Native back cutoutx±9.25,z[-7,-1.8] constrains mouth. Housing18x5.08mm/depth5.2mm and mouthY26.85 estimated; no geometric pin1/contact-order or full mating claim."
+    },
+    {
+      "id": "headphone-barrel",
+      "kind": "plate",
+      "geometry": {
+        "centerMm": [
+          38.95,
+          16.566,
+          -4.2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          1.5707963267948966
+        ],
+        "depthMm": 6,
+        "outlineMm": [
+          [
+            2.6,
+            0.0
+          ],
+          [
+            2.5874802893477122,
+            0.2548445648568576
+          ],
+          [
+            2.550041729048399,
+            0.5072348372419334
+          ],
+          [
+            2.488044872903743,
+            0.7547401608616021
+          ],
+          [
+            2.4020867845293457,
+            0.9949769241492334
+          ],
+          [
+            2.292995287305723,
+            1.2256315157475939
+          ],
+          [
+            2.161820991986618,
+            1.4444826058509657
+          ],
+          [
+            2.0098271787431163,
+            1.6494225388254784
+          ],
+          [
+            1.8384776310850237,
+            1.8384776310850235
+          ],
+          [
+            1.6494225388254784,
+            2.0098271787431163
+          ],
+          [
+            1.444482605850966,
+            2.161820991986618
+          ],
+          [
+            1.2256315157475943,
+            2.292995287305723
+          ],
+          [
+            0.9949769241492337,
+            2.4020867845293457
+          ],
+          [
+            0.7547401608616021,
+            2.488044872903743
+          ],
+          [
+            0.5072348372419336,
+            2.550041729048399
+          ],
+          [
+            0.254844564856858,
+            2.587480289347712
+          ],
+          [
+            1.5920408388915593e-16,
+            2.6
+          ],
+          [
+            -0.2548445648568577,
+            2.5874802893477122
+          ],
+          [
+            -0.5072348372419333,
+            2.550041729048399
+          ],
+          [
+            -0.7547401608616017,
+            2.4880448729037434
+          ],
+          [
+            -0.9949769241492333,
+            2.4020867845293457
+          ],
+          [
+            -1.225631515747594,
+            2.292995287305723
+          ],
+          [
+            -1.4444826058509652,
+            2.161820991986618
+          ],
+          [
+            -1.649422538825478,
+            2.0098271787431163
+          ],
+          [
+            -1.8384776310850235,
+            1.8384776310850237
+          ],
+          [
+            -2.0098271787431163,
+            1.6494225388254784
+          ],
+          [
+            -2.161820991986618,
+            1.4444826058509657
+          ],
+          [
+            -2.292995287305723,
+            1.2256315157475945
+          ],
+          [
+            -2.4020867845293457,
+            0.9949769241492338
+          ],
+          [
+            -2.488044872903743,
+            0.7547401608616022
+          ],
+          [
+            -2.550041729048399,
+            0.5072348372419344
+          ],
+          [
+            -2.587480289347712,
+            0.25484456485685814
+          ],
+          [
+            -2.6,
+            3.1840816777831187e-16
+          ],
+          [
+            -2.5874802893477122,
+            -0.2548445648568575
+          ],
+          [
+            -2.550041729048399,
+            -0.5072348372419337
+          ],
+          [
+            -2.4880448729037434,
+            -0.7547401608616016
+          ],
+          [
+            -2.402086784529346,
+            -0.9949769241492332
+          ],
+          [
+            -2.292995287305723,
+            -1.2256315157475939
+          ],
+          [
+            -2.1618209919866183,
+            -1.4444826058509652
+          ],
+          [
+            -2.0098271787431163,
+            -1.6494225388254777
+          ],
+          [
+            -1.838477631085024,
+            -1.8384776310850235
+          ],
+          [
+            -1.6494225388254793,
+            -2.0098271787431155
+          ],
+          [
+            -1.4444826058509657,
+            -2.161820991986618
+          ],
+          [
+            -1.2256315157475945,
+            -2.292995287305723
+          ],
+          [
+            -0.9949769241492349,
+            -2.402086784529345
+          ],
+          [
+            -0.7547401608616023,
+            -2.488044872903743
+          ],
+          [
+            -0.5072348372419345,
+            -2.5500417290483988
+          ],
+          [
+            -0.2548445648568572,
+            -2.5874802893477122
+          ],
+          [
+            -4.776122516674677e-16,
+            -2.6
+          ],
+          [
+            0.25484456485685625,
+            -2.5874802893477122
+          ],
+          [
+            0.5072348372419336,
+            -2.550041729048399
+          ],
+          [
+            0.7547401608616013,
+            -2.4880448729037434
+          ],
+          [
+            0.994976924149234,
+            -2.402086784529345
+          ],
+          [
+            1.2256315157475937,
+            -2.292995287305723
+          ],
+          [
+            1.4444826058509648,
+            -2.1618209919866183
+          ],
+          [
+            1.6494225388254786,
+            -2.009827178743116
+          ],
+          [
+            1.8384776310850233,
+            -1.838477631085024
+          ],
+          [
+            2.0098271787431155,
+            -1.6494225388254795
+          ],
+          [
+            2.161820991986618,
+            -1.4444826058509657
+          ],
+          [
+            2.2929952873057227,
+            -1.2256315157475948
+          ],
+          [
+            2.402086784529345,
+            -0.9949769241492351
+          ],
+          [
+            2.488044872903743,
+            -0.7547401608616026
+          ],
+          [
+            2.5500417290483988,
+            -0.5072348372419347
+          ],
+          [
+            2.5874802893477122,
+            -0.2548445648568573
+          ]
+        ],
+        "holesMm": [
+          [
+            [
+              1.75,
+              0.0
+            ],
+            [
+              1.7415732716763446,
+              0.17152999557673104
+            ],
+            [
+              1.7163742407056533,
+              0.34140806352822445
+            ],
+            [
+              1.6746455875313655,
+              0.507998185195309
+            ],
+            [
+              1.6167891818947517,
+              0.6696960066389072
+            ],
+            [
+              1.5433622126096214,
+              0.8249442894454959
+            ],
+            [
+              1.4550718215294542,
+              0.9722479077843038
+            ],
+            [
+              1.3527682933847898,
+              1.1101882472863795
+            ],
+            [
+              1.2374368670764582,
+              1.237436867076458
+            ],
+            [
+              1.1101882472863795,
+              1.3527682933847898
+            ],
+            [
+              0.972247907784304,
+              1.4550718215294542
+            ],
+            [
+              0.8249442894454961,
+              1.5433622126096211
+            ],
+            [
+              0.6696960066389073,
+              1.6167891818947517
+            ],
+            [
+              0.507998185195309,
+              1.6746455875313655
+            ],
+            [
+              0.34140806352822456,
+              1.7163742407056533
+            ],
+            [
+              0.17152999557673135,
+              1.7415732716763443
+            ],
+            [
+              1.071565949253934e-16,
+              1.75
+            ],
+            [
+              -0.17152999557673113,
+              1.7415732716763446
+            ],
+            [
+              -0.34140806352822434,
+              1.7163742407056533
+            ],
+            [
+              -0.5079981851953088,
+              1.6746455875313657
+            ],
+            [
+              -0.669696006638907,
+              1.6167891818947517
+            ],
+            [
+              -0.8249442894454959,
+              1.5433622126096214
+            ],
+            [
+              -0.9722479077843034,
+              1.4550718215294545
+            ],
+            [
+              -1.1101882472863793,
+              1.35276829338479
+            ],
+            [
+              -1.237436867076458,
+              1.2374368670764582
+            ],
+            [
+              -1.3527682933847898,
+              1.1101882472863795
+            ],
+            [
+              -1.4550718215294545,
+              0.9722479077843038
+            ],
+            [
+              -1.5433622126096211,
+              0.8249442894454962
+            ],
+            [
+              -1.6167891818947517,
+              0.6696960066389073
+            ],
+            [
+              -1.6746455875313655,
+              0.5079981851953091
+            ],
+            [
+              -1.7163742407056533,
+              0.34140806352822506
+            ],
+            [
+              -1.7415732716763443,
+              0.17152999557673143
+            ],
+            [
+              -1.75,
+              2.143131898507868e-16
+            ],
+            [
+              -1.7415732716763446,
+              -0.17152999557673104
+            ],
+            [
+              -1.7163742407056533,
+              -0.3414080635282246
+            ],
+            [
+              -1.6746455875313657,
+              -0.5079981851953087
+            ],
+            [
+              -1.616789181894752,
+              -0.6696960066389069
+            ],
+            [
+              -1.5433622126096214,
+              -0.8249442894454959
+            ],
+            [
+              -1.4550718215294545,
+              -0.9722479077843034
+            ],
+            [
+              -1.35276829338479,
+              -1.1101882472863793
+            ],
+            [
+              -1.2374368670764584,
+              -1.237436867076458
+            ],
+            [
+              -1.1101882472863802,
+              -1.352768293384789
+            ],
+            [
+              -0.9722479077843038,
+              -1.4550718215294542
+            ],
+            [
+              -0.8249442894454964,
+              -1.5433622126096211
+            ],
+            [
+              -0.669696006638908,
+              -1.6167891818947515
+            ],
+            [
+              -0.5079981851953093,
+              -1.6746455875313655
+            ],
+            [
+              -0.34140806352822517,
+              -1.716374240705653
+            ],
+            [
+              -0.1715299955767308,
+              -1.7415732716763446
+            ],
+            [
+              -3.214697847761802e-16,
+              -1.75
+            ],
+            [
+              0.17152999557673015,
+              -1.7415732716763446
+            ],
+            [
+              0.3414080635282245,
+              -1.7163742407056533
+            ],
+            [
+              0.5079981851953086,
+              -1.6746455875313657
+            ],
+            [
+              0.6696960066389075,
+              -1.6167891818947515
+            ],
+            [
+              0.8249442894454958,
+              -1.5433622126096214
+            ],
+            [
+              0.9722479077843033,
+              -1.4550718215294545
+            ],
+            [
+              1.1101882472863798,
+              -1.3527682933847895
+            ],
+            [
+              1.237436867076458,
+              -1.2374368670764584
+            ],
+            [
+              1.352768293384789,
+              -1.1101882472863804
+            ],
+            [
+              1.4550718215294542,
+              -0.9722479077843038
+            ],
+            [
+              1.543362212609621,
+              -0.8249442894454965
+            ],
+            [
+              1.6167891818947515,
+              -0.6696960066389082
+            ],
+            [
+              1.6746455875313655,
+              -0.5079981851953094
+            ],
+            [
+              1.716374240705653,
+              -0.3414080635282253
+            ],
+            [
+              1.7415732716763446,
+              -0.17152999557673088
+            ]
+          ]
+        ]
+      },
+      "color": "#181e20",
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad-857d1fe18f",
+        "product-photo-357a048063"
+      ],
+      "notes": "Open circular sleeve, not a TRRS contact model. Native rear-shell bore centerY≈16.566,Z≈-4.2,R≈2.7 and exact USB/audio side photo constrain outlet. SleeveOD5.2mm,3.5mm bore and6mm hidden depth are approximate; contact count/pin1/complete jack body unverified. Audio is output per official docs, not microphone input."
+    },
+    {
+      "id": "headphone-backing",
+      "kind": "cylinder",
+      "geometry": {
+        "centerMm": [
+          35.875,
+          16.566,
+          -4.2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "radiusMm": 1.85,
+        "depthMm": 0.15
+      },
+      "color": "#090d0e",
+      "basis": "estimated",
+      "sourceIds": [
+        "product-photo-357a048063"
+      ],
+      "notes": "Dark photographed jack interior approximated6mm behind mouth. Hidden back wall depth/body unknown; this is not a certified insertion stop or TRRS contact layout."
     }
   ],
   "derivedSurfaces": [
@@ -4950,6 +5691,18 @@
       "view": "side",
       "file": "reference-product-photo-357a048063.webp",
       "sourceSha256": "bcec6730480e25ad1b241bc67492c47cc4b276a88fe4151da0a4730335d10511"
+    },
+    {
+      "sourceId": "product-photo-2103c6b1d7",
+      "view": "side",
+      "file": "reference-microsd-ext.webp",
+      "sourceSha256": "ab97f1e5fa957451054b0018df156a7ac723f51893bca0953ed9138170e7a883"
+    },
+    {
+      "sourceId": "product-photo-b0238a65eb",
+      "view": "side",
+      "file": "reference-grove-side.webp",
+      "sourceSha256": "85cf4b632eb8fd5e02a205b9f8324c5db5ec52820f50ac6755377e0eda72b0eb"
     }
   ],
   "textures": [
@@ -5138,6 +5891,109 @@
         874
       ],
       "notes": "Sampled only by the separate convex white-paper outline; module border and shell pixels are outside geometry. No LCD or keyboard pixels intersect this paper part.",
+      "sourceSha256": "bac7c2431fcc7aafb7658053dae8c4ded63050e0e8f86006d308c868c1847e3a",
+      "outputPixels": [
+        851,
+        547
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    },
+    {
+      "file": "front-card-paper.png",
+      "sourceId": "product-photo-d3ec52b5a4",
+      "cropXYXY": [
+        174,
+        327,
+        1025,
+        874
+      ],
+      "alphaMask": {
+        "includeRoundedRects": [
+          {
+            "xyxy": [
+              191,
+              343,
+              369,
+              496
+            ],
+            "radiusPx": 11
+          }
+        ],
+        "excludeEllipses": [
+          [
+            283,
+            483,
+            330,
+            531
+          ]
+        ]
+      },
+      "notes": "Split existing manufacturer-photo RGBA only by alpha at sourceY527; every original RGB byte and retained alpha value unchanged. Separate paper carriers prevent projecting continuous photographed legend across native CAD print holes.",
+      "sourceSha256": "bac7c2431fcc7aafb7658053dae8c4ded63050e0e8f86006d308c868c1847e3a",
+      "outputPixels": [
+        851,
+        547
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    },
+    {
+      "file": "keyboard-paper-strips.png",
+      "sourceId": "product-photo-d3ec52b5a4",
+      "cropXYXY": [
+        174,
+        327,
+        1025,
+        874
+      ],
+      "alphaMask": {
+        "includeRoundedRects": [
+          {
+            "xyxy": [
+              190,
+              547,
+              1011,
+              583
+            ],
+            "radiusPx": 3
+          },
+          {
+            "xyxy": [
+              190,
+              620,
+              1011,
+              657
+            ],
+            "radiusPx": 3
+          },
+          {
+            "xyxy": [
+              190,
+              695,
+              1011,
+              732
+            ],
+            "radiusPx": 3
+          },
+          {
+            "xyxy": [
+              190,
+              772,
+              1011,
+              809
+            ],
+            "radiusPx": 3
+          }
+        ],
+        "excludeEllipses": [
+          [
+            283,
+            483,
+            330,
+            531
+          ]
+        ]
+      },
+      "notes": "Split existing manufacturer-photo RGBA only by alpha at sourceY527; every original RGB byte and retained alpha value unchanged. Separate paper carriers prevent projecting continuous photographed legend across native CAD print holes.",
       "sourceSha256": "bac7c2431fcc7aafb7658053dae8c4ded63050e0e8f86006d308c868c1847e3a",
       "outputPixels": [
         851,
@@ -5455,7 +6311,7 @@
         "kind": "product-photo",
         "status": "fetched",
         "discoveredFrom": "official-docs",
-        "archiveName": "product-photo-2103c6b1d7.webp",
+        "archiveName": "reference-microsd-ext.webp",
         "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1178/Cardputer-Adv_11.webp",
         "fetchedAt": "2026-10-26T17:15:57Z",
         "bytes": 33718,
@@ -5469,7 +6325,7 @@
         "kind": "product-photo",
         "status": "fetched",
         "discoveredFrom": "official-docs",
-        "archiveName": "product-photo-b0238a65eb.webp",
+        "archiveName": "reference-grove-side.webp",
         "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1178/Cardputer-Adv_12.webp",
         "fetchedAt": "2026-10-26T17:15:57Z",
         "bytes": 20778,
@@ -5594,7 +6450,8 @@
     "No physical hardware measurement performed; official photographs may include shipping films and uncalibrated perspective.",
     "PCB is an explicitly estimated UNKNOWN placeholder without invented components or traces.",
     "Source CAD does not supply calibrated material properties; colors are source-photo-informed display approximations.",
-    "Sticker masks retain only documented white paper. Shell gray, screws, keys and LCD are never projected. Paper perimeter/position remain image measurements +/-0.25mm."
+    "Sticker masks retain only documented white paper. Shell gray, screws, keys and LCD are never projected. Paper perimeter/position remain image measurements +/-0.25mm.",
+    "Five Cardputer-Adv external mouths restored from exact-SKU exterior photos and native cutouts. Native triangles/56 key IDs/source texture bytes retained; separate alpha-only paper carriers bridge photograph-confirmed continuous legends across CAD print holes. Optical size/depth and hidden connector bodies remain source-constrained estimates; no precise populated PCB, pin1, complete mating or firmware verification."
   ],
   "artifacts": {
     "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
@@ -5605,6 +6462,40 @@
     "reference-product-photo-d3ec52b5a4.webp": "bac7c2431fcc7aafb7658053dae8c4ded63050e0e8f86006d308c868c1847e3a",
     "source.stl": "50c2b2a72694dd7461125489d99a2f863630bb0c224f86f98f95dda15ae45c00",
     "stamp-paper.png": "4c753ace8979df96328c3ff4dbf26b5bc925f062961c99c0661c53cb8f646716",
-    "reference-product-photo-357a048063.webp": "bcec6730480e25ad1b241bc67492c47cc4b276a88fe4151da0a4730335d10511"
-  }
+    "reference-product-photo-357a048063.webp": "bcec6730480e25ad1b241bc67492c47cc4b276a88fe4151da0a4730335d10511",
+    "reference-microsd-ext.webp": "ab97f1e5fa957451054b0018df156a7ac723f51893bca0953ed9138170e7a883",
+    "reference-grove-side.webp": "85cf4b632eb8fd5e02a205b9f8324c5db5ec52820f50ac6755377e0eda72b0eb",
+    "front-card-paper.png": "a5bcbb2f6d98f763a4531febea57e4b5ff5ca479e5fb51a94a4714c1ff4560a5",
+    "keyboard-paper-strips.png": "4a4669ba98a7a5fbf85d586dcc018b4cf425aed4be5b8c779d538f3be6f0a234"
+  },
+  "connectorAnchors": [
+    {
+      "id": "headphone-output",
+      "type": "3.5mm-audio",
+      "parentPart": "pcb-main",
+      "positionMm": [
+        41.95,
+        16.566,
+        -4.2
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "tangent": [
+        0,
+        1,
+        0
+      ],
+      "sourceIds": [
+        "official-docs",
+        "manufacturer-cad-857d1fe18f",
+        "product-photo-357a048063"
+      ],
+      "allowConnections": false,
+      "basis": "cad-measurement",
+      "notes": "Output-only headphone connector per exact official description. Hollow barrel mouth observation only; no inferred TRS/TRRS contact count or geometric pin1. Parent uses existing UNKNOWN main-board assembly as provisional rigid carrier; precise populated PCB layout remains unknown."
+    }
+  ]
 }

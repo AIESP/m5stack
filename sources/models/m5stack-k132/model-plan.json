@@ -3894,12 +3894,12 @@
     ],
     "screen": {
       "sizeMm": [
-        25.24,
-        14.2
+        24.5,
+        13.8
       ],
       "positionMm": [
-        -8.82,
-        17.05,
+        -8.75,
+        16.5,
         8.4
       ],
       "rotation": [
@@ -3907,7 +3907,12 @@
         0,
         0
       ],
-      "basis": "Image-informed window size/placement within manufacturer case; not an independently calibrated display stack."
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-544b94ae8e"
+      ],
+      "notes": "Center follows actual native front-shell optical aperture, not whole LCD-carrier bounding box. Independent exact-SKU photo optical center≈[-8.6,16.52]mm agrees within±0.5mm. Old nominal-diagonal25.24x14.2 footprint crosses the narrowing native bevel. Revised24.5x13.8mm is a CAD/photo-constrained active estimate, not a manufacturing drawing; prior depth8.4mm retained."
     },
     "inspectionGroups": [
       {
@@ -3917,7 +3922,8 @@
           "lcd-frame",
           "live-display",
           "button-carrier",
-          "front-card-label"
+          "front-card-label",
+          "display-module-face"
         ],
         "offsetMm": [
           0,
@@ -4065,7 +4071,7 @@
       "geometry": {
         "centerMm": [
           -41,
-          17.5,
+          19,
           1.1
         ],
         "rotation": [
@@ -4074,11 +4080,12 @@
           1.5707963267948966
         ]
       },
-      "basis": "image-measurement",
+      "basis": "cad-measurement",
       "sourceIds": [
-        "product-photo-544b94ae8e"
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-b1f8474dbe"
       ],
-      "notes": "Photo-informed exterior port insert at enclosure opening. Approximate body/contact detail; not manufacturer connector CAD or electrical simulation.",
+      "notes": "Exact-SKU native front-shell paired lip sections atZ2.66/3.7mm both have midpointY19.0mm. Own catalog Grove-side photograph independently givesY18.9mm±0.7mm; OEM reuses this photograph across original/v1.1, so it is not independent evidence between editions. Reject inheritedY17.5; correct onlyY. X/Z, rotation, normal/tangent, all original geometry/paper and runtime identities unchanged. Housing/contact/mating remains estimated.",
       "allowConnections": false,
       "matingEvidence": {
         "status": "unverified",
@@ -4186,7 +4193,7 @@
         "centerMm": [
           0,
           0,
-          7.05
+          6.025
         ],
         "rotation": [
           0,
@@ -4198,7 +4205,7 @@
       "sourceIds": [
         "product-photo-544b94ae8e"
       ],
-      "notes": "Separate masked paper decal; planar depth from CAD/photo, not manufacturing label certification."
+      "notes": "Exact-SKU continuous keyboard legend paper sits0.025mm above actual native keyboard support plane6.0mm. Prior whole-key-height paper offset rejected; original source RGB/alpha retained. Left card paper retains existing clearance above maximum native rim; exact paper thickness unknown."
     },
     {
       "id": "rear-top-feature-strip",
@@ -4225,6 +4232,70 @@
         "product-photo-f3b664da1d"
       ],
       "notes": "Separate paper at the native recessed rear channel plane (0.025mm outward clearance), rather than the outer main-label plane. Photo registration +/-0.5mm; not a measured adhesive thickness. Follows the rear enclosure in inspection view."
+    },
+    {
+      "id": "display-module-face",
+      "kind": "plate",
+      "geometry": {
+        "centerMm": [
+          -8.75,
+          16.5,
+          8.365
+        ],
+        "depthMm": 0.03,
+        "outlineMm": [
+          [
+            -12.9,
+            -7.9
+          ],
+          [
+            12.9,
+            -7.9
+          ],
+          [
+            12.9,
+            7.9
+          ],
+          [
+            -12.9,
+            7.9
+          ]
+        ]
+      },
+      "color": "#101515",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-544b94ae8e"
+      ],
+      "notes": "Dark module face behind live LCD, constrained by native optical opening25.48x15.48mm atz9.54 and exact-SKU front photo.25.8x15.8mm footprint/0.03mm thickness are estimates. Top8.38mm remains0.02mm behind existing live plane8.4mm; shell rim9.8mm and native LCD carrier unchanged. Full hidden glass/module stack unverified."
+    },
+    {
+      "id": "micro-sd",
+      "kind": "connector-visual",
+      "connectorType": "microSD",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          -12.75,
+          27,
+          0.3451
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          0,
+          0
+        ],
+        "widthMm": 12.1,
+        "heightMm": 1.65,
+        "depthMm": 3
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad-124e5d10c0",
+        "product-photo-6478c9f59d"
+      ],
+      "notes": "Exact own-SKU top-side source top photo labels MICROSD; native straight slot lipx[-19.48952,-6.01048],z[-0.8,1.49020] locates mouth. Thumb notch above is not metal mouth height. Hollow12.1x1.65mm sleeve/depth3mm estimated; continuation reaches existing UNKNOWN board envelope. Socket pin1, insert stop, hidden holder and complete mating unverified."
     }
   ],
   "limitations": [
@@ -4233,7 +4304,8 @@
     "PCB UNKNOWN is an estimated blank placeholder, not a populated or manufacturing-ready board.",
     "External connector/body inserts are photo-derived estimates where manufacturer CAD omits them.",
     "No physical hardware measurements or flashing performed.",
-    "Only the photographed white keyboard-paper strips are retained; actual key geometry stays separate, grey case and black keycaps are excluded from the masks."
+    "Only the photographed white keyboard-paper strips are retained; actual key geometry stays separate, grey case and black keycaps are excluded from the masks.",
+    "Original Cardputer K132 optical XY fit and dark module surround repaired against exact native aperture and independent front photo; exact source top photo/native lip locate newly visible TF mouth. Three declared external mouths reviewed; exposed-pad/dock details, hidden PCB layout, pin1 and complete mating remain unverified."
   ],
   "textureSources": [
     {
@@ -4245,31 +4317,29 @@
         715,
         601
       ],
-      "notes": "Only the verified white paper region. Keyboard, keycaps, case finish and screws excluded.",
-      "blankSourcePixels": [
-        {
-          "xyxy": [
-            238,
-            218,
-            428,
-            325
-          ],
-          "color": "#111719"
-        }
-      ],
+      "notes": "Exact original source RGB; explicit paper outer edge and screw notch. Old mask ended atsourceY302 and severed Mic icon; revised edgeY318 retains full print without covering screw/case. No static LCD pixels exposed.",
       "alphaMask": {
         "includeRoundedRects": [
           {
             "xyxy": [
-              94,
-              209,
+              99,
+              212,
               227,
-              302
+              318
             ],
             "radiusPx": 3
           }
+        ],
+        "excludeEllipses": [
+          [
+            159,
+            306,
+            205,
+            354
+          ]
         ]
-      }
+      },
+      "method": "Original photograph crop; explicit physical alpha mask at4x supersampling; no RGB painting or generated text."
     },
     {
       "file": "front-stamp-label.png",
