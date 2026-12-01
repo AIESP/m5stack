@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T07:25:46Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -240,6 +240,62 @@
         "document-1",
         "shared-runtime-M5Unified.cpp"
       ]
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "manufacturer-cad-c6394d7bc8",
+        "dimension-drawing-74afac7b92",
+        "photo-extra-5",
+        "photo-extra-7",
+        "photo-extra-9",
+        "photo-extra-10",
+        "document-1"
+      ],
+      "value": {
+        "modelSha256": "a544666c361b656173cefd2828295fde04ef07280eddde6aff534f6347e19888",
+        "sourcePlanSha256": "7f59175eb183951317034cd0d9de6c9c28c353cf54abf93af3bdc871fcc1686a",
+        "ports": [
+          {
+            "graphPortId": "usb",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "micro-sd",
+            "modelAnchorId": "micro-sd",
+            "modelAnchorType": "microSD"
+          },
+          {
+            "graphPortId": "grove-a",
+            "modelAnchorId": "grove-a",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "m5-bus",
+            "modelAnchorId": "m5-bus",
+            "modelAnchorType": "M-BUS"
+          },
+          {
+            "graphPortId": "usb-rear-j6",
+            "modelAnchorId": "usb-rear-j6",
+            "modelAnchorType": "GH1.25-4P"
+          },
+          {
+            "graphPortId": "battery-j5",
+            "modelAnchorId": "battery-j5",
+            "modelAnchorType": "1.25mm-2P"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -499,6 +555,22 @@
       "kind": "official-source",
       "title": "Runtime wiring audit: stackchan-bsp.cpp",
       "archiveName": "stackchan-bsp.cpp"
+    },
+    {
+      "id": "dimension-drawing-74afac7b92",
+      "title": "C156 official-linked shared CoreS3 optical/mechanical DXF",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/CoreS3/cores3.dxf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/CoreS3/cores3.dxf",
+      "kind": "dimension-drawing",
+      "status": "fetched",
+      "discoveredFrom": "official-docs",
+      "fetchedAt": "2026-12-01T12:01:25.999936Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "image/vnd.dxf",
+      "bytes": 957204,
+      "sha256": "c97a042b573bdc2e0f7c09897420b9352ccc941a7705ce18caf59356fb17fc42",
+      "archiveName": "cores3.dxf",
+      "notes": "Direct DXF link on exact C156 official page resolves to shared CoreS3 drawing. Actual new fetch matches retained CoreS3 historical SHA. Resolves pre-existing dangling C156 display source reference; hidden display-stack depths remain estimated."
     }
   ],
   "assets": [
@@ -647,7 +719,8 @@
     "近似零件、照片与 UNKNOWN 占位均不证明电气、制造或固件兼容；照片叠图验收尚未完成。",
     "C156 官方背面照片标明 CoreS3，官方尺寸54x54x15.5mm；仅复用 CoreS3 的主机上壳和光学支撑，去掉 DinBase、卡扣及四个底脚。",
     "Rear paper is reconstructed as an independent alpha-masked bearing plane from exact photo-extra-7; capacitor top faces and four brass insert end rings remain separate materials. The PCB placement, capacitor projection and hidden insert length are explicitly estimated/unknown.",
-    "后部真实PCB布局仍未知，保留UNKNOWN占位；已补照片可支持的局部背贴和可见端面，隐藏紧固件、扬声器和完整电路几何尚未重建。"
+    "后部真实PCB布局仍未知，保留UNKNOWN占位；已补照片可支持的局部背贴和可见端面，隐藏紧固件、扬声器和完整电路几何尚未重建。",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ],
   "firmwareSurvey": {
     "productId": "m5stack-c156",

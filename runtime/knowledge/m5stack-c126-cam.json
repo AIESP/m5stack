@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T09:42:02Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -379,6 +379,67 @@
       ],
       "method": "Fixed original-pixel masks and independent mm planes; source images are unmodified except alpha and crop. Recess plane selected from manufacturer CAD planar-face audit.",
       "uncertainty": "Paper boundary +/-0.3mm; optical cover diameter +/-0.5mm. Printed-paper images do not establish calibrated optics or firmware output."
+    },
+    {
+      "id": "atoms3r-cam-rear-nine-mouth-correction-20261201",
+      "label": "摄像款底部五加四母座按原厂开口定位",
+      "value": {
+        "physicalMouths": 9,
+        "fiveCellBankModelXmm": 7.56,
+        "fourCellBankModelXmm": -7.56,
+        "mouthRootZmm": -6.8,
+        "parentLocalSamples": 45,
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-a81a850a4a",
+        "product-photo-19448ec774",
+        "product-photo-5f73db7168"
+      ],
+      "method": "Original native long/short bays and exactSKU rear photo independently identify bank sides/XY; side silhouette and official13.5mm body constrain axial fit estimate.",
+      "uncertainty": "PhotoXY±0.6mm; mouthZ±0.25mm; socket/board depth, pin1/contact-order and complete mating unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-a81a850a4a",
+        "product-photo-19448ec774",
+        "product-photo-5f73db7168"
+      ],
+      "value": {
+        "modelSha256": "19be9f88bf290b49c9fdebe0820f099cf9b14254c4be4f3d1135571296912c8e",
+        "sourcePlanSha256": "48bc152a0e69536b9ab5deabff6a353845d7cf305897b35f41c0fc454ef5fc33",
+        "ports": [
+          {
+            "graphPortId": "grove",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "atomic-bus",
+            "modelAnchorId": "atomic-bus",
+            "modelAnchorType": "ATOMIC-9P"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -904,6 +965,7 @@
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
     "2026-11-26: exact-SKU product page fetched again. Board atoms3r-cam provides only the runtime subset in docs/platform/atoms3r-family-runtime-20261126.md; manufacturer features remain separate facts. No official factory firmware execution or physical hardware validation is claimed.",
-    "2026-11-26 capture extension: GC0308 独立 SCCB 地址0x21/ID9b，output_en/RAW RGB565/YUYV/Y8、八组公开 subsample/crop ROI；其他模式不猜测输出。 SDA12/SCL9、POWER_N18、XCLK21 与11根DVP矩阵均真实约束采集；源图片、客体RAM和前端预览分开。 Original LX7 guest diagnostics exercise actual I2C/GPIO/LCD_CAM/GDMA RAM writes and power/clock/pin/reboot refusal. Factory/UVC/cloud and physical hardware compatibility remain unverified; see docs/platform/atoms3r-family-runtime-20261126.md."
+    "2026-11-26 capture extension: GC0308 独立 SCCB 地址0x21/ID9b，output_en/RAW RGB565/YUYV/Y8、八组公开 subsample/crop ROI；其他模式不猜测输出。 SDA12/SCL9、POWER_N18、XCLK21 与11根DVP矩阵均真实约束采集；源图片、客体RAM和前端预览分开。 Original LX7 guest diagnostics exercise actual I2C/GPIO/LCD_CAM/GDMA RAM writes and power/clock/pin/reboot refusal. Factory/UVC/cloud and physical hardware compatibility remain unverified; see docs/platform/atoms3r-family-runtime-20261126.md.",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

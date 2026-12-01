@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-10-28T00:42:48Z",
+  "updatedAt": "2026-12-01T15:09:30.707112Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -298,6 +298,131 @@
       ],
       "group": "output",
       "notes": "The reset supervisor download-mode green indicator is separate and not an ordinary modeled RGB output."
+    },
+    {
+      "id": "voices3r-nine-mouth-carrier-20261201",
+      "label": "VoiceS3R独立九孔扩展承载与外侧端口",
+      "value": {
+        "physicalMouths": 9,
+        "logicalBusPorts": 1,
+        "samples": 45,
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "parentPart": "pcb-main",
+        "rootMouthZmm": -8.55
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-64cf9e7787",
+        "product-photo-7475e89ec2",
+        "product-photo-794e86c94e"
+      ],
+      "method": "Own24mm rear silhouette and9 visible female mouth centers checked independently against retained +X5/-X4 proxy grid; root mouth plane from actual retained bar center-half-depth; pcbroot0 so samples are absolute local coordinates.",
+      "uncertainty": "Own-photoXY±0.8mm including rounded-body boundary/perspective; mouthZ±0.3mm. Existing hidden housing/contact depth, pin1/contact order/full mating unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-64cf9e7787",
+        "product-photo-7475e89ec2",
+        "product-photo-794e86c94e"
+      ],
+      "value": {
+        "modelSha256": "b639fdfe37c4edabd44b167d6b085341b0382e6a04e1b41046b22ca925632572",
+        "sourcePlanSha256": "4e1c0e1f7be14dfb07ede4345469dc1f1d9d60d14787e89e2fad2aba78135339",
+        "ports": [
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "grove",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "expansion",
+            "modelAnchorId": "atomic-bus",
+            "modelAnchorType": "ATOMIC-9P"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
+    },
+    {
+      "id": "voices3r-expansion-membership-correction-20261201",
+      "label": "VoiceS3R九孔扩展纠正为3V3而非内部IR G47",
+      "value": {
+        "interfaceId": "expansion",
+        "physicalPins": [
+          {
+            "name": "G5",
+            "gpio": 5
+          },
+          {
+            "name": "G6",
+            "gpio": 6
+          },
+          {
+            "name": "G7",
+            "gpio": 7
+          },
+          {
+            "name": "G8",
+            "gpio": 8
+          },
+          {
+            "name": "G38",
+            "gpio": 38
+          },
+          {
+            "name": "G39",
+            "gpio": 39
+          },
+          {
+            "name": "3V3"
+          },
+          {
+            "name": "5V"
+          },
+          {
+            "name": "GND"
+          }
+        ],
+        "internalIrGpio": 47,
+        "removedWrongPhysicalGpio": 47,
+        "officialLogicalNumbers": {
+          "1": "3V3",
+          "2": "G39",
+          "3": "G5",
+          "4": "G38",
+          "5": "G6",
+          "6": "5V",
+          "7": "G7",
+          "8": "GND",
+          "9": "G8"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "voices3r-official-atom-bus-recheck-20261201",
+        "voices3r-official-pin-recheck-20261201",
+        "product-photo-7475e89ec2"
+      ],
+      "method": "Actual downloaded exactC126-ECHO compatibility record resolves one ATOMS3R template plus explicit fixed bus1=3V3/6=5V/8=GND; own rear print and official IR_TXG47 table independently cross-check membership. Logical numbers are not a calibrated insertion-view/contact map.",
+      "notes": "Existing array order is preserved except one incorrect membership entry; no pin array index becomes a geometric position or a GPIO migration.",
+      "group": "mechanical"
     }
   ],
   "revisions": [],
@@ -715,6 +840,38 @@
       "mediaType": "application/pdf",
       "bytes": 729315,
       "sha256": "be42a2cb09093378feaccf55c227be579edc5a17786a11cc34254ea91264538a"
+    },
+    {
+      "id": "voices3r-official-pin-recheck-20261201",
+      "title": "Atom VoiceS3R own expansion and IR pin recheck",
+      "kind": "official-product-document",
+      "url": "https://docs.m5stack.com/en/core/Atom_VoiceS3R",
+      "archiveName": "voices3r-official-pin-recheck-20261201.html",
+      "attemptedAt": "2026-12-01T14:27:17.900859Z",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T14:27:18.142577Z",
+      "sha256": "d07ca9a45b6a8d67b643e72de265312333581f60c1824ddb3d656a882602e89a",
+      "bytes": 159957,
+      "resolvedUrl": "https://docs.m5stack.com/en/core/Atom_VoiceS3R",
+      "httpStatus": 200,
+      "mediaType": "text/html; charset=UTF-8",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": "voices3r-official-atom-bus-recheck-20261201",
+      "title": "Official exactC126-ECHO atomic bus template and fixed power definitions",
+      "kind": "official-compatibility-pin-data",
+      "url": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "archiveName": "voices3r-product-atom-define-20261201.json",
+      "attemptedAt": "2026-12-01T14:31:37.866742Z",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T14:31:38.259574Z",
+      "sha256": "351703f2170c7d3a692b07d8199984f9e20da2721267a5b4434a706bd05bd515",
+      "bytes": 4742,
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=UTF-8",
+      "checkedAt": "2026-12-01"
     }
   ],
   "assets": [
@@ -880,6 +1037,7 @@
     "Model import does not establish CPU/board/peripheral firmware support.",
     "2026-10-28 runtime: original UIFlow2 v2.5.3 enters MicroPython REPL and real G41 input produces M5.BtnA 0/1/0. Xiaozhi v2.2.2 reaches AP setup logs; this does not provide host networking. Audio, microphone, USB UAC, IR and reset supervisor remain unmodeled. No hardware validation.",
     "The page-linked C008-C dimension PDFs describe classic Atom Voice, not this SKU. C126-ECHO dimensions use the official specification and matching manufacturer STL; cross-product drawing conflict is retained.",
-    "ES8311 control support is an initialization register container only, not ADC/DAC, clock or complete reset semantics. Current M5Unified reference is pinned separately; the released binary source revision was not established."
+    "ES8311 control support is an initialization register container only, not ADC/DAC, clock or complete reset semantics. Current M5Unified reference is pinned separately; the released binary source revision was not established.",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

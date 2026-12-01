@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-10-27T05:59:41Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -372,6 +372,85 @@
         "s3-efuse-registers"
       ],
       "group": "runtime"
+    },
+    {
+      "id": "m5stack-c126-inner-optical-cover-20261201",
+      "method": "Own front photo body24mm scaling + original CAD four-height white-bevel sections",
+      "uncertainty": "Cover XY±0.7mm, seatingZ±0.25mm; hidden glass/module stack unverified.",
+      "value": {
+        "coverSizeMm": [
+          16.3,
+          16.3
+        ],
+        "coverPlaneZmm": 5.5,
+        "activePlaneZmm": 5.51,
+        "nativeWhiteBevelPreserved": true
+      },
+      "label": "屏幕沿原厂白色倒角内缘贴合",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-933cfea8df",
+        "product-photo-93d8b82f13",
+        "product-photo-8d01df18f3",
+        "product-photo-4d0be7acdd"
+      ],
+      "group": "mechanical"
+    },
+    {
+      "id": "m5stack-c126-atomic-compound-mouths-20261201",
+      "method": "Own rear photo9 mouth centers + retained source-constrained individual hole proxies",
+      "uncertainty": "Rear photoXY±0.6mm; hidden socket depth, pin1/contact order and complete mating unverified.",
+      "value": {
+        "logicalPorts": 1,
+        "physicalHoles": 9,
+        "parentLocalObservationSamples": 45
+      },
+      "label": "ATOMIC单总线九个独立母座孔口",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-933cfea8df",
+        "product-photo-93d8b82f13",
+        "product-photo-8d01df18f3",
+        "product-photo-4d0be7acdd"
+      ],
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-933cfea8df",
+        "product-photo-93d8b82f13",
+        "product-photo-8d01df18f3",
+        "product-photo-4d0be7acdd"
+      ],
+      "value": {
+        "modelSha256": "1b7876340e3bcf9695570cabb143aca5505aa52ec222101cf91357bbda0a209a",
+        "sourcePlanSha256": "c975abff38627dd31fd8be15e06cb8603a88dd5f9eccf1467dfb04dd4af520cd",
+        "ports": [
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "grove-port-custom",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "atomic-bus",
+            "modelAnchorId": "atomic-bus",
+            "modelAnchorType": "ATOMIC-9P"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -927,6 +1006,7 @@
     "Specification and pin-map rows preserve factual parameters from the exact documented product, not sibling SKUs.",
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
-    "2026-10-27：独立 atoms3r 板级模型的定向测试覆盖 ST7735、LP5562 白光直控、GPIO41、BMI270 轮询寄存器和 8MB PSRAM；不是整机或固件库兼容认证。BMM150 AUX、RGB输出、IR及物理姿态未验证。"
+    "2026-10-27：独立 atoms3r 板级模型的定向测试覆盖 ST7735、LP5562 白光直控、GPIO41、BMI270 轮询寄存器和 8MB PSRAM；不是整机或固件库兼容认证。BMM150 AUX、RGB输出、IR及物理姿态未验证。",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

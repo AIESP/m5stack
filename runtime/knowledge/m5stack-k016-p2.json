@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T06:25:20Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -536,6 +536,105 @@
         "official-shop"
       ],
       "notes": "Storefront publication is distinct from product release date."
+    },
+    {
+      "id": "stickc-plus2-three-source-port-frames-20261201",
+      "label": "Plus2上下堆叠接口与八孔HAT按本SKU照片定位",
+      "value": {
+        "usbMm": [
+          0,
+          -24.05,
+          3.6
+        ],
+        "groveMm": [
+          0,
+          -24.05,
+          -1.7
+        ],
+        "hatMm": [
+          0,
+          23.75,
+          -5.45
+        ],
+        "hatFemaleMouths": 8,
+        "hatLogicalPorts": 1
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-5",
+        "photo-7",
+        "official-stick-selector"
+      ],
+      "method": "ExactSKU end/back-oblique photographs identify stacked port sides and near-back HATrow; dimensions/pitch anchored to official24×48×13.5mm and2.54mm-8P selector.",
+      "uncertainty": "Photo coordinates±0.6mm; body local cuts/header depth/contact geometry and complete mating unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "stickc-plus2-source-optical-window-20261201",
+      "label": "显示区域与黑色盖片按独立正照对齐",
+      "value": {
+        "activeCenterMm": [
+          0,
+          8.2,
+          6.66
+        ],
+        "activeSizeMm": [
+          14.2,
+          25.24
+        ],
+        "coverSizeMm": [
+          15.1,
+          25.8
+        ],
+        "allExteriorGeometry": "procedural-photo-reconstruction"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-3"
+      ],
+      "method": "Independent own front-photo bodywidth and black visible window boundaries; new optical outline/panel center fit this target, with original live resolution/UV/input contracts retained.",
+      "uncertainty": "Optical XY±0.6mm; thickness/seating are render-layer estimates, not manufacturer glass/module CAD or manufacturing fit.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-5",
+        "photo-7",
+        "official-stick-selector",
+        "photo-3"
+      ],
+      "value": {
+        "modelSha256": "c68dbe2d366ee3f96debc48db8693dc877fdc0d568685b3e3714c85f73bcef76",
+        "sourcePlanSha256": "460a6f228e56e047908ae79335b906752b3c0286866e7ecf391965edc1a5610e",
+        "ports": [
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "grove",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "hat",
+            "modelAnchorId": "hat-bus",
+            "modelAnchorType": "2.54mm-female-header"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -682,6 +781,15 @@
       "archiveName": "hardware-tree.json",
       "title": "Complete official hardware tree, fixed commit18de3bb",
       "kind": "official-cad-inventory"
+    },
+    {
+      "id": "official-stick-selector",
+      "title": "Official Stick family selector, exact K016-P2 2.54mm-8P specification",
+      "kind": "official-product-selector",
+      "status": "linked",
+      "url": "https://docs.m5stack.com/en/products_selector/m5stick_compare?select=K016-P2",
+      "checkedAt": "2026-12-01",
+      "notes": "Exact SKU selector reviewed for Hat-Bus2.54mm-8P. No retained fresh body bytes/hash or fetch timestamp claimed."
     }
   ],
   "assets": [
@@ -759,9 +867,10 @@
     }
   ],
   "collectionNotes": [
-    "Official CAD priority investigated using the complete fixed18de3bb hardware tree and exact-product Structure links. U195 native enclosure retained; other four have no matching CAD in those searched sources.",
+    "历史同批CAD调查包含U195；本机Plus2未找到匹配厂商CAD。本次外观按Plus2自身厂家照片、尺寸和已披露估算重建，未借用U195 CAD或许可作为Plus2来源。",
     "Model plans retain exact photo SHA-256, crops, perspective matrices, UV planes and all geometry estimates. No static screen image is displayed.",
     "Photograph overlay/three-color browser review and physical hardware measurements remain unverified.",
-    "独立板级数字子集及边界见 docs/platform/m5-classic-completion-runtime-20261126.md；外观与出厂固件验证保持独立，未实机验证。"
+    "独立板级数字子集及边界见 docs/platform/m5-classic-completion-runtime-20261126.md；外观与出厂固件验证保持独立，未实机验证。",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

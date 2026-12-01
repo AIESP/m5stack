@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-12-01T10:37:46Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -1136,6 +1136,100 @@
       "notes": "USB/A位置沿用来源；microSD和DC口沿取原CAD开口；B/C由DinBase正反照片标记确定。隐藏部分、板形及深度估算，不认证插合和电气。",
       "method": "Bind USB/A to retained CAD; sample original CAD microSD/DC opening centers and compare DinBase B/C labels on the cited front/back product photographs. Exact per-port frames and geometry hashes are in model.json/model-plan.json.",
       "uncertainty": "CAD mouth locations are source-bound; photo-reconstructed B/C housing and hidden board dimensions are estimates. Manufacturing tolerances, pin1 and mating are not verified."
+    },
+    {
+      "id": "cores3-covered-main-bus-20261201",
+      "label": "完整CoreS3主机下侧M-BUS受DinBase遮挡",
+      "value": {
+        "logicalPortId": "m5-bus",
+        "femaleMouths": 30,
+        "pitchMm": 2.54,
+        "busAxisRootXYmm": [
+          19.05,
+          0
+        ],
+        "estimatedMouthRootZmm": 0.5,
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "defaultCoveredBy": "DinBase",
+        "existingBaseInspectionTravelMm": [
+          45,
+          0,
+          -33
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "cores3-official-module-footprint-20261201",
+        "cores3-official-docs-mbus-recheck-20261201",
+        "product-photo-8ce2201da3",
+        "manufacturer-cad-c6394d7bc8",
+        "product-photo-6732cd1442"
+      ],
+      "method": "Exact K128 official open-main-unit photo determines underside female socket and down normal; official linked footprint72-pad parse isolates30 top copper pads and four3.1mm mounting holes for independent bus-axis coordinates. Native closed DinBase and own bottom photograph establish default cover.",
+      "uncertainty": "AxisXY±0.5mm including footprint-to-case registration; mouth pitch2.54mm, width/depth/socket contacts estimated. Axial seatZ±0.8mm, full insertion/contact order/pin1/hidden board stack unverified.4.6mm footprint lead rows are not physical mouth rows.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "cores3-official-module-footprint-20261201",
+        "cores3-official-docs-mbus-recheck-20261201",
+        "product-photo-8ce2201da3",
+        "manufacturer-cad-c6394d7bc8",
+        "product-photo-6732cd1442"
+      ],
+      "value": {
+        "modelSha256": "9fb8768e7c979a8a3c341f1fa2fe6db8377c72910dcf01becf2e61823f1238d5",
+        "sourcePlanSha256": "53398b2c201dbb45b650c7186744c3ea478efa62665f79dbcfe95d7dc7d01d11",
+        "ports": [
+          {
+            "graphPortId": "grove-port-a",
+            "modelAnchorId": "grove-a",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "grove-port-b",
+            "modelAnchorId": "grove-b",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "grove-port-c",
+            "modelAnchorId": "grove-c",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "micro-sd",
+            "modelAnchorId": "micro-sd",
+            "modelAnchorType": "microSD"
+          },
+          {
+            "graphPortId": "m5-bus",
+            "modelAnchorId": "m5-bus",
+            "modelAnchorType": "M-BUS"
+          },
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "dc-in",
+            "modelAnchorId": "dc-in",
+            "modelAnchorType": "DC5521"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -1756,6 +1850,39 @@
       "sha256": "b85af8bd116897ee71e00b5111b8b5643754f18990fcf322bd15638f98a6c5ea",
       "kind": "manufacturer-firmware",
       "archiveName": "m5stack-k128-factory-reference.bin"
+    },
+    {
+      "id": "cores3-official-module-footprint-20261201",
+      "title": "CoreS3 exact Module Type A M5-Bus footprint PcbDoc",
+      "kind": "official-pcb-footprint",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/master/Common/Module_Type_A/Footprints/Module_Type_A_CoreS3_M5_Bus.PcbDoc",
+      "attemptedAt": "2026-12-01T14:15:23.090831Z",
+      "archiveName": "Module_Type_A_CoreS3_M5_Bus.PcbDoc",
+      "notes": "Official docs direct link targets master; actual bytes are pinned by SHA256, not an invented repository revision. GitHub API revision query returned HTTP403 rate limit.",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T14:15:24.786737Z",
+      "sha256": "0b3110425a9648cd03068f00a43cb8d94a7e658a3c7be772359892b039f72e03",
+      "bytes": 12737536,
+      "mediaType": "application/octet-stream",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/master/Common/Module_Type_A/Footprints/Module_Type_A_CoreS3_M5_Bus.PcbDoc",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": "cores3-official-docs-mbus-recheck-20261201",
+      "url": "https://docs.m5stack.com/en/core/CoreS3",
+      "title": "CoreS3 exact K128 DinBase and M5-Bus recheck",
+      "kind": "official-product-document",
+      "archiveName": "cores3-official-docs-mbus-recheck-20261201.html",
+      "attemptedAt": "2026-12-01T14:13:53.939074Z",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T14:13:54.187384Z",
+      "sha256": "164d73631c52b80085127511dc80430405f0ac1eaef9d47589085292a92cbd60",
+      "bytes": 182904,
+      "mediaType": "text/html; charset=UTF-8",
+      "resolvedUrl": "https://docs.m5stack.com/en/core/CoreS3",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01"
     }
   ],
   "assets": [
@@ -1993,6 +2120,7 @@
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
     "2026-11-02: source-backed camera, dual microphone and LTR front apertures added from the official DXF. Head-only reuse contract excludes DinBase and internal PCB assumptions. Current and historical geometry evidence: docs/platform/evidence/m5stack-k128/front-details-2026-11-02/receipt.json.",
-    "运行模型、电气路径与固件试运行证据见 docs/platform/cores3-runtime.md。"
+    "运行模型、电气路径与固件试运行证据见 docs/platform/cores3-runtime.md。",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

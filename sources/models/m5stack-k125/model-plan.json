@@ -198,7 +198,7 @@
         "centerMm": [
           0,
           26.55,
-          0.4
+          2.43
         ],
         "rotation": [
           -1.57079632679,
@@ -207,10 +207,10 @@
         ]
       },
       "sourceIds": [
-        "dimension-drawing-3238f412ec",
-        "product-photo-315b1709f0"
+        "manufacturer-cad-c0cf3a1e6a",
+        "product-photo-6c4a5ae1f0"
       ],
-      "notes": "Visible standard connector mouth and stable visual anchor, photo-estimated center +/-0.6mm. No electrical runtime or complete connector CAD.",
+      "notes": "Own K125 end photo places Grove above separate6P female; native upper cutoutZ≈[-.05,4.91] midpoint2.43mm versus old unsupportedZ.4. Only Z corrected; normal+Y/tangentX and housing draft retained. PhotoZ±.5mm, no pin1 or mating certification.",
       "allowConnections": false,
       "connectionStatus": "visual-only-unverified"
     },
@@ -558,6 +558,37 @@
         "product-photo-aa900260ed"
       ],
       "notes": "Independent thin printed-paper plane, estimated from the exact SKU rear photo and unchanged CAD envelope. Only paper pixels, no connector/shell/USB content. Placement and edge +/-1mm; no inferred reverse PCB layout."
+    },
+    {
+      "id": "ext-6p",
+      "kind": "connector-visual",
+      "connectorType": "2.54mm-female-header",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          0.1928,
+          26.55,
+          -2.4
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          0,
+          0
+        ],
+        "rows": 1,
+        "cols": 6,
+        "pitchMm": 2.54,
+        "widthMm": 15.64,
+        "heightMm": 2.68,
+        "depthMm": 5.2
+      },
+      "sourceIds": [
+        "official-docs",
+        "manufacturer-cad-c0cf3a1e6a",
+        "product-photo-6c4a5ae1f0"
+      ],
+      "basis": "image-measurement",
+      "notes": "ExactSKU end photo visibly6 separate female cells below Grove; official page explicitly6Pin@2.54mm. Native lower openingZ[-3.75,-1.05] center-2.4; Xpaired edges≈[-7.7543,8.1399] center.1928. Visible mouth dimensions are source-constrained generic estimate; depth5.2/contacts/right-angle leads and complete mating unverified. Six logical pins remain original catalogue order, not a newly certified model insertion order."
     }
   ],
   "revisions": [],
@@ -874,5 +905,83 @@
     "scope": "Exact K125 rear printed paper on a separate plane, carried by the source rear shell during inspection. Native CAD triangles, assembly, controls and connector anchors unchanged. Internal board UNKNOWN remains on both sides.",
     "uncertaintyMm": 1,
     "photoIsIndependentGeometryEvidence": false
-  }
+  },
+  "connectorAnchors": [
+    {
+      "id": "usb-a",
+      "type": "USB-A-male",
+      "parentPart": "pcb-main",
+      "positionMm": [
+        0,
+        -32.2,
+        0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "tangent": [
+        1,
+        0,
+        0
+      ],
+      "mouthViewSamplesMm": [
+        [
+          -4.8,
+          -32.2,
+          -1.5
+        ],
+        [
+          -4.8,
+          -32.2,
+          0
+        ],
+        [
+          -4.8,
+          -32.2,
+          1.5
+        ],
+        [
+          0,
+          -32.2,
+          -1.5
+        ],
+        [
+          0,
+          -32.2,
+          0
+        ],
+        [
+          0,
+          -32.2,
+          1.5
+        ],
+        [
+          4.8,
+          -32.2,
+          -1.5
+        ],
+        [
+          4.8,
+          -32.2,
+          0
+        ],
+        [
+          4.8,
+          -32.2,
+          1.5
+        ]
+      ],
+      "sourceIds": [
+        "official-docs",
+        "manufacturer-cad-c0cf3a1e6a",
+        "product-photo-315b1709f0",
+        "product-photo-aa900260ed"
+      ],
+      "allowConnections": false,
+      "basis": "image-measurement",
+      "notes": "Existing complete male USB-A metal envelope/tongue/four contacts and retention apertures retained. Tip rootY-26.2 is existing metal end; board carrierrootY+6 gives localY-32.2.9 absolute carrier-local tip-face samples; observe a male insertion tip, not a female receptacle. No USB-pin polarity/order or runtime guest routing changes."
+    }
+  ]
 }

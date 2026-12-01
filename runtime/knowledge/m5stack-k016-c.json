@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-22T06:21:11Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -602,6 +602,68 @@
         "runtime-mpu6886-driver"
       ],
       "group": "runtime-hardware"
+    },
+    {
+      "id": "m5stack-k016-c-source-eight-mouth-hat-20261201",
+      "label": "原八孔HAT总线按承载板局部坐标观察",
+      "value": {
+        "logicalPorts": 1,
+        "physicalMouths": 8,
+        "parentLocalSamples": 40,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "mouthRootMm": [
+          0,
+          23.62,
+          -5.08
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-81317db63a",
+        "manufacturer-k016-c-upper-connectors"
+      ],
+      "method": "Retained eight separate hole proxies/source reference, frontplane=center+half-depth, absolute pcb-main-local sampling; original pcb inspection travel retained.",
+      "uncertainty": "Location/socket depth±0.8mm approximation; exact contact order/pin1/full mating unverified. Classic reference uses earlier official case artwork.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-81317db63a",
+        "manufacturer-k016-c-upper-connectors"
+      ],
+      "value": {
+        "modelSha256": "38af23f96ef97176b1f6383ec3694b9b6d78c3678c3bd1553206f65d631f3a4a",
+        "sourcePlanSha256": "0ea4c919935dee85b0c6f2b991275c17b50f6a8a143c91499946dffcbe729845",
+        "ports": [
+          {
+            "graphPortId": "port-custom",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "hat-bus",
+            "modelAnchorId": "hat-bus",
+            "modelAnchorType": "M5Stick-HAT-8P"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -984,6 +1046,21 @@
       "kind": "software-source",
       "archiveName": "imu-driver.source",
       "notes": "Recorded manufacturer source receipt."
+    },
+    {
+      "id": "manufacturer-k016-c-upper-connectors",
+      "title": "M5StickC top connector and rear case in the official library",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/image/m5-docs_content/core/m5stickc_04.png",
+      "kind": "product-photo",
+      "status": "fetched",
+      "discoveredFrom": "official-docs",
+      "archiveName": "k016-c-upper-connectors.png",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/image/m5-docs_content/core/m5stickc_04.png",
+      "fetchedAt": "2026-11-23T09:09:10Z",
+      "bytes": 235176,
+      "mediaType": "image/png",
+      "sha256": "b0b86dc8da8f8a3005cc945fedabfdb5358164ec16ad911ef1bf215b72d64f67",
+      "checkedAt": "2026-11-23"
     }
   ],
   "assets": [
@@ -1088,6 +1165,7 @@
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
     "StickC runtime is now partial; native factory ROM boot and real SPI framebuffer observed, not a complete factory compatibility pass. See docs/platform/stick-k016-c-runtime.md.",
-    "MPU6886-based K016-C runtime supports the digital panel, controls, I2C and polled sensor subset. Simulated temperature and voltage are inputs to the AXP192 fixture. The official factory firmware remains a trial. See docs/platform/stick-k016-c-runtime.md for hashes, measured behavior and limits."
+    "MPU6886-based K016-C runtime supports the digital panel, controls, I2C and polled sensor subset. Simulated temperature and voltage are inputs to the AXP192 fixture. The official factory firmware remains a trial. See docs/platform/stick-k016-c-runtime.md for hashes, measured behavior and limits.",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T06:15:47Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -484,6 +484,139 @@
       "sourceIds": [
         "official-history"
       ]
+    },
+    {
+      "id": "stickc-plus-se-own-optical-seat-20261201",
+      "label": "SE自身正照约束LCD与原共享壳体斜口贴合",
+      "value": {
+        "coverSizeMm": [
+          15.4,
+          25.8
+        ],
+        "coverZmm": 6.4,
+        "activeCenterMm": [
+          0,
+          8.005416333675452,
+          6.41
+        ],
+        "translucentShellPreserved": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-24b2b99e5e",
+        "photo-extra-5"
+      ],
+      "method": "Independent ownSE front window center compared to multiple original shared-CAD aperture sections; complete aperture/active polygon differences zero at their own planes.",
+      "uncertainty": "OpticalXY±0.5mm,Z±0.25mm; shared enclosure only, hidden LCD-carrier/stack/electronics unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "stickc-plus-se-own-hat-mouths-20261201",
+      "label": "SE HAT单接口八个独立孔口",
+      "value": {
+        "physicalMouths": 8,
+        "logicalPorts": 1,
+        "parentLocalSamples": 40,
+        "normal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-24b2b99e5e",
+        "photo-extra-9",
+        "official-docs-hat-recheck-20261201"
+      ],
+      "method": "Own end photo8 female holes with exact official2.54-8P specification; original socketfrontplane and absolute pcb-local sampling.",
+      "uncertainty": "Position/depth±0.8mm; pin1/insertion contact order/full mating unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "stickc-plus-se-official-hat-pin-table-20261201",
+      "label": "官方SE HAT逻辑针脚表",
+      "value": [
+        {
+          "number": 1,
+          "name": "GND"
+        },
+        {
+          "number": 2,
+          "name": "5V_OUT"
+        },
+        {
+          "number": 3,
+          "name": "G26",
+          "gpio": 26
+        },
+        {
+          "number": 4,
+          "name": "G36",
+          "gpio": 36
+        },
+        {
+          "number": 5,
+          "name": "G0",
+          "gpio": 0
+        },
+        {
+          "number": 6,
+          "name": "BAT"
+        },
+        {
+          "number": 7,
+          "name": "3V3"
+        },
+        {
+          "number": 8,
+          "name": "5V_IN"
+        }
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs-hat-recheck-20261201"
+      ],
+      "method": "Parsed actual downloaded primaryHTML Hat-Bus table, source hash recorded.",
+      "uncertainty": "Table numbering is electrical documentation, not a geometric insertion-view mapping; photoG25 alternative not routed.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-24b2b99e5e",
+        "photo-extra-5",
+        "photo-extra-9",
+        "official-docs-hat-recheck-20261201"
+      ],
+      "value": {
+        "modelSha256": "422987fcc8f2b205cb6b3ae4b056e259690d86fcc5e38c445bc3e5901e6a9fc4",
+        "sourcePlanSha256": "726a3ee8c078ef29cd90ed232ba8446b5edb13ea2003ccf9e25b38e7e0aa45f6",
+        "ports": [
+          {
+            "graphPortId": "usb",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "grove",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "hat-bus",
+            "modelAnchorId": "hat-bus",
+            "modelAnchorType": "M5Stick-HAT-8P"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -841,6 +974,21 @@
       "bytes": 33109,
       "sha256": "533ee8e8fa11a0c6871b2d1ebca2619e70419d92f770f4272ae7ee2b5060b5e7",
       "archiveName": "burner-1897200000000003037-versions.json"
+    },
+    {
+      "id": "official-docs-hat-recheck-20261201",
+      "title": "StickC-Plus SE current Hat-Bus numeric table recheck",
+      "kind": "official-product-document",
+      "url": "https://docs.m5stack.com/en/core/StickC-Plus_SE",
+      "attemptedAt": "2026-12-01T14:01:27.086461Z",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/core/StickC-Plus_SE",
+      "mediaType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-01T14:01:27.310934Z",
+      "sha256": "f1948d323420981321ce34f84bcc980a9cb7a762c381c58aa3cd0b1f07803421",
+      "bytes": 157289,
+      "archiveName": "stickc-plus-se-official-docs-20261201.html",
+      "checkedAt": "2026-12-01"
     }
   ],
   "assets": [
@@ -992,7 +1140,8 @@
     "近似零件、照片与 UNKNOWN 占位均不证明电气、制造或固件兼容；照片叠图验收尚未完成。",
     "SE 外壳依据独立官网48x24x13.5mm和多视图复用旧 Plus 外壳 CAD；透明橙色与 SE 背贴为本型号资料，内部 IMU 被明确排除。",
     "透明外壳下的 PCB 仍是 UNKNOWN 占位；没有拿旧 Plus 的 MPU6886 或出厂固件当作 SE 已验证能力。",
-    "独立板级数字子集及边界见 docs/platform/m5-classic-completion-runtime-20261126.md；外观与出厂固件验证保持独立，未实机验证。"
+    "独立板级数字子集及边界见 docs/platform/m5-classic-completion-runtime-20261126.md；外观与出厂固件验证保持独立，未实机验证。",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ],
   "firmwareSurvey": {
     "productId": "m5stack-k016-p-se",

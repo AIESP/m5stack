@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T06:04:25Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -379,6 +379,92 @@
         "official-docs"
       ],
       "group": "pinmap"
+    },
+    {
+      "id": "atoms3r-ext-rear-dock-correction-20261201",
+      "label": "底部九孔扩展接口与原厂开口对齐",
+      "value": {
+        "headerYCorrectionMm": -1.12,
+        "physicalMouths": 9,
+        "parentLocalSamples": 45,
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-289eccbabf",
+        "product-photo-fa48f1c3b7"
+      ],
+      "method": "Original native rear-bay endpoint vertices and own rear photo9 mouth centers, retaining original mouth dimensions/normal/depth.",
+      "uncertainty": "PhotoXY±0.6mm; socket body/PCB/axial depth, pin1 and full mating unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "atoms3r-ext-front-proto-pads-20261201",
+      "label": "PROTO 面19组有连接焊盘与30个独立通孔",
+      "value": {
+        "connectedVisiblePadGroups": 19,
+        "isolatedUniversalHoles": 30,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "logicalConnectedPadInterfaces": 1
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "product-photo-ed9c85b525"
+      ],
+      "method": "Own top photo visible19 pad-label groups with original photo UV inversion; official page distinguishes user-defined5x6@2.54mm area with no circuit connections.",
+      "uncertainty": "Pad positionXY±0.7mm, existing board thickness/seating estimated; GPIO identity follows visible labels, no ordinal pin mapping.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-289eccbabf",
+        "product-photo-fa48f1c3b7",
+        "official-docs",
+        "product-photo-ed9c85b525"
+      ],
+      "value": {
+        "modelSha256": "cfb5f9e7355799856b0f430dee82de676c0fcfca45f6eb3c4d5b08dcd5912d2f",
+        "sourcePlanSha256": "654d81d2b70957f1d07a854375159d1acbc351f12799a57607207d475e2c6b4f",
+        "ports": [
+          {
+            "graphPortId": "port-custom",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "atomic-bus",
+            "modelAnchorId": "atomic-bus",
+            "modelAnchorType": "ATOMIC-9P"
+          },
+          {
+            "graphPortId": "proto-io",
+            "modelAnchorId": "proto-io",
+            "modelAnchorType": "PCB-solder-pad-array"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -781,6 +867,7 @@
     "Specification and pin-map rows preserve factual parameters from the exact documented product, not sibling SKUs.",
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
-    "2026-11-26: exact-SKU product page fetched again. Board atoms3r-ext provides only the runtime subset in docs/platform/atoms3r-family-runtime-20261126.md; manufacturer features remain separate facts. No official factory firmware execution or physical hardware validation is claimed."
+    "2026-11-26: exact-SKU product page fetched again. Board atoms3r-ext provides only the runtime subset in docs/platform/atoms3r-family-runtime-20261126.md; manufacturer features remain separate facts. No official factory firmware execution or physical hardware validation is claimed.",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

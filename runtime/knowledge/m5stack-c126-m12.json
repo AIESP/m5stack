@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T09:42:02Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -355,6 +355,63 @@
       ],
       "group": "pinmap",
       "notes": "Current page corrects the historical OV3360 heading; no sensor runtime is inferred."
+    },
+    {
+      "id": "atoms3r-m12-nine-mouth-observation-20261201",
+      "label": "M12 相机款底部九孔扩展位置",
+      "value": {
+        "physicalMouths": 9,
+        "logicalDockPorts": 1,
+        "parentLocalObservationSamples": 45,
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-1b723ab9d6",
+        "product-photo-677533a51a"
+      ],
+      "method": "Own rear photograph9 mouth centers with24mm base-case scaling, retaining native carrier and existing source-constrained mouth proxies.",
+      "uncertainty": "PhotoXY±0.6mm; mouth axial/socket depth and UNKNOWN board position, pin1/contact order/full mating unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-1b723ab9d6",
+        "product-photo-677533a51a"
+      ],
+      "value": {
+        "modelSha256": "d9288e5df21f254acf9009eaa9d6da4d5b3d2740df2edd390f017da5f41cd8de",
+        "sourcePlanSha256": "b3a83c436f1f14070fbfb6faf5c1a472cfda6ff87b645fb0ea45000ae860e945",
+        "ports": [
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "grove-port-custom",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "atomic-bus",
+            "modelAnchorId": "atomic-bus",
+            "modelAnchorType": "ATOMIC-9P"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -882,6 +939,7 @@
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
     "2026-11-26: exact-SKU product page fetched again. Board atoms3r-m12 provides only the runtime subset in docs/platform/atoms3r-family-runtime-20261126.md; manufacturer features remain separate facts. No official factory firmware execution or physical hardware validation is claimed.",
-    "2026-11-26 capture extension: OV3660 独立 SCCB 地址0x3c/ID3660，16位寄存器、RAW RGB565/YUYV/Y8、同尺寸 host JPEG原样输入。 SDA12/SCL9、POWER_N18、XCLK21 与11根DVP矩阵均真实约束采集；源图片、客体RAM和前端预览分开。 Original LX7 guest diagnostics exercise actual I2C/GPIO/LCD_CAM/GDMA RAM writes and power/clock/pin/reboot refusal. Factory/UVC/cloud and physical hardware compatibility remain unverified; see docs/platform/atoms3r-family-runtime-20261126.md."
+    "2026-11-26 capture extension: OV3660 独立 SCCB 地址0x3c/ID3660，16位寄存器、RAW RGB565/YUYV/Y8、同尺寸 host JPEG原样输入。 SDA12/SCL9、POWER_N18、XCLK21 与11根DVP矩阵均真实约束采集；源图片、客体RAM和前端预览分开。 Original LX7 guest diagnostics exercise actual I2C/GPIO/LCD_CAM/GDMA RAM writes and power/clock/pin/reboot refusal. Factory/UVC/cloud and physical hardware compatibility remain unverified; see docs/platform/atoms3r-family-runtime-20261126.md.",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

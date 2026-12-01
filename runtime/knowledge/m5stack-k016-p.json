@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-22T09:07:39Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -638,6 +638,98 @@
         "axp-battery-register-en-draft",
         "axp-battery-register-cn"
       ]
+    },
+    {
+      "id": "m5stack-k016-p-source-eight-mouth-hat-20261201",
+      "label": "原八孔HAT总线按承载板局部坐标观察",
+      "value": {
+        "logicalPorts": 1,
+        "physicalMouths": 8,
+        "parentLocalSamples": 40,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "mouthRootMm": [
+          0,
+          24,
+          -4.94
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-24b2b99e5e",
+        "product-photo-716eea8da9"
+      ],
+      "method": "Retained eight separate hole proxies/source reference, frontplane=center+half-depth, absolute pcb-main-local sampling; original pcb inspection travel retained.",
+      "uncertainty": "Location/socket depth±0.8mm approximation; exact contact order/pin1/full mating unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "m5stack-k016-p-native-photo-optical-seat-20261201",
+      "label": "显示面按原CAD斜口与独立正照对齐",
+      "value": {
+        "coverSizeMm": [
+          15.4,
+          25.8
+        ],
+        "coverZmm": 6.4,
+        "activeCenterMm": [
+          0,
+          8.005416333675452,
+          6.41
+        ],
+        "activeSizeMm": [
+          14.2,
+          25.24
+        ],
+        "allNativeTrianglesRetained": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-24b2b99e5e",
+        "product-photo-bc8190a43b"
+      ],
+      "method": "Original native aperture sections atfive heights + independent own front photo; complete source hole/active polygon differences at their actual planes are zero.",
+      "uncertainty": "OpticalXY±0.5mm, seatingZ±0.25mm; material/thickness and hidden module stack unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-24b2b99e5e",
+        "product-photo-716eea8da9",
+        "product-photo-bc8190a43b"
+      ],
+      "value": {
+        "modelSha256": "ab244e58af1915b15aca61a12594dc43cfb7ee65b07c31ae8fe612c283495d0f",
+        "sourcePlanSha256": "0ea4c919935dee85b0c6f2b991275c17b50f6a8a143c91499946dffcbe729845",
+        "ports": [
+          {
+            "graphPortId": "usb-c",
+            "modelAnchorId": "usb-c",
+            "modelAnchorType": "USB-C"
+          },
+          {
+            "graphPortId": "grove-port-custom",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "hat-bus",
+            "modelAnchorId": "hat-bus",
+            "modelAnchorType": "M5Stick-HAT-8P"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -1192,6 +1284,7 @@
     "The 2026-11-22 factory v1.0 trial used the original merged image and classic ESP32 ROM. The firmware rendered tilt and RTC pages, and A/B drove the ordinary menu sequence in a headless Worker. Keyboard and photo-estimated 3D A/B surface input reached the guest.",
     "The virtual AXP192 environment is not a measurement of a real battery. The recorder preserves initial and queued values without promising bit-exact replay. The power key exposes the PMIC short-event latch and has no GPIO.",
     "Native converted-PCM stimuli distinguished 1 kHz, 2 kHz, silence and the wrong DATA pin in the firmware FFT. Browser microphone input, IR optical output, BLE connections and real hardware remain outside that verification.",
-    "Factory inputs, reproducible checks and scope are documented in docs/platform/stickc-plus-runtime.md."
+    "Factory inputs, reproducible checks and scope are documented in docs/platform/stickc-plus-runtime.md.",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }

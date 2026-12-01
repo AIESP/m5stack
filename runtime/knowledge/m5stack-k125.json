@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T06:15:50Z",
+  "updatedAt": "2026-12-01T14:58:39.361927Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -338,6 +338,91 @@
         "official-docs-20261126",
         "atoms3u-schematic"
       ]
+    },
+    {
+      "id": "atoms3u-three-physical-ports-20261201",
+      "label": "Grove、六孔排母和USB-A公头独立定位",
+      "value": {
+        "groveRootMm": [
+          0,
+          26.55,
+          2.43
+        ],
+        "sixPinFemaleRootMm": [
+          0.1928,
+          26.55,
+          -2.4
+        ],
+        "usbMaleTipRootMm": [
+          0,
+          -26.2,
+          0
+        ],
+        "normals": {
+          "grove": [
+            0,
+            1,
+            0
+          ],
+          "sixPin": [
+            0,
+            1,
+            0
+          ],
+          "usbMale": [
+            0,
+            -1,
+            0
+          ]
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-c0cf3a1e6a",
+        "product-photo-6c4a5ae1f0",
+        "product-photo-315b1709f0",
+        "product-photo-aa900260ed"
+      ],
+      "method": "Original native upper/lower cutout lip vertices with exactSKU end photo; official6Pin@2.54mm; preserved actual existing male USB geometry/tip envelope.",
+      "uncertainty": "Photo/position±0.5mm. Generic female body depth5.2mm/contacts/bent leads, male contact identities, pin1 and complete mating unverified.",
+      "group": "mechanical"
+    },
+    {
+      "id": "source-model-review-round03-20261201",
+      "label": "当前模型的来源与接口观察映射",
+      "group": "mechanical",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-c0cf3a1e6a",
+        "product-photo-6c4a5ae1f0",
+        "product-photo-315b1709f0",
+        "product-photo-aa900260ed"
+      ],
+      "value": {
+        "modelSha256": "f353efc92fb5ffa6c64a7e05e7c6d2222f82207613bcb3c4dbe32a1a786c4ad9",
+        "sourcePlanSha256": "ff8d6a59f628192865ba12699e932b87d1ddfc35b005fd46225c00ea5163de7f",
+        "ports": [
+          {
+            "graphPortId": "grove",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P"
+          },
+          {
+            "graphPortId": "usb-a",
+            "modelAnchorId": "usb-a",
+            "modelAnchorType": "USB-A-male"
+          },
+          {
+            "graphPortId": "extension",
+            "modelAnchorId": "ext-6p",
+            "modelAnchorType": "2.54mm-female-header"
+          }
+        ],
+        "status": "source-bound visual draft; full mating/hidden stack unverified",
+        "runtimePermissionChanged": false
+      },
+      "method": "绑定本SKU冻结模型及来源计划的实际SHA256；观察架、孔口和屏壳数据见本批来源数值与渲染复核记录。",
+      "uncertainty": "照片与隐藏结构按逐项来源保留估算；端口可见性不代表位置已完整校准，未认证针1、完整插合及制造公差。"
     }
   ],
   "revisions": [],
@@ -771,6 +856,7 @@
     "Specification and pin-map rows preserve factual parameters from the exact documented product, not sibling SKUs.",
     "Raw full official page/PDF downloads stay temporary; images and manufacturer CAD retain distinct rights.",
     "Model import does not establish CPU/board/peripheral firmware support.",
-    "2026-11-26: G41 button and G35 RMT RGB; photo-bounded front flexure hit surface. Runtime/code coverage is separate from appearance and physical hardware acceptance; see evidence/m5-s3-products-20261126/README.md."
+    "2026-11-26: G41 button and G35 RMT RGB; photo-bounded front flexure hit surface. Runtime/code coverage is separate from appearance and physical hardware acceptance; see evidence/m5-s3-products-20261126/README.md.",
+    "2026-12-01第三批：当前来源模型绑定见source-model-review-round03-20261201；既有事实中的旧模型SHA保留为历史记录。视觉观察不改变现有固件或电气支持，未知内部结构仍未知。"
   ]
 }
