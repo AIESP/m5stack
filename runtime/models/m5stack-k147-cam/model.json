@@ -251,7 +251,8 @@
       {
         "id": "voice-base-board",
         "parts": [
-          "pcb-voice"
+          "pcb-voice",
+          "io-ext"
         ],
         "offsetMm": [
           0,
@@ -263,7 +264,7 @@
           "product-photo-835883080a",
           "official-docs"
         ],
-        "notes": "The separate Atomic Voice Base has its own UNKNOWN electronics layer. Its estimated board moves between the controller case and the voice-base enclosure."
+        "notes": "The separate Atomic Voice Base has its own UNKNOWN electronics layer. Its estimated board moves between the controller case and the voice-base enclosure. New source4P socket follows the same board viewingtransform; relative offset fixed, not left behind when pcb-voice expands."
       },
       {
         "id": "voice-base-enclosure",
@@ -403,6 +404,36 @@
         "manufacturer-cad-5b3c4d8cd0"
       ],
       "notes": "Independent flat printed paper, source alpha excludes all unprinted molded plastic and visible connectors. Plane selected from manufacturer CAD outer label recess; paper thickness unmeasured."
+    },
+    {
+      "id": "io-ext",
+      "kind": "connector-visual",
+      "connectorType": "2.54mm-female-header",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          -7.62,
+          -3.81,
+          -11.85
+        ],
+        "rotation": [
+          3.141592653589793,
+          0,
+          1.5707963267948966
+        ],
+        "rows": 1,
+        "cols": 4,
+        "pitchMm": 2.54,
+        "widthMm": 10.56,
+        "heightMm": 2.68,
+        "depthMm": 4.0
+      },
+      "sourceIds": [
+        "manufacturer-cad-5b3c4d8cd0",
+        "product-photo-835883080a"
+      ],
+      "basis": "image-measurement",
+      "notes": "Own K147-CAM rear photo+nativebay proves4 separatefemale I/OEXT mouths; G/5/SDA/SCL visible names only. Root mouth-11.85≈.1 beyond nativebase-11.75. Relative to estimatedpcb-voice(root-7), centerlocal[-7.62,-3.81,-4.85]; group voice-base-board carries both, checked under explosion/rootrotation. Visiblebody4.0 chosen to avoid overlap with existing estimatedboard underside-7.5 (rearbox maximumZ-7.6), not a measured complete socketdepth; contacts/PCB/pin1/fullmating remain unverified, no GPIO inheritance."
     }
   ],
   "derivedSurfaces": [
@@ -1035,6 +1066,19 @@
         "kind": "license",
         "status": "fetched",
         "archiveName": "license.txt"
+      },
+      {
+        "id": "atoms3r-cam-chatbot-doc-recheck-20261201",
+        "title": "Exact K147-CAM current official product source",
+        "url": "https://docs.m5stack.com/en/core/AtomS3R-CAM_AI_Chatbot",
+        "resolvedUrl": "https://docs.m5stack.com/en/core/AtomS3R-CAM_AI_Chatbot",
+        "kind": "official-product-document",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:19:51.550695Z",
+        "checkedAt": "2026-12-01",
+        "sha256": "26b96b69ac2a57c3cc9f6be51b2394e7a50e40c2c2759712b36c3432f1e08c27",
+        "bytes": 161740,
+        "archiveName": "atoms3r-cam-chatbot-doc-recheck.html"
       }
     ]
   },
@@ -1045,7 +1089,8 @@
     "Catalog dimensions refer to camera controller24×24×13.5mm; audio base separately24×24×14.14mm. Assembled plastic CAD23.5mm total is a CAD measurement, not an independently documented full-kit envelope.",
     "Audio base is named Atomic Voice Base by text but photographed labels say ATOMIC ECHO BASE; naming/revision correspondence remains unconfirmed.",
     "Tiny isolated one-triangle source pieces8/11 are retained as omitted tessellation fragments, not interpreted as complete mechanical parts.",
-    "Paper/optical projection is isolated from molded shell; small printed markings and hidden hardware not supplied by source CAD may remain incomplete."
+    "Paper/optical projection is isolated from molded shell; small printed markings and hidden hardware not supplied by source CAD may remain incomplete.",
+    "K147-CAM physicalbase4P I/O EXT restored from own CAD/photo; existingUSB/Grove6/.8 are retained because independently within ownsource uncertainty, unlike LCDkit offsets. Existing20mm/52segment opticalcircle vsownnativeaperture positivearea difference remains unresolved; no fabricated seal/support ring or optics claim. Originalnative/binary/photos/paperalpha/camera texture untouched; no new externalcontroller9P or GPIO route."
   ],
   "artifacts": {
     "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
@@ -1056,5 +1101,305 @@
     "geometry.bin": "a6d712b569698b091b1b74be5809f60f0b7d0fe3f3c115ded021886e6d5a6288",
     "reference-product-photo-835883080a.webp": "1e37194aa6ab9a4d9abc3e4f36a49db3be3cddb6038e6e4bfe1bb3c795127753",
     "source.stl": "c1de1ec2778ad1d34d4a63be812783596847a2a9a91d8cea1fa0cfd4cbbc8ea1"
+  },
+  "sourcePortRepair": {
+    "ioCarrier": "pcb-voice",
+    "ioFixedCarrierLocalCenterMm": [
+      -7.62,
+      -3.81,
+      -4.85
+    ],
+    "inspectionGroup": "voice-base-board",
+    "preservedOpticalNegativeResult": {
+      "status": "unresolved-original-approximation-retained",
+      "nativeApertureSectionZmm": 11.749,
+      "nativeApertureLoopMm": [
+        [
+          -9.774036754608154,
+          -2.4115607802867873,
+          11.749
+        ],
+        [
+          -9.774895886421204,
+          -2.4092954349517823,
+          11.749
+        ],
+        [
+          -10.06714580154419,
+          -0.002405122518537972,
+          11.749
+        ],
+        [
+          -10.067437836647034,
+          0.0,
+          11.749
+        ],
+        [
+          -9.775187921524047,
+          2.406890312433244,
+          11.749
+        ],
+        [
+          -9.774895886421204,
+          2.4092954349517823,
+          11.749
+        ],
+        [
+          -8.915132197380066,
+          4.676306349992753,
+          11.749
+        ],
+        [
+          -8.914273065567016,
+          4.678571695327759,
+          11.749
+        ],
+        [
+          -7.536961513042449,
+          6.673952189922334,
+          11.749
+        ],
+        [
+          -7.535585212707519,
+          6.675946105003357,
+          11.749
+        ],
+        [
+          -5.7207700505256645,
+          8.283731737136842,
+          11.749
+        ],
+        [
+          -5.718956568241119,
+          8.285338341712952,
+          11.749
+        ],
+        [
+          -3.5721077823638905,
+          9.412091510772706,
+          11.749
+        ],
+        [
+          -3.5699625108242037,
+          9.413217436790466,
+          11.749
+        ],
+        [
+          -1.2158479201793657,
+          9.993454794883728,
+          11.749
+        ],
+        [
+          -1.213495534658432,
+          9.99403460597992,
+          11.749
+        ],
+        [
+          1.2110727474689496,
+          9.99403460597992,
+          11.749
+        ],
+        [
+          1.213495534658432,
+          9.99403460597992,
+          11.749
+        ],
+        [
+          3.5676101253032697,
+          9.413797247886658,
+          11.749
+        ],
+        [
+          3.5699625108242037,
+          9.413217436790466,
+          11.749
+        ],
+        [
+          5.716811296701433,
+          8.286464267730713,
+          11.749
+        ],
+        [
+          5.718956568241119,
+          8.285338341712952,
+          11.749
+        ],
+        [
+          7.533771730422974,
+          6.677552709579467,
+          11.749
+        ],
+        [
+          7.535585212707519,
+          6.675946105003357,
+          11.749
+        ],
+        [
+          8.912896765232087,
+          4.680565610408782,
+          11.749
+        ],
+        [
+          8.914273065567016,
+          4.678571695327759,
+          11.749
+        ],
+        [
+          9.774036754608154,
+          2.4115607802867873,
+          11.749
+        ],
+        [
+          9.774895886421204,
+          2.4092954349517823,
+          11.749
+        ],
+        [
+          10.06714580154419,
+          0.002405122518537972,
+          11.749
+        ],
+        [
+          10.067437836647034,
+          0.0,
+          11.749
+        ],
+        [
+          9.775187921524047,
+          -2.406890312433244,
+          11.749
+        ],
+        [
+          9.774895886421204,
+          -2.4092954349517823,
+          11.749
+        ],
+        [
+          8.915132197380066,
+          -4.676306349992753,
+          11.749
+        ],
+        [
+          8.914273065567016,
+          -4.678571695327759,
+          11.749
+        ],
+        [
+          7.536961513042449,
+          -6.673952189922334,
+          11.749
+        ],
+        [
+          7.535585212707519,
+          -6.675946105003357,
+          11.749
+        ],
+        [
+          5.7207700505256645,
+          -8.283731737136842,
+          11.749
+        ],
+        [
+          5.718956568241119,
+          -8.285338341712952,
+          11.749
+        ],
+        [
+          3.5721077823638905,
+          -9.412091510772706,
+          11.749
+        ],
+        [
+          3.5699625108242037,
+          -9.413217436790466,
+          11.749
+        ],
+        [
+          1.2158479201793657,
+          -9.993454794883728,
+          11.749
+        ],
+        [
+          1.213495534658432,
+          -9.99403460597992,
+          11.749
+        ],
+        [
+          -1.2110727474689496,
+          -9.99403460597992,
+          11.749
+        ],
+        [
+          -1.213495534658432,
+          -9.99403460597992,
+          11.749
+        ],
+        [
+          -3.5676101253032697,
+          -9.413797247886658,
+          11.749
+        ],
+        [
+          -3.5699625108242037,
+          -9.413217436790466,
+          11.749
+        ],
+        [
+          -5.716811296701433,
+          -8.286464267730713,
+          11.749
+        ],
+        [
+          -5.718956568241119,
+          -8.285338341712952,
+          11.749
+        ],
+        [
+          -7.533771730422974,
+          -6.677552709579467,
+          11.749
+        ],
+        [
+          -7.535585212707519,
+          -6.675946105003357,
+          11.749
+        ],
+        [
+          -8.912896765232087,
+          -4.680565610408782,
+          11.749
+        ],
+        [
+          -8.914273065567016,
+          -4.678571695327759,
+          11.749
+        ],
+        [
+          -9.774036754608154,
+          -2.4115607802867873,
+          11.749
+        ]
+      ],
+      "nativeApertureBoundsMm": [
+        [
+          -10.067437836647034,
+          -9.99403460597992,
+          11.749
+        ],
+        [
+          10.067437836647034,
+          9.99403460597992,
+          11.749
+        ]
+      ],
+      "existingGlassZmm": 11.765,
+      "nominalGlassDiameterMm": 20,
+      "apertureMinusActual52SegmentGlassMm2": 2.061899076507582,
+      "apertureMinusNominal20mmCircleMm2": 1.23279498653402,
+      "nominalCircleMethod": "Shapely circle radius10,quad_segs2048; separate actual52-segment render polygon approximation from nominal circular optic.",
+      "noInventedSealRingOrBacking": true,
+      "allOpticalGeometryTextureAndCoordinatesUnchanged": true,
+      "limits": "Area difference is not physical leak proof by itself; sourceglass size±.5mm, hidden opticalstack/support/seal/axial seating unverified. Own K147-CAM calculation, not siblingCAM number."
+    }
   }
 }

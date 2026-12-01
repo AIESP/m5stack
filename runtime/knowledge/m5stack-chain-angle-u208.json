@@ -9,7 +9,7 @@
     "docs",
     "schematic"
   ],
-  "updatedAt": "2026-11-26T06:49:26Z",
+  "updatedAt": "2026-12-01T18:00:17Z",
   "hardwareRevision": "U208; target physical hardware revision unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -323,6 +323,153 @@
       ],
       "method": "Exact-SKU paper-only crops with U205 180-degree normalization; normalized body-envelope mapping to independent narrow paper planes. CAD support is sampled at 153 points per region; source pixels only.",
       "uncertainty": "±0.4 mm photo-based scale/placement; no manufacturing or browser validation. Related U205 lower-shell reuse for other SKUs remains explicit."
+    },
+    {
+      "id": "u208-source-registered-chain-alias-and-front-ink-20261201",
+      "label": "Chain Angle按底面独有凹口统一IN/OUT与前贴朝向",
+      "value": {
+        "ports": [
+          {
+            "graphPortId": "in",
+            "modelAnchorId": "chain-in",
+            "rootMouthMm": [
+              7.5,
+              0,
+              2.5
+            ],
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "sourceMouthCenterPixels": [
+              413,
+              600
+            ],
+            "sourcePortSignals": [
+              "TX1",
+              "RX1",
+              "5V",
+              "GND"
+            ],
+            "schematicConnector": "J1",
+            "sourceIds": [
+              "u208-docs-recheck-20261201",
+              "u208-schematic-recheck-20261201",
+              "u208-dimensions-recheck-20261201",
+              "u208-manufacturer-cad-recheck-20261201",
+              "u208-photo-0-recheck-20261201",
+              "u208-photo-3-recheck-20261201",
+              "u208-photo-4-recheck-20261201"
+            ]
+          },
+          {
+            "graphPortId": "out",
+            "modelAnchorId": "chain-out",
+            "rootMouthMm": [
+              -7.5,
+              0,
+              2.5
+            ],
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "sourceMouthCenterPixels": [
+              778,
+              600
+            ],
+            "sourcePortSignals": [
+              "GND",
+              "5V",
+              "TX2",
+              "RX2"
+            ],
+            "schematicConnector": "J2",
+            "sourceIds": [
+              "u208-docs-recheck-20261201",
+              "u208-schematic-recheck-20261201",
+              "u208-dimensions-recheck-20261201",
+              "u208-manufacturer-cad-recheck-20261201",
+              "u208-photo-0-recheck-20261201",
+              "u208-photo-3-recheck-20261201",
+              "u208-photo-4-recheck-20261201"
+            ]
+          }
+        ],
+        "frontPaperCenterMm": [
+          0,
+          11.765,
+          7.45
+        ],
+        "frontPaperEulerRadians": [
+          -1.5707963267948966,
+          0,
+          3.141592653589793
+        ],
+        "inputAndOutputAnchorGeometryUnchanged": true,
+        "borrowedNativeCad": "Explicit U205 lower shell only; exact U208 dimension/photo for other parts."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "u208-docs-recheck-20261201",
+        "u208-schematic-recheck-20261201",
+        "u208-dimensions-recheck-20261201",
+        "u208-manufacturer-cad-recheck-20261201",
+        "u208-photo-0-recheck-20261201",
+        "u208-photo-3-recheck-20261201",
+        "u208-photo-4-recheck-20261201"
+      ],
+      "method": "Own 1200×1200 underside photo registered to23.9mm body and unique original lower-shell triangular notch. Exact own frontal/oblique IN-left OUT-right then defines +Y frontface. Correct only existing source-paper pose, preserving ink/alpha and all meshes. Own complete one-page schematic J1 TXD1/RXD1→input and J2 TXD2/RXD2→output independently cross-check directional UART roles.",
+      "uncertainty": "Source photo/rim/frame±0.4mm, paper size/location±0.5mm and0.015mm display offset estimated; nativeCAD reused fromU205 not own exactU208 fullassembly; outputpin1/contact/mating, hiddenPCB and runtime not newly certified."
+    },
+    {
+      "id": "frozen-round04-observation-model-binding-20261202",
+      "label": "本SKU来源观察与本轮冻结模型绑定",
+      "value": {
+        "modelSha256": "a66179ef4c6cdbc9981eb0ef82386e12defef7aeba0ee306cd9b0f4a458cd068",
+        "assets": [
+          {
+            "path": "web/platform/assets/m5stack-chain-angle-u208/model.json",
+            "sha256": "a66179ef4c6cdbc9981eb0ef82386e12defef7aeba0ee306cd9b0f4a458cd068",
+            "bytes": 39771
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-angle-u208/model-plan.json",
+            "sha256": "0207743ef5401f86c027faf26d264358f6d5bc03cfb462f7082648f551aa2a0d",
+            "bytes": 30427
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-angle-u208/geometry.bin",
+            "sha256": "4873229332477a75311f1836abcd1b41aff9d4ae127c8edd517cde83787ad786",
+            "bytes": 970560
+          }
+        ],
+        "frozenFactIds": [
+          "u208-source-registered-chain-alias-and-front-ink-20261201"
+        ],
+        "sourcePlans": [
+          {
+            "commit": "af510bb434d3707c37a9cff655d6c0e9028abac9",
+            "planSha256": "47670de57e13ca09a8563fb57bdf076eeb363bd2307397e4bd73740c0e6501cb",
+            "label": "u208-change-plan.json"
+          }
+        ],
+        "completeMechanicalMatingVerified": false,
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "u208-docs-recheck-20261201",
+        "u208-schematic-recheck-20261201",
+        "u208-dimensions-recheck-20261201",
+        "u208-manufacturer-cad-recheck-20261201",
+        "u208-photo-0-recheck-20261201",
+        "u208-photo-3-recheck-20261201",
+        "u208-photo-4-recheck-20261201"
+      ],
+      "notes": "Binds exact source-bound frozen observation facts to actual loader asset hashes, without asserting all manufacturer model details, electrical contact order or runtime implementation."
     }
   ],
   "revisions": [],
@@ -338,7 +485,8 @@
       "sha256": "3e1c10a81a5bc5d6487b669707b29511a1edda30d6139ced8aef81e531ccc384",
       "archiveName": "docs.html",
       "title": "U208 official documentation",
-      "kind": "product-doc"
+      "kind": "product-doc",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "shop",
@@ -351,7 +499,8 @@
       "sha256": "492650211dffc581c9f67529ddb73b236c02b427bc529bac702eb55472c0468e",
       "archiveName": "shop.html",
       "title": "U208 official storefront",
-      "kind": "product-page"
+      "kind": "product-page",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-0",
@@ -364,7 +513,8 @@
       "sha256": "95d6f5a7990c11e66c9e58e271d0d52b74547d78d08f7b50dd2dc044e5d9ca1f",
       "archiveName": "photo-0.webp",
       "title": "U208 official product photograph photo-0",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-3",
@@ -377,7 +527,8 @@
       "sha256": "bf2e9f63e2c9f48499ad627689564272b074d3caa69386bd2433cd6c7ef44e82",
       "archiveName": "photo-3.webp",
       "title": "U208 official product photograph photo-3",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-4",
@@ -390,7 +541,8 @@
       "sha256": "01de75b3555f991ee4feadbb7dc8f75151a773b2d5cdbbaa2b4d7f175ac969b3",
       "archiveName": "photo-4.webp",
       "title": "U208 official product photograph photo-4",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-7",
@@ -403,7 +555,8 @@
       "sha256": "63165c66c85983e81a3e400c45d583f88d6076fbbdfc17a39297c847a506a29e",
       "archiveName": "photo-7.webp",
       "title": "U208 official product photograph photo-7",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "dimensions",
@@ -416,7 +569,8 @@
       "bytes": 77346,
       "sha256": "5995db34b2fb21ee2b5dedea9576021f81e66fad3c000648b33d91d3049224d5",
       "archiveName": "dimensions.pdf",
-      "kind": "dimension-drawing"
+      "kind": "dimension-drawing",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "schematic",
@@ -429,7 +583,8 @@
       "bytes": 63122,
       "sha256": "7df2884fc65e042cc21937c636fb8dc8d8c6dbf95484ee8bfbb882de27edca85",
       "archiveName": "schematic.pdf",
-      "kind": "schematic"
+      "kind": "schematic",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "manufacturer-cad",
@@ -442,7 +597,8 @@
       "sha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
       "archiveName": "source.stl",
       "title": "M5Stack U205 Chain Joystick manufacturer shell STL",
-      "kind": "manufacturer-cad"
+      "kind": "manufacturer-cad",
+      "checkedAt": "2026-11-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
@@ -455,7 +611,8 @@
       "title": "M5_Hardware MIT license",
       "kind": "license",
       "status": "fetched",
-      "archiveName": "license.txt"
+      "archiveName": "license.txt",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "internal-firmware",
@@ -465,6 +622,104 @@
       "status": "linked",
       "discoveredFrom": "docs",
       "notes": "Official internal STM32 firmware source linked by exact SKU documentation; no binary is mirrored or verified by this visual adaptation."
+    },
+    {
+      "id": "u208-docs-recheck-20261201",
+      "title": "M5Stack U208 docs independently rechecked",
+      "kind": "product-doc",
+      "url": "https://docs.m5stack.com/en/products/sku/U208",
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_Angle",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:54:58.716075Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "37e2fb89541ddf31ee81ee162a68a16d480d46004c16dc4aa9ecd27a8067bf81",
+      "bytes": 150169,
+      "archiveName": "docs.html"
+    },
+    {
+      "id": "u208-schematic-recheck-20261201",
+      "title": "M5Stack U208 schematic independently rechecked",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1197/U208_sche__Chain-Angle_SCH_Main_V1.0_20250704_2025_10_14_11_04_40.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1197/U208_sche__Chain-Angle_SCH_Main_V1.0_20250704_2025_10_14_11_04_40.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:54:58.923400Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "application/pdf",
+      "sha256": "7df2884fc65e042cc21937c636fb8dc8d8c6dbf95484ee8bfbb882de27edca85",
+      "bytes": 63122,
+      "archiveName": "schematic.pdf"
+    },
+    {
+      "id": "u208-dimensions-recheck-20261201",
+      "title": "M5Stack U208 dimensions independently rechecked",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1197/U208-chain-angle.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1197/U208-chain-angle.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:54:59.108741Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "application/pdf",
+      "sha256": "5995db34b2fb21ee2b5dedea9576021f81e66fad3c000648b33d91d3049224d5",
+      "bytes": 77346,
+      "archiveName": "dimensions.pdf"
+    },
+    {
+      "id": "u208-manufacturer-cad-recheck-20261201",
+      "title": "M5Stack U205 lower shell reused by U208 reconstruction; exact retained file recheck",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:54:59.643524Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "application/octet-stream",
+      "sha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
+      "bytes": 372484,
+      "archiveName": "source.stl"
+    },
+    {
+      "id": "u208-photo-0-recheck-20261201",
+      "title": "M5Stack U208 photo-0 independently rechecked",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_8574b431-3314-480d-914c-55c77bab99d4.webp?v=1766114201",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_8574b431-3314-480d-914c-55c77bab99d4.webp?v=1766114201",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:54:59.889152Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "image/jpeg",
+      "sha256": "95d6f5a7990c11e66c9e58e271d0d52b74547d78d08f7b50dd2dc044e5d9ca1f",
+      "bytes": 79911,
+      "archiveName": "photo-0.webp"
+    },
+    {
+      "id": "u208-photo-3-recheck-20261201",
+      "title": "M5Stack U208 photo-3 independently rechecked",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_72623180-67d9-47d2-8d01-7d1dc71984d2.webp?v=1768296644",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_72623180-67d9-47d2-8d01-7d1dc71984d2.webp?v=1768296644",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:55:00.491652Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "image/jpeg",
+      "sha256": "bf2e9f63e2c9f48499ad627689564272b074d3caa69386bd2433cd6c7ef44e82",
+      "bytes": 54711,
+      "archiveName": "photo-3.webp"
+    },
+    {
+      "id": "u208-photo-4-recheck-20261201",
+      "title": "M5Stack U208 photo-4 independently rechecked",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b173df14-55b9-487d-ae0a-0925fdd472d3.webp?v=1768296644",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_b173df14-55b9-487d-ae0a-0925fdd472d3.webp?v=1768296644",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:55:01.168956Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "image/jpeg",
+      "sha256": "01de75b3555f991ee4feadbb7dc8f75151a773b2d5cdbbaa2b4d7f175ac969b3",
+      "bytes": 51669,
+      "archiveName": "photo-4.webp"
     }
   ],
   "assets": [

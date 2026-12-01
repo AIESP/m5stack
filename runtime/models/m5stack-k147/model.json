@@ -74,21 +74,22 @@
       "vertexCount": 156,
       "boundsMm": [
         [
-          -8.850000381469727,
-          -8.850000381469727,
-          11.460000038146973
+          -8.15,
+          -8.15,
+          10.5
         ],
         [
-          8.850000381469727,
-          8.850000381469727,
-          11.460000038146973
+          8.15,
+          8.15,
+          10.5
         ]
       ],
       "basis": "image-measurement",
       "sourceIds": [
+        "manufacturer-cad-58dfac68b1",
         "product-photo-189187ad0e"
       ],
-      "notes": "Photo/CAD-opening envelope estimate only, uncertainty about ±1 mm; color/cover shape is visual approximation. No firmware pixels painted."
+      "notes": "Own K147 frontphoto supports~16.2mm blackoptical boundary. Own transformednative inneraperture16.2086mm atZ10.5 permits16.3/R.5 pane while whitebevel reaches11.4524. Reject old17.7mm pane11.46 floatingabovebevel. Existing active15.3mm/128x128/G41control retain; plane10.51. XY±.7mm/Z±.25mm; hidden opticalstack/material and fullmating unverified."
     }
   ],
   "sourceTransform": {
@@ -157,7 +158,7 @@
       "positionMm": [
         0,
         0,
-        11.47
+        10.51
       ],
       "rotation": [
         0,
@@ -165,7 +166,60 @@
         0
       ],
       "controlId": "button-a"
-    }
+    },
+    "inspectionGroups": [
+      {
+        "id": "controller-front",
+        "parts": [
+          "cad-component-1",
+          "photo-derived-front-cover",
+          "live-display"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          18
+        ],
+        "sourceIds": [
+          "manufacturer-cad-58dfac68b1",
+          "product-photo-189187ad0e"
+        ],
+        "notes": "Native white front, estimated opticalpane and unchanged live pixels/control move together;18mm is inspection offset, not teardowntrajectory."
+      },
+      {
+        "id": "controller-back",
+        "parts": [
+          "cad-component-0"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -18
+        ],
+        "sourceIds": [
+          "manufacturer-cad-58dfac68b1",
+          "product-photo-fdde7ef754"
+        ],
+        "notes": "Own native controllerrear separates from stationary UNKNOWNelectronics/connectorproxies; view offset only."
+      },
+      {
+        "id": "voice-base-case",
+        "parts": [
+          "cad-component-4",
+          "back-paper"
+        ],
+        "offsetMm": [
+          0,
+          0,
+          -36
+        ],
+        "sourceIds": [
+          "manufacturer-cad-58dfac68b1",
+          "product-photo-eb026a4139"
+        ],
+        "notes": "Sourcebase rearcase and exact unchanged sourcepaper travel together; I/O header stays at electronics coordinate as enclosure separates. Internal PCB count/outline/seat remains unknown."
+      }
+    ]
   },
   "derivedParts": [
     {
@@ -195,7 +249,7 @@
         "centerMm": [
           0,
           -12.03,
-          5.6
+          6.2
         ],
         "rotation": [
           1.5707963267948966,
@@ -205,11 +259,12 @@
       },
       "basis": "image-measurement",
       "sourceIds": [
+        "manufacturer-cad-58dfac68b1",
         "product-photo-fdde7ef754"
       ],
       "allowConnections": false,
       "connectionStatus": "visual-only-unverified",
-      "notes": "Actual SKU photographed mouth, native CAD aperture used for placement; depth/center +/-0.7mm, not connector CAD certification."
+      "notes": "Own K147 native sidecutout + independent assembled12.9mm whitecontroller photo constrain usb-c Z6.2; oldUSBGrove5.6/.5 too low. RootY-12.03 and normals-Y retained; body/contact/axialseat approximate, no hiddenrouting/mating grant."
     },
     {
       "id": "grove",
@@ -219,7 +274,7 @@
         "centerMm": [
           0,
           -12.03,
-          0.5
+          1.11
         ],
         "rotation": [
           1.5707963267948966,
@@ -229,11 +284,12 @@
       },
       "basis": "image-measurement",
       "sourceIds": [
+        "manufacturer-cad-58dfac68b1",
         "product-photo-fdde7ef754"
       ],
       "allowConnections": false,
       "connectionStatus": "visual-only-unverified",
-      "notes": "Actual SKU photographed mouth, native CAD aperture used for placement; depth/center +/-0.7mm, not connector CAD certification."
+      "notes": "Own K147 native sidecutout + independent assembled12.9mm whitecontroller photo constrain grove Z1.11; oldUSBGrove5.6/.5 too low. RootY-12.03 and normals-Y retained; body/contact/axialseat approximate, no hiddenrouting/mating grant."
     },
     {
       "id": "back-paper",
@@ -260,27 +316,58 @@
         "product-photo-eb026a4139"
       ],
       "notes": "Independent actual printed paper placed just outside native rear surface; perimeter/height estimate +/-0.5mm, hardware holes excluded."
+    },
+    {
+      "id": "io-ext",
+      "kind": "connector-visual",
+      "connectorType": "2.54mm-female-header",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          -7.62255,
+          -3.81,
+          -11.55
+        ],
+        "rotation": [
+          3.141592653589793,
+          0,
+          1.5707963267948966
+        ],
+        "rows": 1,
+        "cols": 4,
+        "pitchMm": 2.54,
+        "widthMm": 10.56,
+        "heightMm": 2.68,
+        "depthMm": 5.2
+      },
+      "sourceIds": [
+        "manufacturer-cad-58dfac68b1",
+        "product-photo-eb026a4139"
+      ],
+      "basis": "image-measurement",
+      "notes": "Own K147 Atomic Voice Base rearphoto independentlyshows4 separate female I/O EXT cells, G/5/SDA/SCL labels. Own native bay atZ-10.5 x[-8.98219,-6.26291],y[-9.37964,1.75964],center[-7.62255,-3.81];20 autogenerated core samples follow physicalholes. Mouth-11.55 estimated0.102mm outsidecase-11.4476, genericdepth5.2/contacts/board/pin1 unverified. Signal names only, no GPIOinheritance or new execution."
     }
   ],
   "derivedSurfaces": [
     {
       "name": "photo-derived-front-cover",
       "sizeMm": [
-        17.7,
-        17.7
+        16.3,
+        16.3
       ],
       "positionMm": [
         0,
         0,
-        11.46
+        10.5
       ],
       "radiusMm": 0.5,
       "color": "#13191b",
       "role": "glass",
       "sourceIds": [
+        "manufacturer-cad-58dfac68b1",
         "product-photo-189187ad0e"
       ],
-      "notes": "Photo/CAD-opening envelope estimate only, uncertainty about ±1 mm; color/cover shape is visual approximation. No firmware pixels painted."
+      "notes": "Own K147 frontphoto supports~16.2mm blackoptical boundary. Own transformednative inneraperture16.2086mm atZ10.5 permits16.3/R.5 pane while whitebevel reaches11.4524. Reject old17.7mm pane11.46 floatingabovebevel. Existing active15.3mm/128x128/G41control retain; plane10.51. XY±.7mm/Z±.25mm; hidden opticalstack/material and fullmating unverified."
     }
   ],
   "referencePhotos": [
@@ -875,6 +962,19 @@
         "kind": "license",
         "status": "fetched",
         "archiveName": "license.txt"
+      },
+      {
+        "id": "atoms3r-chatbot-doc-recheck-20261201",
+        "title": "Exact K147 AtomS3R-AI Chatbot current official source",
+        "url": "https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot",
+        "resolvedUrl": "https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot",
+        "kind": "official-product-document",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:07:19.887711Z",
+        "checkedAt": "2026-12-01",
+        "sha256": "88fb34334dedda5f70ebf04b17aa38121cc202463b540cc9ad0691051f226a38",
+        "bytes": 161521,
+        "archiveName": "atoms3r-chatbot-doc-recheck.html"
       }
     ]
   },
@@ -884,7 +984,8 @@
     "Photo and geometry comparisons remain partial; no complete 1:1 manufacturing or populated-PCB certification.",
     "Source CAD MIT and manufacturer photographs have distinct rights; no separate open photo license verified.",
     "Blank display rectangle uses documented active dimensions when available; placement/window boundary is estimated from photos/CAD, not a calibrated measurement.",
-    "本轮继续按真实厂家照片审核；刻字、部分贴纸、端子及内部PCB未全部还原，不能视为整机1:1通过。"
+    "本轮继续按真实厂家照片审核；刻字、部分贴纸、端子及内部PCB未全部还原，不能视为整机1:1通过。",
+    "K147 independent own-case/photo repair: optical16.3pane at10.5/active10.51; USB6.2/Grove1.11 and omitted4P I/O EXT restored. Allnative470304bytes and exact paperalpha unchanged. New baseI/O namesGND5VSDA SCL have no GPIO until exact external association verified; no source claims hidden PCB/circuit/contactorder/fullmating."
   ],
   "artifacts": {
     "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
@@ -893,7 +994,22 @@
     "reference-product-photo-fdde7ef754.webp": "db2b76b538b4b0e28f9b99544146707d903acc9c4e75082a14dea738415e0ebe",
     "reference-product-photo-eb026a4139.webp": "4bb35842403f4851d171dea351b66e5fd528f2976f5267d2745bc8613f6c13b2",
     "reference-product-photo-189187ad0e.webp": "bde0b8c217e6f343acbcfbeaf0e97dca03a60ed8eae18dc6bd3d6a368ccb3bc1",
-    "geometry.bin": "e1d95ed2b8c46cb6f22a5fc75ba6c22948f0aebf5bfd4b4e37e55b82422cd88f",
+    "geometry.bin": "0042d1789426790ead60195974e795dfc913feeceec5b609f4b559bb18a71760",
     "source.stl": "a44d84f7361b4e33e6b5f1f9a5239a4c87d2f16015c115dded44e443c6c81000"
+  },
+  "opticalRepairProvenance": {
+    "nativePrefixBytes": 470304,
+    "nativePrefixSha256": "a2f147c70efe56fe62768e2679bfe76717500a823b60c7f9fd54dff39b5f991c",
+    "nativePrefixUnchanged": true,
+    "modifiedSyntheticPart": "photo-derived-front-cover",
+    "oldWindowSizeZmm": [
+      17.7,
+      11.46
+    ],
+    "newWindowSizeZmm": [
+      16.3,
+      10.5
+    ],
+    "seatApertureOutsidePaneMm2": 0.0
   }
 }

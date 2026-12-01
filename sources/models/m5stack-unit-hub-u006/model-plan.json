@@ -895,7 +895,142 @@
     "侧向入口线序由背贴交叉核对；三只正面出口的物理 pin1 方位缺少逐针证据，暂不显示出口线缆。网表并联关系有官方原理图依据。",
     "连接器壳体按官方尺寸图与照片近似；隐藏插合深度、纹理透视、内部布局及实机行为未核验。"
   ],
-  "facts": [],
+  "facts": [
+    {
+      "id": "u006-four-source-bound-graph-anchors-20261201",
+      "label": "U006四个真实口与稳定图ID显式关联",
+      "value": {
+        "graphMappings": [
+          {
+            "graphPortId": "in",
+            "modelAnchorId": "grove",
+            "modelAnchorType": "HY2.0-4P",
+            "rootMouthMm": [
+              0,
+              -16,
+              3.2
+            ],
+            "outwardNormal": [
+              0,
+              -1,
+              0
+            ],
+            "sourceIds": [
+              "u006-dimensions-recheck-20261201",
+              "u006-manufacturer-cad-recheck-20261201",
+              "u006-photo-2-recheck-20261201",
+              "u006-photo-5-recheck-20261201",
+              "u006-photo-6-recheck-20261201",
+              "u006-schematic-recheck-20261201"
+            ],
+            "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+            "role": "platform-side-upstream",
+            "manufacturerConnectorNumber": "unknown",
+            "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+            "allowConnectionsUnchanged": true
+          },
+          {
+            "graphPortId": "port-1",
+            "modelAnchorId": "port-1",
+            "modelAnchorType": "HY2.0-4P",
+            "rootMouthMm": [
+              -7.5,
+              5.5,
+              8.8
+            ],
+            "outwardNormal": [
+              0,
+              0,
+              1
+            ],
+            "sourceIds": [
+              "u006-dimensions-recheck-20261201",
+              "u006-manufacturer-cad-recheck-20261201",
+              "u006-photo-2-recheck-20261201",
+              "u006-photo-5-recheck-20261201",
+              "u006-photo-6-recheck-20261201",
+              "u006-schematic-recheck-20261201"
+            ],
+            "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+            "role": "platform-left-to-right-output",
+            "manufacturerConnectorNumber": "unknown",
+            "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+            "allowConnectionsUnchanged": false
+          },
+          {
+            "graphPortId": "port-2",
+            "modelAnchorId": "port-2",
+            "modelAnchorType": "HY2.0-4P",
+            "rootMouthMm": [
+              0,
+              5.5,
+              8.8
+            ],
+            "outwardNormal": [
+              0,
+              0,
+              1
+            ],
+            "sourceIds": [
+              "u006-dimensions-recheck-20261201",
+              "u006-manufacturer-cad-recheck-20261201",
+              "u006-photo-2-recheck-20261201",
+              "u006-photo-5-recheck-20261201",
+              "u006-photo-6-recheck-20261201",
+              "u006-schematic-recheck-20261201"
+            ],
+            "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+            "role": "platform-left-to-right-output",
+            "manufacturerConnectorNumber": "unknown",
+            "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+            "allowConnectionsUnchanged": false
+          },
+          {
+            "graphPortId": "port-3",
+            "modelAnchorId": "port-3",
+            "modelAnchorType": "HY2.0-4P",
+            "rootMouthMm": [
+              7.5,
+              5.5,
+              8.8
+            ],
+            "outwardNormal": [
+              0,
+              0,
+              1
+            ],
+            "sourceIds": [
+              "u006-dimensions-recheck-20261201",
+              "u006-manufacturer-cad-recheck-20261201",
+              "u006-photo-2-recheck-20261201",
+              "u006-photo-5-recheck-20261201",
+              "u006-photo-6-recheck-20261201",
+              "u006-schematic-recheck-20261201"
+            ],
+            "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+            "role": "platform-left-to-right-output",
+            "manufacturerConnectorNumber": "unknown",
+            "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+            "allowConnectionsUnchanged": false
+          }
+        ],
+        "fourWayTopology": "passive per-conductor parallel; no additional GPIO or address",
+        "manufacturerNumbering": "unknown; platform left-to-right outputs retained",
+        "physicalPin1OutputClosures": 0
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "u006-dimensions-recheck-20261201",
+        "u006-manufacturer-cad-recheck-20261201",
+        "u006-photo-2-recheck-20261201",
+        "u006-photo-5-recheck-20261201",
+        "u006-photo-6-recheck-20261201",
+        "u006-schematic-recheck-20261201"
+      ],
+      "method": "Exact U006 24×32×10.8mm drawing and own front/back/oblique photos, original STL components0/3 with existing rigid XY transform; retain three platform output labels and uniquely observed side-upstream role. Full one-page schematic independently reviewed for four parallel 1:SCL,2:SDA,3:VCC,4:GND sockets, without spatial J-number inference.",
+      "uncertainty": "Visible socket placement ±0.6mm and hidden housing/contact depth remain estimates; output pin1, physical mating, load/current, unknown PCB and real hardware not certified. Existing source-native shell and all socket geometry/permissions untouched."
+    }
+  ],
   "legacyVisualReview": {
     "recipe": "legacy-a-visual-recipe.json",
     "sourceIds": [
@@ -912,5 +1047,123 @@
       "legacy-a-official-docs"
     ],
     "nativeGeometryPreserved": true
+  },
+  "interfaceAudit": {
+    "scope": "Four observed U006 sockets, including sole side socket and three front sockets. No LCD/display on this SKU.",
+    "ports": [
+      {
+        "graphPortId": "in",
+        "modelAnchorId": "grove",
+        "modelAnchorType": "HY2.0-4P",
+        "rootMouthMm": [
+          0,
+          -16,
+          3.2
+        ],
+        "outwardNormal": [
+          0,
+          -1,
+          0
+        ],
+        "sourceIds": [
+          "u006-dimensions-recheck-20261201",
+          "u006-manufacturer-cad-recheck-20261201",
+          "u006-photo-2-recheck-20261201",
+          "u006-photo-5-recheck-20261201",
+          "u006-photo-6-recheck-20261201",
+          "u006-schematic-recheck-20261201"
+        ],
+        "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+        "role": "platform-side-upstream",
+        "manufacturerConnectorNumber": "unknown",
+        "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+        "allowConnectionsUnchanged": true
+      },
+      {
+        "graphPortId": "port-1",
+        "modelAnchorId": "port-1",
+        "modelAnchorType": "HY2.0-4P",
+        "rootMouthMm": [
+          -7.5,
+          5.5,
+          8.8
+        ],
+        "outwardNormal": [
+          0,
+          0,
+          1
+        ],
+        "sourceIds": [
+          "u006-dimensions-recheck-20261201",
+          "u006-manufacturer-cad-recheck-20261201",
+          "u006-photo-2-recheck-20261201",
+          "u006-photo-5-recheck-20261201",
+          "u006-photo-6-recheck-20261201",
+          "u006-schematic-recheck-20261201"
+        ],
+        "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+        "role": "platform-left-to-right-output",
+        "manufacturerConnectorNumber": "unknown",
+        "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+        "allowConnectionsUnchanged": false
+      },
+      {
+        "graphPortId": "port-2",
+        "modelAnchorId": "port-2",
+        "modelAnchorType": "HY2.0-4P",
+        "rootMouthMm": [
+          0,
+          5.5,
+          8.8
+        ],
+        "outwardNormal": [
+          0,
+          0,
+          1
+        ],
+        "sourceIds": [
+          "u006-dimensions-recheck-20261201",
+          "u006-manufacturer-cad-recheck-20261201",
+          "u006-photo-2-recheck-20261201",
+          "u006-photo-5-recheck-20261201",
+          "u006-photo-6-recheck-20261201",
+          "u006-schematic-recheck-20261201"
+        ],
+        "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+        "role": "platform-left-to-right-output",
+        "manufacturerConnectorNumber": "unknown",
+        "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+        "allowConnectionsUnchanged": false
+      },
+      {
+        "graphPortId": "port-3",
+        "modelAnchorId": "port-3",
+        "modelAnchorType": "HY2.0-4P",
+        "rootMouthMm": [
+          7.5,
+          5.5,
+          8.8
+        ],
+        "outwardNormal": [
+          0,
+          0,
+          1
+        ],
+        "sourceIds": [
+          "u006-dimensions-recheck-20261201",
+          "u006-manufacturer-cad-recheck-20261201",
+          "u006-photo-2-recheck-20261201",
+          "u006-photo-5-recheck-20261201",
+          "u006-photo-6-recheck-20261201",
+          "u006-schematic-recheck-20261201"
+        ],
+        "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+        "role": "platform-left-to-right-output",
+        "manufacturerConnectorNumber": "unknown",
+        "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+        "allowConnectionsUnchanged": false
+      }
+    ],
+    "notes": "Stable platform IDs preserved; port-1/2/3 are existing left-to-right visual labels, not manufacturer J1/J2/J3. Source schematic proves electrical parallel membership only, not physical pin1 or connector-number placement. No socket geometry or permissions changed."
   }
 }

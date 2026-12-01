@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-10-27T19:43:19Z",
+  "updatedAt": "2026-12-01T17:52:21Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -332,6 +332,189 @@
         "official-docs"
       ],
       "group": "pinmap"
+    },
+    {
+      "id": "atom-matrix-original-nine-mouth-aliases-20261201",
+      "label": "原AtomMatrix两个稳定图ID对应同一九孔扩展",
+      "value": {
+        "physicalBusPorts": 1,
+        "physicalMouths": 9,
+        "graphAliases": [
+          "atomic-bus",
+          "expansion"
+        ],
+        "canonicalId": "atomic-bus",
+        "samples": 45,
+        "parentPart": "pcb-main",
+        "mouthRootZmm": -7.05,
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-3a1f024ade",
+        "product-photo-1d9b377b2b",
+        "product-photo-0e8cbe0181"
+      ],
+      "method": "Own originalC008-B 800px rear silhouette24mm scaling and9 measured visible mouth centers independently compared with retained5/4 proxy grid; mouth plane from each actual existing bar center-half-depth; absolute pcb-main-local coordinates.",
+      "uncertainty": "PhotoXY±0.6mm, axial seating±0.3mm. Pin1/contact order and hidden socketbody/board/complete mating unverified."
+    },
+    {
+      "id": "atom-matrix-original-inner-diffuser-seat-20261201",
+      "label": "原Matrix现有RGB光面贴合自身白色斜口",
+      "value": {
+        "paneSizeMm": [
+          19.8,
+          19.8
+        ],
+        "paneZmm": 6.5,
+        "rgbRenderTopZmm": 6.52,
+        "inputHotspotZmm": 6.54,
+        "nativeBevelTopZmm": 6.9,
+        "wholeSeatApertureOutsideExistingPaneMm2": 0.0,
+        "nativePrefixBytes": 217008,
+        "preservedRgbIndices": 25
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-3a1f024ade",
+        "product-photo-756c7b38b5",
+        "runtime-imu-axis"
+      ],
+      "method": "Own originalMatrix sourcecase sections+own unlitfront photo constrain existing19.8mm pane to native19.6mm innerapertureatZ6.5. Complete actual binaryXY convex-outline comparison0; preserve all25 original3.65mm-pitch RGB indices/XY/size, not v1.1 4mm grid.",
+      "uncertainty": "VisibleXY±0.5mm, seatingZ±0.3mm. Material/thickness/opticalstack, brightness and manufacturing/mating unverified."
+    },
+    {
+      "id": "atom-matrix-legacy-expansion-power-fact-20261201",
+      "label": "原Matrix旧扩展声明补齐同一九孔的3V3电源事实",
+      "value": {
+        "canonicalPortId": "atomic-bus",
+        "legacyStablePortId": "expansion",
+        "samePhysicalPort": true,
+        "physicalPinMembership": [
+          {
+            "name": "G19",
+            "gpio": 19
+          },
+          {
+            "name": "G21",
+            "gpio": 21
+          },
+          {
+            "name": "G22",
+            "gpio": 22
+          },
+          {
+            "name": "G23",
+            "gpio": 23
+          },
+          {
+            "name": "G25",
+            "gpio": 25
+          },
+          {
+            "name": "G33",
+            "gpio": 33
+          },
+          {
+            "name": "5V"
+          },
+          {
+            "name": "GND"
+          },
+          {
+            "name": "3V3"
+          }
+        ],
+        "unchangedGpios": [
+          19,
+          21,
+          22,
+          23,
+          25,
+          33
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "atom-matrix-official-bus-membership-20261201",
+        "product-photo-1d9b377b2b"
+      ],
+      "method": "Actual hash-bound official C008-B→ATOM one-hop bus plus explicit fixed.bus power definitions, independently matching own rear print. Append missing3V3 only; no numbering-to-hole geometry inference.",
+      "notes": "The two stable IDs are mechanical aliases of one9-mouth port. No new protocol, GPIO, firmware routing or mating authorization."
+    },
+    {
+      "id": "source-bound-electrical-fact-model-binding-20261202",
+      "label": "本SKU电气接点事实与冻结观察模型绑定",
+      "value": {
+        "interfaceId": "expansion",
+        "pins": [
+          {
+            "name": "G19",
+            "gpio": 19
+          },
+          {
+            "name": "G21",
+            "gpio": 21
+          },
+          {
+            "name": "G22",
+            "gpio": 22
+          },
+          {
+            "name": "G23",
+            "gpio": 23
+          },
+          {
+            "name": "G25",
+            "gpio": 25
+          },
+          {
+            "name": "G33",
+            "gpio": 33
+          },
+          {
+            "name": "5V"
+          },
+          {
+            "name": "GND"
+          },
+          {
+            "name": "3V3"
+          }
+        ],
+        "modelSha256": "6fcfdc7567452f5e65731afda7e39cd3203f1cbbe8e1372e1f96e69108c3340f",
+        "frozenAssets": [
+          {
+            "path": "web/platform/assets/m5stack-c008-b/model.json",
+            "sha256": "6fcfdc7567452f5e65731afda7e39cd3203f1cbbe8e1372e1f96e69108c3340f",
+            "bytes": 80163
+          },
+          {
+            "path": "web/platform/assets/m5stack-c008-b/model-plan.json",
+            "sha256": "a4b4307d5f59e8f476ae0e037f155f877d951c98586c3fa75a9fa47d3268806e",
+            "bytes": 64968
+          },
+          {
+            "path": "web/platform/assets/m5stack-c008-b/geometry.bin",
+            "sha256": "929d76b1f15c09ecd4ca74a845534df2cbd49ab8889b690d9a76dcb69ce3ce70",
+            "bytes": 220752
+          }
+        ],
+        "newRuntimeRoute": false,
+        "contactNumberToHoleMappingVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-cad-3a1f024ade",
+        "product-photo-1d9b377b2b",
+        "product-photo-0e8cbe0181",
+        "atom-matrix-official-bus-membership-20261201"
+      ],
+      "notes": "Electrical membership uses exact SKU sources cited by the original proposal. Model SHA binds the observation version only; electrical changes require no geometry/provenance mutation and do not calibrate pin1 or grant mating."
     }
   ],
   "revisions": [],
@@ -348,7 +531,8 @@
       "bytes": 138371,
       "mediaType": "text/html",
       "archiveName": "official-docs.html",
-      "notes": "Reused actual corpus receipt 2026-10-26T15:19:17.282071Z; no new fetch timestamp invented."
+      "notes": "Reused actual corpus receipt 2026-10-26T15:19:17.282071Z; no new fetch timestamp invented.",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "manufacturer-source-1633fdc391",
@@ -378,7 +562,8 @@
       "fetchedAt": "2026-10-26T17:25:21Z",
       "bytes": 301484,
       "mediaType": "application/octet-stream",
-      "sha256": "0b2fc71e06fce45caf948e1be5f6e5ea196832ff9333e62cfac29e2b52c5cdb5"
+      "sha256": "0b2fc71e06fce45caf948e1be5f6e5ea196832ff9333e62cfac29e2b52c5cdb5",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-158d5f4017",
@@ -392,7 +577,8 @@
       "fetchedAt": "2026-10-26T17:59:44Z",
       "bytes": 97394,
       "mediaType": "image/webp",
-      "sha256": "29cf6ad504ddecb7231088cfe4653c21894ee1744ea0943e88fdc5a542acad8f"
+      "sha256": "29cf6ad504ddecb7231088cfe4653c21894ee1744ea0943e88fdc5a542acad8f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-1d9b377b2b",
@@ -406,7 +592,8 @@
       "fetchedAt": "2026-10-26T17:59:44Z",
       "bytes": 46286,
       "mediaType": "image/webp",
-      "sha256": "498517bd6a933f9571c116a0f024c961cadab362610eb40510151ba9207259c0"
+      "sha256": "498517bd6a933f9571c116a0f024c961cadab362610eb40510151ba9207259c0",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-92c3f57707",
@@ -420,7 +607,8 @@
       "fetchedAt": "2026-10-26T17:25:20Z",
       "bytes": 158682,
       "mediaType": "image/jpg",
-      "sha256": "666b4fa63da895926893762f041736ea8eb17b54d4aaebf6a983784428fbfed2"
+      "sha256": "666b4fa63da895926893762f041736ea8eb17b54d4aaebf6a983784428fbfed2",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-da806bb42b",
@@ -434,7 +622,8 @@
       "fetchedAt": "2026-10-26T17:59:44Z",
       "bytes": 49226,
       "mediaType": "image/webp",
-      "sha256": "8bcb11959a25a96ac539bad3abaa2ba7f84f5cf77baf917c3e0f2d8704f18344"
+      "sha256": "8bcb11959a25a96ac539bad3abaa2ba7f84f5cf77baf917c3e0f2d8704f18344",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-33b5f7e1fb",
@@ -448,7 +637,8 @@
       "fetchedAt": "2026-10-26T17:59:44Z",
       "bytes": 54628,
       "mediaType": "image/webp",
-      "sha256": "dec50fb8f96f076ef8aa98f0de1646c066d9074925a533fb514b8e9d4d510fbb"
+      "sha256": "dec50fb8f96f076ef8aa98f0de1646c066d9074925a533fb514b8e9d4d510fbb",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-0e8cbe0181",
@@ -462,7 +652,8 @@
       "fetchedAt": "2026-10-26T17:59:44Z",
       "bytes": 38730,
       "mediaType": "image/webp",
-      "sha256": "a7e5af86da5aa16a92d96df65da33022192cc4d134d6432f9c8722a1f120ac10"
+      "sha256": "a7e5af86da5aa16a92d96df65da33022192cc4d134d6432f9c8722a1f120ac10",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-282f3a1122",
@@ -476,7 +667,8 @@
       "fetchedAt": "2026-10-26T17:59:44Z",
       "bytes": 103164,
       "mediaType": "image/webp",
-      "sha256": "34984745ab56553e157fd0efd5b0d257367ef179a2daddef32de48efb9a6da27"
+      "sha256": "34984745ab56553e157fd0efd5b0d257367ef179a2daddef32de48efb9a6da27",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-756c7b38b5",
@@ -490,7 +682,8 @@
       "fetchedAt": "2026-10-26T17:59:43Z",
       "bytes": 37486,
       "mediaType": "image/webp",
-      "sha256": "b64d2099170c59a4c101a8d626dfd04745f445430fdfc6d5d5d903bbd55fe47c"
+      "sha256": "b64d2099170c59a4c101a8d626dfd04745f445430fdfc6d5d5d903bbd55fe47c",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-542be238aa",
@@ -504,7 +697,8 @@
       "fetchedAt": "2026-10-26T17:25:20Z",
       "bytes": 195450,
       "mediaType": "image/jpg",
-      "sha256": "8e6ee5462674b48f89500e3e2e8506ad85fdd4d3b7e1911b2ecca1c1832bada7"
+      "sha256": "8e6ee5462674b48f89500e3e2e8506ad85fdd4d3b7e1911b2ecca1c1832bada7",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-2974633aa7",
@@ -518,7 +712,8 @@
       "fetchedAt": "2026-10-26T17:25:20Z",
       "bytes": 388787,
       "mediaType": "image/jpg",
-      "sha256": "7523ba835bc8e2425475310f835e947fff33369bcc9107b91efaed1f516c522f"
+      "sha256": "7523ba835bc8e2425475310f835e947fff33369bcc9107b91efaed1f516c522f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-967fd90bf0",
@@ -532,7 +727,8 @@
       "fetchedAt": "2026-10-26T17:25:20Z",
       "bytes": 30868,
       "mediaType": "application/pdf",
-      "sha256": "88d2222ac656953bd003380663c40b7115c7791c742abc4a0153fede18b94557"
+      "sha256": "88d2222ac656953bd003380663c40b7115c7791c742abc4a0153fede18b94557",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-4c059548af",
@@ -546,7 +742,8 @@
       "fetchedAt": "2026-10-26T17:25:21Z",
       "bytes": 4530671,
       "mediaType": "application/pdf",
-      "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224"
+      "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-ba2d46cb5b",
@@ -560,7 +757,8 @@
       "fetchedAt": "2026-10-26T17:25:20Z",
       "bytes": 1837054,
       "mediaType": "application/pdf",
-      "sha256": "6751256f22f10afc7bbd1cdfd2c2d20ecffedddad364cea4973f8a84b13634bb"
+      "sha256": "6751256f22f10afc7bbd1cdfd2c2d20ecffedddad364cea4973f8a84b13634bb",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-d7b3223a9e",
@@ -574,7 +772,8 @@
       "fetchedAt": "2026-10-26T17:25:20Z",
       "bytes": 752952,
       "mediaType": "application/pdf",
-      "sha256": "dcbdda5913fcc11aa6699b629452fb06e6741d663f725a56e459cd3b06e94ef3"
+      "sha256": "dcbdda5913fcc11aa6699b629452fb06e6741d663f725a56e459cd3b06e94ef3",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
@@ -587,7 +786,8 @@
       "title": "M5_Hardware MIT license",
       "kind": "license",
       "status": "fetched",
-      "archiveName": "license.txt"
+      "archiveName": "license.txt",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "runtime-imu-axis",
@@ -600,7 +800,8 @@
       "kind": "product-photo",
       "status": "fetched",
       "title": "Atom-Matrix official IMU axes and lit 5x5 front photograph",
-      "archiveName": "runtime-imu-axis.jpg"
+      "archiveName": "runtime-imu-axis.jpg",
+      "checkedAt": "2026-10-27"
     },
     {
       "id": "runtime-official-docs",
@@ -613,7 +814,8 @@
       "title": "Atom-Matrix runtime source: official-docs.html",
       "kind": "official-product-document",
       "status": "fetched",
-      "archiveName": "official-docs.html"
+      "archiveName": "official-docs.html",
+      "checkedAt": "2026-10-27"
     },
     {
       "id": "runtime-schematic",
@@ -626,7 +828,8 @@
       "title": "Atom-Matrix runtime source: schematic.webp",
       "kind": "schematic",
       "status": "fetched",
-      "archiveName": "schematic.webp"
+      "archiveName": "schematic.webp",
+      "checkedAt": "2026-10-27"
     },
     {
       "id": "runtime-uiflow2-quickstart",
@@ -639,7 +842,8 @@
       "title": "Atom-Matrix runtime source: uiflow2-quickstart.html",
       "kind": "official-product-document",
       "status": "fetched",
-      "archiveName": "uiflow2-quickstart.html"
+      "archiveName": "uiflow2-quickstart.html",
+      "checkedAt": "2026-10-27"
     },
     {
       "id": "runtime-factory",
@@ -652,7 +856,25 @@
       "title": "Atom-Matrix runtime source: factory.bin",
       "kind": "firmware",
       "status": "fetched",
-      "archiveName": "factory.bin"
+      "archiveName": "factory.bin",
+      "checkedAt": "2026-10-27"
+    },
+    {
+      "id": "atom-matrix-official-bus-membership-20261201",
+      "title": "Official originalC008-B ATOM bus and fixed power membership",
+      "kind": "official-compatibility-pin-data",
+      "url": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "archiveName": "atom-matrix-product-atom-define-20261201.json",
+      "attemptedAt": "2026-12-01T14:31:37.866742Z",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T14:31:38.259574Z",
+      "sha256": "351703f2170c7d3a692b07d8199984f9e20da2721267a5b4434a706bd05bd515",
+      "bytes": 4742,
+      "resolvedUrl": "https://docs.m5stack.com/compatible/product_atom_define.json",
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=UTF-8",
+      "checkedAt": "2026-12-01",
+      "notes": "Reused actual same public product_atom_define dataset acquisition at 2026-12-01T14:31:38.259574Z; exact body hash verified, no new fetch timestamp claimed."
     }
   ],
   "assets": [

@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T06:49:27Z",
+  "updatedAt": "2026-12-01T18:00:17Z",
   "hardwareRevision": "U212; user hardware unconfirmed",
   "identity": {
     "manufacturer": "M5Stack",
@@ -257,6 +257,150 @@
       ],
       "method": "Two narrow exact-SKU front-photo crops on independent paper faces; 153-point manufacturer support check per column. Excludes the sockets, lower lip and central release clip.",
       "uncertainty": "±0.4 mm photo-envelope scale/position; paper thickness/insertion depth and PCB layout remain unknown."
+    },
+    {
+      "id": "u212-three-explicit-source-ports-and-blue-open-roof-20261201",
+      "label": "ChainBUS三口独立来源映射及蓝色侧口开顶纠正",
+      "value": {
+        "ports": [
+          {
+            "graphPortId": "in",
+            "modelAnchorId": "port-in",
+            "rootMouthMm": [
+              -12,
+              -3.05,
+              1.4
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "role": "directional-uart-upstream",
+            "sourceIds": [
+              "u212-official-docs-recheck-20261201",
+              "u212-schematic-recheck-20261201",
+              "u212-dimensions-recheck-20261201",
+              "u212-manufacturer-cad-recheck-20261201",
+              "u212-photo-4-recheck-20261201",
+              "u212-photo-5-recheck-20261201",
+              "u212-photo-7-recheck-20261201"
+            ]
+          },
+          {
+            "graphPortId": "out",
+            "modelAnchorId": "port-out",
+            "rootMouthMm": [
+              12,
+              -3.05,
+              1.4
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "role": "directional-uart-downstream",
+            "sourceIds": [
+              "u212-official-docs-recheck-20261201",
+              "u212-schematic-recheck-20261201",
+              "u212-dimensions-recheck-20261201",
+              "u212-manufacturer-cad-recheck-20261201",
+              "u212-photo-4-recheck-20261201",
+              "u212-photo-5-recheck-20261201",
+              "u212-photo-7-recheck-20261201"
+            ]
+          },
+          {
+            "graphPortId": "unit",
+            "modelAnchorId": "grove",
+            "rootMouthMm": [
+              0,
+              17.8,
+              -1
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "role": "independent-mcu-side-channel-no-protocol-or-pin-grant",
+            "sourceIds": [
+              "u212-official-docs-recheck-20261201",
+              "u212-schematic-recheck-20261201",
+              "u212-dimensions-recheck-20261201",
+              "u212-manufacturer-cad-recheck-20261201",
+              "u212-photo-4-recheck-20261201",
+              "u212-photo-5-recheck-20261201",
+              "u212-photo-7-recheck-20261201"
+            ]
+          }
+        ],
+        "blueSideYmm": -3.05,
+        "blueSideZmm": 1.4,
+        "blueRoof": "open-roof",
+        "nativeWhiteBayCenterYmm": -3.044652042054686,
+        "thirdSocket": "Independent MCU Port.Ext, not UART forwarding"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "u212-official-docs-recheck-20261201",
+        "u212-schematic-recheck-20261201",
+        "u212-dimensions-recheck-20261201",
+        "u212-manufacturer-cad-recheck-20261201",
+        "u212-photo-4-recheck-20261201",
+        "u212-photo-5-recheck-20261201",
+        "u212-photo-7-recheck-20261201"
+      ],
+      "method": "ExactSKU own front/oblique photos, dimensional drawing and original manufacturer CAD whitebay; correct only two generic blue socketY/Z and source-observed roof variant. Full one-page schematic distinguishes two MCU UARTs from separateSCL/IO/SDA/IO extension. No STM32 internal UART-number→physical socket ordinal is newly asserted.",
+      "uncertainty": "Visible positions/photo axes±0.6mm; original modeled whiteUnitZ-1/body/depth, hidden contact/pin1/mating and UNKNOWNPCB remain estimates. Geometry/role observation grants no new pin, protocol, firmware routing or cable mating."
+    },
+    {
+      "id": "frozen-round04-observation-model-binding-20261202",
+      "label": "本SKU来源观察与本轮冻结模型绑定",
+      "value": {
+        "modelSha256": "bc13ce187ab94afb2103b51940f08449e7d40f6d0215a78845896c0bcb386ecd",
+        "assets": [
+          {
+            "path": "web/platform/assets/m5stack-unit-chainbus-u212/model.json",
+            "sha256": "bc13ce187ab94afb2103b51940f08449e7d40f6d0215a78845896c0bcb386ecd",
+            "bytes": 44498
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-chainbus-u212/model-plan.json",
+            "sha256": "f8c0de65e05358dff0823ef489e0bc114773ba66043cd38ac0288741f238233c",
+            "bytes": 25010
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-chainbus-u212/geometry.bin",
+            "sha256": "f05f95d4c8db22c8a92da20456acc659a70a6d9bbe5228ee9c610eae05c60429",
+            "bytes": 307296
+          }
+        ],
+        "frozenFactIds": [
+          "u212-three-explicit-source-ports-and-blue-open-roof-20261201"
+        ],
+        "sourcePlans": [
+          {
+            "commit": "8db4ab23f20e3366553fd8ccf23f72864642b07d",
+            "planSha256": "e9dcdd2ffce44263619e88a77f1f0f4605d6f55a5e891d066ac500fff8490557",
+            "label": "u212-change-plan.json"
+          }
+        ],
+        "completeMechanicalMatingVerified": false,
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "u212-official-docs-recheck-20261201",
+        "u212-schematic-recheck-20261201",
+        "u212-dimensions-recheck-20261201",
+        "u212-manufacturer-cad-recheck-20261201",
+        "u212-photo-4-recheck-20261201",
+        "u212-photo-5-recheck-20261201",
+        "u212-photo-7-recheck-20261201"
+      ],
+      "notes": "Binds exact source-bound frozen observation facts to actual loader asset hashes, without asserting all manufacturer model details, electrical contact order or runtime implementation."
     }
   ],
   "revisions": [],
@@ -272,7 +416,8 @@
       "mediaType": "application/pdf",
       "bytes": 134210,
       "sha256": "e72ae2d109c9e00febc24afd3bb8641b574f276b8b0a06a77f01fde2d9b1ee02",
-      "kind": "protocol"
+      "kind": "protocol",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "dimensions-pdf",
@@ -285,7 +430,8 @@
       "mediaType": "application/pdf",
       "bytes": 60170,
       "sha256": "02bcbdf8d6d8aedc1ad93fd9cfcd0153507e75e3efa174d22da246556fb867bd",
-      "kind": "dimension-drawing"
+      "kind": "dimension-drawing",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "official-shop",
@@ -298,7 +444,8 @@
       "bytes": 723516,
       "sha256": "970ff77033ae06f41184153abacf3e6d2904eeaa619fa1f2617a54cdd4748601",
       "title": "M5Stack U212 official-shop",
-      "kind": "product-page"
+      "kind": "product-page",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-5",
@@ -311,7 +458,8 @@
       "bytes": 40649,
       "sha256": "c0b89738cd5c489f59a2ea5e924d49afc4f881fa84473aaccc8d07b37e393610",
       "title": "M5Stack U212 photo-5",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "dimensions",
@@ -324,7 +472,8 @@
       "mediaType": "image/jpg",
       "bytes": 529924,
       "sha256": "3412f5e7125ae7eb91cbba9b126b21aea4a65334ba96f25bf923a824192f2906",
-      "kind": "dimension-drawing"
+      "kind": "dimension-drawing",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-4",
@@ -337,7 +486,8 @@
       "bytes": 50484,
       "sha256": "9bc37340f8125791244659ca38cfe2349b6068cd39e6f2af7612fdb8d704fd09",
       "title": "M5Stack U212 photo-4",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-6",
@@ -350,7 +500,8 @@
       "bytes": 37222,
       "sha256": "c30f0b991cd11e01f3c09ae27e4874405f7bc4ee8d253d7563ae2bb024b3e0ac",
       "title": "M5Stack U212 photo-6",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-7",
@@ -363,7 +514,8 @@
       "bytes": 64260,
       "sha256": "ffa27e98840aa07ae6c12040da1917eaf06be445b965fab6cf715faaafa8d8a9",
       "title": "M5Stack U212 photo-7",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-1",
@@ -376,7 +528,8 @@
       "bytes": 88425,
       "sha256": "bce4c2c381525cfc21b6f522f20ec8dc38ae01b2f52d990b9db2d3e61428e0f2",
       "title": "M5Stack U212 photo-1",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-9",
@@ -389,7 +542,8 @@
       "bytes": 83165,
       "sha256": "6568268c50bab868c31d3b330643e04f891f5440867860a2f966625482eecf44",
       "title": "M5Stack U212 photo-9",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-2",
@@ -402,7 +556,8 @@
       "bytes": 205584,
       "sha256": "29f467a3c67e2fe5eb59f5d7e8427e6aed4689094b3b3cf2fddc1caa2e749e62",
       "title": "M5Stack U212 photo-2",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-8",
@@ -415,7 +570,8 @@
       "bytes": 20493,
       "sha256": "c83b30333a90d58a5300a2e1bf9bc45197d6aad85962d72389aa674e8beb4744",
       "title": "M5Stack U212 photo-8",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-10",
@@ -428,7 +584,8 @@
       "bytes": 65336,
       "sha256": "2cf54be9fb0d54afcf971e08099932a3cee78e2522733122a3e5bcf8ccb3c43a",
       "title": "M5Stack U212 photo-10",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-3",
@@ -441,7 +598,8 @@
       "bytes": 96307,
       "sha256": "9c92b64644f99cb38e5ece867ae3bd2e5d1e2c7aa75a1f887db05dcaae84c120",
       "title": "M5Stack U212 photo-3",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "schematic",
@@ -454,7 +612,8 @@
       "mediaType": "application/pdf",
       "bytes": 63448,
       "sha256": "497404e926a719613b82a1aef6ed8ffde97b865c291d79af600a6a7da2c8a50e",
-      "kind": "schematic"
+      "kind": "schematic",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "cad-license",
@@ -467,7 +626,8 @@
       "bytes": 1063,
       "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
       "title": "M5Stack U212 cad-license",
-      "kind": "license"
+      "kind": "license",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "official-docs",
@@ -480,7 +640,8 @@
       "bytes": 143165,
       "sha256": "b6f230b39af1fade2b3b78528d9cffa990fcaabba827a730369ef6e9b6d3d69d",
       "title": "M5Stack U212 official-docs",
-      "kind": "product-page"
+      "kind": "product-page",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "manufacturer-cad",
@@ -497,7 +658,8 @@
       "revision": {
         "repository": "https://github.com/m5stack/M5_Hardware",
         "commit": "18de3bb3087ea617c38642ba3eedd10dc9f17cbf"
-      }
+      },
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "linked-internal-firmware",
@@ -506,6 +668,104 @@
       "kind": "internal-firmware-source",
       "status": "linked",
       "discoveredFrom": "official-docs"
+    },
+    {
+      "id": "u212-official-docs-recheck-20261201",
+      "title": "M5Stack U212 official-docs independently rechecked",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U212",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_ChainBus",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T17:02:14.287810Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "6e539f9a6cd2cd6950d59557b23121d00f36fb3582d86103c606c9550622a278",
+      "bytes": 156021,
+      "archiveName": "official-docs.html"
+    },
+    {
+      "id": "u212-schematic-recheck-20261201",
+      "title": "M5Stack U212 schematic independently rechecked",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/SCH_ChainBus_SCH_Main_V1.0_20250704_2025_11_28_11_09_00.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/SCH_ChainBus_SCH_Main_V1.0_20250704_2025_11_28_11_09_00.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T17:02:14.494169Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "application/pdf",
+      "sha256": "497404e926a719613b82a1aef6ed8ffde97b865c291d79af600a6a7da2c8a50e",
+      "bytes": 63448,
+      "archiveName": "schematic.pdf"
+    },
+    {
+      "id": "u212-dimensions-recheck-20261201",
+      "title": "M5Stack U212 dimensions independently rechecked",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/U212-model-size-unit-chainbus_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1201/U212-model-size-unit-chainbus_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T17:02:14.817666Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "image/jpg",
+      "sha256": "3412f5e7125ae7eb91cbba9b126b21aea4a65334ba96f25bf923a824192f2906",
+      "bytes": 529924,
+      "archiveName": "dimensions.png"
+    },
+    {
+      "id": "u212-manufacturer-cad-recheck-20261201",
+      "title": "M5Stack U212 manufacturer-cad independently rechecked",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U212_Unit_ChainBus/Structures/Unit_ChainBus.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U212_Unit_ChainBus/Structures/Unit_ChainBus.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T17:02:15.767877Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "application/octet-stream",
+      "sha256": "1990fa8181b64d5b021891634fac4cd24e4871c09f75155fcdcb2d0d7d781ef0",
+      "bytes": 415684,
+      "archiveName": "source.stl"
+    },
+    {
+      "id": "u212-photo-4-recheck-20261201",
+      "title": "M5Stack U212 photo-4 independently rechecked",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_731240b6-0f08-462b-b14a-389f1f2d01e6.webp?v=1768363023",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_731240b6-0f08-462b-b14a-389f1f2d01e6.webp?v=1768363023",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T17:02:16.237523Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "image/jpeg",
+      "sha256": "9bc37340f8125791244659ca38cfe2349b6068cd39e6f2af7612fdb8d704fd09",
+      "bytes": 50484,
+      "archiveName": "photo-4.webp"
+    },
+    {
+      "id": "u212-photo-5-recheck-20261201",
+      "title": "M5Stack U212 photo-5 independently rechecked",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2457a4a6-bbd2-474a-a2e3-1688fb623795.webp?v=1768363023",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2457a4a6-bbd2-474a-a2e3-1688fb623795.webp?v=1768363023",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T17:02:16.872547Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "image/jpeg",
+      "sha256": "c0b89738cd5c489f59a2ea5e924d49afc4f881fa84473aaccc8d07b37e393610",
+      "bytes": 40649,
+      "archiveName": "photo-5.webp"
+    },
+    {
+      "id": "u212-photo-7-recheck-20261201",
+      "title": "M5Stack U212 photo-7 independently rechecked",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_dc1064a3-3737-428c-a073-bf5d939a778b.webp?v=1768363023",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_dc1064a3-3737-428c-a073-bf5d939a778b.webp?v=1768363023",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T17:02:17.532830Z",
+      "checkedAt": "2026-12-01",
+      "mediaType": "image/jpeg",
+      "sha256": "ffa27e98840aa07ae6c12040da1917eaf06be445b965fab6cf715faaafa8d8a9",
+      "bytes": 64260,
+      "archiveName": "photo-7.webp"
     }
   ],
   "assets": [

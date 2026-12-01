@@ -9,7 +9,7 @@
     "official-docs",
     "official-shop"
   ],
-  "updatedAt": "2026-11-26T09:35:53Z",
+  "updatedAt": "2026-12-01T17:52:21Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -265,6 +265,137 @@
         "official-shop"
       ],
       "group": "display"
+    },
+    {
+      "id": "atom-display-three-source-port-levels-20261201",
+      "label": "K115上下USB与Grove及反端HDMI按自身正交图校正",
+      "value": {
+        "usb": [
+          0,
+          -29.8,
+          12.5
+        ],
+        "grove": [
+          0,
+          -29.8,
+          7.9
+        ],
+        "hdmi": [
+          0,
+          31.7,
+          -4.95
+        ],
+        "normals": {
+          "usb": [
+            0,
+            -1,
+            0
+          ],
+          "grove": [
+            0,
+            -1,
+            0
+          ],
+          "hdmi": [
+            0,
+            1,
+            0
+          ]
+        },
+        "sourceHeightMm": 28.7,
+        "retainedModelHeightMm": 29,
+        "backDatumZmm": -14.5
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "atom-display-size-pdf-20261201",
+        "atom-display-photo-01-20261201",
+        "photo-side",
+        "photo-back"
+      ],
+      "method": "Render own one-page officialPDF1600×1132, register U/front/DISPLAY positiveZ against opposite DINclip/back negativeZ and USB-end-Y versus HDMI+Y. Scale sourceheight28.7 by186px in each endprojection; retain original29mm model and fixedbackdatum. Numeric sourceheight planes independent of estimated axialmouth planes.",
+      "uncertainty": "Image-derived height±0.6mm; PDF/model0.3mm envelope difference explicit. AxialY/socketbody/contacts/hiddenPCB/pin1/mating/TMDS remain unverified."
+    },
+    {
+      "id": "atom-display-exact-psram-grove-membership-20261201",
+      "label": "K115所附Atom-PSRAM的Grove接点按明确厂商列补齐",
+      "value": {
+        "pins": [
+          "GND",
+          "5V",
+          "G26",
+          "G32"
+        ],
+        "gpioMembers": [
+          26,
+          32
+        ],
+        "exactIncludedController": "ATOM PSRAM",
+        "defaultLibraryPinLabels": {
+          "26": "SDA",
+          "32": "SCL"
+        },
+        "newRuntimeRoute": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "atom-display-doc-recheck-20261201",
+        "atom-display-m5unified-readme-20261201",
+        "atom-display-m5unified-grove-svg-20261201"
+      ],
+      "notes": "Exact K115 official product says included Atom-PSRAM; pinned M5Unified table explicitly has an ATOM PSRAM column sharing PortA SVG with G,V,26,32. This is an explicit manufacturer assignment, not sibling inference. Library SDA/SCL labels do not implement an I2C route or establish physical pin1/hole order."
+    },
+    {
+      "id": "source-bound-electrical-fact-model-binding-20261202",
+      "label": "本SKU电气接点事实与冻结观察模型绑定",
+      "value": {
+        "interfaceId": "grove",
+        "pins": [
+          {
+            "name": "GND"
+          },
+          {
+            "name": "5V"
+          },
+          {
+            "name": "G26",
+            "gpio": 26
+          },
+          {
+            "name": "G32",
+            "gpio": 32
+          }
+        ],
+        "modelSha256": "b132940bae421acfe6940c47f8c632f3cda5e9f04a20503c12f4b12ef7176731",
+        "frozenAssets": [
+          {
+            "path": "web/platform/assets/m5stack-k115/model.json",
+            "sha256": "b132940bae421acfe6940c47f8c632f3cda5e9f04a20503c12f4b12ef7176731",
+            "bytes": 64780
+          },
+          {
+            "path": "web/platform/assets/m5stack-k115/model-plan.json",
+            "sha256": "9e14fb0d58345d6fea0392cf60d4fca2dfff79fc195fecdfa0c5e9ee4e751674",
+            "bytes": 65643
+          },
+          {
+            "path": "web/platform/assets/m5stack-k115/geometry.bin",
+            "sha256": "6ef65c903b1e1a303884ee164df2709495f1d48ee080dfc1f913578fea7d5fe2",
+            "bytes": 196704
+          }
+        ],
+        "newRuntimeRoute": false,
+        "contactNumberToHoleMappingVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "atom-display-size-pdf-20261201",
+        "atom-display-doc-recheck-20261201",
+        "atom-display-photo-01-20261201",
+        "atom-display-m5unified-readme-20261201",
+        "atom-display-m5unified-grove-svg-20261201"
+      ],
+      "notes": "Electrical membership uses exact SKU sources cited by the original proposal. Model SHA binds the observation version only; electrical changes require no geometry/provenance mutation and do not calibrate pin1 or grant mating."
     }
   ],
   "revisions": [],
@@ -280,7 +411,8 @@
       "sha256": "ea4c6c9f650a08cf11bc3df31e60e81024bf2087f6a414faa9e211ff113ab62b",
       "archiveName": "k115-docs.html",
       "title": "Exact K115 official hardware page",
-      "kind": "official-product-document"
+      "kind": "official-product-document",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "official-shop",
@@ -293,7 +425,8 @@
       "sha256": "78f948b8ed9f351422622915262104e92acc7a5365473c43c0235c57ba024dc0",
       "archiveName": "k115-shop.txt",
       "title": "Exact K115 store listing",
-      "kind": "official-product-document"
+      "kind": "official-product-document",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-front",
@@ -306,7 +439,8 @@
       "sha256": "fc38ca47093a8fd51310ddf116705b1d2943fa74e59df5b950d76ea7e9e16f5e",
       "archiveName": "photo-2.webp",
       "title": "Exact K115 official photo 2",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-back",
@@ -319,7 +453,8 @@
       "sha256": "9cbed9cfca99491ed20b202bca7341ed0572729d6a6b7cfc9d39ded79b2ab71f",
       "archiveName": "photo-4.webp",
       "title": "Exact K115 official photo 4",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-side",
@@ -332,7 +467,119 @@
       "sha256": "c6cc9d90c5188fff30aa336b1e178381878e8e2c00740b6a2c1b5bc85b1dffe4",
       "archiveName": "photo-3.webp",
       "title": "Exact K115 official photo 3",
-      "kind": "product-photo"
+      "kind": "product-photo",
+      "checkedAt": "2026-11-26"
+    },
+    {
+      "id": "atom-display-photo-01-20261201",
+      "title": "Exact K115 photo-1.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/atom_display/atom_display_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/atom_display/atom_display_01.webp",
+      "fetchedAt": "2026-12-01T15:47:59.989937Z",
+      "checkedAt": "2026-12-01",
+      "archiveName": "photo-1.webp",
+      "sha256": "add900bd9d02c3a3dbacf92581aaea55439361dbfeee759bf60fb868c67eda82",
+      "bytes": 154812,
+      "mediaType": "image/webp"
+    },
+    {
+      "id": "atom-display-photo-05-20261201",
+      "title": "Exact K115 photo-5.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/atom_display/atom_display_05.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/atom_display/atom_display_05.webp",
+      "fetchedAt": "2026-12-01T15:48:00.381571Z",
+      "checkedAt": "2026-12-01",
+      "archiveName": "photo-5.webp",
+      "sha256": "d33f8ebba265ca1f0b99078fc0c6e8b4d81f9a12e7235cdc9241e0914f76682d",
+      "bytes": 33036,
+      "mediaType": "image/webp"
+    },
+    {
+      "id": "atom-display-photo-06-20261201",
+      "title": "Exact K115 photo-6.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/atom_display/atom_display_06.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/atom_display/atom_display_06.webp",
+      "fetchedAt": "2026-12-01T15:48:00.633303Z",
+      "checkedAt": "2026-12-01",
+      "archiveName": "photo-6.webp",
+      "sha256": "1555819980d2c7fb8351808494b305aa9abcc858b3553bd6fc0fff12139dab27",
+      "bytes": 27994,
+      "mediaType": "image/webp"
+    },
+    {
+      "id": "atom-display-size-pdf-20261201",
+      "title": "Exact K115 K115-atom-display.pdf",
+      "kind": "dimension-drawing",
+      "status": "fetched",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/894/K115-atom-display.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/894/K115-atom-display.pdf",
+      "fetchedAt": "2026-12-01T15:48:00.848227Z",
+      "checkedAt": "2026-12-01",
+      "archiveName": "K115-atom-display.pdf",
+      "sha256": "b2c6c97d5045d7ae59bf430b0f2ddf877cc96b0c2d15cb70c9911cec03004eb7",
+      "bytes": 121617,
+      "mediaType": "application/pdf"
+    },
+    {
+      "id": "atom-display-doc-recheck-20261201",
+      "title": "Exact K115 atom-display-doc-recheck.html",
+      "kind": "official-product-document",
+      "status": "fetched",
+      "url": "https://docs.m5stack.com/en/atom/Atom_Display",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atom_Display",
+      "fetchedAt": "2026-12-01T15:48:01.070460Z",
+      "checkedAt": "2026-12-01",
+      "archiveName": "atom-display-doc-recheck.html",
+      "sha256": "0897a88b49e1d7b59ac0338c7bf5bd2a81fff3ad3e05e087fff27de6cc570797",
+      "bytes": 150810,
+      "mediaType": "text/html"
+    },
+    {
+      "id": "atom-display-m5unified-readme-20261201",
+      "title": "M5Unified exact ATOM PSRAM row README.md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unified/fb20bf98cf73416bf15e004cd4b2237972900f7d/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unified/fb20bf98cf73416bf15e004cd4b2237972900f7d/README.md",
+      "kind": "manufacturer-software-pinmap",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:00:22.280529Z",
+      "checkedAt": "2026-12-01",
+      "sha256": "e8a86b543248dbccd9b3ab3e77cfd1f84c029038f1835c0cd23e05987e6b7153",
+      "bytes": 44362,
+      "archiveName": "m5unified-readme.md",
+      "revision": "fb20bf98cf73416bf15e004cd4b2237972900f7d"
+    },
+    {
+      "id": "atom-display-m5unified-grove-svg-20261201",
+      "title": "M5Unified exact ATOM PSRAM row docs/img/pin_def_atom_porta.svg",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unified/fb20bf98cf73416bf15e004cd4b2237972900f7d/docs/img/pin_def_atom_porta.svg",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unified/fb20bf98cf73416bf15e004cd4b2237972900f7d/docs/img/pin_def_atom_porta.svg",
+      "kind": "manufacturer-pinmap",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:00:22.766460Z",
+      "checkedAt": "2026-12-01",
+      "sha256": "2a9401047b543a8ed17d9d7c2d6b34a19cd776f649369093dd752dade926f72c",
+      "bytes": 1411,
+      "archiveName": "pin_def_atom_porta.svg",
+      "revision": "fb20bf98cf73416bf15e004cd4b2237972900f7d"
+    },
+    {
+      "id": "atom-display-base-schematic-20261201",
+      "title": "Exact K115 official AtomDisplay base four-page schematic",
+      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/atom/atom_display/Sch_AtomDisplay.pdf",
+      "resolvedUrl": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/atom/atom_display/Sch_AtomDisplay.pdf",
+      "kind": "official-schematic",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T15:59:00.457582Z",
+      "checkedAt": "2026-12-01",
+      "sha256": "819ec635d6afa62ecd31b11032d304f996daf8fa2e527dd1480bad06d5981f8c",
+      "bytes": 701216,
+      "archiveName": "Sch_AtomDisplay.pdf"
     }
   ],
   "assets": [

@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T09:35:53Z",
+  "updatedAt": "2026-12-01T18:00:17Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -313,6 +313,83 @@
       ],
       "group": "memory",
       "notes": "Exact product documents identify PICO-D4; package datasheet integrates4MB Flash. Runtime has no external PSRAM modeled."
+    },
+    {
+      "id": "atomu-three-port-source-reconstruction-20261201",
+      "label": "AtomU遗漏六孔与上下Grove按自身尺寸图修正",
+      "value": {
+        "groveMm": [
+          0,
+          26.55,
+          2.35
+        ],
+        "sixFemaleMm": [
+          0,
+          26.55,
+          -2.35
+        ],
+        "usbMaleTipMm": [
+          0,
+          -26.5,
+          0
+        ],
+        "sixMouths": 6,
+        "logicalPorts": 3,
+        "allExteriorMeshes": "dimension-photo-reconstruction"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "photo-3",
+        "photo-5",
+        "photo-6"
+      ],
+      "method": "Own exactSKU orthographic oppositeend20×10.3mm box and actual visible six-mouth/pin-label/end photograph. Sourceimage+Y maps to model+Z in this opposite projection; no sibling CAD coordinates. Rebuild only two documented procedural closure meshes; preserve allother rawpartbytes.",
+      "uncertainty": "Image-coordinate±0.5mm, photo reconstruction cuts/clearances/header hiddenbody/contact/depth5.2mm remain approximate; no manufacturing/mating/pin1 certification."
+    },
+    {
+      "id": "frozen-round04-observation-model-binding-20261202",
+      "label": "本SKU来源观察与本轮冻结模型绑定",
+      "value": {
+        "modelSha256": "c17725f745f58e85a2a0c21d57ca67979e165817a175da73b785d61d67d1055d",
+        "assets": [
+          {
+            "path": "web/platform/assets/m5stack-k117/model.json",
+            "sha256": "c17725f745f58e85a2a0c21d57ca67979e165817a175da73b785d61d67d1055d",
+            "bytes": 25585
+          },
+          {
+            "path": "web/platform/assets/m5stack-k117/model-plan.json",
+            "sha256": "d43456117f9b71cf4e7795445c2458ade6caa296cd45b2f568cf6e0a1bf7710f",
+            "bytes": 51350
+          },
+          {
+            "path": "web/platform/assets/m5stack-k117/geometry.bin",
+            "sha256": "af6c592fc9abd21463497400bd9035e737489355740523e71072a3b8c5ca4885",
+            "bytes": 91872
+          }
+        ],
+        "frozenFactIds": [
+          "atomu-three-port-source-reconstruction-20261201"
+        ],
+        "sourcePlans": [
+          {
+            "commit": "1c2d99c9950643c70207fc89df9244d432d94228",
+            "planSha256": "ffa632d74a7cb9e667a8e524d316e123b6a13df30493f3c78371a9721cec90f1",
+            "label": "atomu-change-plan.json"
+          }
+        ],
+        "completeMechanicalMatingVerified": false,
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-3",
+        "photo-5",
+        "photo-6"
+      ],
+      "notes": "Binds exact source-bound frozen observation facts to actual loader asset hashes, without asserting all manufacturer model details, electrical contact order or runtime implementation."
     }
   ],
   "revisions": [],
@@ -328,7 +405,8 @@
       "mediaType": "text/html",
       "archiveName": "k117-docs.html",
       "title": "Official exact-SKU product documentation",
-      "kind": "official-product-document"
+      "kind": "official-product-document",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "official-shop",
@@ -341,7 +419,8 @@
       "mediaType": "application/json",
       "archiveName": "k117-shop.json",
       "title": "Official exact-SKU store record",
-      "kind": "official-storefront"
+      "kind": "official-storefront",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-1",
@@ -354,7 +433,8 @@
       "mediaType": "image/webp",
       "archiveName": "k117-photo-1.webp",
       "title": "photo-1 for K117",
-      "kind": "official-photograph"
+      "kind": "official-photograph",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-2",
@@ -367,7 +447,8 @@
       "mediaType": "image/webp",
       "archiveName": "k117-photo-2.webp",
       "title": "photo-2 for K117",
-      "kind": "official-photograph"
+      "kind": "official-photograph",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-3",
@@ -380,7 +461,8 @@
       "mediaType": "image/webp",
       "archiveName": "k117-photo-3.webp",
       "title": "photo-3 for K117",
-      "kind": "official-photograph"
+      "kind": "official-photograph",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-4",
@@ -393,7 +475,8 @@
       "mediaType": "image/webp",
       "archiveName": "k117-photo-4.webp",
       "title": "photo-4 for K117",
-      "kind": "official-photograph"
+      "kind": "official-photograph",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-5",
@@ -406,7 +489,8 @@
       "mediaType": "image/webp",
       "archiveName": "k117-photo-5.webp",
       "title": "photo-5 for K117",
-      "kind": "official-photograph"
+      "kind": "official-photograph",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "photo-6",
@@ -419,7 +503,8 @@
       "mediaType": "image/jpeg",
       "archiveName": "k117-photo-6.jpg",
       "title": "photo-6 for K117",
-      "kind": "official-photograph"
+      "kind": "official-photograph",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "official-hardware-inventory",
@@ -432,7 +517,8 @@
       "mediaType": "application/json",
       "archiveName": "hardware-tree.json",
       "title": "Complete official hardware tree, fixed commit18de3bb",
-      "kind": "official-cad-inventory"
+      "kind": "official-cad-inventory",
+      "checkedAt": "2026-11-26"
     },
     {
       "url": "https://burner.m5stack.com/api/v1/firmwares/2099000000000000001",
@@ -445,7 +531,8 @@
       "archiveName": "atomu-uiflow2-project.json",
       "id": "official-uiflow2-project",
       "title": "Official AtomU uiflow2 project metadata",
-      "kind": "official-m5burner-metadata"
+      "kind": "official-m5burner-metadata",
+      "checkedAt": "2026-11-26"
     },
     {
       "url": "https://burner.m5stack.com/api/v1/firmwares/2099000000000000001/versions?scope=PUBLIC",
@@ -458,7 +545,8 @@
       "archiveName": "atomu-uiflow2-versions.json",
       "id": "official-uiflow2-versions",
       "title": "Official AtomU uiflow2 versions metadata",
-      "kind": "official-m5burner-metadata"
+      "kind": "official-m5burner-metadata",
+      "checkedAt": "2026-11-26"
     },
     {
       "url": "https://burner.m5stack.com/api/v1/firmwares/1897200000000001759",
@@ -471,7 +559,8 @@
       "archiveName": "atomu-uiflow1-project.json",
       "id": "official-uiflow1-project",
       "title": "Official AtomU uiflow1 project metadata",
-      "kind": "official-m5burner-metadata"
+      "kind": "official-m5burner-metadata",
+      "checkedAt": "2026-11-26"
     },
     {
       "url": "https://burner.m5stack.com/api/v1/firmwares/1897200000000001759/versions?scope=PUBLIC",
@@ -484,7 +573,8 @@
       "archiveName": "atomu-uiflow1-versions.json",
       "id": "official-uiflow1-versions",
       "title": "Official AtomU uiflow1 versions metadata",
-      "kind": "official-m5burner-metadata"
+      "kind": "official-m5burner-metadata",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "pico-datasheet",
@@ -497,7 +587,21 @@
       "bytes": 4530671,
       "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224",
       "mediaType": "application/pdf",
-      "archiveName": "k117-pico-datasheet.pdf"
+      "archiveName": "k117-pico-datasheet.pdf",
+      "checkedAt": "2026-11-26"
+    },
+    {
+      "id": "atomu-official-doc-recheck-20261201",
+      "title": "AtomU exact K117 current specifications and GPIO usage",
+      "url": "https://docs.m5stack.com/en/core/AtomU",
+      "resolvedUrl": "https://docs.m5stack.com/en/core/AtomU",
+      "kind": "official-product-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T15:40:44.798042Z",
+      "sha256": "d5a7c5cf5c26795519736564f3737fb2222193e4c7b912d6fd455c4199021cb4",
+      "bytes": 148410,
+      "archiveName": "atomu-official-doc-recheck-20261201.html",
+      "checkedAt": "2026-12-01"
     }
   ],
   "assets": [

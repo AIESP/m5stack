@@ -1,0 +1,1520 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-hub-u006",
+  "unit": "mm",
+  "binary": "geometry.bin",
+  "strideFloats": 6,
+  "parts": [
+    {
+      "sourceComponent": 0,
+      "name": "shell-front",
+      "role": "shell",
+      "color": "#e8e9e2",
+      "byteOffset": 0,
+      "vertexCount": 4770,
+      "boundsMm": [
+        [
+          -12.0,
+          -16.0,
+          1.0250021205138182e-06
+        ],
+        [
+          12.0,
+          16.0,
+          6.000000953674316
+        ]
+      ]
+    },
+    {
+      "sourceComponent": 3,
+      "name": "shell-back",
+      "role": "shell",
+      "color": "#e8e9e2",
+      "byteOffset": 114480,
+      "vertexCount": 4980,
+      "boundsMm": [
+        [
+          -12.0,
+          -16.0,
+          -1.999998927116394
+        ],
+        [
+          12.0,
+          16.0,
+          1.6000009775161743
+        ]
+      ]
+    },
+    {
+      "name": "back-paper",
+      "sourceComponent": null,
+      "role": "label",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8,
+          1.0,
+          8,
+          13.0
+        ],
+        "mode": "decal"
+      },
+      "color": "#ffffff",
+      "byteOffset": 234000,
+      "vertexCount": 156,
+      "boundsMm": [
+        [
+          -8.0,
+          1.0,
+          -1.8250000953674317
+        ],
+        [
+          8.0,
+          13.0,
+          -1.8250000953674317
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-2"
+      ],
+      "notes": "Paper-only ROI from official back photo; position/extent are image estimates, no shadow/shell in decal."
+    }
+  ],
+  "sourceTransform": {
+    "matrixRows": [
+      [
+        1,
+        0,
+        0,
+        -265.2688293457031
+      ],
+      [
+        0,
+        1,
+        0,
+        -269.2234802246094
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "scale": 1,
+    "note": "Use already assembled components 0 and 3. Omit spatially translated duplicate print copies 1 and 2. Rigid XY centering only, no scaling. +Z front; input at -Y. Native shell z=-2..6 mm; connectors add 2.8 mm at front."
+  },
+  "omittedComponents": [
+    {
+      "index": 1,
+      "reason": "Translated duplicate of front shell"
+    },
+    {
+      "index": 2,
+      "reason": "Translated duplicate of back shell"
+    }
+  ],
+  "dimensions": {
+    "width": 24,
+    "height": 32,
+    "depth": 10.8,
+    "shellDepth": 8,
+    "unit": "mm"
+  },
+  "presentation": {
+    "bodySizeMm": [
+      24,
+      32,
+      10.8
+    ],
+    "inspectionGroups": [
+      {
+        "id": "front-case-inspection",
+        "parts": [
+          "shell-front"
+        ],
+        "offsetMm": [
+          32,
+          0,
+          12
+        ],
+        "sourceIds": [
+          "legacy-a-front-photo",
+          "legacy-a-oblique-photo",
+          "legacy-a-manufacturer-cad-current"
+        ],
+        "notes": "Knownfrontcase movesforinspection. PCB/all4sockets/anchors stayfixed; no disassemblycertificate."
+      },
+      {
+        "id": "rear-case-inspection",
+        "parts": [
+          "shell-back",
+          "back-paper",
+          "rear-head-body",
+          "rear-head-shallow-detail",
+          "rear-head-source-visible-face"
+        ],
+        "offsetMm": [
+          -32,
+          0,
+          -12
+        ],
+        "sourceIds": [
+          "legacy-a-back-photo",
+          "legacy-a-dimension-image",
+          "legacy-a-manufacturer-cad-current"
+        ],
+        "notes": "Nativeback+supportedpaper+visiblehead moveasone; existingpassiveHub behavior/portpolicy preserved, no newpin1."
+      }
+    ]
+  },
+  "derivedParts": [
+    {
+      "id": "pcb-main",
+      "kind": "pcb-placeholder",
+      "geometry": {
+        "sizeMm": [
+          20,
+          12,
+          1
+        ],
+        "centerMm": [
+          0,
+          7.5,
+          1
+        ],
+        "labelSizeMm": [
+          8,
+          1.5
+        ],
+        "labelOffsetMm": [
+          0,
+          4.8
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions",
+        "photo-5"
+      ],
+      "notes": "UNKNOWN internal fit estimate; avoids mounting holes. No PCB outline/components/copper claim."
+    },
+    {
+      "id": "grove",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#e8e9e2",
+      "geometry": {
+        "centerMm": [
+          0,
+          -16,
+          3.2
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-2",
+        "photo-6",
+        "dimensions",
+        "schematic"
+      ],
+      "allowConnections": true,
+      "pinOrder": [
+        "gnd",
+        "vcc",
+        "signal1",
+        "signal2"
+      ],
+      "notes": "Back label left→right white/yellow/red/black; mirror to front X gives black/red/yellow/white. Mouth y=-16. Drawing puts pin row about 5.2 mm from underside z=-2; hidden depth remains estimated."
+    },
+    {
+      "id": "port-1",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#e8e9e2",
+      "geometry": {
+        "centerMm": [
+          -7.5,
+          5.5,
+          8.8
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-6",
+        "dimensions",
+        "schematic"
+      ],
+      "allowConnections": false,
+      "notes": "CAD/drawing center x, y; mouth z=8.8 from 10.8 total height. Key slot faces -X in photo. Pin1 orientation not independently verified: no pinOrder and no rendered cable. Port numbers are platform left-to-right labels, not claimed J1/J2/J3 PCB silkscreen."
+    },
+    {
+      "id": "port-2",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#e8e9e2",
+      "geometry": {
+        "centerMm": [
+          0,
+          5.5,
+          8.8
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-6",
+        "dimensions",
+        "schematic"
+      ],
+      "allowConnections": false,
+      "notes": "CAD/drawing center x, y; mouth z=8.8 from 10.8 total height. Key slot faces -X in photo. Pin1 orientation not independently verified: no pinOrder and no rendered cable. Port numbers are platform left-to-right labels, not claimed J1/J2/J3 PCB silkscreen."
+    },
+    {
+      "id": "port-3",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#e8e9e2",
+      "geometry": {
+        "centerMm": [
+          7.5,
+          5.5,
+          8.8
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-6",
+        "dimensions",
+        "schematic"
+      ],
+      "allowConnections": false,
+      "notes": "CAD/drawing center x, y; mouth z=8.8 from 10.8 total height. Key slot faces -X in photo. Pin1 orientation not independently verified: no pinOrder and no rendered cable. Port numbers are platform left-to-right labels, not claimed J1/J2/J3 PCB silkscreen."
+    },
+    {
+      "id": "rear-head-body",
+      "kind": "lathe",
+      "role": "fastener",
+      "color": "#989b98",
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.4
+      },
+      "geometry": {
+        "profileMm": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0.25
+          ],
+          [
+            1.3,
+            2.05
+          ],
+          [
+            0,
+            2.05
+          ]
+        ],
+        "centerMm": [
+          0,
+          -4,
+          -1.95
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "legacy-a-back-photo",
+        "legacy-a-dimension-image",
+        "legacy-a-manufacturer-cad-current"
+      ],
+      "notes": "One ownsource visiblehead,4.0±0.4mm outerdiameter from~58pxhead/~228px16mmpaper. Boundedseat reachesCADcounterbore z+0.1 fromvisibleface-1.95; profile/installeddepth±0.3mm estimate, shaft/thread/fastenerstandard unknown."
+    },
+    {
+      "id": "rear-head-shallow-detail",
+      "kind": "plate",
+      "role": "fastener",
+      "color": "#b5b9b3",
+      "material": {
+        "metalness": 0.45,
+        "roughness": 0.5
+      },
+      "geometry": {
+        "outlineMm": [
+          [
+            1.95,
+            0.0
+          ],
+          [
+            1.9333174796789303,
+            0.25452607482910056
+          ],
+          [
+            1.883555361263683,
+            0.5046971379499154
+          ],
+          [
+            1.8015650883970091,
+            0.7462326931119251
+          ],
+          [
+            1.6887495373796555,
+            0.9749999999999999
+          ],
+          [
+            1.5470390135679086,
+            1.1870847865670053
+          ],
+          [
+            1.3788582233137678,
+            1.3788582233137676
+          ],
+          [
+            1.1870847865670053,
+            1.5470390135679086
+          ],
+          [
+            0.9750000000000002,
+            1.6887495373796553
+          ],
+          [
+            0.7462326931119252,
+            1.8015650883970091
+          ],
+          [
+            0.5046971379499154,
+            1.883555361263683
+          ],
+          [
+            0.25452607482910083,
+            1.9333174796789303
+          ],
+          [
+            1.1940306291686693e-16,
+            1.95
+          ],
+          [
+            -0.2545260748291006,
+            1.9333174796789303
+          ],
+          [
+            -0.5046971379499152,
+            1.883555361263683
+          ],
+          [
+            -0.7462326931119245,
+            1.8015650883970094
+          ],
+          [
+            -0.9749999999999995,
+            1.6887495373796555
+          ],
+          [
+            -1.1870847865670053,
+            1.5470390135679086
+          ],
+          [
+            -1.3788582233137676,
+            1.3788582233137678
+          ],
+          [
+            -1.5470390135679084,
+            1.1870847865670058
+          ],
+          [
+            -1.6887495373796555,
+            0.9749999999999999
+          ],
+          [
+            -1.8015650883970091,
+            0.7462326931119253
+          ],
+          [
+            -1.883555361263683,
+            0.504697137949916
+          ],
+          [
+            -1.9333174796789303,
+            0.2545260748291014
+          ],
+          [
+            -1.95,
+            2.3880612583373386e-16
+          ],
+          [
+            -1.9333174796789303,
+            -0.25452607482910095
+          ],
+          [
+            -1.883555361263683,
+            -0.5046971379499156
+          ],
+          [
+            -1.8015650883970094,
+            -0.7462326931119249
+          ],
+          [
+            -1.6887495373796557,
+            -0.9749999999999994
+          ],
+          [
+            -1.5470390135679086,
+            -1.1870847865670053
+          ],
+          [
+            -1.3788582233137683,
+            -1.378858223313767
+          ],
+          [
+            -1.1870847865670058,
+            -1.5470390135679082
+          ],
+          [
+            -0.9750000000000009,
+            -1.6887495373796548
+          ],
+          [
+            -0.7462326931119245,
+            -1.8015650883970094
+          ],
+          [
+            -0.5046971379499152,
+            -1.883555361263683
+          ],
+          [
+            -0.25452607482910067,
+            -1.9333174796789303
+          ],
+          [
+            -3.5820918875060077e-16,
+            -1.95
+          ],
+          [
+            0.25452607482909995,
+            -1.9333174796789305
+          ],
+          [
+            0.5046971379499146,
+            -1.8835553612636833
+          ],
+          [
+            0.7462326931119239,
+            -1.8015650883970096
+          ],
+          [
+            0.9750000000000002,
+            -1.6887495373796553
+          ],
+          [
+            1.1870847865670038,
+            -1.5470390135679095
+          ],
+          [
+            1.3788582233137674,
+            -1.378858223313768
+          ],
+          [
+            1.5470390135679082,
+            -1.1870847865670058
+          ],
+          [
+            1.6887495373796548,
+            -0.9750000000000009
+          ],
+          [
+            1.8015650883970094,
+            -0.7462326931119246
+          ],
+          [
+            1.8835553612636828,
+            -0.5046971379499171
+          ],
+          [
+            1.9333174796789303,
+            -0.2545260748291008
+          ]
+        ],
+        "holesMm": [],
+        "depthMm": 0.05,
+        "centerMm": [
+          0,
+          -4,
+          -1.975
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "legacy-a-back-photo"
+      ],
+      "notes": "Retained bounded metal cap and existing head support. Previous inferred cross-shaped cut removed; drive standard and recess depth are unknown. Own unchanged rear photograph records visible appearance on a separate metal face."
+    },
+    {
+      "id": "rear-head-source-visible-face",
+      "kind": "photo-surface",
+      "role": "fastener",
+      "texture": "reference-photo-2.webp",
+      "basis": "image-measurement",
+      "sourceIds": [
+        "legacy-a-back-photo"
+      ],
+      "geometry": {
+        "outlineMm": [
+          [
+            1.9100000000000001,
+            0.0
+          ],
+          [
+            1.893659685223978,
+            0.24930502714029854
+          ],
+          [
+            1.8449183282121207,
+            0.49434437614581467
+          ],
+          [
+            1.7646099070965577,
+            0.7309253558173215
+          ],
+          [
+            1.654108521228278,
+            0.955
+          ],
+          [
+            1.5153048799562592,
+            1.1627343294066566
+          ],
+          [
+            1.350573952066306,
+            1.3505739520663058
+          ],
+          [
+            1.1627343294066566,
+            1.5153048799562592
+          ],
+          [
+            0.9550000000000003,
+            1.6541085212282778
+          ],
+          [
+            0.7309253558173217,
+            1.7646099070965577
+          ],
+          [
+            0.49434437614581467,
+            1.8449183282121207
+          ],
+          [
+            0.24930502714029878,
+            1.893659685223978
+          ],
+          [
+            1.1695376931857223e-16,
+            1.9100000000000001
+          ],
+          [
+            -0.24930502714029856,
+            1.893659685223978
+          ],
+          [
+            -0.49434437614581445,
+            1.8449183282121207
+          ],
+          [
+            -0.730925355817321,
+            1.764609907096558
+          ],
+          [
+            -0.9549999999999996,
+            1.654108521228278
+          ],
+          [
+            -1.1627343294066566,
+            1.5153048799562592
+          ],
+          [
+            -1.3505739520663058,
+            1.350573952066306
+          ],
+          [
+            -1.5153048799562592,
+            1.162734329406657
+          ],
+          [
+            -1.654108521228278,
+            0.955
+          ],
+          [
+            -1.7646099070965577,
+            0.7309253558173218
+          ],
+          [
+            -1.8449183282121204,
+            0.49434437614581517
+          ],
+          [
+            -1.893659685223978,
+            0.2493050271402993
+          ],
+          [
+            -1.9100000000000001,
+            2.3390753863714446e-16
+          ],
+          [
+            -1.893659685223978,
+            -0.2493050271402989
+          ],
+          [
+            -1.8449183282121207,
+            -0.4943443761458148
+          ],
+          [
+            -1.764609907096558,
+            -0.7309253558173213
+          ],
+          [
+            -1.6541085212282782,
+            -0.9549999999999995
+          ],
+          [
+            -1.5153048799562592,
+            -1.1627343294066566
+          ],
+          [
+            -1.3505739520663067,
+            -1.3505739520663052
+          ],
+          [
+            -1.162734329406657,
+            -1.515304879956259
+          ],
+          [
+            -0.955000000000001,
+            -1.6541085212282773
+          ],
+          [
+            -0.730925355817321,
+            -1.764609907096558
+          ],
+          [
+            -0.49434437614581445,
+            -1.8449183282121207
+          ],
+          [
+            -0.24930502714029862,
+            -1.893659685223978
+          ],
+          [
+            -3.508613079557167e-16,
+            -1.9100000000000001
+          ],
+          [
+            0.24930502714029795,
+            -1.8936596852239782
+          ],
+          [
+            0.4943443761458138,
+            -1.8449183282121209
+          ],
+          [
+            0.7309253558173203,
+            -1.7646099070965582
+          ],
+          [
+            0.9550000000000003,
+            -1.6541085212282778
+          ],
+          [
+            1.162734329406655,
+            -1.5153048799562603
+          ],
+          [
+            1.3505739520663056,
+            -1.3505739520663063
+          ],
+          [
+            1.515304879956259,
+            -1.162734329406657
+          ],
+          [
+            1.6541085212282773,
+            -0.955000000000001
+          ],
+          [
+            1.764609907096558,
+            -0.7309253558173211
+          ],
+          [
+            1.8449183282121202,
+            -0.4943443761458162
+          ],
+          [
+            1.893659685223978,
+            -0.24930502714029873
+          ]
+        ],
+        "holesMm": [],
+        "centerMm": [
+          0,
+          -4,
+          -2.0100000000000002
+        ],
+        "side": "back",
+        "uvFromMm": [
+          -0.01820554533553997,
+          0,
+          0.4980980157852173,
+          0,
+          0.01820554533553997,
+          0.43752998352050776
+        ]
+      },
+      "notes": "Own original image projected only inside the fitted metal head, with 1.5 source-pixel inner margin and 0.04mm cap-rim margin. Back-view X is mirrored and image Y is inverted by UV/flipY. 0.01mm rendering offset from retained cap; no paper, inferred drive geometry, physical fit or lighting calibration claim."
+    }
+  ],
+  "derivedSurfaces": [
+    {
+      "name": "back-paper",
+      "sizeMm": [
+        16,
+        12
+      ],
+      "radiusMm": 0.15,
+      "positionMm": [
+        0,
+        7.5,
+        -2.025
+      ],
+      "side": "back",
+      "role": "label",
+      "sourceIds": [
+        "photo-2"
+      ],
+      "color": "#ffffff",
+      "notes": "Paper-only ROI from official back photo; position/extent are image estimates, no shadow/shell in decal.",
+      "texture": {
+        "file": "label.webp",
+        "projection": "xy",
+        "side": "back",
+        "boundsMm": [
+          -8,
+          1.5,
+          8,
+          13.5
+        ],
+        "mode": "decal"
+      }
+    }
+  ],
+  "referencePhotos": [
+    {
+      "sourceId": "photo-6",
+      "view": "front",
+      "cropXYXY": [
+        40,
+        240,
+        360,
+        560
+      ],
+      "originalFile": "reference-photo-6.webp",
+      "cropNotes": "Fixed documented ROI excludes unrelated cable/coin/packaging; original source is retained.",
+      "file": "reference-crop-front.webp",
+      "sourceSha256": "3a0aab1645895a17fc858d1ed3214088d64c048b8fcc494654592b6683f17d62"
+    },
+    {
+      "sourceId": "photo-2",
+      "view": "back",
+      "file": "reference-photo-2.webp",
+      "sourceSha256": "6f7d94f82b779a99dceb7885a962672e874a13be96a09705be73af279cb7bd55"
+    },
+    {
+      "sourceId": "photo-5",
+      "view": "oblique",
+      "file": "reference-photo-5.webp",
+      "sourceSha256": "51a6edccd6f65a1c58232bdd8e42e54b58fc1eedc12be6f83429975f6525c6a6"
+    }
+  ],
+  "textures": [
+    {
+      "sourceId": "photo-2",
+      "file": "label.webp",
+      "cropXYXY": [
+        287,
+        214,
+        509,
+        379
+      ],
+      "notes": "Only white printed paper area; gray plastic and surrounding shadow excluded.",
+      "sourceSha256": "6f7d94f82b779a99dceb7885a962672e874a13be96a09705be73af279cb7bd55",
+      "outputPixels": [
+        222,
+        165
+      ],
+      "method": "Fixed axis-aligned crop; original-coordinate explicit alpha ROI at4x supersampling when alphaMask supplied; exclusions remove fasteners/holes/shell. No generated pixels or perspective warp."
+    }
+  ],
+  "reviewViews": {
+    "front": {
+      "position": [
+        0,
+        0,
+        250
+      ],
+      "span": 32.4,
+      "target": [
+        -0.6,
+        0,
+        0
+      ],
+      "calibration": "Uniform scale from photo body height and official 32 mm; photo contains small perspective error."
+    },
+    "back": {
+      "position": [
+        0,
+        0,
+        -250
+      ],
+      "span": 56.14,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oblique": {
+      "position": [
+        -130,
+        -90,
+        200
+      ],
+      "span": 54,
+      "target": [
+        0,
+        0,
+        2
+      ]
+    },
+    "connector": {
+      "position": [
+        0,
+        -120,
+        70
+      ],
+      "span": 32,
+      "target": [
+        0,
+        -10,
+        2
+      ]
+    }
+  },
+  "provenance": {
+    "repository": "https://github.com/m5stack/M5_Hardware",
+    "commit": "e29c139cbc7c80b5ccc5557e5ab8025a7a19a109",
+    "sourceUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+    "sourceSha256": "9c7b50db80bad68206c763e07ea7dcbdb2e071dbd8b078e64586645f68046486",
+    "tessellation": {
+      "step": "OpenCascade 7.8.1.1; absolute deflection0.05mm, angle0.2rad, native solids plus orphan shells/faces; units converted by STEP reader to millimetres",
+      "stl": "Original triangles"
+    },
+    "sourceLicense": "MIT; Copyright (c) 2021 M5Stack; see LICENSE-M5Stack.txt",
+    "photoRights": "Official product photographs copyright M5Stack / named manufacturer. No separate open photo license verified; retained for product reference, not relicensed under project MIT.",
+    "sources": [
+      {
+        "id": "official-docs",
+        "kind": "product-page",
+        "title": "M5Stack U006 official-docs",
+        "url": "https://docs.m5stack.com/en/unit/Unit_Hub",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Hub",
+        "fetchedAt": "2026-10-27T10:08:40Z",
+        "mediaType": "text/html; charset=UTF-8",
+        "bytes": 126958,
+        "sha256": "9d9520b7f88758d9756015374fb59144a6e53ae74fc89926eb7f1d2203d832f0",
+        "archiveName": "official-docs.html",
+        "status": "fetched"
+      },
+      {
+        "id": "schematic",
+        "kind": "schematic",
+        "title": "M5Stack U006 schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/791/UNIT_HUB.pdf",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/791/UNIT_HUB.pdf",
+        "fetchedAt": "2026-10-27T10:08:40Z",
+        "mediaType": "application/pdf",
+        "bytes": 27054,
+        "sha256": "436847ed8e4d1d2ef29c55e05213190dd92497b1273c4dfcfb7eb1461c67bcd9",
+        "archiveName": "schematic.pdf",
+        "status": "fetched"
+      },
+      {
+        "id": "dimensions",
+        "kind": "dimension-drawing",
+        "title": "M5Stack U006 dimensions",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/638/UNIT-HUB_Model_Size.pdf",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/638/UNIT-HUB_Model_Size.pdf",
+        "fetchedAt": "2026-10-27T10:08:40Z",
+        "mediaType": "application/pdf",
+        "bytes": 59556,
+        "sha256": "d798d057a0b90633717fc539c813eabf64e8777b559c7b94a839ff102178b8b5",
+        "archiveName": "dimensions.pdf",
+        "status": "fetched"
+      },
+      {
+        "id": "manufacturer-cad",
+        "kind": "manufacturer-cad",
+        "title": "M5Stack U006 manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+        "fetchedAt": "2026-10-27T10:08:41Z",
+        "mediaType": "application/octet-stream",
+        "bytes": 325084,
+        "sha256": "9c7b50db80bad68206c763e07ea7dcbdb2e071dbd8b078e64586645f68046486",
+        "archiveName": "Unit_Hub.stl",
+        "status": "fetched"
+      },
+      {
+        "id": "cad-license",
+        "kind": "license",
+        "title": "M5Stack U006 cad-license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "fetchedAt": "2026-10-27T10:08:40Z",
+        "mediaType": "text/plain; charset=utf-8",
+        "bytes": 1063,
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "status": "fetched"
+      },
+      {
+        "id": "photo-1",
+        "kind": "product-photo",
+        "title": "M5Stack U006 photo-1",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_01.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_01.webp",
+        "fetchedAt": "2026-10-27T10:08:42Z",
+        "mediaType": "image/webp",
+        "bytes": 89524,
+        "sha256": "011552c6164b237d667b28c6c3e28a127246826402576a1d448dd90ce8036ecc",
+        "archiveName": "photo-1.webp",
+        "status": "fetched"
+      },
+      {
+        "id": "photo-2",
+        "kind": "product-photo",
+        "title": "M5Stack U006 photo-2",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_02.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_02.webp",
+        "fetchedAt": "2026-10-27T10:08:42Z",
+        "mediaType": "image/webp",
+        "bytes": 34668,
+        "sha256": "6f7d94f82b779a99dceb7885a962672e874a13be96a09705be73af279cb7bd55",
+        "archiveName": "photo-2.webp",
+        "status": "fetched"
+      },
+      {
+        "id": "photo-3",
+        "kind": "product-photo",
+        "title": "M5Stack U006 photo-3",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_03.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_03.webp",
+        "fetchedAt": "2026-10-27T10:08:42Z",
+        "mediaType": "image/webp",
+        "bytes": 26858,
+        "sha256": "09f28887cdac722a5bc11a5ce2356af7d66599cd70cc3758cbf1d72b9518746a",
+        "archiveName": "photo-3.webp",
+        "status": "fetched"
+      },
+      {
+        "id": "photo-5",
+        "kind": "product-photo",
+        "title": "M5Stack U006 photo-5",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_05.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_05.webp",
+        "fetchedAt": "2026-10-27T10:08:42Z",
+        "mediaType": "image/webp",
+        "bytes": 29196,
+        "sha256": "51a6edccd6f65a1c58232bdd8e42e54b58fc1eedc12be6f83429975f6525c6a6",
+        "archiveName": "photo-5.webp",
+        "status": "fetched"
+      },
+      {
+        "id": "photo-6",
+        "kind": "product-photo",
+        "title": "M5Stack U006 photo-6",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_06.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_06.webp",
+        "fetchedAt": "2026-10-27T10:08:42Z",
+        "mediaType": "image/webp",
+        "bytes": 49820,
+        "sha256": "3a0aab1645895a17fc858d1ed3214088d64c048b8fcc494654592b6683f17d62",
+        "archiveName": "photo-6.webp",
+        "status": "fetched"
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_06.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_06.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:33Z",
+        "sha256": "3a0aab1645895a17fc858d1ed3214088d64c048b8fcc494654592b6683f17d62",
+        "bytes": 49820,
+        "mediaType": "image/webp",
+        "id": "legacy-a-front-photo",
+        "title": "Fresh exactU006 front-photo",
+        "archiveName": "reference-photo-6.webp",
+        "notes": "Freshly acquired bytes equal retainedartifact; oldreceipts preserved."
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_02.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_02.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:25Z",
+        "sha256": "6f7d94f82b779a99dceb7885a962672e874a13be96a09705be73af279cb7bd55",
+        "bytes": 34668,
+        "mediaType": "image/webp",
+        "id": "legacy-a-back-photo",
+        "title": "Fresh exactU006 back-photo",
+        "archiveName": "reference-photo-2.webp",
+        "notes": "Freshly acquired bytes equal retainedartifact; oldreceipts preserved."
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_05.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_05.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:25Z",
+        "sha256": "51a6edccd6f65a1c58232bdd8e42e54b58fc1eedc12be6f83429975f6525c6a6",
+        "bytes": 29196,
+        "mediaType": "image/webp",
+        "id": "legacy-a-oblique-photo",
+        "title": "Fresh exactU006 oblique-photo",
+        "archiveName": "reference-photo-5.webp",
+        "notes": "Freshly acquired bytes equal retainedartifact; oldreceipts preserved."
+      },
+      {
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_01.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_01.webp",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:26Z",
+        "sha256": "011552c6164b237d667b28c6c3e28a127246826402576a1d448dd90ce8036ecc",
+        "bytes": 89524,
+        "mediaType": "image/webp",
+        "id": "legacy-a-included-resources-photo",
+        "title": "Fresh exactU006 included-resources-photo",
+        "archiveName": "reference-photo-1.webp",
+        "notes": "Freshly acquired bytes equal retainedartifact; oldreceipts preserved."
+      },
+      {
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/791/UNIT_HUB_page_01.png",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/791/UNIT_HUB_page_01.png",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:31Z",
+        "sha256": "642d4dd1ea0087772d854b51ffea111b4556a9c3587ab5bf125a41c3e2c4d5d4",
+        "bytes": 47642,
+        "mediaType": "image/jpg",
+        "id": "legacy-a-schematic-image",
+        "title": "Fresh exactU006 schematic-image",
+        "archiveName": "legacy-a-schematic-image.png",
+        "notes": "Newlyretained freshsourcefile."
+      },
+      {
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/638/UNIT-HUB_Model_Size_sch_01.png",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/638/UNIT-HUB_Model_Size_sch_01.png",
+        "kind": "documentation-image",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:33Z",
+        "sha256": "b4c285343b02b7a26e2d5d0eb1fd9d969cce357ec1ed5c15c49f0c86937cec9b",
+        "bytes": 375140,
+        "mediaType": "image/jpg",
+        "id": "legacy-a-dimension-image",
+        "title": "Fresh exactU006 dimension-image",
+        "archiveName": "legacy-a-dimension-image.png",
+        "notes": "Newlyretained freshsourcefile."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+        "kind": "manufacturer-cad",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:18Z",
+        "sha256": "9c7b50db80bad68206c763e07ea7dcbdb2e071dbd8b078e64586645f68046486",
+        "bytes": 325084,
+        "mediaType": "application/octet-stream",
+        "id": "legacy-a-manufacturer-cad",
+        "title": "Fresh exactU006 manufacturer-cad",
+        "archiveName": "source.stl",
+        "notes": "Freshly acquired bytes equal retainedartifact; oldreceipts preserved."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+        "kind": "manufacturer-cad",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:18Z",
+        "sha256": "9c7b50db80bad68206c763e07ea7dcbdb2e071dbd8b078e64586645f68046486",
+        "bytes": 325084,
+        "mediaType": "application/octet-stream",
+        "id": "legacy-a-manufacturer-cad-current",
+        "title": "Fresh exactU006 manufacturer-cad-current",
+        "archiveName": "source.stl",
+        "notes": "Freshly acquired bytes equal retainedartifact; oldreceipts preserved."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "kind": "license",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:18Z",
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "bytes": 1063,
+        "mediaType": "text/plain",
+        "id": "legacy-a-cad-license",
+        "title": "Fresh exactU006 cad-license",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "notes": "Freshly acquired bytes equal retainedartifact; oldreceipts preserved."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+        "kind": "license",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:18Z",
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "bytes": 1063,
+        "mediaType": "text/plain",
+        "id": "legacy-a-cad-license-current",
+        "title": "Fresh exactU006 cad-license-current",
+        "archiveName": "LICENSE-M5Stack.txt",
+        "notes": "Freshly acquired bytes equal retainedartifact; oldreceipts preserved."
+      },
+      {
+        "id": "legacy-a-official-docs",
+        "title": "Fresh U006 exactSKU technicalextract",
+        "kind": "product-documentation-extract",
+        "url": "https://docs.m5stack.com/en/unit/Unit_Hub",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Hub",
+        "status": "fetched",
+        "fetchedAt": "2026-11-27T13:06:11Z",
+        "archiveName": "legacy-a-official-docs.json",
+        "sha256": "41caaf40fb530531e7ed3aeb2de19e9cb28c559b55c55e77999a9e9f45349b66",
+        "bytes": 903,
+        "mediaType": "application/json",
+        "notes": "{\"rawAcquisition\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/unit/Unit_Hub\", \"archiveName\": \"official-docs.html\", \"kind\": \"product-documentation\", \"attemptedAt\": \"2026-11-27T13:06:01Z\", \"status\": \"fetched\", \"resolvedUrl\": \"https://docs.m5stack.com/en/unit/Unit_Hub\", \"fetchedAt\": \"2026-11-27T13:06:11Z\", \"bytes\": 131369, \"sha256\": \"13460714d7644339e22fb3b1c45bdcd6ee169bd419e8e92b741a031e08314972\", \"mediaType\": \"text/html\"}, \"redaction\": \"Sharedfooter/contact omitted; exactSKU tables/includes/technicallinks retained.\"}"
+      },
+      {
+        "id": "u006-official-docs-recheck-20261201",
+        "title": "M5Stack U006 official-docs independently rechecked",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/unit/Unit_Hub",
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_Hub",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:36:41.749952Z",
+        "checkedAt": "2026-12-01",
+        "mediaType": "text/html; charset=UTF-8",
+        "sha256": "957dfe9acc5bb598c0e838abc97d1b16ab86ec86818a617282e8ff09aa92a37c",
+        "bytes": 144225,
+        "archiveName": "official-docs.html"
+      },
+      {
+        "id": "u006-schematic-recheck-20261201",
+        "title": "M5Stack U006 schematic independently rechecked",
+        "kind": "schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/791/UNIT_HUB.pdf",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/791/UNIT_HUB.pdf",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:36:41.912895Z",
+        "checkedAt": "2026-12-01",
+        "mediaType": "application/pdf",
+        "sha256": "436847ed8e4d1d2ef29c55e05213190dd92497b1273c4dfcfb7eb1461c67bcd9",
+        "bytes": 27054,
+        "archiveName": "schematic.pdf"
+      },
+      {
+        "id": "u006-dimensions-recheck-20261201",
+        "title": "M5Stack U006 dimensions independently rechecked",
+        "kind": "dimension-drawing",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/638/UNIT-HUB_Model_Size.pdf",
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/638/UNIT-HUB_Model_Size.pdf",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:36:42.111452Z",
+        "checkedAt": "2026-12-01",
+        "mediaType": "application/pdf",
+        "sha256": "d798d057a0b90633717fc539c813eabf64e8777b559c7b94a839ff102178b8b5",
+        "bytes": 59556,
+        "archiveName": "dimensions.pdf"
+      },
+      {
+        "id": "u006-manufacturer-cad-recheck-20261201",
+        "title": "M5Stack U006 manufacturer-cad independently rechecked",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U006_Unit_Hub/Structures/Unit_Hub.stl",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:36:42.655824Z",
+        "checkedAt": "2026-12-01",
+        "mediaType": "application/octet-stream",
+        "sha256": "9c7b50db80bad68206c763e07ea7dcbdb2e071dbd8b078e64586645f68046486",
+        "bytes": 325084,
+        "archiveName": "Unit_Hub.stl"
+      },
+      {
+        "id": "u006-photo-2-recheck-20261201",
+        "title": "M5Stack U006 photo-2 independently rechecked",
+        "kind": "product-photo",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_02.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_02.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:36:43.984732Z",
+        "checkedAt": "2026-12-01",
+        "mediaType": "image/webp",
+        "sha256": "6f7d94f82b779a99dceb7885a962672e874a13be96a09705be73af279cb7bd55",
+        "bytes": 34668,
+        "archiveName": "photo-2.webp"
+      },
+      {
+        "id": "u006-photo-5-recheck-20261201",
+        "title": "M5Stack U006 photo-5 independently rechecked",
+        "kind": "product-photo",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_05.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_05.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:36:44.636393Z",
+        "checkedAt": "2026-12-01",
+        "mediaType": "image/webp",
+        "sha256": "51a6edccd6f65a1c58232bdd8e42e54b58fc1eedc12be6f83429975f6525c6a6",
+        "bytes": 29196,
+        "archiveName": "photo-5.webp"
+      },
+      {
+        "id": "u006-photo-6-recheck-20261201",
+        "title": "M5Stack U006 photo-6 independently rechecked",
+        "kind": "product-photo",
+        "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_06.webp",
+        "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/hub/hub_06.webp",
+        "status": "fetched",
+        "fetchedAt": "2026-12-01T16:36:45.281705Z",
+        "checkedAt": "2026-12-01",
+        "mediaType": "image/webp",
+        "sha256": "3a0aab1645895a17fc858d1ed3214088d64c048b8fcc494654592b6683f17d62",
+        "bytes": 49820,
+        "archiveName": "photo-6.webp"
+      }
+    ],
+    "legacyVisualReview": {
+      "recipe": "legacy-a-visual-recipe.json",
+      "recipeSha256": "74cd7d654ea741e8af71d32d3dbac5293764d0feb6419cf6d4d1a2fbedeea140",
+      "builder": "tools/rebuild-m5-legacy-visual-review-v6.py",
+      "builderSha256": "d967eab33cc8f350968211d203ebda2c2b7fc75784021af4341e4106f663f99e",
+      "retainedNativeInputSha256": "e1e6c31d30d639554e001bff5c14192b55fa5b9f2927899875fcf8fbef79d50e",
+      "generatedPartTranslations": [
+        {
+          "id": "back-paper",
+          "translationMm": [
+            0,
+            -0.5,
+            0.2
+          ],
+          "method": "Originalgeneratedface centerY7.5 overhangsrecessY13.1 by0.4mm andz=-2.025 was0.225mm beyondfloor-1.8; move sameID/relativeUV toY7/Z-1.825, retaining0.025mm displaygap. Source ownoblique/backpaperedge givesno positive evidence for0.2mm hiddenadhesive/carrier; do not invent one."
+        }
+      ],
+      "rawStlFacetProofSha256": "b40d66af1b9da4c5e749a42cfa0ded691e320579e7dafc8ba0335cd362365e27",
+      "derivedOverrides": [],
+      "additionalDerivedParts": [
+        "rear-head-body",
+        "rear-head-shallow-detail",
+        "rear-head-source-visible-face"
+      ],
+      "generatedTextures": [],
+      "scope": "Source/visual metadata and explicitinspection arrangement only; sourceverifiednative buffers, interactionIDs, LEDzones/knob geometry and existing guest capability retained. No newpin1/guest/hardware/GPUcertification."
+    }
+  },
+  "limitations": [
+    "当前仅支持 StopWatch Port A 上一层 U006，连接已适配的 U027/U003/U005；端口同针争用、级联 Hub 与任意 I²C 器件未实现。",
+    "U006 是四线逐脚并联，不增加 GPIO、不分配 I²C 地址；未模拟供电电流、压降、总线电容或接触电阻。",
+    "厂家 STL 仅有外壳，保留毫米坐标并剔除打印排版重复件；内部 PCB 为 UNKNOWN 占位。",
+    "侧向入口线序由背贴交叉核对；三只正面出口的物理 pin1 方位缺少逐针证据，暂不显示出口线缆。网表并联关系有官方原理图依据。",
+    "连接器壳体按官方尺寸图与照片近似；隐藏插合深度、纹理透视、内部布局及实机行为未核验。"
+  ],
+  "artifacts": {
+    "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+    "geometry.bin": "a679f4b6927f7cc4881e0fab0fd71a0793062481f83c7a0b7bbe2a3890369cee",
+    "label.webp": "ff80a3b9cccbd1303309539ac9d61361b91229a09a81e43c8613e8fe3db71898",
+    "legacy-a-baseline-geometry.bin": "e1e6c31d30d639554e001bff5c14192b55fa5b9f2927899875fcf8fbef79d50e",
+    "legacy-a-baseline-knowledge.json": "be17893c88f93bdd948c61280b3570ccd3fd18828f137c82120acb5a59c0dc19",
+    "legacy-a-baseline-model.json": "81ad159025b4c20219d70762504be69bfa5a99efd32167b848dbc0da7fe7651b",
+    "legacy-a-baseline-plan.json": "760a06cb5d907efe889bc90705a9676ee0e1730683229abc3a96568901dce231",
+    "legacy-a-dimension-image.png": "b4c285343b02b7a26e2d5d0eb1fd9d969cce357ec1ed5c15c49f0c86937cec9b",
+    "legacy-a-official-docs.json": "41caaf40fb530531e7ed3aeb2de19e9cb28c559b55c55e77999a9e9f45349b66",
+    "legacy-a-schematic-image.png": "642d4dd1ea0087772d854b51ffea111b4556a9c3587ab5bf125a41c3e2c4d5d4",
+    "legacy-a-visual-recipe.json": "74cd7d654ea741e8af71d32d3dbac5293764d0feb6419cf6d4d1a2fbedeea140",
+    "reference-crop-front.webp": "de7d35731b74849d27838725aec26cdd24e90b812fece446e3659c90583c651f",
+    "reference-dimensions.pdf": "d798d057a0b90633717fc539c813eabf64e8777b559c7b94a839ff102178b8b5",
+    "reference-photo-1.webp": "011552c6164b237d667b28c6c3e28a127246826402576a1d448dd90ce8036ecc",
+    "reference-photo-2.webp": "6f7d94f82b779a99dceb7885a962672e874a13be96a09705be73af279cb7bd55",
+    "reference-photo-3.webp": "09f28887cdac722a5bc11a5ce2356af7d66599cd70cc3758cbf1d72b9518746a",
+    "reference-photo-5.webp": "51a6edccd6f65a1c58232bdd8e42e54b58fc1eedc12be6f83429975f6525c6a6",
+    "reference-photo-6.webp": "3a0aab1645895a17fc858d1ed3214088d64c048b8fcc494654592b6683f17d62",
+    "reference-schematic.pdf": "436847ed8e4d1d2ef29c55e05213190dd92497b1273c4dfcfb7eb1461c67bcd9",
+    "source.stl": "9c7b50db80bad68206c763e07ea7dcbdb2e071dbd8b078e64586645f68046486"
+  },
+  "interfaceAudit": {
+    "scope": "Four observed U006 sockets, including sole side socket and three front sockets. No LCD/display on this SKU.",
+    "ports": [
+      {
+        "graphPortId": "in",
+        "modelAnchorId": "grove",
+        "modelAnchorType": "HY2.0-4P",
+        "rootMouthMm": [
+          0,
+          -16,
+          3.2
+        ],
+        "outwardNormal": [
+          0,
+          -1,
+          0
+        ],
+        "sourceIds": [
+          "u006-dimensions-recheck-20261201",
+          "u006-manufacturer-cad-recheck-20261201",
+          "u006-photo-2-recheck-20261201",
+          "u006-photo-5-recheck-20261201",
+          "u006-photo-6-recheck-20261201",
+          "u006-schematic-recheck-20261201"
+        ],
+        "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+        "role": "platform-side-upstream",
+        "manufacturerConnectorNumber": "unknown",
+        "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+        "allowConnectionsUnchanged": true
+      },
+      {
+        "graphPortId": "port-1",
+        "modelAnchorId": "port-1",
+        "modelAnchorType": "HY2.0-4P",
+        "rootMouthMm": [
+          -7.5,
+          5.5,
+          8.8
+        ],
+        "outwardNormal": [
+          0,
+          0,
+          1
+        ],
+        "sourceIds": [
+          "u006-dimensions-recheck-20261201",
+          "u006-manufacturer-cad-recheck-20261201",
+          "u006-photo-2-recheck-20261201",
+          "u006-photo-5-recheck-20261201",
+          "u006-photo-6-recheck-20261201",
+          "u006-schematic-recheck-20261201"
+        ],
+        "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+        "role": "platform-left-to-right-output",
+        "manufacturerConnectorNumber": "unknown",
+        "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+        "allowConnectionsUnchanged": false
+      },
+      {
+        "graphPortId": "port-2",
+        "modelAnchorId": "port-2",
+        "modelAnchorType": "HY2.0-4P",
+        "rootMouthMm": [
+          0,
+          5.5,
+          8.8
+        ],
+        "outwardNormal": [
+          0,
+          0,
+          1
+        ],
+        "sourceIds": [
+          "u006-dimensions-recheck-20261201",
+          "u006-manufacturer-cad-recheck-20261201",
+          "u006-photo-2-recheck-20261201",
+          "u006-photo-5-recheck-20261201",
+          "u006-photo-6-recheck-20261201",
+          "u006-schematic-recheck-20261201"
+        ],
+        "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+        "role": "platform-left-to-right-output",
+        "manufacturerConnectorNumber": "unknown",
+        "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+        "allowConnectionsUnchanged": false
+      },
+      {
+        "graphPortId": "port-3",
+        "modelAnchorId": "port-3",
+        "modelAnchorType": "HY2.0-4P",
+        "rootMouthMm": [
+          7.5,
+          5.5,
+          8.8
+        ],
+        "outwardNormal": [
+          0,
+          0,
+          1
+        ],
+        "sourceIds": [
+          "u006-dimensions-recheck-20261201",
+          "u006-manufacturer-cad-recheck-20261201",
+          "u006-photo-2-recheck-20261201",
+          "u006-photo-5-recheck-20261201",
+          "u006-photo-6-recheck-20261201",
+          "u006-schematic-recheck-20261201"
+        ],
+        "carrier": "Existing socket root carrier; stationary while the two case inspection groups move. Internal solder/PCB pose remains estimated.",
+        "role": "platform-left-to-right-output",
+        "manufacturerConnectorNumber": "unknown",
+        "physicalPin1Orientation": "retained input evidence; three outputs remain unverified",
+        "allowConnectionsUnchanged": false
+      }
+    ],
+    "notes": "Stable platform IDs preserved; port-1/2/3 are existing left-to-right visual labels, not manufacturer J1/J2/J3. Source schematic proves electrical parallel membership only, not physical pin1 or connector-number placement. No socket geometry or permissions changed."
+  }
+}

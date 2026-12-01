@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-10-27T19:25:28Z",
+  "updatedAt": "2026-12-01T18:00:17Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -357,6 +357,73 @@
         "runtime-official-docs"
       ],
       "group": "pinmap"
+    },
+    {
+      "id": "atom-lite-nine-mouth-native-drawing-correction-20261201",
+      "label": "经典AtomLite九孔按自身CAD与底视尺寸图纠正镜像和凸出",
+      "value": {
+        "positiveXmouths": 5,
+        "negativeXmouths": 4,
+        "bankXmm": [
+          -7.6,
+          7.6
+        ],
+        "pitchMm": 2.54,
+        "mouthZmm": -4.85,
+        "shellRearZmm": -4.75,
+        "sampleCount": 45
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-851f773867",
+        "dimension-drawing-bcc27c9541",
+        "product-photo-c494343cc6"
+      ],
+      "method": "Own native rear bay walls independently measured atZ-3.8 determine separate +X5/-X4 banks and midpointY-2.635/-3.905; estimatedX±7.6 also checked with own rear drawing. Independently registered24mm official rear drawing9 hole centers rejects old mirror/phase. Mouthplane is source-constrained near-flush estimate, not moved for camera visibility.",
+      "uncertainty": "DrawingXY±0.3mm; source near-flush mouthZ±0.3mm. Plastic/bar thickness, hidden socketbody/contact depth, pin1/insertion order/full mating remain unverified."
+    },
+    {
+      "id": "frozen-round04-observation-model-binding-20261202",
+      "label": "本SKU来源观察与本轮冻结模型绑定",
+      "value": {
+        "modelSha256": "2f999009652cae472d31299d66e47b02def8f84be088b2b24fdd8611687e211b",
+        "assets": [
+          {
+            "path": "web/platform/assets/m5stack-c008/model.json",
+            "sha256": "2f999009652cae472d31299d66e47b02def8f84be088b2b24fdd8611687e211b",
+            "bytes": 52203
+          },
+          {
+            "path": "web/platform/assets/m5stack-c008/model-plan.json",
+            "sha256": "1d9d5e922dc8db01685c87e678a22155467448a38ab19d36a9cd775a485fe1fb",
+            "bytes": 44752
+          },
+          {
+            "path": "web/platform/assets/m5stack-c008/geometry.bin",
+            "sha256": "8e45fabcfde28a9e1aaf0c37c6430f597881a1091d8cfa85c0e003f34f8b173f",
+            "bytes": 210672
+          }
+        ],
+        "frozenFactIds": [
+          "atom-lite-nine-mouth-native-drawing-correction-20261201"
+        ],
+        "sourcePlans": [
+          {
+            "commit": "9d575b0b13c164356c26a6d786a501701330946a",
+            "planSha256": "91e641540937095d9241269d6dd1874e98263d3bdef4b995356e0b934eebe946",
+            "label": "atom-lite-change-plan.json"
+          }
+        ],
+        "completeMechanicalMatingVerified": false,
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-cad-851f773867",
+        "dimension-drawing-bcc27c9541",
+        "product-photo-c494343cc6"
+      ],
+      "notes": "Binds exact source-bound frozen observation facts to actual loader asset hashes, without asserting all manufacturer model details, electrical contact order or runtime implementation."
     }
   ],
   "revisions": [],
@@ -373,7 +440,8 @@
       "bytes": 138352,
       "mediaType": "text/html",
       "archiveName": "official-docs.html",
-      "notes": "Reused actual corpus receipt 2026-10-26T15:19:16.973472Z; no new fetch timestamp invented."
+      "notes": "Reused actual corpus receipt 2026-10-26T15:19:16.973472Z; no new fetch timestamp invented.",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "manufacturer-source-0db334bc1b",
@@ -403,7 +471,8 @@
       "fetchedAt": "2026-10-26T17:31:54Z",
       "bytes": 292684,
       "mediaType": "application/octet-stream",
-      "sha256": "deafc7f31cbfcea58d142d4fa0dc70a293292c3044111b1208730f8069639432"
+      "sha256": "deafc7f31cbfcea58d142d4fa0dc70a293292c3044111b1208730f8069639432",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-c494343cc6",
@@ -417,7 +486,8 @@
       "fetchedAt": "2026-10-26T18:14:34Z",
       "bytes": 83072,
       "mediaType": "image/webp",
-      "sha256": "184380b37990cb7f0d058e83eb841caee75644b594004c70396674d9ff440e99"
+      "sha256": "184380b37990cb7f0d058e83eb841caee75644b594004c70396674d9ff440e99",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-62151ab61f",
@@ -431,7 +501,8 @@
       "fetchedAt": "2026-10-26T18:14:34Z",
       "bytes": 29622,
       "mediaType": "image/webp",
-      "sha256": "5408cb0ec14df1d8d90eb32784466dae8d7acc9cf3b9d404b655071cc1db9ecc"
+      "sha256": "5408cb0ec14df1d8d90eb32784466dae8d7acc9cf3b9d404b655071cc1db9ecc",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-39effefccb",
@@ -445,7 +516,8 @@
       "fetchedAt": "2026-10-26T18:14:34Z",
       "bytes": 113011,
       "mediaType": "image/webp",
-      "sha256": "f8cf2cdd24cef19a508e86d7c82be1be23256613ec4c79016fd248e1d1770756"
+      "sha256": "f8cf2cdd24cef19a508e86d7c82be1be23256613ec4c79016fd248e1d1770756",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-d857fab326",
@@ -459,7 +531,8 @@
       "fetchedAt": "2026-10-26T18:14:34Z",
       "bytes": 46858,
       "mediaType": "image/webp",
-      "sha256": "893cbc0db5219160f736d45fdd1d71e19fc2ab6c5117450e7d8901e2f6e80763"
+      "sha256": "893cbc0db5219160f736d45fdd1d71e19fc2ab6c5117450e7d8901e2f6e80763",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-4442fc4d99",
@@ -473,7 +546,8 @@
       "fetchedAt": "2026-10-26T18:14:34Z",
       "bytes": 26808,
       "mediaType": "image/webp",
-      "sha256": "6ad6b06763db67a46f0a75807a0dfe79a21c6f1d79200f824b20c3b694fb3b7f"
+      "sha256": "6ad6b06763db67a46f0a75807a0dfe79a21c6f1d79200f824b20c3b694fb3b7f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-f85bd87688",
@@ -487,7 +561,8 @@
       "fetchedAt": "2026-10-26T17:31:54Z",
       "bytes": 33022,
       "mediaType": "image/webp",
-      "sha256": "8e71990de3fb2d0eb745b359127c3d7aadb906012d6dbba0f45659138b682110"
+      "sha256": "8e71990de3fb2d0eb745b359127c3d7aadb906012d6dbba0f45659138b682110",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-bcc27c9541",
@@ -501,7 +576,8 @@
       "fetchedAt": "2026-10-26T17:31:54Z",
       "bytes": 287106,
       "mediaType": "image/jpeg",
-      "sha256": "14ba69107f17e22e6f5ca0ffae45c6d6b6e455bacf549a1af1b67a9a7f5c3a80"
+      "sha256": "14ba69107f17e22e6f5ca0ffae45c6d6b6e455bacf549a1af1b67a9a7f5c3a80",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-4c059548af",
@@ -515,7 +591,8 @@
       "fetchedAt": "2026-10-26T17:31:54Z",
       "bytes": 4530671,
       "mediaType": "application/pdf",
-      "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224"
+      "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
@@ -528,7 +605,8 @@
       "title": "M5_Hardware MIT license",
       "kind": "license",
       "status": "fetched",
-      "archiveName": "license.txt"
+      "archiveName": "license.txt",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "runtime-official-docs",
@@ -541,7 +619,8 @@
       "title": "Atom-Lite runtime source review",
       "kind": "official-product-document",
       "status": "fetched",
-      "archiveName": "official-docs.html"
+      "archiveName": "official-docs.html",
+      "checkedAt": "2026-10-27"
     },
     {
       "id": "runtime-schematic",
@@ -554,7 +633,8 @@
       "title": "Atom-Lite official schematic",
       "kind": "schematic",
       "status": "fetched",
-      "archiveName": "schematic.webp"
+      "archiveName": "schematic.webp",
+      "checkedAt": "2026-10-27"
     },
     {
       "id": "runtime-uiflow2-quickstart",
@@ -567,7 +647,8 @@
       "title": "Atom-Lite UIFlow2 quickstart",
       "kind": "official-product-document",
       "status": "fetched",
-      "archiveName": "uiflow2-quickstart.html"
+      "archiveName": "uiflow2-quickstart.html",
+      "checkedAt": "2026-10-27"
     },
     {
       "id": "runtime-factory",
@@ -580,7 +661,8 @@
       "title": "Atom-Lite Factory Test v1.0 remote image",
       "kind": "firmware",
       "status": "fetched",
-      "archiveName": "factory.bin"
+      "archiveName": "factory.bin",
+      "checkedAt": "2026-10-27"
     }
   ],
   "assets": [

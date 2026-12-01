@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-10-28T01:36:56Z",
+  "updatedAt": "2026-12-01T18:00:17Z",
   "hardwareRevision": "v1.1",
   "identity": {
     "manufacturer": "M5Stack",
@@ -388,6 +388,105 @@
       "sourceIds": [
         "runtime-bmi270-reset"
       ]
+    },
+    {
+      "id": "atom-matrix-v11-own-three-ports-20261201",
+      "label": "v1.1自身九孔及USB/Grove高度纠正",
+      "value": {
+        "physicalBusMouths": 9,
+        "sampleCount": 45,
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "bankXmm": [
+          -7.6,
+          7.6
+        ],
+        "mouthZmm": -7,
+        "usbZmm": 0.9,
+        "groveZmm": -4.3
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-f4dccda162",
+        "product-photo-b0a3bf8a5b",
+        "product-photo-5dc65e6f46",
+        "atom-matrix-v11-official-recheck-20261201"
+      ],
+      "method": "Own exactv1.1 native rear bay atZ-5.95 + near-orthographic own rear/end photographs; nine individual mouths with2.54 pitch and measured bank midpoints. Existing side-port mouthY/normals retained, heights fitted to native lip and own endview.",
+      "uncertainty": "RearXY±0.4mm, mouthZ±0.3mm, side-portZ±0.5mm; hidden moulding/contact/insertion stack and pin1 unverified."
+    },
+    {
+      "id": "atom-matrix-v11-inner-rgb-seat-20261201",
+      "label": "原25格RGB光面贴入自身白色斜口",
+      "value": {
+        "existingPaneMm": [
+          19.4,
+          19.4
+        ],
+        "paneZmm": 6.3,
+        "rgbRenderTopZmm": 6.32,
+        "hotspotZmm": 6.34,
+        "nativeUpperBevelZmm": 6.9,
+        "nativePrefixBytes": 217008,
+        "wholeSeatApertureOutsidePaneMm2": 0.0,
+        "rgbIndicesUnchanged": 25
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-f4dccda162",
+        "product-photo-d4d960eb6b"
+      ],
+      "method": "Own native white-bevel sections atfive heights and ownfront1200px visibleblackwindow~19.0mm±0.5; complete seat-aperture polygon difference0. Vertical rays canhit true whitebevel under oldhighpane, so neither camera visibility nor top-section projection difference alone establishes axial fit.",
+      "uncertainty": "VisibleXY±0.5mm, seatZ±0.3mm. Window material/thickness/actual opticalstack, physical brightness and manufacturing/mating fit unverified."
+    },
+    {
+      "id": "frozen-round04-observation-model-binding-20261202",
+      "label": "本SKU来源观察与本轮冻结模型绑定",
+      "value": {
+        "modelSha256": "a417209520d6c915250b53290d99aad31e132a184357908789f36822c6b214a2",
+        "assets": [
+          {
+            "path": "web/platform/assets/m5stack-c008-b-v11/model.json",
+            "sha256": "a417209520d6c915250b53290d99aad31e132a184357908789f36822c6b214a2",
+            "bytes": 83514
+          },
+          {
+            "path": "web/platform/assets/m5stack-c008-b-v11/model-plan.json",
+            "sha256": "a12f51052822f58456648e3a6e6477f751fe671545c3d7b91dfcb7cf48ee7b11",
+            "bytes": 67144
+          },
+          {
+            "path": "web/platform/assets/m5stack-c008-b-v11/geometry.bin",
+            "sha256": "667568ba64aa996ea973c9dc9b05a90166b026b8bd76834c3a160455252a6d39",
+            "bytes": 220752
+          }
+        ],
+        "frozenFactIds": [
+          "atom-matrix-v11-own-three-ports-20261201",
+          "atom-matrix-v11-inner-rgb-seat-20261201"
+        ],
+        "sourcePlans": [
+          {
+            "commit": "bd76f67f963076f59f0403228bc1c83f03ca9e1a",
+            "planSha256": "99b51d9d624b70eb26a32a409af17ab8b09b050681d701122acc9ac64b682053",
+            "label": "atom-matrix-v11-change-plan.json"
+          }
+        ],
+        "completeMechanicalMatingVerified": false,
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-cad-f4dccda162",
+        "product-photo-b0a3bf8a5b",
+        "product-photo-5dc65e6f46",
+        "atom-matrix-v11-official-recheck-20261201",
+        "product-photo-d4d960eb6b"
+      ],
+      "notes": "Binds exact source-bound frozen observation facts to actual loader asset hashes, without asserting all manufacturer model details, electrical contact order or runtime implementation."
     }
   ],
   "revisions": [
@@ -414,7 +513,8 @@
       "bytes": 143454,
       "mediaType": "text/html",
       "archiveName": "official-docs.html",
-      "notes": "Reused actual corpus receipt 2026-10-26T15:19:16.940863Z; no new fetch timestamp invented."
+      "notes": "Reused actual corpus receipt 2026-10-26T15:19:16.940863Z; no new fetch timestamp invented.",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "manufacturer-source-bccc22bd94",
@@ -436,7 +536,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 301484,
       "mediaType": "application/octet-stream",
-      "sha256": "0b2fc71e06fce45caf948e1be5f6e5ea196832ff9333e62cfac29e2b52c5cdb5"
+      "sha256": "0b2fc71e06fce45caf948e1be5f6e5ea196832ff9333e62cfac29e2b52c5cdb5",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-80afbf0ad8",
@@ -450,7 +551,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 142368,
       "mediaType": "image/webp",
-      "sha256": "23658003a9ddd40634e6c6c03e3809a79a002b94c8b6ddee2f678391b5b8f08f"
+      "sha256": "23658003a9ddd40634e6c6c03e3809a79a002b94c8b6ddee2f678391b5b8f08f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-894543a316",
@@ -464,7 +566,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 48038,
       "mediaType": "image/webp",
-      "sha256": "018d63ae2a48e508cb4dfb1722b7ade77aac463e2ef1d9e1e5b5c258b4e6ac33"
+      "sha256": "018d63ae2a48e508cb4dfb1722b7ade77aac463e2ef1d9e1e5b5c258b4e6ac33",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-be02595266",
@@ -478,7 +581,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 55552,
       "mediaType": "image/webp",
-      "sha256": "350461f3d5a29fd3de352d65f28ed4b5a6cf3efc7913182ba3df7b5d503c945b"
+      "sha256": "350461f3d5a29fd3de352d65f28ed4b5a6cf3efc7913182ba3df7b5d503c945b",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-169b9564ca",
@@ -492,7 +596,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 73938,
       "mediaType": "image/webp",
-      "sha256": "c76c34db8d8ac343559a88e95e916b8913c84db4dd1ac38f4b6d4388c32aa050"
+      "sha256": "c76c34db8d8ac343559a88e95e916b8913c84db4dd1ac38f4b6d4388c32aa050",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-d4d960eb6b",
@@ -506,7 +611,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 59728,
       "mediaType": "image/webp",
-      "sha256": "a6e2bf58c257bee6b7abaa4da293f20cc5669a7b1cce46186c159a06adc1d137"
+      "sha256": "a6e2bf58c257bee6b7abaa4da293f20cc5669a7b1cce46186c159a06adc1d137",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-bad79b6517",
@@ -520,7 +626,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 60096,
       "mediaType": "image/webp",
-      "sha256": "2744a7836de490ee7b3103ef5c76cc8de1a9bb19275b0ea6a33ec940aedd8eb8"
+      "sha256": "2744a7836de490ee7b3103ef5c76cc8de1a9bb19275b0ea6a33ec940aedd8eb8",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-b0a3bf8a5b",
@@ -534,7 +641,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 55296,
       "mediaType": "image/webp",
-      "sha256": "a270cf184186830e312e432d430f5913b68aa9a7a7c9a3a8f636ed7d2fe7c88f"
+      "sha256": "a270cf184186830e312e432d430f5913b68aa9a7a7c9a3a8f636ed7d2fe7c88f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-22f98d4d29",
@@ -548,7 +656,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 28026,
       "mediaType": "image/webp",
-      "sha256": "57f13dcd603bc5817f00cd022aca3f81e530592f852a99dc60314a1d320fd6d1"
+      "sha256": "57f13dcd603bc5817f00cd022aca3f81e530592f852a99dc60314a1d320fd6d1",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-5dc65e6f46",
@@ -562,7 +671,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 35466,
       "mediaType": "image/webp",
-      "sha256": "e2e0a1800438b5551123460e78ae56600dab06514b6d5066be014dca2a0ce933"
+      "sha256": "e2e0a1800438b5551123460e78ae56600dab06514b6d5066be014dca2a0ce933",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-43740d9691",
@@ -576,7 +686,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 62126,
       "mediaType": "image/webp",
-      "sha256": "8f14fea5f29f71fb33b62d3c9faff3b3be29051b4cd2e1d7d65b5ac1e0a789b5"
+      "sha256": "8f14fea5f29f71fb33b62d3c9faff3b3be29051b4cd2e1d7d65b5ac1e0a789b5",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-850db41f5f",
@@ -590,7 +701,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 30082,
       "mediaType": "image/webp",
-      "sha256": "7c57b1a3403d499094a6d4a1234ed2391f7971063ff6fe269ef6fd136c7322e3"
+      "sha256": "7c57b1a3403d499094a6d4a1234ed2391f7971063ff6fe269ef6fd136c7322e3",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-f95555733c",
@@ -604,7 +716,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 34802,
       "mediaType": "image/webp",
-      "sha256": "c3c4bbe6a29fd5e3596f944d88d991670cf27a95cc1c75b18f731467d7ca596f"
+      "sha256": "c3c4bbe6a29fd5e3596f944d88d991670cf27a95cc1c75b18f731467d7ca596f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-723d75db0d",
@@ -618,7 +731,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 90822,
       "mediaType": "image/jpg",
-      "sha256": "8c54d38630e564d088d49237cdafae776271d7495a50b899f349bf9f1e0cd5b7"
+      "sha256": "8c54d38630e564d088d49237cdafae776271d7495a50b899f349bf9f1e0cd5b7",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-2974633aa7",
@@ -632,7 +746,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 388787,
       "mediaType": "image/jpg",
-      "sha256": "7523ba835bc8e2425475310f835e947fff33369bcc9107b91efaed1f516c522f"
+      "sha256": "7523ba835bc8e2425475310f835e947fff33369bcc9107b91efaed1f516c522f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "schematic-ac7b61b632",
@@ -646,7 +761,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 207810,
       "mediaType": "application/pdf",
-      "sha256": "b4149d94898e4e0a8ded6f1056cc5e4bf0e11b1df17e1f236a9315cc17110c2a"
+      "sha256": "b4149d94898e4e0a8ded6f1056cc5e4bf0e11b1df17e1f236a9315cc17110c2a",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-967fd90bf0",
@@ -660,7 +776,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 30868,
       "mediaType": "application/pdf",
-      "sha256": "88d2222ac656953bd003380663c40b7115c7791c742abc4a0153fede18b94557"
+      "sha256": "88d2222ac656953bd003380663c40b7115c7791c742abc4a0153fede18b94557",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-4c059548af",
@@ -674,7 +791,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 4530671,
       "mediaType": "application/pdf",
-      "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224"
+      "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-047a251d85",
@@ -688,7 +806,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 3830973,
       "mediaType": "application/pdf",
-      "sha256": "3ab915ed1d81d0eaa5ff1d1aed62b2b491260c9d59afbf79bb23fb477e015612"
+      "sha256": "3ab915ed1d81d0eaa5ff1d1aed62b2b491260c9d59afbf79bb23fb477e015612",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-d7b3223a9e",
@@ -702,7 +821,8 @@
       "fetchedAt": "2026-10-26T17:31:55Z",
       "bytes": 752952,
       "mediaType": "application/pdf",
-      "sha256": "dcbdda5913fcc11aa6699b629452fb06e6741d663f725a56e459cd3b06e94ef3"
+      "sha256": "dcbdda5913fcc11aa6699b629452fb06e6741d663f725a56e459cd3b06e94ef3",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
@@ -715,7 +835,8 @@
       "title": "M5_Hardware MIT license",
       "kind": "license",
       "status": "fetched",
-      "archiveName": "license.txt"
+      "archiveName": "license.txt",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://docs.m5stack.com/en/core/Atom-Matrix_v1.1",
@@ -728,7 +849,8 @@
       "title": "Atom-Matrix v1.1 runtime evidence: official.html",
       "kind": "official-runtime-reference",
       "status": "fetched",
-      "archiveName": "official.html"
+      "archiveName": "official.html",
+      "checkedAt": "2026-10-28"
     },
     {
       "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1228/SCH_ATOM_KEYPAD_V1.2_20251211_2025_12_13_11_18_14.pdf",
@@ -741,7 +863,8 @@
       "title": "Atom-Matrix v1.1 runtime evidence: keypad.pdf",
       "kind": "official-runtime-reference",
       "status": "fetched",
-      "archiveName": "keypad.pdf"
+      "archiveName": "keypad.pdf",
+      "checkedAt": "2026-10-28"
     },
     {
       "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1228/Light-num.jpg",
@@ -754,7 +877,8 @@
       "title": "Atom-Matrix v1.1 runtime evidence: led-order.jpg",
       "kind": "official-runtime-reference",
       "status": "fetched",
-      "archiveName": "led-order.jpg"
+      "archiveName": "led-order.jpg",
+      "checkedAt": "2026-10-28"
     },
     {
       "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1228/IMU-Atom-Matrix-v1.1.jpg",
@@ -767,7 +891,8 @@
       "title": "Atom-Matrix v1.1 runtime evidence: imu-axis.jpg",
       "kind": "official-runtime-reference",
       "status": "fetched",
-      "archiveName": "imu-axis.jpg"
+      "archiveName": "imu-axis.jpg",
+      "checkedAt": "2026-10-28"
     },
     {
       "url": "https://burner.m5stack.com/api/v1/firmwares/2099000000000000002",
@@ -780,7 +905,8 @@
       "title": "Atom-Matrix v1.1 runtime evidence: uiflow2-project.json",
       "kind": "official-runtime-reference",
       "status": "fetched",
-      "archiveName": "uiflow2-project.json"
+      "archiveName": "uiflow2-project.json",
+      "checkedAt": "2026-10-28"
     },
     {
       "url": "https://burner.m5stack.com/api/v1/firmwares/2099000000000000002/versions?scope=PUBLIC",
@@ -793,7 +919,8 @@
       "title": "Atom-Matrix v1.1 runtime evidence: uiflow2-versions.json",
       "kind": "official-runtime-reference",
       "status": "fetched",
-      "archiveName": "uiflow2-versions.json"
+      "archiveName": "uiflow2-versions.json",
+      "checkedAt": "2026-10-28"
     },
     {
       "url": "https://burner.m5stack.com/api/v1/firmwares/1897200000000001508",
@@ -806,7 +933,8 @@
       "title": "Atom-Matrix v1.1 runtime evidence: uiflow1-project.json",
       "kind": "official-runtime-reference",
       "status": "fetched",
-      "archiveName": "uiflow1-project.json"
+      "archiveName": "uiflow1-project.json",
+      "checkedAt": "2026-10-28"
     },
     {
       "url": "https://docs.m5stack.com/en/uiflow2/atommatrix/program",
@@ -819,7 +947,8 @@
       "title": "Atom-Matrix v1.1 runtime evidence: uiflow2-tutorial.html",
       "kind": "official-runtime-reference",
       "status": "fetched",
-      "archiveName": "uiflow2-tutorial.html"
+      "archiveName": "uiflow2-tutorial.html",
+      "checkedAt": "2026-10-28"
     },
     {
       "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf",
@@ -832,7 +961,23 @@
       "title": "Bosch BST-BMI270-DS000-08 section5.2.42 ACC_RANGE",
       "kind": "datasheet",
       "status": "fetched",
-      "archiveName": "bmi270-datasheet.pdf"
+      "archiveName": "bmi270-datasheet.pdf",
+      "checkedAt": "2026-10-28"
+    },
+    {
+      "id": "atom-matrix-v11-official-recheck-20261201",
+      "title": "Atom-Matrix v1.1 exact C008-B-V11 expansion facts",
+      "kind": "official-product-document",
+      "url": "https://docs.m5stack.com/en/core/Atom-Matrix_v1.1",
+      "archiveName": "atom-matrix-v11-official-recheck-20261201.html",
+      "attemptedAt": "2026-12-01T15:01:45.735785Z",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T15:01:47.159839Z",
+      "sha256": "b3669fffe1dfc8f8aad32b18f1b364593c640d29de3b349dc20cbb7c5ee608f3",
+      "bytes": 160746,
+      "resolvedUrl": "https://docs.m5stack.com/en/core/Atom-Matrix_v1.1",
+      "mediaType": "text/html; charset=UTF-8",
+      "checkedAt": "2026-12-01"
     }
   ],
   "assets": [

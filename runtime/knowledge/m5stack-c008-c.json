@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-10-27T23:41:05Z",
+  "updatedAt": "2026-12-01T17:52:21Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -271,6 +271,180 @@
         "official-docs"
       ],
       "group": "pinmap"
+    },
+    {
+      "id": "atom-voice-classic-nine-mouth-carrier-20261201",
+      "label": "经典AtomVoice自身九孔与端口承载",
+      "value": {
+        "physicalInterfaces": 3,
+        "mouths": 9,
+        "samples": 45,
+        "rootMouthZmm": -8.55,
+        "pcbRootZmm": -2,
+        "carrierLocalMouthZmm": -6.55,
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-e0ca0bc331",
+        "product-photo-141f05fb11",
+        "dimension-drawing-49146f9d83",
+        "product-photo-27dc27448c"
+      ],
+      "method": "Own1200px rear silhouette24mm scaling/nine dark-mouth centers compared against retained +X5/-X4 proxies, own nativecase sectionZ-7.7 establishes bank lengths. Absolute parent-local coords subtract realpcbroot-2; sideUSB/Grove retain ownsource-constrained geometry.",
+      "uncertainty": "RearphotoXY±0.6mm including perspective/body rounding; axial seat±0.3mm. Mouthbody/contact/pin1/physicalmating remain approximate."
+    },
+    {
+      "id": "atom-voice-classic-nine-contact-reservations-20261201",
+      "label": "经典AtomVoice九接点事实与内部音频保留脚",
+      "value": {
+        "contacts": [
+          "3V3",
+          "G22",
+          "G19",
+          "G23",
+          "G33",
+          "G21",
+          "G25",
+          "5V",
+          "GND"
+        ],
+        "reservedInternalI2S": [
+          19,
+          22,
+          23,
+          33
+        ],
+        "availableUnreservedGPIOFacts": [
+          21,
+          25
+        ],
+        "catalogPinsRemainEmpty": false,
+        "reservedConsumerRequired": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "atom-voice-official-pin-recheck-20261201",
+        "product-photo-141f05fb11"
+      ],
+      "notes": "Exact C008-C specification forbids external reuse of G19/G22/G23/G33. This current fact accompanies enforced reserved metadata only after shared consumer adoption. No new routing, contact ordinal or mating claim. Frozen geometry-only fact remains historical in its original plan."
+    },
+    {
+      "id": "source-bound-electrical-fact-model-binding-20261202",
+      "label": "本SKU电气接点事实与冻结观察模型绑定",
+      "value": {
+        "interfaceId": "atomic-bus",
+        "pins": [
+          {
+            "name": "3V3",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ]
+          },
+          {
+            "name": "G22",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ],
+            "gpio": 22,
+            "reserved": true,
+            "reservationReason": "Internal SPK/MIC I2S use; exact official C008-C document prohibits external reuse or expansion wiring on this contact."
+          },
+          {
+            "name": "G19",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ],
+            "gpio": 19,
+            "reserved": true,
+            "reservationReason": "Internal SPK/MIC I2S use; exact official C008-C document prohibits external reuse or expansion wiring on this contact."
+          },
+          {
+            "name": "G23",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ],
+            "gpio": 23,
+            "reserved": true,
+            "reservationReason": "Internal SPK/MIC I2S use; exact official C008-C document prohibits external reuse or expansion wiring on this contact."
+          },
+          {
+            "name": "G33",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ],
+            "gpio": 33,
+            "reserved": true,
+            "reservationReason": "Internal SPK/MIC I2S use; exact official C008-C document prohibits external reuse or expansion wiring on this contact."
+          },
+          {
+            "name": "G21",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ],
+            "gpio": 21
+          },
+          {
+            "name": "G25",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ],
+            "gpio": 25
+          },
+          {
+            "name": "5V",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ]
+          },
+          {
+            "name": "GND",
+            "sourceIds": [
+              "product-photo-141f05fb11",
+              "atom-voice-official-pin-recheck-20261201"
+            ]
+          }
+        ],
+        "modelSha256": "57e21967d8ab8a680ab5bd4a0b0b8b7a8841f32954802444dedaa23e09007f4c",
+        "frozenAssets": [
+          {
+            "path": "web/platform/assets/m5stack-c008-c/model.json",
+            "sha256": "57e21967d8ab8a680ab5bd4a0b0b8b7a8841f32954802444dedaa23e09007f4c",
+            "bytes": 62019
+          },
+          {
+            "path": "web/platform/assets/m5stack-c008-c/model-plan.json",
+            "sha256": "024181b1dda5e5f6fb430479fc2d76f0e65fa36707da021d45b7afe58be5dfb9",
+            "bytes": 48409
+          },
+          {
+            "path": "web/platform/assets/m5stack-c008-c/geometry.bin",
+            "sha256": "9f489275df6f011eaa87812117ff3bf6f2b3c265887c3e6f2a1372cdf5c52e9d",
+            "bytes": 406224
+          }
+        ],
+        "newRuntimeRoute": false,
+        "contactNumberToHoleMappingVerified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-cad-e0ca0bc331",
+        "product-photo-141f05fb11",
+        "atom-voice-official-pin-recheck-20261201"
+      ],
+      "notes": "Electrical membership uses exact SKU sources cited by the original proposal. Model SHA binds the observation version only; electrical changes require no geometry/provenance mutation and do not calibrate pin1 or grant mating."
     }
   ],
   "revisions": [],
@@ -287,7 +461,8 @@
       "bytes": 139113,
       "mediaType": "text/html",
       "archiveName": "official-docs.html",
-      "notes": "Reused actual corpus receipt 2026-10-26T15:19:17.513214Z; no new fetch timestamp invented."
+      "notes": "Reused actual corpus receipt 2026-10-26T15:19:17.513214Z; no new fetch timestamp invented.",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "manufacturer-source-2561922f10",
@@ -341,7 +516,8 @@
       "fetchedAt": "2026-10-26T17:34:18Z",
       "bytes": 564284,
       "mediaType": "application/octet-stream",
-      "sha256": "3db4d3fbf54121f74eaacb2f7c85cc4611a98f39a55927f07ed625b4b5e2c51b"
+      "sha256": "3db4d3fbf54121f74eaacb2f7c85cc4611a98f39a55927f07ed625b4b5e2c51b",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-c732f0cd63",
@@ -355,7 +531,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 152996,
       "mediaType": "image/jpg",
-      "sha256": "ea500b8be5327a8fef38f829f9556e84529dcc27d5a633bfb97ba491ffaa2a5d"
+      "sha256": "ea500b8be5327a8fef38f829f9556e84529dcc27d5a633bfb97ba491ffaa2a5d",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-104fec5e5f",
@@ -369,7 +546,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 24774,
       "mediaType": "image/webp",
-      "sha256": "44ef26abb9e2e547ade913020ca5a0ec8d4bf6637361f1a780b2a628e4f2d95d"
+      "sha256": "44ef26abb9e2e547ade913020ca5a0ec8d4bf6637361f1a780b2a628e4f2d95d",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-f2e10647f6",
@@ -383,7 +561,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 57038,
       "mediaType": "image/webp",
-      "sha256": "0d0747ba3bd93e6705a9f6ad91b0bf652d73e41fe0c36e65333201545a06016a"
+      "sha256": "0d0747ba3bd93e6705a9f6ad91b0bf652d73e41fe0c36e65333201545a06016a",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-68a939dfaf",
@@ -397,7 +576,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 28278,
       "mediaType": "image/webp",
-      "sha256": "4707799c21e076b83b4da7d560c103b980bfe22da71669f6db6fa8a62b06b5a8"
+      "sha256": "4707799c21e076b83b4da7d560c103b980bfe22da71669f6db6fa8a62b06b5a8",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-27dc27448c",
@@ -411,7 +591,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 51564,
       "mediaType": "image/webp",
-      "sha256": "47771e386fd3d59a8f3a6e03ac40124db9b1cc57a700e4035dda906838b761e8"
+      "sha256": "47771e386fd3d59a8f3a6e03ac40124db9b1cc57a700e4035dda906838b761e8",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-3f0a84cb6b",
@@ -425,7 +606,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 43108,
       "mediaType": "image/webp",
-      "sha256": "8be52a2a18235dffb0b3c6390a4f0034344bd0842fbf2deeac5a21b01824c498"
+      "sha256": "8be52a2a18235dffb0b3c6390a4f0034344bd0842fbf2deeac5a21b01824c498",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-141f05fb11",
@@ -439,7 +621,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 75042,
       "mediaType": "image/webp",
-      "sha256": "7f460035df4afe824c4763c30b48431c570b7f9176a7cfd3391ee7dae38b071b"
+      "sha256": "7f460035df4afe824c4763c30b48431c570b7f9176a7cfd3391ee7dae38b071b",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-b4281e7d1b",
@@ -453,7 +636,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 100316,
       "mediaType": "image/webp",
-      "sha256": "0ad0c6e88a75cf956c40553a46c8ab9153c3ac37a550460f931fa51cc2839c5e"
+      "sha256": "0ad0c6e88a75cf956c40553a46c8ab9153c3ac37a550460f931fa51cc2839c5e",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-49146f9d83",
@@ -467,7 +651,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 393412,
       "mediaType": "image/jpeg",
-      "sha256": "7c0eaa4f33fd1b5718a41c1e1e3f442e9b8a1250ce9061c3288c0a38472985a7"
+      "sha256": "7c0eaa4f33fd1b5718a41c1e1e3f442e9b8a1250ce9061c3288c0a38472985a7",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-4c059548af",
@@ -481,7 +666,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 4530671,
       "mediaType": "application/pdf",
-      "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224"
+      "sha256": "498de5569e38116b80723134d7f218dc2b265af4cd5ba96197d8f2b6a86c8224",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-86f62afc53",
@@ -495,7 +681,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 1272831,
       "mediaType": "application/pdf",
-      "sha256": "85ecd7d7a42c7853a77a4dbc903606f7da82cf03abd496b75eb526147e1acbb0"
+      "sha256": "85ecd7d7a42c7853a77a4dbc903606f7da82cf03abd496b75eb526147e1acbb0",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-79df5cbeec",
@@ -509,7 +696,8 @@
       "fetchedAt": "2026-10-26T17:34:17Z",
       "bytes": 829468,
       "mediaType": "application/pdf",
-      "sha256": "479e75a104f48f31584683e5cd3e0d46843884af9da9137680b57700e6a6aab3"
+      "sha256": "479e75a104f48f31584683e5cd3e0d46843884af9da9137680b57700e6a6aab3",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
@@ -522,7 +710,8 @@
       "title": "M5_Hardware MIT license",
       "kind": "license",
       "status": "fetched",
-      "archiveName": "license.txt"
+      "archiveName": "license.txt",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "runtime-rgb-photo",
@@ -535,7 +724,22 @@
       "bytes": 704040,
       "sha256": "31a61c18b1d16d5c24e01bac25a59bf8dfec6a217fa627ac803400dbab43044b",
       "mediaType": "image/jpeg",
-      "archiveName": "reference-rgb-light.jpg"
+      "archiveName": "reference-rgb-light.jpg",
+      "checkedAt": "2026-10-27"
+    },
+    {
+      "id": "atom-voice-official-pin-recheck-20261201",
+      "title": "Atom Voice official C008-C pinout and reserved audio pins",
+      "url": "https://docs.m5stack.com/en/atom/Atom_Voice",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atom_Voice",
+      "kind": "official-product-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T15:30:03.136806Z",
+      "sha256": "d76e3202ceb11d83e467c4d1b587d703a1896b4fe41978759c37ca66a017ae3b",
+      "bytes": 156432,
+      "archiveName": "atom-voice-official-recheck-20261201.html",
+      "mediaType": "text/html",
+      "checkedAt": "2026-12-01"
     }
   ],
   "assets": [

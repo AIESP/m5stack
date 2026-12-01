@@ -8,7 +8,7 @@
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-11-26T09:42:02Z",
+  "updatedAt": "2026-12-01T18:00:17Z",
   "hardwareRevision": "unspecified",
   "identity": {
     "manufacturer": "M5Stack",
@@ -445,6 +445,101 @@
       ],
       "method": "Fixed original-pixel masks and independent mm planes; source images are unmodified except alpha and crop. Recess plane selected from manufacturer CAD planar-face audit.",
       "uncertainty": "Paper boundary +/-0.3mm; optical cover diameter +/-0.5mm. Printed-paper images do not establish calibrated optics or firmware output."
+    },
+    {
+      "id": "atoms3r-cam-chatbot-four-mouth-moving-carrier-20261201",
+      "label": "CAM语音底座四孔实体口随独立语音主板移动",
+      "value": {
+        "mouths": 4,
+        "rootCenterMm": [
+          -7.62,
+          -3.81,
+          -11.85
+        ],
+        "carrier": "pcb-voice",
+        "carrierLocalCenterMm": [
+          -7.62,
+          -3.81,
+          -4.85
+        ],
+        "signals": [
+          "GND",
+          "5V",
+          "SDA",
+          "SCL"
+        ],
+        "gpioAssociation": "unverified"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-5b3c4d8cd0",
+        "product-photo-835883080a"
+      ],
+      "method": "Own nativebasebay atZ-11, independent own rearphoto24mm scale and4centers; paperRGBA alpha0 at eachmouth; newvisual added to exact existing voice-base-board inspectiongroup, relativepcb offset checked under rotated/exploded poses.",
+      "uncertainty": "PhotoXY±0.6mm, axialmouth±0.3mm, Visiblebodydepth4.0 is renderclearance against existingestimatedboard, not physicalsocket metrology; hiddencontacts/PCB/pin1/fullmating unverified."
+    },
+    {
+      "id": "atoms3r-cam-chatbot-optical-fit-unresolved-20261201",
+      "label": "CAM套件光学圆面与自身开口差异保留未解",
+      "value": {
+        "diameterMm": 20,
+        "planeZmm": 11.765,
+        "actualRenderPolygonGapMm2": 2.061899076507582,
+        "nominalCircleGapMm2": 1.23279498653402,
+        "geometryChanged": false,
+        "fitVerified": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "manufacturer-cad-5b3c4d8cd0",
+        "product-photo-8e49762452"
+      ],
+      "method": "Own transformedfront native sectionZ11.749 polygon minus actual retained52segmentglass convexoutline, separately nominal20mm circle2048segments perquadrant; preserve opticalpixels/mesh instead of inventing hiddenseal/support.",
+      "uncertainty": "Optical visibleXY±0.5mm/axial stack unverified; area difference is a geometryapproximation, not physicalleak metrology."
+    },
+    {
+      "id": "frozen-round04-observation-model-binding-20261202",
+      "label": "本SKU来源观察与本轮冻结模型绑定",
+      "value": {
+        "modelSha256": "826751aab861222e25957da4fc58a21445c4c9df68c85b1d5bedd1f5c32fa64f",
+        "assets": [
+          {
+            "path": "web/platform/assets/m5stack-k147-cam/model.json",
+            "sha256": "826751aab861222e25957da4fc58a21445c4c9df68c85b1d5bedd1f5c32fa64f",
+            "bytes": 47207
+          },
+          {
+            "path": "web/platform/assets/m5stack-k147-cam/model-plan.json",
+            "sha256": "72cd3594efbff05a8256a6e87e14ea490efbaf7cea6b00f78b6c7528482c9afa",
+            "bytes": 37686
+          },
+          {
+            "path": "web/platform/assets/m5stack-k147-cam/geometry.bin",
+            "sha256": "a6d712b569698b091b1b74be5809f60f0b7d0fe3f3c115ded021886e6d5a6288",
+            "bytes": 564912
+          }
+        ],
+        "frozenFactIds": [
+          "atoms3r-cam-chatbot-four-mouth-moving-carrier-20261201",
+          "atoms3r-cam-chatbot-optical-fit-unresolved-20261201"
+        ],
+        "sourcePlans": [
+          {
+            "commit": "8ecace2ecf8f45c46582c1a8b15560998f91c7f2",
+            "planSha256": "6fe6dddf8ca90bb128b20a6bd7a7ccbfe072199d79739519536830ead1378034",
+            "label": "atoms3r-cam-chatbot-change-plan.json"
+          }
+        ],
+        "completeMechanicalMatingVerified": false,
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-cad-5b3c4d8cd0",
+        "product-photo-835883080a",
+        "product-photo-8e49762452"
+      ],
+      "notes": "Binds exact source-bound frozen observation facts to actual loader asset hashes, without asserting all manufacturer model details, electrical contact order or runtime implementation."
     }
   ],
   "revisions": [],
@@ -461,7 +556,8 @@
       "bytes": 144478,
       "mediaType": "text/html",
       "archiveName": "official-docs.html",
-      "notes": "Reused actual corpus receipt 2026-10-26T15:19:25.233953Z; no new fetch timestamp invented."
+      "notes": "Reused actual corpus receipt 2026-10-26T15:19:25.233953Z; no new fetch timestamp invented.",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "manufacturer-source-432b94258e",
@@ -507,7 +603,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 779484,
       "mediaType": "application/octet-stream",
-      "sha256": "c1de1ec2778ad1d34d4a63be812783596847a2a9a91d8cea1fa0cfd4cbbc8ea1"
+      "sha256": "c1de1ec2778ad1d34d4a63be812783596847a2a9a91d8cea1fa0cfd4cbbc8ea1",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-5d1fabd037",
@@ -521,7 +618,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 157228,
       "mediaType": "image/webp",
-      "sha256": "b8dd3a852f1f0d34dc4a1ff25bb15dcf1fe55e49a846aed8919331fb74403cab"
+      "sha256": "b8dd3a852f1f0d34dc4a1ff25bb15dcf1fe55e49a846aed8919331fb74403cab",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-b7dc6ffdba",
@@ -535,7 +633,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 44352,
       "mediaType": "image/webp",
-      "sha256": "2d0f030c731005d062bb6bd44ec46f3b060a9e8e74096c6d0ea615e7c96bbcf9"
+      "sha256": "2d0f030c731005d062bb6bd44ec46f3b060a9e8e74096c6d0ea615e7c96bbcf9",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-a25d91cdb0",
@@ -549,7 +648,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 65334,
       "mediaType": "image/webp",
-      "sha256": "ac689c63ea7f8bbdf66c16a12685f3ed6263dbaee28f96ad08e116c2cde6b220"
+      "sha256": "ac689c63ea7f8bbdf66c16a12685f3ed6263dbaee28f96ad08e116c2cde6b220",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-562cfa5f19",
@@ -563,7 +663,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 47992,
       "mediaType": "image/webp",
-      "sha256": "7d418a08520b76ca57a3bf30ee05cf8c86db91028f8c5f6673873a01ee41be3e"
+      "sha256": "7d418a08520b76ca57a3bf30ee05cf8c86db91028f8c5f6673873a01ee41be3e",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-5e9ff4a612",
@@ -577,7 +678,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 62172,
       "mediaType": "image/webp",
-      "sha256": "6f0b1e6910bafff35f9deb1af6ad3060ff6775b7f6d39a034fbf6a16389ff10d"
+      "sha256": "6f0b1e6910bafff35f9deb1af6ad3060ff6775b7f6d39a034fbf6a16389ff10d",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-df6d3b5132",
@@ -591,7 +693,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 33306,
       "mediaType": "image/webp",
-      "sha256": "09369987b639fdfb86298fecfca60db6b2a210beb12d3073ea00a0666156d70f"
+      "sha256": "09369987b639fdfb86298fecfca60db6b2a210beb12d3073ea00a0666156d70f",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-06cd82a257",
@@ -605,7 +708,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 70402,
       "mediaType": "image/webp",
-      "sha256": "fc914d42f4b1da086add1916a3980074016ec45f5995ed4058bcf099e8f359cf"
+      "sha256": "fc914d42f4b1da086add1916a3980074016ec45f5995ed4058bcf099e8f359cf",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-ddddeee630",
@@ -619,7 +723,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 40848,
       "mediaType": "image/webp",
-      "sha256": "3de0c3b0ee3656750046abd2bf1a217f3dea3d56e3f05455e36b532ea3810cde"
+      "sha256": "3de0c3b0ee3656750046abd2bf1a217f3dea3d56e3f05455e36b532ea3810cde",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-8e49762452",
@@ -633,7 +738,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 46360,
       "mediaType": "image/webp",
-      "sha256": "96cd5b3ca825f902ab97bfb3a7181c26d69603bbfebb7d33fe74e40209c30372"
+      "sha256": "96cd5b3ca825f902ab97bfb3a7181c26d69603bbfebb7d33fe74e40209c30372",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-835883080a",
@@ -647,7 +753,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 55444,
       "mediaType": "image/webp",
-      "sha256": "1e37194aa6ab9a4d9abc3e4f36a49db3be3cddb6038e6e4bfe1bb3c795127753"
+      "sha256": "1e37194aa6ab9a4d9abc3e4f36a49db3be3cddb6038e6e4bfe1bb3c795127753",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-18a350b78e",
@@ -661,7 +768,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 32130,
       "mediaType": "image/webp",
-      "sha256": "c581435eb1341f63eb4b2d2137793b38525ea2ed3302dd997aaf63626efe64a7"
+      "sha256": "c581435eb1341f63eb4b2d2137793b38525ea2ed3302dd997aaf63626efe64a7",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-db78392493",
@@ -675,7 +783,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 20732,
       "mediaType": "image/webp",
-      "sha256": "a169c8e3228d74778407eff5d8c3bc40cb5ee3efdc016e3c6c17a2f9662a8cee"
+      "sha256": "a169c8e3228d74778407eff5d8c3bc40cb5ee3efdc016e3c6c17a2f9662a8cee",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-a4d87c3ef2",
@@ -689,7 +798,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 29252,
       "mediaType": "image/webp",
-      "sha256": "5f7210c32eaee62666f6affbb63768384ab54e6380a9cc14b449e63f21dcad7c"
+      "sha256": "5f7210c32eaee62666f6affbb63768384ab54e6380a9cc14b449e63f21dcad7c",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-93051dc26d",
@@ -703,7 +813,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 21778,
       "mediaType": "image/webp",
-      "sha256": "b15d017592704ca4b3fcee67a81bb38d7adc7431a552c1ee0e58b894bcc02600"
+      "sha256": "b15d017592704ca4b3fcee67a81bb38d7adc7431a552c1ee0e58b894bcc02600",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "product-photo-1239a041db",
@@ -717,7 +828,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 28862,
       "mediaType": "image/webp",
-      "sha256": "59599a99501b0cb8838f7373f9799044575f44a714d61e9a4698d91611b1a6a7"
+      "sha256": "59599a99501b0cb8838f7373f9799044575f44a714d61e9a4698d91611b1a6a7",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-ebd20b997e",
@@ -731,7 +843,8 @@
       "fetchedAt": "2026-10-26T18:37:16Z",
       "bytes": 18779,
       "mediaType": "image/png",
-      "sha256": "616531139097ee4708fe6adda0905a91a72eef0761e52e09516824033eeaaaf7"
+      "sha256": "616531139097ee4708fe6adda0905a91a72eef0761e52e09516824033eeaaaf7",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "dimension-drawing-badafb25e2",
@@ -745,7 +858,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 447073,
       "mediaType": "image/jpeg",
-      "sha256": "99b82ec0855e80769ee349d2023bc05513aeac31a4d92a4cf3bcc30e03fef806"
+      "sha256": "99b82ec0855e80769ee349d2023bc05513aeac31a4d92a4cf3bcc30e03fef806",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "schematic-931184aed6",
@@ -759,7 +873,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 477163,
       "mediaType": "application/pdf",
-      "sha256": "b9cc5d5bd7a539cae3027ae1a221943337435c2141a2c249d13abb2e8616a4ab"
+      "sha256": "b9cc5d5bd7a539cae3027ae1a221943337435c2141a2c249d13abb2e8616a4ab",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "schematic-e9430e2671",
@@ -773,7 +888,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 149317,
       "mediaType": "application/pdf",
-      "sha256": "cfcd17239517965cb2b2845ea6fec2d312d2fc053540ca9c77339d192362d2c4"
+      "sha256": "cfcd17239517965cb2b2845ea6fec2d312d2fc053540ca9c77339d192362d2c4",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "schematic-e1d8eeb993",
@@ -787,7 +903,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 234236,
       "mediaType": "application/pdf",
-      "sha256": "a72de240e8ee10428945e724eaefbec1110ecb7124f12c995c216984a03b8e5a"
+      "sha256": "a72de240e8ee10428945e724eaefbec1110ecb7124f12c995c216984a03b8e5a",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-8dff939ab9",
@@ -801,7 +918,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 798616,
       "mediaType": "application/pdf",
-      "sha256": "2d5b785d98f712d4ff5d05c0aac5cf0632c00b81fb53e374ba2c64ed16ce5b27"
+      "sha256": "2d5b785d98f712d4ff5d05c0aac5cf0632c00b81fb53e374ba2c64ed16ce5b27",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-94696b928d",
@@ -815,7 +933,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 2291362,
       "mediaType": "application/pdf",
-      "sha256": "b8a73e544473cd14e04760db5c0c906129036ef0d2f5f86d87f451d3df5f4dcd"
+      "sha256": "b8a73e544473cd14e04760db5c0c906129036ef0d2f5f86d87f451d3df5f4dcd",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-047a251d85",
@@ -829,7 +948,8 @@
       "fetchedAt": "2026-10-26T17:31:48Z",
       "bytes": 3830973,
       "mediaType": "application/pdf",
-      "sha256": "3ab915ed1d81d0eaa5ff1d1aed62b2b491260c9d59afbf79bb23fb477e015612"
+      "sha256": "3ab915ed1d81d0eaa5ff1d1aed62b2b491260c9d59afbf79bb23fb477e015612",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-af9d3134e0",
@@ -843,7 +963,8 @@
       "fetchedAt": "2026-10-26T17:31:48Z",
       "bytes": 1272916,
       "mediaType": "application/pdf",
-      "sha256": "83d6e55eadc9944f16444cb22accf41a92b2b935a321e98d827d8c83bd0b93ad"
+      "sha256": "83d6e55eadc9944f16444cb22accf41a92b2b935a321e98d827d8c83bd0b93ad",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-4c667dfa37",
@@ -857,7 +978,8 @@
       "fetchedAt": "2026-10-26T17:31:47Z",
       "bytes": 546416,
       "mediaType": "application/pdf",
-      "sha256": "69cc689b6afbd586ecfa97ff8a84566116814beb0f3027f547c2a079714156e4"
+      "sha256": "69cc689b6afbd586ecfa97ff8a84566116814beb0f3027f547c2a079714156e4",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-b097108e4d",
@@ -871,7 +993,8 @@
       "fetchedAt": "2026-10-26T17:31:48Z",
       "bytes": 738184,
       "mediaType": "application/pdf",
-      "sha256": "d10d4d5e8c1a84c2673a83de03d884e28d13d43af1fade19766665f2be612396"
+      "sha256": "d10d4d5e8c1a84c2673a83de03d884e28d13d43af1fade19766665f2be612396",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "datasheet-aeff0ef332",
@@ -885,7 +1008,8 @@
       "fetchedAt": "2026-10-26T17:31:48Z",
       "bytes": 3341583,
       "mediaType": "application/pdf",
-      "sha256": "8f26ce641fd0ead96cc949a23e7ebc8d3d51d066ed7de7f958ac6327a9fbb7c5"
+      "sha256": "8f26ce641fd0ead96cc949a23e7ebc8d3d51d066ed7de7f958ac6327a9fbb7c5",
+      "checkedAt": "2026-10-26"
     },
     {
       "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
@@ -898,7 +1022,8 @@
       "title": "M5_Hardware MIT license",
       "kind": "license",
       "status": "fetched",
-      "archiveName": "license.txt"
+      "archiveName": "license.txt",
+      "checkedAt": "2026-10-26"
     },
     {
       "id": "official-docs-20261126",
@@ -911,7 +1036,8 @@
       "sha256": "0df3a86dcea4dd03ea1ae1207f6b504b6bde9ba60904872ff4a33338033a664b",
       "title": "M5Stack AtomS3R-CAM AI Chatbot · K147-CAM official product page (2026-11-26)",
       "kind": "official-product-document",
-      "archiveName": "m5stack-k147-cam-20261126.html"
+      "archiveName": "m5stack-k147-cam-20261126.html",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "capture-gc0308-c",
@@ -925,7 +1051,8 @@
       "bytes": 14317,
       "sha256": "343774367d1fc3835588929f87e5d670a3179b0e73697c3d23d84459a7c3a2e3",
       "archiveName": "gc0308.c.gz",
-      "notes": "Decoded contents API source; retained in docs/platform/research/atoms3r-capture-20261126/gc0308.c.gz"
+      "notes": "Decoded contents API source; retained in docs/platform/research/atoms3r-capture-20261126/gc0308.c.gz",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "capture-gc0308_settings-h",
@@ -939,7 +1066,8 @@
       "bytes": 4893,
       "sha256": "87c71968d9db3cef7b912653446ad77a2050afce24959c9f0d6e6628c3bdee4a",
       "archiveName": "gc0308_settings.h.gz",
-      "notes": "Decoded contents API source; retained in docs/platform/research/atoms3r-capture-20261126/gc0308_settings.h.gz"
+      "notes": "Decoded contents API source; retained in docs/platform/research/atoms3r-capture-20261126/gc0308_settings.h.gz",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "capture-camera_pins-h",
@@ -953,7 +1081,8 @@
       "bytes": 505,
       "sha256": "e85ee85d6858c3cf427542ac27f22b150b29c57e921e5bec6d25c4657c4961c3",
       "archiveName": "camera_pins.h.gz",
-      "notes": "Decoded contents API source; retained in docs/platform/research/atoms3r-capture-20261126/camera_pins.h.gz"
+      "notes": "Decoded contents API source; retained in docs/platform/research/atoms3r-capture-20261126/camera_pins.h.gz",
+      "checkedAt": "2026-11-26"
     },
     {
       "id": "capture-camera-ino",
@@ -967,7 +1096,21 @@
       "bytes": 6096,
       "sha256": "5f97642b2537e74d6019467c7e8d3d44f1624c6650ec192d1383d2d33986d2f2",
       "archiveName": "camera.ino.gz",
-      "notes": "Decoded contents API source; retained in docs/platform/research/atoms3r-capture-20261126/camera.ino.gz"
+      "notes": "Decoded contents API source; retained in docs/platform/research/atoms3r-capture-20261126/camera.ino.gz",
+      "checkedAt": "2026-11-26"
+    },
+    {
+      "id": "atoms3r-cam-chatbot-doc-recheck-20261201",
+      "title": "Exact K147-CAM current official product source",
+      "url": "https://docs.m5stack.com/en/core/AtomS3R-CAM_AI_Chatbot",
+      "resolvedUrl": "https://docs.m5stack.com/en/core/AtomS3R-CAM_AI_Chatbot",
+      "kind": "official-product-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-01T16:19:51.550695Z",
+      "checkedAt": "2026-12-01",
+      "sha256": "26b96b69ac2a57c3cc9f6be51b2394e7a50e40c2c2759712b36c3432f1e08c27",
+      "bytes": 161740,
+      "archiveName": "atoms3r-cam-chatbot-doc-recheck.html"
     }
   ],
   "assets": [
