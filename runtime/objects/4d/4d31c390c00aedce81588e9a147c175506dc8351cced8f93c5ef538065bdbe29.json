@@ -1,0 +1,3688 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-chain-env-u234",
+  "kind": "accessory",
+  "catalogId": "m5stack-chain-env-u234",
+  "title": "M5Stack Chain ENV · U234",
+  "summary": "Chain ENV source-backed visual preview and exact-SKU interface evidence; guest behavior unavailable.",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-12-02T09:47:07.351405Z",
+  "hardwareRevision": "U234; actual user board revision unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U234",
+    "family": "Chain"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "Documented controller/sensors",
+      "value": "STM32G031G8U6",
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "nominal-dimensions",
+      "label": "Documentation nominal dimensions in model axes",
+      "value": [
+        24,
+        24,
+        16
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "model-envelope",
+      "label": "Bounded source reconstruction envelope",
+      "value": [
+        24,
+        24,
+        16
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "unit": "mm",
+      "method": "Builder model-plan parameters from independently labeled drawing constraints; unlabeled control skirt/draft and hidden geometry are explicit photo approximations. Rebuild tools/rebuild-accessory-batch12.py and actual Three Box3 reproduce this model envelope; not an independently calibrated physical measurement.",
+      "uncertainty": "Model envelope is reproducible geometry, not measured real hardware. Native rigid-CAD dimensions preserve source; unlabeled photo-reconstructed controls/cradles have approximately ±1.5mm pose/extent uncertainty and unknown hidden fit. Nominal/drawing/control scope differences are retained."
+    },
+    {
+      "id": "weight",
+      "label": "Documentation mass",
+      "value": 5.5,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "uart",
+      "label": "External Chain bus",
+      "value": {
+        "protocol": "uart",
+        "baud": 115200,
+        "dataBits": 8,
+        "parity": "none",
+        "stopBits": 1,
+        "supplyV": 5,
+        "directional": true,
+        "portCount": 2
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "symbol-ports",
+      "label": "Schematic symbol field map",
+      "value": {
+        "J1.IO2": "TXD1",
+        "J1.IO1": "RXD1",
+        "J2.IO2": "RXD2",
+        "J2.IO1": "TXD2",
+        "VCC": "5V"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ]
+    },
+    {
+      "id": "u234-source-bound-visible-mouth-sensor-case-review-20261202",
+      "label": "Chain ENV自身原生壳体、双方向口与两颗传感器可见面核对",
+      "value": {
+        "itemId": "m5stack-chain-env-u234",
+        "sourceSensorBake": {
+          "itemId": "m5stack-chain-env-u234",
+          "kind": "OFFLINE_SOURCE_BAKE_WIP_NOT_BROWSER_ACCEPTED",
+          "parts": [
+            {
+              "name": "env-spa06-visible-base",
+              "role": "component",
+              "color": "#30332f",
+              "byteOffset": 0,
+              "vertexCount": 1188,
+              "boundsMm": [
+                [
+                  -2.95,
+                  -1.0,
+                  13.4
+                ],
+                [
+                  -0.44999999999999996,
+                  1.0,
+                  13.450000000000001
+                ]
+              ],
+              "basis": "image-measurement",
+              "sourceIds": [
+                "u234-photo-6-recheck-20261202",
+                "u234-dimensions-pdf-recheck-20261202",
+                "u234-linked-spa06-datasheet-recheck-20261202"
+              ],
+              "allowConnections": false,
+              "notes": "SPA06 footprint2.5x2, overallheight.95 from linked figure35. This visible black base portion.05mm is authored split, not measured leadframe or internal MEMS."
+            },
+            {
+              "name": "env-visible-package-left",
+              "role": "sensor",
+              "color": "#b4b9b3",
+              "byteOffset": 28512,
+              "vertexCount": 2736,
+              "boundsMm": [
+                [
+                  -2.81,
+                  -0.86,
+                  13.450000000000001
+                ],
+                [
+                  -0.5899999999999999,
+                  0.86,
+                  14.35
+                ]
+              ],
+              "basis": "image-measurement",
+              "sourceIds": [
+                "u234-photo-6-recheck-20261202",
+                "u234-dimensions-pdf-recheck-20261202",
+                "u234-linked-spa06-datasheet-recheck-20261202"
+              ],
+              "allowConnections": false,
+              "notes": "Own left SPA06 metalcap2.22x1.72 R.25, package2.5x2x.95. Ø.3 vent is from packagefigure rotatedZ180, centre(+.425,-.175) relativepackage, agrees with own top roundvent lower-right. Vent wall/cap lowerdepth authored envelope, not hiddenMEMS.",
+              "texture": {
+                "file": "observed-spa06-metal-top.webp",
+                "projection": "xy",
+                "side": "front",
+                "boundsMm": [
+                  -2.81,
+                  -0.86,
+                  -0.5899999999999999,
+                  0.86
+                ],
+                "mode": "decal",
+                "zPlanesMm": [
+                  14.35
+                ],
+                "zToleranceMm": 0.0001,
+                "minNormalZ": 0.99
+              }
+            },
+            {
+              "name": "env-aht20-visible-base",
+              "role": "component",
+              "color": "#30332f",
+              "byteOffset": 94176,
+              "vertexCount": 1188,
+              "boundsMm": [
+                [
+                  -0.050000000000000044,
+                  -1.5,
+                  13.4
+                ],
+                [
+                  2.95,
+                  1.5,
+                  13.5
+                ]
+              ],
+              "basis": "image-measurement",
+              "sourceIds": [
+                "u234-photo-6-recheck-20261202",
+                "u234-dimensions-pdf-recheck-20261202",
+                "u234-linked-aht20-datasheet-en-recheck-20261202"
+              ],
+              "allowConnections": false,
+              "notes": "AHT20 footprint3x3, overallheight1.0; visible base portion.1mm and cap split authored from package figure, hidden leadframe/PCB attachment not inferred."
+            },
+            {
+              "name": "env-visible-package-right",
+              "role": "sensor",
+              "color": "#aab1aa",
+              "byteOffset": 122688,
+              "vertexCount": 2760,
+              "boundsMm": [
+                [
+                  0.050000000000000044,
+                  -1.4,
+                  13.5
+                ],
+                [
+                  2.8499999999999996,
+                  1.4,
+                  14.4
+                ]
+              ],
+              "basis": "image-measurement",
+              "sourceIds": [
+                "u234-photo-6-recheck-20261202",
+                "u234-dimensions-pdf-recheck-20261202",
+                "u234-linked-aht20-datasheet-en-recheck-20261202"
+              ],
+              "allowConnections": false,
+              "notes": "Own right AHT20 lid2.8x2.8, total3x3x1. Sourcefigure1 top vent1.1x.4 rotatedZ+90 aligns own photo verticalvent onleft. No generated printedcode: sourceoriginalRGB only. Capsule floor is authored visibleblackbase, not certified sensingMEMS.",
+              "texture": {
+                "file": "observed-aht20-metal-top.webp",
+                "projection": "xy",
+                "side": "front",
+                "boundsMm": [
+                  0.050000000000000044,
+                  -1.4,
+                  2.8499999999999996,
+                  1.4
+                ],
+                "mode": "decal",
+                "zPlanesMm": [
+                  14.4
+                ],
+                "zToleranceMm": 0.0001,
+                "minNormalZ": 0.99
+              }
+            },
+            {
+              "name": "env-observed-sensor-window-floor",
+              "role": "component",
+              "color": "#292e29",
+              "byteOffset": 188928,
+              "vertexCount": 906,
+              "boundsMm": [
+                [
+                  -3.4,
+                  -2.4,
+                  13.4
+                ],
+                [
+                  3.4,
+                  2.4,
+                  13.4
+                ]
+              ],
+              "basis": "image-measurement",
+              "sourceIds": [
+                "u234-photo-6-recheck-20261202",
+                "u234-dimensions-pdf-recheck-20261202"
+              ],
+              "allowConnections": false,
+              "notes": "Own visible dark PCB/trace fragment within6.8x4.8 opening, excluding both realpackagefootprints. PlaneZ13.4±1mm authored from source recess, no hidden board continuation/layout/secondCPU/routing claim.",
+              "texture": {
+                "file": "observed-sensor-window-floor.webp",
+                "projection": "xy",
+                "side": "front",
+                "boundsMm": [
+                  -3.4,
+                  -2.4,
+                  3.4,
+                  2.4
+                ],
+                "mode": "decal",
+                "zPlanesMm": [
+                  13.4
+                ],
+                "zToleranceMm": 0.0001,
+                "minNormalZ": 0.99
+              }
+            }
+          ],
+          "textures": [
+            {
+              "file": "observed-spa06-metal-top.webp",
+              "sourceId": "u234-photo-6-recheck-20261202",
+              "sourceArchiveName": "u234-photo-6.jpg",
+              "sourceSha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+              "sourceCropPixels": [
+                711,
+                774,
+                781,
+                831
+              ],
+              "physicalBoundsXyMm": [
+                -2.81,
+                -0.86,
+                -0.5899999999999999,
+                0.86
+              ],
+              "surfaceZmm": 14.35,
+              "outputSha256": "2ed10f17be15bca29a669470442c31823019faafe3bcb60b6d86e54498d97311",
+              "method": "Original own top-photo RGB projected only onto corresponding source-defined native flat surface. Package placement/crop registration authored±.4mm, absolute assemblyZ±1mm; neither is manufacturer assembly tolerance."
+            },
+            {
+              "file": "observed-aht20-metal-top.webp",
+              "sourceId": "u234-photo-6-recheck-20261202",
+              "sourceArchiveName": "u234-photo-6.jpg",
+              "sourceSha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+              "sourceCropPixels": [
+                801,
+                755,
+                891,
+                847
+              ],
+              "physicalBoundsXyMm": [
+                0.050000000000000044,
+                -1.4,
+                2.8499999999999996,
+                1.4
+              ],
+              "surfaceZmm": 14.4,
+              "outputSha256": "956bd32542a7bbf9f4291e4cd42118f8a438b3f199799acbc70d2086f023f420",
+              "method": "Original own top-photo RGB projected only onto corresponding source-defined native flat surface. Package placement/crop registration authored±.4mm, absolute assemblyZ±1mm; neither is manufacturer assembly tolerance."
+            },
+            {
+              "file": "observed-sensor-window-floor.webp",
+              "sourceId": "u234-photo-6-recheck-20261202",
+              "sourceArchiveName": "u234-photo-6.jpg",
+              "sourceSha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+              "sourceCropPixels": [
+                689,
+                719,
+                908,
+                873
+              ],
+              "physicalBoundsXyMm": [
+                -3.4,
+                -2.4,
+                3.4,
+                2.4
+              ],
+              "surfaceZmm": 13.4,
+              "outputSha256": "7b27b4b1a586dce68d29d12d7f3639d35d82db8107ac49020a4dd921c48ee768",
+              "method": "Original own top-photo RGB projected only onto corresponding source-defined native flat surface. Package placement/crop registration authored±.4mm, absolute assemblyZ±1mm; neither is manufacturer assembly tolerance."
+            }
+          ],
+          "binarySha256": "412a1984b8d29fe47c98ffa0fab6689de1a821401ef66ef598201e9e42611dcd",
+          "bytes": 210672,
+          "sourcePhotoSha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+          "sourceIds": [
+            "u234-photo-6-recheck-20261202",
+            "u234-dimensions-pdf-recheck-20261202"
+          ],
+          "packageFrameEvidence": [
+            {
+              "part": "env-visible-package-left",
+              "package": "SPA06-003",
+              "nominalFootprintHeightMm": [
+                2.5,
+                2,
+                0.95
+              ],
+              "metalLidMm": [
+                2.22,
+                1.72
+              ],
+              "ventDiameterMm": 0.3,
+              "orientationFromOwnPhoto": "Roundvent lower-right andcodeleft supports sourcepackagefigureZ180."
+            },
+            {
+              "part": "env-visible-package-right",
+              "package": "AHT20",
+              "nominalFootprintHeightMm": [
+                3,
+                3,
+                1
+              ],
+              "metalLidMm": [
+                2.8,
+                2.8
+              ],
+              "ventLengthWidthMm": [
+                1.1,
+                0.4
+              ],
+              "orientationFromOwnPhoto": "PrintedAHT20 baselinevertical andcapsulealongY onleft support sourcefigureZ+90."
+            }
+          ],
+          "centresXYmm": [
+            [
+              -1.7,
+              0
+            ],
+            [
+              1.45,
+              0
+            ]
+          ],
+          "packageGapMm": 0.4,
+          "whiteWindowMm": [
+            6.8,
+            4.8
+          ],
+          "absoluteBaseZmm": 13.4,
+          "authoredRegistrationUncertaintyMm": {
+            "xy": 0.4,
+            "absoluteAssemblyZ": 1,
+            "baseLidSplit": "unmeasured authored envelopes; datasheet package totalheight retained"
+          },
+          "sourceNativeShellsTrimmed": false,
+          "sourceMouthsOrNormalsChanged": false,
+          "runtimePermissionsAdded": false,
+          "limits": [
+            "Target ownCAD printable shells contain no sensorpackageCAD; newbodies sourcebound to exact linkedpackage dimensions and ownimage.",
+            "SourceRGB projection includes photographic lighting and batchmarkings as observations, not guest output.",
+            "Dark vent floors/observedtrace plane do not model hidden MEMS, internalcomponents, boardlayer/mount or calibrated sensing.",
+            "Sourcefigure baseextent andlidheight/totals checked, absoluteinstalleddepth unmeasured. Actual renderer/sourcefit/inspection/rebuild/KB stillpending."
+          ]
+        },
+        "sourceMouths": [
+          {
+            "graphPortId": "in",
+            "modelAnchorId": "chain-in",
+            "rootMouthMm": [
+              -7.5,
+              0,
+              2.5
+            ],
+            "geometryUnchanged": true,
+            "sourceIds": [
+              "u234-photo-0-recheck-20261202",
+              "u234-photo-6-recheck-20261202",
+              "u234-photo-7-recheck-20261202",
+              "u234-photo-8-recheck-20261202",
+              "u234-dimensions-pdf-recheck-20261202",
+              "u234-manufacturer-cad-recheck-20261202",
+              "u234-schematic-pdf-recheck-20261202"
+            ]
+          },
+          {
+            "graphPortId": "out",
+            "modelAnchorId": "chain-out",
+            "rootMouthMm": [
+              7.5,
+              0,
+              2.5
+            ],
+            "geometryUnchanged": true,
+            "sourceIds": [
+              "u234-photo-0-recheck-20261202",
+              "u234-photo-6-recheck-20261202",
+              "u234-photo-7-recheck-20261202",
+              "u234-photo-8-recheck-20261202",
+              "u234-dimensions-pdf-recheck-20261202",
+              "u234-manufacturer-cad-recheck-20261202",
+              "u234-schematic-pdf-recheck-20261202"
+            ]
+          }
+        ],
+        "originalOwnNativeShellsGeometryBytesUnchanged": true,
+        "originalOwnCadMatrixUnchanged": {
+          "matrixRows": [
+            [
+              -1,
+              0,
+              0,
+              253.5336685
+            ],
+            [
+              0,
+              -1,
+              0,
+              11.9968575
+            ],
+            [
+              0,
+              0,
+              1,
+              4.5949339867
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "scale": 1,
+          "note": "Rigid Z rotation180deg and native-center translation; no scaling."
+        },
+        "nativeSourceSku": "U234",
+        "sourceRgbPin": "Own schematic anddocs agree PA8 pin16; no PC6conflict inferred.",
+        "oldRelativePcbVsLowerInspectionTravelMm": 18,
+        "newRelativePcbVsLowerInspectionTravelMm": 0,
+        "sourceExternalMouthInventory": {
+          "count": 2,
+          "ids": [
+            "in",
+            "out"
+          ],
+          "otherOpeningsNotElectricalPorts": [
+            "sensorwindow",
+            "RGBnotch",
+            "casewindows",
+            "mountingbores"
+          ]
+        },
+        "firmwarePermissionsUnchanged": true,
+        "ownUnderBoreVisibleSurfaceReview": {
+          "itemId": "m5stack-chain-env-u234",
+          "sourceId": "u234-photo-7-recheck-20261202",
+          "originalBoresUnmodified": true,
+          "observedFragments": [
+            {
+              "part": "observed-under-bore-large-front",
+              "file": "observed-under-bore-large-front.webp",
+              "sourceId": "u234-photo-7-recheck-20261202",
+              "sourceArchiveName": "u234-photo-7.jpg",
+              "sourceOriginalCenterPixels": [
+                800,
+                546
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                712,
+                966,
+                888,
+                1142
+              ],
+              "sourceRadiusPixels": 76,
+              "rootObservedCenterMm": [
+                0.0,
+                -8.0,
+                7.495
+              ],
+              "radiusMm": 2.381201044386423,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                0.0,
+                -0.020887728459529242
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+              "outputSha256": "4304304c6628b1f8367546849684005d29291f79c02b92fff469c7bd1b5d5722"
+            },
+            {
+              "part": "observed-under-bore-large-back",
+              "file": "observed-under-bore-large-back.webp",
+              "sourceId": "u234-photo-7-recheck-20261202",
+              "sourceArchiveName": "u234-photo-7.jpg",
+              "sourceOriginalCenterPixels": [
+                800,
+                1057
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                712,
+                455,
+                888,
+                631
+              ],
+              "sourceRadiusPixels": 76,
+              "rootObservedCenterMm": [
+                0.0,
+                8.0,
+                7.495
+              ],
+              "radiusMm": 2.381201044386423,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                0.0,
+                -0.01044386422976551
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+              "outputSha256": "2fa04de8989d5b9a1d591379ee6c0e487eee405fafce28cffd3e0ee53e883442"
+            },
+            {
+              "part": "observed-under-bore-small-nx-front",
+              "file": "observed-under-bore-small-nx-front.webp",
+              "sourceId": "u234-photo-7-recheck-20261202",
+              "sourceArchiveName": "u234-photo-7.jpg",
+              "sourceOriginalCenterPixels": [
+                545,
+                546
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                1009,
+                1008,
+                1101,
+                1100
+              ],
+              "sourceRadiusPixels": 36,
+              "rootObservedCenterMm": [
+                -8.0,
+                -8.0,
+                7.495
+              ],
+              "radiusMm": 1.1279373368146213,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                0.01044386422976551,
+                -0.020887728459529242
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+              "outputSha256": "763e2389fdb93a1b1e58584de84e980e2892dbf390193d777e28bfb54433a08e"
+            },
+            {
+              "part": "observed-under-bore-small-px-front",
+              "file": "observed-under-bore-small-px-front.webp",
+              "sourceId": "u234-photo-7-recheck-20261202",
+              "sourceArchiveName": "u234-photo-7.jpg",
+              "sourceOriginalCenterPixels": [
+                1055,
+                546
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                499,
+                1008,
+                591,
+                1100
+              ],
+              "sourceRadiusPixels": 36,
+              "rootObservedCenterMm": [
+                8.0,
+                -8.0,
+                7.495
+              ],
+              "radiusMm": 1.1279373368146213,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                -0.01044386422976551,
+                -0.020887728459529242
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+              "outputSha256": "52d9ca114711966c0ec1f05ca366b44e50b24ee9c6c344e0fb51528f3b49dc91"
+            },
+            {
+              "part": "observed-under-bore-small-nx-back",
+              "file": "observed-under-bore-small-nx-back.webp",
+              "sourceId": "u234-photo-7-recheck-20261202",
+              "sourceArchiveName": "u234-photo-7.jpg",
+              "sourceOriginalCenterPixels": [
+                545,
+                1057
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                1009,
+                497,
+                1101,
+                589
+              ],
+              "sourceRadiusPixels": 36,
+              "rootObservedCenterMm": [
+                -8.0,
+                8.0,
+                7.495
+              ],
+              "radiusMm": 1.1279373368146213,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                0.01044386422976551,
+                -0.01044386422976551
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+              "outputSha256": "77bf8ccd9bb3d1d7830df69d609b2ae74938f16349f97b5df9c5ff3fb1f89812"
+            },
+            {
+              "part": "observed-under-bore-small-px-back",
+              "file": "observed-under-bore-small-px-back.webp",
+              "sourceId": "u234-photo-7-recheck-20261202",
+              "sourceArchiveName": "u234-photo-7.jpg",
+              "sourceOriginalCenterPixels": [
+                1055,
+                1057
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                499,
+                497,
+                591,
+                589
+              ],
+              "sourceRadiusPixels": 36,
+              "rootObservedCenterMm": [
+                8.0,
+                8.0,
+                7.495
+              ],
+              "radiusMm": 1.1279373368146213,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                -0.01044386422976551,
+                -0.01044386422976551
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+              "outputSha256": "dc5042d94a45d72019303b45ea41321f02134247e51bb51d0b37717289ece3b9"
+            }
+          ],
+          "floorDepthMm": 7.495,
+          "unknownBoardEstimateUnchangedExceptAnnotationFace": true,
+          "noComponentIdentityBoardHoleOrHiddenBOMClaim": true,
+          "scope": "Only website-visible opaque surface observations within native bores. Full target CAD, exact hidden PCB outline/depth and firmware are separate unknowns, not prerequisites for observed visual scope."
+        },
+        "ownLowerWindowVisibleObservations": {
+          "sourceReview": "Own photo9 front and linkedphoto11 back independently show four dark partial window contents, unlike pale socket sides in prior render. Retain original RGB only in each observed dark fragment; no inferred shared housing.",
+          "observations": [
+            {
+              "part": "observed-lower-window-front-in",
+              "file": "observed-lower-window-front-in.webp",
+              "sourceId": "u234-photo-8-recheck-20261202",
+              "sourceArchiveName": "u234-photo-8.jpg",
+              "sourceSha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+              "sourceCropPixels": [
+                435,
+                827,
+                503,
+                873
+              ],
+              "sourceBodyPixelBox": [
+                366,
+                512,
+                1234,
+                1091
+              ],
+              "projectedPhysicalBoundsXzMm": [
+                -10.092165898617512,
+                6.024179620034542,
+                -8.211981566820278,
+                7.295336787564766
+              ],
+              "rootYmm": -11.5,
+              "normal": [
+                0,
+                -1,
+                0
+              ],
+              "frame": "Own front -Y maps source horizontal right to +X; back +Y reverses source X. Body24x16mm maps only source-visible window fragment.",
+              "registrationUncertainty": {
+                "method": "authored photo registration estimate, not vendor tolerance",
+                "imagePlaneMm": 0.4,
+                "depthMm": 0.5
+              },
+              "outputSha256": "73294d06e0e92c34a72093e4360f4ac89d76792df422b3965d9f4937ae5ff6c6"
+            },
+            {
+              "part": "observed-lower-window-front-out",
+              "file": "observed-lower-window-front-out.webp",
+              "sourceId": "u234-photo-8-recheck-20261202",
+              "sourceArchiveName": "u234-photo-8.jpg",
+              "sourceSha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+              "sourceCropPixels": [
+                1092,
+                827,
+                1166,
+                873
+              ],
+              "sourceBodyPixelBox": [
+                366,
+                512,
+                1234,
+                1091
+              ],
+              "projectedPhysicalBoundsXzMm": [
+                8.073732718894009,
+                6.024179620034542,
+                10.119815668202765,
+                7.295336787564766
+              ],
+              "rootYmm": -11.5,
+              "normal": [
+                0,
+                -1,
+                0
+              ],
+              "frame": "Own front -Y maps source horizontal right to +X; back +Y reverses source X. Body24x16mm maps only source-visible window fragment.",
+              "registrationUncertainty": {
+                "method": "authored photo registration estimate, not vendor tolerance",
+                "imagePlaneMm": 0.4,
+                "depthMm": 0.5
+              },
+              "outputSha256": "23e2c052e767417fe3b6d760e2b5f74e728cff58b4c034361ee502f59ff4aa0a"
+            },
+            {
+              "part": "observed-lower-window-back-out",
+              "file": "observed-lower-window-back-out.webp",
+              "sourceId": "u234-linked-photo-11-recheck-20261202",
+              "sourceArchiveName": "u234-linked-photo-11.jpg",
+              "sourceSha256": "74420f32467f52e7237358db126f60c5671d8f78e7c08e02124a84f963bba9bd",
+              "sourceCropPixels": [
+                444,
+                831,
+                513,
+                876
+              ],
+              "sourceBodyPixelBox": [
+                375,
+                512,
+                1243,
+                1097
+              ],
+              "projectedPhysicalBoundsXzMm": [
+                8.184331797235023,
+                6.044444444444444,
+                10.092165898617512,
+                7.275213675213675
+              ],
+              "rootYmm": 11.5,
+              "normal": [
+                0,
+                1,
+                0
+              ],
+              "frame": "Own front -Y maps source horizontal right to +X; back +Y reverses source X. Body24x16mm maps only source-visible window fragment.",
+              "registrationUncertainty": {
+                "method": "authored photo registration estimate, not vendor tolerance",
+                "imagePlaneMm": 0.4,
+                "depthMm": 0.5
+              },
+              "outputSha256": "3ba40884c9999b88a48cd38bb177ab8261a9b480c7bb67d8ea04830d27a65147"
+            },
+            {
+              "part": "observed-lower-window-back-in",
+              "file": "observed-lower-window-back-in.webp",
+              "sourceId": "u234-linked-photo-11-recheck-20261202",
+              "sourceArchiveName": "u234-linked-photo-11.jpg",
+              "sourceSha256": "74420f32467f52e7237358db126f60c5671d8f78e7c08e02124a84f963bba9bd",
+              "sourceCropPixels": [
+                1101,
+                829,
+                1172,
+                873
+              ],
+              "sourceBodyPixelBox": [
+                375,
+                512,
+                1243,
+                1097
+              ],
+              "projectedPhysicalBoundsXzMm": [
+                -10.036866359447005,
+                6.126495726495726,
+                -8.073732718894009,
+                7.32991452991453
+              ],
+              "rootYmm": 11.5,
+              "normal": [
+                0,
+                1,
+                0
+              ],
+              "frame": "Own front -Y maps source horizontal right to +X; back +Y reverses source X. Body24x16mm maps only source-visible window fragment.",
+              "registrationUncertainty": {
+                "method": "authored photo registration estimate, not vendor tolerance",
+                "imagePlaneMm": 0.4,
+                "depthMm": 0.5
+              },
+              "outputSha256": "d0133bcf980e110aaad9a50c15996dda6afeb6f2181d69bea9089fa98e5811ed"
+            }
+          ],
+          "nativeLowerMeshUncut": true,
+          "unknowns": [
+            "Internal component identity/continuation and depth are not measured.",
+            "Opposite upper/+X window content is not photographed; remains unmodeled, not filled by copying IN gray material."
+          ]
+        },
+        "ownEndObservation": {
+          "ownGrayFace": {
+            "file": "observed-input-end-gray-face.webp",
+            "sourceId": "u234-linked-photo-10-recheck-20261202",
+            "sourceArchiveName": "u234-linked-photo-10.jpg",
+            "sourceSha256": "ef6d8bfda368d3dca554c369f0026be01f54d341203fd4760c4976bc0474b670",
+            "sourceCropPixels": [
+              657,
+              634,
+              943,
+              666
+            ],
+            "sizeMm": [
+              7.9,
+              0.85
+            ],
+            "centerRootMm": [
+              -12.02,
+              0,
+              12.05
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "outputSha256": "caa1cfa7f395b5db11dd8118716f748f2ee2b2d50f0cee284b0638d351508c52",
+            "method": "Own visiblegray fragment sourceRGB only; bodyregistration from own24x16 endview, -X identity from ownobliquephoto2. Duplicatephoto12 cannot proveoppositebody."
+          },
+          "sourceNegative": {
+            "photo10Sha256": "ef6d8bfda368d3dca554c369f0026be01f54d341203fd4760c4976bc0474b670",
+            "photo12Sha256": "ef6d8bfda368d3dca554c369f0026be01f54d341203fd4760c4976bc0474b670",
+            "byteIdentical": true,
+            "conclusion": "Distinct manufacturerURLs repeat sameimage; never treat as twoseparate endviews or mirror graycontent on +X."
+          },
+          "sourceMouthGeometryChanged": false,
+          "nativeSourceShellsUncut": true,
+          "remainingUnknown": "Oppositegray content/depth/hiddenclipbody not independentlyobserved."
+        },
+        "sourceFaces": {
+          "faces": [
+            {
+              "file": "observed-back-m5-relief.webp",
+              "sourceId": "u234-linked-photo-11-recheck-20261202",
+              "sourceArchiveName": "u234-linked-photo-11.jpg",
+              "sourceSha256": "74420f32467f52e7237358db126f60c5671d8f78e7c08e02124a84f963bba9bd",
+              "cropXYXY": [
+                620,
+                738,
+                998,
+                980
+              ],
+              "bodyPixelBox": [
+                375,
+                512,
+                1243,
+                1097
+              ],
+              "outputSha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+              "alphaRule": "Within fixed ownM5ROI, meanRGB<200, retaintwo largestcomponents; no generatedglyph/colorpixels.",
+              "depthClaim": "Source colour observation attached to actual own native case face; real target M5 relief depth/sign remains unverified.",
+              "currentGeometryMethod": "Clip actual outward +Y visible native faces in XZ, copy all source flat/bevel coordinates, offset outward by .001mm. No guessed free-floating observer plane.",
+              "projectedPhysicalBoundsXzMm": [
+                -5.225806451612903,
+                3.2,
+                5.225806451612903,
+                9.81880341880342
+              ],
+              "outwardRegistrationMm": 0.001
+            }
+          ]
+        },
+        "ownM5ConformalColourReview": {
+          "sourceSurfaceOf": "shell-lower",
+          "oldPlanarYmm": 12.015,
+          "nativeBackPanelYmm": 11.75,
+          "oldNominalSeparationMm": 0.26500000000000057,
+          "newOutwardRegistrationMm": 0.001,
+          "copiedNativeFaceBoundsMm": [
+            [
+              -5.225806451612903,
+              11.75076348876953,
+              3.2
+            ],
+            [
+              5.225806451612903,
+              12.001379289545776,
+              9.81880341880342
+            ]
+          ],
+          "vertices": 1839,
+          "unchangedOriginalLowerBytes": true,
+          "currentTextureRegistration": {
+            "file": "observed-back-m5-relief.webp",
+            "sourceId": "u234-linked-photo-11-recheck-20261202",
+            "sourceArchiveName": "u234-linked-photo-11.jpg",
+            "sourceSha256": "74420f32467f52e7237358db126f60c5671d8f78e7c08e02124a84f963bba9bd",
+            "cropXYXY": [
+              620,
+              738,
+              998,
+              980
+            ],
+            "bodyPixelBox": [
+              375,
+              512,
+              1243,
+              1097
+            ],
+            "outputSha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+            "alphaRule": "Within fixed ownM5ROI, meanRGB<200, retaintwo largestcomponents; no generatedglyph/colorpixels.",
+            "depthClaim": "Source colour observation attached to actual own native case face; real target M5 relief depth/sign remains unverified.",
+            "projectedPhysicalBoundsXzMm": [
+              -5.225806451612903,
+              3.2,
+              5.225806451612903,
+              9.81880341880342
+            ],
+            "sourceSurfaceOf": "shell-lower",
+            "outwardRegistrationMm": 0.001,
+            "geometryMethod": "Clip actual outward +Y visible native faces in XZ, copy all source flat/bevel coordinates, offset outward by .001mm. No guessed free-floating observer plane."
+          },
+          "supersededTextureRegistration": {
+            "file": "observed-back-m5-relief.webp",
+            "sourceId": "u234-linked-photo-11-recheck-20261202",
+            "sourceArchiveName": "u234-linked-photo-11.jpg",
+            "sourceSha256": "74420f32467f52e7237358db126f60c5671d8f78e7c08e02124a84f963bba9bd",
+            "cropXYXY": [
+              620,
+              738,
+              998,
+              980
+            ],
+            "bodyPixelBox": [
+              375,
+              512,
+              1243,
+              1097
+            ],
+            "sizeMm": [
+              10.451612903225806,
+              6.618803418803418
+            ],
+            "centerRootMm": [
+              -0.0,
+              12.015,
+              6.509401709401709
+            ],
+            "rotation": [
+              -1.5707963267948966,
+              0,
+              3.141592653589793
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "outputSha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+            "alphaRule": "Within fixed ownM5ROI, meanRGB<200, retaintwo largestcomponents; no generatedglyph/colorpixels.",
+            "depthClaim": "Initialsource XYregistration only. Nextmandatoryconformstep replaces this temporaryplane with actualvisible nativecase faces; not a new caseplate."
+          },
+          "scope": "Case colour/material observation only; no new physical case plate or guessed M5 machining."
+        },
+        "historicalStagePendingClaims": {
+          "stillPendingVisibleReview": [
+            "Actualrenderer sourcefit, nativeasymmetry and carrier/reset test.",
+            "Own bottomsixbores andfourlowercase darkwindow contents, upperendgray observedfaces not yet refined.",
+            "Actual nativewindow/bezel/sensor depthsource calibration; no manufactured sealing or completehiddenPCB claim."
+          ],
+          "remainingVisibleReview": [
+            "Actualsourcefit/GPU/carrier/reset and source-nativeorientation numeric validation pending.",
+            "Unseen oppositeendcontent, exactinstalledsensorZ/hiddenboardrelease remainexplicitunknown, no duplicatephoto/tolerance inference."
+          ]
+        },
+        "currentOwnNativeCheck": {
+          "itemId": "m5stack-chain-env-u234",
+          "ownSourceStlSha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+          "sourceComponentCounts": [
+            3044,
+            3044,
+            800,
+            800
+          ],
+          "currentSourceMatrix": {
+            "matrixRows": [
+              [
+                -1,
+                0,
+                0,
+                253.5336685
+              ],
+              [
+                0,
+                -1,
+                0,
+                11.9968575
+              ],
+              [
+                0,
+                0,
+                1,
+                4.5949339867
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "scale": 1,
+            "note": "Rigid Z rotation180deg and native-center translation; no scaling."
+          },
+          "currentNativeParts": [
+            {
+              "part": "shell-lower",
+              "sourceComponent": 0,
+              "triangles": 3044,
+              "rawBeforePartBytesExact": true,
+              "directSourceUniqueVertexMaxErrorMm": 0.0
+            },
+            {
+              "part": "shell-upper",
+              "sourceComponent": 2,
+              "triangles": 800,
+              "rawBeforePartBytesExact": true,
+              "directSourceUniqueVertexMaxErrorMm": 0.0
+            }
+          ],
+          "oldBinaryPrefixBytes": 377568,
+          "ownCommercialWhiteLedgeRetainedUnchanged": true,
+          "assemblyFrameBasis": {
+            "front": "Own photo9 printed INleft/OUTright seenfrom-Y/+Zup; IN-X/OUT+X.",
+            "back": "Own linkedphoto11 M5back matches retainednative +Y glyph face. Current graytriangle in nativebottompoints+X and sourcebottom8 confirmssame direction.",
+            "notSiblingInference": "This source is own U234 CAD; no U227lowerrotation or sourcepart substitution performed."
+          },
+          "frameRegistrationLimits": "Retained manufacturer native relativegeometry and sourceinterpreted assemblypose, not certifiedphysicalrelease/fit or pin1."
+        },
+        "currentReviewedVisibleScope": {
+          "status": "PASS_OWN_PHOTOGRAPHED_FEATURES_WITH_REGISTERED_ESTIMATES",
+          "knownVisibleMissingWithinReviewedScope": [],
+          "photographedScope": "Own top/front/back/INend/bottom, nativecase/whitecommercialledge, two actualsensor dimensions/vents/sourceRGB/visibletraces, M5/4lowerwindow/6bores and bothphysicalmouths.",
+          "limits": [
+            "Opposite endgray content not independentlyphotographed: photo10/12 are identical, no mirroredgray material.",
+            "Installedsensor/observedfloorZ±1mm, sourcecropXY±.4mm, unknownPCB/carrier depths and separation22/-8mm travel are authoredestimates, not vendor assembly tolerances.",
+            "Exact hidden packageMEMS, sensorboardcontinuation/attachment, pin1/keyedmating and realrelease remain unverified; these are separatefrom reviewedwebsite visible scope.",
+            "No STM32/Chain/environmental/altitude/RGB execution or new externalI2C route."
+          ]
+        },
+        "internalI2cSourceConflict": {
+          "officialDocTable": {
+            "PA12": "SPA06 SCK",
+            "PA11": "SPA06 SDI"
+          },
+          "sameSkuSchematic": {
+            "PA12_U2pin19": "I2C_SDA → SPA06 U3 SDI pin3 / AHT20 U5 SDA pin4",
+            "PA11_U2pin18": "I2C_SCL → SPA06 U3 SCK pin4 / AHT20 U5 SCL pin3"
+          },
+          "conclusion": "Official PinMap SPA06 row reverses SCK/SDI relative sameSKU schematic net labels. Retain both rawsources and record schematicnet mapping as current source-bound observation; no externalbus permission.",
+          "sourceIds": [
+            "u234-docs-recheck-20261202",
+            "u234-schematic-pdf-recheck-20261202"
+          ]
+        },
+        "finalVerification": {
+          "itemId": "m5stack-chain-env-u234",
+          "modelSha256": "53e98a71231d849e65fa9b7e8cca381eef387bf67b428836f82c3ae107a32160",
+          "status": "PASS_SOURCE_REVIEWED_VISIBLE_SCOPE_WITH_AUTHORED_ESTIMATES",
+          "finalAssets": 18,
+          "artifactClosure": [
+            {
+              "file": "LICENSE-M5Stack.txt",
+              "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+              "bytes": 1063,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "bottom-label.webp",
+              "sha256": "181bfc68656778104f8eea4c51ca047c480cedee71bdec514ca42829fb8982ed",
+              "bytes": 23018,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "dimensions-pdf.pdf",
+              "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+              "bytes": 91426,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "dimensions.png",
+              "sha256": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+              "bytes": 504069,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "docs.html",
+              "sha256": "6875ace517a00363d1473de693765547630dbb46d7e7a9d6d980353d77f67b5e",
+              "bytes": 142627,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "front-label.webp",
+              "sha256": "1534c2271e71f690c853b0ed9a19c574e7b921436c2ce72477bbcb4658ece1e1",
+              "bytes": 7792,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "geometry.bin",
+              "sha256": "6c3f7de741dcc440ea70e36988d6bf0e02869d4ad0b7f15c0b03b18dbbd7fa8b",
+              "bytes": 674424,
+              "origin": "payload"
+            },
+            {
+              "file": "model-plan.json",
+              "sha256": "ac6ba2549e7c6a04c59c1ba88f5607d941e3a313e149155cf61b1539e93306d8",
+              "bytes": 198878,
+              "origin": "payload"
+            },
+            {
+              "file": "reference-back-normalized.webp",
+              "sha256": "37be0f039b8f45564acd20727152d4d6312fab319250be7ada77ed48e675b75e",
+              "bytes": 236906,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-0.jpg",
+              "sha256": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+              "bytes": 742833,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-1.jpg",
+              "sha256": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+              "bytes": 207880,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-3.jpg",
+              "sha256": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+              "bytes": 307278,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-6.jpg",
+              "sha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+              "bytes": 231503,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-7.jpg",
+              "sha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+              "bytes": 318189,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-8.jpg",
+              "sha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+              "bytes": 257358,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "schematic-pdf.pdf",
+              "sha256": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+              "bytes": 383318,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "schematic.png",
+              "sha256": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+              "bytes": 721957,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "shop.json",
+              "sha256": "1cc4b1d54500a64a77c8da650c1a45009c435b66459400b1ec80d643a6ff81b9",
+              "bytes": 19393,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "side-label.webp",
+              "sha256": "1c72a9cc98a7895643ecf9e09a578762dca2efba450c13d278b3a0258a5061b3",
+              "bytes": 42402,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "source.stl",
+              "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+              "bytes": 384484,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "observed-spa06-metal-top.webp",
+              "sha256": "2ed10f17be15bca29a669470442c31823019faafe3bcb60b6d86e54498d97311",
+              "bytes": 2716,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-aht20-metal-top.webp",
+              "sha256": "956bd32542a7bbf9f4291e4cd42118f8a438b3f199799acbc70d2086f023f420",
+              "bytes": 6492,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-sensor-window-floor.webp",
+              "sha256": "7b27b4b1a586dce68d29d12d7f3639d35d82db8107ac49020a4dd921c48ee768",
+              "bytes": 20088,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-large-front.webp",
+              "sha256": "4304304c6628b1f8367546849684005d29291f79c02b92fff469c7bd1b5d5722",
+              "bytes": 13506,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-large-back.webp",
+              "sha256": "2fa04de8989d5b9a1d591379ee6c0e487eee405fafce28cffd3e0ee53e883442",
+              "bytes": 14042,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-small-nx-front.webp",
+              "sha256": "763e2389fdb93a1b1e58584de84e980e2892dbf390193d777e28bfb54433a08e",
+              "bytes": 4204,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-small-px-front.webp",
+              "sha256": "52d9ca114711966c0ec1f05ca366b44e50b24ee9c6c344e0fb51528f3b49dc91",
+              "bytes": 3842,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-small-nx-back.webp",
+              "sha256": "77bf8ccd9bb3d1d7830df69d609b2ae74938f16349f97b5df9c5ff3fb1f89812",
+              "bytes": 3942,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-small-px-back.webp",
+              "sha256": "dc5042d94a45d72019303b45ea41321f02134247e51bb51d0b37717289ece3b9",
+              "bytes": 3910,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-lower-window-front-in.webp",
+              "sha256": "73294d06e0e92c34a72093e4360f4ac89d76792df422b3965d9f4937ae5ff6c6",
+              "bytes": 1542,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-lower-window-front-out.webp",
+              "sha256": "23e2c052e767417fe3b6d760e2b5f74e728cff58b4c034361ee502f59ff4aa0a",
+              "bytes": 1594,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-lower-window-back-out.webp",
+              "sha256": "3ba40884c9999b88a48cd38bb177ab8261a9b480c7bb67d8ea04830d27a65147",
+              "bytes": 1484,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-lower-window-back-in.webp",
+              "sha256": "d0133bcf980e110aaad9a50c15996dda6afeb6f2181d69bea9089fa98e5811ed",
+              "bytes": 1484,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-input-end-gray-face.webp",
+              "sha256": "caa1cfa7f395b5db11dd8118716f748f2ee2b2d50f0cee284b0638d351508c52",
+              "bytes": 5514,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-back-m5-relief.webp",
+              "sha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+              "bytes": 37182,
+              "origin": "payload"
+            }
+          ],
+          "originalBinaryPrefixBytes": 377568,
+          "ownNativeShellTrianglesRetained": 3844,
+          "nativeSourceVertexMaxErrorMm": 0,
+          "originalOwnWhiteCommercialLedgeRetained": true,
+          "originalRootNonRepairFieldsDeepEqual": true,
+          "originalPlanFieldsRetained": true,
+          "nativeCaseAndMouthGeometryNormalsUnchanged": true,
+          "originalCadMatrixRetained": true,
+          "actualFactoryPoses": 16,
+          "realSceneViewSelections": 4,
+          "pairRejectedIdenticallyBeforeAfter": true,
+          "finiteContexts": 246,
+          "visibleMouthRays": 2214,
+          "sourceVisibleFitRays": 115,
+          "sourceSurfaceGpuContexts": 117,
+          "allCentreRayDifferencesHaveOwnVisible4x4Coverage": true,
+          "independentFresh18AssetsByteExact": true,
+          "sourceCaptures": 22,
+          "newElectricalOrRuntimePermission": false,
+          "requiredFactorySha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21",
+          "actualRuntimeSources": [
+            {
+              "path": "web/platform/app.js",
+              "bytes": 129362,
+              "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+            },
+            {
+              "path": "web/platform/accessory-view.js",
+              "bytes": 6757,
+              "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+            },
+            {
+              "path": "web/platform/assembly.js",
+              "bytes": 21498,
+              "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+            },
+            {
+              "path": "web/platform/assembly-picker.js",
+              "bytes": 6305,
+              "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+            },
+            {
+              "path": "web/platform/assembly-preview.js",
+              "bytes": 33662,
+              "sha256": "254f4815026d17e3d00d2d6aa6253d6735ee5816943392143b31387b44dc7028"
+            },
+            {
+              "path": "web/platform/scene-view.js",
+              "bytes": 62570,
+              "sha256": "af949f2cfb2151c1be05c586cbfa210a1f6d0adfc7a10096feebe8306253a917"
+            },
+            {
+              "path": "web/platform/viewer-camera.js",
+              "bytes": 14170,
+              "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+            },
+            {
+              "path": "web/platform/scene-interaction.js",
+              "bytes": 9124,
+              "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+            },
+            {
+              "path": "web/platform/manufacturer-model.js",
+              "bytes": 41973,
+              "sha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21"
+            },
+            {
+              "path": "web/platform/model-port-anchors.js",
+              "bytes": 3352,
+              "sha256": "7c3fe54697dc1979320d9e510c27f205ae0a8ca4b958522560cbf936b1831ef5"
+            },
+            {
+              "path": "web/platform/model-inspection.js",
+              "bytes": 5450,
+              "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+            },
+            {
+              "path": "web/platform/brand-assets.js",
+              "bytes": 11546,
+              "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+            },
+            {
+              "path": "web/platform/brand-asset-config.js",
+              "bytes": 119,
+              "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+            }
+          ],
+          "knownVisibleMissingInReviewedPhotographedScope": [],
+          "limits": [
+            "Opposite endgray content not independentlyphotographed: photo10/12 are identical, no mirroredgray material.",
+            "Installedsensor/observedfloorZ±1mm, sourcecropXY±.4mm, unknownPCB/carrier depths and separation22/-8mm travel are authoredestimates, not vendor assembly tolerances.",
+            "Exact hidden packageMEMS, sensorboardcontinuation/attachment, pin1/keyedmating and realrelease remain unverified; these are separatefrom reviewedwebsite visible scope.",
+            "No STM32/Chain/environmental/altitude/RGB execution or new externalI2C route."
+          ]
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "u234-photo-0-recheck-20261202",
+        "u234-photo-6-recheck-20261202",
+        "u234-photo-7-recheck-20261202",
+        "u234-photo-8-recheck-20261202",
+        "u234-dimensions-pdf-recheck-20261202",
+        "u234-manufacturer-cad-recheck-20261202",
+        "u234-schematic-pdf-recheck-20261202",
+        "u234-linked-aht20-datasheet-en-recheck-20261202",
+        "u234-linked-spa06-datasheet-recheck-20261202",
+        "u234-linked-photo-10-recheck-20261202",
+        "u234-linked-photo-11-recheck-20261202"
+      ],
+      "method": "Own native STL components0/2 directmatrix vertex comparison and untouchedbinaryprefix, ownsource top/front/back/bottom alignment, packagefigure dimensions and ventrotation, sourceRGBonly visibleobservations. Actualrenderer/closure guards are separate fixedreceipts.",
+      "uncertainty": "Vendor nominal packages:SPA06 2.5x2.0±.1mm andheight.95±.05mm, AHT20 3x3x1mm per Figure1 withstated±.1mm generallegend. InstalledZ±1mm/photoXY±.4mm are authoredestimates, not vendorassembly tolerances. Whitecommercialledge hiddenattachment/boardoutline/MEMS/release unknown."
+    },
+    {
+      "id": "u234-internal-i2c-pinmap-source-conflict-20261202",
+      "label": "官网SPA06针名行与同SKU原理图不一致：按实际网标登记内部I2C",
+      "value": {
+        "officialDocTable": {
+          "PA12": "SPA06 SCK",
+          "PA11": "SPA06 SDI"
+        },
+        "sameSkuSchematic": {
+          "PA12_U2pin19": "I2C_SDA → SPA06 U3 SDI pin3 / AHT20 U5 SDA pin4",
+          "PA11_U2pin18": "I2C_SCL → SPA06 U3 SCK pin4 / AHT20 U5 SCL pin3"
+        },
+        "conclusion": "Official PinMap SPA06 row reverses SCK/SDI relative sameSKU schematic net labels. Retain both rawsources and record schematicnet mapping as current source-bound observation; no externalbus permission.",
+        "sourceIds": [
+          "u234-docs-recheck-20261202",
+          "u234-schematic-pdf-recheck-20261202"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "u234-docs-recheck-20261202",
+        "u234-schematic-pdf-recheck-20261202"
+      ],
+      "method": "Read samefixedschematic U2 pins19/18 netlabels andU3 pins3/4, compare officialdoc PinMapSPA06row; do not infer from extracted adjacenttext or export internalbus as externalChainroute.",
+      "uncertainty": "Exactsource named-net discrepancy only. Manufacturerconfirmation/revision difference unresolved, no actualhardwareexecution or permission asserted."
+    },
+    {
+      "id": "u234-frozen-source-observation-model-binding-20261202",
+      "label": "本SKU来源观察与派生模型及全部原始文件闭包绑定",
+      "value": {
+        "kind": "project-derived-model-binding-not-manufacturer-raw-asset",
+        "finalModelSha256": "53e98a71231d849e65fa9b7e8cca381eef387bf67b428836f82c3ae107a32160",
+        "finalLoaderAssets": [
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/model.json",
+            "sha256": "53e98a71231d849e65fa9b7e8cca381eef387bf67b428836f82c3ae107a32160",
+            "bytes": 81683
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/model-plan.json",
+            "sha256": "ac6ba2549e7c6a04c59c1ba88f5607d941e3a313e149155cf61b1539e93306d8",
+            "bytes": 198878
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/geometry.bin",
+            "sha256": "6c3f7de741dcc440ea70e36988d6bf0e02869d4ad0b7f15c0b03b18dbbd7fa8b",
+            "bytes": 674424
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-spa06-metal-top.webp",
+            "sha256": "2ed10f17be15bca29a669470442c31823019faafe3bcb60b6d86e54498d97311",
+            "bytes": 2716
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-aht20-metal-top.webp",
+            "sha256": "956bd32542a7bbf9f4291e4cd42118f8a438b3f199799acbc70d2086f023f420",
+            "bytes": 6492
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-sensor-window-floor.webp",
+            "sha256": "7b27b4b1a586dce68d29d12d7f3639d35d82db8107ac49020a4dd921c48ee768",
+            "bytes": 20088
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-front.webp",
+            "sha256": "4304304c6628b1f8367546849684005d29291f79c02b92fff469c7bd1b5d5722",
+            "bytes": 13506
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-back.webp",
+            "sha256": "2fa04de8989d5b9a1d591379ee6c0e487eee405fafce28cffd3e0ee53e883442",
+            "bytes": 14042
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-front.webp",
+            "sha256": "763e2389fdb93a1b1e58584de84e980e2892dbf390193d777e28bfb54433a08e",
+            "bytes": 4204
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-front.webp",
+            "sha256": "52d9ca114711966c0ec1f05ca366b44e50b24ee9c6c344e0fb51528f3b49dc91",
+            "bytes": 3842
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-back.webp",
+            "sha256": "77bf8ccd9bb3d1d7830df69d609b2ae74938f16349f97b5df9c5ff3fb1f89812",
+            "bytes": 3942
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-back.webp",
+            "sha256": "dc5042d94a45d72019303b45ea41321f02134247e51bb51d0b37717289ece3b9",
+            "bytes": 3910
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-in.webp",
+            "sha256": "73294d06e0e92c34a72093e4360f4ac89d76792df422b3965d9f4937ae5ff6c6",
+            "bytes": 1542
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-out.webp",
+            "sha256": "23e2c052e767417fe3b6d760e2b5f74e728cff58b4c034361ee502f59ff4aa0a",
+            "bytes": 1594
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-out.webp",
+            "sha256": "3ba40884c9999b88a48cd38bb177ab8261a9b480c7bb67d8ea04830d27a65147",
+            "bytes": 1484
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-in.webp",
+            "sha256": "d0133bcf980e110aaad9a50c15996dda6afeb6f2181d69bea9089fa98e5811ed",
+            "bytes": 1484
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-input-end-gray-face.webp",
+            "sha256": "caa1cfa7f395b5db11dd8118716f748f2ee2b2d50f0cee284b0638d351508c52",
+            "bytes": 5514
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-back-m5-relief.webp",
+            "sha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+            "bytes": 37182
+          }
+        ],
+        "artifactClosure": [
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/LICENSE-M5Stack.txt",
+            "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "bytes": 1063,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/LICENSE-M5Stack.txt"
+            },
+            "modelDeclaredSha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/bottom-label.webp",
+            "sha256": "181bfc68656778104f8eea4c51ca047c480cedee71bdec514ca42829fb8982ed",
+            "bytes": 23018,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/bottom-label.webp"
+            },
+            "modelDeclaredSha256": "181bfc68656778104f8eea4c51ca047c480cedee71bdec514ca42829fb8982ed",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/dimensions-pdf.pdf",
+            "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+            "bytes": 91426,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/dimensions-pdf.pdf"
+            },
+            "modelDeclaredSha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/dimensions.png",
+            "sha256": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+            "bytes": 504069,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/dimensions.png"
+            },
+            "modelDeclaredSha256": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/docs.html",
+            "sha256": "6875ace517a00363d1473de693765547630dbb46d7e7a9d6d980353d77f67b5e",
+            "bytes": 142627,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/docs.html"
+            },
+            "modelDeclaredSha256": "6875ace517a00363d1473de693765547630dbb46d7e7a9d6d980353d77f67b5e",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/front-label.webp",
+            "sha256": "1534c2271e71f690c853b0ed9a19c574e7b921436c2ce72477bbcb4658ece1e1",
+            "bytes": 7792,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/front-label.webp"
+            },
+            "modelDeclaredSha256": "1534c2271e71f690c853b0ed9a19c574e7b921436c2ce72477bbcb4658ece1e1",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/geometry.bin",
+            "sha256": "6c3f7de741dcc440ea70e36988d6bf0e02869d4ad0b7f15c0b03b18dbbd7fa8b",
+            "bytes": 674424,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/geometry.bin"
+            },
+            "modelDeclaredSha256": "6c3f7de741dcc440ea70e36988d6bf0e02869d4ad0b7f15c0b03b18dbbd7fa8b",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/model-plan.json",
+            "sha256": "ac6ba2549e7c6a04c59c1ba88f5607d941e3a313e149155cf61b1539e93306d8",
+            "bytes": 198878,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/model-plan.json"
+            },
+            "modelDeclaredSha256": "ac6ba2549e7c6a04c59c1ba88f5607d941e3a313e149155cf61b1539e93306d8",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-back-normalized.webp",
+            "sha256": "37be0f039b8f45564acd20727152d4d6312fab319250be7ada77ed48e675b75e",
+            "bytes": 236906,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-back-normalized.webp"
+            },
+            "modelDeclaredSha256": "37be0f039b8f45564acd20727152d4d6312fab319250be7ada77ed48e675b75e",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-0.jpg",
+            "sha256": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+            "bytes": 742833,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-0.jpg"
+            },
+            "modelDeclaredSha256": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-1.jpg",
+            "sha256": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+            "bytes": 207880,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-1.jpg"
+            },
+            "modelDeclaredSha256": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-3.jpg",
+            "sha256": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+            "bytes": 307278,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-3.jpg"
+            },
+            "modelDeclaredSha256": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-6.jpg",
+            "sha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+            "bytes": 231503,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-6.jpg"
+            },
+            "modelDeclaredSha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-7.jpg",
+            "sha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+            "bytes": 318189,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-7.jpg"
+            },
+            "modelDeclaredSha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-8.jpg",
+            "sha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+            "bytes": 257358,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-8.jpg"
+            },
+            "modelDeclaredSha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/schematic-pdf.pdf",
+            "sha256": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+            "bytes": 383318,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/schematic-pdf.pdf"
+            },
+            "modelDeclaredSha256": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/schematic.png",
+            "sha256": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+            "bytes": 721957,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/schematic.png"
+            },
+            "modelDeclaredSha256": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/shop.json",
+            "sha256": "1cc4b1d54500a64a77c8da650c1a45009c435b66459400b1ec80d643a6ff81b9",
+            "bytes": 19393,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/shop.json"
+            },
+            "modelDeclaredSha256": "1cc4b1d54500a64a77c8da650c1a45009c435b66459400b1ec80d643a6ff81b9",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/side-label.webp",
+            "sha256": "1c72a9cc98a7895643ecf9e09a578762dca2efba450c13d278b3a0258a5061b3",
+            "bytes": 42402,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/side-label.webp"
+            },
+            "modelDeclaredSha256": "1c72a9cc98a7895643ecf9e09a578762dca2efba450c13d278b3a0258a5061b3",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/source.stl",
+            "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+            "bytes": 384484,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/source.stl"
+            },
+            "modelDeclaredSha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-spa06-metal-top.webp",
+            "sha256": "2ed10f17be15bca29a669470442c31823019faafe3bcb60b6d86e54498d97311",
+            "bytes": 2716,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-spa06-metal-top.webp"
+            },
+            "modelDeclaredSha256": "2ed10f17be15bca29a669470442c31823019faafe3bcb60b6d86e54498d97311",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-aht20-metal-top.webp",
+            "sha256": "956bd32542a7bbf9f4291e4cd42118f8a438b3f199799acbc70d2086f023f420",
+            "bytes": 6492,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-aht20-metal-top.webp"
+            },
+            "modelDeclaredSha256": "956bd32542a7bbf9f4291e4cd42118f8a438b3f199799acbc70d2086f023f420",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-sensor-window-floor.webp",
+            "sha256": "7b27b4b1a586dce68d29d12d7f3639d35d82db8107ac49020a4dd921c48ee768",
+            "bytes": 20088,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-sensor-window-floor.webp"
+            },
+            "modelDeclaredSha256": "7b27b4b1a586dce68d29d12d7f3639d35d82db8107ac49020a4dd921c48ee768",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-front.webp",
+            "sha256": "4304304c6628b1f8367546849684005d29291f79c02b92fff469c7bd1b5d5722",
+            "bytes": 13506,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-front.webp"
+            },
+            "modelDeclaredSha256": "4304304c6628b1f8367546849684005d29291f79c02b92fff469c7bd1b5d5722",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-back.webp",
+            "sha256": "2fa04de8989d5b9a1d591379ee6c0e487eee405fafce28cffd3e0ee53e883442",
+            "bytes": 14042,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-back.webp"
+            },
+            "modelDeclaredSha256": "2fa04de8989d5b9a1d591379ee6c0e487eee405fafce28cffd3e0ee53e883442",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-front.webp",
+            "sha256": "763e2389fdb93a1b1e58584de84e980e2892dbf390193d777e28bfb54433a08e",
+            "bytes": 4204,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-front.webp"
+            },
+            "modelDeclaredSha256": "763e2389fdb93a1b1e58584de84e980e2892dbf390193d777e28bfb54433a08e",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-front.webp",
+            "sha256": "52d9ca114711966c0ec1f05ca366b44e50b24ee9c6c344e0fb51528f3b49dc91",
+            "bytes": 3842,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-front.webp"
+            },
+            "modelDeclaredSha256": "52d9ca114711966c0ec1f05ca366b44e50b24ee9c6c344e0fb51528f3b49dc91",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-back.webp",
+            "sha256": "77bf8ccd9bb3d1d7830df69d609b2ae74938f16349f97b5df9c5ff3fb1f89812",
+            "bytes": 3942,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-back.webp"
+            },
+            "modelDeclaredSha256": "77bf8ccd9bb3d1d7830df69d609b2ae74938f16349f97b5df9c5ff3fb1f89812",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-back.webp",
+            "sha256": "dc5042d94a45d72019303b45ea41321f02134247e51bb51d0b37717289ece3b9",
+            "bytes": 3910,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-back.webp"
+            },
+            "modelDeclaredSha256": "dc5042d94a45d72019303b45ea41321f02134247e51bb51d0b37717289ece3b9",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-in.webp",
+            "sha256": "73294d06e0e92c34a72093e4360f4ac89d76792df422b3965d9f4937ae5ff6c6",
+            "bytes": 1542,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-in.webp"
+            },
+            "modelDeclaredSha256": "73294d06e0e92c34a72093e4360f4ac89d76792df422b3965d9f4937ae5ff6c6",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-out.webp",
+            "sha256": "23e2c052e767417fe3b6d760e2b5f74e728cff58b4c034361ee502f59ff4aa0a",
+            "bytes": 1594,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-out.webp"
+            },
+            "modelDeclaredSha256": "23e2c052e767417fe3b6d760e2b5f74e728cff58b4c034361ee502f59ff4aa0a",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-out.webp",
+            "sha256": "3ba40884c9999b88a48cd38bb177ab8261a9b480c7bb67d8ea04830d27a65147",
+            "bytes": 1484,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-out.webp"
+            },
+            "modelDeclaredSha256": "3ba40884c9999b88a48cd38bb177ab8261a9b480c7bb67d8ea04830d27a65147",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-in.webp",
+            "sha256": "d0133bcf980e110aaad9a50c15996dda6afeb6f2181d69bea9089fa98e5811ed",
+            "bytes": 1484,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-in.webp"
+            },
+            "modelDeclaredSha256": "d0133bcf980e110aaad9a50c15996dda6afeb6f2181d69bea9089fa98e5811ed",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-input-end-gray-face.webp",
+            "sha256": "caa1cfa7f395b5db11dd8118716f748f2ee2b2d50f0cee284b0638d351508c52",
+            "bytes": 5514,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-input-end-gray-face.webp"
+            },
+            "modelDeclaredSha256": "caa1cfa7f395b5db11dd8118716f748f2ee2b2d50f0cee284b0638d351508c52",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-back-m5-relief.webp",
+            "sha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+            "bytes": 37182,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-back-m5-relief.webp"
+            },
+            "modelDeclaredSha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+            "matches": true
+          }
+        ],
+        "sourcePlans": [
+          {
+            "path": "inputs/u234-change-plan.json",
+            "sha256": "86baf43546fa48a552f70a5b83b0f579a52f3d634d5389d881db11331c5ee045",
+            "bytes": 151739,
+            "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+            "originalPath": "docs/platform/evidence/ports-m5stack-20261201/u234-change-plan.json"
+          }
+        ],
+        "currentHeadSemantics": "Current project-derived loader binding supersedes earlier current-model snapshot claims only. All older source measurements/facts/runtime/rawassets remain unchanged as historical receipts.",
+        "frozenObservationFactIds": [
+          "u234-source-bound-visible-mouth-sensor-case-review-20261202",
+          "u234-internal-i2c-pinmap-source-conflict-20261202"
+        ],
+        "negativeResults": [
+          "u234-old-shop-source-negative.json",
+          "u234-duplicate-end-image-negative.json"
+        ],
+        "evidenceCorrection": null,
+        "newElectricalOrRuntimePermission": false,
+        "requiredSharedFactorySha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21",
+        "sharedCandidateCentrallyAdopted": false,
+        "actualRuntimeSources": [
+          {
+            "path": "web/platform/app.js",
+            "bytes": 129362,
+            "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+          },
+          {
+            "path": "web/platform/accessory-view.js",
+            "bytes": 6757,
+            "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+          },
+          {
+            "path": "web/platform/assembly.js",
+            "bytes": 21498,
+            "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+          },
+          {
+            "path": "web/platform/assembly-picker.js",
+            "bytes": 6305,
+            "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+          },
+          {
+            "path": "web/platform/assembly-preview.js",
+            "bytes": 33662,
+            "sha256": "254f4815026d17e3d00d2d6aa6253d6735ee5816943392143b31387b44dc7028"
+          },
+          {
+            "path": "web/platform/scene-view.js",
+            "bytes": 62570,
+            "sha256": "af949f2cfb2151c1be05c586cbfa210a1f6d0adfc7a10096feebe8306253a917"
+          },
+          {
+            "path": "web/platform/viewer-camera.js",
+            "bytes": 14170,
+            "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+          },
+          {
+            "path": "web/platform/scene-interaction.js",
+            "bytes": 9124,
+            "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+          },
+          {
+            "path": "web/platform/manufacturer-model.js",
+            "bytes": 41973,
+            "sha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21"
+          },
+          {
+            "path": "web/platform/model-port-anchors.js",
+            "bytes": 3352,
+            "sha256": "7c3fe54697dc1979320d9e510c27f205ae0a8ca4b958522560cbf936b1831ef5"
+          },
+          {
+            "path": "web/platform/model-inspection.js",
+            "bytes": 5450,
+            "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+          },
+          {
+            "path": "web/platform/brand-assets.js",
+            "bytes": 11546,
+            "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+          },
+          {
+            "path": "web/platform/brand-asset-config.js",
+            "bytes": 119,
+            "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+          }
+        ],
+        "userVisualScope": "Source-bound model andphysicalmouth observations plus retainedactualvisible/estimated limitations. Pin1, firmwareexecution or manufacturingcertification are separate scopes, not prerequisites for visualtaskcompletion."
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "u234-photo-0-recheck-20261202",
+        "u234-photo-6-recheck-20261202",
+        "u234-photo-7-recheck-20261202",
+        "u234-photo-8-recheck-20261202",
+        "u234-dimensions-pdf-recheck-20261202",
+        "u234-manufacturer-cad-recheck-20261202",
+        "u234-schematic-pdf-recheck-20261202",
+        "u234-linked-aht20-datasheet-en-recheck-20261202",
+        "u234-linked-spa06-datasheet-recheck-20261202",
+        "u234-linked-photo-10-recheck-20261202",
+        "u234-linked-photo-11-recheck-20261202",
+        "u234-docs-recheck-20261202"
+      ],
+      "method": "ComputeSHA256 andbytes of exactfixedcommit loaderfiles andeverymodel.artifacts reference, inheritingunchangedfiles onlyfrom coree6977a60 pinnedM5material objects. Bindprojectderived observationmetadata to primarymanufacturer capture IDs; no derivedmodel insertedin rawassets.",
+      "uncertainty": "Cryptographicbyteidentity exact; numericgeometry/photo uncertainty remains in individualfrozen facts. No physicalmanufacturingtolerance or firmwareexecution measurement asserted."
+    },
+    {
+      "id": "u234-native-funnel-premise-correction-model-binding-20261202",
+      "label": "更正额外白填层的旧依据，绑定原生漏斗与内座约束后的模型",
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "u234-manufacturer-cad-recheck-20261202",
+        "u234-dimensions-pdf-recheck-20261202",
+        "u234-photo-6-recheck-20261202"
+      ],
+      "method": "Read ownnativecap triangle sections independently from exact3944 bytes andsourceSTL: existing6.8x4.8minimum aperture atZ12.502, continuousfunnel toouter12.628x10.628atZ15.8. Removeunsupportedwhitefiller, translatepackage solidsZ-.9 retainingXY/nominals/vents/UV, register finiteobservationcarrier atnativeinnerdatum12.5. Computeallactualafterfile hashes/35artifacts from fixedGit/pinnedmaterials; appendmodelbinding in legalfactvalue, not rawassets.",
+      "uncertainty": "NativeCAD sections exacttofloat32 source precision. Installedsensor/PCBheight is authoredCAD-datum registration±1mm, not manufacturerheight/mount tolerance. Datasheet nominalpackage dimensions remainunchanged. Oldcommonlabelrasterbias is separate andnot solvedby a paper/camera workaround.",
+      "value": {
+        "kind": "project-derived-model-binding-and-source-premise-correction-not-manufacturer-raw-asset",
+        "supersedes": [
+          {
+            "factId": "u234-source-bound-visible-mouth-sensor-case-review-20261202",
+            "scope": "Old larger-printable-hole/extra-whitefill premise and authoredsensorbaseZ13.4/currentmodel claims only; correctpackage nominaldimensions/sourceRGB/port andschematicfacts remain retained."
+          },
+          {
+            "factId": "u234-frozen-source-observation-model-binding-20261202",
+            "scope": "Previous currentloader snapshot model53e98a… only. Oldhashes/facts remain exacthistorical receipts."
+          }
+        ],
+        "oldModelSha256": "53e98a71231d849e65fa9b7e8cca381eef387bf67b428836f82c3ae107a32160",
+        "finalModelSha256": "a891e7340b86128b7511bf039bc531484d6f98548cf7c1e6c12ffbd7124a498e",
+        "sourceCorrectionPlan": {
+          "commit": "204aaeb952ed6c6a76e732510b5bc55e6fa02204",
+          "path": "docs/platform/evidence/ports-m5stack-20261201/u234-native-funnel-after-change-plan.json",
+          "sha256": "488c617f06381de53d14beef91b76cb57daf05a41edde0fc1526adc9d789c994"
+        },
+        "nativeSourceProof": {
+          "commit": "35194bcfb182906ac71ff9f879fe9be6f043bec7",
+          "path": "docs/platform/evidence/ports-m5stack-20261201/u234-native-funnel-source-check.json",
+          "sha256": "f736e4c3c826ad648a21bba6e21a5e06cbe72f7399e8092665f49f105f96f3b3",
+          "nativeMinimumApertureMm": [
+            6.8,
+            4.8
+          ],
+          "sections": [
+            {
+              "zMm": 12.502,
+              "nativeApertureXYBoundsMm": [
+                -3.40005,
+                -2.39936,
+                3.40004,
+                2.40069
+              ],
+              "nativeApertureWidthHeightMm": [
+                6.80009,
+                4.800050000000001
+              ],
+              "areaMm2": 32.39069673034999
+            },
+            {
+              "zMm": 12.505,
+              "nativeApertureXYBoundsMm": [
+                -3.40016,
+                -2.39947,
+                3.40014,
+                2.4008
+              ],
+              "nativeApertureWidthHeightMm": [
+                6.8003,
+                4.800269999999999
+              ],
+              "areaMm2": 32.39319697719999
+            },
+            {
+              "zMm": 13.4,
+              "nativeApertureXYBoundsMm": [
+                -3.82883,
+                -2.82756,
+                3.82881,
+                2.82967
+              ],
+              "nativeApertureWidthHeightMm": [
+                7.65764,
+                5.65723
+              ],
+              "areaMm2": 42.529821003950005
+            },
+            {
+              "zMm": 14.8,
+              "nativeApertureXYBoundsMm": [
+                -5.27858,
+                -4.27701,
+                5.27856,
+                4.27971
+              ],
+              "nativeApertureWidthHeightMm": [
+                10.55714,
+                8.556719999999999
+              ],
+              "areaMm2": 85.04755594514998
+            },
+            {
+              "zMm": 15.8,
+              "nativeApertureXYBoundsMm": [
+                -6.31411,
+                -5.31232,
+                6.31409,
+                5.31545
+              ],
+              "nativeApertureWidthHeightMm": [
+                12.6282,
+                10.62777
+              ],
+              "areaMm2": 123.27248450314998
+            }
+          ]
+        },
+        "removedUnsupportedAuthoredPart": "env-visible-window-bezel",
+        "nativeSourceTrianglesRetained": 3844,
+        "old3944BinaryPrefixRetainedBytes": 674424,
+        "authoredObservedFloorZmm": 12.5,
+        "newFiniteObservationCarrierMm": [
+          8,
+          6
+        ],
+        "photoObservedPhysicalBoundsMm": [
+          6.8,
+          4.8
+        ],
+        "sensorTranslationMm": [
+          0,
+          0,
+          -0.9
+        ],
+        "allPackageDimensionsXyVentsSourceUvAndImagesRetained": true,
+        "allPortsGraphPinsProtocolsRuntimeUnchanged": true,
+        "finalLoaderAssets": [
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/model.json",
+            "sha256": "a891e7340b86128b7511bf039bc531484d6f98548cf7c1e6c12ffbd7124a498e",
+            "bytes": 82426
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/model-plan.json",
+            "sha256": "49b1934ce3f08e360503983fb55aa4445d3d1c565fc609750a79ebb575fd5206",
+            "bytes": 217496
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/geometry.bin",
+            "sha256": "cb8d8d6bf38800e9c24d3367307586ccbde362b1e1da1c7128ded1af1c3e0969",
+            "bytes": 885096
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-spa06-metal-top.webp",
+            "sha256": "2ed10f17be15bca29a669470442c31823019faafe3bcb60b6d86e54498d97311",
+            "bytes": 2716
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-aht20-metal-top.webp",
+            "sha256": "956bd32542a7bbf9f4291e4cd42118f8a438b3f199799acbc70d2086f023f420",
+            "bytes": 6492
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-sensor-window-floor.webp",
+            "sha256": "7b27b4b1a586dce68d29d12d7f3639d35d82db8107ac49020a4dd921c48ee768",
+            "bytes": 20088
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-front.webp",
+            "sha256": "4304304c6628b1f8367546849684005d29291f79c02b92fff469c7bd1b5d5722",
+            "bytes": 13506
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-back.webp",
+            "sha256": "2fa04de8989d5b9a1d591379ee6c0e487eee405fafce28cffd3e0ee53e883442",
+            "bytes": 14042
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-front.webp",
+            "sha256": "763e2389fdb93a1b1e58584de84e980e2892dbf390193d777e28bfb54433a08e",
+            "bytes": 4204
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-front.webp",
+            "sha256": "52d9ca114711966c0ec1f05ca366b44e50b24ee9c6c344e0fb51528f3b49dc91",
+            "bytes": 3842
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-back.webp",
+            "sha256": "77bf8ccd9bb3d1d7830df69d609b2ae74938f16349f97b5df9c5ff3fb1f89812",
+            "bytes": 3942
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-back.webp",
+            "sha256": "dc5042d94a45d72019303b45ea41321f02134247e51bb51d0b37717289ece3b9",
+            "bytes": 3910
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-in.webp",
+            "sha256": "73294d06e0e92c34a72093e4360f4ac89d76792df422b3965d9f4937ae5ff6c6",
+            "bytes": 1542
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-out.webp",
+            "sha256": "23e2c052e767417fe3b6d760e2b5f74e728cff58b4c034361ee502f59ff4aa0a",
+            "bytes": 1594
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-out.webp",
+            "sha256": "3ba40884c9999b88a48cd38bb177ab8261a9b480c7bb67d8ea04830d27a65147",
+            "bytes": 1484
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-in.webp",
+            "sha256": "d0133bcf980e110aaad9a50c15996dda6afeb6f2181d69bea9089fa98e5811ed",
+            "bytes": 1484
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-input-end-gray-face.webp",
+            "sha256": "caa1cfa7f395b5db11dd8118716f748f2ee2b2d50f0cee284b0638d351508c52",
+            "bytes": 5514
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-back-m5-relief.webp",
+            "sha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+            "bytes": 37182
+          }
+        ],
+        "allModelArtifacts": [
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/LICENSE-M5Stack.txt",
+            "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "bytes": 1063,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/LICENSE-M5Stack.txt"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/bottom-label.webp",
+            "sha256": "181bfc68656778104f8eea4c51ca047c480cedee71bdec514ca42829fb8982ed",
+            "bytes": 23018,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/bottom-label.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/dimensions-pdf.pdf",
+            "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+            "bytes": 91426,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/dimensions-pdf.pdf"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/dimensions.png",
+            "sha256": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+            "bytes": 504069,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/dimensions.png"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/docs.html",
+            "sha256": "6875ace517a00363d1473de693765547630dbb46d7e7a9d6d980353d77f67b5e",
+            "bytes": 142627,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/docs.html"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/front-label.webp",
+            "sha256": "1534c2271e71f690c853b0ed9a19c574e7b921436c2ce72477bbcb4658ece1e1",
+            "bytes": 7792,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/front-label.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/geometry.bin",
+            "sha256": "cb8d8d6bf38800e9c24d3367307586ccbde362b1e1da1c7128ded1af1c3e0969",
+            "bytes": 885096,
+            "origin": {
+              "kind": "source-corrected-after",
+              "commit": "204aaeb952ed6c6a76e732510b5bc55e6fa02204",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234-funnel-after/platform/assets/m5stack-chain-env-u234/geometry.bin"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/model-plan.json",
+            "sha256": "49b1934ce3f08e360503983fb55aa4445d3d1c565fc609750a79ebb575fd5206",
+            "bytes": 217496,
+            "origin": {
+              "kind": "source-corrected-after",
+              "commit": "204aaeb952ed6c6a76e732510b5bc55e6fa02204",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234-funnel-after/platform/assets/m5stack-chain-env-u234/model-plan.json"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-back-normalized.webp",
+            "sha256": "37be0f039b8f45564acd20727152d4d6312fab319250be7ada77ed48e675b75e",
+            "bytes": 236906,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-back-normalized.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-0.jpg",
+            "sha256": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+            "bytes": 742833,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-0.jpg"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-1.jpg",
+            "sha256": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+            "bytes": 207880,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-1.jpg"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-3.jpg",
+            "sha256": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+            "bytes": 307278,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-3.jpg"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-6.jpg",
+            "sha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+            "bytes": 231503,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-6.jpg"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-7.jpg",
+            "sha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+            "bytes": 318189,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-7.jpg"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-8.jpg",
+            "sha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+            "bytes": 257358,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/reference-photo-8.jpg"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/schematic-pdf.pdf",
+            "sha256": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+            "bytes": 383318,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/schematic-pdf.pdf"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/schematic.png",
+            "sha256": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+            "bytes": 721957,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/schematic.png"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/shop.json",
+            "sha256": "1cc4b1d54500a64a77c8da650c1a45009c435b66459400b1ec80d643a6ff81b9",
+            "bytes": 19393,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/shop.json"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/side-label.webp",
+            "sha256": "1c72a9cc98a7895643ecf9e09a578762dca2efba450c13d278b3a0258a5061b3",
+            "bytes": 42402,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/side-label.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/source.stl",
+            "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+            "bytes": 384484,
+            "origin": {
+              "kind": "pinned-e697-inherited",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-env-u234/source.stl"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-spa06-metal-top.webp",
+            "sha256": "2ed10f17be15bca29a669470442c31823019faafe3bcb60b6d86e54498d97311",
+            "bytes": 2716,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-spa06-metal-top.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-aht20-metal-top.webp",
+            "sha256": "956bd32542a7bbf9f4291e4cd42118f8a438b3f199799acbc70d2086f023f420",
+            "bytes": 6492,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-aht20-metal-top.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-sensor-window-floor.webp",
+            "sha256": "7b27b4b1a586dce68d29d12d7f3639d35d82db8107ac49020a4dd921c48ee768",
+            "bytes": 20088,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-sensor-window-floor.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-front.webp",
+            "sha256": "4304304c6628b1f8367546849684005d29291f79c02b92fff469c7bd1b5d5722",
+            "bytes": 13506,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-front.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-back.webp",
+            "sha256": "2fa04de8989d5b9a1d591379ee6c0e487eee405fafce28cffd3e0ee53e883442",
+            "bytes": 14042,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-large-back.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-front.webp",
+            "sha256": "763e2389fdb93a1b1e58584de84e980e2892dbf390193d777e28bfb54433a08e",
+            "bytes": 4204,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-front.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-front.webp",
+            "sha256": "52d9ca114711966c0ec1f05ca366b44e50b24ee9c6c344e0fb51528f3b49dc91",
+            "bytes": 3842,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-front.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-back.webp",
+            "sha256": "77bf8ccd9bb3d1d7830df69d609b2ae74938f16349f97b5df9c5ff3fb1f89812",
+            "bytes": 3942,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-nx-back.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-back.webp",
+            "sha256": "dc5042d94a45d72019303b45ea41321f02134247e51bb51d0b37717289ece3b9",
+            "bytes": 3910,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-under-bore-small-px-back.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-in.webp",
+            "sha256": "73294d06e0e92c34a72093e4360f4ac89d76792df422b3965d9f4937ae5ff6c6",
+            "bytes": 1542,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-in.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-out.webp",
+            "sha256": "23e2c052e767417fe3b6d760e2b5f74e728cff58b4c034361ee502f59ff4aa0a",
+            "bytes": 1594,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-lower-window-front-out.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-out.webp",
+            "sha256": "3ba40884c9999b88a48cd38bb177ab8261a9b480c7bb67d8ea04830d27a65147",
+            "bytes": 1484,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-out.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-in.webp",
+            "sha256": "d0133bcf980e110aaad9a50c15996dda6afeb6f2181d69bea9089fa98e5811ed",
+            "bytes": 1484,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-lower-window-back-in.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-input-end-gray-face.webp",
+            "sha256": "caa1cfa7f395b5db11dd8118716f748f2ee2b2d50f0cee284b0638d351508c52",
+            "bytes": 5514,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-input-end-gray-face.webp"
+            },
+            "matchesModelDeclared": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-env-u234/observed-back-m5-relief.webp",
+            "sha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+            "bytes": 37182,
+            "origin": {
+              "kind": "frozen3944",
+              "commit": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u234/platform/assets/m5stack-chain-env-u234/observed-back-m5-relief.webp"
+            },
+            "matchesModelDeclared": true
+          }
+        ],
+        "actualSourceFitValidation": {
+          "itemId": "m5stack-chain-env-u234",
+          "afterPatchOf": "3944ddb69d0f30fcb8e9f71e50c1beb721be7e79",
+          "modelSha256": "a891e7340b86128b7511bf039bc531484d6f98548cf7c1e6c12ffbd7124a498e",
+          "status": "PASS_NATIVE_FUNNEL_SOURCE_CORRECTION_WITH_PREEXISTING_COMMON_LABEL_RASTER_LIMIT",
+          "finalAssets": 3,
+          "artifactClosure": [
+            {
+              "file": "LICENSE-M5Stack.txt",
+              "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+              "bytes": 1063,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "bottom-label.webp",
+              "sha256": "181bfc68656778104f8eea4c51ca047c480cedee71bdec514ca42829fb8982ed",
+              "bytes": 23018,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "dimensions-pdf.pdf",
+              "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+              "bytes": 91426,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "dimensions.png",
+              "sha256": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+              "bytes": 504069,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "docs.html",
+              "sha256": "6875ace517a00363d1473de693765547630dbb46d7e7a9d6d980353d77f67b5e",
+              "bytes": 142627,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "front-label.webp",
+              "sha256": "1534c2271e71f690c853b0ed9a19c574e7b921436c2ce72477bbcb4658ece1e1",
+              "bytes": 7792,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "geometry.bin",
+              "sha256": "cb8d8d6bf38800e9c24d3367307586ccbde362b1e1da1c7128ded1af1c3e0969",
+              "bytes": 885096,
+              "origin": "new-after"
+            },
+            {
+              "file": "model-plan.json",
+              "sha256": "49b1934ce3f08e360503983fb55aa4445d3d1c565fc609750a79ebb575fd5206",
+              "bytes": 217496,
+              "origin": "new-after"
+            },
+            {
+              "file": "reference-back-normalized.webp",
+              "sha256": "37be0f039b8f45564acd20727152d4d6312fab319250be7ada77ed48e675b75e",
+              "bytes": 236906,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "reference-photo-0.jpg",
+              "sha256": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+              "bytes": 742833,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "reference-photo-1.jpg",
+              "sha256": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+              "bytes": 207880,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "reference-photo-3.jpg",
+              "sha256": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+              "bytes": 307278,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "reference-photo-6.jpg",
+              "sha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+              "bytes": 231503,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "reference-photo-7.jpg",
+              "sha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+              "bytes": 318189,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "reference-photo-8.jpg",
+              "sha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+              "bytes": 257358,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "schematic-pdf.pdf",
+              "sha256": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+              "bytes": 383318,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "schematic.png",
+              "sha256": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+              "bytes": 721957,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "shop.json",
+              "sha256": "1cc4b1d54500a64a77c8da650c1a45009c435b66459400b1ec80d643a6ff81b9",
+              "bytes": 19393,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "side-label.webp",
+              "sha256": "1c72a9cc98a7895643ecf9e09a578762dca2efba450c13d278b3a0258a5061b3",
+              "bytes": 42402,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "source.stl",
+              "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+              "bytes": 384484,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-spa06-metal-top.webp",
+              "sha256": "2ed10f17be15bca29a669470442c31823019faafe3bcb60b6d86e54498d97311",
+              "bytes": 2716,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-aht20-metal-top.webp",
+              "sha256": "956bd32542a7bbf9f4291e4cd42118f8a438b3f199799acbc70d2086f023f420",
+              "bytes": 6492,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-sensor-window-floor.webp",
+              "sha256": "7b27b4b1a586dce68d29d12d7f3639d35d82db8107ac49020a4dd921c48ee768",
+              "bytes": 20088,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-under-bore-large-front.webp",
+              "sha256": "4304304c6628b1f8367546849684005d29291f79c02b92fff469c7bd1b5d5722",
+              "bytes": 13506,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-under-bore-large-back.webp",
+              "sha256": "2fa04de8989d5b9a1d591379ee6c0e487eee405fafce28cffd3e0ee53e883442",
+              "bytes": 14042,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-under-bore-small-nx-front.webp",
+              "sha256": "763e2389fdb93a1b1e58584de84e980e2892dbf390193d777e28bfb54433a08e",
+              "bytes": 4204,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-under-bore-small-px-front.webp",
+              "sha256": "52d9ca114711966c0ec1f05ca366b44e50b24ee9c6c344e0fb51528f3b49dc91",
+              "bytes": 3842,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-under-bore-small-nx-back.webp",
+              "sha256": "77bf8ccd9bb3d1d7830df69d609b2ae74938f16349f97b5df9c5ff3fb1f89812",
+              "bytes": 3942,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-under-bore-small-px-back.webp",
+              "sha256": "dc5042d94a45d72019303b45ea41321f02134247e51bb51d0b37717289ece3b9",
+              "bytes": 3910,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-lower-window-front-in.webp",
+              "sha256": "73294d06e0e92c34a72093e4360f4ac89d76792df422b3965d9f4937ae5ff6c6",
+              "bytes": 1542,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-lower-window-front-out.webp",
+              "sha256": "23e2c052e767417fe3b6d760e2b5f74e728cff58b4c034361ee502f59ff4aa0a",
+              "bytes": 1594,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-lower-window-back-out.webp",
+              "sha256": "3ba40884c9999b88a48cd38bb177ab8261a9b480c7bb67d8ea04830d27a65147",
+              "bytes": 1484,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-lower-window-back-in.webp",
+              "sha256": "d0133bcf980e110aaad9a50c15996dda6afeb6f2181d69bea9089fa98e5811ed",
+              "bytes": 1484,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-input-end-gray-face.webp",
+              "sha256": "caa1cfa7f395b5db11dd8118716f748f2ee2b2d50f0cee284b0638d351508c52",
+              "bytes": 5514,
+              "origin": "exact3944-inherited"
+            },
+            {
+              "file": "observed-back-m5-relief.webp",
+              "sha256": "da4616c305d986e34a2fde550c6965a510b66eda53d2eef024ae7f8adb79f429",
+              "bytes": 37182,
+              "origin": "exact3944-inherited"
+            }
+          ],
+          "original3944BinaryPrefixBytes": 674424,
+          "removedPart": "env-visible-window-bezel",
+          "nativeShells3844TrianglesAndCadMatrixUntouched": true,
+          "sensorXyDimensionsNormalsTopologyAndImageUvRetained": true,
+          "sensorZTranslationMm": -0.9,
+          "authoredObservedFloorZmm": 12.5,
+          "newFiniteObservationCarrierMm": [
+            8,
+            6
+          ],
+          "currentPhotoObservedBoundsMm": [
+            6.8,
+            4.8
+          ],
+          "allImageFilesAndSourceTimesUntouched": true,
+          "allGraphPortsNormalsElectricalPinsProtocolsRuntimeUnchanged": true,
+          "actualNormalFactoryPoses": 16,
+          "realSceneViewSelections": 4,
+          "newSourceFitRays": 115,
+          "newNativeFunnelWallRays": 12,
+          "finiteContexts": 246,
+          "visibleMouthRays": 2214,
+          "sourceSurfaceGpuContexts": 117,
+          "allCentreDifferencesHaveOwnVisible4x4Coverage": true,
+          "sourceCarrierPoses": 9,
+          "freshIndependent3AssetBytesExact": true,
+          "actualRuntimeSources": [
+            {
+              "path": "web/platform/app.js",
+              "bytes": 129362,
+              "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+            },
+            {
+              "path": "web/platform/accessory-view.js",
+              "bytes": 6757,
+              "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+            },
+            {
+              "path": "web/platform/assembly.js",
+              "bytes": 21498,
+              "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+            },
+            {
+              "path": "web/platform/assembly-picker.js",
+              "bytes": 6305,
+              "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+            },
+            {
+              "path": "web/platform/assembly-preview.js",
+              "bytes": 33662,
+              "sha256": "254f4815026d17e3d00d2d6aa6253d6735ee5816943392143b31387b44dc7028"
+            },
+            {
+              "path": "web/platform/scene-view.js",
+              "bytes": 62570,
+              "sha256": "af949f2cfb2151c1be05c586cbfa210a1f6d0adfc7a10096feebe8306253a917"
+            },
+            {
+              "path": "web/platform/viewer-camera.js",
+              "bytes": 14170,
+              "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+            },
+            {
+              "path": "web/platform/scene-interaction.js",
+              "bytes": 9124,
+              "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+            },
+            {
+              "path": "web/platform/manufacturer-model.js",
+              "bytes": 41973,
+              "sha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21"
+            },
+            {
+              "path": "web/platform/model-port-anchors.js",
+              "bytes": 3352,
+              "sha256": "7c3fe54697dc1979320d9e510c27f205ae0a8ca4b958522560cbf936b1831ef5"
+            },
+            {
+              "path": "web/platform/model-inspection.js",
+              "bytes": 5450,
+              "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+            },
+            {
+              "path": "web/platform/brand-assets.js",
+              "bytes": 11546,
+              "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+            },
+            {
+              "path": "web/platform/brand-asset-config.js",
+              "bytes": 119,
+              "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+            }
+          ],
+          "preexistingCommonRenderIssue": {
+            "kind": "nativephoto ENVlabel checkering atfactor0/units-4",
+            "old3944AlreadyAffected": true,
+            "diagnosticCommit": "e97614d85db50263613fd826b03d9bf95d6396b6",
+            "manifest": "u234-label-offset-diagnostic-manifest.json",
+            "diagnosticNotProductionFix": true,
+            "standardUnitsMinus4RestoredByteExact": true,
+            "independentCommonLaneRequired": true
+          },
+          "limits": [
+            "Nativefunnel geometry exactfrom ownCAD, no additionalwhitefiller material.",
+            "InstalledsensorZ12.5 is CAD-innerdatum constrained authoredplacement, not manufacturerPCBheight/mount measurement; ±1mm remains projectestimatedregistration.",
+            "Sourcefitcorrected separatelyfrom pre-existingsharedlabelrasterartifact; no SKU papermovement/UV/camera workaround."
+          ]
+        },
+        "newRawSourcesOrFetchTimes": false,
+        "newElectricalOrFirmwarePermission": false,
+        "currentDataNote": "Current sourcegeometry binding supersedes incorrectfill/height premise, while commonnative-label checkering is retainedseparate. Standardfactor0/units-4 actualscreenshots are the productiontest evidence; -8/-16 diagnosticcaptures are not newGPU signoff."
+      }
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "U234 official documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/U234",
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_ENV",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:43:00Z",
+      "mediaType": "text/html",
+      "bytes": 142627,
+      "sha256": "6875ace517a00363d1473de693765547630dbb46d7e7a9d6d980353d77f67b5e",
+      "archiveName": "docs.html",
+      "kind": "product-doc"
+    },
+    {
+      "id": "shop",
+      "title": "U234 official product",
+      "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:43:04Z",
+      "mediaType": "text/javascript",
+      "bytes": 19393,
+      "sha256": "1cc4b1d54500a64a77c8da650c1a45009c435b66459400b1ec80d643a6ff81b9",
+      "archiveName": "shop.json",
+      "kind": "shop-product"
+    },
+    {
+      "id": "photo-0",
+      "title": "U234 official photo 0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_01.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_01.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:43:10Z",
+      "mediaType": "image/jpg",
+      "bytes": 742833,
+      "sha256": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+      "archiveName": "photo-0.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-1",
+      "title": "U234 official photo 1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_02.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_02.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:43:09Z",
+      "mediaType": "image/jpg",
+      "bytes": 207880,
+      "sha256": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+      "archiveName": "photo-1.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-3",
+      "title": "U234 official photo 3",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_04.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_04.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:43:12Z",
+      "mediaType": "image/jpg",
+      "bytes": 307278,
+      "sha256": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+      "archiveName": "photo-3.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-6",
+      "title": "U234 official photo 6",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_07.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_07.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:43:13Z",
+      "mediaType": "image/jpg",
+      "bytes": 231503,
+      "sha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+      "archiveName": "photo-6.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-7",
+      "title": "U234 official photo 7",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_08.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_08.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:43:14Z",
+      "mediaType": "image/jpg",
+      "bytes": 318189,
+      "sha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+      "archiveName": "photo-7.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "photo-8",
+      "title": "U234 official photo 8",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_09.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_09.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:43:17Z",
+      "mediaType": "image/jpg",
+      "bytes": 257358,
+      "sha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+      "archiveName": "photo-8.jpg",
+      "kind": "product-photo"
+    },
+    {
+      "id": "schematic",
+      "title": "U234 official schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:48:10Z",
+      "mediaType": "image/jpg",
+      "bytes": 721957,
+      "sha256": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+      "archiveName": "schematic.png",
+      "kind": "schematic"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "U234 official schematic PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:48:14Z",
+      "mediaType": "application/pdf",
+      "bytes": 383318,
+      "sha256": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+      "archiveName": "schematic-pdf.pdf",
+      "kind": "schematic"
+    },
+    {
+      "id": "dimensions",
+      "title": "U234 official dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:48:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 504069,
+      "sha256": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+      "archiveName": "dimensions.png",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "U234 official dimensions PDF",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:48:22Z",
+      "mediaType": "application/pdf",
+      "bytes": 91426,
+      "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+      "archiveName": "dimensions-pdf.pdf",
+      "kind": "dimension-drawing"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "U234 manufacturer printable native structure",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U234_Chain_ENV/Structures/Chain%20_ENV.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U234_Chain_ENV/Structures/Chain%20_ENV.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T07:48:26Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 384484,
+      "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+      "archiveName": "source.stl",
+      "kind": "mechanical-cad",
+      "notes": "Source acquisition metadata retained verbatim: {\"commit\":\"18de3bb3087ea617c38642ba3eedd10dc9f17cbf\",\"path\":\"Products/U234_Chain_ENV/Structures/Chain _ENV.stl\"}."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-26T16:50:07Z",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "id": "cad-license",
+      "title": "M5_Hardware MIT license",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "license.txt"
+    },
+    {
+      "id": "u234-docs-recheck-20261202",
+      "title": "Own Chain ENV U234 docs primary-source recheck",
+      "kind": "product-doc",
+      "url": "https://docs.m5stack.com/en/products/sku/U234",
+      "archiveName": "u234-docs.html",
+      "attemptedAt": "2026-12-02T08:29:25.377738Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_ENV",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:29.790062Z",
+      "sha256": "64d5691951d5d08358ec70acff56065ee02a2e653d156b85f6ebc0a78427a6c2",
+      "bytes": 155483,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-photo-0-recheck-20261202",
+      "title": "Own Chain ENV U234 photo-0 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_01.jpg",
+      "archiveName": "u234-photo-0.jpg",
+      "attemptedAt": "2026-12-02T08:29:25.378204Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_01.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:28.023435Z",
+      "sha256": "451f7fb22747148afd95c8ee5d2cef35ca1e24f165eaf5ee9143ea2e18d1817b",
+      "bytes": 742833,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-photo-1-recheck-20261202",
+      "title": "Own Chain ENV U234 photo-1 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_02.jpg",
+      "archiveName": "u234-photo-1.jpg",
+      "attemptedAt": "2026-12-02T08:29:25.378273Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_02.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:27.694187Z",
+      "sha256": "53335b8e1937920c31105d6f9b6f6c482b46ee11e2ac625ab96b9252b2b55dbc",
+      "bytes": 207880,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-photo-3-recheck-20261202",
+      "title": "Own Chain ENV U234 photo-3 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_04.jpg",
+      "archiveName": "u234-photo-3.jpg",
+      "attemptedAt": "2026-12-02T08:29:25.378324Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_04.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:26.752561Z",
+      "sha256": "7bb31973e2c69333b14896f812b8a90acde8cc8ae9140650e3cf3e2b65ad0dbb",
+      "bytes": 307278,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-photo-6-recheck-20261202",
+      "title": "Own Chain ENV U234 photo-6 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_07.jpg",
+      "archiveName": "u234-photo-6.jpg",
+      "attemptedAt": "2026-12-02T08:29:25.378367Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_07.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:27.873471Z",
+      "sha256": "a64a6ff360124b64143ab788187dc2432064d5af7e7721b4aa575204b1cee76d",
+      "bytes": 231503,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-photo-7-recheck-20261202",
+      "title": "Own Chain ENV U234 photo-7 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_08.jpg",
+      "archiveName": "u234-photo-7.jpg",
+      "attemptedAt": "2026-12-02T08:29:25.761355Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_08.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:26.030171Z",
+      "sha256": "dd7b5886ad353433a374c1bcb24fc12fdecea8d9da5fbdc8b42839d2b7fa3e00",
+      "bytes": 318189,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-photo-8-recheck-20261202",
+      "title": "Own Chain ENV U234 photo-8 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_09.jpg",
+      "archiveName": "u234-photo-8.jpg",
+      "attemptedAt": "2026-12-02T08:29:26.030340Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_09.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:28.337928Z",
+      "sha256": "c46df18b641f0f031c52c362b073423742abd4e61a200902464bb05c3fc9390a",
+      "bytes": 257358,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-schematic-recheck-20261202",
+      "title": "Own Chain ENV U234 schematic primary-source recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722_page_01.png",
+      "archiveName": "u234-schematic.png",
+      "attemptedAt": "2026-12-02T08:29:26.752724Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722_page_01.png",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:28.198395Z",
+      "sha256": "8acf7fd06e45d7437700aa13346024383660eaca994c88517627906e8da02b23",
+      "bytes": 721957,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-schematic-pdf-recheck-20261202",
+      "title": "Own Chain ENV U234 schematic-pdf primary-source recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722.pdf",
+      "archiveName": "u234-schematic-pdf.pdf",
+      "attemptedAt": "2026-12-02T08:29:27.694443Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_SCH_V1.0_20260722.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:28.955307Z",
+      "sha256": "a496c0c97cfade27083b2832b4c43fe4d46f2dc094594c56264e3546f69f8848",
+      "bytes": 383318,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-dimensions-recheck-20261202",
+      "title": "Own Chain ENV U234 dimensions primary-source recheck",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size_page_01.png",
+      "archiveName": "u234-dimensions.png",
+      "attemptedAt": "2026-12-02T08:29:27.873815Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size_page_01.png",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:28.265885Z",
+      "sha256": "81946a8427b50e174e0969707c3d81ac33fe495fab15309e1ded23fccc22c26a",
+      "bytes": 504069,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-dimensions-pdf-recheck-20261202",
+      "title": "Own Chain ENV U234 dimensions-pdf primary-source recheck",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size.pdf",
+      "archiveName": "u234-dimensions-pdf.pdf",
+      "attemptedAt": "2026-12-02T08:29:28.024020Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:28.295336Z",
+      "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+      "bytes": 91426,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-manufacturer-cad-recheck-20261202",
+      "title": "Own Chain ENV U234 manufacturer-cad primary-source recheck",
+      "kind": "mechanical-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U234_Chain_ENV/Structures/Chain%20_ENV.stl",
+      "archiveName": "u234-manufacturer-cad.stl",
+      "attemptedAt": "2026-12-02T08:29:28.198895Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U234_Chain_ENV/Structures/Chain%20_ENV.stl",
+      "mediaType": "application/octet-stream",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:28.812688Z",
+      "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+      "bytes": 384484,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-cad-license-recheck-20261202",
+      "title": "Own Chain ENV U234 cad-license primary-source recheck",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "archiveName": "u234-cad-license.html",
+      "attemptedAt": "2026-12-02T08:29:28.266270Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:29:28.739458Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-aht20-datasheet-en-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-aht20-datasheet-en primary-source recheck",
+      "kind": "datasheet",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/AHT20-datasheet-en.pdf",
+      "archiveName": "u234-linked-aht20-datasheet-en.pdf",
+      "attemptedAt": "2026-12-02T08:30:17.165926Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/AHT20-datasheet-en.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:18.656664Z",
+      "sha256": "bacd12a539cb1ece2b4bfa03d9f112ecd31d693b6489c98e1ec51623cdaa65d5",
+      "bytes": 1575995,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-spa06-datasheet-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-spa06-datasheet primary-source recheck",
+      "kind": "datasheet",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/SPA06-datasheet.pdf",
+      "archiveName": "u234-linked-spa06-datasheet.pdf",
+      "attemptedAt": "2026-12-02T08:30:17.166258Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/SPA06-datasheet.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:22.356898Z",
+      "sha256": "aee86bb46a424bc88263b2e7a993c32ca8adb177b8dffb292febcf11b3ff5f6c",
+      "bytes": 1745803,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-weight-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-weight primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234-weight.jpg",
+      "archiveName": "u234-linked-weight.jpg",
+      "attemptedAt": "2026-12-02T08:30:17.166337Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234-weight.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:18.432119Z",
+      "sha256": "2ca37c2382c5206707a133ac1a7a994ce38e6ad64ce5113a3c110073c8c9d087",
+      "bytes": 49122,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-photo-03-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-photo-03 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_03.jpg",
+      "archiveName": "u234-linked-photo-03.jpg",
+      "attemptedAt": "2026-12-02T08:30:17.166388Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_03.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:19.600669Z",
+      "sha256": "e18e1e89bd03e2d284c70bd1652fa33f739a6d379859bc8c68cb086f20eab49f",
+      "bytes": 255682,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-photo-05-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-photo-05 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_05.jpg",
+      "archiveName": "u234-linked-photo-05.jpg",
+      "attemptedAt": "2026-12-02T08:30:17.166464Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_05.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:19.537732Z",
+      "sha256": "193f6731cb674369a4671372f1d3bac39e6dfb74ddc223a78a24b564de7d9615",
+      "bytes": 230032,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-photo-06-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-photo-06 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_06.jpg",
+      "archiveName": "u234-linked-photo-06.jpg",
+      "attemptedAt": "2026-12-02T08:30:17.166529Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_06.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:20.533393Z",
+      "sha256": "a9b9d2498d6885627d69dfbc209a594ead7ddb91c92fb45f6eed64e12b4e858c",
+      "bytes": 336080,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-photo-10-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-photo-10 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_10.jpg",
+      "archiveName": "u234-linked-photo-10.jpg",
+      "attemptedAt": "2026-12-02T08:30:18.432172Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_10.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:21.865375Z",
+      "sha256": "ef6d8bfda368d3dca554c369f0026be01f54d341203fd4760c4976bc0474b670",
+      "bytes": 254521,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-photo-11-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-photo-11 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_11.jpg",
+      "archiveName": "u234-linked-photo-11.jpg",
+      "attemptedAt": "2026-12-02T08:30:18.657257Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_11.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:18.949771Z",
+      "sha256": "74420f32467f52e7237358db126f60c5671d8f78e7c08e02124a84f963bba9bd",
+      "bytes": 268010,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u234-linked-photo-12-recheck-20261202",
+      "title": "Own Chain ENV U234 linked-photo-12 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_12.jpg",
+      "archiveName": "u234-linked-photo-12.jpg",
+      "attemptedAt": "2026-12-02T08:30:18.949903Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/U234_Chain_ENV_main_pictures_12.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T08:30:19.295252Z",
+      "sha256": "ef6d8bfda368d3dca554c369f0026be01f54d341203fd4760c4976bc0474b670",
+      "bytes": 254521,
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1303/Chain_ENV_model_size_page_01.png"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "Concealed PCB/placement/layers",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Explicit UNKNOWN carriers; no PCB CAD."
+    },
+    {
+      "id": "local-pin-pose",
+      "label": "Geometry-local contact pin1 and physical fit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "dimensions",
+        "photo-0"
+      ],
+      "notes": "No connected anchors."
+    },
+    {
+      "id": "guest-behavior",
+      "label": "Guest peripheral behavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "No guest input, LEDIndex or register emulation."
+    }
+  ],
+  "collectionNotes": [
+    "Source-backed exterior preview and interface knowledge only. Guest UART/I2C packets, environmental/ADC/joystick/encoder/button/RGB and battery/charging behavior are not implemented; no hardware validation.",
+    "Every physical anchor is disabled. Source-symbol pin numbering and photo-facing connector sides do not prove local 3D pin1 orientation, insertion/key fit, contact routing or safe powered mating.",
+    "Unknown PCB layout/layer stack retain visible UNKNOWN carriers. Concealed outline, board thickness, mounting fit, components and cell-lead routing are estimates; no fabricated Gerber, placement or component inventory.",
+    "Official photos and derivative textures remain reference material, with no verified separate open license and no project-MIT relicense. Paper/PCB/battery/connector/control material stays separate from recolorable housing.",
+    "Actual Three/material/independent CPU views are distinct from browser WebGL behavior, calibrated same-view photo fit and physical manufacturing acceptance.",
+    "Two underside-facing HY2.0-4P sockets carry directional UART 115200bps 8N1 with 5V power; they are not a passive I2C/Grove hub. Local MCU-side sensor I2C is not an external I2C route.",
+    "Socket rims, inward depth, contact roof/key details and the UNKNOWN carrier are exact-SKU-photo approximations. Their visible sides follow source labels; local contact pin1 and actual inserted Chain Bridge are not reconstructed.",
+    "Exact U234 printable source CAD retains native triangles under rigid 180-degree Z rotation/translation. Alternate print copies are omitted. Assembly pose is source-reference interpretation, not mechanical-fit certification.",
+    "Printable source CAD leaves a larger front opening than the commercial photo-visible white sensor bezel/floor. A target-photo/drawing12x10 white fill around the6.8x4.8 window is explicitly reconstructed. Its hidden attachment, exact depth and separate-part versus monolithic topology are unknown; native CAD triangles are unchanged."
+  ]
+}

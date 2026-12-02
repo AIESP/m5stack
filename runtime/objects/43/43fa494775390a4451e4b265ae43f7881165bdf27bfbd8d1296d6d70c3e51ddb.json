@@ -1,0 +1,3585 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-chain-switch-u227",
+  "kind": "accessory",
+  "catalogId": "m5stack-chain-switch-u227",
+  "title": "Chain Switch",
+  "summary": "Chain Switch，STM32G031G8U6 管理的方向性 Chain UART 节点；当前仅外观预览与资料适配。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-12-02T08:26:51.107624Z",
+  "hardwareRevision": "U227; exact purchased board revision unknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U227"
+  },
+  "facts": [
+    {
+      "id": "controller",
+      "label": "Exact node MCU",
+      "value": "STM32G031G8U6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "spec-0-0",
+      "label": "MCU",
+      "value": "STM32G031G8U6",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-1",
+      "label": "Input Power",
+      "value": "DC 5V",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-2",
+      "label": "Communication Method",
+      "value": "UART 115200bps@8N1",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-3",
+      "label": "Interface Specification",
+      "value": "2x HY2.0-4P",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-4",
+      "label": "Slider Position Detection",
+      "value": "12-bit ADC, Output Range 0 ~ 4095",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-5",
+      "label": "RGB LED",
+      "value": "1x WS2812C",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-6",
+      "label": "Operating Power Consumption",
+      "value": "5V@10.57mA (Typical Operating State)",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-7",
+      "label": "Product Size",
+      "value": "24.0 x 24.0 x 18.5mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-8",
+      "label": "Product Weight",
+      "value": "5.9g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-9",
+      "label": "Package Size",
+      "value": "138.0 x 93.0 x 21.0mm",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "spec-0-10",
+      "label": "Gross Weight",
+      "value": "9.2g",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "specification"
+    },
+    {
+      "id": "pin-table-1",
+      "label": "Slider",
+      "value": [
+        [
+          "STM32G031",
+          "PB0"
+        ],
+        [
+          "Slider",
+          "ADC_IN"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-2",
+      "label": "RGB LED",
+      "value": [
+        [
+          "STM32G031",
+          "PA8"
+        ],
+        [
+          "WS2812C",
+          "RGB"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "pin-table-3",
+      "label": "UART",
+      "value": [
+        [
+          "STM32G031",
+          "PB6",
+          "PB7",
+          "PA2",
+          "PA3"
+        ],
+        [
+          "UART1",
+          "TXD1",
+          "RXD1",
+          "",
+          ""
+        ],
+        [
+          "UART2",
+          "",
+          "",
+          "TXD2",
+          "RXD2"
+        ]
+      ],
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "group": "pinmap"
+    },
+    {
+      "id": "external-chain-transport",
+      "label": "External node transport",
+      "value": {
+        "protocol": "Chain UART cascade",
+        "baud": 115200,
+        "framing": "8N1",
+        "ports": 2,
+        "supplyV": 5
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "Not I²C.5V is power rail; UART logic connects to3.3V MCU in the actual schematic."
+    },
+    {
+      "id": "directional-netlist",
+      "label": "Directional connector named-wire netlist",
+      "value": {
+        "input": {
+          "white": "UART1_TX/PB6",
+          "yellow": "UART1_RX/PB7",
+          "red": "5V",
+          "black": "GND"
+        },
+        "output": {
+          "white": "UART2_RX/PA3",
+          "yellow": "UART2_TX/PA2",
+          "red": "5V",
+          "black": "GND"
+        }
+      },
+      "sourceIds": [
+        "schematic-pdf",
+        "photo-back"
+      ],
+      "basis": "official",
+      "notes": "J1 IO2=TX1,IO1=RX1; J2 IO2=RX2,IO1=TX2. Standard cable colors follow documented black/red/yellow/white Grove roles; individual3D pin1 and role-to-side assignment remain unverified."
+    },
+    {
+      "id": "exact-schematic-observation",
+      "label": "Exact-SKU schematic observation",
+      "value": "ME6206A33XG3.3V regulator.10k potentiometer between3.3V/GND with wiper to PB0(CH1_ADC). Drawing labels WS2812C-2020 data from PC6; online PinMap instead labels PA8. This conflict is not resolved by the preview.",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "basis": "official",
+      "notes": "Circuit observation, not PCB coordinates or validation of the hardware revision owned by the user."
+    },
+    {
+      "id": "topology-plan",
+      "label": "Cascade and fan-out boundary",
+      "value": "Host UART → node IN; node MCU UART2 → next node IN. Node commands/return path require actual protocol forwarding. Neither two sockets nor an ordinary passive Grove/I²C Hub creates parallel Chain branches or extra GPIO. Multiple host buses require independent UART routes and aggregate power checks.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "cross-brand-plan",
+      "label": "Grove/Qwiic compatibility boundary",
+      "value": "Mechanical HY2.0-4P Grove matching does not imply I²C or compatible logic. Exact3.3V UART signaling,5V power, pin map and Chain host protocol are required. Qwiic is3.3V I²C, so a passive Qwiic/Grove adapter is insufficient; an active protocol and voltage/power bridge would be needed.",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf",
+        "qwiic-spec"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "slider-reference-function",
+      "label": "Documented slider/switch behavior",
+      "value": {
+        "positionBits": 12,
+        "range": [
+          0,
+          4095
+        ],
+        "modes": [
+          "slider position",
+          "thresholded switch"
+        ]
+      },
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official",
+      "notes": "The static knob is not an interactive or simulated input."
+    },
+    {
+      "id": "internal-firmware-investigation",
+      "label": "Official exact-SKU internal firmware investigation",
+      "value": {
+        "status": "found official internal STM32 firmware source/README and fixed-tree binary references",
+        "repository": "https://github.com/m5stack/M5Chain-Series-Internal-FW",
+        "treeSha": "421e922663bb4d3aad535cf8f24bd4e009fa608c",
+        "images": [
+          {
+            "role": "internal-firmware-reference",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-Switch/firmware/U227-Chain-Switch-STM32G031G8U6-FW-JYY-V1-20260630_0x08000000.bin",
+            "path": "Chain-Switch/firmware/U227-Chain-Switch-STM32G031G8U6-FW-JYY-V1-20260630_0x08000000.bin",
+            "gitBlobSha1": "c4f6085fd03cb68778e0c9652c4f9321b3158b99",
+            "gitObjectBytes": 65536,
+            "status": "linked",
+            "target": "STM32G031G8U6",
+            "sourceIds": [
+              "internal-readme",
+              "chain-internal-tree"
+            ],
+            "notes": "Official internal peripheral image. Not fetched, SHA256 unknown; not an ESP32 host factory firmware or executable simulator target."
+          },
+          {
+            "role": "internal-firmware-reference",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-Switch/firmware/U227-Chain-Switch-STM32G031G8U6-FW-JYY-V1-20260630_0x08000000.hex",
+            "path": "Chain-Switch/firmware/U227-Chain-Switch-STM32G031G8U6-FW-JYY-V1-20260630_0x08000000.hex",
+            "gitBlobSha1": "19a77a6e56bb0bef7c67ca087e95345e7853a19b",
+            "gitObjectBytes": 155676,
+            "status": "linked",
+            "target": "STM32G031G8U6",
+            "sourceIds": [
+              "internal-readme",
+              "chain-internal-tree"
+            ],
+            "notes": "Official internal peripheral image. Not fetched, SHA256 unknown; not an ESP32 host factory firmware or executable simulator target."
+          }
+        ]
+      },
+      "sourceIds": [
+        "official-docs",
+        "internal-readme",
+        "chain-internal-tree"
+      ],
+      "basis": "official",
+      "notes": "No image downloaded/mirrored/executed. No STM32 execution model added. Official product page also links M5Chain Arduino driver and exact UIFlow2 class. No exact accessory XiaoZhi/M5Burner host mapping identified."
+    },
+    {
+      "id": "model-support",
+      "label": "Platform support boundary",
+      "value": "visual-only source-backed preview, source facts, rigid inspection. No STM32/Chain protocol state, LED output, sound, PIR input, slider input or physical route implementation.",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "basis": "official"
+    },
+    {
+      "id": "related-lower-envelope",
+      "label": "Related lower-shell source",
+      "value": [
+        23.9,
+        23.9,
+        14.3
+      ],
+      "sourceIds": [
+        "related-cad"
+      ],
+      "basis": "cad-measurement",
+      "unit": "mm",
+      "method": "Retain U205 STL component0 and translation(-90.49045104980469,-12,14.300000190734863), no scale. Target matrix-only side vent modifications separately declared. No exact target CAD found."
+    },
+    {
+      "id": "source-observation-rgb-pin-conflict",
+      "label": "Source discrepancy; hardware release date unknown",
+      "value": {
+        "id": "rgb-pin-conflict",
+        "sourceIds": [
+          "official-docs",
+          "schematic-pdf"
+        ],
+        "notes": "Online RGB PinMap PA8 differs from20260608 schematic PC6. Actual hardware revision and correct firmware map are unknown."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic-pdf"
+      ],
+      "notes": "Undated source observation retained verbatim. This is not a dated hardware release; source retrieval dates have not been substituted for release dates."
+    },
+    {
+      "id": "u227-source-bound-visible-mouth-and-case-review-20261202",
+      "label": "Chain Switch同型号外观、方向口与来源约束装配核对",
+      "value": {
+        "itemId": "m5stack-chain-switch-u227",
+        "oldBinaryPrefixBytes": 632664,
+        "oldBinaryPrefixSha256": "61a92e3d4f5b068b29f2333e87a114254e483315d948ebd23aeab1ba00d691b7",
+        "nativeLowerRigidCorrection": {
+          "itemId": "m5stack-chain-switch-u227",
+          "partId": "shell-lower",
+          "originalPart": {
+            "name": "shell-lower",
+            "role": "shell",
+            "color": "#d4d6d0",
+            "basis": "related-manufacturer-cad",
+            "sourceIds": [
+              "related-cad",
+              "dimensions",
+              "photo-back"
+            ],
+            "notes": "U205 lower shell reused explicitly as related structure. Target board/circuit/revision are not inherited. Original source remains retained; matrix-only vent cuts are separately declared.",
+            "byteOffset": 0,
+            "vertexCount": 9024,
+            "boundsMm": [
+              [
+                -11.950000000000003,
+                -11.949999999254942,
+                0.0
+              ],
+              [
+                11.950001525878903,
+                11.950000762939453,
+                14.300000190734863
+              ]
+            ]
+          },
+          "originalSourceTransform": {
+            "sourceId": "related-cad",
+            "sourceSku": "U205",
+            "file": "source.stl",
+            "component": 0,
+            "translationMm": [
+              -90.49045104980469,
+              -12,
+              14.300000190734863
+            ],
+            "scale": 1,
+            "notes": "Only related lower-shell structure. Matrix side vents are explicit target-photo cuts, not native targetCAD."
+          },
+          "currentSourceTransform": {
+            "sourceId": "related-cad",
+            "sourceSku": "U205",
+            "file": "source.stl",
+            "component": 0,
+            "matrixRows": [
+              [
+                -1,
+                0,
+                0,
+                90.49045104980469
+              ],
+              [
+                0,
+                -1,
+                0,
+                12.0
+              ],
+              [
+                0,
+                0,
+                1,
+                14.300000190734863
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "scale": 1,
+            "note": "Source component0 rigid translation followed by canonical Z180 rotation, scoped to related lower only. Own M5 back/+Y and native bottom triangle/+X establish relative assembly. Authored target upper/ports already use front-Y canonical frame and are not transformed again."
+          },
+          "method": "Retain all original triangles, vertex order and unit normals. Apply exact diag(-1,-1,1) to positions and normals. Keep original STL and original binary prefix. Direct sourceSTL component0 transformed by the composed matrix independently compared as unique vertex sets.",
+          "originalTriangles": 3008,
+          "resultTriangles": 3008,
+          "scale": 1,
+          "positionAndNormalRotationExact": true,
+          "directSourceUniqueVertexMaxErrorMm": 0.0,
+          "originalTriangleFeaturePointsMm": [
+            [
+              2.4164931774139404,
+              0.0,
+              2.3000001907348633
+            ],
+            [
+              2.4164931774139404,
+              0.0,
+              2.5
+            ],
+            [
+              4.800000190734863,
+              -2.0,
+              2.3000001907348633
+            ],
+            [
+              4.800000190734863,
+              -2.0,
+              2.5
+            ],
+            [
+              4.800000190734863,
+              2.0,
+              2.3000001907348633
+            ],
+            [
+              4.800000190734863,
+              2.0,
+              2.5
+            ]
+          ],
+          "correctedTriangleFeaturePointsMm": [
+            [
+              -2.4164931774139404,
+              -0.0,
+              2.3000001907348633
+            ],
+            [
+              -2.4164931774139404,
+              -0.0,
+              2.5
+            ],
+            [
+              -4.800000190734863,
+              2.0,
+              2.3000001907348633
+            ],
+            [
+              -4.800000190734863,
+              2.0,
+              2.5
+            ],
+            [
+              -4.800000190734863,
+              -2.0,
+              2.3000001907348633
+            ],
+            [
+              -4.800000190734863,
+              -2.0,
+              2.5
+            ]
+          ],
+          "sourceFrameEvidence": {
+            "M5": "Own photo5 is the back opposite printed photo8 front. Original related native M5 engraving is on-Y but target canonical back is+Y.",
+            "triangle": "Own bottom photo7 embossed grey triangle base-left/tip-right supports+X. Original lower triangle baseX4.8/tipX2.416493 points-X; rigid correction gives base-4.8/tip-2.416493, +X.",
+            "portRoles": "Own front-Y photo8 INleft/OUTright gives IN-X/OUT+X; existing port poses remain, not shifted to chase camera clear.",
+            "sourceIds": [
+              "u227-photo-5-recheck-20261202",
+              "u227-photo-7-recheck-20261202",
+              "u227-photo-8-recheck-20261202",
+              "u227-related-cad-recheck-20261202",
+              "u227-dimensions-pdf-recheck-20261202"
+            ]
+          },
+          "originalNativeBytesDiscarded": false,
+          "nativeGeometryTrimmedOrRescaled": false,
+          "boundsMm": [
+            [
+              -11.95000171661377,
+              -11.950000762939453,
+              0.0
+            ],
+            [
+              11.949999809265137,
+              11.949999809265137,
+              14.300000190734863
+            ]
+          ],
+          "vertices": 9024,
+          "binarySha256": "b3fbb091599be0b020f512a1ea05eea2941f65ffd26ad2ec8a5c45d6f4dfb62c",
+          "limits": [
+            "This is a source-constrained rigid assembly correction of declared RELATED lower CAD, not a claim of target OEM CAD.",
+            "Printed physical port identities derive from own target sources; pin1/mating depth and firmware execution remain separate."
+          ]
+        },
+        "originalNativeLowerTriangleCountRetained": true,
+        "authoredPortGeometryAndCanonicalFrontUnchanged": true,
+        "sourceTransformUpdatedWithComposedMatrix": true,
+        "sourceMouths": [
+          {
+            "graphPortId": "in",
+            "modelAnchorId": "chain-in",
+            "rootMouthMm": [
+              -7.4,
+              0,
+              2.5
+            ],
+            "sourceIds": [
+              "u227-photo-2-recheck-20261202",
+              "u227-photo-3-recheck-20261202",
+              "u227-photo-5-recheck-20261202",
+              "u227-photo-6-recheck-20261202",
+              "u227-photo-7-recheck-20261202",
+              "u227-photo-8-recheck-20261202",
+              "u227-dimensions-pdf-recheck-20261202",
+              "u227-schematic-pdf-recheck-20261202",
+              "u227-official-docs-recheck-20261202"
+            ],
+            "geometryUnchanged": true
+          },
+          {
+            "graphPortId": "out",
+            "modelAnchorId": "chain-out",
+            "rootMouthMm": [
+              7.4,
+              0,
+              2.5
+            ],
+            "sourceIds": [
+              "u227-photo-2-recheck-20261202",
+              "u227-photo-3-recheck-20261202",
+              "u227-photo-5-recheck-20261202",
+              "u227-photo-6-recheck-20261202",
+              "u227-photo-7-recheck-20261202",
+              "u227-photo-8-recheck-20261202",
+              "u227-dimensions-pdf-recheck-20261202",
+              "u227-schematic-pdf-recheck-20261202",
+              "u227-official-docs-recheck-20261202"
+            ],
+            "geometryUnchanged": true
+          }
+        ],
+        "cap": {
+          "itemId": "m5stack-chain-switch-u227",
+          "sourcePart": "shell-upper",
+          "sourceIds": [
+            "u227-photo-8-recheck-20261202",
+            "u227-photo-5-recheck-20261202",
+            "u227-photo-6-recheck-20261202",
+            "u227-photo-3-recheck-20261202",
+            "u227-dimensions-pdf-recheck-20261202"
+          ],
+          "sourceFrame": "Canonical +Z top, own top Switch title +Y, own printed front -Y. Front source photo8 IN left/OUT right gives IN-X/OUT+X. Related U205 native lower requires separate source-asymmetry rigid Rz180 registration; authored upper remains in this canonical frame. No manufacturer absolute axis or sibling sign inference.",
+          "repair": "Restore unsupported +Y rear RGB slot using adjacent existing cap profile. Refine source-proven -Y RGB opening and both independently drawn end-profile windows. Own PDF opposed profiles each show an isolated window; same size registration uses own photo6. Gray content is observed only on IN/-X, no opposite material copy.",
+          "adjacentSourceCrossSectionXmm": 0.8,
+          "crossSectionYzMm": [
+            [
+              10.75,
+              13.41534392
+            ],
+            [
+              10.75,
+              13.53386244
+            ],
+            [
+              10.75,
+              14.30000019
+            ],
+            [
+              10.46269823,
+              14.30000019
+            ],
+            [
+              10.4,
+              14.30000019
+            ],
+            [
+              10.4,
+              16.0
+            ],
+            [
+              10.48253571,
+              16.0
+            ],
+            [
+              11.30000019,
+              16.0
+            ],
+            [
+              11.92511944,
+              15.37488075
+            ],
+            [
+              11.94999981,
+              15.35000038
+            ],
+            [
+              11.94999981,
+              13.57081341
+            ],
+            [
+              11.94999981,
+              13.42344498
+            ],
+            [
+              11.94999981,
+              13.4
+            ],
+            [
+              10.75,
+              13.4
+            ],
+            [
+              10.75,
+              13.41534392
+            ]
+          ],
+          "extrusionRootXmm": [
+            -0.4,
+            0.4
+          ],
+          "originalMeshWatertight": true,
+          "finalMeshWatertight": true,
+          "originalVolumeMm3": 1149.3535692584746,
+          "afterVolumeMm3": 1128.4229208406275,
+          "addedVolumeMm3": 2.639000069841656,
+          "addedBoundsMm": [
+            [
+              -0.4000000059604645,
+              10.449999809265137,
+              13.5
+            ],
+            [
+              0.4000000059604645,
+              11.949999809265137,
+              16.0
+            ]
+          ],
+          "removedVolumeMm3": 23.569648487688468,
+          "removedOutsideSourceCuttersMm3": 0,
+          "frontNotch": {
+            "side": "-Y",
+            "widthMm": 1.0,
+            "bottomZmm": 13.0,
+            "topZmm": 16,
+            "radiusMm": 0.5,
+            "innerYmm": -10.45,
+            "topSourceBodyPixelBox": [
+              417,
+              419,
+              1181,
+              1183
+            ],
+            "topNotchDarkPixelBox": [
+              781,
+              1134,
+              813,
+              1183
+            ],
+            "topSourceWidthDepthMm": [
+              1.0052356020942408,
+              1.5392670157068062
+            ],
+            "frontSourceBodyPixelBox": [
+              357,
+              538,
+              1243,
+              1137
+            ],
+            "fullOpeningReviewedPixelBox": [
+              783,
+              538,
+              819,
+              649
+            ],
+            "frontSourceWidthHeightMm": [
+              0.9751693002257337,
+              2.964941569282137
+            ],
+            "note": "Dark component lower-only is not full opening; reviewed full opening runs from body roof to rounded lower end. Authored 1x3mm registration from both own views.",
+            "authoredRegistrationUncertaintyMm": [
+              0.15,
+              0.25
+            ]
+          },
+          "endWindow": {
+            "sourceProvenSides": [
+              "-X",
+              "+X"
+            ],
+            "ownDrawingEndProfileReview": {
+              "renderSizePixels": [
+                1600,
+                1600
+              ],
+              "leftProfileCrop": [
+                108,
+                475,
+                290,
+                705
+              ],
+              "rightProfileCrop": [
+                858,
+                475,
+                1025,
+                705
+              ],
+              "pageAxes": "In these rotated profiles page vertical is physical Y, horizontal is physical Z. Knob protrusion identifies Z+ left in left profile and right in right profile. With Y+ up, left profile looks from +X and right profile from -X. Each shows its own isolated window outline.",
+              "sourceMaterialScope": "Only own photo6 IN/-X gray content is modeled; opposite hidden content remains unknown."
+            },
+            "widthHeightMm": [
+              8.5,
+              1.1
+            ],
+            "centerZmm": 12.05,
+            "ownPhoto6BodyPixelBox": [
+              351,
+              533,
+              1248,
+              1140
+            ],
+            "ownOuterOpeningReviewedPixelBox": [
+              640,
+              661,
+              957,
+              703
+            ],
+            "sourceWidthHeightCenterZmm": [
+              8.481605351170568,
+              1.1070840197693574,
+              12.072487644151565
+            ],
+            "grayOnlyContentCrop": [
+              650,
+              670,
+              943,
+              695
+            ],
+            "note": "Initial automatic mask joined the horizontal seam and overestimated width; manual edge review retained. End geometry is source-bound estimate; metal identity and hidden depth remain unknown.",
+            "authoredRegistrationUncertaintyMm": 0.4
+          },
+          "allOtherCapRegionsRetained": true,
+          "originalTopRoofZmm": 16,
+          "topPaperZmm": 16.015,
+          "noInferredLabelPocket": "Switch cap has no original 15.8mm pocket; do not borrow MIC paper-depth assumptions. Existing .015mm rendering layer stays above roof.",
+          "newUpperVertices": 4992,
+          "newUpperBoundsMm": [
+            [
+              -11.949999809265137,
+              -11.949999809265137,
+              11.5
+            ],
+            [
+              11.949999809265137,
+              11.949999809265137,
+              16.0
+            ]
+          ],
+          "newUpperSha256": "47f07685c65a7ee97b3833ab23c7ae9d033fd63d1b58ee3135342713f68fa952",
+          "basis": "image-measurement",
+          "limits": [
+            "Target cap is authored from own drawing/photos, not target OEM CAD.",
+            "No hidden metal component, mating, RGB emission or physical release is inferred.",
+            "Exact hidden opposite-window content and target M5 relief depth remain unmeasured; native related lower relief is retained after source-bound rigid registration."
+          ]
+        },
+        "labels": [
+          {
+            "id": "bottom-pin-in",
+            "boundsMm": [
+              -2.1143512450851896,
+              -4.014698162729658,
+              0.17228047182175632,
+              4.202887139107611
+            ],
+            "sourceCrop": [
+              731,
+              671,
+              804,
+              933
+            ],
+            "exactPixelPermutationDegrees": 180,
+            "nativeSupportReclipped": true,
+            "sha256": "f4e044e555834e33027f72258ec3b059fa5b19983758c02b4c6c0926d6120867"
+          },
+          {
+            "id": "bottom-direction",
+            "boundsMm": [
+              0.1722804718217561,
+              -4.014698162729658,
+              2.5528833551769328,
+              4.202887139107611
+            ],
+            "sourceCrop": [
+              804,
+              671,
+              880,
+              933
+            ],
+            "exactPixelPermutationDegrees": 180,
+            "nativeSupportReclipped": true,
+            "sha256": "a9a424b149e60546c811f430dda94708336087d7e85b35c2f8e6a3b6d211f4a2"
+          },
+          {
+            "id": "bottom-pin-out",
+            "boundsMm": [
+              2.5528833551769328,
+              -4.014698162729658,
+              4.714220183486238,
+              4.202887139107611
+            ],
+            "sourceCrop": [
+              880,
+              671,
+              949,
+              933
+            ],
+            "exactPixelPermutationDegrees": 180,
+            "nativeSupportReclipped": true,
+            "sha256": "1c931a9b5c72fb5808cc5bf3a3df6aaa0fb2e0581013df0e0d8ace54b82225b8"
+          }
+        ],
+        "sourceFaces": {
+          "itemId": "m5stack-chain-switch-u227",
+          "faces": [
+            {
+              "file": "observed-back-m5-relief.webp",
+              "sourceId": "u227-photo-5-recheck-20261202",
+              "sourceArchiveName": "u227-photo-5.webp",
+              "sourceSha256": "3afdffe6064a1a5239ffdb8dcec4853e6e4720e7b7ce7a2aed7d8a5488475cda",
+              "cropXYXY": [
+                615,
+                770,
+                985,
+                1010
+              ],
+              "bodyPixelBox": [
+                349,
+                544,
+                1250,
+                1144
+              ],
+              "alphaRule": "Within fixed own M5 ROI, meanRGB<200; retain two largest connected components. All retained RGB pixels are original; body/background excluded.",
+              "retainedPixels": 31094,
+              "depthClaim": "Source colour observation attached to actual related native case face; real target M5 relief depth/sign remains unverified.",
+              "outputSha256": "0606e35f214999e04922e6ff5db7d1d3094afce8a1591a55a65d249a762b8158",
+              "currentGeometryMethod": "Clip actual outward +Y visible native faces in XZ, copy all source flat/bevel coordinates, offset outward by .001mm. No guessed free-floating observer plane.",
+              "projectedPhysicalBoundsXzMm": [
+                -4.9411764705882355,
+                3.5733333333333333,
+                4.914539400665927,
+                9.973333333333333
+              ],
+              "outwardRegistrationMm": 0.001
+            },
+            {
+              "file": "observed-input-window-gray-face.webp",
+              "sourceId": "u227-photo-6-recheck-20261202",
+              "sourceArchiveName": "u227-photo-6.webp",
+              "sourceSha256": "65a4f61ecc2addf1ac74f87bac1502cb7072b6338d7bf5aac8297981c2cf968a",
+              "cropXYXY": [
+                650,
+                670,
+                943,
+                695
+              ],
+              "sizeMm": [
+                7.8,
+                0.65
+              ],
+              "centerRootMm": [
+                -11.65,
+                0,
+                12.05
+              ],
+              "rotation": [
+                0,
+                -1.5707963267948966,
+                -1.5707963267948966
+              ],
+              "normal": [
+                -1,
+                0,
+                0
+              ],
+              "depthClaim": "Own IN-end visible gray fragment only; approximate Y/Z±.4mm/depth±.6mm. No hidden metal identity/continuation or mirrored OUT face.",
+              "outputSha256": "fbd2c2bb5df6616772931d4e65cc5ee84b6974fe5172b05001c0856cad074e03"
+            }
+          ],
+          "actualTargetSourceOnly": true,
+          "noGeneratedGlyphsOrFirmwarePixels": true
+        },
+        "rgbSourceCorrection": "Same PDF SHAdea7b25a264543279d12ee7c7f2e79d310a0e525439d6f723e5c7a7627d983a4: U1 pin16 PA8 to RGB, pin17 PC6 unconnected.",
+        "remainingVisibleReview": [],
+        "topPaperRegistration": "Native Switch roof16, existing label16.015. No MIC-like15.8mm pocket exists; no invented pocket or paper-fill correction.",
+        "noNewElectricalOrRuntimeAuthority": true,
+        "ownUnderBoreVisibleSurfaceReview": {
+          "itemId": "m5stack-chain-switch-u227",
+          "sourceId": "u227-photo-7-recheck-20261202",
+          "originalBoresUnmodified": true,
+          "observedFragments": [
+            {
+              "part": "observed-under-bore-large-front",
+              "file": "observed-under-bore-large-front.webp",
+              "sourceId": "u227-photo-7-recheck-20261202",
+              "sourceArchiveName": "u227-photo-7.webp",
+              "sourceOriginalCenterPixels": [
+                800,
+                541
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                712,
+                971,
+                888,
+                1147
+              ],
+              "sourceRadiusPixels": 76,
+              "rootObservedCenterMm": [
+                0.0,
+                -8.0,
+                7.495
+              ],
+              "radiusMm": 2.381201044386423,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                0.0,
+                -0.17754569190600478
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+              "outputSha256": "5ee4890bc86ef24f1558b589b95ed10f109c57ca6a3d32e37d6e7a13fa3497ae"
+            },
+            {
+              "part": "observed-under-bore-large-back",
+              "file": "observed-under-bore-large-back.webp",
+              "sourceId": "u227-photo-7-recheck-20261202",
+              "sourceArchiveName": "u227-photo-7.webp",
+              "sourceOriginalCenterPixels": [
+                800,
+                1054
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                712,
+                458,
+                888,
+                634
+              ],
+              "sourceRadiusPixels": 76,
+              "rootObservedCenterMm": [
+                0.0,
+                8.0,
+                7.495
+              ],
+              "radiusMm": 2.381201044386423,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                0.0,
+                -0.10443864229765065
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+              "outputSha256": "cdfbd5591d219da231c874b4f783772ef514ee3cae0e5a8287a5353eefc5ac63"
+            },
+            {
+              "part": "observed-under-bore-small-nx-front",
+              "file": "observed-under-bore-small-nx-front.webp",
+              "sourceId": "u227-photo-7-recheck-20261202",
+              "sourceArchiveName": "u227-photo-7.webp",
+              "sourceOriginalCenterPixels": [
+                544,
+                543
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                1010,
+                1011,
+                1102,
+                1103
+              ],
+              "sourceRadiusPixels": 36,
+              "rootObservedCenterMm": [
+                -8.0,
+                -8.0,
+                7.495
+              ],
+              "radiusMm": 1.1279373368146213,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                -0.020887728459529242,
+                -0.1148825065274135
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+              "outputSha256": "ca21fe9cf0fb044615d76cb1d501130665d62989ee0b96b9553d2859128a7dd7"
+            },
+            {
+              "part": "observed-under-bore-small-px-front",
+              "file": "observed-under-bore-small-px-front.webp",
+              "sourceId": "u227-photo-7-recheck-20261202",
+              "sourceArchiveName": "u227-photo-7.webp",
+              "sourceOriginalCenterPixels": [
+                1056,
+                545
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                498,
+                1009,
+                590,
+                1101
+              ],
+              "sourceRadiusPixels": 36,
+              "rootObservedCenterMm": [
+                8.0,
+                -8.0,
+                7.495
+              ],
+              "radiusMm": 1.1279373368146213,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                0.020887728459529242,
+                -0.052219321148823994
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+              "outputSha256": "c01e9e5e497d1f26e4fb96f6e996aafc84f9c96fa406b31f45036badf25ac24f"
+            },
+            {
+              "part": "observed-under-bore-small-nx-back",
+              "file": "observed-under-bore-small-nx-back.webp",
+              "sourceId": "u227-photo-7-recheck-20261202",
+              "sourceArchiveName": "u227-photo-7.webp",
+              "sourceOriginalCenterPixels": [
+                543,
+                1053
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                1011,
+                501,
+                1103,
+                593
+              ],
+              "sourceRadiusPixels": 36,
+              "rootObservedCenterMm": [
+                -8.0,
+                8.0,
+                7.495
+              ],
+              "radiusMm": 1.1279373368146213,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                -0.052219321148823994,
+                -0.1357702349869463
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+              "outputSha256": "da373224bf6c9003ee8b51ee172bd3ae94b5192c653de8b6abe14e1ef45c817c"
+            },
+            {
+              "part": "observed-under-bore-small-px-back",
+              "file": "observed-under-bore-small-px-back.webp",
+              "sourceId": "u227-photo-7-recheck-20261202",
+              "sourceArchiveName": "u227-photo-7.webp",
+              "sourceOriginalCenterPixels": [
+                1055,
+                1053
+              ],
+              "normalizationRotationDegrees": 180,
+              "normalizedCropXYXY": [
+                499,
+                501,
+                591,
+                593
+              ],
+              "sourceRadiusPixels": 36,
+              "rootObservedCenterMm": [
+                8.0,
+                8.0,
+                7.495
+              ],
+              "radiusMm": 1.1279373368146213,
+              "sourceGlobalProjectionResidualToNativeBoreMm": [
+                -0.01044386422976551,
+                -0.1357702349869463
+              ],
+              "localRegistrationExplanation": "Register each observed bore fragment to corresponding existing native bore; original photo global residual remains below authored±.4mm. No socket or case datum moves.",
+              "alphaRule": "Own inner-bore radius only; retain all original RGB including physical package markings. No intensity threshold discards visible printing.",
+              "sourceSha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+              "outputSha256": "148db0c3d2feb614c1cb4742b627696912edaa4f089792df3faece3dcf62462a"
+            }
+          ],
+          "floorDepthMm": 7.495,
+          "unknownBoardEstimateUnchangedExceptAnnotationFace": true,
+          "noComponentIdentityBoardHoleOrHiddenBOMClaim": true,
+          "scope": "Only website-visible opaque surface observations within native bores. Full target CAD, exact hidden PCB outline/depth and firmware are separate unknowns, not prerequisites for observed visual scope."
+        },
+        "ownSlotMaterialReview": {
+          "file": "switch-red-face.webp",
+          "sourceArchiveName": "u227-photo-3.webp",
+          "sourceId": "u227-photo-3-recheck-20261202",
+          "sourceSha256": "c8082bdb5d4742d6bedac4cb5dc312de59d162124868261685f8bb7d4fe9486b",
+          "sourceROI": [
+            680,
+            600,
+            920,
+            1000
+          ],
+          "cropXYXY": [
+            701,
+            786,
+            897,
+            981
+          ],
+          "colourRule": "R>150 and R>1.8G and R>1.8B; fill enclosed white printed-I hole but keep knob/background connected to exterior. Largest region only.",
+          "originalOpaqueRgbExact": true,
+          "bodySourcePixelBox": [
+            417,
+            419,
+            1181,
+            1183
+          ],
+          "pixelOrigin": [
+            799,
+            801
+          ],
+          "scaleMmPerPixel": 0.031413612565445025,
+          "sourceObservedAreaMm2": 27.260687153837747,
+          "clippedToExistingBackingEnvelope": true,
+          "backingGeometryBytesUnchanged": true,
+          "newVisibleSurfaceZmm": 15.751,
+          "originalBackingTopZmm": 15.75,
+          "replacementOf": "switch-red-face same stable internal surface identity",
+          "oldDerivedFace": {
+            "id": "switch-red-face",
+            "kind": "label",
+            "texture": "switch-red-face.webp",
+            "geometry": {
+              "sizeMm": [
+                5.6,
+                4.3
+              ],
+              "centerMm": [
+                0,
+                -3.2,
+                15.765
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            "basis": "image-measurement",
+            "sourceIds": [
+              "photo-top",
+              "dimensions"
+            ],
+            "notes": "Original visible red backing with printed I only, below separate knob geometry. Not a live toggle/control or rendered input state."
+          },
+          "materialMeaning": "Dark track/shadow observed around white knob is represented by existing backing shade, not invented seal or hidden component. Red film is observed only in default knob pose; concealed continuation and slider input animation remain unimplemented.",
+          "uncertainty": "Authored image XY±.3mm/depth unknown. .001mm is rendering registration, not manufacturer foil thickness.",
+          "outputSha256": "ec4e6e6c34cd382b43ca495b4f6a4c38e4cebe5760ae083108c239fbb7878a83"
+        },
+        "ownM5ConformalColourReview": {
+          "sourceSurfaceOf": "shell-lower",
+          "oldPlanarYmm": 11.965,
+          "nativeBackPanelYmm": 11.75,
+          "oldNominalSeparationMm": 0.21499999999999986,
+          "newOutwardRegistrationMm": 0.001,
+          "copiedNativeFaceBoundsMm": [
+            [
+              -4.9411764705882355,
+              11.751,
+              3.5733333333333333
+            ],
+            [
+              4.914539400665927,
+              11.950999809265136,
+              9.973333333333333
+            ]
+          ],
+          "vertices": 1839,
+          "unchangedOriginalLowerBytes": true,
+          "currentTextureRegistration": {
+            "file": "observed-back-m5-relief.webp",
+            "sourceId": "u227-photo-5-recheck-20261202",
+            "sourceArchiveName": "u227-photo-5.webp",
+            "sourceSha256": "3afdffe6064a1a5239ffdb8dcec4853e6e4720e7b7ce7a2aed7d8a5488475cda",
+            "cropXYXY": [
+              615,
+              770,
+              985,
+              1010
+            ],
+            "bodyPixelBox": [
+              349,
+              544,
+              1250,
+              1144
+            ],
+            "alphaRule": "Within fixed own M5 ROI, meanRGB<200; retain two largest connected components. All retained RGB pixels are original; body/background excluded.",
+            "retainedPixels": 31094,
+            "depthClaim": "Source colour observation attached to actual related native case face; real target M5 relief depth/sign remains unverified.",
+            "outputSha256": "0606e35f214999e04922e6ff5db7d1d3094afce8a1591a55a65d249a762b8158",
+            "projectedPhysicalBoundsXzMm": [
+              -4.9411764705882355,
+              3.5733333333333333,
+              4.914539400665927,
+              9.973333333333333
+            ],
+            "sourceSurfaceOf": "shell-lower",
+            "outwardRegistrationMm": 0.001,
+            "geometryMethod": "Clip actual outward +Y visible native faces in XZ, copy all source flat/bevel coordinates, offset outward by .001mm. No guessed free-floating observer plane."
+          },
+          "supersededTextureRegistration": {
+            "file": "observed-back-m5-relief.webp",
+            "sourceId": "u227-photo-5-recheck-20261202",
+            "sourceArchiveName": "u227-photo-5.webp",
+            "sourceSha256": "3afdffe6064a1a5239ffdb8dcec4853e6e4720e7b7ce7a2aed7d8a5488475cda",
+            "cropXYXY": [
+              615,
+              770,
+              985,
+              1010
+            ],
+            "bodyPixelBox": [
+              349,
+              544,
+              1250,
+              1144
+            ],
+            "alphaRule": "Within fixed own M5 ROI, meanRGB<200; retain two largest connected components. All retained RGB pixels are original; body/background excluded.",
+            "retainedPixels": 31094,
+            "sizeMm": [
+              9.855715871254162,
+              6.4
+            ],
+            "centerRootMm": [
+              -0.013318534961154272,
+              11.965,
+              6.773333333333333
+            ],
+            "rotation": [
+              -1.5707963267948966,
+              0,
+              3.141592653589793
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "depthClaim": "Zero-thickness photometric observation of visible M5 relief, not certified groove/raised sign or depth. No native CAD is cut. Authored XY/Z±.4mm and face registration .015mm from native back.",
+            "outputSha256": "0606e35f214999e04922e6ff5db7d1d3094afce8a1591a55a65d249a762b8158"
+          },
+          "scope": "Case colour/material observation only; no new physical case plate or guessed M5 machining."
+        },
+        "ownLowerWindowVisibleObservations": {
+          "sourceReview": "Own photo8 front and photo5 back independently show four dark partial window contents, unlike pale socket sides in prior render. Retain original RGB only in each observed dark fragment; no inferred shared housing.",
+          "observations": [
+            {
+              "part": "observed-lower-window-front-in",
+              "file": "observed-lower-window-front-in.webp",
+              "sourceId": "u227-photo-8-recheck-20261202",
+              "sourceArchiveName": "u227-photo-8.webp",
+              "sourceSha256": "2de310553ae22bf7dcadee1784909825a228d3d7c8fc285748623f7e9d0912b0",
+              "sourceCropPixels": [
+                426,
+                866,
+                499,
+                912
+              ],
+              "sourceBodyPixelBox": [
+                357,
+                538,
+                1243,
+                1137
+              ],
+              "projectedPhysicalBoundsXzMm": [
+                -10.130925507900677,
+                6.010016694490818,
+                -8.153498871331829,
+                7.23873121869783
+              ],
+              "rootYmm": -11.5,
+              "normal": [
+                0,
+                -1,
+                0
+              ],
+              "frame": "Own front -Y maps source horizontal right to +X; back +Y reverses source X. Body24x16mm maps only source-visible window fragment.",
+              "registrationUncertainty": {
+                "method": "authored photo registration estimate, not vendor tolerance",
+                "imagePlaneMm": 0.4,
+                "depthMm": 0.5
+              },
+              "outputSha256": "364310d79dc4fb7322f9e53e0e03fafe562999a05ea7db1e969df2b458b2cff2"
+            },
+            {
+              "part": "observed-lower-window-front-out",
+              "file": "observed-lower-window-front-out.webp",
+              "sourceId": "u227-photo-8-recheck-20261202",
+              "sourceArchiveName": "u227-photo-8.webp",
+              "sourceSha256": "2de310553ae22bf7dcadee1784909825a228d3d7c8fc285748623f7e9d0912b0",
+              "sourceCropPixels": [
+                1099,
+                866,
+                1172,
+                912
+              ],
+              "sourceBodyPixelBox": [
+                357,
+                538,
+                1243,
+                1137
+              ],
+              "projectedPhysicalBoundsXzMm": [
+                8.099322799097065,
+                6.010016694490818,
+                10.076749435665914,
+                7.23873121869783
+              ],
+              "rootYmm": -11.5,
+              "normal": [
+                0,
+                -1,
+                0
+              ],
+              "frame": "Own front -Y maps source horizontal right to +X; back +Y reverses source X. Body24x16mm maps only source-visible window fragment.",
+              "registrationUncertainty": {
+                "method": "authored photo registration estimate, not vendor tolerance",
+                "imagePlaneMm": 0.4,
+                "depthMm": 0.5
+              },
+              "outputSha256": "881da8a8504606af6969de467fe385f622da2be987536841d6108317f819ec7d"
+            },
+            {
+              "part": "observed-lower-window-back-out",
+              "file": "observed-lower-window-back-out.webp",
+              "sourceId": "u227-photo-5-recheck-20261202",
+              "sourceArchiveName": "u227-photo-5.webp",
+              "sourceSha256": "3afdffe6064a1a5239ffdb8dcec4853e6e4720e7b7ce7a2aed7d8a5488475cda",
+              "sourceCropPixels": [
+                420,
+                869,
+                492,
+                915
+              ],
+              "sourceBodyPixelBox": [
+                349,
+                544,
+                1250,
+                1144
+              ],
+              "projectedPhysicalBoundsXzMm": [
+                8.190899001109878,
+                6.106666666666667,
+                10.108768035516093,
+                7.333333333333334
+              ],
+              "rootYmm": 11.5,
+              "normal": [
+                0,
+                1,
+                0
+              ],
+              "frame": "Own front -Y maps source horizontal right to +X; back +Y reverses source X. Body24x16mm maps only source-visible window fragment.",
+              "registrationUncertainty": {
+                "method": "authored photo registration estimate, not vendor tolerance",
+                "imagePlaneMm": 0.4,
+                "depthMm": 0.5
+              },
+              "outputSha256": "96d245377ba42c8e5827b79db2ff64e1cfe738254d67f0389861a0bbe4df27b2"
+            },
+            {
+              "part": "observed-lower-window-back-in",
+              "file": "observed-lower-window-back-in.webp",
+              "sourceId": "u227-photo-5-recheck-20261202",
+              "sourceArchiveName": "u227-photo-5.webp",
+              "sourceSha256": "3afdffe6064a1a5239ffdb8dcec4853e6e4720e7b7ce7a2aed7d8a5488475cda",
+              "sourceCropPixels": [
+                1103,
+                866,
+                1177,
+                912
+              ],
+              "sourceBodyPixelBox": [
+                349,
+                544,
+                1250,
+                1144
+              ],
+              "projectedPhysicalBoundsXzMm": [
+                -10.055493895671475,
+                6.186666666666667,
+                -8.084350721420643,
+                7.413333333333334
+              ],
+              "rootYmm": 11.5,
+              "normal": [
+                0,
+                1,
+                0
+              ],
+              "frame": "Own front -Y maps source horizontal right to +X; back +Y reverses source X. Body24x16mm maps only source-visible window fragment.",
+              "registrationUncertainty": {
+                "method": "authored photo registration estimate, not vendor tolerance",
+                "imagePlaneMm": 0.4,
+                "depthMm": 0.5
+              },
+              "outputSha256": "a1c3cee19e44a02ab4594a5cd33bb4075ff3e86432c1e9d00aa276588e85af08"
+            }
+          ],
+          "nativeLowerMeshUncut": true,
+          "unknowns": [
+            "Internal component identity/continuation and depth are not measured.",
+            "Opposite upper/+X window content is not photographed; remains unmodeled, not filled by copying IN gray material."
+          ]
+        },
+        "historicalStagePendingClaims": [
+          "Actual renderer/carrier/default reset and source mouth checks pending after all parts.",
+          "Opposite +X aperture own source proof remains pending; no mirrored claim.",
+          "M5 and under-bore observations are photometric visible faces, not full hidden package/relief depth."
+        ],
+        "currentReviewedVisibleScope": {
+          "sourcePhotos": "Own top/front/back/input-end/bottom and both PDF end profiles, including all6 bottom visible bores, 4 lower dark window fragments, printedI/redfoil/darktrack and M5/back.",
+          "status": "PASS_WITH_BOUNDED_SOURCE_OBSERVATIONS_AND_ESTIMATED_DEPTHS",
+          "knownVisibleMissingWithinThesePhotographedViews": [],
+          "limits": [
+            "Opposite upper window has source-proven opening, but no own image of internal content. It remains open without a fabricated mirrored gray layer or hidden potentiometer envelope.",
+            "Exact target native CAD, internal RPot/PCB continuation/depth, mating/pin1 and real release are unverified; these are outside the reviewed photographed surface scope.",
+            "Named inspection travel±Z is source-seam-constrained viewing layout with authored22/16mm travel, not manufacturer mechanical-release certification."
+          ],
+          "authoredEstimatesNotManufacturerTolerance": true
+        },
+        "currentSourceTransform": {
+          "sourceId": "related-cad",
+          "sourceSku": "U205",
+          "file": "source.stl",
+          "component": 0,
+          "matrixRows": [
+            [
+              -1,
+              0,
+              0,
+              90.49045104980469
+            ],
+            [
+              0,
+              -1,
+              0,
+              12.0
+            ],
+            [
+              0,
+              0,
+              1,
+              14.300000190734863
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "scale": 1,
+          "note": "Source component0 rigid translation followed by canonical Z180 rotation, scoped to related lower only. Own M5 back/+Y and native bottom triangle/+X establish relative assembly. Authored target upper/ports already use front-Y canonical frame and are not transformed again."
+        },
+        "finalVerification": {
+          "itemId": "m5stack-chain-switch-u227",
+          "modelSha256": "8106a443e1df051dece591aca550d99262dee3784398e29c0006c3b15b57da5c",
+          "status": "PASS_SOURCE_REVIEWED_VISIBLE_SCOPE_WITH_AUTHORED_ESTIMATES",
+          "finalAssets": 19,
+          "artifactClosure": [
+            {
+              "file": "LICENSE-M5Stack.txt",
+              "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+              "bytes": 1063,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "bottom-direction.webp",
+              "sha256": "a9a424b149e60546c811f430dda94708336087d7e85b35c2f8e6a3b6d211f4a2",
+              "bytes": 7586,
+              "origin": "payload"
+            },
+            {
+              "file": "bottom-pin-in.webp",
+              "sha256": "f4e044e555834e33027f72258ec3b059fa5b19983758c02b4c6c0926d6120867",
+              "bytes": 15186,
+              "origin": "payload"
+            },
+            {
+              "file": "bottom-pin-out.webp",
+              "sha256": "1c931a9b5c72fb5808cc5bf3a3df6aaa0fb2e0581013df0e0d8ace54b82225b8",
+              "bytes": 14358,
+              "origin": "payload"
+            },
+            {
+              "file": "dimensions-pdf.pdf",
+              "sha256": "35f10ce27339e7cb8ee3a9e0a0f5217d13e9a8289e25385fceefda661c678d40",
+              "bytes": 63328,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "dimensions.png",
+              "sha256": "106ebb2a4c3169ef710f0a02c339072e207d579199c9bef10ef33885f1ad020b",
+              "bytes": 502757,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "geometry.bin",
+              "sha256": "0a11ca206edc09879b01fa0dc7fc3ee27bf45427337be0c5c0ed53d90128d716",
+              "bytes": 1073592,
+              "origin": "payload"
+            },
+            {
+              "file": "internal-readme.md",
+              "sha256": "5b855c763125b106fe58fa757057d9f4fefe1be9e55c61af50012cc04ede5bc8",
+              "bytes": 181,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "model-plan.json",
+              "sha256": "e1080939fb9c47aedf76e2077cc0d19d4f9d3dd6c86289b39d455f14861d8b29",
+              "bytes": 216344,
+              "origin": "payload"
+            },
+            {
+              "file": "reference-photo-1.webp",
+              "sha256": "6d21eae7c22b46f3a9f63e551887c4917dd4f73c859557dda350ca3fefd7f3ce",
+              "bytes": 70868,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-3.webp",
+              "sha256": "c8082bdb5d4742d6bedac4cb5dc312de59d162124868261685f8bb7d4fe9486b",
+              "bytes": 34262,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-7.webp",
+              "sha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+              "bytes": 62033,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "reference-photo-8.webp",
+              "sha256": "2de310553ae22bf7dcadee1784909825a228d3d7c8fc285748623f7e9d0912b0",
+              "bytes": 37955,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "schematic-pdf.pdf",
+              "sha256": "dea7b25a264543279d12ee7c7f2e79d310a0e525439d6f723e5c7a7627d983a4",
+              "bytes": 66235,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "side-paper.webp",
+              "sha256": "01881cc816f1a6fdb5504f7c92ca93abd7435ebd9cfafe355f1bfced5289f723",
+              "bytes": 52462,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "source.stl",
+              "sha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
+              "bytes": 372484,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "switch-red-face.webp",
+              "sha256": "ec4e6e6c34cd382b43ca495b4f6a4c38e4cebe5760ae083108c239fbb7878a83",
+              "bytes": 21708,
+              "origin": "payload"
+            },
+            {
+              "file": "top-paper.webp",
+              "sha256": "aa72c3aea14765f5af08f239bfe3c833d7366f23dc6343bef38f6f38b8d070dd",
+              "bytes": 15638,
+              "origin": "pinned-e697-inherited"
+            },
+            {
+              "file": "observed-back-m5-relief.webp",
+              "sha256": "0606e35f214999e04922e6ff5db7d1d3094afce8a1591a55a65d249a762b8158",
+              "bytes": 22650,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-input-window-gray-face.webp",
+              "sha256": "fbd2c2bb5df6616772931d4e65cc5ee84b6974fe5172b05001c0856cad074e03",
+              "bytes": 4316,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-large-front.webp",
+              "sha256": "5ee4890bc86ef24f1558b589b95ed10f109c57ca6a3d32e37d6e7a13fa3497ae",
+              "bytes": 10200,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-large-back.webp",
+              "sha256": "cdfbd5591d219da231c874b4f783772ef514ee3cae0e5a8287a5353eefc5ac63",
+              "bytes": 10930,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-small-nx-front.webp",
+              "sha256": "ca21fe9cf0fb044615d76cb1d501130665d62989ee0b96b9553d2859128a7dd7",
+              "bytes": 3200,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-small-px-front.webp",
+              "sha256": "c01e9e5e497d1f26e4fb96f6e996aafc84f9c96fa406b31f45036badf25ac24f",
+              "bytes": 2960,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-small-nx-back.webp",
+              "sha256": "da373224bf6c9003ee8b51ee172bd3ae94b5192c653de8b6abe14e1ef45c817c",
+              "bytes": 3108,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-under-bore-small-px-back.webp",
+              "sha256": "148db0c3d2feb614c1cb4742b627696912edaa4f089792df3faece3dcf62462a",
+              "bytes": 3014,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-lower-window-front-in.webp",
+              "sha256": "364310d79dc4fb7322f9e53e0e03fafe562999a05ea7db1e969df2b458b2cff2",
+              "bytes": 1068,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-lower-window-front-out.webp",
+              "sha256": "881da8a8504606af6969de467fe385f622da2be987536841d6108317f819ec7d",
+              "bytes": 1032,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-lower-window-back-out.webp",
+              "sha256": "96d245377ba42c8e5827b79db2ff64e1cfe738254d67f0389861a0bbe4df27b2",
+              "bytes": 1062,
+              "origin": "payload"
+            },
+            {
+              "file": "observed-lower-window-back-in.webp",
+              "sha256": "a1c3cee19e44a02ab4594a5cd33bb4075ff3e86432c1e9d00aa276588e85af08",
+              "bytes": 1216,
+              "origin": "payload"
+            }
+          ],
+          "originalBinaryPrefixBytes": 632664,
+          "nativeLowerOriginalTrianglesRigidRz180Exact": true,
+          "authoredPortsGeometryAndNormalsUnchanged": true,
+          "originalNonRepairRootFieldsDeepEqual": true,
+          "originalPlanFieldsRetainedExceptCorrectedLimitations": true,
+          "sourceCaptures": 33,
+          "independentRebuildAll19ByteExact": true,
+          "normalFactoryPoses": 16,
+          "realSceneViewSelections": 4,
+          "existingPairDraftAllowedIdenticallyBeforeAfter": true,
+          "newElectricalOrRuntimePermission": false,
+          "finiteInspectionContexts": 246,
+          "visibleMouthRays": 2214,
+          "visibleFitRays": 116,
+          "sourceSurfaceGpuContexts": 70,
+          "allCentreRayDifferencesHaveVisibleOwn4x4SubpixelCoverage": true,
+          "requiredFactorySha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21",
+          "actualRuntimeSources": [
+            {
+              "path": "web/platform/app.js",
+              "bytes": 129362,
+              "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+            },
+            {
+              "path": "web/platform/accessory-view.js",
+              "bytes": 6757,
+              "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+            },
+            {
+              "path": "web/platform/assembly.js",
+              "bytes": 21498,
+              "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+            },
+            {
+              "path": "web/platform/assembly-picker.js",
+              "bytes": 6305,
+              "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+            },
+            {
+              "path": "web/platform/assembly-preview.js",
+              "bytes": 33662,
+              "sha256": "254f4815026d17e3d00d2d6aa6253d6735ee5816943392143b31387b44dc7028"
+            },
+            {
+              "path": "web/platform/scene-view.js",
+              "bytes": 62570,
+              "sha256": "af949f2cfb2151c1be05c586cbfa210a1f6d0adfc7a10096feebe8306253a917"
+            },
+            {
+              "path": "web/platform/viewer-camera.js",
+              "bytes": 14170,
+              "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+            },
+            {
+              "path": "web/platform/scene-interaction.js",
+              "bytes": 9124,
+              "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+            },
+            {
+              "path": "web/platform/manufacturer-model.js",
+              "bytes": 41973,
+              "sha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21"
+            },
+            {
+              "path": "web/platform/model-port-anchors.js",
+              "bytes": 3352,
+              "sha256": "7c3fe54697dc1979320d9e510c27f205ae0a8ca4b958522560cbf936b1831ef5"
+            },
+            {
+              "path": "web/platform/model-inspection.js",
+              "bytes": 5450,
+              "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+            },
+            {
+              "path": "web/platform/brand-assets.js",
+              "bytes": 11546,
+              "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+            },
+            {
+              "path": "web/platform/brand-asset-config.js",
+              "bytes": 119,
+              "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+            }
+          ],
+          "knownVisibleMissingInReviewedPhotographedViews": [],
+          "limits": [
+            "Opposite upper window has source-proven opening, but no own image of internal content. It remains open without a fabricated mirrored gray layer or hidden potentiometer envelope.",
+            "Exact target native CAD, internal RPot/PCB continuation/depth, mating/pin1 and real release are unverified; these are outside the reviewed photographed surface scope.",
+            "Named inspection travel±Z is source-seam-constrained viewing layout with authored22/16mm travel, not manufacturer mechanical-release certification."
+          ]
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "u227-photo-2-recheck-20261202",
+        "u227-photo-3-recheck-20261202",
+        "u227-photo-5-recheck-20261202",
+        "u227-photo-6-recheck-20261202",
+        "u227-photo-7-recheck-20261202",
+        "u227-photo-8-recheck-20261202",
+        "u227-dimensions-pdf-recheck-20261202",
+        "u227-schematic-pdf-recheck-20261202",
+        "u227-official-docs-recheck-20261202"
+      ],
+      "method": "Register own24mm front/back/top/bottom photos and ownPDF end profiles to current canonical frame; rigidly orient related native lower using two own asymmetric landmarks, retain source mouth geometry, register sourceRGB observations only on bounded visible regions. Browser and byte closure receipts are separate.",
+      "uncertainty": "PhotoXY±.4mm; dark lower window depth±.5mm, input-gray/RGB depth±.6mm, anonymous under-bore observed depth±1mm are authored registration estimates, not manufacturer tolerances. Related lower raw rigid transform exact; hidden native target CAD/board mechanism and mechanical release unverified."
+    },
+    {
+      "id": "u227-own-schematic-rgb-pa8-correction-20261202",
+      "label": "更正旧RGB原理图误读：PA8第16脚与官网一致",
+      "value": {
+        "officialDocRgbGpio": "PA8",
+        "schematicU1RgbPin": 16,
+        "schematicU1RgbSignal": "PA8",
+        "pc6Pin": 17,
+        "pc6ConnectedToRgb": false,
+        "schematicSha256": "dea7b25a264543279d12ee7c7f2e79d310a0e525439d6f723e5c7a7627d983a4",
+        "supersedes": [
+          {
+            "factId": "source-observation-rgb-pin-conflict",
+            "scope": "Entire earlier conflict claim; adjacent schematic text PC6 belongs unconnected pin17."
+          },
+          {
+            "factId": "exact-schematic-observation",
+            "scope": "RGB=PC6 clause only; original LDO and RPotPB0 statements remain historical valid source observations."
+          }
+        ],
+        "runtimeImplemented": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "u227-schematic-pdf-recheck-20261202",
+        "u227-official-docs-recheck-20261202"
+      ],
+      "method": "Read same captured schematic net RGB from U1 pin16 PA8, with pin17 PC6 separately unconnected; compare ownofficial PinMap. Do not infer by adjacent extracted PDF text order.",
+      "uncertainty": "Exact named net/pin observation on fixed source, no claim of executed firmware or electrical manufacturing validation."
+    },
+    {
+      "id": "u227-own-active-stm32-dual-uart-boundary-20261202",
+      "label": "主动STM32链节点与双UART、滑阻ADC来源事实",
+      "value": {
+        "mcu": "STM32G031G8U6",
+        "chain": "UART1152008N1",
+        "in": "UART1",
+        "out": "UART2",
+        "slider": "RPot10K to PB0 ADC",
+        "rgb": "PA8",
+        "pinsForNewRouting": [],
+        "guestExecution": "unimplemented",
+        "passiveHub": false,
+        "physicalMouths": [
+          {
+            "id": "in",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "modelAnchorId": "chain-in",
+            "direction": "in"
+          },
+          {
+            "id": "out",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "modelAnchorId": "chain-out",
+            "direction": "out"
+          }
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "u227-official-docs-recheck-20261202",
+        "u227-schematic-pdf-recheck-20261202",
+        "u227-photo-2-recheck-20261202",
+        "u227-photo-7-recheck-20261202"
+      ],
+      "method": "Read ownofficial description/pinmap and linked ownschematic; distinguish catalogrole facts from unimplemented STM32/Chain routing simulation.",
+      "uncertainty": "Named official facts only; no new executablepins, firmware forwarding or physical wiring grant."
+    },
+    {
+      "id": "u227-frozen-source-observation-model-binding-20261202",
+      "label": "本SKU来源观察与派生模型及全部原始文件闭包绑定",
+      "value": {
+        "kind": "project-derived-model-binding-not-manufacturer-raw-asset",
+        "finalModelSha256": "8106a443e1df051dece591aca550d99262dee3784398e29c0006c3b15b57da5c",
+        "finalLoaderAssets": [
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/model.json",
+            "sha256": "8106a443e1df051dece591aca550d99262dee3784398e29c0006c3b15b57da5c",
+            "bytes": 103034
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/model-plan.json",
+            "sha256": "e1080939fb9c47aedf76e2077cc0d19d4f9d3dd6c86289b39d455f14861d8b29",
+            "bytes": 216344
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/geometry.bin",
+            "sha256": "0a11ca206edc09879b01fa0dc7fc3ee27bf45427337be0c5c0ed53d90128d716",
+            "bytes": 1073592
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/bottom-pin-in.webp",
+            "sha256": "f4e044e555834e33027f72258ec3b059fa5b19983758c02b4c6c0926d6120867",
+            "bytes": 15186
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/bottom-direction.webp",
+            "sha256": "a9a424b149e60546c811f430dda94708336087d7e85b35c2f8e6a3b6d211f4a2",
+            "bytes": 7586
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/bottom-pin-out.webp",
+            "sha256": "1c931a9b5c72fb5808cc5bf3a3df6aaa0fb2e0581013df0e0d8ace54b82225b8",
+            "bytes": 14358
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-back-m5-relief.webp",
+            "sha256": "0606e35f214999e04922e6ff5db7d1d3094afce8a1591a55a65d249a762b8158",
+            "bytes": 22650
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-input-window-gray-face.webp",
+            "sha256": "fbd2c2bb5df6616772931d4e65cc5ee84b6974fe5172b05001c0856cad074e03",
+            "bytes": 4316
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-large-front.webp",
+            "sha256": "5ee4890bc86ef24f1558b589b95ed10f109c57ca6a3d32e37d6e7a13fa3497ae",
+            "bytes": 10200
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-large-back.webp",
+            "sha256": "cdfbd5591d219da231c874b4f783772ef514ee3cae0e5a8287a5353eefc5ac63",
+            "bytes": 10930
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-nx-front.webp",
+            "sha256": "ca21fe9cf0fb044615d76cb1d501130665d62989ee0b96b9553d2859128a7dd7",
+            "bytes": 3200
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-px-front.webp",
+            "sha256": "c01e9e5e497d1f26e4fb96f6e996aafc84f9c96fa406b31f45036badf25ac24f",
+            "bytes": 2960
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-nx-back.webp",
+            "sha256": "da373224bf6c9003ee8b51ee172bd3ae94b5192c653de8b6abe14e1ef45c817c",
+            "bytes": 3108
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-px-back.webp",
+            "sha256": "148db0c3d2feb614c1cb4742b627696912edaa4f089792df3faece3dcf62462a",
+            "bytes": 3014
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/switch-red-face.webp",
+            "sha256": "ec4e6e6c34cd382b43ca495b4f6a4c38e4cebe5760ae083108c239fbb7878a83",
+            "bytes": 21708
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-lower-window-front-in.webp",
+            "sha256": "364310d79dc4fb7322f9e53e0e03fafe562999a05ea7db1e969df2b458b2cff2",
+            "bytes": 1068
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-lower-window-front-out.webp",
+            "sha256": "881da8a8504606af6969de467fe385f622da2be987536841d6108317f819ec7d",
+            "bytes": 1032
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-lower-window-back-out.webp",
+            "sha256": "96d245377ba42c8e5827b79db2ff64e1cfe738254d67f0389861a0bbe4df27b2",
+            "bytes": 1062
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-lower-window-back-in.webp",
+            "sha256": "a1c3cee19e44a02ab4594a5cd33bb4075ff3e86432c1e9d00aa276588e85af08",
+            "bytes": 1216
+          }
+        ],
+        "artifactClosure": [
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/LICENSE-M5Stack.txt",
+            "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "bytes": 1063,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/LICENSE-M5Stack.txt"
+            },
+            "modelDeclaredSha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/bottom-direction.webp",
+            "sha256": "a9a424b149e60546c811f430dda94708336087d7e85b35c2f8e6a3b6d211f4a2",
+            "bytes": 7586,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/bottom-direction.webp"
+            },
+            "modelDeclaredSha256": "a9a424b149e60546c811f430dda94708336087d7e85b35c2f8e6a3b6d211f4a2",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/bottom-pin-in.webp",
+            "sha256": "f4e044e555834e33027f72258ec3b059fa5b19983758c02b4c6c0926d6120867",
+            "bytes": 15186,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/bottom-pin-in.webp"
+            },
+            "modelDeclaredSha256": "f4e044e555834e33027f72258ec3b059fa5b19983758c02b4c6c0926d6120867",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/bottom-pin-out.webp",
+            "sha256": "1c931a9b5c72fb5808cc5bf3a3df6aaa0fb2e0581013df0e0d8ace54b82225b8",
+            "bytes": 14358,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/bottom-pin-out.webp"
+            },
+            "modelDeclaredSha256": "1c931a9b5c72fb5808cc5bf3a3df6aaa0fb2e0581013df0e0d8ace54b82225b8",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/dimensions-pdf.pdf",
+            "sha256": "35f10ce27339e7cb8ee3a9e0a0f5217d13e9a8289e25385fceefda661c678d40",
+            "bytes": 63328,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/dimensions-pdf.pdf"
+            },
+            "modelDeclaredSha256": "35f10ce27339e7cb8ee3a9e0a0f5217d13e9a8289e25385fceefda661c678d40",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/dimensions.png",
+            "sha256": "106ebb2a4c3169ef710f0a02c339072e207d579199c9bef10ef33885f1ad020b",
+            "bytes": 502757,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/dimensions.png"
+            },
+            "modelDeclaredSha256": "106ebb2a4c3169ef710f0a02c339072e207d579199c9bef10ef33885f1ad020b",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/geometry.bin",
+            "sha256": "0a11ca206edc09879b01fa0dc7fc3ee27bf45427337be0c5c0ed53d90128d716",
+            "bytes": 1073592,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/geometry.bin"
+            },
+            "modelDeclaredSha256": "0a11ca206edc09879b01fa0dc7fc3ee27bf45427337be0c5c0ed53d90128d716",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/internal-readme.md",
+            "sha256": "5b855c763125b106fe58fa757057d9f4fefe1be9e55c61af50012cc04ede5bc8",
+            "bytes": 181,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/internal-readme.md"
+            },
+            "modelDeclaredSha256": "5b855c763125b106fe58fa757057d9f4fefe1be9e55c61af50012cc04ede5bc8",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/model-plan.json",
+            "sha256": "e1080939fb9c47aedf76e2077cc0d19d4f9d3dd6c86289b39d455f14861d8b29",
+            "bytes": 216344,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/model-plan.json"
+            },
+            "modelDeclaredSha256": "e1080939fb9c47aedf76e2077cc0d19d4f9d3dd6c86289b39d455f14861d8b29",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/reference-photo-1.webp",
+            "sha256": "6d21eae7c22b46f3a9f63e551887c4917dd4f73c859557dda350ca3fefd7f3ce",
+            "bytes": 70868,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/reference-photo-1.webp"
+            },
+            "modelDeclaredSha256": "6d21eae7c22b46f3a9f63e551887c4917dd4f73c859557dda350ca3fefd7f3ce",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/reference-photo-3.webp",
+            "sha256": "c8082bdb5d4742d6bedac4cb5dc312de59d162124868261685f8bb7d4fe9486b",
+            "bytes": 34262,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/reference-photo-3.webp"
+            },
+            "modelDeclaredSha256": "c8082bdb5d4742d6bedac4cb5dc312de59d162124868261685f8bb7d4fe9486b",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/reference-photo-7.webp",
+            "sha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+            "bytes": 62033,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/reference-photo-7.webp"
+            },
+            "modelDeclaredSha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/reference-photo-8.webp",
+            "sha256": "2de310553ae22bf7dcadee1784909825a228d3d7c8fc285748623f7e9d0912b0",
+            "bytes": 37955,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/reference-photo-8.webp"
+            },
+            "modelDeclaredSha256": "2de310553ae22bf7dcadee1784909825a228d3d7c8fc285748623f7e9d0912b0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/schematic-pdf.pdf",
+            "sha256": "dea7b25a264543279d12ee7c7f2e79d310a0e525439d6f723e5c7a7627d983a4",
+            "bytes": 66235,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/schematic-pdf.pdf"
+            },
+            "modelDeclaredSha256": "dea7b25a264543279d12ee7c7f2e79d310a0e525439d6f723e5c7a7627d983a4",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/side-paper.webp",
+            "sha256": "01881cc816f1a6fdb5504f7c92ca93abd7435ebd9cfafe355f1bfced5289f723",
+            "bytes": 52462,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/side-paper.webp"
+            },
+            "modelDeclaredSha256": "01881cc816f1a6fdb5504f7c92ca93abd7435ebd9cfafe355f1bfced5289f723",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/source.stl",
+            "sha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
+            "bytes": 372484,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/source.stl"
+            },
+            "modelDeclaredSha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/switch-red-face.webp",
+            "sha256": "ec4e6e6c34cd382b43ca495b4f6a4c38e4cebe5760ae083108c239fbb7878a83",
+            "bytes": 21708,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/switch-red-face.webp"
+            },
+            "modelDeclaredSha256": "ec4e6e6c34cd382b43ca495b4f6a4c38e4cebe5760ae083108c239fbb7878a83",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/top-paper.webp",
+            "sha256": "aa72c3aea14765f5af08f239bfe3c833d7366f23dc6343bef38f6f38b8d070dd",
+            "bytes": 15638,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-switch-u227/top-paper.webp"
+            },
+            "modelDeclaredSha256": "aa72c3aea14765f5af08f239bfe3c833d7366f23dc6343bef38f6f38b8d070dd",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-back-m5-relief.webp",
+            "sha256": "0606e35f214999e04922e6ff5db7d1d3094afce8a1591a55a65d249a762b8158",
+            "bytes": 22650,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-back-m5-relief.webp"
+            },
+            "modelDeclaredSha256": "0606e35f214999e04922e6ff5db7d1d3094afce8a1591a55a65d249a762b8158",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-input-window-gray-face.webp",
+            "sha256": "fbd2c2bb5df6616772931d4e65cc5ee84b6974fe5172b05001c0856cad074e03",
+            "bytes": 4316,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-input-window-gray-face.webp"
+            },
+            "modelDeclaredSha256": "fbd2c2bb5df6616772931d4e65cc5ee84b6974fe5172b05001c0856cad074e03",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-large-front.webp",
+            "sha256": "5ee4890bc86ef24f1558b589b95ed10f109c57ca6a3d32e37d6e7a13fa3497ae",
+            "bytes": 10200,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-under-bore-large-front.webp"
+            },
+            "modelDeclaredSha256": "5ee4890bc86ef24f1558b589b95ed10f109c57ca6a3d32e37d6e7a13fa3497ae",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-large-back.webp",
+            "sha256": "cdfbd5591d219da231c874b4f783772ef514ee3cae0e5a8287a5353eefc5ac63",
+            "bytes": 10930,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-under-bore-large-back.webp"
+            },
+            "modelDeclaredSha256": "cdfbd5591d219da231c874b4f783772ef514ee3cae0e5a8287a5353eefc5ac63",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-nx-front.webp",
+            "sha256": "ca21fe9cf0fb044615d76cb1d501130665d62989ee0b96b9553d2859128a7dd7",
+            "bytes": 3200,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-nx-front.webp"
+            },
+            "modelDeclaredSha256": "ca21fe9cf0fb044615d76cb1d501130665d62989ee0b96b9553d2859128a7dd7",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-px-front.webp",
+            "sha256": "c01e9e5e497d1f26e4fb96f6e996aafc84f9c96fa406b31f45036badf25ac24f",
+            "bytes": 2960,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-px-front.webp"
+            },
+            "modelDeclaredSha256": "c01e9e5e497d1f26e4fb96f6e996aafc84f9c96fa406b31f45036badf25ac24f",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-nx-back.webp",
+            "sha256": "da373224bf6c9003ee8b51ee172bd3ae94b5192c653de8b6abe14e1ef45c817c",
+            "bytes": 3108,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-nx-back.webp"
+            },
+            "modelDeclaredSha256": "da373224bf6c9003ee8b51ee172bd3ae94b5192c653de8b6abe14e1ef45c817c",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-px-back.webp",
+            "sha256": "148db0c3d2feb614c1cb4742b627696912edaa4f089792df3faece3dcf62462a",
+            "bytes": 3014,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-under-bore-small-px-back.webp"
+            },
+            "modelDeclaredSha256": "148db0c3d2feb614c1cb4742b627696912edaa4f089792df3faece3dcf62462a",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-lower-window-front-in.webp",
+            "sha256": "364310d79dc4fb7322f9e53e0e03fafe562999a05ea7db1e969df2b458b2cff2",
+            "bytes": 1068,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-lower-window-front-in.webp"
+            },
+            "modelDeclaredSha256": "364310d79dc4fb7322f9e53e0e03fafe562999a05ea7db1e969df2b458b2cff2",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-lower-window-front-out.webp",
+            "sha256": "881da8a8504606af6969de467fe385f622da2be987536841d6108317f819ec7d",
+            "bytes": 1032,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-lower-window-front-out.webp"
+            },
+            "modelDeclaredSha256": "881da8a8504606af6969de467fe385f622da2be987536841d6108317f819ec7d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-lower-window-back-out.webp",
+            "sha256": "96d245377ba42c8e5827b79db2ff64e1cfe738254d67f0389861a0bbe4df27b2",
+            "bytes": 1062,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-lower-window-back-out.webp"
+            },
+            "modelDeclaredSha256": "96d245377ba42c8e5827b79db2ff64e1cfe738254d67f0389861a0bbe4df27b2",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-switch-u227/observed-lower-window-back-in.webp",
+            "sha256": "a1c3cee19e44a02ab4594a5cd33bb4075ff3e86432c1e9d00aa276588e85af08",
+            "bytes": 1216,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u227/platform/assets/m5stack-chain-switch-u227/observed-lower-window-back-in.webp"
+            },
+            "modelDeclaredSha256": "a1c3cee19e44a02ab4594a5cd33bb4075ff3e86432c1e9d00aa276588e85af08",
+            "matches": true
+          }
+        ],
+        "sourcePlans": [
+          {
+            "path": "inputs/u227-change-plan.json",
+            "sha256": "46e0cab7bea46d172581f15168c9251eea8bc8b11783b97ac64c8befef478789",
+            "bytes": 199919,
+            "commit": "b101524e45482d833a1b2607895569d19ea0a401",
+            "originalPath": "docs/platform/evidence/ports-m5stack-20261201/u227-change-plan.json"
+          }
+        ],
+        "currentHeadSemantics": "Current project-derived loader binding supersedes earlier current-model snapshot claims only. All older source measurements/facts/runtime/rawassets remain unchanged as historical receipts.",
+        "frozenObservationFactIds": [
+          "u227-source-bound-visible-mouth-and-case-review-20261202",
+          "u227-own-schematic-rgb-pa8-correction-20261202",
+          "u227-own-active-stm32-dual-uart-boundary-20261202"
+        ],
+        "negativeResults": [
+          "u227-source-first-attempt-negative.json",
+          "u227-photo-auto-registration-first-negative.json",
+          "u227-m5-first-alpha-threshold-negative.json",
+          "u227-m5-native-back-support-negative.json",
+          "u227-latest-cad-index-recheck-negative.json",
+          "u227-retained-source-and-harness-negatives.json"
+        ],
+        "evidenceCorrection": null,
+        "newElectricalOrRuntimePermission": false,
+        "requiredSharedFactorySha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21",
+        "sharedCandidateCentrallyAdopted": false,
+        "actualRuntimeSources": [
+          {
+            "path": "web/platform/app.js",
+            "bytes": 129362,
+            "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+          },
+          {
+            "path": "web/platform/accessory-view.js",
+            "bytes": 6757,
+            "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+          },
+          {
+            "path": "web/platform/assembly.js",
+            "bytes": 21498,
+            "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+          },
+          {
+            "path": "web/platform/assembly-picker.js",
+            "bytes": 6305,
+            "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+          },
+          {
+            "path": "web/platform/assembly-preview.js",
+            "bytes": 33662,
+            "sha256": "254f4815026d17e3d00d2d6aa6253d6735ee5816943392143b31387b44dc7028"
+          },
+          {
+            "path": "web/platform/scene-view.js",
+            "bytes": 62570,
+            "sha256": "af949f2cfb2151c1be05c586cbfa210a1f6d0adfc7a10096feebe8306253a917"
+          },
+          {
+            "path": "web/platform/viewer-camera.js",
+            "bytes": 14170,
+            "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+          },
+          {
+            "path": "web/platform/scene-interaction.js",
+            "bytes": 9124,
+            "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+          },
+          {
+            "path": "web/platform/manufacturer-model.js",
+            "bytes": 41973,
+            "sha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21"
+          },
+          {
+            "path": "web/platform/model-port-anchors.js",
+            "bytes": 3352,
+            "sha256": "7c3fe54697dc1979320d9e510c27f205ae0a8ca4b958522560cbf936b1831ef5"
+          },
+          {
+            "path": "web/platform/model-inspection.js",
+            "bytes": 5450,
+            "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+          },
+          {
+            "path": "web/platform/brand-assets.js",
+            "bytes": 11546,
+            "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+          },
+          {
+            "path": "web/platform/brand-asset-config.js",
+            "bytes": 119,
+            "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+          }
+        ],
+        "userVisualScope": "Source-bound model andphysicalmouth observations plus retainedactualvisible/estimated limitations. Pin1, firmwareexecution or manufacturingcertification are separate scopes, not prerequisites for visualtaskcompletion."
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "u227-photo-2-recheck-20261202",
+        "u227-photo-3-recheck-20261202",
+        "u227-photo-5-recheck-20261202",
+        "u227-photo-6-recheck-20261202",
+        "u227-photo-7-recheck-20261202",
+        "u227-photo-8-recheck-20261202",
+        "u227-dimensions-pdf-recheck-20261202",
+        "u227-schematic-pdf-recheck-20261202",
+        "u227-official-docs-recheck-20261202"
+      ],
+      "method": "ComputeSHA256 andbytes of exactfixedcommit loaderfiles andeverymodel.artifacts reference, inheritingunchangedfiles onlyfrom coree6977a60 pinnedM5material objects. Bindprojectderived observationmetadata to primarymanufacturer capture IDs; no derivedmodel insertedin rawassets.",
+      "uncertainty": "Cryptographicbyteidentity exact; numericgeometry/photo uncertainty remains in individualfrozen facts. No physicalmanufacturingtolerance or firmwareexecution measurement asserted."
+    }
+  ],
+  "sources": [
+    {
+      "id": "schematic-1",
+      "title": "m5stack-chain-switch-u227 Schematics",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608_page_01.png",
+      "archiveName": "schematic-1.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608_page_01.png",
+      "fetchedAt": "2026-11-26T07:37:36Z",
+      "mediaType": "image/jpg",
+      "bytes": 612160,
+      "sha256": "3200db2a8b53e3d298c37ad07f16971cd7b149d7ff483ff0252e3905fa796862"
+    },
+    {
+      "id": "photo-11",
+      "title": "M5Stack U227 official photo 11",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_13.webp?v=1791514193",
+      "archiveName": "photo-11.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_13.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:36Z",
+      "mediaType": "image/jpeg",
+      "bytes": 59336,
+      "sha256": "ba9574f703d0c0393ab8d7c91bf51e26937bb889636c02fc5babbb5be4dcda80"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "Chain Switch Model Size PDF",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size.pdf",
+      "archiveName": "dimensions-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size.pdf",
+      "fetchedAt": "2026-11-26T07:37:32Z",
+      "mediaType": "application/pdf",
+      "bytes": 63328,
+      "sha256": "35f10ce27339e7cb8ee3a9e0a0f5217d13e9a8289e25385fceefda661c678d40"
+    },
+    {
+      "id": "official-shop",
+      "title": "M5Stack U227 official storefront",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/chain-switch-stm32g031",
+      "archiveName": "official-shop.html",
+      "status": "fetched",
+      "resolvedUrl": "https://shop.m5stack.com/products/chain-switch-stm32g031",
+      "fetchedAt": "2026-11-26T07:36:30Z",
+      "mediaType": "text/html",
+      "bytes": 699223,
+      "sha256": "480aacbff5da3531884d2e4001c3575502eeadf63ac49edfa106a9e7f741fb5a"
+    },
+    {
+      "id": "photo-5",
+      "title": "M5Stack U227 official photo 5",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_10.webp?v=1791514193",
+      "archiveName": "photo-5.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_10.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34893,
+      "sha256": "3afdffe6064a1a5239ffdb8dcec4853e6e4720e7b7ce7a2aed7d8a5488475cda"
+    },
+    {
+      "id": "dimensions",
+      "title": "m5stack-chain-switch-u227 Model Size",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size_page_01.png",
+      "archiveName": "dimensions.png",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size_page_01.png",
+      "fetchedAt": "2026-11-26T07:37:36Z",
+      "mediaType": "image/jpg",
+      "bytes": 502757,
+      "sha256": "106ebb2a4c3169ef710f0a02c339072e207d579199c9bef10ef33885f1ad020b"
+    },
+    {
+      "id": "photo-4",
+      "title": "M5Stack U227 official photo 4",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_12.webp?v=1791514192",
+      "archiveName": "photo-4.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_12.webp?v=1791514192",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 90475,
+      "sha256": "833f1c8ef1e75dde4f3e8c4ef16b0edec32c7bfd8d552a21077851402ee752c3"
+    },
+    {
+      "id": "photo-6",
+      "title": "M5Stack U227 official photo 6",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_11.webp?v=1791514193",
+      "archiveName": "photo-6.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_11.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 40184,
+      "sha256": "65a4f61ecc2addf1ac74f87bac1502cb7072b6338d7bf5aac8297981c2cf968a"
+    },
+    {
+      "id": "photo-7",
+      "title": "M5Stack U227 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_7.webp?v=1791514193",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_7.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 62033,
+      "sha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67"
+    },
+    {
+      "id": "photo-1",
+      "title": "M5Stack U227 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_1.webp?v=1791514192",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_1.webp?v=1791514192",
+      "fetchedAt": "2026-11-26T07:36:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 70868,
+      "sha256": "6d21eae7c22b46f3a9f63e551887c4917dd4f73c859557dda350ca3fefd7f3ce"
+    },
+    {
+      "id": "photo-9",
+      "title": "M5Stack U227 official photo 9",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_5.webp?v=1791514193",
+      "archiveName": "photo-9.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_5.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 79238,
+      "sha256": "1fbfd0e3ec2a8cd19f13339338462ccd61d4e819bb1ca646262ebe7594220027"
+    },
+    {
+      "id": "photo-2",
+      "title": "M5Stack U227 official photo 2",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_4.webp?v=1791514193",
+      "archiveName": "photo-2.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_4.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 229096,
+      "sha256": "1cc1fc0216524a8032370fd262ecd2ba13ec80b8c57cbc31d6b7a21dfe1cbaee"
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "Chain Switch Schematics PDF",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608.pdf",
+      "archiveName": "schematic-pdf.pdf",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608.pdf",
+      "fetchedAt": "2026-11-26T07:37:33Z",
+      "mediaType": "application/pdf",
+      "bytes": 66235,
+      "sha256": "dea7b25a264543279d12ee7c7f2e79d310a0e525439d6f723e5c7a7627d983a4"
+    },
+    {
+      "id": "photo-8",
+      "title": "M5Stack U227 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_8.webp?v=1791514193",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_8.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37955,
+      "sha256": "2de310553ae22bf7dcadee1784909825a228d3d7c8fc285748623f7e9d0912b0"
+    },
+    {
+      "id": "internal-readme",
+      "title": "Official Chain Switch internal firmware README at 421e922663bb4d3aad535cf8f24bd4e009fa608c",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-Switch/README.md",
+      "archiveName": "internal-readme.md",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-Switch/README.md",
+      "fetchedAt": "2026-11-26T07:41:41Z",
+      "mediaType": "text/plain",
+      "bytes": 181,
+      "sha256": "5b855c763125b106fe58fa757057d9f4fefe1be9e55c61af50012cc04ede5bc8"
+    },
+    {
+      "id": "photo-10",
+      "title": "M5Stack U227 official photo 10",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_3.webp?v=1791514193",
+      "archiveName": "photo-10.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_3.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 43429,
+      "sha256": "57e2549a9a97274c86b400d4427b8aae99610f9b5ae36d91b955993f5f210f91"
+    },
+    {
+      "id": "photo-3",
+      "title": "M5Stack U227 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_6.webp?v=1791514193",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_6.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34262,
+      "sha256": "c8082bdb5d4742d6bedac4cb5dc312de59d162124868261685f8bb7d4fe9486b"
+    },
+    {
+      "id": "internal-firmware",
+      "title": "Chain Switch Internal Firmware",
+      "kind": "firmware-source",
+      "url": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Chain-Switch",
+      "archiveName": "internal-firmware.html",
+      "status": "fetched",
+      "resolvedUrl": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Chain-Switch",
+      "fetchedAt": "2026-11-26T07:37:33Z",
+      "mediaType": "text/html",
+      "bytes": 178926,
+      "sha256": "4ed8482f990c7fd06f201a3ba59d4d5ccdfd796d842c7804f9f30498eb081f6b"
+    },
+    {
+      "id": "official-docs",
+      "title": "M5Stack U227 official docs",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U227",
+      "archiveName": "official-docs.html",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_Switch",
+      "fetchedAt": "2026-11-26T07:36:36Z",
+      "mediaType": "text/html",
+      "bytes": 136543,
+      "sha256": "5ec99c70a30e5ddf20d986ce540a5554cd87be9bc96fc16815ad47615a62a710"
+    },
+    {
+      "id": "related-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T06:05:56Z",
+      "mediaType": "model/stl",
+      "bytes": 372484,
+      "sha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
+      "archiveName": "source.stl",
+      "title": "M5Stack U205 lower shell RELATED structure; not exact target SKU CAD",
+      "kind": "manufacturer-cad",
+      "notes": "Only related U205 component0 structure reused under rigid transform. No target circuit, board layout or firmware inference. Source acquisition metadata retained verbatim: {\"sourceSku\":\"U205\"}."
+    },
+    {
+      "id": "cad-license",
+      "title": "M5Stack hardware CAD MIT license",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "status": "fetched",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "fetchedAt": "2026-11-26T07:15:11Z",
+      "mediaType": "text/plain",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea"
+    },
+    {
+      "id": "photo-top",
+      "title": "M5Stack U227 official photo 3",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_6.webp?v=1791514193",
+      "archiveName": "photo-3.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_6.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 34262,
+      "sha256": "c8082bdb5d4742d6bedac4cb5dc312de59d162124868261685f8bb7d4fe9486b"
+    },
+    {
+      "id": "photo-back",
+      "title": "M5Stack U227 official photo 7",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_7.webp?v=1791514193",
+      "archiveName": "photo-7.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_7.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 62033,
+      "sha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67"
+    },
+    {
+      "id": "photo-oblique",
+      "title": "M5Stack U227 official photo 1",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_1.webp?v=1791514192",
+      "archiveName": "photo-1.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_1.webp?v=1791514192",
+      "fetchedAt": "2026-11-26T07:36:28Z",
+      "mediaType": "image/jpeg",
+      "bytes": 70868,
+      "sha256": "6d21eae7c22b46f3a9f63e551887c4917dd4f73c859557dda350ca3fefd7f3ce"
+    },
+    {
+      "id": "photo-front",
+      "title": "M5Stack U227 official photo 8",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_8.webp?v=1791514193",
+      "archiveName": "photo-8.webp",
+      "status": "fetched",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_8.webp?v=1791514193",
+      "fetchedAt": "2026-11-26T07:36:32Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37955,
+      "sha256": "2de310553ae22bf7dcadee1784909825a228d3d7c8fc285748623f7e9d0912b0"
+    },
+    {
+      "id": "chain-internal-tree",
+      "title": "Official Chain internal firmware recursive source inventory",
+      "kind": "firmware-source",
+      "url": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/trees/main?recursive=1",
+      "archiveName": "chain-internal-tree.json",
+      "status": "fetched",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Chain-Series-Internal-FW/git/trees/main?recursive=1",
+      "fetchedAt": "2026-11-26T07:41:23Z",
+      "mediaType": "application/json",
+      "bytes": 1406695,
+      "sha256": "251fc46dd7c9336ecedca31b6cdcdf45484539aabf12cde4645cd341640cf3b7"
+    },
+    {
+      "id": "qwiic-spec",
+      "title": "SparkFun Qwiic ecosystem electrical/connector requirements",
+      "kind": "interface-standard",
+      "url": "https://www.sparkfun.com/qwiic",
+      "archiveName": "qwiic-spec.html",
+      "status": "fetched",
+      "resolvedUrl": "https://www.sparkfun.com/qwiic",
+      "fetchedAt": "2026-11-26T07:28:39Z",
+      "bytes": 968129,
+      "mediaType": "text/html; charset=UTF-8",
+      "sha256": "9c78311e90f7d3e46d07c407f690068055c27915bd1163f4500854405c35971c"
+    },
+    {
+      "id": "u227-schematic-1-recheck-20261202",
+      "title": "Own Chain Switch U227 schematic-1 primary-source recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608_page_01.png",
+      "archiveName": "u227-schematic-1.png",
+      "attemptedAt": "2026-12-02T06:02:39.002469Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608_page_01.png",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:39.611158Z",
+      "sha256": "3200db2a8b53e3d298c37ad07f16971cd7b149d7ff483ff0252e3905fa796862",
+      "bytes": 612160,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-11-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-11 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_13.webp?v=1791514193",
+      "archiveName": "u227-photo-11.webp",
+      "attemptedAt": "2026-12-02T06:02:39.002783Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_13.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:39.988403Z",
+      "sha256": "ba9574f703d0c0393ab8d7c91bf51e26937bb889636c02fc5babbb5be4dcda80",
+      "bytes": 59336,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-dimensions-pdf-recheck-20261202",
+      "title": "Own Chain Switch U227 dimensions-pdf primary-source recheck",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size.pdf",
+      "archiveName": "u227-dimensions-pdf.pdf",
+      "attemptedAt": "2026-12-02T06:02:39.002858Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:39.345058Z",
+      "sha256": "35f10ce27339e7cb8ee3a9e0a0f5217d13e9a8289e25385fceefda661c678d40",
+      "bytes": 63328,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-shop-recheck-20261202",
+      "title": "Own Chain Switch U227 official-shop primary-source recheck",
+      "kind": "product-page",
+      "url": "https://shop.m5stack.com/products/chain-switch-stm32g031",
+      "archiveName": "u227-official-shop.html",
+      "attemptedAt": "2026-12-02T06:02:39.002930Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://shop.m5stack.com/products/chain-switch-stm32g031",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:40.468523Z",
+      "sha256": "9f0d47f10b457d72087e2be09656ff8aa8e24415c13d7a927016e8076742eb1c",
+      "bytes": 693235,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-5-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-5 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_10.webp?v=1791514193",
+      "archiveName": "u227-photo-5.webp",
+      "attemptedAt": "2026-12-02T06:02:39.003003Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_10.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:39.963638Z",
+      "sha256": "3afdffe6064a1a5239ffdb8dcec4853e6e4720e7b7ce7a2aed7d8a5488475cda",
+      "bytes": 34893,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-dimensions-recheck-20261202",
+      "title": "Own Chain Switch U227 dimensions primary-source recheck",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size_page_01.png",
+      "archiveName": "u227-dimensions.png",
+      "attemptedAt": "2026-12-02T06:02:39.003047Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size_page_01.png",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:39.528437Z",
+      "sha256": "106ebb2a4c3169ef710f0a02c339072e207d579199c9bef10ef33885f1ad020b",
+      "bytes": 502757,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-4-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-4 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_12.webp?v=1791514192",
+      "archiveName": "u227-photo-4.webp",
+      "attemptedAt": "2026-12-02T06:02:39.345183Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_12.webp?v=1791514192",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:40.014736Z",
+      "sha256": "833f1c8ef1e75dde4f3e8c4ef16b0edec32c7bfd8d552a21077851402ee752c3",
+      "bytes": 90475,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-6-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-6 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_11.webp?v=1791514193",
+      "archiveName": "u227-photo-6.webp",
+      "attemptedAt": "2026-12-02T06:02:39.528758Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_11.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:40.241499Z",
+      "sha256": "65a4f61ecc2addf1ac74f87bac1502cb7072b6338d7bf5aac8297981c2cf968a",
+      "bytes": 40184,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-7-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-7 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_7.webp?v=1791514193",
+      "archiveName": "u227-photo-7.webp",
+      "attemptedAt": "2026-12-02T06:02:39.611401Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_7.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:40.659337Z",
+      "sha256": "37cf0483a1e42d6fa817d34d80971f24fe33d4dc6127a3877b67731ac2fdfb67",
+      "bytes": 62033,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-1-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-1 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_1.webp?v=1791514192",
+      "archiveName": "u227-photo-1.webp",
+      "attemptedAt": "2026-12-02T06:02:39.963707Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_1.webp?v=1791514192",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:40.483685Z",
+      "sha256": "6d21eae7c22b46f3a9f63e551887c4917dd4f73c859557dda350ca3fefd7f3ce",
+      "bytes": 70868,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-9-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-9 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_5.webp?v=1791514193",
+      "archiveName": "u227-photo-9.webp",
+      "attemptedAt": "2026-12-02T06:02:39.988493Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_5.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:40.504198Z",
+      "sha256": "1fbfd0e3ec2a8cd19f13339338462ccd61d4e819bb1ca646262ebe7594220027",
+      "bytes": 79238,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-2-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-2 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_4.webp?v=1791514193",
+      "archiveName": "u227-photo-2.webp",
+      "attemptedAt": "2026-12-02T06:03:44.038717Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_4.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:44.878192Z",
+      "sha256": "1cc1fc0216524a8032370fd262ecd2ba13ec80b8c57cbc31d6b7a21dfe1cbaee",
+      "bytes": 229096,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-schematic-pdf-recheck-20261202",
+      "title": "Own Chain Switch U227 schematic-pdf primary-source recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608.pdf",
+      "archiveName": "u227-schematic-pdf.pdf",
+      "attemptedAt": "2026-12-02T06:02:40.241559Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:40.580620Z",
+      "sha256": "dea7b25a264543279d12ee7c7f2e79d310a0e525439d6f723e5c7a7627d983a4",
+      "bytes": 66235,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-8-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-8 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_8.webp?v=1791514193",
+      "archiveName": "u227-photo-8.webp",
+      "attemptedAt": "2026-12-02T06:02:40.468961Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_8.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:41.081222Z",
+      "sha256": "2de310553ae22bf7dcadee1784909825a228d3d7c8fc285748623f7e9d0912b0",
+      "bytes": 37955,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-internal-readme-recheck-20261202",
+      "title": "Own Chain Switch U227 internal-readme primary-source recheck",
+      "kind": "firmware-source",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-Switch/README.md",
+      "archiveName": "u227-internal-readme.md",
+      "attemptedAt": "2026-12-02T06:02:40.483776Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-Switch/README.md",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:41.011529Z",
+      "sha256": "5b855c763125b106fe58fa757057d9f4fefe1be9e55c61af50012cc04ede5bc8",
+      "bytes": 181,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-10-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-10 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_3.webp?v=1791514193",
+      "archiveName": "u227-photo-10.webp",
+      "attemptedAt": "2026-12-02T06:02:40.504292Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_3.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:41.291872Z",
+      "sha256": "57e2549a9a97274c86b400d4427b8aae99610f9b5ae36d91b955993f5f210f91",
+      "bytes": 43429,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-photo-3-recheck-20261202",
+      "title": "Own Chain Switch U227 photo-3 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_6.webp?v=1791514193",
+      "archiveName": "u227-photo-3.webp",
+      "attemptedAt": "2026-12-02T06:02:40.580705Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_6.webp?v=1791514193",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:41.373775Z",
+      "sha256": "c8082bdb5d4742d6bedac4cb5dc312de59d162124868261685f8bb7d4fe9486b",
+      "bytes": 34262,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-internal-firmware-recheck-20261202",
+      "title": "Own Chain Switch U227 internal-firmware primary-source recheck",
+      "kind": "firmware-source",
+      "url": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Chain-Switch",
+      "archiveName": "u227-internal-firmware.html",
+      "attemptedAt": "2026-12-02T06:02:40.659428Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Chain-Switch",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:42.232235Z",
+      "sha256": "e88cacce0edd21117e1f823b2a176e8d2a535c7447c478bed3d687876d4488c0",
+      "bytes": 179747,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-docs-recheck-20261202",
+      "title": "Own Chain Switch U227 official-docs primary-source recheck",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/U227",
+      "archiveName": "u227-official-docs.html",
+      "attemptedAt": "2026-12-02T06:02:41.011561Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_Switch",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:43.439520Z",
+      "sha256": "a1ddf736672aa6bc25f10d17bf2f8bfe4e0015259a644f7e0bb2c78b44bbe837",
+      "bytes": 149217,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-related-cad-recheck-20261202",
+      "title": "Own Chain Switch U227 related-cad primary-source recheck",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "archiveName": "u227-related-cad.stl",
+      "attemptedAt": "2026-12-02T06:02:41.081311Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "mediaType": "application/octet-stream",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:42.290701Z",
+      "sha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
+      "bytes": 372484,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-cad-license-recheck-20261202",
+      "title": "Own Chain Switch U227 cad-license primary-source recheck",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "archiveName": "u227-cad-license.html",
+      "attemptedAt": "2026-12-02T06:02:41.291944Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:02:41.708010Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-01-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-01 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_01.webp",
+      "archiveName": "u227-official-photo-01.webp",
+      "attemptedAt": "2026-12-02T06:03:44.039019Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_01.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:44.270968Z",
+      "sha256": "41c9a22c0c875ce27778d84bcc9a49c563e4a64e20fa823f8de07781970adb2e",
+      "bytes": 191726,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-02-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-02 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_02.webp",
+      "archiveName": "u227-official-photo-02.webp",
+      "attemptedAt": "2026-12-02T06:03:44.039103Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_02.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:44.267445Z",
+      "sha256": "7f4a71abd081c49f4d17db2f4aada27323cb523a24be8b6976d1503a704d4756",
+      "bytes": 40760,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-03-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-03 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_03.webp",
+      "archiveName": "u227-official-photo-03.webp",
+      "attemptedAt": "2026-12-02T06:03:44.039166Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_03.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:45.290885Z",
+      "sha256": "b2253ad60435ed86b8f6675b5d057ec0f935dc0d65f8ea59310ff67c122209e2",
+      "bytes": 53414,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-04-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-04 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_04.webp",
+      "archiveName": "u227-official-photo-04.webp",
+      "attemptedAt": "2026-12-02T06:03:44.039228Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_04.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:45.301910Z",
+      "sha256": "77674990ecbdf7e25cf39da239fb0e4c0aed64e59fc4a8d8544dec103c218947",
+      "bytes": 78016,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-05-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-05 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_05.webp",
+      "archiveName": "u227-official-photo-05.webp",
+      "attemptedAt": "2026-12-02T06:03:44.039287Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_05.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:44.261479Z",
+      "sha256": "8c60e5fbfcae3db20c9dfca197572b8e9a5c5127a445cd36340fc26c92b987ac",
+      "bytes": 27426,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-06-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-06 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_06.webp",
+      "archiveName": "u227-official-photo-06.webp",
+      "attemptedAt": "2026-12-02T06:03:44.261558Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_06.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:45.422345Z",
+      "sha256": "5554e6ecc06307711db2f0550e27aa0c689de482f8e70ee7aad053325cf92b25",
+      "bytes": 50742,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-07-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-07 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_07.webp",
+      "archiveName": "u227-official-photo-07.webp",
+      "attemptedAt": "2026-12-02T06:03:44.267513Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_07.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:45.430988Z",
+      "sha256": "6d2bbc14af1a8b32796b83657d79f8d2d1b3566dc2c2d2b73ff3895dd4c0c59c",
+      "bytes": 30614,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-08-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-08 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_08.webp",
+      "archiveName": "u227-official-photo-08.webp",
+      "attemptedAt": "2026-12-02T06:03:44.271144Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_08.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:44.443571Z",
+      "sha256": "b822bc7c11e6741ef4022671ef3a20910ae0c42fb0d03d998a92dc4fcf4c196e",
+      "bytes": 38124,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-09-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-09 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_09.webp",
+      "archiveName": "u227-official-photo-09.webp",
+      "attemptedAt": "2026-12-02T06:03:44.443639Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_09.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:44.681543Z",
+      "sha256": "546043023fd00267792489e7e54670add79ee3bccbaf9268a38e950a48a34c36",
+      "bytes": 33172,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-10-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-10 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_10.webp",
+      "archiveName": "u227-official-photo-10.webp",
+      "attemptedAt": "2026-12-02T06:03:44.681633Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_10.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:44.850037Z",
+      "sha256": "b822bc7c11e6741ef4022671ef3a20910ae0c42fb0d03d998a92dc4fcf4c196e",
+      "bytes": 38124,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-photo-11-recheck-20261202",
+      "title": "Own Chain Switch U227 official-photo-11 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_11.webp",
+      "archiveName": "u227-official-photo-11.webp",
+      "attemptedAt": "2026-12-02T06:03:44.850120Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_main_pictures_11.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:46.020701Z",
+      "sha256": "e84ba6f6caa211cd52bb92f232f0cde7c8fdd1f3e6c48c10cc2d77f0e06359a8",
+      "bytes": 84128,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u227-official-weight-photo-recheck-20261202",
+      "title": "Own Chain Switch U227 official-weight-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_weight.jpg",
+      "archiveName": "u227-official-weight-photo.jpg",
+      "attemptedAt": "2026-12-02T06:03:44.878321Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_weight.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T06:03:46.066985Z",
+      "sha256": "056709de2c45d1e15f585794d6d075cbc578aec9020b69ba5e24d0da1e7837c7",
+      "bytes": 50078,
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "assets": [
+    {
+      "id": "schematic-1",
+      "sourceId": "schematic-1",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608_page_01.png"
+    },
+    {
+      "id": "photo-11",
+      "sourceId": "photo-11",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_13.webp?v=1791514193"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size.pdf",
+      "localUrl": "./assets/m5stack-chain-switch-u227/dimensions-pdf.pdf"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_10.webp?v=1791514193"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_model_size_page_01.png",
+      "localUrl": "./assets/m5stack-chain-switch-u227/dimensions.png"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_12.webp?v=1791514192"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_11.webp?v=1791514193"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_7.webp?v=1791514193",
+      "localUrl": "./assets/m5stack-chain-switch-u227/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_1.webp?v=1791514192",
+      "localUrl": "./assets/m5stack-chain-switch-u227/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-9",
+      "sourceId": "photo-9",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_5.webp?v=1791514193"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_4.webp?v=1791514193"
+    },
+    {
+      "id": "schematic-pdf",
+      "sourceId": "schematic-pdf",
+      "role": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1283/U227_Chain_Switch_SCH_Main_V1.0_20260608.pdf",
+      "localUrl": "./assets/m5stack-chain-switch-u227/schematic-pdf.pdf"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_8.webp?v=1791514193",
+      "localUrl": "./assets/m5stack-chain-switch-u227/reference-photo-8.webp"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_3.webp?v=1791514193"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_6.webp?v=1791514193",
+      "localUrl": "./assets/m5stack-chain-switch-u227/reference-photo-3.webp"
+    },
+    {
+      "id": "related-cad",
+      "sourceId": "related-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+      "localUrl": "./assets/m5stack-chain-switch-u227/source.stl"
+    },
+    {
+      "id": "photo-top",
+      "sourceId": "photo-top",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_6.webp?v=1791514193",
+      "localUrl": "./assets/m5stack-chain-switch-u227/reference-photo-3.webp"
+    },
+    {
+      "id": "photo-back",
+      "sourceId": "photo-back",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_7.webp?v=1791514193",
+      "localUrl": "./assets/m5stack-chain-switch-u227/reference-photo-7.webp"
+    },
+    {
+      "id": "photo-oblique",
+      "sourceId": "photo-oblique",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_1.webp?v=1791514192",
+      "localUrl": "./assets/m5stack-chain-switch-u227/reference-photo-1.webp"
+    },
+    {
+      "id": "photo-front",
+      "sourceId": "photo-front",
+      "role": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U227_Chain_Switch_STM32G031_8.webp?v=1791514193",
+      "localUrl": "./assets/m5stack-chain-switch-u227/reference-photo-8.webp"
+    }
+  ],
+  "revisions": [],
+  "unknowns": [
+    {
+      "id": "user-revision",
+      "label": "User-owned board revision",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Catalog SKU does not identify exact purchased board revision."
+    },
+    {
+      "id": "target-board-cad",
+      "label": "Target PCB physical layout",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "related-cad",
+        "schematic-pdf"
+      ],
+      "notes": "No exact target CAD/Footprints/PcbDoc/Gerber/board STEP found in fixed manufacturer tree. UNKNOWN board is estimated; schematics do not locate components."
+    },
+    {
+      "id": "pin1-pose",
+      "label": "Per-port physical pin1 / role-to-side mirror",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-back",
+        "schematic-pdf"
+      ],
+      "notes": "Net roles documented, but local socket pose/mating depth/left-right binding not independently certified. Connections disabled."
+    },
+    {
+      "id": "chain-budget",
+      "label": "Guaranteed maximum chain power/node count",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Whole-chain wiring resistance, supply headroom, connector rating and simultaneous peak load remain unverified."
+    },
+    {
+      "id": "uart-io-tolerance",
+      "label": "Guaranteed external UART accepted voltage range",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic-pdf"
+      ],
+      "notes": "Signals connect to3.3V STM32. No5V-tolerant or3.3V Qwiic power compatibility inferred without exact chip/pin and board review."
+    }
+  ],
+  "collectionNotes": [
+    "Exact SKU identity and circuit reviewed; related U205 shell is not a board/firmware alias.",
+    "Photo textures use only physical printed surfaces or the exact unlit matrix diffuser. No demo colors or smiley presented as guest output.",
+    "Included loose Chain Bridge is a separate adapter and is not silently inserted or included in body envelope.",
+    "Full source receipts and known conflicts preserved. Firmware and browser acceptance remain independent."
+  ]
+}
