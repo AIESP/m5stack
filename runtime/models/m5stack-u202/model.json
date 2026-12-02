@@ -65,6 +65,37 @@
         ]
       ],
       "controlId": "button"
+    },
+    {
+      "name": "oled-observed-optical-face",
+      "role": "surface",
+      "color": "#101414",
+      "byteOffset": 482256,
+      "vertexCount": 162,
+      "boundsMm": [
+        [
+          -7.241725,
+          0.568275,
+          3.726
+        ],
+        [
+          7.241725,
+          11.691726,
+          3.726
+        ]
+      ],
+      "basis": "image-measurement",
+      "sourceIds": [
+        "u202-photo-6-recheck-20261202",
+        "u202-manufacturer-cad-recheck-20261202",
+        "u202-dimension-drawing-recheck-20261202",
+        "u202-model-size-pdf-recheck-20261202"
+      ],
+      "allowConnections": false,
+      "material": {
+        "roughness": 0.45
+      },
+      "notes": "Ownphoto6 observedopaqueOLEDblackface fillsroundednativewindow; exactapertureclipatZ3.726 representsvisiblefaceonly. NOTanaddedseal/ring, notcertifiedhiddenLCDglassoutline orBOM. Existing14.2×10.7×.15 estimatedglass retained. One micronfaceaboveoldglass and5microndynamicpixellayer; absoluteZ±.2mm authoredregistration, notmanufacturer tolerance. No photographedfirmwarepixels copied."
     }
   ],
   "sourceTransform": {
@@ -126,13 +157,13 @@
     ],
     "screen": {
       "sizeMm": [
-        14,
-        10.5
+        13.4112,
+        10.0584
       ],
       "positionMm": [
         0,
         6,
-        3.85
+        3.731
       ]
     },
     "inspectionGroups": [
@@ -143,7 +174,8 @@
           "side-reset",
           "front-label",
           "oled-glass",
-          "live-display"
+          "live-display",
+          "oled-observed-optical-face"
         ],
         "offsetMm": [
           0,
@@ -152,9 +184,11 @@
         ],
         "sourceIds": [
           "manufacturer-cad",
-          "photo-6"
+          "photo-6",
+          "u202-photo-6-recheck-20261202",
+          "u202-manufacturer-cad-recheck-20261202"
         ],
-        "notes": "The original front shell and its source side actuator travel with the front paper, blank OLED glass and its display surface. The 22 mm displacement is a viewing offset."
+        "notes": "The original front shell and its source side actuator travel with the front paper, blank OLED glass and its display surface. The 22 mm displacement is a viewing offset. Observedopticalface/oldglass/dynamicpixels moveinthissamecarrier; pixeltoobservedfacegap.005mm replacesold.125mm layerseparation, not a mechanicaldisassembly claim."
       },
       {
         "id": "rear",
@@ -220,7 +254,12 @@
       "sourceIds": [
         "dimension-drawing",
         "photo-6",
-        "photo-7"
+        "photo-7",
+        "u202-photo-8-recheck-20261202",
+        "u202-photo-6-recheck-20261202",
+        "u202-photo-7-recheck-20261202",
+        "u202-official-docs-recheck-20261202",
+        "u202-unit-schematic-pdf-recheck-20261202"
       ],
       "connectorType": "HY2.0-4P",
       "housingColor": "#e9e8e0",
@@ -231,20 +270,20 @@
         "signal1",
         "signal2"
       ],
-      "notes": "Front photo bottom inlet: black/red/yellow/white; rear label mirrored G4/G5/5V/GND. Mouth at CAD y=-28, z from5.2mm drawing; hidden depth approximate. Electrical host protocol depends on C6L firmware."
+      "notes": "OwnsingleHYmouth retainedroot[0,−28,1.2], normal−Y; sourcephoto8/endandphoto6bottom supportnativeendopening. OfficialPORT.A andbackprintedPORT.X retainlabeldiscrepancy, G5yellow/G4white factsunchanged. Accessorygraphin isupstreamrole, GPIOsprogrammablebyC6Lfirmware, notfixedLoRamodem orpassivehub; no newphysicalroute."
     },
     {
       "id": "usb-c",
       "kind": "connector-visual",
       "geometry": {
         "centerMm": [
-          -12,
-          -13,
-          0.1
+          12,
+          -7.5,
+          0.43
         ],
         "rotation": [
           0,
-          -1.5707963267948966,
+          1.5707963267948966,
           1.5707963267948966
         ]
       },
@@ -253,10 +292,14 @@
       "sourceIds": [
         "dimension-drawing",
         "photo-6",
-        "photo-7"
+        "photo-7",
+        "u202-manufacturer-cad-recheck-20261202",
+        "u202-photo-11-recheck-20261202",
+        "u202-unit-schematic-pdf-recheck-20261202",
+        "u202-official-docs-recheck-20261202"
       ],
       "connectorType": "USB-C",
-      "notes": "Side view plus CAD aperture; hidden dimensions approximate."
+      "notes": "OwnmanufacturerCAD sideaperture at+X, sectionX11.5 yieldsY−12.077056..−2.923248/Z−1.200263..2.06, bboxcenterY−7.500152/Z.4298685. Ownphoto11 body/USBpixelregister corroborates. Old[−12,−13,.1]/normal−X waswrongsideand5.5mm Yoffset. Sameuniqueusb-cidentity, no rewiring orpin/routegrant; sourcehousing/pin1/mating remainsestimated."
     },
     {
       "id": "sma--7",
@@ -835,11 +878,198 @@
         "kind": "license",
         "status": "fetched",
         "archiveName": "license.txt"
+      },
+      {
+        "id": "u202-official-docs-recheck-20261202",
+        "title": "Own UnitC6L U202 official-docs primary-source recheck",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/unit/Unit_C6L",
+        "archiveName": "u202-official-docs.html",
+        "attemptedAt": "2026-12-02T05:01:41.664978Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_C6L",
+        "mediaType": "text/html",
+        "fetchedAt": "2026-12-02T05:01:43.009028Z",
+        "sha256": "03a8d51dbeda324f15413e2c55ced01a09c7cf128ae4bcc94534b80a5d31988c",
+        "bytes": 162844,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=False. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-meshtastic-guide-recheck-20261202",
+        "title": "Own UnitC6L U202 meshtastic-guide primary-source recheck",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/guide/unit_c6l/meshtastic",
+        "archiveName": "u202-meshtastic-guide.html",
+        "attemptedAt": "2026-12-02T05:01:41.665187Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://docs.m5stack.com/en/guide/unit_c6l/meshtastic",
+        "mediaType": "text/html",
+        "fetchedAt": "2026-12-02T05:01:43.021232Z",
+        "sha256": "43116225e8e9a397cdf6c1319da9de1df052ef87a9039e062e05da6f063d64a3",
+        "bytes": 198057,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=False. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-manufacturer-cad-recheck-20261202",
+        "title": "Own UnitC6L U202 manufacturer-cad primary-source recheck",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U202_Unit_C6L/Structures/Unit_C6L.stl",
+        "archiveName": "u202-source.stl",
+        "attemptedAt": "2026-12-02T05:01:41.665245Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/Products/U202_Unit_C6L/Structures/Unit_C6L.stl",
+        "mediaType": "application/octet-stream",
+        "fetchedAt": "2026-12-02T05:01:42.584787Z",
+        "sha256": "7cf2c6368ae681ad1c0c237dc023279e11e010facdeb81b665d79690e08629b5",
+        "bytes": 669884,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=True. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-photo-6-recheck-20261202",
+        "title": "Own UnitC6L U202 photo-6 primary-source recheck",
+        "kind": "product-photo",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-Unit-C6L_07.webp",
+        "archiveName": "u202-photo-6.webp",
+        "attemptedAt": "2026-12-02T05:01:41.665283Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-Unit-C6L_07.webp",
+        "mediaType": "image/webp",
+        "fetchedAt": "2026-12-02T05:01:42.936793Z",
+        "sha256": "509e7d1cb26b532b46b2f6f7b0f83c4c48e2451bbc3d05648cfed3f494c1fd59",
+        "bytes": 70286,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=True. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-photo-7-recheck-20261202",
+        "title": "Own UnitC6L U202 photo-7 primary-source recheck",
+        "kind": "product-photo",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-Unit-C6L_08.webp",
+        "archiveName": "u202-photo-7.webp",
+        "attemptedAt": "2026-12-02T05:01:42.586153Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-Unit-C6L_08.webp",
+        "mediaType": "image/webp",
+        "fetchedAt": "2026-12-02T05:01:42.785630Z",
+        "sha256": "f61d7090cc3f515588e919f52044d8b1fd99694d36947d76be1ba97f9a1f0877",
+        "bytes": 87092,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=True. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-photo-8-recheck-20261202",
+        "title": "Own UnitC6L U202 photo-8 primary-source recheck",
+        "kind": "product-photo",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-Unit-C6L_09.webp",
+        "archiveName": "u202-photo-8.webp",
+        "attemptedAt": "2026-12-02T05:01:42.786264Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-Unit-C6L_09.webp",
+        "mediaType": "image/webp",
+        "fetchedAt": "2026-12-02T05:01:43.001787Z",
+        "sha256": "4270da09984aed2333f4dbe1f0b49b6b031d3d4b0f792984d3db4155abe682e4",
+        "bytes": 76823,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=True. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-photo-11-recheck-20261202",
+        "title": "Own UnitC6L U202 photo-11 primary-source recheck",
+        "kind": "product-photo",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-Unit-C6L_12.webp",
+        "archiveName": "u202-photo-11.webp",
+        "attemptedAt": "2026-12-02T05:01:42.937518Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-Unit-C6L_12.webp",
+        "mediaType": "image/webp",
+        "fetchedAt": "2026-12-02T05:01:43.118384Z",
+        "sha256": "1c734f9d72ab579e91f5c83531608d1523db44e8c8b71f0e066ede40c578a9be",
+        "bytes": 55405,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=True. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-dimension-drawing-recheck-20261202",
+        "title": "Own UnitC6L U202 dimension-drawing primary-source recheck",
+        "kind": "dimension-drawing",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-MODEL-SIZE-unit-2sma_page_01.png",
+        "archiveName": "u202-dimensions.png",
+        "attemptedAt": "2026-12-02T05:01:43.002787Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-MODEL-SIZE-unit-2sma_page_01.png",
+        "mediaType": "image/jpg",
+        "fetchedAt": "2026-12-02T05:01:43.291404Z",
+        "sha256": "ff6c76245b8a6290bf18b5e76b23eae2f9314f1c7865c3067a3b296ee1f1d9ca",
+        "bytes": 511965,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=True. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-cad-license-recheck-20261202",
+        "title": "Own UnitC6L U202 cad-license primary-source recheck",
+        "kind": "license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "archiveName": "u202-license.txt",
+        "attemptedAt": "2026-12-02T05:01:43.009653Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+        "mediaType": "text/plain",
+        "fetchedAt": "2026-12-02T05:01:43.345535Z",
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "bytes": 1063,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=True. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-model-size-pdf-recheck-20261202",
+        "title": "Own UnitC6L U202 model-size-pdf primary-source recheck",
+        "kind": "dimension-drawing",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-MODEL-SIZE-unit-2sma.pdf",
+        "archiveName": "u202-model-size-pdf.pdf",
+        "attemptedAt": "2026-12-02T05:01:43.021978Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-MODEL-SIZE-unit-2sma.pdf",
+        "mediaType": "application/pdf",
+        "fetchedAt": "2026-12-02T05:01:43.240835Z",
+        "sha256": "27b5befa10d6ace7763d7938a1093603f21f280cec484543ea431d4dd0581da8",
+        "bytes": 157791,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=False. No duplicateddevice/secondCPU inferred."
+      },
+      {
+        "id": "u202-unit-schematic-pdf-recheck-20261202",
+        "title": "Own UnitC6L U202 unit-schematic-pdf primary-source recheck",
+        "kind": "schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/SCH_Unit_C6L_SCH_B0.4.1_20250827_2025_09_02_15_04_22.pdf",
+        "archiveName": "u202-unit-schematic-pdf.pdf",
+        "attemptedAt": "2026-12-02T05:01:43.119134Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/SCH_Unit_C6L_SCH_B0.4.1_20250827_2025_09_02_15_04_22.pdf",
+        "mediaType": "application/pdf",
+        "fetchedAt": "2026-12-02T05:01:43.363204Z",
+        "sha256": "4b6124fce03a6b7c04f04c760ed6e97251ce9e59ba372a4161d675fa19442561",
+        "bytes": 376252,
+        "checkedAt": "2026-12-02",
+        "notes": "Actualprimarycapture; samephysicalU202 source forproduct m5stack-u202 andaccessory m5stack-unit-c6l-u202. Fixedmainbytesmatch=False. No duplicateddevice/secondCPU inferred."
       }
     ]
   },
   "limitations": [
-    "本型号板级模拟器及作为独立附件的第二颗CPU尚未实现；当前为外观与接线资料。",
+    "同一台C6L在产品角色已有partial板级支持；附件角色不额外启动第二颗CPU，主机协议由C6L自身固件定义。本次只核外观与端口绑定，不冒称新的固件执行验收。",
     "厂家STL的装配件原尺寸保留，排版副本已剔除。SMA、Grove、USB和贴纸位置依据尺寸图/照片估算，非连接器厂家CAD。",
     "未公开PCB布局，内部为UNKNOWN空白占位；SMA螺纹、螺钉及鞭状天线未完整建模。",
     "贴纸仅取白色纸面，OLED保持空白，不能将产品照片当成固件画面。"
@@ -850,9 +1080,164 @@
     "back-label.webp": "4d556823d5e2fe4359d945f2b7b5b5c7064eda14114e36f0866872325bc678e6",
     "reference-photo-6.webp": "509e7d1cb26b532b46b2f6f7b0f83c4c48e2451bbc3d05648cfed3f494c1fd59",
     "reference-photo-7.webp": "f61d7090cc3f515588e919f52044d8b1fd99694d36947d76be1ba97f9a1f0877",
-    "geometry.bin": "c00b2dc1007db60adf0280ff301018e5b4f23df8a805abdba1f8a24ec6b63353",
+    "geometry.bin": "bfc092ee543cc69e686fb1832cc0004dc7409e4dd51f9fbeeb9cb508ef34d515",
     "reference-photo-8.webp": "4270da09984aed2333f4dbe1f0b49b6b031d3d4b0f792984d3db4155abe682e4",
     "reference-photo-11.webp": "1c734f9d72ab579e91f5c83531608d1523db44e8c8b71f0e066ede40c578a9be",
-    "source.stl": "7cf2c6368ae681ad1c0c237dc023279e11e010facdeb81b665d79690e08629b5"
-  }
+    "source.stl": "7cf2c6368ae681ad1c0c237dc023279e11e010facdeb81b665d79690e08629b5",
+    "model-plan.json": "3e689209cf4ad90dcd414f9f3ce6b94543aa956b9812b7854349031cfa344630"
+  },
+  "connectorAnchors": [
+    {
+      "id": "rp-sma-lora",
+      "type": "RP-SMA",
+      "parentPart": "sma--7",
+      "positionMm": [
+        0,
+        6,
+        0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "tangent": [
+        1,
+        0,
+        0
+      ],
+      "mouthViewSamplesMm": [
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          1.3,
+          6,
+          0
+        ],
+        [
+          -1.3,
+          6,
+          0
+        ],
+        [
+          0,
+          6,
+          1.3
+        ],
+        [
+          0,
+          6,
+          -1.3
+        ],
+        [
+          0.92,
+          6,
+          0.92
+        ],
+        [
+          0.92,
+          6,
+          -0.92
+        ],
+        [
+          -0.92,
+          6,
+          0.92
+        ],
+        [
+          -0.92,
+          6,
+          -0.92
+        ]
+      ],
+      "sourceIds": [
+        "u202-official-docs-recheck-20261202",
+        "u202-photo-7-recheck-20261202",
+        "u202-photo-6-recheck-20261202",
+        "u202-model-size-pdf-recheck-20261202"
+      ],
+      "allowConnections": false,
+      "basis": "image-measurement",
+      "notes": "Ownfront+Z/back−Zframe andbackphoto7 WiFileft/LoRaright meanWiFiroot+X,LoRaroot−X; notarrayordinal. Existinglathecenter[rootX,28,0] and6mm sourceestimatedprojection ->mouthroot[rootX,34,0]. Absoluteparent-lathe localpoints, notrotatedoffsets. Source-onlyobservation, noRFroute/pairedantenna/matingpermission; OEMcontact/dielectric/thread detailsremainapproximate."
+    },
+    {
+      "id": "rp-sma-wifi",
+      "type": "RP-SMA",
+      "parentPart": "sma-7",
+      "positionMm": [
+        0,
+        6,
+        0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "tangent": [
+        1,
+        0,
+        0
+      ],
+      "mouthViewSamplesMm": [
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          1.3,
+          6,
+          0
+        ],
+        [
+          -1.3,
+          6,
+          0
+        ],
+        [
+          0,
+          6,
+          1.3
+        ],
+        [
+          0,
+          6,
+          -1.3
+        ],
+        [
+          0.92,
+          6,
+          0.92
+        ],
+        [
+          0.92,
+          6,
+          -0.92
+        ],
+        [
+          -0.92,
+          6,
+          0.92
+        ],
+        [
+          -0.92,
+          6,
+          -0.92
+        ]
+      ],
+      "sourceIds": [
+        "u202-official-docs-recheck-20261202",
+        "u202-photo-7-recheck-20261202",
+        "u202-photo-6-recheck-20261202",
+        "u202-model-size-pdf-recheck-20261202"
+      ],
+      "allowConnections": false,
+      "basis": "image-measurement",
+      "notes": "Ownfront+Z/back−Zframe andbackphoto7 WiFileft/LoRaright meanWiFiroot+X,LoRaroot−X; notarrayordinal. Existinglathecenter[rootX,28,0] and6mm sourceestimatedprojection ->mouthroot[rootX,34,0]. Absoluteparent-lathe localpoints, notrotatedoffsets. Source-onlyobservation, noRFroute/pairedantenna/matingpermission; OEMcontact/dielectric/thread detailsremainapproximate."
+    }
+  ]
 }

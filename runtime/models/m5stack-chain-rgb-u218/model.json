@@ -13,20 +13,25 @@
       "sourceIds": [
         "related-cad",
         "dimensions",
-        "photo-back"
+        "photo-back",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-photo-4-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-photo-9-recheck-20261202",
+        "u218-related-cad-recheck-20261202"
       ],
-      "notes": "U205 lower shell reused explicitly as related structure. Target board/circuit/revision are not inherited. Original source remains retained; matrix-only vent cuts are separately declared.",
-      "byteOffset": 0,
-      "vertexCount": 9552,
+      "notes": "Original related U205 component0 restored at original unscaled translation, then own continuous Y-wall band restored and four rounded slots on each ±Y side. Old generator incorrectly cut ±X connector ends; all new material is confined to source wall/wrong-cut restoration domains; exact old adapted chunk retained in binary prefix and before record. No unrelated CAD hidden or trimmed.",
+      "byteOffset": 424152,
+      "vertexCount": 16080,
       "boundsMm": [
         [
-          -11.949999809265137,
-          -11.949999809265137,
+          -12.0,
+          -12.0,
           0.0
         ],
         [
-          11.95000171661377,
-          11.950000762939453,
+          12.0,
+          12.0,
           14.300000190734863
         ]
       ]
@@ -38,45 +43,55 @@
       "basis": "image-measurement",
       "sourceIds": [
         "dimensions",
-        "photo-top"
+        "photo-top",
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
       ],
-      "notes": "Exact-SKU photo/drawing envelope, estimated hidden walls/thickness/placement; not target native CAD.",
-      "byteOffset": 229248,
-      "vertexCount": 4644,
+      "notes": "Target lower-case upper lip11.5..12mm, with documented12mm body reference. Continuous24mm outside profile supports observed PCB underside; central end relief preserves visible solder legs. This is an authored case-envelope estimate, not target nativeCAD.",
+      "byteOffset": 810072,
+      "vertexCount": 2472,
       "boundsMm": [
         [
-          -11.950000000000001,
-          -11.950000000000001,
+          -12.0,
+          -12.0,
           11.5
         ],
         [
-          11.950000000000001,
-          11.950000000000001,
-          16.0
+          12.0,
+          12.0,
+          12.0
         ]
       ]
     },
     {
       "name": "unlit-led-cell-envelope",
-      "role": "component",
+      "role": "optics",
       "color": "#d9ddd8",
       "basis": "image-measurement",
       "sourceIds": [
         "photo-top",
-        "official-docs"
+        "official-docs",
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
       ],
-      "notes": "64 unlit optical cell envelopes only. RGB WS2812E and monochrome GPIO-scanned matrix remain different circuits. No pixel output implemented.",
-      "byteOffset": 340704,
+      "notes": "64 own RGB source-visible optical site observation envelopes, approximately3mm lattice under frosted face. Not reconstructed1.3mm WS2812E-1313 packages or verified physical chip/PCB positions. Depth unknown; no ledIndex, protocol mapping or guest pixel output granted.",
+      "byteOffset": 926424,
       "vertexCount": 2304,
       "boundsMm": [
         [
-          -10.475,
-          -10.475,
+          -11.775,
+          -11.775,
           15.075
         ],
         [
-          10.475,
-          10.475,
+          11.775,
+          11.775,
           15.425
         ]
       ]
@@ -88,26 +103,48 @@
       "basis": "image-measurement",
       "sourceIds": [
         "photo-top",
-        "dimensions"
+        "dimensions",
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
       ],
-      "notes": "Exact-SKU photo/drawing envelope, estimated hidden walls/thickness/placement; not target native CAD.",
-      "byteOffset": 396000,
-      "vertexCount": 1044,
+      "notes": "Source-observed RGB frosted front layer15.6..16mm, same own24mm rounded footprint as optical carrier. Original unlit manufacturer RGB/alpha projected directly on topZ16, no separately floating plane. Thickness/detachability unverified; view separation only.",
+      "byteOffset": 897912,
+      "vertexCount": 1188,
       "boundsMm": [
         [
-          -11.95,
-          -11.95,
-          15.65
+          -12.0,
+          -12.0,
+          15.6
         ],
         [
-          11.95,
-          11.95,
+          12.0,
+          12.0,
           16.0
         ]
       ],
       "material": {
         "roughness": 0.95,
         "opacity": 0.8
+      },
+      "texture": {
+        "file": "matrix-unlit-face.webp",
+        "projection": "xy",
+        "side": "front",
+        "boundsMm": [
+          -12,
+          -12,
+          12,
+          12
+        ],
+        "mode": "decal",
+        "zPlanesMm": [
+          16
+        ],
+        "zToleranceMm": 0.001,
+        "minNormalZ": 0.95
       }
     },
     {
@@ -223,6 +260,290 @@
         "mode": "decal",
         "minNormalZ": 0.01
       }
+    },
+    {
+      "name": "matrix-optical-carrier",
+      "role": "optics",
+      "color": "#51534f",
+      "basis": "image-measurement",
+      "byteOffset": 869400,
+      "vertexCount": 1188,
+      "boundsMm": [
+        [
+          -12.0,
+          -12.0,
+          13.1
+        ],
+        [
+          12.0,
+          12.0,
+          15.6
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Own RGB end5 visible dark optical carrier band over gray PCB edge, bottom13.1/top15.6mm authored registration. Not Mono white package or a fabricated sealing ring. Exact hidden lattice/lens/substrate and LED-package interfaces unknown; observational site envelopes may overlap carrier envelope."
+    },
+    {
+      "name": "grove-out-visible-solder-leg-1",
+      "role": "component",
+      "color": "#b9bbb1",
+      "basis": "image-measurement",
+      "byteOffset": 981720,
+      "vertexCount": 60,
+      "boundsMm": [
+        [
+          -11.78,
+          -3.14,
+          11.5
+        ],
+        [
+          -11.32,
+          -2.8600000000000003,
+          12.0
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Only visible silver solder-leg profile constrained by own normal end photo5 and documented4P sockets. Four2mm-spaced glints per end; opposite-end bend mirrored as explicit visual estimate, not independently measured end/pin1/mating. Endpoints stop behind case/at PCB underside; hidden solder continuation unknown.",
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35
+      }
+    },
+    {
+      "name": "grove-out-visible-solder-leg-2",
+      "role": "component",
+      "color": "#b9bbb1",
+      "basis": "image-measurement",
+      "byteOffset": 983160,
+      "vertexCount": 60,
+      "boundsMm": [
+        [
+          -11.78,
+          -1.1400000000000001,
+          11.5
+        ],
+        [
+          -11.32,
+          -0.8600000000000001,
+          12.0
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Only visible silver solder-leg profile constrained by own normal end photo5 and documented4P sockets. Four2mm-spaced glints per end; opposite-end bend mirrored as explicit visual estimate, not independently measured end/pin1/mating. Endpoints stop behind case/at PCB underside; hidden solder continuation unknown.",
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35
+      }
+    },
+    {
+      "name": "grove-out-visible-solder-leg-3",
+      "role": "component",
+      "color": "#b9bbb1",
+      "basis": "image-measurement",
+      "byteOffset": 984600,
+      "vertexCount": 60,
+      "boundsMm": [
+        [
+          -11.78,
+          0.86,
+          11.5
+        ],
+        [
+          -11.32,
+          1.1400000000000001,
+          12.0
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Only visible silver solder-leg profile constrained by own normal end photo5 and documented4P sockets. Four2mm-spaced glints per end; opposite-end bend mirrored as explicit visual estimate, not independently measured end/pin1/mating. Endpoints stop behind case/at PCB underside; hidden solder continuation unknown.",
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35
+      }
+    },
+    {
+      "name": "grove-out-visible-solder-leg-4",
+      "role": "component",
+      "color": "#b9bbb1",
+      "basis": "image-measurement",
+      "byteOffset": 986040,
+      "vertexCount": 60,
+      "boundsMm": [
+        [
+          -11.78,
+          2.86,
+          11.5
+        ],
+        [
+          -11.32,
+          3.1399999999999997,
+          12.0
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Only visible silver solder-leg profile constrained by own normal end photo5 and documented4P sockets. Four2mm-spaced glints per end; opposite-end bend mirrored as explicit visual estimate, not independently measured end/pin1/mating. Endpoints stop behind case/at PCB underside; hidden solder continuation unknown.",
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35
+      }
+    },
+    {
+      "name": "grove-in-visible-solder-leg-1",
+      "role": "component",
+      "color": "#b9bbb1",
+      "basis": "image-measurement",
+      "byteOffset": 987480,
+      "vertexCount": 60,
+      "boundsMm": [
+        [
+          11.32,
+          -3.14,
+          11.5
+        ],
+        [
+          11.78,
+          -2.8600000000000003,
+          12.0
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Only visible silver solder-leg profile constrained by own normal end photo5 and documented4P sockets. Four2mm-spaced glints per end; opposite-end bend mirrored as explicit visual estimate, not independently measured end/pin1/mating. Endpoints stop behind case/at PCB underside; hidden solder continuation unknown.",
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35
+      }
+    },
+    {
+      "name": "grove-in-visible-solder-leg-2",
+      "role": "component",
+      "color": "#b9bbb1",
+      "basis": "image-measurement",
+      "byteOffset": 988920,
+      "vertexCount": 60,
+      "boundsMm": [
+        [
+          11.32,
+          -1.1400000000000001,
+          11.5
+        ],
+        [
+          11.78,
+          -0.8600000000000001,
+          12.0
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Only visible silver solder-leg profile constrained by own normal end photo5 and documented4P sockets. Four2mm-spaced glints per end; opposite-end bend mirrored as explicit visual estimate, not independently measured end/pin1/mating. Endpoints stop behind case/at PCB underside; hidden solder continuation unknown.",
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35
+      }
+    },
+    {
+      "name": "grove-in-visible-solder-leg-3",
+      "role": "component",
+      "color": "#b9bbb1",
+      "basis": "image-measurement",
+      "byteOffset": 990360,
+      "vertexCount": 60,
+      "boundsMm": [
+        [
+          11.32,
+          0.86,
+          11.5
+        ],
+        [
+          11.78,
+          1.1400000000000001,
+          12.0
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Only visible silver solder-leg profile constrained by own normal end photo5 and documented4P sockets. Four2mm-spaced glints per end; opposite-end bend mirrored as explicit visual estimate, not independently measured end/pin1/mating. Endpoints stop behind case/at PCB underside; hidden solder continuation unknown.",
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35
+      }
+    },
+    {
+      "name": "grove-in-visible-solder-leg-4",
+      "role": "component",
+      "color": "#b9bbb1",
+      "basis": "image-measurement",
+      "byteOffset": 991800,
+      "vertexCount": 60,
+      "boundsMm": [
+        [
+          11.32,
+          2.86,
+          11.5
+        ],
+        [
+          11.78,
+          3.1399999999999997,
+          12.0
+        ]
+      ],
+      "sourceIds": [
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Only visible silver solder-leg profile constrained by own normal end photo5 and documented4P sockets. Four2mm-spaced glints per end; opposite-end bend mirrored as explicit visual estimate, not independently measured end/pin1/mating. Endpoints stop behind case/at PCB underside; hidden solder continuation unknown.",
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35
+      }
     }
   ],
   "derivedParts": [
@@ -231,83 +552,439 @@
       "kind": "pcb-placeholder",
       "geometry": {
         "sizeMm": [
-          20,
-          20,
-          1
+          24,
+          24,
+          1.1
         ],
         "centerMm": [
           0,
           0,
-          8.0
+          12.55
         ],
-        "labelSide": "both",
+        "shape": "polygon",
+        "outlineMm": [
+          [
+            12.0,
+            11.25
+          ],
+          [
+            11.998394192428952,
+            11.299052346922608
+          ],
+          [
+            11.993583646030357,
+            11.347894644165038
+          ],
+          [
+            11.985588960302422,
+            11.396317741512096
+          ],
+          [
+            11.974444369716801,
+            11.44411428382689
+          ],
+          [
+            11.96019759712133,
+            11.491079598977372
+          ],
+          [
+            11.942909649383465,
+            11.537012574273817
+          ],
+          [
+            11.922654556149517,
+            11.581716517664251
+          ],
+          [
+            11.899519052838329,
+            11.625
+          ],
+          [
+            11.87360220922691,
+            11.666677674764701
+          ],
+          [
+            11.845015005218427,
+            11.70657107175654
+          ],
+          [
+            11.813879855609233,
+            11.744509361325052
+          ],
+          [
+            11.780330085889911,
+            11.780330085889911
+          ],
+          [
+            11.744509361325052,
+            11.813879855609233
+          ],
+          [
+            11.70657107175654,
+            11.845015005218427
+          ],
+          [
+            11.666677674764701,
+            11.87360220922691
+          ],
+          [
+            11.625,
+            11.899519052838329
+          ],
+          [
+            11.581716517664251,
+            11.922654556149515
+          ],
+          [
+            11.537012574273817,
+            11.942909649383465
+          ],
+          [
+            11.491079598977372,
+            11.96019759712133
+          ],
+          [
+            11.44411428382689,
+            11.974444369716801
+          ],
+          [
+            11.396317741512096,
+            11.985588960302422
+          ],
+          [
+            11.347894644165038,
+            11.993583646030357
+          ],
+          [
+            11.299052346922608,
+            11.998394192428952
+          ],
+          [
+            11.25,
+            12.0
+          ],
+          [
+            -11.25,
+            12.0
+          ],
+          [
+            -11.299052346922608,
+            11.998394192428952
+          ],
+          [
+            -11.347894644165038,
+            11.993583646030357
+          ],
+          [
+            -11.396317741512096,
+            11.985588960302422
+          ],
+          [
+            -11.44411428382689,
+            11.974444369716801
+          ],
+          [
+            -11.491079598977372,
+            11.96019759712133
+          ],
+          [
+            -11.537012574273817,
+            11.942909649383465
+          ],
+          [
+            -11.581716517664251,
+            11.922654556149517
+          ],
+          [
+            -11.625,
+            11.899519052838329
+          ],
+          [
+            -11.666677674764701,
+            11.87360220922691
+          ],
+          [
+            -11.70657107175654,
+            11.845015005218427
+          ],
+          [
+            -11.744509361325052,
+            11.813879855609233
+          ],
+          [
+            -11.780330085889911,
+            11.780330085889911
+          ],
+          [
+            -11.813879855609233,
+            11.744509361325052
+          ],
+          [
+            -11.845015005218427,
+            11.70657107175654
+          ],
+          [
+            -11.87360220922691,
+            11.666677674764703
+          ],
+          [
+            -11.899519052838329,
+            11.625
+          ],
+          [
+            -11.922654556149515,
+            11.581716517664251
+          ],
+          [
+            -11.942909649383465,
+            11.537012574273817
+          ],
+          [
+            -11.96019759712133,
+            11.491079598977372
+          ],
+          [
+            -11.974444369716801,
+            11.444114283826892
+          ],
+          [
+            -11.985588960302422,
+            11.396317741512096
+          ],
+          [
+            -11.993583646030357,
+            11.347894644165038
+          ],
+          [
+            -11.998394192428952,
+            11.299052346922608
+          ],
+          [
+            -12.0,
+            11.25
+          ],
+          [
+            -12.0,
+            -11.25
+          ],
+          [
+            -11.998394192428952,
+            -11.299052346922608
+          ],
+          [
+            -11.993583646030357,
+            -11.347894644165038
+          ],
+          [
+            -11.985588960302422,
+            -11.396317741512096
+          ],
+          [
+            -11.974444369716801,
+            -11.44411428382689
+          ],
+          [
+            -11.96019759712133,
+            -11.491079598977372
+          ],
+          [
+            -11.942909649383465,
+            -11.537012574273817
+          ],
+          [
+            -11.922654556149517,
+            -11.581716517664251
+          ],
+          [
+            -11.899519052838329,
+            -11.625
+          ],
+          [
+            -11.87360220922691,
+            -11.666677674764701
+          ],
+          [
+            -11.845015005218427,
+            -11.70657107175654
+          ],
+          [
+            -11.813879855609233,
+            -11.744509361325052
+          ],
+          [
+            -11.780330085889911,
+            -11.780330085889911
+          ],
+          [
+            -11.744509361325052,
+            -11.813879855609233
+          ],
+          [
+            -11.70657107175654,
+            -11.845015005218427
+          ],
+          [
+            -11.666677674764701,
+            -11.87360220922691
+          ],
+          [
+            -11.625,
+            -11.899519052838329
+          ],
+          [
+            -11.581716517664251,
+            -11.922654556149515
+          ],
+          [
+            -11.537012574273819,
+            -11.942909649383465
+          ],
+          [
+            -11.491079598977372,
+            -11.96019759712133
+          ],
+          [
+            -11.44411428382689,
+            -11.974444369716801
+          ],
+          [
+            -11.396317741512096,
+            -11.985588960302422
+          ],
+          [
+            -11.347894644165038,
+            -11.993583646030357
+          ],
+          [
+            -11.299052346922608,
+            -11.998394192428952
+          ],
+          [
+            -11.25,
+            -12.0
+          ],
+          [
+            11.25,
+            -12.0
+          ],
+          [
+            11.299052346922608,
+            -11.998394192428952
+          ],
+          [
+            11.347894644165038,
+            -11.993583646030357
+          ],
+          [
+            11.396317741512096,
+            -11.985588960302422
+          ],
+          [
+            11.44411428382689,
+            -11.974444369716801
+          ],
+          [
+            11.491079598977372,
+            -11.96019759712133
+          ],
+          [
+            11.537012574273817,
+            -11.942909649383465
+          ],
+          [
+            11.581716517664251,
+            -11.922654556149517
+          ],
+          [
+            11.625,
+            -11.899519052838329
+          ],
+          [
+            11.666677674764701,
+            -11.87360220922691
+          ],
+          [
+            11.70657107175654,
+            -11.845015005218427
+          ],
+          [
+            11.74450936132505,
+            -11.813879855609233
+          ],
+          [
+            11.780330085889911,
+            -11.780330085889911
+          ],
+          [
+            11.813879855609233,
+            -11.744509361325052
+          ],
+          [
+            11.845015005218427,
+            -11.70657107175654
+          ],
+          [
+            11.87360220922691,
+            -11.666677674764701
+          ],
+          [
+            11.899519052838329,
+            -11.625
+          ],
+          [
+            11.922654556149515,
+            -11.581716517664251
+          ],
+          [
+            11.942909649383465,
+            -11.537012574273819
+          ],
+          [
+            11.96019759712133,
+            -11.491079598977372
+          ],
+          [
+            11.974444369716801,
+            -11.44411428382689
+          ],
+          [
+            11.985588960302422,
+            -11.396317741512096
+          ],
+          [
+            11.993583646030357,
+            -11.347894644165038
+          ],
+          [
+            11.998394192428952,
+            -11.299052346922608
+          ],
+          [
+            12.0,
+            -11.25
+          ]
+        ],
+        "labelSide": "back",
         "labelSizeMm": [
           14,
           3.8
         ]
       },
-      "color": "#7b8780",
+      "color": "#77786f",
       "basis": "image-measurement",
       "sourceIds": [
         "photo-back",
-        "related-cad"
+        "related-cad",
+        "u218-photo-3-recheck-20261202",
+        "u218-photo-5-recheck-20261202",
+        "u218-photo-6-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
       ],
-      "notes": "UNKNOWN20x20mm board envelope estimated from cavity space and board visible through bottom holes; not a verified silhouette. Partial visible evidence only: inside the related-shell cavity, not a target PCB outline/layout. Hidden layers, connectors mounting and vertical component attachment are unverified."
-    },
-    {
-      "id": "matrix-unlit-face",
-      "kind": "label",
-      "texture": "matrix-unlit-face.webp",
-      "geometry": {
-        "sizeMm": [
-          23.7,
-          23.7
-        ],
-        "centerMm": [
-          0,
-          0,
-          16.015
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ]
-      },
-      "basis": "image-measurement",
-      "sourceIds": [
-        "photo-top",
-        "dimensions"
-      ],
-      "notes": "Actual unlit diffuser surface from exact SKU photo3, not manufacturer demo output or a guest framebuffer. No LED output implementation. The optical face stays independent of shell recolor."
+      "notes": "One source-bounded UNKNOWN PCB envelope: own RGB end5 shows rough gray outer edge below dark optical carrier, drawing lower-body12/overall16 reference. Estimated1.1mm board layer12..13.1; rectangle follows exterior edge only, not verified full hidden outline/holes/components/copper. No extra daughterboard/seal invented. Existing source-related native internal overlaps retained as explicit partial evidence."
     },
     {
       "id": "chain-in",
-      "kind": "connector-visual",
-      "connectorType": "HY2.0-4P",
-      "housingColor": "#e5e3dc",
-      "allowConnections": false,
-      "geometry": {
-        "centerMm": [
-          -7.4,
-          0,
-          2.5
-        ],
-        "rotation": [
-          0,
-          3.141592653589793,
-          1.5707963267948966
-        ]
-      },
-      "basis": "image-measurement",
-      "sourceIds": [
-        "photo-back",
-        "schematic-pdf"
-      ],
-      "notes": "Down-facing socket mouth from exact bottom photo/size figure, long axis alongY; approximate rim height and UART port role; local role-to-side mirror, pin1 pose, keyed fit and hidden insertion depth remain unverified. No connected cable or runtime route."
-    },
-    {
-      "id": "chain-out",
       "kind": "connector-visual",
       "connectorType": "HY2.0-4P",
       "housingColor": "#e5e3dc",
@@ -327,9 +1004,42 @@
       "basis": "image-measurement",
       "sourceIds": [
         "photo-back",
-        "schematic-pdf"
+        "schematic-pdf",
+        "u218-photo-7-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-schematic-1-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
       ],
-      "notes": "Down-facing socket mouth from exact bottom photo/size figure, long axis alongY; approximate rim height and UART port role; local role-to-side mirror, pin1 pose, keyed fit and hidden insertion depth remain unverified. No connected cable or runtime route."
+      "notes": "Down-facing socket mouth from exact bottom photo/size figure, long axis alongY; approximate rim height and UART port role; local role-to-side mirror, pin1 pose, keyed fit and hidden insertion depth remain unverified. No connected cable or runtime route. Own bottom7 printed IN-left/OUT-right and native arrow prove +X IN/−X OUT; old role signs reversed. Graph IDs and electrical functions retained; local pin1/mating remains unknown, no connected cable permission."
+    },
+    {
+      "id": "chain-out",
+      "kind": "connector-visual",
+      "connectorType": "HY2.0-4P",
+      "housingColor": "#e5e3dc",
+      "allowConnections": false,
+      "geometry": {
+        "centerMm": [
+          -7.4,
+          0,
+          2.5
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          1.5707963267948966
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-back",
+        "schematic-pdf",
+        "u218-photo-7-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-schematic-1-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "notes": "Down-facing socket mouth from exact bottom photo/size figure, long axis alongY; approximate rim height and UART port role; local role-to-side mirror, pin1 pose, keyed fit and hidden insertion depth remain unverified. No connected cable or runtime route. Own bottom7 printed IN-left/OUT-right and native arrow prove +X IN/−X OUT; old role signs reversed. Graph IDs and electrical functions retained; local pin1/mating remains unknown, no connected cable permission."
     }
   ],
   "dimensions": {
@@ -340,18 +1050,16 @@
   },
   "presentation": {
     "bodySizeMm": [
-      23.9,
-      23.9,
+      24,
+      24,
       16
     ],
     "inspectionGroups": [
       {
         "id": "upper-cover",
-        "label": "Upper cover and paper",
+        "label": "Frosted front face · view separation",
         "parts": [
-          "shell-upper",
-          "matrix-diffuser",
-          "matrix-unlit-face"
+          "matrix-diffuser"
         ],
         "offsetMm": [
           0,
@@ -359,19 +1067,36 @@
           22
         ],
         "sourceIds": [
-          "dimensions",
-          "photo-top"
+          "u218-photo-3-recheck-20261202",
+          "u218-photo-5-recheck-20261202",
+          "u218-photo-6-recheck-20261202",
+          "u218-dimensions-pdf-recheck-20261202",
+          "u218-official-docs-recheck-20261202"
         ],
-        "notes": "Viewing separation, not a verified teardown."
+        "notes": "Observed front material layer at Z16. This is source-constrained optical-face view separation only; thickness0.4 and travel22mm authored, detachability/hidden release not manufacturer-proven."
       },
       {
         "id": "lower-cover",
-        "label": "Related lower shell and paper",
+        "label": "Seated case, PCB, sockets and dark RGB carrier",
         "parts": [
           "shell-lower",
+          "shell-upper",
+          "unlit-led-cell-envelope",
           "bottom-pin-in",
           "bottom-direction",
-          "bottom-pin-out"
+          "bottom-pin-out",
+          "matrix-optical-carrier",
+          "grove-out-visible-solder-leg-1",
+          "grove-out-visible-solder-leg-2",
+          "grove-out-visible-solder-leg-3",
+          "grove-out-visible-solder-leg-4",
+          "grove-in-visible-solder-leg-1",
+          "grove-in-visible-solder-leg-2",
+          "grove-in-visible-solder-leg-3",
+          "grove-in-visible-solder-leg-4",
+          "pcb-main",
+          "chain-in",
+          "chain-out"
         ],
         "offsetMm": [
           0,
@@ -379,10 +1104,17 @@
           -16
         ],
         "sourceIds": [
-          "related-cad",
-          "photo-back"
+          "u218-photo-7-recheck-20261202",
+          "u218-dimensions-pdf-recheck-20261202",
+          "u218-schematic-1-recheck-20261202",
+          "u218-official-docs-recheck-20261202",
+          "u218-photo-3-recheck-20261202",
+          "u218-photo-5-recheck-20261202",
+          "u218-photo-6-recheck-20261202",
+          "u218-dimensions-pdf-recheck-20261202",
+          "u218-official-docs-recheck-20261202"
         ],
-        "notes": "Paper remains rigid on its actual shell; board, two soldered sockets and visible packages stay one fixed estimated assembly. Hidden board/component mounting remains unknown."
+        "notes": "Keep pre-soldered sockets, visible solder legs, one UNKNOWN PCB, visible gray PCB edge and dark RGB optical carrier rigid with lower case. No independent PCB extraction through case rails. Travel16mm is viewing layout, not mechanical release."
       }
     ]
   },
@@ -482,33 +1214,6 @@
       "id": "chain-in",
       "type": "HY2.0-4P",
       "centerMm": [
-        -7.4,
-        0,
-        2.5
-      ],
-      "rotation": [
-        0,
-        3.141592653589793,
-        1.5707963267948966
-      ],
-      "outwardNormal": [
-        0,
-        0,
-        -1
-      ],
-      "allowConnections": false,
-      "sourceIds": [
-        "photo-back",
-        "schematic-pdf"
-      ],
-      "basis": "image-measurement",
-      "pin1Orientation": "unknown",
-      "roleTo3dSide": "unverified"
-    },
-    {
-      "id": "chain-out",
-      "type": "HY2.0-4P",
-      "centerMm": [
         7.4,
         0,
         2.5
@@ -526,11 +1231,48 @@
       "allowConnections": false,
       "sourceIds": [
         "photo-back",
-        "schematic-pdf"
+        "schematic-pdf",
+        "u218-photo-7-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-schematic-1-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
       ],
       "basis": "image-measurement",
       "pin1Orientation": "unknown",
-      "roleTo3dSide": "unverified"
+      "roleTo3dSide": "own-source-verified-visual-location",
+      "notes": "Parentless root-space review record only; real connector-visual Object3D is explicitly aliased by profile. No duplicate registered socket or physical permission."
+    },
+    {
+      "id": "chain-out",
+      "type": "HY2.0-4P",
+      "centerMm": [
+        -7.4,
+        0,
+        2.5
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        1.5707963267948966
+      ],
+      "outwardNormal": [
+        0,
+        0,
+        -1
+      ],
+      "allowConnections": false,
+      "sourceIds": [
+        "photo-back",
+        "schematic-pdf",
+        "u218-photo-7-recheck-20261202",
+        "u218-dimensions-pdf-recheck-20261202",
+        "u218-schematic-1-recheck-20261202",
+        "u218-official-docs-recheck-20261202"
+      ],
+      "basis": "image-measurement",
+      "pin1Orientation": "unknown",
+      "roleTo3dSide": "own-source-verified-visual-location",
+      "notes": "Parentless root-space review record only; real connector-visual Object3D is explicitly aliased by profile. No duplicate registered socket or physical permission."
     }
   ],
   "sourceTransform": {
@@ -908,6 +1650,346 @@
         "mediaType": "image/jpeg",
         "bytes": 86286,
         "sha256": "1dba4887d03c4ea5a0e4d8bfb04a84b5c53621717abc3e3c5140d82f1e456691"
+      },
+      {
+        "id": "u218-schematic-1-recheck-20261202",
+        "title": "Own official/source-linked U218 schematic-1 source recheck",
+        "kind": "schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51_page_01.png",
+        "archiveName": "u218-schematic-1.png",
+        "attemptedAt": "2026-12-01T23:50:04.377073Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51_page_01.png",
+        "mediaType": "image/jpg",
+        "fetchedAt": "2026-12-01T23:50:04.691324Z",
+        "sha256": "fcfa8a1df34aebbb1b49c3b312ea71876a863f40ec68ec75786e0f554ea8004a",
+        "bytes": 1028965,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-dimensions-pdf-recheck-20261202",
+        "title": "Own official/source-linked U218 dimensions-pdf source recheck",
+        "kind": "dimension-drawing",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size.pdf",
+        "archiveName": "u218-dimensions-pdf.pdf",
+        "attemptedAt": "2026-12-01T23:50:04.377269Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size.pdf",
+        "mediaType": "application/pdf",
+        "fetchedAt": "2026-12-01T23:50:04.566342Z",
+        "sha256": "13ef289a1e0463695f087e491753aa0ebedb4beed9c91d38a918be931dece8f4",
+        "bytes": 42333,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-official-shop-recheck-20261202",
+        "title": "Own official/source-linked U218 official-shop source recheck",
+        "kind": "product-page",
+        "url": "https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds",
+        "archiveName": "u218-official-shop.html",
+        "attemptedAt": "2026-12-01T23:50:04.377320Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds",
+        "mediaType": "text/html",
+        "fetchedAt": "2026-12-01T23:50:04.873335Z",
+        "sha256": "6cec41b0787ee91b22e862c619d7e9cf6438c6f940da55464b1df34277106c22",
+        "bytes": 706952,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=False. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-5-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-5 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_7.webp?v=1786525861",
+        "archiveName": "u218-photo-5.webp",
+        "attemptedAt": "2026-12-01T23:50:04.377354Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_7.webp?v=1786525861",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:04.798873Z",
+        "sha256": "07dfc3264374d61bee1146e4f069706d96ce8358bc7588b93910409c5d5d5f54",
+        "bytes": 30037,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-dimensions-recheck-20261202",
+        "title": "Own official/source-linked U218 dimensions source recheck",
+        "kind": "dimension-drawing",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size_page_01.png",
+        "archiveName": "u218-dimensions.png",
+        "attemptedAt": "2026-12-01T23:50:04.566577Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/U218_Chain_RGB_model_size_page_01.png",
+        "mediaType": "image/jpg",
+        "fetchedAt": "2026-12-01T23:50:04.832662Z",
+        "sha256": "572830d896360e79b9f05999aaee9ef6396ca53f4b6dce02b18af7381ee54e94",
+        "bytes": 325843,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-4-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-4 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_3.webp?v=1786525815",
+        "archiveName": "u218-photo-4.webp",
+        "attemptedAt": "2026-12-01T23:50:04.692232Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_3.webp?v=1786525815",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:06.175869Z",
+        "sha256": "b187890ac7cb496defe084636e0f6e06858b07b3d9300a9e830a8dca54d73615",
+        "bytes": 63649,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-6-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-6 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs.webp?v=1786525801",
+        "archiveName": "u218-photo-6.webp",
+        "attemptedAt": "2026-12-01T23:50:04.799096Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs.webp?v=1786525801",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:06.077164Z",
+        "sha256": "4d1c49a2a3825c1643ccf2c7e5e1efcedf46baa15f251bb6b161f8986a2e53ad",
+        "bytes": 56082,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-7-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-7 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_5.webp?v=1786525838",
+        "archiveName": "u218-photo-7.webp",
+        "attemptedAt": "2026-12-01T23:50:04.832992Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_5.webp?v=1786525838",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:06.188370Z",
+        "sha256": "621283c3aa1bd0dfb89e3b0714228971ed84fc146f0dd917a7e02a6177e890b0",
+        "bytes": 48960,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-1-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-1 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_11.webp?v=1786525912",
+        "archiveName": "u218-photo-1.webp",
+        "attemptedAt": "2026-12-01T23:50:04.873875Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_11.webp?v=1786525912",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:05.727966Z",
+        "sha256": "1dba4887d03c4ea5a0e4d8bfb04a84b5c53621717abc3e3c5140d82f1e456691",
+        "bytes": 86286,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-9-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-9 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_1.webp?v=1786525787",
+        "archiveName": "u218-photo-9.webp",
+        "attemptedAt": "2026-12-01T23:50:05.728182Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_1.webp?v=1786525787",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:06.303522Z",
+        "sha256": "53f91503f3e8621d64c89f9953c6a372d612fe69d378d591f6b145b9b78e0030",
+        "bytes": 55624,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-2-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-2 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_10.webp?v=1786525899",
+        "archiveName": "u218-photo-2.webp",
+        "attemptedAt": "2026-12-01T23:50:06.077438Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_10.webp?v=1786525899",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:06.613281Z",
+        "sha256": "f15daee06d656ca8d46124815728d9141779132096d06bd89661bff9ad1a60d0",
+        "bytes": 177647,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-schematic-pdf-recheck-20261202",
+        "title": "Own official/source-linked U218 schematic-pdf source recheck",
+        "kind": "schematic",
+        "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51.pdf",
+        "archiveName": "u218-schematic-pdf.pdf",
+        "attemptedAt": "2026-12-01T23:50:06.178582Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1252/SCH_Chain_RGB_2026_04_02_10_35_51.pdf",
+        "mediaType": "application/pdf",
+        "fetchedAt": "2026-12-01T23:50:06.450689Z",
+        "sha256": "35dc35183747dc7da279f05defcac93d7bef282c9df6c3a0cde19c4184cd43fc",
+        "bytes": 489689,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-8-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-8 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_8.webp?v=1786525875",
+        "archiveName": "u218-photo-8.webp",
+        "attemptedAt": "2026-12-01T23:50:06.188521Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_8.webp?v=1786525875",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:06.595501Z",
+        "sha256": "7d3bd7c69a484e60e5982a68d48f9d1b37cef3a01057b3e1a82fccb3655aea05",
+        "bytes": 31365,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-internal-readme-recheck-20261202",
+        "title": "Own official/source-linked U218 internal-readme source recheck",
+        "kind": "firmware-source",
+        "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-RGB/README.md",
+        "archiveName": "u218-internal-readme.md",
+        "attemptedAt": "2026-12-01T23:50:06.303720Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-RGB/README.md",
+        "mediaType": "text/plain",
+        "fetchedAt": "2026-12-01T23:50:06.728572Z",
+        "sha256": "7d43d6e4a127ce6ec869f45aa1dbed583b9b01d89131574f6bc54e5f1cb9993c",
+        "bytes": 177,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-10-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-10 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_9.webp?v=1786525888",
+        "archiveName": "u218-photo-10.webp",
+        "attemptedAt": "2026-12-01T23:50:06.451164Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_9.webp?v=1786525888",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:07.074405Z",
+        "sha256": "aa3d5fb8f6fd01e9824c4642c97f89ad3678e730bca5c2e63062db6bb14c86bc",
+        "bytes": 54186,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-photo-3-recheck-20261202",
+        "title": "Own official/source-linked U218 photo-3 source recheck",
+        "kind": "product-photo",
+        "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_4.webp?v=1786525827",
+        "archiveName": "u218-photo-3.webp",
+        "attemptedAt": "2026-12-01T23:50:06.598198Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_RGB_Matrix_with_8x8_LEDs_4.webp?v=1786525827",
+        "mediaType": "image/jpeg",
+        "fetchedAt": "2026-12-01T23:50:07.355083Z",
+        "sha256": "0708845c2ca18ac0c6dc38e00ac8fd2aef3f9d025a6aff6c153da4bdfe1b5024",
+        "bytes": 50317,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-internal-firmware-recheck-20261202",
+        "title": "Own official/source-linked U218 internal-firmware source recheck",
+        "kind": "firmware-source",
+        "url": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Chain-RGB",
+        "archiveName": "u218-internal-firmware.html",
+        "attemptedAt": "2026-12-01T23:50:06.613581Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://github.com/m5stack/M5Chain-Series-Internal-FW/tree/main/Chain-RGB",
+        "mediaType": "text/html",
+        "fetchedAt": "2026-12-01T23:50:08.133516Z",
+        "sha256": "d5b4a9a22171852f27a79190bc240045ccd33ae634ea72fea73ac8d5ed47db90",
+        "bytes": 179724,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=False. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-official-docs-recheck-20261202",
+        "title": "Own official/source-linked U218 official-docs source recheck",
+        "kind": "product-page",
+        "url": "https://docs.m5stack.com/en/products/sku/U218",
+        "archiveName": "u218-official-docs.html",
+        "attemptedAt": "2026-12-01T23:50:06.728780Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_RGB",
+        "mediaType": "text/html",
+        "fetchedAt": "2026-12-01T23:50:07.077756Z",
+        "sha256": "fc0fda949f9f52daae2f0da6eaff592a5bcff1276d1ee9040b6398556d1750b5",
+        "bytes": 150027,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=False. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-related-cad-recheck-20261202",
+        "title": "Own official/source-linked U218 related-cad source recheck",
+        "kind": "manufacturer-cad",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+        "archiveName": "u218-source.stl",
+        "attemptedAt": "2026-12-01T23:50:07.074650Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U205_Chain_Joystick/Structures/Chain_Joystick.stl",
+        "mediaType": "application/octet-stream",
+        "fetchedAt": "2026-12-01T23:50:07.554924Z",
+        "sha256": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0",
+        "bytes": 372484,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
+      },
+      {
+        "id": "u218-cad-license-recheck-20261202",
+        "title": "Own official/source-linked U218 cad-license source recheck",
+        "kind": "license",
+        "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "archiveName": "u218-LICENSE-M5Stack.txt",
+        "attemptedAt": "2026-12-01T23:50:07.077971Z",
+        "status": "fetched",
+        "httpStatus": 200,
+        "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/LICENSE",
+        "mediaType": "text/plain",
+        "fetchedAt": "2026-12-01T23:50:07.489261Z",
+        "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+        "bytes": 1063,
+        "checkedAt": "2026-12-01",
+        "notes": "Actual capture; matches fixed0594 source bytes=True. RelatedU205 native is only source-related, not exact U218 CAD."
       }
     ]
   },
@@ -915,9 +1997,10 @@
     "仅外观与来源知识：未实现STM32或Chain UART转发、LED像素、声音、PIR刺激或滑块输入；未实机验证。",
     "无目标SKU厂家CAD；明确复用U205下壳作为related结构，原文件保留且不缩放，不继承其电路/板形/固件。目标顶盖、内部墙厚及可见包体按本型号照片/尺寸估算。",
     "缺PCB工程/布局/板级CAD，估算板层标UNKNOWN；原理图不证明内部器件坐标或机械安装高度。",
-    "两只Chain方向口不等于被动并联Grove/I²C口；3D pin1与左右角色镜像/插合深度未证实，不显示已连接线缆。",
-    "CPU视图/实际Three检查只验证静态装配与显示边界；浏览器、数值照片对齐及固件行为待独立验收。",
-    "规格表最大亮度白127.51mA与原理图64×12.5mA=800mA注释是不同功耗依据，不用127.51mA认证整链最大预算。"
+    "自身底照/原生箭头已证IN+X/OUT−X，pin1、针脚颜色到局部接触位与插合深度仍未知；保留旧图/电气身份，未授权实体线缆。",
+    "实际浏览器只验证来源外观、源口与有限视向，不代表LED客体输出或完整制造CAD。",
+    "规格表最大亮度白127.51mA与原理图64×12.5mA=800mA注释是不同功耗依据，不用127.51mA认证整链最大预算。",
+    "U218 target24mm nominal outer display stack replaces generic bevel/Y-slots: case12, UNKNOWN PCB12..13.1, dark optical carrier13.1..15.6 and frosted face15.6..16 share contact planes. Internal depths/board shape/corner profile and mirrored visible4P solder bends authored estimates, not targetCAD. Existing related native supports nominally overlap unknown board/package, retained numerically, not hidden or certified as zero-fit. Gray rough edge is source-visible PCB, not invented seal. Original unlit RGB/alpha retained on actualZ16 surface, no guest LED output or physical cable permission."
   ],
   "artifacts": {
     "LICENSE-M5Stack.txt": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
@@ -926,14 +2009,529 @@
     "bottom-pin-out.webp": "e05902ca43703b5f1857a124beee424a0d5e0c4f6a46a5f0562cc8549edf87d6",
     "dimensions-pdf.pdf": "13ef289a1e0463695f087e491753aa0ebedb4beed9c91d38a918be931dece8f4",
     "dimensions.png": "572830d896360e79b9f05999aaee9ef6396ca53f4b6dce02b18af7381ee54e94",
-    "geometry.bin": "88ba78f82cc4ccbf902d4db64928257b1055d2f21a7d5dc2ed143cf94cced1b1",
+    "geometry.bin": "8ef11836dea0ab7dfa860bfc0d313a2dceb3d0f19934cc12bed214489565f7a2",
     "internal-readme.md": "7d43d6e4a127ce6ec869f45aa1dbed583b9b01d89131574f6bc54e5f1cb9993c",
     "matrix-unlit-face.webp": "a24e927eaa21bd97e3ed8d9bdc50f18b15c41cf4bfb25fb5406ca6c136c4c473",
-    "model-plan.json": "a8b585f568235654af02cb1475ccc079bafa26dbde2b179b1937c1436594635f",
+    "model-plan.json": "2a4202665357fca9f5a34d0722378e948b904c6bf6bdc7a0c6036ab09fb07bcb",
     "reference-photo-1.webp": "1dba4887d03c4ea5a0e4d8bfb04a84b5c53621717abc3e3c5140d82f1e456691",
     "reference-photo-3.webp": "0708845c2ca18ac0c6dc38e00ac8fd2aef3f9d025a6aff6c153da4bdfe1b5024",
     "reference-photo-7.webp": "621283c3aa1bd0dfb89e3b0714228971ed84fc146f0dd917a7e02a6177e890b0",
     "schematic-pdf.pdf": "35dc35183747dc7da279f05defcac93d7bef282c9df6c3a0cde19c4184cd43fc",
     "source.stl": "0bf3c12366a93995cb646d832ac2b5a65d0fa8509a9d542b594d714eb1169cf0"
+  },
+  "interfaceAudit": {
+    "ports": [
+      {
+        "graphPortId": "in",
+        "modelAnchorId": "chain-in",
+        "rootMouthMm": [
+          7.4,
+          0,
+          2.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "sourceIds": [
+          "u218-photo-7-recheck-20261202",
+          "u218-dimensions-pdf-recheck-20261202",
+          "u218-schematic-1-recheck-20261202",
+          "u218-official-docs-recheck-20261202"
+        ],
+        "ownBottomRimCenterPixels": [
+          405,
+          603
+        ],
+        "sourceEstimateXmm": 7.3700787401574805,
+        "residualXmm": 0.02992125984251981,
+        "oldWrongMouthMm": [
+          -7.4,
+          0,
+          2.5
+        ],
+        "sourceSignalNets": [
+          "U1_TX",
+          "U1_RX",
+          "5V",
+          "GND"
+        ]
+      },
+      {
+        "graphPortId": "out",
+        "modelAnchorId": "chain-out",
+        "rootMouthMm": [
+          -7.4,
+          0,
+          2.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "sourceIds": [
+          "u218-photo-7-recheck-20261202",
+          "u218-dimensions-pdf-recheck-20261202",
+          "u218-schematic-1-recheck-20261202",
+          "u218-official-docs-recheck-20261202"
+        ],
+        "ownBottomRimCenterPixels": [
+          792,
+          603
+        ],
+        "sourceEstimateXmm": -7.256692913385827,
+        "residualXmm": 0.14330708661417368,
+        "oldWrongMouthMm": [
+          7.4,
+          0,
+          2.5
+        ],
+        "sourceSignalNets": [
+          "U2_RX",
+          "U2_TX",
+          "5V",
+          "GND"
+        ]
+      }
+    ],
+    "sourceFrame": {
+      "ownBottomBodyPx": [
+        283,
+        285,
+        918,
+        920
+      ],
+      "nominalBodyXYmm": [
+        24,
+        24
+      ],
+      "unscaledRelatedNativeXYmm": [
+        23.9,
+        23.9
+      ],
+      "bottomImageRight": "root-X",
+      "bottomImageDown": "root-Y",
+      "nativeArrow": "Same unscaled native component has +X base→−X tip; own bottom7 tip points image-right, IN print is image-left. Existing sourceTransform is translation only.",
+      "ventSideProof": "Own full dimension drawing side projections and photo4/6/9 have four slots on the two faces beneath the native Y±8 large mounting bores: ±Y sidewalls, not the ±X Grove ends.",
+      "photoAliases": "photo-top/photo-back/photo-oblique are old aliases of photo3/photo7/photo1 URL captures, not independent sources.",
+      "displayOrientation": "Unlit8x8 grid does not prove row/column scan order or a guest framebuffer rotation."
+    }
+  },
+  "displayFitReview": {
+    "itemId": "m5stack-chain-rgb-u218",
+    "parts": [
+      {
+        "name": "shell-lower",
+        "file": "shell-lower.bin",
+        "vertexCount": 16080,
+        "boundsMm": [
+          [
+            -12.0,
+            -12.0,
+            0.0
+          ],
+          [
+            12.0,
+            12.0,
+            14.300000190734863
+          ]
+        ],
+        "sha256": "dbb7c2f083f03aaf2694f8588d8b53e029226ed985a560500b7d301ce7cabfcb"
+      },
+      {
+        "name": "shell-upper",
+        "file": "shell-upper.bin",
+        "vertexCount": 2472,
+        "boundsMm": [
+          [
+            -12.0,
+            -12.0,
+            11.5
+          ],
+          [
+            12.0,
+            12.0,
+            12.0
+          ]
+        ],
+        "sha256": "344ed702d81af80560c8357330b8f0c7125c09b71077c4127f5ea2ba5068d446"
+      },
+      {
+        "name": "matrix-optical-carrier",
+        "file": "matrix-optical-carrier.bin",
+        "vertexCount": 1188,
+        "boundsMm": [
+          [
+            -12.0,
+            -12.0,
+            13.1
+          ],
+          [
+            12.0,
+            12.0,
+            15.6
+          ]
+        ],
+        "sha256": "aee58e5856607c332c8706a7f8194723105b38c6636067f886286764eddccaf9"
+      },
+      {
+        "name": "matrix-diffuser",
+        "file": "matrix-diffuser.bin",
+        "vertexCount": 1188,
+        "boundsMm": [
+          [
+            -12.0,
+            -12.0,
+            15.6
+          ],
+          [
+            12.0,
+            12.0,
+            16.0
+          ]
+        ],
+        "sha256": "c5bab9b661e0bd7b7b197ad2bdd5b5fc2562b7959ebad9f86f0a4ced0bb3385a"
+      },
+      {
+        "name": "unlit-led-cell-envelope",
+        "file": "unlit-led-cell-envelope.bin",
+        "vertexCount": 2304,
+        "boundsMm": [
+          [
+            -11.775,
+            -11.775,
+            15.075
+          ],
+          [
+            11.775,
+            11.775,
+            15.425
+          ]
+        ],
+        "sha256": "bdf920995448d8ff650af4d40ac3eaf9dafad9951b5d7b14d8779f580a3597b4"
+      },
+      {
+        "name": "grove-out-visible-solder-leg-1",
+        "file": "grove-out-visible-solder-leg-1.bin",
+        "vertexCount": 60,
+        "boundsMm": [
+          [
+            -11.78,
+            -3.14,
+            11.5
+          ],
+          [
+            -11.32,
+            -2.8600000000000003,
+            12.0
+          ]
+        ],
+        "sha256": "c634c96a73a18a5806133e53a230d6c4ef3072aa17f551a38fa3653e99ca69b9"
+      },
+      {
+        "name": "grove-out-visible-solder-leg-2",
+        "file": "grove-out-visible-solder-leg-2.bin",
+        "vertexCount": 60,
+        "boundsMm": [
+          [
+            -11.78,
+            -1.1400000000000001,
+            11.5
+          ],
+          [
+            -11.32,
+            -0.8600000000000001,
+            12.0
+          ]
+        ],
+        "sha256": "b52a855e7cf5422daa7b1bb05c0824c0cabd1752dcc9377850a6c817b0c7e971"
+      },
+      {
+        "name": "grove-out-visible-solder-leg-3",
+        "file": "grove-out-visible-solder-leg-3.bin",
+        "vertexCount": 60,
+        "boundsMm": [
+          [
+            -11.78,
+            0.86,
+            11.5
+          ],
+          [
+            -11.32,
+            1.1400000000000001,
+            12.0
+          ]
+        ],
+        "sha256": "79d4b935e91033fabe24fcb282c13330257b8b6637032ae0e9133c93580fb402"
+      },
+      {
+        "name": "grove-out-visible-solder-leg-4",
+        "file": "grove-out-visible-solder-leg-4.bin",
+        "vertexCount": 60,
+        "boundsMm": [
+          [
+            -11.78,
+            2.86,
+            11.5
+          ],
+          [
+            -11.32,
+            3.1399999999999997,
+            12.0
+          ]
+        ],
+        "sha256": "e8b14b3796b66bf22305d94e10486fb0bf354c33c3e7ec387e8985cfe8e154b9"
+      },
+      {
+        "name": "grove-in-visible-solder-leg-1",
+        "file": "grove-in-visible-solder-leg-1.bin",
+        "vertexCount": 60,
+        "boundsMm": [
+          [
+            11.32,
+            -3.14,
+            11.5
+          ],
+          [
+            11.78,
+            -2.8600000000000003,
+            12.0
+          ]
+        ],
+        "sha256": "2c7749da575853a87059b8fdab7dff028c224a0ffe85178d3af2184849545cda"
+      },
+      {
+        "name": "grove-in-visible-solder-leg-2",
+        "file": "grove-in-visible-solder-leg-2.bin",
+        "vertexCount": 60,
+        "boundsMm": [
+          [
+            11.32,
+            -1.1400000000000001,
+            11.5
+          ],
+          [
+            11.78,
+            -0.8600000000000001,
+            12.0
+          ]
+        ],
+        "sha256": "123b9033c6e75dcd548b22170f0aa313e88f68888d5599a64fe46c8b834f7efb"
+      },
+      {
+        "name": "grove-in-visible-solder-leg-3",
+        "file": "grove-in-visible-solder-leg-3.bin",
+        "vertexCount": 60,
+        "boundsMm": [
+          [
+            11.32,
+            0.86,
+            11.5
+          ],
+          [
+            11.78,
+            1.1400000000000001,
+            12.0
+          ]
+        ],
+        "sha256": "5bc9d988d60f766420d46c183bb5cd90cea57ba8f3a930a09b869857607a10db"
+      },
+      {
+        "name": "grove-in-visible-solder-leg-4",
+        "file": "grove-in-visible-solder-leg-4.bin",
+        "vertexCount": 60,
+        "boundsMm": [
+          [
+            11.32,
+            2.86,
+            11.5
+          ],
+          [
+            11.78,
+            3.1399999999999997,
+            12.0
+          ]
+        ],
+        "sha256": "6a6c8c2bb620699e12e287c333c749e1dab8b060eef20fc7a5119e8bc6157c7d"
+      }
+    ],
+    "ventReview": {
+      "oldCutNormalAxis": "±X (wrong: connector ends)",
+      "correctedNormalAxis": "±Y (own dimension side view and bottom-arrow registration)",
+      "positionsAlongXmm": [
+        -8,
+        -4,
+        4,
+        8
+      ],
+      "openingWidthHeightMm": [
+        0.8,
+        5.2
+      ],
+      "centerZmm": 6.8,
+      "sourceBaseNativeTransformUnscaled": true,
+      "restoredOldWrongXCutVolumeMm3": 46.78398879241221,
+      "targetYWallAddedVolumeMm3": 68.12417522936103,
+      "targetYWallBand": {
+        "outsideProfileMm": [
+          24,
+          24
+        ],
+        "wallInnerYmm": 11.15,
+        "zRangeMm": [
+          0,
+          11.5
+        ],
+        "authoredThicknessMm": 0.85,
+        "source": "Ownphoto4/6/9 and complete opposite side projections show continuous walls with four narrow slots; related U205 original has broader openings, not target geometry. Thickness estimate±0.3mm, not manufacturer tolerance."
+      },
+      "removedNewYSlotVolumeMm3": 56.32299677296397,
+      "addedOutsideSourceRestorationDomainsMm3": 1.0585526341995907e-05,
+      "removedOutsideNewCutDomainMm3": 1.6166628128792364e-09,
+      "oldWrongCutDomainSizeMm": [
+        4,
+        0.8,
+        5.2
+      ],
+      "newRoundedCutDomainSizeMm": [
+        0.8,
+        4,
+        5.2
+      ],
+      "uncertainty": "Project-authored slot position/height±0.6mm,width±0.2mm; source drawing determines side/axis/count, not native target wall thickness."
+    },
+    "displayStack": {
+      "footprintMm": [
+        24,
+        24
+      ],
+      "cornerRadiusMm": 0.75,
+      "caseLipTopZmm": 12,
+      "pcbBottomTopZmm": [
+        12,
+        13.1
+      ],
+      "matrixBodyBottomTopZmm": [
+        13.1,
+        15.6
+      ],
+      "diffuserBottomTopZmm": [
+        15.6,
+        16
+      ],
+      "sourceNominalDrawingMm": [
+        24,
+        24,
+        16
+      ],
+      "relatedNativeXYmm": [
+        23.9,
+        23.9
+      ],
+      "sourcePhysicalMeaning": "Own RGB end photo5 shows a dark optical carrier band over a rough gray PCB edge, frosted front film and four silver solder glints. It is not Mono white matrix package. End-photo vertical bands y820 bottom/478 case lip/447 PCB top/390 dark carrier top/378 optical front in source1200px, registered against own24mm width and16mm overall; perspective and authored12mm case reference differ about0.4mm. Rebuild PCB12..13.1/dark carrier13.1..15.6/film15.6..16 with conservative±0.6mm registration. The dark visible band is a source-observed optical enclosure/carrier, hidden lens grid/resin/package boundary unknown, not a fabricated seal or certified WS2812 package shell.",
+      "sourceNominalActualDifference": "Unscaled related lower23.9mm versus target drawing24mm: target rebuilt outer pieces24mm, nominal0.05mm side difference explicitly estimated, not manufacturer tolerance.",
+      "contactsNominalGapMm": {
+        "caseLipToPcb": 0,
+        "pcbToMatrixBody": 0,
+        "matrixBodyToDiffuser": 0
+      },
+      "footprintDifferenceAreaMm2": 0.0,
+      "photoSurfaceZmm": 16,
+      "oldFloatingPhotoPlaneZmm": 16.015,
+      "uncertainty": "Project-authored depths±0.6mm, PCBthickness1.1±0.3mm, diffuserthickness0.4±0.2mm, cornerR±0.3mm; no hidden substrate/mount/teardown proof."
+    },
+    "opticalSiteEnvelopes": {
+      "count": 64,
+      "latticePitchMm": 3,
+      "siteWidthMm": 2.55,
+      "zRangeMm": [
+        15.075,
+        15.425
+      ],
+      "meaning": "Observation envelopes for source-visible8x8 sites under frosted cover, not reconstructed discrete LED package solids/PCB placement or electrical pixel mapping.",
+      "uncertainty": "Pitch±0.25mm/site width±0.35mm/depth unknown. Frosted photo peak detector intervals noisy; no exact package-pitch claim."
+    },
+    "visibleSolderLegs": [
+      {
+        "name": "grove-out-visible-solder-leg-1",
+        "rootYmm": -3,
+        "sourceCount": "Own normal end photo5 shows4; both J1/J2 are documented4P, opposite-end bend mirrored as explicit visual estimate, not independently measured contact geometry.",
+        "topZmm": 12,
+        "visibleBottomZmm": 11.5
+      },
+      {
+        "name": "grove-out-visible-solder-leg-2",
+        "rootYmm": -1,
+        "sourceCount": "Own normal end photo5 shows4; both J1/J2 are documented4P, opposite-end bend mirrored as explicit visual estimate, not independently measured contact geometry.",
+        "topZmm": 12,
+        "visibleBottomZmm": 11.5
+      },
+      {
+        "name": "grove-out-visible-solder-leg-3",
+        "rootYmm": 1,
+        "sourceCount": "Own normal end photo5 shows4; both J1/J2 are documented4P, opposite-end bend mirrored as explicit visual estimate, not independently measured contact geometry.",
+        "topZmm": 12,
+        "visibleBottomZmm": 11.5
+      },
+      {
+        "name": "grove-out-visible-solder-leg-4",
+        "rootYmm": 3,
+        "sourceCount": "Own normal end photo5 shows4; both J1/J2 are documented4P, opposite-end bend mirrored as explicit visual estimate, not independently measured contact geometry.",
+        "topZmm": 12,
+        "visibleBottomZmm": 11.5
+      },
+      {
+        "name": "grove-in-visible-solder-leg-1",
+        "rootYmm": -3,
+        "sourceCount": "Own normal end photo5 shows4; both J1/J2 are documented4P, opposite-end bend mirrored as explicit visual estimate, not independently measured contact geometry.",
+        "topZmm": 12,
+        "visibleBottomZmm": 11.5
+      },
+      {
+        "name": "grove-in-visible-solder-leg-2",
+        "rootYmm": -1,
+        "sourceCount": "Own normal end photo5 shows4; both J1/J2 are documented4P, opposite-end bend mirrored as explicit visual estimate, not independently measured contact geometry.",
+        "topZmm": 12,
+        "visibleBottomZmm": 11.5
+      },
+      {
+        "name": "grove-in-visible-solder-leg-3",
+        "rootYmm": 1,
+        "sourceCount": "Own normal end photo5 shows4; both J1/J2 are documented4P, opposite-end bend mirrored as explicit visual estimate, not independently measured contact geometry.",
+        "topZmm": 12,
+        "visibleBottomZmm": 11.5
+      },
+      {
+        "name": "grove-in-visible-solder-leg-4",
+        "rootYmm": 3,
+        "sourceCount": "Own normal end photo5 shows4; both J1/J2 are documented4P, opposite-end bend mirrored as explicit visual estimate, not independently measured contact geometry.",
+        "topZmm": 12,
+        "visibleBottomZmm": 11.5
+      }
+    ],
+    "nominalInternalIntersections": [
+      {
+        "part": "new-source-bounded-PCB-envelope",
+        "nominalRelatedNativeIntersectionMm3": 7.919982604973484,
+        "scope": "Hidden target support/mount geometry unknown. Related native part is not target manufacturing CAD; this is retained nominal uncertainty, not a zero-collision certification."
+      },
+      {
+        "part": "matrix-optical-carrier",
+        "nominalRelatedNativeIntersectionMm3": 12.346057967990179,
+        "scope": "Hidden target support/mount geometry unknown. Related native part is not target manufacturing CAD; this is retained nominal uncertainty, not a zero-collision certification."
+      },
+      {
+        "part": "case-upper-lip",
+        "nominalRelatedNativeIntersectionMm3": 0.5999908447265625,
+        "scope": "Hidden target support/mount geometry unknown. Related native part is not target manufacturing CAD; this is retained nominal uncertainty, not a zero-collision certification."
+      }
+    ],
+    "limits": [
+      "Target full PCB outline/holes/components unknown; envelope follows source-visible exterior edge only.",
+      "No source part hidden to obtain mouth-camera clear. Original wrong-axis adapted lower retained as old binary prefix/record; source native rebuilt then source target Y-wall band restored and only correct target-side slots cut.",
+      "Optical observation envelopes can overlap resin/package envelope by definition; not a full mechanical collision certificate."
+    ]
   }
 }
