@@ -1,0 +1,5901 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-unit-8servos-u165",
+  "kind": "accessory",
+  "catalogId": "m5stack-unit-8servos-u165",
+  "title": "M5Stack 8-Channel Servo Driver Unit · U165",
+  "summary": "主体有限预览，随附 HT3.96-4P 功能插头未建模；I2C 0x25，八路舵机输出仅静态展示。",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-12-02T16:22:21.016390Z",
+  "hardwareRevision": "U165; actual user board/switch/solder revision unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U165",
+    "family": "Unit"
+  },
+  "facts": [
+    {
+      "id": "hardware",
+      "label": "Exact target devices",
+      "value": [
+        "STM32F030F4P6",
+        "INA199A1DCKR"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "source-interface",
+      "label": "Source-specific interface and circuit",
+      "value": {
+        "protocol": "I2C",
+        "grove": {
+          "powerV": 5,
+          "signalPullupV": 3.3,
+          "pullupsOhm": 4700,
+          "symbolPins": {
+            "J1.1": "SCL",
+            "J1.2": "SDA",
+            "J1.3": "BUS_5V",
+            "J1.4": "GND"
+          }
+        },
+        "circuit": "HPWR→TVS→SY8303AAC buck→VCC_5V; Grove BUS_5V→HX6306P332MR→3V3. Back-to-back AO3401A Q1/Q3 between BUS_5V and VCC_5V; gateR8 100k connectsHPWR andR9 200kGND. VCC_5V→F1 12V/3A plus10mOhm shunt→VM. Four2x3 headers each2channels IO/VM/GND,24pins total."
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "source-mass",
+      "label": "Documentation mass",
+      "value": 10,
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "source-defaultaddress",
+      "label": "Source defaultAddress",
+      "value": 37,
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "source-terminal",
+      "label": "Source terminal",
+      "value": {
+        "type": "HT3.96-4P",
+        "pin1": "VCC_5V",
+        "pin2": "GND",
+        "pin3": "GND",
+        "pin4": "HPWR9–24V"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "source-conflict",
+      "label": "Source conflict",
+      "value": "Docs says programmable motor power release/lock; single-page V1.01 schematic has no MCU power-gate net. Do not infer firmware power disconnect from marketing. Actual behavior unsupported.",
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "included-functional-plug",
+      "label": "Includedfunctionalpowerplug",
+      "basis": "official",
+      "value": {
+        "type": "HT3.96-4P",
+        "count": 1
+      },
+      "sourceIds": [
+        "docs",
+        "photo-0"
+      ],
+      "notes": "AdditionalfunctionalpowerplugfromIncludes/hero0, differentfromthefittedboardpower-socket. Currentpreviewhasnogeometryforthisplug; notaconsumableexclusion."
+    },
+    {
+      "id": "u165-own-visible-kit-inventory-source-mouths-and-included-plug-20261203",
+      "label": "本SKU原生壳体、十个本体口及随附插头和线的可见来源核对",
+      "value": {
+        "bodySourceReview": {
+          "status": "OWN_BODY_SOURCE_REPAIR_INCLUDED_VISIBLE_RESOURCES_NOW_PRESENT_RENDER_PENDING",
+          "originalSourceStlSha256": "63fc0740b6b147986986ab849615274dd6281f781a7aabeb8180b43e27752153",
+          "originalSourceManufacturerShellNames": [
+            "shell-back",
+            "shell-front"
+          ],
+          "manufacturerShellGeometryUnchanged": true,
+          "originalBinaryPrefixBytes": 667008,
+          "originalBinaryPrefixSha256": "8816c193f043ce4962b00658a59c57dbbad7dba3276451ac7afac039cfa33460",
+          "sourceBodyMouths": [
+            {
+              "id": "in",
+              "sourceIdentity": "PORT.A I2C",
+              "modelAnchorId": "grove",
+              "rootMm": [
+                0,
+                -27.515,
+                5.4
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ],
+              "actualSourceIdentity": "OnlyoneownSKUHY2.0I2C hostmouth, backpaperPORT.A; no ordinalA/B ambiguity"
+            },
+            {
+              "id": "source-channel-0",
+              "parentPart": "servo-pin-0-1-1",
+              "nativeBlock": 0,
+              "nativeRow": 1,
+              "rootMm": [
+                6.1,
+                13.02,
+                11.5
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "sourcePrintedChannel": 0,
+              "sourceRegistrationUncertaintyMmAuthored": 0.6
+            },
+            {
+              "id": "source-channel-1",
+              "parentPart": "servo-pin-0-1-0",
+              "nativeBlock": 0,
+              "nativeRow": 0,
+              "rootMm": [
+                6.1,
+                10.48,
+                11.5
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "sourcePrintedChannel": 1,
+              "sourceRegistrationUncertaintyMmAuthored": 0.6
+            },
+            {
+              "id": "source-channel-2",
+              "parentPart": "servo-pin-1-1-1",
+              "nativeBlock": 1,
+              "nativeRow": 1,
+              "rootMm": [
+                6.1,
+                7.220000000000001,
+                11.5
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "sourcePrintedChannel": 2,
+              "sourceRegistrationUncertaintyMmAuthored": 0.6
+            },
+            {
+              "id": "source-channel-3",
+              "parentPart": "servo-pin-1-1-0",
+              "nativeBlock": 1,
+              "nativeRow": 0,
+              "rootMm": [
+                6.1,
+                4.68,
+                11.5
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "sourcePrintedChannel": 3,
+              "sourceRegistrationUncertaintyMmAuthored": 0.6
+            },
+            {
+              "id": "source-channel-4",
+              "parentPart": "servo-pin-2-1-1",
+              "nativeBlock": 2,
+              "nativeRow": 1,
+              "rootMm": [
+                6.1,
+                1.42,
+                11.5
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "sourcePrintedChannel": 4,
+              "sourceRegistrationUncertaintyMmAuthored": 0.6
+            },
+            {
+              "id": "source-channel-5",
+              "parentPart": "servo-pin-2-1-0",
+              "nativeBlock": 2,
+              "nativeRow": 0,
+              "rootMm": [
+                6.1,
+                -1.12,
+                11.5
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "sourcePrintedChannel": 5,
+              "sourceRegistrationUncertaintyMmAuthored": 0.6
+            },
+            {
+              "id": "source-channel-6",
+              "parentPart": "servo-pin-3-1-1",
+              "nativeBlock": 3,
+              "nativeRow": 1,
+              "rootMm": [
+                6.1,
+                -4.380000000000001,
+                11.5
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "sourcePrintedChannel": 6,
+              "sourceRegistrationUncertaintyMmAuthored": 0.6
+            },
+            {
+              "id": "source-channel-7",
+              "parentPart": "servo-pin-3-1-0",
+              "nativeBlock": 3,
+              "nativeRow": 0,
+              "rootMm": [
+                6.1,
+                -6.92,
+                11.5
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "sourcePrintedChannel": 7,
+              "sourceRegistrationUncertaintyMmAuthored": 0.6
+            },
+            {
+              "id": "source-power-socket",
+              "rootMm": [
+                0,
+                27.5,
+                6
+              ],
+              "normal": [
+                0,
+                1,
+                0
+              ],
+              "sourcePhysicalIdentity": "Onefitted4Pboardpowerheader, separatefromprovidedloose4screwplug"
+            }
+          ],
+          "bodyMouths": 10,
+          "changedEstimatedProjectParts": [
+            {
+              "name": "ht396-power-socket",
+              "before": {
+                "name": "ht396-power-socket",
+                "role": "connector",
+                "color": "#d98a39",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions",
+                  "schematic"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 449568,
+                "vertexCount": 5076,
+                "boundsMm": [
+                  [
+                    -8.25,
+                    19.0,
+                    2.9
+                  ],
+                  [
+                    8.25,
+                    27.5,
+                    10.45
+                  ]
+                ],
+                "notes": "Photo/drawing HT3.96-4P fourcavity approximation; high/5V inputs distinct, contact1 and insertion/key fit unknown."
+              },
+              "after": {
+                "name": "ht396-power-socket",
+                "role": "connector",
+                "color": "#d98a39",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions",
+                  "schematic",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 667008,
+                "vertexCount": 276,
+                "boundsMm": [
+                  [
+                    -8.25,
+                    19.0,
+                    2.9000000953674316
+                  ],
+                  [
+                    8.25,
+                    27.5,
+                    10.449999809265137
+                  ]
+                ],
+                "notes": "Ownphoto4/5 continuousforward+Ymouth with4malecontacts, notold4separatecircularbores. Originalouter16.5x8.5/Z2.9..10.45 and3.96pitch/drawingheight retained. VisiblecavityX±7.35/Z3.7..8.6/Y22.7..27.5 andfourroofretentionwindows2.7x1mm are authoredphotoestimates±.4mm; notsupplierCAD/hiddenmating/keying/pin1certification."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 692.0834988455805
+            },
+            {
+              "name": "ht396-contact-0",
+              "before": {
+                "name": "ht396-contact-0",
+                "role": "contact",
+                "color": "#b9a36b",
+                "sourceIds": [
+                  "dimensions",
+                  "photo-7"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 571392,
+                "vertexCount": 996,
+                "boundsMm": [
+                  [
+                    -6.74,
+                    22.8,
+                    5.2
+                  ],
+                  [
+                    -5.140000000000001,
+                    23.0,
+                    6.8
+                  ]
+                ],
+                "material": {
+                  "metalness": 0.75,
+                  "roughness": 0.35
+                }
+              },
+              "after": {
+                "name": "ht396-contact-0",
+                "role": "contact",
+                "color": "#b9a36b",
+                "sourceIds": [
+                  "dimensions",
+                  "photo-7",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 673632,
+                "vertexCount": 36,
+                "boundsMm": [
+                  [
+                    -6.340000000000001,
+                    23.0,
+                    5.6
+                  ],
+                  [
+                    -5.54,
+                    26.299999999999997,
+                    6.4
+                  ]
+                ],
+                "material": {
+                  "metalness": 0.75,
+                  "roughness": 0.35
+                },
+                "notes": "Ownphoto4/5 shows4goldprotrudingcontacts insingle+Ycavity. Replaceold.2mmflatdiscs withsource-estimated.8squarex3.3mmvisiblemaleportion; authoredwidth±.2/visiblelength±.6mm, notmanufacturerpin1/hiddencontact/mating. OriginalcentreX3.96pitch/Z6 retained."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 2.112000000000002
+            },
+            {
+              "name": "ht396-contact-1",
+              "before": {
+                "name": "ht396-contact-1",
+                "role": "contact",
+                "color": "#b9a36b",
+                "sourceIds": [
+                  "dimensions",
+                  "photo-7"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 595296,
+                "vertexCount": 996,
+                "boundsMm": [
+                  [
+                    -2.7800000000000002,
+                    22.8,
+                    5.2
+                  ],
+                  [
+                    -1.18,
+                    23.0,
+                    6.8
+                  ]
+                ],
+                "material": {
+                  "metalness": 0.75,
+                  "roughness": 0.35
+                }
+              },
+              "after": {
+                "name": "ht396-contact-1",
+                "role": "contact",
+                "color": "#b9a36b",
+                "sourceIds": [
+                  "dimensions",
+                  "photo-7",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 674496,
+                "vertexCount": 36,
+                "boundsMm": [
+                  [
+                    -2.38,
+                    23.0,
+                    5.6
+                  ],
+                  [
+                    -1.58,
+                    26.299999999999997,
+                    6.4
+                  ]
+                ],
+                "material": {
+                  "metalness": 0.75,
+                  "roughness": 0.35
+                },
+                "notes": "Ownphoto4/5 shows4goldprotrudingcontacts insingle+Ycavity. Replaceold.2mmflatdiscs withsource-estimated.8squarex3.3mmvisiblemaleportion; authoredwidth±.2/visiblelength±.6mm, notmanufacturerpin1/hiddencontact/mating. OriginalcentreX3.96pitch/Z6 retained."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 2.1119999999999997
+            },
+            {
+              "name": "ht396-contact-2",
+              "before": {
+                "name": "ht396-contact-2",
+                "role": "contact",
+                "color": "#b9a36b",
+                "sourceIds": [
+                  "dimensions",
+                  "photo-7"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 619200,
+                "vertexCount": 996,
+                "boundsMm": [
+                  [
+                    1.18,
+                    22.8,
+                    5.2
+                  ],
+                  [
+                    2.7800000000000002,
+                    23.0,
+                    6.8
+                  ]
+                ],
+                "material": {
+                  "metalness": 0.75,
+                  "roughness": 0.35
+                }
+              },
+              "after": {
+                "name": "ht396-contact-2",
+                "role": "contact",
+                "color": "#b9a36b",
+                "sourceIds": [
+                  "dimensions",
+                  "photo-7",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 675360,
+                "vertexCount": 36,
+                "boundsMm": [
+                  [
+                    1.58,
+                    23.0,
+                    5.6
+                  ],
+                  [
+                    2.38,
+                    26.299999999999997,
+                    6.4
+                  ]
+                ],
+                "material": {
+                  "metalness": 0.75,
+                  "roughness": 0.35
+                },
+                "notes": "Ownphoto4/5 shows4goldprotrudingcontacts insingle+Ycavity. Replaceold.2mmflatdiscs withsource-estimated.8squarex3.3mmvisiblemaleportion; authoredwidth±.2/visiblelength±.6mm, notmanufacturerpin1/hiddencontact/mating. OriginalcentreX3.96pitch/Z6 retained."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 2.1119999999999997
+            },
+            {
+              "name": "ht396-contact-3",
+              "before": {
+                "name": "ht396-contact-3",
+                "role": "contact",
+                "color": "#b9a36b",
+                "sourceIds": [
+                  "dimensions",
+                  "photo-7"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 643104,
+                "vertexCount": 996,
+                "boundsMm": [
+                  [
+                    5.140000000000001,
+                    22.8,
+                    5.2
+                  ],
+                  [
+                    6.74,
+                    23.0,
+                    6.8
+                  ]
+                ],
+                "material": {
+                  "metalness": 0.75,
+                  "roughness": 0.35
+                }
+              },
+              "after": {
+                "name": "ht396-contact-3",
+                "role": "contact",
+                "color": "#b9a36b",
+                "sourceIds": [
+                  "dimensions",
+                  "photo-7",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 676224,
+                "vertexCount": 36,
+                "boundsMm": [
+                  [
+                    5.54,
+                    23.0,
+                    5.6
+                  ],
+                  [
+                    6.340000000000001,
+                    26.299999999999997,
+                    6.4
+                  ]
+                ],
+                "material": {
+                  "metalness": 0.75,
+                  "roughness": 0.35
+                },
+                "notes": "Ownphoto4/5 shows4goldprotrudingcontacts insingle+Ycavity. Replaceold.2mmflatdiscs withsource-estimated.8squarex3.3mmvisiblemaleportion; authoredwidth±.2/visiblelength±.6mm, notmanufacturerpin1/hiddencontact/mating. OriginalcentreX3.96pitch/Z6 retained."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 2.112000000000002
+            },
+            {
+              "name": "servo-header-0",
+              "before": {
+                "name": "servo-header-0",
+                "role": "connector",
+                "color": "#c9a640",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 390816,
+                "vertexCount": 396,
+                "boundsMm": [
+                  [
+                    2.3,
+                    9.25,
+                    7.5
+                  ],
+                  [
+                    9.899999999999999,
+                    14.25,
+                    9.6
+                  ]
+                ],
+                "notes": "2x3photo/drawing headerblock: nominal2.54mm withinblock; estimated interblockgap/insulator contour."
+              },
+              "after": {
+                "name": "servo-header-0",
+                "role": "connector",
+                "color": "#c9a640",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 677088,
+                "vertexCount": 540,
+                "boundsMm": [
+                  [
+                    2.299999952316284,
+                    9.25,
+                    7.5
+                  ],
+                  [
+                    9.899999618530273,
+                    14.25,
+                    9.600000381469727
+                  ]
+                ],
+                "notes": "Ownphoto3/4/7 yellowthree-lobeddualrowprofile: sourceVnotches between3columns, notplainrectangularcarrier. Originaloverall7.6x5.0/Z7.5..9.6 and24metalcontactpositions unchanged; notch.7wide/.6deep±.25mm authoredphotoestimate, no GPIO/localpin1 permission."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 68.93251722812585
+            },
+            {
+              "name": "servo-header-1",
+              "before": {
+                "name": "servo-header-1",
+                "role": "connector",
+                "color": "#c9a640",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 405504,
+                "vertexCount": 396,
+                "boundsMm": [
+                  [
+                    2.3,
+                    3.45,
+                    7.5
+                  ],
+                  [
+                    9.899999999999999,
+                    8.45,
+                    9.6
+                  ]
+                ],
+                "notes": "2x3photo/drawing headerblock: nominal2.54mm withinblock; estimated interblockgap/insulator contour."
+              },
+              "after": {
+                "name": "servo-header-1",
+                "role": "connector",
+                "color": "#c9a640",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 690048,
+                "vertexCount": 540,
+                "boundsMm": [
+                  [
+                    2.299999952316284,
+                    3.450000047683716,
+                    7.5
+                  ],
+                  [
+                    9.899999618530273,
+                    8.449999809265137,
+                    9.600000381469727
+                  ]
+                ],
+                "notes": "Ownphoto3/4/7 yellowthree-lobeddualrowprofile: sourceVnotches between3columns, notplainrectangularcarrier. Originaloverall7.6x5.0/Z7.5..9.6 and24metalcontactpositions unchanged; notch.7wide/.6deep±.25mm authoredphotoestimate, no GPIO/localpin1 permission."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 68.93250936746527
+            },
+            {
+              "name": "servo-header-2",
+              "before": {
+                "name": "servo-header-2",
+                "role": "connector",
+                "color": "#c9a640",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 420192,
+                "vertexCount": 396,
+                "boundsMm": [
+                  [
+                    2.3,
+                    -2.35,
+                    7.5
+                  ],
+                  [
+                    9.899999999999999,
+                    2.65,
+                    9.6
+                  ]
+                ],
+                "notes": "2x3photo/drawing headerblock: nominal2.54mm withinblock; estimated interblockgap/insulator contour."
+              },
+              "after": {
+                "name": "servo-header-2",
+                "role": "connector",
+                "color": "#c9a640",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 703008,
+                "vertexCount": 540,
+                "boundsMm": [
+                  [
+                    2.299999952316284,
+                    -2.3499999046325684,
+                    7.5
+                  ],
+                  [
+                    9.899999618530273,
+                    2.6500000953674316,
+                    9.600000381469727
+                  ]
+                ],
+                "notes": "Ownphoto3/4/7 yellowthree-lobeddualrowprofile: sourceVnotches between3columns, notplainrectangularcarrier. Originaloverall7.6x5.0/Z7.5..9.6 and24metalcontactpositions unchanged; notch.7wide/.6deep±.25mm authoredphotoestimate, no GPIO/localpin1 permission."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 68.93251221507782
+            },
+            {
+              "name": "servo-header-3",
+              "before": {
+                "name": "servo-header-3",
+                "role": "connector",
+                "color": "#c9a640",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 434880,
+                "vertexCount": 396,
+                "boundsMm": [
+                  [
+                    2.3,
+                    -8.15,
+                    7.5
+                  ],
+                  [
+                    9.899999999999999,
+                    -3.1500000000000004,
+                    9.6
+                  ]
+                ],
+                "notes": "2x3photo/drawing headerblock: nominal2.54mm withinblock; estimated interblockgap/insulator contour."
+              },
+              "after": {
+                "name": "servo-header-3",
+                "role": "connector",
+                "color": "#c9a640",
+                "sourceIds": [
+                  "photo-7",
+                  "dimensions",
+                  "u165-photo-4-recheck-20261203",
+                  "u165-photo-5-recheck-20261203",
+                  "u165-photo-7-recheck-20261203",
+                  "u165-dimensions-recheck-20261203"
+                ],
+                "basis": "image-measurement",
+                "byteOffset": 715968,
+                "vertexCount": 540,
+                "boundsMm": [
+                  [
+                    2.299999952316284,
+                    -8.149999618530273,
+                    7.5
+                  ],
+                  [
+                    9.899999618530273,
+                    -3.1500000953674316,
+                    9.600000381469727
+                  ]
+                ],
+                "notes": "Ownphoto3/4/7 yellowthree-lobeddualrowprofile: sourceVnotches between3columns, notplainrectangularcarrier. Originaloverall7.6x5.0/Z7.5..9.6 and24metalcontactpositions unchanged; notch.7wide/.6deep±.25mm authoredphotoestimate, no GPIO/localpin1 permission."
+              },
+              "meshWatertight": true,
+              "volumeMm3": 68.93250661373007
+            }
+          ],
+          "sourceFrame": "+Zpins/front,+Y4Ppower/CH0,-YPORT.A/Grove/LEGO, +X3Pheaders. Ownasymmetricterminal/Grove/drawing/backlabels establishorientation; U222/U223notborrowed.",
+          "sourceDirection": "I2C0x25oneGrove;8servochannels/powerrails useexistingofficialfactsonly. Originalprofilepins/protocols empty/simulationunavailable preserved, no newrealgraphports/bridge/runtime.",
+          "providedResources": {
+            "groveCableQuantity": 1,
+            "declaredLengthMm": 200,
+            "currentModelCablePresent": false,
+            "visibleResourceModelStillPending": true,
+            "powerPlugQuantity": 1,
+            "currentPowerPlugPresent": false,
+            "functionalNotConsumable": true
+          },
+          "limits": [
+            "ManufacturerSTL caseonly, sourceimage-measuredboard/header/power geometry notsupplierCAD.",
+            "Powercavity/window±.4/contactwidth±.2/contactlength±.6/yellownotch±.25/headerY±.6mm authoredestimates, notmanufacturer tolerance.",
+            "Onlyfittedboardheader reconstructedhere; oneprovided4screwplug+20cmcable remainpending, notconsumables excluded."
+          ]
+        },
+        "sourceBodyMouths": [
+          {
+            "id": "in",
+            "sourceIdentity": "PORT.A I2C",
+            "modelAnchorId": "grove",
+            "rootMm": [
+              0,
+              -27.515,
+              5.4
+            ],
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "actualSourceIdentity": "OnlyoneownSKUHY2.0I2C hostmouth, backpaperPORT.A; no ordinalA/B ambiguity"
+          },
+          {
+            "id": "source-channel-0",
+            "parentPart": "servo-pin-0-1-1",
+            "nativeBlock": 0,
+            "nativeRow": 1,
+            "rootMm": [
+              6.1,
+              13.02,
+              11.5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "sourcePrintedChannel": 0,
+            "sourceRegistrationUncertaintyMmAuthored": 0.6
+          },
+          {
+            "id": "source-channel-1",
+            "parentPart": "servo-pin-0-1-0",
+            "nativeBlock": 0,
+            "nativeRow": 0,
+            "rootMm": [
+              6.1,
+              10.48,
+              11.5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "sourcePrintedChannel": 1,
+            "sourceRegistrationUncertaintyMmAuthored": 0.6
+          },
+          {
+            "id": "source-channel-2",
+            "parentPart": "servo-pin-1-1-1",
+            "nativeBlock": 1,
+            "nativeRow": 1,
+            "rootMm": [
+              6.1,
+              7.220000000000001,
+              11.5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "sourcePrintedChannel": 2,
+            "sourceRegistrationUncertaintyMmAuthored": 0.6
+          },
+          {
+            "id": "source-channel-3",
+            "parentPart": "servo-pin-1-1-0",
+            "nativeBlock": 1,
+            "nativeRow": 0,
+            "rootMm": [
+              6.1,
+              4.68,
+              11.5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "sourcePrintedChannel": 3,
+            "sourceRegistrationUncertaintyMmAuthored": 0.6
+          },
+          {
+            "id": "source-channel-4",
+            "parentPart": "servo-pin-2-1-1",
+            "nativeBlock": 2,
+            "nativeRow": 1,
+            "rootMm": [
+              6.1,
+              1.42,
+              11.5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "sourcePrintedChannel": 4,
+            "sourceRegistrationUncertaintyMmAuthored": 0.6
+          },
+          {
+            "id": "source-channel-5",
+            "parentPart": "servo-pin-2-1-0",
+            "nativeBlock": 2,
+            "nativeRow": 0,
+            "rootMm": [
+              6.1,
+              -1.12,
+              11.5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "sourcePrintedChannel": 5,
+            "sourceRegistrationUncertaintyMmAuthored": 0.6
+          },
+          {
+            "id": "source-channel-6",
+            "parentPart": "servo-pin-3-1-1",
+            "nativeBlock": 3,
+            "nativeRow": 1,
+            "rootMm": [
+              6.1,
+              -4.380000000000001,
+              11.5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "sourcePrintedChannel": 6,
+            "sourceRegistrationUncertaintyMmAuthored": 0.6
+          },
+          {
+            "id": "source-channel-7",
+            "parentPart": "servo-pin-3-1-0",
+            "nativeBlock": 3,
+            "nativeRow": 0,
+            "rootMm": [
+              6.1,
+              -6.92,
+              11.5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "sourcePrintedChannel": 7,
+            "sourceRegistrationUncertaintyMmAuthored": 0.6
+          },
+          {
+            "id": "source-power-socket",
+            "rootMm": [
+              0,
+              27.5,
+              6
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "sourcePhysicalIdentity": "Onefitted4Pboardpowerheader, separatefromprovidedloose4screwplug"
+          }
+        ],
+        "unitBodyPhysicalInventory": {
+          "groveHostMouths": 1,
+          "servo3PinChannels": 8,
+          "power4PinSocket": 1,
+          "total": 10,
+          "shownKitMouthsIncludingLooseCable": 12,
+          "kitPhysicalInterfaces": 14,
+          "sourceLocatedVisibleInterfaces": 13,
+          "unlocalizedHiddenPlugMatingInterfaces": 1
+        },
+        "providedResources": {
+          "groveCableQuantity": 1,
+          "declaredLengthMm": 200,
+          "currentModelCablePresent": true,
+          "visibleResourceModelStillPending": false,
+          "powerPlugQuantity": 1,
+          "currentPowerPlugPresent": true,
+          "functionalNotConsumable": true,
+          "estimatedVisibleCable": true
+        },
+        "includedCableSourceReview": {
+          "quantity": 1,
+          "officialNominalLengthMm": 200,
+          "sourceIds": [
+            "u165-docs-recheck-20261203",
+            "u165-photo-0-recheck-20261203",
+            "u165-photo-2-recheck-20261203"
+          ],
+          "geometryMethod": "Onepair ofplugends/four continuouswires, originalunitbinaryprefix unchanged. AuthoredlooseUcurve to+Xbesideunit, independentlayoutnot installed, no secondCPU.",
+          "bodyResourceLayoutRootMm": {
+            "plugStopCentres": [
+              [
+                34,
+                -35,
+                5
+              ],
+              [
+                62,
+                -35,
+                5
+              ]
+            ],
+            "curveTopYmmMax": 55.35
+          },
+          "plugs": [
+            {
+              "id": "included-cable-end-a",
+              "rootMm": [
+                34.0,
+                -38.0,
+                5.0
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ],
+              "matrixRows": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  34.0
+                ],
+                [
+                  0.0,
+                  6.123233995736766e-17,
+                  1.0,
+                  -35.0
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  6.123233995736766e-17,
+                  5.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "mouthSamples": 36
+            },
+            {
+              "id": "included-cable-end-b",
+              "rootMm": [
+                62.0,
+                -38.0,
+                5.0
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ],
+              "matrixRows": [
+                [
+                  -1.0,
+                  -1.2246467991473532e-16,
+                  7.498798913309288e-33,
+                  62.0
+                ],
+                [
+                  0.0,
+                  6.123233995736766e-17,
+                  1.0,
+                  -35.0
+                ],
+                [
+                  -1.2246467991473532e-16,
+                  1.0,
+                  -6.123233995736766e-17,
+                  5.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "mouthSamples": 36
+            }
+          ],
+          "wires": [
+            {
+              "colour": "black",
+              "radiusMm": 0.45,
+              "centrelineLengthMm": 188.904053912604,
+              "rootPathMm": [
+                [
+                  31.0,
+                  -30.2,
+                  5.0
+                ],
+                [
+                  31.027787892580797,
+                  -29.30632680928539,
+                  5.000000000000001
+                ],
+                [
+                  31.105143377332727,
+                  -28.461265361857077,
+                  5.0
+                ],
+                [
+                  31.223054164770137,
+                  -27.64952207555757,
+                  4.999999999999999
+                ],
+                [
+                  31.37250796540737,
+                  -26.8558033682294,
+                  5.0
+                ],
+                [
+                  31.544492489758763,
+                  -26.064815657715066,
+                  5.000000000000001
+                ],
+                [
+                  31.729995448338645,
+                  -25.261265361857074,
+                  5.0
+                ],
+                [
+                  31.920004551661357,
+                  -24.42985889849795,
+                  5.0
+                ],
+                [
+                  32.10550751024124,
+                  -23.555302685480203,
+                  5.0
+                ],
+                [
+                  32.27749203459262,
+                  -22.622303140646334,
+                  5.0
+                ],
+                [
+                  32.42694583522986,
+                  -21.61556668183887,
+                  5.0
+                ],
+                [
+                  32.544856622667275,
+                  -20.519799726900317,
+                  5.0
+                ],
+                [
+                  32.6222121074192,
+                  -19.31970869367319,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -18.0,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -16.651162790697676,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -15.30232558139535,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -13.953488372093023,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -12.604651162790699,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -11.255813953488373,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -9.906976744186046,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -8.558139534883722,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -7.209302325581396,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -5.8604651162790695,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -4.511627906976745,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -3.162790697674419,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -1.8139534883720927,
+                  5.0
+                ],
+                [
+                  32.65,
+                  -0.46511627906976827,
+                  5.0
+                ],
+                [
+                  32.65,
+                  0.8837209302325562,
+                  5.0
+                ],
+                [
+                  32.65,
+                  2.232558139534884,
+                  5.0
+                ],
+                [
+                  32.65,
+                  3.5813953488372086,
+                  5.0
+                ],
+                [
+                  32.65,
+                  4.930232558139533,
+                  5.0
+                ],
+                [
+                  32.65,
+                  6.279069767441861,
+                  5.0
+                ],
+                [
+                  32.65,
+                  7.627906976744185,
+                  5.0
+                ],
+                [
+                  32.65,
+                  8.97674418604651,
+                  5.0
+                ],
+                [
+                  32.65,
+                  10.325581395348838,
+                  5.0
+                ],
+                [
+                  32.65,
+                  11.674418604651162,
+                  5.0
+                ],
+                [
+                  32.65,
+                  13.023255813953487,
+                  5.0
+                ],
+                [
+                  32.65,
+                  14.372093023255815,
+                  5.0
+                ],
+                [
+                  32.65,
+                  15.720930232558139,
+                  5.0
+                ],
+                [
+                  32.65,
+                  17.069767441860463,
+                  5.0
+                ],
+                [
+                  32.65,
+                  18.418604651162788,
+                  5.0
+                ],
+                [
+                  32.65,
+                  19.767441860465112,
+                  5.0
+                ],
+                [
+                  32.65,
+                  21.116279069767444,
+                  5.0
+                ],
+                [
+                  32.65,
+                  22.46511627906977,
+                  5.0
+                ],
+                [
+                  32.65,
+                  23.813953488372093,
+                  5.0
+                ],
+                [
+                  32.65,
+                  25.162790697674417,
+                  5.0
+                ],
+                [
+                  32.65,
+                  26.51162790697674,
+                  5.0
+                ],
+                [
+                  32.65,
+                  27.860465116279066,
+                  5.0
+                ],
+                [
+                  32.65,
+                  29.20930232558139,
+                  5.0
+                ],
+                [
+                  32.65,
+                  30.558139534883722,
+                  5.0
+                ],
+                [
+                  32.65,
+                  31.906976744186046,
+                  5.0
+                ],
+                [
+                  32.65,
+                  33.25581395348837,
+                  5.0
+                ],
+                [
+                  32.65,
+                  34.604651162790695,
+                  5.0
+                ],
+                [
+                  32.65,
+                  35.95348837209302,
+                  5.0
+                ],
+                [
+                  32.65,
+                  37.302325581395344,
+                  5.0
+                ],
+                [
+                  32.65,
+                  38.651162790697676,
+                  5.0
+                ],
+                [
+                  32.65,
+                  40.0,
+                  5.0
+                ],
+                [
+                  32.66908125928954,
+                  40.765134344891706,
+                  5.0
+                ],
+                [
+                  32.72627759814109,
+                  41.52836644524579,
+                  5.0
+                ],
+                [
+                  32.821446817444276,
+                  42.287798785804284,
+                  5.0
+                ],
+                [
+                  32.95435231152485,
+                  43.04154329811075,
+                  5.0
+                ],
+                [
+                  33.12466365638365,
+                  43.78772605454601,
+                  5.0
+                ],
+                [
+                  33.33195743118274,
+                  44.52449192720738,
+                  5.0
+                ],
+                [
+                  33.57571827093631,
+                  45.250009200049014,
+                  5.0
+                ],
+                [
+                  33.85534014778924,
+                  45.96247412281656,
+                  5.0
+                ],
+                [
+                  34.170127877697865,
+                  46.66011539545452,
+                  5.0
+                ],
+                [
+                  34.519298848766994,
+                  47.34119857183724,
+                  5.0
+                ],
+                [
+                  34.901984966946415,
+                  48.004030371875295,
+                  5.0
+                ],
+                [
+                  35.31723481424948,
+                  48.6469628912766,
+                  5.0
+                ],
+                [
+                  35.76401601412814,
+                  49.268397698496074,
+                  5.0
+                ],
+                [
+                  36.241217798123685,
+                  49.86678980868838,
+                  5.0
+                ],
+                [
+                  36.747653767412174,
+                  50.44065152478362,
+                  5.0
+                ],
+                [
+                  37.28206484237879,
+                  50.98855613613668,
+                  5.0
+                ],
+                [
+                  37.843122392888205,
+                  51.50914146555472,
+                  5.0
+                ],
+                [
+                  38.42943154146844,
+                  52.00111325588426,
+                  5.0
+                ],
+                [
+                  39.03953463119598,
+                  52.463248387738396,
+                  5.0
+                ],
+                [
+                  39.671914849660595,
+                  52.89439792036434,
+                  5.0
+                ],
+                [
+                  40.325,
+                  53.293489948091135,
+                  5.0
+                ],
+                [
+                  40.997166409628946,
+                  53.65953226525604,
+                  5.0
+                ],
+                [
+                  41.68674296694512,
+                  53.99161483298418,
+                  5.0
+                ],
+                [
+                  42.39201527597584,
+                  54.28891204168853,
+                  5.0
+                ],
+                [
+                  43.111229918636646,
+                  54.55068476366547,
+                  5.0
+                ],
+                [
+                  43.84259881400487,
+                  54.776282190682686,
+                  5.0
+                ],
+                [
+                  44.58430366377058,
+                  54.96514345199099,
+                  5.0
+                ],
+                [
+                  45.33450047281262,
+                  55.116799008737395,
+                  5.0
+                ],
+                [
+                  46.091324133661104,
+                  55.23087182131264,
+                  5.0
+                ],
+                [
+                  46.85289306344839,
+                  55.30707828673111,
+                  5.0
+                ],
+                [
+                  47.617313881820586,
+                  55.34522894371253,
+                  5.0
+                ],
+                [
+                  48.38268611817942,
+                  55.34522894371253,
+                  5.0
+                ],
+                [
+                  49.147106936551616,
+                  55.30707828673111,
+                  5.0
+                ],
+                [
+                  49.908675866338896,
+                  55.23087182131264,
+                  5.0
+                ],
+                [
+                  50.66549952718738,
+                  55.116799008737395,
+                  5.0
+                ],
+                [
+                  51.41569633622942,
+                  54.96514345199099,
+                  5.0
+                ],
+                [
+                  52.157401185995134,
+                  54.776282190682686,
+                  5.0
+                ],
+                [
+                  52.88877008136336,
+                  54.55068476366547,
+                  5.0
+                ],
+                [
+                  53.60798472402416,
+                  54.28891204168853,
+                  5.0
+                ],
+                [
+                  54.31325703305489,
+                  53.99161483298418,
+                  5.0
+                ],
+                [
+                  55.002833590371054,
+                  53.65953226525604,
+                  5.0
+                ],
+                [
+                  55.675000000000004,
+                  53.29348994809113,
+                  5.0
+                ],
+                [
+                  56.328085150339405,
+                  52.89439792036434,
+                  5.0
+                ],
+                [
+                  56.96046536880402,
+                  52.463248387738396,
+                  5.0
+                ],
+                [
+                  57.57056845853156,
+                  52.001113255884256,
+                  5.0
+                ],
+                [
+                  58.156877607111795,
+                  51.50914146555472,
+                  5.0
+                ],
+                [
+                  58.71793515762122,
+                  50.98855613613668,
+                  5.0
+                ],
+                [
+                  59.25234623258784,
+                  50.44065152478361,
+                  5.0
+                ],
+                [
+                  59.758782201876315,
+                  49.866789808688374,
+                  5.0
+                ],
+                [
+                  60.23598398587186,
+                  49.268397698496074,
+                  5.0
+                ],
+                [
+                  60.682765185750526,
+                  48.646962891276594,
+                  5.0
+                ],
+                [
+                  61.09801503305359,
+                  48.004030371875295,
+                  5.0
+                ],
+                [
+                  61.480701151233006,
+                  47.34119857183723,
+                  5.0
+                ],
+                [
+                  61.829872122302135,
+                  46.66011539545452,
+                  5.0
+                ],
+                [
+                  62.14465985221076,
+                  45.96247412281656,
+                  5.0
+                ],
+                [
+                  62.42428172906369,
+                  45.25000920004901,
+                  5.0
+                ],
+                [
+                  62.66804256881726,
+                  44.52449192720738,
+                  5.0
+                ],
+                [
+                  62.87533634361635,
+                  43.787726054546,
+                  5.0
+                ],
+                [
+                  63.04564768847515,
+                  43.04154329811075,
+                  5.0
+                ],
+                [
+                  63.178553182555724,
+                  42.28779878580427,
+                  5.0
+                ],
+                [
+                  63.27372240185891,
+                  41.52836644524579,
+                  5.0
+                ],
+                [
+                  63.33091874071046,
+                  40.7651343448917,
+                  5.0
+                ],
+                [
+                  63.35,
+                  40.0,
+                  5.0
+                ],
+                [
+                  63.35,
+                  38.651162790697676,
+                  5.0
+                ],
+                [
+                  63.35,
+                  37.30232558139535,
+                  5.0
+                ],
+                [
+                  63.35,
+                  35.95348837209302,
+                  5.0
+                ],
+                [
+                  63.35,
+                  34.604651162790695,
+                  5.0
+                ],
+                [
+                  63.35,
+                  33.25581395348837,
+                  5.0
+                ],
+                [
+                  63.35,
+                  31.906976744186046,
+                  5.0
+                ],
+                [
+                  63.35,
+                  30.558139534883722,
+                  5.0
+                ],
+                [
+                  63.35,
+                  29.209302325581397,
+                  5.0
+                ],
+                [
+                  63.35,
+                  27.86046511627907,
+                  5.0
+                ],
+                [
+                  63.35,
+                  26.511627906976745,
+                  5.0
+                ],
+                [
+                  63.35,
+                  25.162790697674417,
+                  5.0
+                ],
+                [
+                  63.35,
+                  23.813953488372093,
+                  5.0
+                ],
+                [
+                  63.35,
+                  22.46511627906977,
+                  5.0
+                ],
+                [
+                  63.35,
+                  21.116279069767444,
+                  5.0
+                ],
+                [
+                  63.35,
+                  19.767441860465116,
+                  5.0
+                ],
+                [
+                  63.35,
+                  18.41860465116279,
+                  5.0
+                ],
+                [
+                  63.35,
+                  17.069767441860467,
+                  5.0
+                ],
+                [
+                  63.35,
+                  15.720930232558139,
+                  5.0
+                ],
+                [
+                  63.35,
+                  14.372093023255815,
+                  5.0
+                ],
+                [
+                  63.35,
+                  13.02325581395349,
+                  5.0
+                ],
+                [
+                  63.35,
+                  11.674418604651162,
+                  5.0
+                ],
+                [
+                  63.35,
+                  10.325581395348838,
+                  5.0
+                ],
+                [
+                  63.35,
+                  8.976744186046513,
+                  5.0
+                ],
+                [
+                  63.35,
+                  7.627906976744185,
+                  5.0
+                ],
+                [
+                  63.35,
+                  6.279069767441861,
+                  5.0
+                ],
+                [
+                  63.35,
+                  4.9302325581395365,
+                  5.0
+                ],
+                [
+                  63.35,
+                  3.581395348837212,
+                  5.0
+                ],
+                [
+                  63.35,
+                  2.2325581395348877,
+                  5.0
+                ],
+                [
+                  63.35,
+                  0.8837209302325562,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -0.46511627906976827,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -1.8139534883720927,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -3.162790697674417,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -4.5116279069767415,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -5.860465116279066,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -7.20930232558139,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -8.558139534883722,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -9.906976744186046,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -11.25581395348837,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -12.604651162790695,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -13.95348837209302,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -15.302325581395344,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -16.651162790697676,
+                  5.0
+                ],
+                [
+                  63.35,
+                  -18.0,
+                  5.0
+                ],
+                [
+                  63.377787892580805,
+                  -19.319708693673196,
+                  5.000000000000001
+                ],
+                [
+                  63.45514337733273,
+                  -20.51979972690032,
+                  5.0
+                ],
+                [
+                  63.573054164770134,
+                  -21.615566681838867,
+                  4.999999999999999
+                ],
+                [
+                  63.72250796540737,
+                  -22.622303140646334,
+                  5.0
+                ],
+                [
+                  63.894492489758775,
+                  -23.5553026854802,
+                  5.000000000000001
+                ],
+                [
+                  64.07999544833865,
+                  -24.42985889849795,
+                  5.0
+                ],
+                [
+                  64.27000455166136,
+                  -25.261265361857077,
+                  5.0
+                ],
+                [
+                  64.45550751024125,
+                  -26.064815657715066,
+                  5.0
+                ],
+                [
+                  64.62749203459262,
+                  -26.855803368229402,
+                  5.0
+                ],
+                [
+                  64.77694583522987,
+                  -27.649522075557577,
+                  5.0
+                ],
+                [
+                  64.89485662266728,
+                  -28.46126536185708,
+                  5.0
+                ],
+                [
+                  64.97221210741921,
+                  -29.306326809285387,
+                  5.0
+                ],
+                [
+                  65.0,
+                  -30.2,
+                  5.0
+                ]
+              ]
+            },
+            {
+              "colour": "red",
+              "radiusMm": 0.45,
+              "centrelineLengthMm": 185.82331508404417,
+              "rootPathMm": [
+                [
+                  33.0,
+                  -30.2,
+                  5.0
+                ],
+                [
+                  33.00926263086027,
+                  -29.30632680928539,
+                  5.000000000000001
+                ],
+                [
+                  33.03504779244424,
+                  -28.461265361857077,
+                  5.0
+                ],
+                [
+                  33.07435138825671,
+                  -27.64952207555757,
+                  4.999999999999999
+                ],
+                [
+                  33.124169321802455,
+                  -26.8558033682294,
+                  5.0
+                ],
+                [
+                  33.18149749658625,
+                  -26.064815657715066,
+                  5.000000000000001
+                ],
+                [
+                  33.24333181611288,
+                  -25.261265361857074,
+                  5.0
+                ],
+                [
+                  33.30666818388712,
+                  -24.42985889849795,
+                  5.0
+                ],
+                [
+                  33.368502503413744,
+                  -23.555302685480203,
+                  5.0
+                ],
+                [
+                  33.42583067819754,
+                  -22.622303140646334,
+                  5.0
+                ],
+                [
+                  33.47564861174328,
+                  -21.61556668183887,
+                  5.0
+                ],
+                [
+                  33.51495220755575,
+                  -20.519799726900317,
+                  5.0
+                ],
+                [
+                  33.540737369139734,
+                  -19.31970869367319,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -18.0,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -16.651162790697676,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -15.30232558139535,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -13.953488372093023,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -12.604651162790699,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -11.255813953488373,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -9.906976744186046,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -8.558139534883722,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -7.209302325581396,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -5.8604651162790695,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -4.511627906976745,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -3.162790697674419,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -1.8139534883720927,
+                  5.0
+                ],
+                [
+                  33.55,
+                  -0.46511627906976827,
+                  5.0
+                ],
+                [
+                  33.55,
+                  0.8837209302325562,
+                  5.0
+                ],
+                [
+                  33.55,
+                  2.232558139534884,
+                  5.0
+                ],
+                [
+                  33.55,
+                  3.5813953488372086,
+                  5.0
+                ],
+                [
+                  33.55,
+                  4.930232558139533,
+                  5.0
+                ],
+                [
+                  33.55,
+                  6.279069767441861,
+                  5.0
+                ],
+                [
+                  33.55,
+                  7.627906976744185,
+                  5.0
+                ],
+                [
+                  33.55,
+                  8.97674418604651,
+                  5.0
+                ],
+                [
+                  33.55,
+                  10.325581395348838,
+                  5.0
+                ],
+                [
+                  33.55,
+                  11.674418604651162,
+                  5.0
+                ],
+                [
+                  33.55,
+                  13.023255813953487,
+                  5.0
+                ],
+                [
+                  33.55,
+                  14.372093023255815,
+                  5.0
+                ],
+                [
+                  33.55,
+                  15.720930232558139,
+                  5.0
+                ],
+                [
+                  33.55,
+                  17.069767441860463,
+                  5.0
+                ],
+                [
+                  33.55,
+                  18.418604651162788,
+                  5.0
+                ],
+                [
+                  33.55,
+                  19.767441860465112,
+                  5.0
+                ],
+                [
+                  33.55,
+                  21.116279069767444,
+                  5.0
+                ],
+                [
+                  33.55,
+                  22.46511627906977,
+                  5.0
+                ],
+                [
+                  33.55,
+                  23.813953488372093,
+                  5.0
+                ],
+                [
+                  33.55,
+                  25.162790697674417,
+                  5.0
+                ],
+                [
+                  33.55,
+                  26.51162790697674,
+                  5.0
+                ],
+                [
+                  33.55,
+                  27.860465116279066,
+                  5.0
+                ],
+                [
+                  33.55,
+                  29.20930232558139,
+                  5.0
+                ],
+                [
+                  33.55,
+                  30.558139534883722,
+                  5.0
+                ],
+                [
+                  33.55,
+                  31.906976744186046,
+                  5.0
+                ],
+                [
+                  33.55,
+                  33.25581395348837,
+                  5.0
+                ],
+                [
+                  33.55,
+                  34.604651162790695,
+                  5.0
+                ],
+                [
+                  33.55,
+                  35.95348837209302,
+                  5.0
+                ],
+                [
+                  33.55,
+                  37.302325581395344,
+                  5.0
+                ],
+                [
+                  33.55,
+                  38.651162790697676,
+                  5.0
+                ],
+                [
+                  33.55,
+                  40.0,
+                  5.0
+                ],
+                [
+                  33.56796248838657,
+                  40.72027304779708,
+                  5.0
+                ],
+                [
+                  33.62180529596995,
+                  41.438755383309555,
+                  5.0
+                ],
+                [
+                  33.711394561046895,
+                  42.15366074624573,
+                  5.0
+                ],
+                [
+                  33.83650755058854,
+                  42.8632117692313,
+                  5.0
+                ],
+                [
+                  33.996833213989824,
+                  43.56564439662475,
+                  5.0
+                ],
+                [
+                  34.191972956390266,
+                  44.25921227023757,
+                  5.0
+                ],
+                [
+                  34.421441629643624,
+                  44.942191071055916,
+                  5.0
+                ],
+                [
+                  34.68466873847261,
+                  45.61288280616934,
+                  5.0
+                ],
+                [
+                  34.980999858810044,
+                  46.26962003024872,
+                  5.0
+                ],
+                [
+                  35.309698264800204,
+                  46.910769991078055,
+                  5.0
+                ],
+                [
+                  35.66994676041535,
+                  47.53473868883375,
+                  5.0
+                ],
+                [
+                  36.060849711133876,
+                  48.139974839019345,
+                  5.0
+                ],
+                [
+                  36.48143527062877,
+                  48.72497372920315,
+                  5.0
+                ],
+                [
+                  36.930657796930774,
+                  49.28828095997049,
+                  5.0
+                ],
+                [
+                  37.407400452059015,
+                  49.82849606078979,
+                  5.0
+                ],
+                [
+                  37.910477978656246,
+                  50.34427597180293,
+                  5.0
+                ],
+                [
+                  38.43863964672538,
+                  50.83433838288376,
+                  5.0
+                ],
+                [
+                  38.990572363141304,
+                  51.297464921663035,
+                  5.0
+                ],
+                [
+                  39.56490393620729,
+                  51.73250418259413,
+                  5.0
+                ],
+                [
+                  40.160206487139774,
+                  52.138374589528645,
+                  5.0
+                ],
+                [
+                  40.775000000000006,
+                  52.51406708468514,
+                  5.0
+                ],
+                [
+                  41.407756001246796,
+                  52.85864763732572,
+                  5.0
+                ],
+                [
+                  42.05690135976266,
+                  53.17125956590368,
+                  5.0
+                ],
+                [
+                  42.72082219790559,
+                  53.451125667908755,
+                  5.0
+                ],
+                [
+                  43.39786790386316,
+                  53.697550152115056,
+                  5.0
+                ],
+                [
+                  44.08635523533358,
+                  53.90992036842768,
+                  5.0
+                ],
+                [
+                  44.78457250433126,
+                  54.08770833102735,
+                  5.0
+                ],
+                [
+                  45.49078383271286,
+                  54.23047203102641,
+                  5.0
+                ],
+                [
+                  46.203233467843845,
+                  54.33785653537249,
+                  5.0
+                ],
+                [
+                  46.920150147676175,
+                  54.40959486926805,
+                  5.0
+                ],
+                [
+                  47.63975150438485,
+                  54.445508679911796,
+                  5.0
+                ],
+                [
+                  48.36024849561515,
+                  54.445508679911796,
+                  5.0
+                ],
+                [
+                  49.07984985232383,
+                  54.40959486926805,
+                  5.0
+                ],
+                [
+                  49.79676653215616,
+                  54.33785653537249,
+                  5.0
+                ],
+                [
+                  50.50921616728714,
+                  54.23047203102641,
+                  5.0
+                ],
+                [
+                  51.21542749566874,
+                  54.08770833102735,
+                  5.0
+                ],
+                [
+                  51.91364476466643,
+                  53.90992036842768,
+                  5.0
+                ],
+                [
+                  52.60213209613684,
+                  53.697550152115056,
+                  5.0
+                ],
+                [
+                  53.27917780209441,
+                  53.45112566790875,
+                  5.0
+                ],
+                [
+                  53.94309864023734,
+                  53.171259565903675,
+                  5.0
+                ],
+                [
+                  54.592243998753204,
+                  52.85864763732572,
+                  5.0
+                ],
+                [
+                  55.225,
+                  52.51406708468514,
+                  5.0
+                ],
+                [
+                  55.839793512860226,
+                  52.138374589528645,
+                  5.0
+                ],
+                [
+                  56.43509606379271,
+                  51.73250418259413,
+                  5.0
+                ],
+                [
+                  57.0094276368587,
+                  51.29746492166303,
+                  5.0
+                ],
+                [
+                  57.56136035327462,
+                  50.83433838288376,
+                  5.0
+                ],
+                [
+                  58.089522021343754,
+                  50.34427597180293,
+                  5.0
+                ],
+                [
+                  58.59259954794099,
+                  49.82849606078978,
+                  5.0
+                ],
+                [
+                  59.06934220306923,
+                  49.28828095997049,
+                  5.0
+                ],
+                [
+                  59.518564729371235,
+                  48.72497372920314,
+                  5.0
+                ],
+                [
+                  59.93915028886613,
+                  48.13997483901933,
+                  5.0
+                ],
+                [
+                  60.33005323958465,
+                  47.53473868883375,
+                  5.0
+                ],
+                [
+                  60.6903017351998,
+                  46.91076999107804,
+                  5.0
+                ],
+                [
+                  61.019000141189956,
+                  46.26962003024872,
+                  5.0
+                ],
+                [
+                  61.31533126152739,
+                  45.61288280616934,
+                  5.0
+                ],
+                [
+                  61.578558370356376,
+                  44.94219107105591,
+                  5.0
+                ],
+                [
+                  61.808027043609734,
+                  44.25921227023756,
+                  5.0
+                ],
+                [
+                  62.003166786010176,
+                  43.56564439662474,
+                  5.0
+                ],
+                [
+                  62.16349244941146,
+                  42.86321176923129,
+                  5.0
+                ],
+                [
+                  62.288605438953105,
+                  42.15366074624572,
+                  5.0
+                ],
+                [
+                  62.37819470403005,
+                  41.43875538330955,
+                  5.0
+                ],
+                [
+                  62.43203751161343,
+                  40.72027304779707,
+                  5.0
+                ],
+                [
+                  62.45,
+                  40.0,
+                  5.0
+                ],
+                [
+                  62.45,
+                  38.651162790697676,
+                  5.0
+                ],
+                [
+                  62.45,
+                  37.30232558139535,
+                  5.0
+                ],
+                [
+                  62.45,
+                  35.95348837209302,
+                  5.0
+                ],
+                [
+                  62.45,
+                  34.604651162790695,
+                  5.0
+                ],
+                [
+                  62.45,
+                  33.25581395348837,
+                  5.0
+                ],
+                [
+                  62.45,
+                  31.906976744186046,
+                  5.0
+                ],
+                [
+                  62.45,
+                  30.558139534883722,
+                  5.0
+                ],
+                [
+                  62.45,
+                  29.209302325581397,
+                  5.0
+                ],
+                [
+                  62.45,
+                  27.86046511627907,
+                  5.0
+                ],
+                [
+                  62.45,
+                  26.511627906976745,
+                  5.0
+                ],
+                [
+                  62.45,
+                  25.162790697674417,
+                  5.0
+                ],
+                [
+                  62.45,
+                  23.813953488372093,
+                  5.0
+                ],
+                [
+                  62.45,
+                  22.46511627906977,
+                  5.0
+                ],
+                [
+                  62.45,
+                  21.116279069767444,
+                  5.0
+                ],
+                [
+                  62.45,
+                  19.767441860465116,
+                  5.0
+                ],
+                [
+                  62.45,
+                  18.41860465116279,
+                  5.0
+                ],
+                [
+                  62.45,
+                  17.069767441860467,
+                  5.0
+                ],
+                [
+                  62.45,
+                  15.720930232558139,
+                  5.0
+                ],
+                [
+                  62.45,
+                  14.372093023255815,
+                  5.0
+                ],
+                [
+                  62.45,
+                  13.02325581395349,
+                  5.0
+                ],
+                [
+                  62.45,
+                  11.674418604651162,
+                  5.0
+                ],
+                [
+                  62.45,
+                  10.325581395348838,
+                  5.0
+                ],
+                [
+                  62.45,
+                  8.976744186046513,
+                  5.0
+                ],
+                [
+                  62.45,
+                  7.627906976744185,
+                  5.0
+                ],
+                [
+                  62.45,
+                  6.279069767441861,
+                  5.0
+                ],
+                [
+                  62.45,
+                  4.9302325581395365,
+                  5.0
+                ],
+                [
+                  62.45,
+                  3.581395348837212,
+                  5.0
+                ],
+                [
+                  62.45,
+                  2.2325581395348877,
+                  5.0
+                ],
+                [
+                  62.45,
+                  0.8837209302325562,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -0.46511627906976827,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -1.8139534883720927,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -3.162790697674417,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -4.5116279069767415,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -5.860465116279066,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -7.20930232558139,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -8.558139534883722,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -9.906976744186046,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -11.25581395348837,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -12.604651162790695,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -13.95348837209302,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -15.302325581395344,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -16.651162790697676,
+                  5.0
+                ],
+                [
+                  62.45,
+                  -18.0,
+                  5.0
+                ],
+                [
+                  62.45926263086027,
+                  -19.319708693673196,
+                  5.000000000000001
+                ],
+                [
+                  62.48504779244425,
+                  -20.51979972690032,
+                  5.0
+                ],
+                [
+                  62.524351388256704,
+                  -21.615566681838867,
+                  4.999999999999999
+                ],
+                [
+                  62.57416932180246,
+                  -22.622303140646334,
+                  5.0
+                ],
+                [
+                  62.63149749658626,
+                  -23.5553026854802,
+                  5.000000000000001
+                ],
+                [
+                  62.69333181611288,
+                  -24.42985889849795,
+                  5.0
+                ],
+                [
+                  62.75666818388712,
+                  -25.261265361857077,
+                  5.0
+                ],
+                [
+                  62.81850250341375,
+                  -26.064815657715066,
+                  5.0
+                ],
+                [
+                  62.875830678197545,
+                  -26.855803368229402,
+                  5.0
+                ],
+                [
+                  62.925648611743284,
+                  -27.649522075557577,
+                  5.0
+                ],
+                [
+                  62.964952207555754,
+                  -28.46126536185708,
+                  5.0
+                ],
+                [
+                  62.99073736913973,
+                  -29.306326809285387,
+                  5.0
+                ],
+                [
+                  63.0,
+                  -30.2,
+                  5.0
+                ]
+              ]
+            },
+            {
+              "colour": "white",
+              "radiusMm": 0.45,
+              "centrelineLengthMm": 182.99617464094672,
+              "rootPathMm": [
+                [
+                  35.0,
+                  -30.2,
+                  5.0
+                ],
+                [
+                  34.990737369139744,
+                  -29.30632680928539,
+                  5.000000000000001
+                ],
+                [
+                  34.964952207555754,
+                  -28.461265361857077,
+                  5.0
+                ],
+                [
+                  34.925648611743284,
+                  -27.64952207555757,
+                  4.999999999999999
+                ],
+                [
+                  34.875830678197545,
+                  -26.8558033682294,
+                  5.0
+                ],
+                [
+                  34.818502503413754,
+                  -26.064815657715066,
+                  5.000000000000001
+                ],
+                [
+                  34.75666818388712,
+                  -25.261265361857074,
+                  5.0
+                ],
+                [
+                  34.69333181611288,
+                  -24.42985889849795,
+                  5.0
+                ],
+                [
+                  34.631497496586256,
+                  -23.555302685480203,
+                  5.0
+                ],
+                [
+                  34.57416932180246,
+                  -22.622303140646334,
+                  5.0
+                ],
+                [
+                  34.52435138825671,
+                  -21.61556668183887,
+                  5.0
+                ],
+                [
+                  34.48504779244425,
+                  -20.519799726900317,
+                  5.0
+                ],
+                [
+                  34.459262630860266,
+                  -19.31970869367319,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -18.0,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -16.651162790697676,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -15.30232558139535,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -13.953488372093023,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -12.604651162790699,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -11.255813953488373,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -9.906976744186046,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -8.558139534883722,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -7.209302325581396,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -5.8604651162790695,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -4.511627906976745,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -3.162790697674419,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -1.8139534883720927,
+                  5.0
+                ],
+                [
+                  34.45,
+                  -0.46511627906976827,
+                  5.0
+                ],
+                [
+                  34.45,
+                  0.8837209302325562,
+                  5.0
+                ],
+                [
+                  34.45,
+                  2.232558139534884,
+                  5.0
+                ],
+                [
+                  34.45,
+                  3.5813953488372086,
+                  5.0
+                ],
+                [
+                  34.45,
+                  4.930232558139533,
+                  5.0
+                ],
+                [
+                  34.45,
+                  6.279069767441861,
+                  5.0
+                ],
+                [
+                  34.45,
+                  7.627906976744185,
+                  5.0
+                ],
+                [
+                  34.45,
+                  8.97674418604651,
+                  5.0
+                ],
+                [
+                  34.45,
+                  10.325581395348838,
+                  5.0
+                ],
+                [
+                  34.45,
+                  11.674418604651162,
+                  5.0
+                ],
+                [
+                  34.45,
+                  13.023255813953487,
+                  5.0
+                ],
+                [
+                  34.45,
+                  14.372093023255815,
+                  5.0
+                ],
+                [
+                  34.45,
+                  15.720930232558139,
+                  5.0
+                ],
+                [
+                  34.45,
+                  17.069767441860463,
+                  5.0
+                ],
+                [
+                  34.45,
+                  18.418604651162788,
+                  5.0
+                ],
+                [
+                  34.45,
+                  19.767441860465112,
+                  5.0
+                ],
+                [
+                  34.45,
+                  21.116279069767444,
+                  5.0
+                ],
+                [
+                  34.45,
+                  22.46511627906977,
+                  5.0
+                ],
+                [
+                  34.45,
+                  23.813953488372093,
+                  5.0
+                ],
+                [
+                  34.45,
+                  25.162790697674417,
+                  5.0
+                ],
+                [
+                  34.45,
+                  26.51162790697674,
+                  5.0
+                ],
+                [
+                  34.45,
+                  27.860465116279066,
+                  5.0
+                ],
+                [
+                  34.45,
+                  29.20930232558139,
+                  5.0
+                ],
+                [
+                  34.45,
+                  30.558139534883722,
+                  5.0
+                ],
+                [
+                  34.45,
+                  31.906976744186046,
+                  5.0
+                ],
+                [
+                  34.45,
+                  33.25581395348837,
+                  5.0
+                ],
+                [
+                  34.45,
+                  34.604651162790695,
+                  5.0
+                ],
+                [
+                  34.45,
+                  35.95348837209302,
+                  5.0
+                ],
+                [
+                  34.45,
+                  37.302325581395344,
+                  5.0
+                ],
+                [
+                  34.45,
+                  38.651162790697676,
+                  5.0
+                ],
+                [
+                  34.45,
+                  40.0,
+                  5.0
+                ],
+                [
+                  34.4668437174836,
+                  40.67541175070245,
+                  5.0
+                ],
+                [
+                  34.51733299379881,
+                  41.349144321373316,
+                  5.0
+                ],
+                [
+                  34.601342304649506,
+                  42.01952270668717,
+                  5.0
+                ],
+                [
+                  34.71866278965223,
+                  42.68488024035184,
+                  5.0
+                ],
+                [
+                  34.869002771595994,
+                  43.34356273870348,
+                  5.0
+                ],
+                [
+                  35.05198848159779,
+                  43.99393261326775,
+                  5.0
+                ],
+                [
+                  35.26716498835094,
+                  44.63437294206281,
+                  5.0
+                ],
+                [
+                  35.51399732915598,
+                  45.26329148952211,
+                  5.0
+                ],
+                [
+                  35.79187183992222,
+                  45.879124665042916,
+                  5.0
+                ],
+                [
+                  36.1000976808334,
+                  46.480341410318864,
+                  5.0
+                ],
+                [
+                  36.43790855388429,
+                  47.0654470057922,
+                  5.0
+                ],
+                [
+                  36.80446460801827,
+                  47.63298678676208,
+                  5.0
+                ],
+                [
+                  37.1988545271294,
+                  48.18154975991022,
+                  5.0
+                ],
+                [
+                  37.62009779573785,
+                  48.70977211125261,
+                  5.0
+                ],
+                [
+                  38.067147136705856,
+                  49.21634059679596,
+                  5.0
+                ],
+                [
+                  38.53889111493371,
+                  49.699995807469186,
+                  5.0
+                ],
+                [
+                  39.03415690056255,
+                  50.159535300212795,
+                  5.0
+                ],
+                [
+                  39.55171318481416,
+                  50.59381658744181,
+                  5.0
+                ],
+                [
+                  40.0902732412186,
+                  51.00175997744986,
+                  5.0
+                ],
+                [
+                  40.64849812461896,
+                  51.38235125869296,
+                  5.0
+                ],
+                [
+                  41.225,
+                  51.73464422127915,
+                  5.0
+                ],
+                [
+                  41.818345592864645,
+                  52.0577630093954,
+                  5.0
+                ],
+                [
+                  42.42705975258021,
+                  52.350904298823174,
+                  5.0
+                ],
+                [
+                  43.04962911983535,
+                  52.61333929412897,
+                  5.0
+                ],
+                [
+                  43.68450588908968,
+                  52.84441554056464,
+                  5.0
+                ],
+                [
+                  44.33011165666228,
+                  53.04355854617266,
+                  5.0
+                ],
+                [
+                  44.98484134489194,
+                  53.21027321006371,
+                  5.0
+                ],
+                [
+                  45.6470671926131,
+                  53.34414505331542,
+                  5.0
+                ],
+                [
+                  46.31514280202658,
+                  53.44484124943233,
+                  5.0
+                ],
+                [
+                  46.98740723190395,
+                  53.51211145180499,
+                  5.0
+                ],
+                [
+                  47.662189126949116,
+                  53.54578841611106,
+                  5.0
+                ],
+                [
+                  48.33781087305089,
+                  53.54578841611106,
+                  5.0
+                ],
+                [
+                  49.01259276809605,
+                  53.51211145180499,
+                  5.0
+                ],
+                [
+                  49.68485719797343,
+                  53.44484124943233,
+                  5.0
+                ],
+                [
+                  50.35293280738691,
+                  53.344145053315415,
+                  5.0
+                ],
+                [
+                  51.01515865510806,
+                  53.21027321006371,
+                  5.0
+                ],
+                [
+                  51.669888343337725,
+                  53.04355854617266,
+                  5.0
+                ],
+                [
+                  52.31549411091033,
+                  52.84441554056463,
+                  5.0
+                ],
+                [
+                  52.950370880164655,
+                  52.61333929412896,
+                  5.0
+                ],
+                [
+                  53.57294024741979,
+                  52.350904298823174,
+                  5.0
+                ],
+                [
+                  54.18165440713536,
+                  52.0577630093954,
+                  5.0
+                ],
+                [
+                  54.775000000000006,
+                  51.73464422127914,
+                  5.0
+                ],
+                [
+                  55.35150187538104,
+                  51.38235125869295,
+                  5.0
+                ],
+                [
+                  55.9097267587814,
+                  51.00175997744985,
+                  5.0
+                ],
+                [
+                  56.44828681518584,
+                  50.59381658744181,
+                  5.0
+                ],
+                [
+                  56.96584309943745,
+                  50.159535300212795,
+                  5.0
+                ],
+                [
+                  57.46110888506629,
+                  49.699995807469186,
+                  5.0
+                ],
+                [
+                  57.93285286329415,
+                  49.21634059679596,
+                  5.0
+                ],
+                [
+                  58.37990220426215,
+                  48.709772111252605,
+                  5.0
+                ],
+                [
+                  58.8011454728706,
+                  48.18154975991022,
+                  5.0
+                ],
+                [
+                  59.195535391981736,
+                  47.632986786762075,
+                  5.0
+                ],
+                [
+                  59.56209144611571,
+                  47.0654470057922,
+                  5.0
+                ],
+                [
+                  59.8999023191666,
+                  46.48034141031886,
+                  5.0
+                ],
+                [
+                  60.20812816007778,
+                  45.879124665042916,
+                  5.0
+                ],
+                [
+                  60.48600267084402,
+                  45.26329148952211,
+                  5.0
+                ],
+                [
+                  60.73283501164906,
+                  44.634372942062804,
+                  5.0
+                ],
+                [
+                  60.94801151840221,
+                  43.99393261326775,
+                  5.0
+                ],
+                [
+                  61.13099722840401,
+                  43.343562738703476,
+                  5.0
+                ],
+                [
+                  61.28133721034777,
+                  42.68488024035184,
+                  5.0
+                ],
+                [
+                  61.398657695350494,
+                  42.01952270668716,
+                  5.0
+                ],
+                [
+                  61.48266700620119,
+                  41.349144321373316,
+                  5.0
+                ],
+                [
+                  61.5331562825164,
+                  40.675411750702445,
+                  5.0
+                ],
+                [
+                  61.55,
+                  40.0,
+                  5.0
+                ],
+                [
+                  61.55,
+                  38.651162790697676,
+                  5.0
+                ],
+                [
+                  61.55,
+                  37.30232558139535,
+                  5.0
+                ],
+                [
+                  61.55,
+                  35.95348837209302,
+                  5.0
+                ],
+                [
+                  61.55,
+                  34.604651162790695,
+                  5.0
+                ],
+                [
+                  61.55,
+                  33.25581395348837,
+                  5.0
+                ],
+                [
+                  61.55,
+                  31.906976744186046,
+                  5.0
+                ],
+                [
+                  61.55,
+                  30.558139534883722,
+                  5.0
+                ],
+                [
+                  61.55,
+                  29.209302325581397,
+                  5.0
+                ],
+                [
+                  61.55,
+                  27.86046511627907,
+                  5.0
+                ],
+                [
+                  61.55,
+                  26.511627906976745,
+                  5.0
+                ],
+                [
+                  61.55,
+                  25.162790697674417,
+                  5.0
+                ],
+                [
+                  61.55,
+                  23.813953488372093,
+                  5.0
+                ],
+                [
+                  61.55,
+                  22.46511627906977,
+                  5.0
+                ],
+                [
+                  61.55,
+                  21.116279069767444,
+                  5.0
+                ],
+                [
+                  61.55,
+                  19.767441860465116,
+                  5.0
+                ],
+                [
+                  61.55,
+                  18.41860465116279,
+                  5.0
+                ],
+                [
+                  61.55,
+                  17.069767441860467,
+                  5.0
+                ],
+                [
+                  61.55,
+                  15.720930232558139,
+                  5.0
+                ],
+                [
+                  61.55,
+                  14.372093023255815,
+                  5.0
+                ],
+                [
+                  61.55,
+                  13.02325581395349,
+                  5.0
+                ],
+                [
+                  61.55,
+                  11.674418604651162,
+                  5.0
+                ],
+                [
+                  61.55,
+                  10.325581395348838,
+                  5.0
+                ],
+                [
+                  61.55,
+                  8.976744186046513,
+                  5.0
+                ],
+                [
+                  61.55,
+                  7.627906976744185,
+                  5.0
+                ],
+                [
+                  61.55,
+                  6.279069767441861,
+                  5.0
+                ],
+                [
+                  61.55,
+                  4.9302325581395365,
+                  5.0
+                ],
+                [
+                  61.55,
+                  3.581395348837212,
+                  5.0
+                ],
+                [
+                  61.55,
+                  2.2325581395348877,
+                  5.0
+                ],
+                [
+                  61.55,
+                  0.8837209302325562,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -0.46511627906976827,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -1.8139534883720927,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -3.162790697674417,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -4.5116279069767415,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -5.860465116279066,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -7.20930232558139,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -8.558139534883722,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -9.906976744186046,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -11.25581395348837,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -12.604651162790695,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -13.95348837209302,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -15.302325581395344,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -16.651162790697676,
+                  5.0
+                ],
+                [
+                  61.55,
+                  -18.0,
+                  5.0
+                ],
+                [
+                  61.54073736913974,
+                  -19.319708693673196,
+                  5.000000000000001
+                ],
+                [
+                  61.51495220755576,
+                  -20.51979972690032,
+                  5.0
+                ],
+                [
+                  61.475648611743274,
+                  -21.615566681838867,
+                  4.999999999999999
+                ],
+                [
+                  61.425830678197535,
+                  -22.622303140646334,
+                  5.0
+                ],
+                [
+                  61.368502503413744,
+                  -23.5553026854802,
+                  5.000000000000001
+                ],
+                [
+                  61.30666818388711,
+                  -24.42985889849795,
+                  5.0
+                ],
+                [
+                  61.243331816112885,
+                  -25.261265361857077,
+                  5.0
+                ],
+                [
+                  61.18149749658625,
+                  -26.064815657715066,
+                  5.0
+                ],
+                [
+                  61.12416932180245,
+                  -26.855803368229402,
+                  5.0
+                ],
+                [
+                  61.07435138825671,
+                  -27.649522075557577,
+                  5.0
+                ],
+                [
+                  61.035047792444246,
+                  -28.46126536185708,
+                  5.0
+                ],
+                [
+                  61.00926263086026,
+                  -29.306326809285387,
+                  5.0
+                ],
+                [
+                  61.0,
+                  -30.2,
+                  5.0
+                ]
+              ]
+            },
+            {
+              "colour": "yellow",
+              "radiusMm": 0.45,
+              "centrelineLengthMm": 180.4226325833116,
+              "rootPathMm": [
+                [
+                  37.0,
+                  -30.2,
+                  5.0
+                ],
+                [
+                  36.97221210741922,
+                  -29.30632680928539,
+                  5.000000000000001
+                ],
+                [
+                  36.89485662266727,
+                  -28.461265361857077,
+                  5.0
+                ],
+                [
+                  36.77694583522985,
+                  -27.64952207555757,
+                  4.999999999999999
+                ],
+                [
+                  36.62749203459263,
+                  -26.8558033682294,
+                  5.0
+                ],
+                [
+                  36.45550751024124,
+                  -26.064815657715066,
+                  5.000000000000001
+                ],
+                [
+                  36.27000455166136,
+                  -25.261265361857074,
+                  5.0
+                ],
+                [
+                  36.07999544833864,
+                  -24.42985889849795,
+                  5.0
+                ],
+                [
+                  35.89449248975876,
+                  -23.555302685480203,
+                  5.0
+                ],
+                [
+                  35.722507965407374,
+                  -22.622303140646334,
+                  5.0
+                ],
+                [
+                  35.57305416477014,
+                  -21.61556668183887,
+                  5.0
+                ],
+                [
+                  35.45514337733273,
+                  -20.519799726900317,
+                  5.0
+                ],
+                [
+                  35.37778789258079,
+                  -19.31970869367319,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -18.0,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -16.651162790697676,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -15.30232558139535,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -13.953488372093023,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -12.604651162790699,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -11.255813953488373,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -9.906976744186046,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -8.558139534883722,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -7.209302325581396,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -5.8604651162790695,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -4.511627906976745,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -3.162790697674419,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -1.8139534883720927,
+                  5.0
+                ],
+                [
+                  35.35,
+                  -0.46511627906976827,
+                  5.0
+                ],
+                [
+                  35.35,
+                  0.8837209302325562,
+                  5.0
+                ],
+                [
+                  35.35,
+                  2.232558139534884,
+                  5.0
+                ],
+                [
+                  35.35,
+                  3.5813953488372086,
+                  5.0
+                ],
+                [
+                  35.35,
+                  4.930232558139533,
+                  5.0
+                ],
+                [
+                  35.35,
+                  6.279069767441861,
+                  5.0
+                ],
+                [
+                  35.35,
+                  7.627906976744185,
+                  5.0
+                ],
+                [
+                  35.35,
+                  8.97674418604651,
+                  5.0
+                ],
+                [
+                  35.35,
+                  10.325581395348838,
+                  5.0
+                ],
+                [
+                  35.35,
+                  11.674418604651162,
+                  5.0
+                ],
+                [
+                  35.35,
+                  13.023255813953487,
+                  5.0
+                ],
+                [
+                  35.35,
+                  14.372093023255815,
+                  5.0
+                ],
+                [
+                  35.35,
+                  15.720930232558139,
+                  5.0
+                ],
+                [
+                  35.35,
+                  17.069767441860463,
+                  5.0
+                ],
+                [
+                  35.35,
+                  18.418604651162788,
+                  5.0
+                ],
+                [
+                  35.35,
+                  19.767441860465112,
+                  5.0
+                ],
+                [
+                  35.35,
+                  21.116279069767444,
+                  5.0
+                ],
+                [
+                  35.35,
+                  22.46511627906977,
+                  5.0
+                ],
+                [
+                  35.35,
+                  23.813953488372093,
+                  5.0
+                ],
+                [
+                  35.35,
+                  25.162790697674417,
+                  5.0
+                ],
+                [
+                  35.35,
+                  26.51162790697674,
+                  5.0
+                ],
+                [
+                  35.35,
+                  27.860465116279066,
+                  5.0
+                ],
+                [
+                  35.35,
+                  29.20930232558139,
+                  5.0
+                ],
+                [
+                  35.35,
+                  30.558139534883722,
+                  5.0
+                ],
+                [
+                  35.35,
+                  31.906976744186046,
+                  5.0
+                ],
+                [
+                  35.35,
+                  33.25581395348837,
+                  5.0
+                ],
+                [
+                  35.35,
+                  34.604651162790695,
+                  5.0
+                ],
+                [
+                  35.35,
+                  35.95348837209302,
+                  5.0
+                ],
+                [
+                  35.35,
+                  37.302325581395344,
+                  5.0
+                ],
+                [
+                  35.35,
+                  38.651162790697676,
+                  5.0
+                ],
+                [
+                  35.35,
+                  40.0,
+                  5.0
+                ],
+                [
+                  35.365724946580634,
+                  40.630550453607825,
+                  5.0
+                ],
+                [
+                  35.41286069162767,
+                  41.259533259437084,
+                  5.0
+                ],
+                [
+                  35.491290048252125,
+                  41.88538466712861,
+                  5.0
+                ],
+                [
+                  35.60081802871592,
+                  42.50654871147238,
+                  5.0
+                ],
+                [
+                  35.741172329202165,
+                  43.12148108078222,
+                  5.0
+                ],
+                [
+                  35.91200400680532,
+                  43.728652956297935,
+                  5.0
+                ],
+                [
+                  36.11288834705826,
+                  44.32655481306971,
+                  5.0
+                ],
+                [
+                  36.343325919839344,
+                  44.91370017287489,
+                  5.0
+                ],
+                [
+                  36.602743821034395,
+                  45.488629299837115,
+                  5.0
+                ],
+                [
+                  36.89049709686661,
+                  46.04991282955968,
+                  5.0
+                ],
+                [
+                  37.20587034735323,
+                  46.596155322750654,
+                  5.0
+                ],
+                [
+                  37.54807950490267,
+                  47.12599873450482,
+                  5.0
+                ],
+                [
+                  37.91627378363003,
+                  47.63812579061729,
+                  5.0
+                ],
+                [
+                  38.30953779454493,
+                  48.13126326253472,
+                  5.0
+                ],
+                [
+                  38.726893821352704,
+                  48.60418513280214,
+                  5.0
+                ],
+                [
+                  39.16730425121118,
+                  49.05571564313544,
+                  5.0
+                ],
+                [
+                  39.62967415439972,
+                  49.48473221754183,
+                  5.0
+                ],
+                [
+                  40.11285400648702,
+                  49.89016825322058,
+                  5.0
+                ],
+                [
+                  40.615642546229914,
+                  50.27101577230559,
+                  5.0
+                ],
+                [
+                  41.13678976209815,
+                  50.62632792785726,
+                  5.0
+                ],
+                [
+                  41.675000000000004,
+                  50.95522135787315,
+                  5.0
+                ],
+                [
+                  42.22893518448249,
+                  51.25687838146508,
+                  5.0
+                ],
+                [
+                  42.797218145397764,
+                  51.530549031742666,
+                  5.0
+                ],
+                [
+                  43.378436041765106,
+                  51.775552920349185,
+                  5.0
+                ],
+                [
+                  43.97114387431619,
+                  51.991280929014216,
+                  5.0
+                ],
+                [
+                  44.57386807799099,
+                  52.17719672391765,
+                  5.0
+                ],
+                [
+                  45.18511018545262,
+                  52.332838089100065,
+                  5.0
+                ],
+                [
+                  45.803350552513336,
+                  52.457818075604436,
+                  5.0
+                ],
+                [
+                  46.42705213620931,
+                  52.55182596349218,
+                  5.0
+                ],
+                [
+                  47.054664316131735,
+                  52.614628034341926,
+                  5.0
+                ],
+                [
+                  47.68462674951338,
+                  52.64606815231033,
+                  5.0
+                ],
+                [
+                  48.31537325048662,
+                  52.64606815231033,
+                  5.0
+                ],
+                [
+                  48.945335683868265,
+                  52.614628034341926,
+                  5.0
+                ],
+                [
+                  49.57294786379069,
+                  52.55182596349218,
+                  5.0
+                ],
+                [
+                  50.19664944748667,
+                  52.457818075604436,
+                  5.0
+                ],
+                [
+                  50.81488981454738,
+                  52.332838089100065,
+                  5.0
+                ],
+                [
+                  51.42613192200902,
+                  52.17719672391765,
+                  5.0
+                ],
+                [
+                  52.02885612568381,
+                  51.991280929014216,
+                  5.0
+                ],
+                [
+                  52.6215639582349,
+                  51.775552920349185,
+                  5.0
+                ],
+                [
+                  53.202781854602236,
+                  51.530549031742666,
+                  5.0
+                ],
+                [
+                  53.77106481551751,
+                  51.25687838146508,
+                  5.0
+                ],
+                [
+                  54.325,
+                  50.95522135787315,
+                  5.0
+                ],
+                [
+                  54.86321023790185,
+                  50.62632792785726,
+                  5.0
+                ],
+                [
+                  55.38435745377009,
+                  50.27101577230558,
+                  5.0
+                ],
+                [
+                  55.88714599351298,
+                  49.89016825322058,
+                  5.0
+                ],
+                [
+                  56.37032584560028,
+                  49.48473221754183,
+                  5.0
+                ],
+                [
+                  56.83269574878882,
+                  49.05571564313544,
+                  5.0
+                ],
+                [
+                  57.2731061786473,
+                  48.60418513280213,
+                  5.0
+                ],
+                [
+                  57.69046220545508,
+                  48.131263262534716,
+                  5.0
+                ],
+                [
+                  58.08372621636997,
+                  47.63812579061729,
+                  5.0
+                ],
+                [
+                  58.45192049509734,
+                  47.12599873450482,
+                  5.0
+                ],
+                [
+                  58.794129652646774,
+                  46.59615532275065,
+                  5.0
+                ],
+                [
+                  59.10950290313339,
+                  46.04991282955967,
+                  5.0
+                ],
+                [
+                  59.397256178965605,
+                  45.48862929983711,
+                  5.0
+                ],
+                [
+                  59.656674080160656,
+                  44.91370017287488,
+                  5.0
+                ],
+                [
+                  59.88711165294174,
+                  44.326554813069706,
+                  5.0
+                ],
+                [
+                  60.08799599319468,
+                  43.728652956297935,
+                  5.0
+                ],
+                [
+                  60.25882767079784,
+                  43.12148108078221,
+                  5.0
+                ],
+                [
+                  60.39918197128408,
+                  42.50654871147238,
+                  5.0
+                ],
+                [
+                  60.508709951747875,
+                  41.885384667128605,
+                  5.0
+                ],
+                [
+                  60.58713930837233,
+                  41.25953325943708,
+                  5.0
+                ],
+                [
+                  60.634275053419366,
+                  40.63055045360782,
+                  5.0
+                ],
+                [
+                  60.65,
+                  40.0,
+                  5.0
+                ],
+                [
+                  60.65,
+                  38.651162790697676,
+                  5.0
+                ],
+                [
+                  60.65,
+                  37.30232558139535,
+                  5.0
+                ],
+                [
+                  60.65,
+                  35.95348837209302,
+                  5.0
+                ],
+                [
+                  60.65,
+                  34.604651162790695,
+                  5.0
+                ],
+                [
+                  60.65,
+                  33.25581395348837,
+                  5.0
+                ],
+                [
+                  60.65,
+                  31.906976744186046,
+                  5.0
+                ],
+                [
+                  60.65,
+                  30.558139534883722,
+                  5.0
+                ],
+                [
+                  60.65,
+                  29.209302325581397,
+                  5.0
+                ],
+                [
+                  60.65,
+                  27.86046511627907,
+                  5.0
+                ],
+                [
+                  60.65,
+                  26.511627906976745,
+                  5.0
+                ],
+                [
+                  60.65,
+                  25.162790697674417,
+                  5.0
+                ],
+                [
+                  60.65,
+                  23.813953488372093,
+                  5.0
+                ],
+                [
+                  60.65,
+                  22.46511627906977,
+                  5.0
+                ],
+                [
+                  60.65,
+                  21.116279069767444,
+                  5.0
+                ],
+                [
+                  60.65,
+                  19.767441860465116,
+                  5.0
+                ],
+                [
+                  60.65,
+                  18.41860465116279,
+                  5.0
+                ],
+                [
+                  60.65,
+                  17.069767441860467,
+                  5.0
+                ],
+                [
+                  60.65,
+                  15.720930232558139,
+                  5.0
+                ],
+                [
+                  60.65,
+                  14.372093023255815,
+                  5.0
+                ],
+                [
+                  60.65,
+                  13.02325581395349,
+                  5.0
+                ],
+                [
+                  60.65,
+                  11.674418604651162,
+                  5.0
+                ],
+                [
+                  60.65,
+                  10.325581395348838,
+                  5.0
+                ],
+                [
+                  60.65,
+                  8.976744186046513,
+                  5.0
+                ],
+                [
+                  60.65,
+                  7.627906976744185,
+                  5.0
+                ],
+                [
+                  60.65,
+                  6.279069767441861,
+                  5.0
+                ],
+                [
+                  60.65,
+                  4.9302325581395365,
+                  5.0
+                ],
+                [
+                  60.65,
+                  3.581395348837212,
+                  5.0
+                ],
+                [
+                  60.65,
+                  2.2325581395348877,
+                  5.0
+                ],
+                [
+                  60.65,
+                  0.8837209302325562,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -0.46511627906976827,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -1.8139534883720927,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -3.162790697674417,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -4.5116279069767415,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -5.860465116279066,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -7.20930232558139,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -8.558139534883722,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -9.906976744186046,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -11.25581395348837,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -12.604651162790695,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -13.95348837209302,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -15.302325581395344,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -16.651162790697676,
+                  5.0
+                ],
+                [
+                  60.65,
+                  -18.0,
+                  5.0
+                ],
+                [
+                  60.622212107419216,
+                  -19.319708693673196,
+                  5.000000000000001
+                ],
+                [
+                  60.544856622667275,
+                  -20.51979972690032,
+                  5.0
+                ],
+                [
+                  60.42694583522985,
+                  -21.615566681838867,
+                  4.999999999999999
+                ],
+                [
+                  60.27749203459262,
+                  -22.622303140646334,
+                  5.0
+                ],
+                [
+                  60.10550751024124,
+                  -23.5553026854802,
+                  5.000000000000001
+                ],
+                [
+                  59.92000455166135,
+                  -24.42985889849795,
+                  5.0
+                ],
+                [
+                  59.72999544833864,
+                  -25.261265361857077,
+                  5.0
+                ],
+                [
+                  59.54449248975877,
+                  -26.064815657715066,
+                  5.0
+                ],
+                [
+                  59.372507965407365,
+                  -26.855803368229402,
+                  5.0
+                ],
+                [
+                  59.22305416477014,
+                  -27.649522075557577,
+                  5.0
+                ],
+                [
+                  59.10514337733272,
+                  -28.46126536185708,
+                  5.0
+                ],
+                [
+                  59.02778789258079,
+                  -29.306326809285387,
+                  5.0
+                ],
+                [
+                  59.0,
+                  -30.2,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "nominalLengthInterpretation": "Source20cm is nominalcablelength convention; visiblewire centreline roughly180..190mm plusestimatedplugenvelopes approximates200mm. Authored±20mm totalregistration, not manufacturerwirecutlength or physicaltension.",
+          "estimatedPlugEnvelopeMm": [
+            9.4,
+            7.8,
+            4.5
+          ],
+          "authoredPlugDimensionalUncertaintyMm": 0.5,
+          "wireDiameterMm": 0.9,
+          "authoredWireDiameterUncertaintyMm": 0.2,
+          "noHiddenCrimpPin1OrElectricalRoute": true,
+          "noFlexibleDisassemblyClaim": true,
+          "addedPartNames": [
+            "included-cable-left-nose",
+            "included-cable-left-body",
+            "included-cable-left-stop",
+            "included-cable-left-contact-observation-0",
+            "included-cable-left-crimp-window-observation-0",
+            "included-cable-left-contact-observation-1",
+            "included-cable-left-crimp-window-observation-1",
+            "included-cable-left-contact-observation-2",
+            "included-cable-left-crimp-window-observation-2",
+            "included-cable-left-contact-observation-3",
+            "included-cable-left-crimp-window-observation-3",
+            "included-cable-right-nose",
+            "included-cable-right-body",
+            "included-cable-right-stop",
+            "included-cable-right-contact-observation-0",
+            "included-cable-right-crimp-window-observation-0",
+            "included-cable-right-contact-observation-1",
+            "included-cable-right-crimp-window-observation-1",
+            "included-cable-right-contact-observation-2",
+            "included-cable-right-crimp-window-observation-2",
+            "included-cable-right-contact-observation-3",
+            "included-cable-right-crimp-window-observation-3",
+            "included-cable-wire-black",
+            "included-cable-wire-red",
+            "included-cable-wire-white",
+            "included-cable-wire-yellow"
+          ]
+        },
+        "includedPowerPlugSourceReview": {
+          "quantity": 1,
+          "functionalNotConsumable": true,
+          "sourceIds": [
+            "u165-docs-recheck-20261203",
+            "u165-photo-0-recheck-20261203",
+            "u165-photo-2-recheck-20261203"
+          ],
+          "defaultInstalled": false,
+          "looseDisplayRootTranslationMm": [
+            -30.0,
+            10.0,
+            1.0
+          ],
+          "nominalFamilyPitchMm": 3.96,
+          "authoredBodySizeMm": [
+            16.5,
+            10.5,
+            10.5
+          ],
+          "authoredBodyDepthAndHeightUncertaintyMm": 1,
+          "sourceVisibleFeatures": [
+            "orange steppedbody",
+            "4visible topmetal screws/recesses",
+            "4frontcircular wireentries",
+            "sideprofile"
+          ],
+          "sourceVisibleWireEntryAnchor": {
+            "id": "included-power-plug-wire-entry",
+            "rootMm": [
+              -30.0,
+              4.75,
+              3.7
+            ],
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "fourActualHoles36Samples": true
+          },
+          "unlocalizedHiddenMatingInterface": {
+            "id": "included-power-plug-mating-unlocalized",
+            "identity": "HT3.96-4P counterpart",
+            "actualMouthProfileDepthAndContactGeometry": "UNKNOWN",
+            "modelAnchorId": null,
+            "normal": null,
+            "genericSchematicPositionProtectionRequired": true,
+            "notARequirementToInventHiddenGeometryForVisibleSourceFit": true
+          },
+          "addedNativeProjectParts": [
+            "included-power-plug-housing",
+            "included-power-plug-screw-0",
+            "included-power-plug-wire-contact-observation-0",
+            "included-power-plug-screw-1",
+            "included-power-plug-wire-contact-observation-1",
+            "included-power-plug-screw-2",
+            "included-power-plug-wire-contact-observation-2",
+            "included-power-plug-screw-3",
+            "included-power-plug-wire-contact-observation-3"
+          ],
+          "sourceWebsiteVisibleScope": "Knownvisiblekitplug nowrepresented; hiddenfemalecontacts/realmating remainexplicitunknown, notsilently excludedasconsumable orusedtograntcable/powerroute.",
+          "noManufacturerToleranceOrIndustrialMatingClaim": true
+        },
+        "currentReviewedVisibleScope": {
+          "status": "OWN_SOURCE_VISIBLE_KIT_RECONSTRUCTED_ACTUAL_RENDER_ACCEPTANCE_PENDING",
+          "reviewedVisibleSourceScope": "Retainownmanufacturernative24x55x8caseandactualsourcepaper; ownphoto4/5continuous+Y4Pheader/4contacts/4roofwindows, ownyellow3lobedfourdualrows/24pins, ownPORT.AI2CGrove; addoneprovidedloose20cm4wirecableandoneorange4screw/4wireentryplug.",
+          "physicalInventory": {
+            "mainUnit": 10,
+            "providedCableEnds": 2,
+            "providedPlugWireEntryCompound": 1,
+            "sourceLocatedInterfaces": 13,
+            "providedPlugUnseenMatingInterface": 1,
+            "totalKnownPhysicalInterfaces": 14,
+            "notFourExtraGpioPortsForScrewsOrWireEntries": true
+          },
+          "knownSourceVisibleGeometryOmissions": [],
+          "explicitUnlocalizedHiddenMate": "included-power-plug-mating-unlocalized hasno fabricatedanchor/normal; generic schematic-position/cameraunchanged, notan executableelectricalport. Hiddencontactprofile/depth unknown; notall14locationscalibrated.",
+          "electricalBoundary": "Existinguniquein→onlyownGrovePORT.A explicitpresentationmapping; oldID/direction/empty pins/protocols/simulationunavailable preserved. Eightservoheaders/4Pboard/loosewire/cable observationsareunknown/displayOnlyoutsidegraph. No newrouter/bridge/parallelpower/STM32 guestexecution or secondCPU.",
+          "originalManufacturerCaseAndNativePrefix": "Shell-front/back nativebytes/transform/material/paper unchanged;9source-estimatedprojectheader/terminalparts repaired,35providedprojectparts added. SourceSTL originalscale1/translation[0,-15.8,3].",
+          "estimates": [
+            "HeaderY±.6/Vnotch±.25/boardpowercavitywindows±.4/contactwidth±.2/visiblelength±.6mm authoredsourceestimates, notsupplierCAD/tolerances.",
+            "Providedplugdepth/height/step±1mm, screwdiameter±.4/bodywidthregistration from3.96familypitch; unseenmatingbackshape/contactdepth isunknown, notclaimedlocated.",
+            "ProvidedGroveplug±.5mm/wireØ.9±.2mm/nominal20cmregistration±20mm andlooseUcurve are authoredvisualestimates, notphysicalflex/packaging/strain.",
+            "HiddenPCB/assembly/release/industrialmating/pin1 remainunknown; nofullCAD/pin1/firmwaregate forlistedwebsitevisiblefit."
+          ]
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "u165-docs-recheck-20261203",
+        "u165-photo-0-recheck-20261203",
+        "u165-photo-1-recheck-20261203",
+        "u165-photo-3-recheck-20261203",
+        "u165-photo-4-recheck-20261203",
+        "u165-photo-5-recheck-20261203",
+        "u165-photo-6-recheck-20261203",
+        "u165-photo-7-recheck-20261203",
+        "u165-photo-8-recheck-20261203",
+        "u165-schematic-recheck-20261203",
+        "u165-dimensions-recheck-20261203",
+        "u165-protocol-image-recheck-20261203",
+        "u165-schematic-pdf-recheck-20261203",
+        "u165-manufacturer-cad-recheck-20261203",
+        "u165-cad-license-recheck-20261203",
+        "u165-photo-2-recheck-20261203"
+      ],
+      "method": "OwnmanufacturerSTL/canonicalrigidtransform retainedbyteexact; ownfront/back/obliquepowerphoto/drawing identifyPORT.A,CH0near+Yterminal and4Pcontinuousbay. Rebuildonlysource-estimatedterminal/yellowcarrier visibleprofiles, addactualIncludesfunctional4screwplug/20cmcable asboundedloosegeometry; 13sourceanchors and1unlocalizedhiddenmateexplicit, noelectricalroute.",
+      "uncertainty": "OwnSTLcasebyteidentity exact; headerY±.6/notch±.25/cavity±.4/contactwidth±.2/length±.6mm, includedplugdepth/height±1/screwdiameter±.4, cableplug±.5/wireØ±.2/lengthregistration±20mm authoredprojectestimates notvendortolerance. Unseenplugmatingprofile/contactmouth/depth/coordinatesunknown, protectedschematicview; no pin1/manufacturing/firmware certification."
+    },
+    {
+      "id": "u165-frozen-source-observation-model-binding-20261203",
+      "label": "本SKU来源观察与派生模型及全部原始文件闭包绑定",
+      "value": {
+        "kind": "project-derived-model-binding-not-manufacturer-raw-asset",
+        "finalModelSha256": "2e8f7b6392e5eefd78ecc50b2e990c192e06da4667352f60d550439beae70b9a",
+        "finalLoaderAssets": [
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/model.json",
+            "sha256": "2e8f7b6392e5eefd78ecc50b2e990c192e06da4667352f60d550439beae70b9a",
+            "bytes": 129617
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/model-plan.json",
+            "sha256": "29b8e55693fcd4e377c52ec6b4ed39c0e0614a57c9e3a672a757e9b009bdc296",
+            "bytes": 422727
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/geometry.bin",
+            "sha256": "d24d675b3e9df41f022014d0abaecd0a38b35c5089b16e5a10bbaffcfd0844d1",
+            "bytes": 2012256
+          }
+        ],
+        "artifactClosure": [
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/LICENSE-M5Stack.txt",
+            "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "bytes": 1063,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/LICENSE-M5Stack.txt"
+            },
+            "modelDeclaredSha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/dimensions.jpg",
+            "sha256": "23ba85d8d34eafb9deb7259b7d68ceab34712820c1d47676c671a1c319fd8252",
+            "bytes": 536907,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/dimensions.jpg"
+            },
+            "modelDeclaredSha256": "23ba85d8d34eafb9deb7259b7d68ceab34712820c1d47676c671a1c319fd8252",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/documentation-evidence.json",
+            "sha256": "b401391b403f4dafd2ad38fc93bb8d830e42c7e58efdc4bbdb154b8f9ea2d323",
+            "bytes": 8367,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/documentation-evidence.json"
+            },
+            "modelDeclaredSha256": "b401391b403f4dafd2ad38fc93bb8d830e42c7e58efdc4bbdb154b8f9ea2d323",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/front-paper.webp",
+            "sha256": "6ec72895df51ac054c91129e903bd003e9ecd62fae25b5bd72e6d3fab8163529",
+            "bytes": 31088,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/front-paper.webp"
+            },
+            "modelDeclaredSha256": "6ec72895df51ac054c91129e903bd003e9ecd62fae25b5bd72e6d3fab8163529",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/geometry.bin",
+            "sha256": "d24d675b3e9df41f022014d0abaecd0a38b35c5089b16e5a10bbaffcfd0844d1",
+            "bytes": 2012256,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "a52bcc1802c6d566eeac350cf5f35c0726524025",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u165/platform/assets/m5stack-unit-8servos-u165/geometry.bin"
+            },
+            "modelDeclaredSha256": "d24d675b3e9df41f022014d0abaecd0a38b35c5089b16e5a10bbaffcfd0844d1",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/model-plan.json",
+            "sha256": "29b8e55693fcd4e377c52ec6b4ed39c0e0614a57c9e3a672a757e9b009bdc296",
+            "bytes": 422727,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "a52bcc1802c6d566eeac350cf5f35c0726524025",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u165/platform/assets/m5stack-unit-8servos-u165/model-plan.json"
+            },
+            "modelDeclaredSha256": "29b8e55693fcd4e377c52ec6b4ed39c0e0614a57c9e3a672a757e9b009bdc296",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/protocol-image.png",
+            "sha256": "09b70a398d55e8de1dbfd961457361d9117cf4752f75f1917d02944313f2e611",
+            "bytes": 236477,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/protocol-image.png"
+            },
+            "modelDeclaredSha256": "09b70a398d55e8de1dbfd961457361d9117cf4752f75f1917d02944313f2e611",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/rear-paper.webp",
+            "sha256": "3f9bbe7ad8631a5d3dc97e5c5a9993f4b3ae8f12c5587953097d7c69dea8f8ad",
+            "bytes": 62944,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/rear-paper.webp"
+            },
+            "modelDeclaredSha256": "3f9bbe7ad8631a5d3dc97e5c5a9993f4b3ae8f12c5587953097d7c69dea8f8ad",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-0.webp",
+            "sha256": "99399bfefae1838110bb7b480614a2cef3e873012a6a8d61b691b15d4891f284",
+            "bytes": 82626,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-0.webp"
+            },
+            "modelDeclaredSha256": "99399bfefae1838110bb7b480614a2cef3e873012a6a8d61b691b15d4891f284",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-1.webp",
+            "sha256": "2b253ee0aadd1cc30969a64287dce155b9ce8417a30537edd076944ea43c31bf",
+            "bytes": 37200,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-1.webp"
+            },
+            "modelDeclaredSha256": "2b253ee0aadd1cc30969a64287dce155b9ce8417a30537edd076944ea43c31bf",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-3.webp",
+            "sha256": "748a0a6cd822e88f6090907991f3e59bd3303e89454d5f5229fa66d8df526b51",
+            "bytes": 38432,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-3.webp"
+            },
+            "modelDeclaredSha256": "748a0a6cd822e88f6090907991f3e59bd3303e89454d5f5229fa66d8df526b51",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-4.webp",
+            "sha256": "a9a77f203a7ad09b9851a4fbe6ba404e68508d02c7311e4b5e3601f60612dd63",
+            "bytes": 38156,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-4.webp"
+            },
+            "modelDeclaredSha256": "a9a77f203a7ad09b9851a4fbe6ba404e68508d02c7311e4b5e3601f60612dd63",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-5.webp",
+            "sha256": "51953fbe96d86f13b794d5b5e3647fe4add6ecaea75bd9238617556bd610eb27",
+            "bytes": 28668,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-5.webp"
+            },
+            "modelDeclaredSha256": "51953fbe96d86f13b794d5b5e3647fe4add6ecaea75bd9238617556bd610eb27",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-6.webp",
+            "sha256": "c8b8065bbe44bd97ffead6fd1181a05d106b83bf20d466ecc47c7cb7cbbab699",
+            "bytes": 49506,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-6.webp"
+            },
+            "modelDeclaredSha256": "c8b8065bbe44bd97ffead6fd1181a05d106b83bf20d466ecc47c7cb7cbbab699",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-7.webp",
+            "sha256": "fd568f6274c8da46bcff5391da5f4d5700baab10e006b7e1def9a9ba049366f5",
+            "bytes": 33634,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-7.webp"
+            },
+            "modelDeclaredSha256": "fd568f6274c8da46bcff5391da5f4d5700baab10e006b7e1def9a9ba049366f5",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-8.webp",
+            "sha256": "753402196a8579378e9767e872f4084bedfb1787e9557567188639d8c1603835",
+            "bytes": 32620,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/reference-photo-8.webp"
+            },
+            "modelDeclaredSha256": "753402196a8579378e9767e872f4084bedfb1787e9557567188639d8c1603835",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/schematic-pdf.pdf",
+            "sha256": "a756ca90c6695402f412eb1f7024c4338455d39bb3189043d45bf34bc9ce008f",
+            "bytes": 91627,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/schematic-pdf.pdf"
+            },
+            "modelDeclaredSha256": "a756ca90c6695402f412eb1f7024c4338455d39bb3189043d45bf34bc9ce008f",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/schematic.png",
+            "sha256": "85031f66807ed2c90a7f8c3bbebde9790cf74d10fa9705e41b8160a852ed283d",
+            "bytes": 676845,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/schematic.png"
+            },
+            "modelDeclaredSha256": "85031f66807ed2c90a7f8c3bbebde9790cf74d10fa9705e41b8160a852ed283d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/shop.json",
+            "sha256": "db5e5a1806ca664a37a06051bb783a3e3188c3267c178d262569f78a7d209db8",
+            "bytes": 16458,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/shop.json"
+            },
+            "modelDeclaredSha256": "db5e5a1806ca664a37a06051bb783a3e3188c3267c178d262569f78a7d209db8",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/source.stl",
+            "sha256": "63fc0740b6b147986986ab849615274dd6281f781a7aabeb8180b43e27752153",
+            "bytes": 507284,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/source.stl"
+            },
+            "modelDeclaredSha256": "63fc0740b6b147986986ab849615274dd6281f781a7aabeb8180b43e27752153",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-unit-8servos-u165/terminal-print.webp",
+            "sha256": "6fe055640d1148cb05cff2b33e3939694088b5b4dfa5adf2ea9a4893b5bd35e5",
+            "bytes": 9872,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-unit-8servos-u165/terminal-print.webp"
+            },
+            "modelDeclaredSha256": "6fe055640d1148cb05cff2b33e3939694088b5b4dfa5adf2ea9a4893b5bd35e5",
+            "matches": true
+          }
+        ],
+        "sourcePlans": [
+          {
+            "path": "inputs/u165-change-plan.json",
+            "sha256": "c40e066af0dd3e64630b9f1486023ae1fcda23109be98f35f78d5ff0a968998b",
+            "bytes": 336349,
+            "commit": "a52bcc1802c6d566eeac350cf5f35c0726524025",
+            "originalPath": "docs/platform/evidence/ports-m5stack-20261201/u165-change-plan.json"
+          }
+        ],
+        "currentHeadSemantics": "Current project-derived loader binding supersedes earlier current-model snapshot claims only. All older source measurements/facts/runtime/rawassets remain unchanged as historical receipts.",
+        "frozenObservationFactIds": [
+          "u165-own-visible-kit-inventory-source-mouths-and-included-plug-20261203"
+        ],
+        "negativeResults": [
+          {
+            "commit": "a9fc704a",
+            "path": "u165-source-inventory-wip.json",
+            "scope": "Oldsource-visiblefunctionalplug/cablemissing andfourroundbores/sourcepowerbay mismatch. Oldmodelbytes retainedinpinnedbefore; unseenmate remainsUNKNOWNnotinvented."
+          }
+        ],
+        "evidenceCorrection": null,
+        "supersedesModelSnapshotClaims": [
+          {
+            "factId": "included-functional-plug",
+            "field": "notes",
+            "scope": "Only oldpreview plug-geometry-missing snapshot ishistorical. ActualsourceIncludes/type/count factsretained; newprovided4screwplug visiblebody/4wireentriespresent, unseenbackmate stillunlocalized."
+          }
+        ],
+        "newElectricalOrRuntimePermission": false,
+        "requiredSharedFactorySha256": "52862602a72faccc27a2ef5f8ca8557a5d6031bbf3fd6e2fde9be2523ce32ca2",
+        "sharedRuntimeModifiedByThisLane": false,
+        "actualRuntimeSources": [
+          {
+            "path": "web/platform/app.js",
+            "bytes": 129362,
+            "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+          },
+          {
+            "path": "web/platform/accessory-view.js",
+            "bytes": 6757,
+            "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+          },
+          {
+            "path": "web/platform/assembly.js",
+            "bytes": 21498,
+            "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+          },
+          {
+            "path": "web/platform/assembly-picker.js",
+            "bytes": 6305,
+            "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+          },
+          {
+            "path": "web/platform/assembly-preview.js",
+            "bytes": 33689,
+            "sha256": "aa1f4c53256b2f511c6ac73ff7493fd3b49ce69c1c9902c74f45fabe9641478b"
+          },
+          {
+            "path": "web/platform/scene-view.js",
+            "bytes": 62744,
+            "sha256": "ccca92b8d253e61b5e0cc675f7c53784fd245e7564e3f1b82800b06b5e148372"
+          },
+          {
+            "path": "web/platform/viewer-camera.js",
+            "bytes": 14170,
+            "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+          },
+          {
+            "path": "web/platform/scene-interaction.js",
+            "bytes": 9124,
+            "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+          },
+          {
+            "path": "web/platform/manufacturer-model.js",
+            "bytes": 42088,
+            "sha256": "52862602a72faccc27a2ef5f8ca8557a5d6031bbf3fd6e2fde9be2523ce32ca2"
+          },
+          {
+            "path": "web/platform/model-port-anchors.js",
+            "bytes": 5601,
+            "sha256": "2518d2d6f2ab78ac7238209603d5aef370bac6f9737cdfc164a0083b15a7c983"
+          },
+          {
+            "path": "web/platform/model-inspection.js",
+            "bytes": 5450,
+            "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+          },
+          {
+            "path": "web/platform/brand-assets.js",
+            "bytes": 11546,
+            "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+          },
+          {
+            "path": "web/platform/brand-asset-config.js",
+            "bytes": 119,
+            "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+          },
+          {
+            "path": "web/platform/grove-geometry.js",
+            "bytes": 3862,
+            "sha256": "fa5b69dfba9e272400a0ca3a980c9cbd547608a4e147a85ce9b7869ab837e639"
+          },
+          {
+            "path": "web/platform/pcb-placeholder.js",
+            "bytes": 1616,
+            "sha256": "70de8a90e80458ef5be1b3a3b828c6508b038d40e9c377810cbb6804d0fbd5ac"
+          },
+          {
+            "path": "web/platform/projected-texture.js",
+            "bytes": 1252,
+            "sha256": "e31f8403669e728a2092bac56bac8e01827a5f121c112b9012b3dbc0e1819b2a"
+          },
+          {
+            "path": "web/platform/model-scale.js",
+            "bytes": 5266,
+            "sha256": "e9cff05b4858258a766325ed7ab1505ed32a20150d287b3406477a9a14ce5f08"
+          },
+          {
+            "path": "web/platform/model-binary.js",
+            "bytes": 3498,
+            "sha256": "cdcf4739f4e567d56a9a8cab122e787c3390cedea305e026dceee0f9339ac4c2"
+          },
+          {
+            "path": "web/platform/geometry-transport.js",
+            "bytes": 1450,
+            "sha256": "0f3174ef0cc464ddeb5b556931a1b85007da6b19218af1709a2484bf0bcffea2"
+          },
+          {
+            "path": "web/platform/vendor/three.module.min.js",
+            "bytes": 338908,
+            "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+          }
+        ],
+        "userVisualScope": "Source-bound model andphysicalmouth observations plus retainedactualvisible/estimated limitations. Pin1, firmwareexecution or manufacturingcertification are separate scopes, not prerequisites for visualtaskcompletion."
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "u165-docs-recheck-20261203",
+        "u165-photo-0-recheck-20261203",
+        "u165-photo-1-recheck-20261203",
+        "u165-photo-3-recheck-20261203",
+        "u165-photo-4-recheck-20261203",
+        "u165-photo-5-recheck-20261203",
+        "u165-photo-6-recheck-20261203",
+        "u165-photo-7-recheck-20261203",
+        "u165-photo-8-recheck-20261203",
+        "u165-schematic-recheck-20261203",
+        "u165-dimensions-recheck-20261203",
+        "u165-protocol-image-recheck-20261203",
+        "u165-schematic-pdf-recheck-20261203",
+        "u165-manufacturer-cad-recheck-20261203",
+        "u165-cad-license-recheck-20261203",
+        "u165-photo-2-recheck-20261203"
+      ],
+      "method": "ComputeSHA256 andbytes of exactfixedcommit loaderfiles andeverymodel.artifacts reference, inheritingunchangedfiles onlyfrom coree6977a60 pinnedM5material objects. Bindprojectderived observationmetadata to primarymanufacturer capture IDs; no derivedmodel insertedin rawassets.",
+      "uncertainty": "Cryptographicbyteidentity exact; numericgeometry/photo uncertainty remains in individualfrozen facts. No physicalmanufacturingtolerance or firmwareexecution measurement asserted."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "U165 official documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/U165",
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_8Servos",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:35Z",
+      "mediaType": "text/html",
+      "bytes": 139443,
+      "sha256": "8f3d0c4bedd55de4958c2a72dc49a3634532df8e4d18d54e4d4d7d57551c7e41",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Raw HTML archive is research-local, not publicly mirrored or needed by frozen geometry rebuild. Original archiveName/URL/UTC/SHA/bytes identify unchanged acquired HTTP bytes, not a public local URL. documentation-evidence.json is an independently hashed derived complete-product-article excerpt, not HTTP bytes. Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"docs.html\"}."
+    },
+    {
+      "id": "shop",
+      "title": "U165 official product",
+      "url": "https://shop.m5stack.com/products/8-channel-servo-driver-unit-stm32f030.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/8-channel-servo-driver-unit-stm32f030.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:39Z",
+      "mediaType": "text/javascript",
+      "bytes": 16458,
+      "sha256": "db5e5a1806ca664a37a06051bb783a3e3188c3267c178d262569f78a7d209db8",
+      "archiveName": "shop.json",
+      "kind": "shop-product",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"shop.json\"}."
+    },
+    {
+      "id": "photo-0",
+      "title": "U165 official photo 0",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-353a21be-5d6e-4323-912c-5b9df887b513.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-353a21be-5d6e-4323-912c-5b9df887b513.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:45Z",
+      "mediaType": "image/webp",
+      "bytes": 82626,
+      "sha256": "99399bfefae1838110bb7b480614a2cef3e873012a6a8d61b691b15d4891f284",
+      "archiveName": "reference-photo-0.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-0.webp\"}."
+    },
+    {
+      "id": "photo-1",
+      "title": "U165 official photo 1",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-26c85ded-7753-46e5-9e68-5fe9eec7565c.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-26c85ded-7753-46e5-9e68-5fe9eec7565c.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:46Z",
+      "mediaType": "image/webp",
+      "bytes": 37200,
+      "sha256": "2b253ee0aadd1cc30969a64287dce155b9ce8417a30537edd076944ea43c31bf",
+      "archiveName": "reference-photo-1.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-1.webp\"}."
+    },
+    {
+      "id": "photo-3",
+      "title": "U165 official photo 3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-609b7c35-e340-46c3-9eb8-3d2f3e4d3cb7.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-609b7c35-e340-46c3-9eb8-3d2f3e4d3cb7.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:45Z",
+      "mediaType": "image/webp",
+      "bytes": 38432,
+      "sha256": "748a0a6cd822e88f6090907991f3e59bd3303e89454d5f5229fa66d8df526b51",
+      "archiveName": "reference-photo-3.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-3.webp\"}."
+    },
+    {
+      "id": "photo-4",
+      "title": "U165 official photo 4",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-8ababac7-87dd-4141-bff9-7846e1e4a754.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-8ababac7-87dd-4141-bff9-7846e1e4a754.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:50Z",
+      "mediaType": "image/webp",
+      "bytes": 38156,
+      "sha256": "a9a77f203a7ad09b9851a4fbe6ba404e68508d02c7311e4b5e3601f60612dd63",
+      "archiveName": "reference-photo-4.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-4.webp\"}."
+    },
+    {
+      "id": "photo-5",
+      "title": "U165 official photo 5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-b6355b6b-fb6b-4e69-80e2-a77ea7396ca9.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-b6355b6b-fb6b-4e69-80e2-a77ea7396ca9.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:49Z",
+      "mediaType": "image/webp",
+      "bytes": 28668,
+      "sha256": "51953fbe96d86f13b794d5b5e3647fe4add6ecaea75bd9238617556bd610eb27",
+      "archiveName": "reference-photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-5.webp\"}."
+    },
+    {
+      "id": "photo-6",
+      "title": "U165 official photo 6",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-bec39611-f510-4f83-b347-a4b2734c07fe.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-bec39611-f510-4f83-b347-a4b2734c07fe.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:50Z",
+      "mediaType": "image/webp",
+      "bytes": 49506,
+      "sha256": "c8b8065bbe44bd97ffead6fd1181a05d106b83bf20d466ecc47c7cb7cbbab699",
+      "archiveName": "reference-photo-6.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-6.webp\"}."
+    },
+    {
+      "id": "photo-7",
+      "title": "U165 official photo 7",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-884ad9cd-e07b-4cbd-8f36-eb00b6ae5898.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-884ad9cd-e07b-4cbd-8f36-eb00b6ae5898.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:50Z",
+      "mediaType": "image/webp",
+      "bytes": 33634,
+      "sha256": "fd568f6274c8da46bcff5391da5f4d5700baab10e006b7e1def9a9ba049366f5",
+      "archiveName": "reference-photo-7.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-7.webp\"}."
+    },
+    {
+      "id": "photo-8",
+      "title": "U165 official photo 8",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-d8a37910-b392-470e-a43a-48cbb401a9f9.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-d8a37910-b392-470e-a43a-48cbb401a9f9.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:54Z",
+      "mediaType": "image/webp",
+      "bytes": 32620,
+      "sha256": "753402196a8579378e9767e872f4084bedfb1787e9557567188639d8c1603835",
+      "archiveName": "reference-photo-8.webp",
+      "kind": "product-photo",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"photo-8.webp\"}."
+    },
+    {
+      "id": "schematic",
+      "title": "U165 official schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/620/SCH_UNIT_8Servos_V1.01_sch_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/620/SCH_UNIT_8Servos_V1.01_sch_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:47:20Z",
+      "mediaType": "image/jpg",
+      "bytes": 676845,
+      "sha256": "85031f66807ed2c90a7f8c3bbebde9790cf74d10fa9705e41b8160a852ed283d",
+      "archiveName": "schematic.png",
+      "kind": "schematic",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"schematic.png\"}."
+    },
+    {
+      "id": "dimensions",
+      "title": "U165 official dimensions",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-2eae2b86-5d70-4245-9511-36a8efa3098f.jpg",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-2eae2b86-5d70-4245-9511-36a8efa3098f.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:47:25Z",
+      "mediaType": "image/jpeg",
+      "bytes": 536907,
+      "sha256": "23ba85d8d34eafb9deb7259b7d68ceab34712820c1d47676c671a1c319fd8252",
+      "archiveName": "dimensions.jpg",
+      "kind": "dimension-drawing",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"dimensions.jpg\"}."
+    },
+    {
+      "id": "protocol-image",
+      "title": "U165 official protocol-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/arduinoCase-1691131676758ptotocol.png",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/arduinoCase-1691131676758ptotocol.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:47:30Z",
+      "mediaType": "image/png",
+      "bytes": 236477,
+      "sha256": "09b70a398d55e8de1dbfd961457361d9117cf4752f75f1917d02944313f2e611",
+      "archiveName": "protocol-image.png",
+      "kind": "protocol",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"protocol-image.png\"}."
+    },
+    {
+      "id": "schematic-pdf",
+      "title": "U165 official schematic-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/620/SCH_UNIT_8Servos_V1.01.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/620/SCH_UNIT_8Servos_V1.01.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:47:34Z",
+      "mediaType": "application/pdf",
+      "bytes": 91627,
+      "sha256": "a756ca90c6695402f412eb1f7024c4338455d39bb3189043d45bf34bc9ce008f",
+      "archiveName": "schematic-pdf.pdf",
+      "kind": "schematic",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"schematic-pdf.pdf\"}."
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "U165 manufacturer SKU-path native printable structure",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U165_Unit_8Servos/Structures/Unit_8Servos.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U165_Unit_8Servos/Structures/Unit_8Servos.stl",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T09:44:37Z",
+      "mediaType": "application/octet-stream",
+      "bytes": 507284,
+      "sha256": "63fc0740b6b147986986ab849615274dd6281f781a7aabeb8180b43e27752153",
+      "archiveName": "source.stl",
+      "kind": "mechanical-cad",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"source.stl\",\"commit\":\"18de3bb3087ea617c38642ba3eedd10dc9f17cbf\",\"repoPath\":\"Products/U165_Unit_8Servos/Structures/Unit_8Servos.stl\"}."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain; charset=utf-8",
+      "fetchedAt": "2026-10-26T16:50:07Z",
+      "bytes": 1063,
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "id": "cad-license",
+      "title": "M5_Hardware MIT license",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "notes": "Source acquisition metadata retained verbatim: {\"acquisitionArchiveNameOriginal\":\"license.txt\"}."
+    },
+    {
+      "id": "u165-docs-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 docs primary-source recheck",
+      "kind": "product-doc",
+      "url": "https://docs.m5stack.com/en/products/sku/U165",
+      "archiveName": "u165-docs.html",
+      "attemptedAt": "2026-12-02T16:05:48.476143Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/unit/Unit_8Servos",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:48.843644Z",
+      "sha256": "9714e0cdafe43a4e36c4ee83946b667eede3c1407f35f7f686b8a87382e2e6b9",
+      "bytes": 156845,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-0-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-0 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-353a21be-5d6e-4323-912c-5b9df887b513.webp",
+      "archiveName": "u165-photo-0.webp",
+      "attemptedAt": "2026-12-02T16:05:48.476512Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-353a21be-5d6e-4323-912c-5b9df887b513.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:48.961343Z",
+      "sha256": "99399bfefae1838110bb7b480614a2cef3e873012a6a8d61b691b15d4891f284",
+      "bytes": 82626,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-1-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-1 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-26c85ded-7753-46e5-9e68-5fe9eec7565c.webp",
+      "archiveName": "u165-photo-1.webp",
+      "attemptedAt": "2026-12-02T16:05:48.476571Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-26c85ded-7753-46e5-9e68-5fe9eec7565c.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.003972Z",
+      "sha256": "2b253ee0aadd1cc30969a64287dce155b9ce8417a30537edd076944ea43c31bf",
+      "bytes": 37200,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-3-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-3 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-609b7c35-e340-46c3-9eb8-3d2f3e4d3cb7.webp",
+      "archiveName": "u165-photo-3.webp",
+      "attemptedAt": "2026-12-02T16:05:48.476615Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-609b7c35-e340-46c3-9eb8-3d2f3e4d3cb7.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.001000Z",
+      "sha256": "748a0a6cd822e88f6090907991f3e59bd3303e89454d5f5229fa66d8df526b51",
+      "bytes": 38432,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-4-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-4 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-8ababac7-87dd-4141-bff9-7846e1e4a754.webp",
+      "archiveName": "u165-photo-4.webp",
+      "attemptedAt": "2026-12-02T16:05:48.476652Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-8ababac7-87dd-4141-bff9-7846e1e4a754.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.282935Z",
+      "sha256": "a9a77f203a7ad09b9851a4fbe6ba404e68508d02c7311e4b5e3601f60612dd63",
+      "bytes": 38156,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-5-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-5 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-b6355b6b-fb6b-4e69-80e2-a77ea7396ca9.webp",
+      "archiveName": "u165-photo-5.webp",
+      "attemptedAt": "2026-12-02T16:05:48.795634Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-b6355b6b-fb6b-4e69-80e2-a77ea7396ca9.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.116311Z",
+      "sha256": "51953fbe96d86f13b794d5b5e3647fe4add6ecaea75bd9238617556bd610eb27",
+      "bytes": 28668,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-6-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-6 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-bec39611-f510-4f83-b347-a4b2734c07fe.webp",
+      "archiveName": "u165-photo-6.webp",
+      "attemptedAt": "2026-12-02T16:05:48.843790Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-bec39611-f510-4f83-b347-a4b2734c07fe.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.110033Z",
+      "sha256": "c8b8065bbe44bd97ffead6fd1181a05d106b83bf20d466ecc47c7cb7cbbab699",
+      "bytes": 49506,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-7-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-7 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-884ad9cd-e07b-4cbd-8f36-eb00b6ae5898.webp",
+      "archiveName": "u165-photo-7.webp",
+      "attemptedAt": "2026-12-02T16:05:48.961524Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-884ad9cd-e07b-4cbd-8f36-eb00b6ae5898.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.231581Z",
+      "sha256": "fd568f6274c8da46bcff5391da5f4d5700baab10e006b7e1def9a9ba049366f5",
+      "bytes": 33634,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-8-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-8 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-d8a37910-b392-470e-a43a-48cbb401a9f9.webp",
+      "archiveName": "u165-photo-8.webp",
+      "attemptedAt": "2026-12-02T16:05:49.001145Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-d8a37910-b392-470e-a43a-48cbb401a9f9.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.266163Z",
+      "sha256": "753402196a8579378e9767e872f4084bedfb1787e9557567188639d8c1603835",
+      "bytes": 32620,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-schematic-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 schematic primary-source recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/620/SCH_UNIT_8Servos_V1.01_sch_01.png",
+      "archiveName": "u165-schematic.png",
+      "attemptedAt": "2026-12-02T16:05:49.004084Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/620/SCH_UNIT_8Servos_V1.01_sch_01.png",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.290261Z",
+      "sha256": "85031f66807ed2c90a7f8c3bbebde9790cf74d10fa9705e41b8160a852ed283d",
+      "bytes": 676845,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-dimensions-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 dimensions primary-source recheck",
+      "kind": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-2eae2b86-5d70-4245-9511-36a8efa3098f.jpg",
+      "archiveName": "u165-dimensions.jpg",
+      "attemptedAt": "2026-12-02T16:05:49.110174Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-2eae2b86-5d70-4245-9511-36a8efa3098f.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.450299Z",
+      "sha256": "23ba85d8d34eafb9deb7259b7d68ceab34712820c1d47676c671a1c319fd8252",
+      "bytes": 536907,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-protocol-image-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 protocol-image primary-source recheck",
+      "kind": "protocol",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/arduinoCase-1691131676758ptotocol.png",
+      "archiveName": "u165-protocol-image.png",
+      "attemptedAt": "2026-12-02T16:05:49.116402Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/arduinoCase-1691131676758ptotocol.png",
+      "mediaType": "image/png",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.405205Z",
+      "sha256": "09b70a398d55e8de1dbfd961457361d9117cf4752f75f1917d02944313f2e611",
+      "bytes": 236477,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-schematic-pdf-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 schematic-pdf primary-source recheck",
+      "kind": "schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/620/SCH_UNIT_8Servos_V1.01.pdf",
+      "archiveName": "u165-schematic-pdf.pdf",
+      "attemptedAt": "2026-12-02T16:05:49.231631Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/620/SCH_UNIT_8Servos_V1.01.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.450257Z",
+      "sha256": "a756ca90c6695402f412eb1f7024c4338455d39bb3189043d45bf34bc9ce008f",
+      "bytes": 91627,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-manufacturer-cad-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 manufacturer-cad primary-source recheck",
+      "kind": "mechanical-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U165_Unit_8Servos/Structures/Unit_8Servos.stl",
+      "archiveName": "u165-manufacturer-cad.stl",
+      "attemptedAt": "2026-12-02T16:05:49.266212Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/18de3bb3087ea617c38642ba3eedd10dc9f17cbf/Products/U165_Unit_8Servos/Structures/Unit_8Servos.stl",
+      "mediaType": "application/octet-stream",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:49.846350Z",
+      "sha256": "63fc0740b6b147986986ab849615274dd6281f781a7aabeb8180b43e27752153",
+      "bytes": 507284,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-cad-license-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 cad-license primary-source recheck",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "archiveName": "u165-cad-license.html",
+      "attemptedAt": "2026-12-02T16:05:49.282987Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/e29c139cbc7c80b5ccc5557e5ab8025a7a19a109/LICENSE",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:05:50.807191Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u165-photo-2-recheck-20261203",
+      "title": "Own Unit8Servos I2C U165 photo-2 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-5b0a720e-2518-42d4-84a7-08ab14aed759.webp",
+      "archiveName": "u165-photo-2.webp",
+      "attemptedAt": "2026-12-02T16:06:55.196651Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-5b0a720e-2518-42d4-84a7-08ab14aed759.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T16:06:55.509148Z",
+      "sha256": "0e872d6a157c907b0de00bcbdfddb9b57d1cf370061abb7a3751fbddc06c88e0",
+      "bytes": 29950,
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/unit/8Servos%20Unit/img-2eae2b86-5d70-4245-9511-36a8efa3098f.jpg"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "HiddenPCBstackup/placement",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Approximate visible source surfaces do not establish true PCB CAD."
+    },
+    {
+      "id": "local-pin-fit",
+      "label": "Local3D contact1 and insertion/keying",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "No connected anchors."
+    },
+    {
+      "id": "guest-behavior",
+      "label": "Guest behavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Visual-only; source interface evidence is not simulated hardware."
+    },
+    {
+      "id": "aggregate-mating",
+      "label": "Combined topology/power/cross-brand acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Source-specific nets/rails/protocols only; no universal Grove/Qwiic mating claim."
+    },
+    {
+      "id": "included-ht396-plug-geometry",
+      "label": "Includedfunctionalpluggeometry/matingpose",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs",
+        "photo-0"
+      ],
+      "notes": "Separateloose4screwplugvisibleinhero0andIncludes; onlyexistingfittedboardpower-socketrepresented. Notexcludedasconsumable."
+    }
+  ],
+  "collectionNotes": [
+    "IncludedHT3.96-4Pfunctionalplugnotmodeled; sourceIncludes/hero0confirm1loose4screwplug. Fittedpowerboardsocketisadifferentcomponent. Functionalgeometrygap, NOTconsumable, no completeincluded-product or mating-fitacceptance.",
+    "Exact target source-backed visual-only preview: no guest I2C/UART/GPIO/servo/flash/OLED/digit/cellular/SIM/RF behavior, controlId/encoderId/ledIndex or connected anchors.",
+    "Native printable sourceparts where available retain scale1 rigid millimetre transform; alternateprint copies omitted, shared headers do not establish true board population/fit.",
+    "Visible photo/drawing component, connector, board/carrier and material estimates are bounded approximations; true PCBstackup/hiddenlayout/attachment and calibrated physicalfit unknown. UNKNOWN diagnostic annotation remains a real separate surface.",
+    "Source connector circuits/rails do not certify local3D contact1/keying/insertion, aggregate bus/current or powered cross-brand mating. Unverified localpinpose disables all connectedcable anchors.",
+    "Labels/board/glass/sockets/metal remain independent under shellappearance. Source photos and derivatives have no verified separate open license; not relicensed under project MIT.",
+    "Bundled pure cable/loose connector consumables not standaloneSKU/model; required fittedsocket/mount hardware retained. Source/code licenses retained where fetched.",
+    "CPU/actualThree/offline byte evidence is not browser/WebGL, guest, hardware or1:1 photo acceptance.",
+    "Docs says programmable motor power release/lock; single-page V1.01 schematic has no MCU power-gate net. Do not infer firmware power disconnect from marketing. Actual behavior unsupported.",
+    "Terminal9–24V HPWR andVCC_5V/GroveBUS_5V remain distinct.4separate2x3 servoheaderblocks not an I2C hub; spatialpin spacing/height photo-drawing approximations.",
+    "Knowledge ID aliases retained verbatim; model-plan and original HTTP receipt IDs are unchanged: {\"factIdMap\":{\"source-defaultAddress\":\"source-defaultaddress\"},\"sourceIdMap\":{}}.",
+    "Onlyincluded20cmHY2.0-4PGrovecable omittedstandaloneasconsumable. FittedGroveandHT3.96powerboard socketsretained. IncludedHT3.96-4Pfunctionalplughasseparateexplicitgeometrygap, excludedAsConsumable=false."
+  ]
+}
