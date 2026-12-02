@@ -1,0 +1,3040 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-chain-dlight-u236",
+  "kind": "accessory",
+  "catalogId": "m5stack-chain-dlight-u236",
+  "title": "M5Stack Chain DLight · U236",
+  "summary": "PARTIAL：U236原厂壳体、可见传感器/端口和随附1只Bridge有界展示；完整PCB/隐藏连线、插座弹片与内部固定未知，不能称制造整机/整套细节完整。",
+  "summarySourceIds": [
+    "official-docs",
+    "included-resources-photo",
+    "manufacturer-cad"
+  ],
+  "updatedAt": "2026-12-02T12:28:08.363395Z",
+  "hardwareRevision": "U236; own schematic V1.0, full PCB/molding revision unresolved",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "U236",
+    "roles": [
+      "uart-chain-sensor-node",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "U236",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "mcu-sensor",
+      "label": "主控/传感器",
+      "value": {
+        "mcu": "STM32G031G8U6",
+        "sensor": "LTR-308ALS-01"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "native-source",
+      "label": "精确壳体域",
+      "value": {
+        "installedSourceFaces": 3844,
+        "omittedPrintCopyFaces": 3844,
+        "rigidTransform": {
+          "matrixRows": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              253.5336685180664
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              11.996872528921813
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              4.594933986663818
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "scale": 1,
+          "kind": "rigid Rz(pi) and translation"
+        },
+        "nominalMm": [
+          24,
+          24,
+          16
+        ],
+        "measuredMm": [
+          24.000045776367188,
+          24.00116609572433,
+          16.00235891342163
+        ]
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "manufacturer-cad"
+      ],
+      "method": "Frozen raw binary-STL face identity, rigid Rz(pi)+translation, source closed/opposed/positive volumes. No scaling."
+    },
+    {
+      "id": "completeness",
+      "label": "模型及随附功能件范围",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "modelInstanceRepresents": "oneChainKit",
+        "includedFunctionalResources": [
+          {
+            "item": "Chain sensor node",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "geometryStatus": "exact native shell and finite source-visible electronics, hidden full layout unknown",
+            "sourceIds": [
+              "official-docs",
+              "front-photo",
+              "manufacturer-cad"
+            ]
+          },
+          {
+            "item": "Chain Bridge",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "geometryStatus": "shared exact-type source-backed bounded exterior; hidden contacts/board face unknown",
+            "sourceIds": [
+              "official-docs",
+              "included-resources-photo",
+              "photo-5",
+              "photo-6"
+            ]
+          }
+        ],
+        "unmodeledIncludedFunctionalDetail": [
+          "complete PCB layout/attachment/connector interconnect",
+          "hidden female contact/mating and clip details",
+          "unresolved internal RGB package detail"
+        ],
+        "noBehaviorImplemented": true
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "front-photo",
+        "included-resources-photo",
+        "photo-5",
+        "photo-6"
+      ],
+      "method": "Own photos/nominalcase/datasheet bound finite visible board and exact supported package; one Bridge frozen shared-source shape.",
+      "uncertainty": "Board8x6x.8 +/-0.6/.6/.3mm, board seatZ12.5 +/-0.7, hidden attachment/layout unknown; connector molding approximate."
+    },
+    {
+      "id": "package",
+      "label": "传感器封装尺寸",
+      "value": {
+        "sensor": "LTR-308ALS-01",
+        "usedSizeMm": [
+          2,
+          2,
+          0.7
+        ],
+        "mechanicalCaptionHeightMm": 0.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "datasheet"
+      ],
+      "notes": "U235typical.83 versus mechanicalfigurecaption.86 distinguished; U236Liteon physicalPDFpage3 specifies2x2x.7 +/-0.2. Datasheet wrapper is not manufacturer."
+    },
+    {
+      "id": "protocol",
+      "label": "外部/内部总线边界",
+      "value": {
+        "external": "Directional UART1152008N1",
+        "internal": "MCU sensor I2C only",
+        "uartCommand0x13And0x14": "MCU internal I2C register access, NOT external I2C address",
+        "rgb": "One documented WS2812C2020, no new animation"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "firmware-driver-examples-dlight-example-dlight-example-ino",
+        "firmware-driver-src-chaindlight-chaindlight-cpp",
+        "firmware-driver-src-chaindlight-chaindlight-hpp",
+        "firmware-internal-firmware-chain-dlight-readme-md",
+        "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-c",
+        "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-h",
+        "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-c",
+        "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-h",
+        "firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-c",
+        "firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-h",
+        "firmware-internal-firmware-chain-dlight-code-app-core-src-main-c",
+        "firmware-internal-firmware-chain-dlight-code-chain-iap-core-src-main-c",
+        "firmware-internal-firmware-chain-dlight-code-readme-md",
+        "firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn-pdf"
+      ],
+      "notes": "Manufacturer driver/internal-firmware/protocol investigation retained; no protocol emulator or new guest."
+    },
+    {
+      "id": "firmware-survey",
+      "label": "精确固件来源调查",
+      "value": {
+        "factoryRoleConfirmed": false,
+        "simulationVerified": false,
+        "linkedImages": [
+          {
+            "sku": "U236",
+            "status": "linked-not-downloaded",
+            "gitBlob": "f59715e7cb7a77e5624d644347a5908bcac19a65",
+            "bytes": 65536,
+            "revision": "421e922663bb4d3aad535cf8f24bd4e009fa608c",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/firmware/U236-ChainDLight-STM32G031G8U6-FW-JYY-V1-20260820_0x8000000.bin",
+            "imageSha256": null,
+            "role": "official-internal-MCU-reference",
+            "factoryRoleConfirmed": false,
+            "hostEsp32BootImage": false,
+            "simulationVerified": false
+          },
+          {
+            "sku": "U236",
+            "status": "linked-not-downloaded",
+            "gitBlob": "ea3851dfbe73fc731debbb64a58c7ec2f5e3c1b6",
+            "bytes": 155676,
+            "revision": "421e922663bb4d3aad535cf8f24bd4e009fa608c",
+            "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/firmware/U236-ChainDLight-STM32G031G8U6-FW-JYY-V1-20260820_0x8000000.hex",
+            "imageSha256": null,
+            "role": "official-internal-MCU-reference",
+            "factoryRoleConfirmed": false,
+            "hostEsp32BootImage": false,
+            "simulationVerified": false
+          }
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "firmware-driver-examples-dlight-example-dlight-example-ino",
+        "firmware-driver-src-chaindlight-chaindlight-cpp",
+        "firmware-driver-src-chaindlight-chaindlight-hpp",
+        "firmware-internal-firmware-chain-dlight-readme-md",
+        "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-c",
+        "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-h",
+        "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-c",
+        "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-h",
+        "firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-c",
+        "firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-h",
+        "firmware-internal-firmware-chain-dlight-code-app-core-src-main-c",
+        "firmware-internal-firmware-chain-dlight-code-chain-iap-core-src-main-c",
+        "firmware-internal-firmware-chain-dlight-code-readme-md",
+        "firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn-pdf"
+      ],
+      "notes": "Four total firmware .bin/.hex links remain linked-not-downloaded; original imageSHA null and factory deployment role unconfirmed. No hostESP32 image assumed."
+    },
+    {
+      "id": "u236-source-bound-visible-mouth-carrier-review-20261202",
+      "label": "Chain DLight自身壳体、两嘴朝向、有限可见传感器与随附Bridge核对",
+      "value": {
+        "status": "WIP_ACTUAL_MISSING_PORT_POSE_AND_SOURCE_CARRIER_DATA_NOT_FULL_ACCEPTANCE",
+        "itemId": "m5stack-chain-dlight-u236",
+        "nativeShellAndBinaryBytesUnchanged": true,
+        "mainMouthCorrections": [
+          {
+            "id": "grove-x-negative",
+            "graphRole": "in",
+            "beforeGeometry": {
+              "centerMm": [
+                -12,
+                0,
+                3.5
+              ],
+              "rotation": [
+                1.5707963267948966,
+                -1.5707963267948966,
+                3.141592653589793
+              ]
+            },
+            "beforeNormal": [
+              -1,
+              0,
+              0
+            ],
+            "afterGeometry": {
+              "centerMm": [
+                -7.4,
+                0,
+                2.5
+              ],
+              "rotation": [
+                0,
+                3.141592653589793,
+                1.5707963267948966
+              ]
+            },
+            "afterNormal": [
+              0,
+              0,
+              -1
+            ],
+            "sourceIds": [
+              "u236-included-resources-photo-recheck-20261202",
+              "u236-oblique-photo-recheck-20261202",
+              "u236-photo-4-recheck-20261202",
+              "u236-back-photo-recheck-20261202",
+              "u236-rgb-side-photo-recheck-20261202",
+              "u236-port-side-photo-recheck-20261202",
+              "u236-dimensions-recheck-20261202"
+            ]
+          },
+          {
+            "id": "grove-x-positive",
+            "graphRole": "out",
+            "beforeGeometry": {
+              "centerMm": [
+                12,
+                0,
+                3.5
+              ],
+              "rotation": [
+                1.5707963267948966,
+                1.5707963267948966,
+                3.141592653589793
+              ]
+            },
+            "beforeNormal": [
+              1,
+              0,
+              0
+            ],
+            "afterGeometry": {
+              "centerMm": [
+                7.4,
+                0,
+                2.5
+              ],
+              "rotation": [
+                0,
+                3.141592653589793,
+                -1.5707963267948966
+              ]
+            },
+            "afterNormal": [
+              0,
+              0,
+              -1
+            ],
+            "sourceIds": [
+              "u236-included-resources-photo-recheck-20261202",
+              "u236-oblique-photo-recheck-20261202",
+              "u236-photo-4-recheck-20261202",
+              "u236-back-photo-recheck-20261202",
+              "u236-rgb-side-photo-recheck-20261202",
+              "u236-port-side-photo-recheck-20261202",
+              "u236-dimensions-recheck-20261202"
+            ]
+          }
+        ],
+        "inventory": {
+          "mainChainElectricalMouths": 2,
+          "existingGraphIds": [
+            "in"
+          ],
+          "sourceProposedMissingGraphId": "out",
+          "includedBridgeReadonlyFemaleMouths": 2,
+          "kitBridgeQuantity": 1,
+          "observedMouthTotalInShownKit": 4,
+          "addedExecutablePorts": 0
+        },
+        "sourceFrame": "Ownfront-Yphoto9 INleft/OUTright and ownbottomphoto8/nativegraytriangle; no familyordinal inference. Input-output electricalcommand routing remains unimplemented.",
+        "visibleObservations": {
+          "paperCaptionCorrection": {
+            "id": "rgb-side-paper",
+            "sourceId": "u236-rgb-side-photo-recheck-20261202",
+            "sourceArchiveName": "u236-rgb-side-photo.jpg",
+            "sourceSha256": "3245bf050d0ac8255f70519c4c8aa75ae7911a0bfcaec132ce886ec3b956d124",
+            "cropXYXY": [
+              539,
+              675,
+              1056,
+              969
+            ],
+            "before": {
+              "id": "rgb-side-paper",
+              "kind": "photo-surface",
+              "geometry": {
+                "outlineMm": [
+                  [
+                    -6.5,
+                    -3.5
+                  ],
+                  [
+                    6.5,
+                    -3.5
+                  ],
+                  [
+                    6.5,
+                    3.5
+                  ],
+                  [
+                    -6.5,
+                    3.5
+                  ]
+                ],
+                "depthMm": 0.001,
+                "centerMm": [
+                  0,
+                  -11.76,
+                  8
+                ],
+                "rotation": [
+                  1.5707963267948966,
+                  0,
+                  0
+                ],
+                "uvFromMm": [
+                  0.020812499999999998,
+                  0,
+                  0.5,
+                  0,
+                  0.020812499999999998,
+                  0.5
+                ]
+              },
+              "color": "#ffffff",
+              "role": "label",
+              "basis": "image-measurement",
+              "sourceIds": [
+                "rgb-side-photo",
+                "manufacturer-cad"
+              ],
+              "notes": "Own finite RGB/IN/OUT artwork, actual recessed body floorY-11.7494..-11.7502, gap~0.010mm. Source approximate frontal mapping x800+33.3x,y800-33.3localZ; no live output or automatic direction/pin certification.",
+              "texture": "photo-9.jpg"
+            },
+            "after": {
+              "id": "rgb-side-paper",
+              "kind": "label",
+              "geometry": {
+                "sizeMm": [
+                  14.25,
+                  8.1
+                ],
+                "centerMm": [
+                  0,
+                  -11.765,
+                  7.4
+                ],
+                "rotation": [
+                  1.5707963267948966,
+                  0,
+                  0
+                ]
+              },
+              "color": "#ffffff",
+              "role": "label",
+              "basis": "image-measurement",
+              "sourceIds": [
+                "rgb-side-photo",
+                "manufacturer-cad",
+                "u236-back-photo-recheck-20261202",
+                "u236-rgb-side-photo-recheck-20261202",
+                "u236-photo-11-recheck-20261202",
+                "u236-dimensions-recheck-20261202"
+              ],
+              "notes": "Own fullpaper/sourceRGB retains complete ChainDLightcaption. Old13x7/full-image UV clipped caption. Ownsourcecrop517x294px on24x16body, nativefrontpanelY-11.7498 andsourcehorizontal seam constrain authored14.25x8.1/centerZ7.4, ±.4mm photoregistration. .0152mm outward spacing is renderingregistration, not measuredpaper thickness.",
+              "texture": "rgb-side-paper-complete.webp"
+            },
+            "sourceRgbRetainedExact": true,
+            "newFileSha256": "65e21b9d15395ac37946fa0b48c37649773f649985e1b2f8035c48a7393bbdf6"
+          },
+          "ownObservedFragments": [
+            {
+              "id": "observed-under-bore-large-front",
+              "sourceImage": "photo-8.jpg",
+              "rootCenterMm": [
+                0,
+                -8,
+                11.694999999999999
+              ],
+              "radiusMm": 2.35,
+              "uvFromMm": [
+                0.02,
+                0,
+                0.5,
+                0,
+                -0.02,
+                0.656875
+              ],
+              "method": "Own back-photo calibration retained: origin[800,805],32px/mm. Six native sourcebores retainshape/pose; only observedRGB planes appended."
+            },
+            {
+              "id": "observed-under-bore-large-back",
+              "sourceImage": "photo-8.jpg",
+              "rootCenterMm": [
+                0,
+                8,
+                11.694999999999999
+              ],
+              "radiusMm": 2.35,
+              "uvFromMm": [
+                0.02,
+                0,
+                0.5,
+                0,
+                -0.02,
+                0.33687500000000004
+              ],
+              "method": "Own back-photo calibration retained: origin[800,805],32px/mm. Six native sourcebores retainshape/pose; only observedRGB planes appended."
+            },
+            {
+              "id": "observed-under-bore-small-nx-front",
+              "sourceImage": "photo-8.jpg",
+              "rootCenterMm": [
+                -8,
+                -8,
+                11.694999999999999
+              ],
+              "radiusMm": 1.1,
+              "uvFromMm": [
+                0.02,
+                0,
+                0.33999999999999997,
+                0,
+                -0.02,
+                0.656875
+              ],
+              "method": "Own back-photo calibration retained: origin[800,805],32px/mm. Six native sourcebores retainshape/pose; only observedRGB planes appended."
+            },
+            {
+              "id": "observed-under-bore-small-px-front",
+              "sourceImage": "photo-8.jpg",
+              "rootCenterMm": [
+                8,
+                -8,
+                11.694999999999999
+              ],
+              "radiusMm": 1.1,
+              "uvFromMm": [
+                0.02,
+                0,
+                0.66,
+                0,
+                -0.02,
+                0.656875
+              ],
+              "method": "Own back-photo calibration retained: origin[800,805],32px/mm. Six native sourcebores retainshape/pose; only observedRGB planes appended."
+            },
+            {
+              "id": "observed-under-bore-small-nx-back",
+              "sourceImage": "photo-8.jpg",
+              "rootCenterMm": [
+                -8,
+                8,
+                11.694999999999999
+              ],
+              "radiusMm": 1.1,
+              "uvFromMm": [
+                0.02,
+                0,
+                0.33999999999999997,
+                0,
+                -0.02,
+                0.33687500000000004
+              ],
+              "method": "Own back-photo calibration retained: origin[800,805],32px/mm. Six native sourcebores retainshape/pose; only observedRGB planes appended."
+            },
+            {
+              "id": "observed-under-bore-small-px-back",
+              "sourceImage": "photo-8.jpg",
+              "rootCenterMm": [
+                8,
+                8,
+                11.694999999999999
+              ],
+              "radiusMm": 1.1,
+              "uvFromMm": [
+                0.02,
+                0,
+                0.66,
+                0,
+                -0.02,
+                0.33687500000000004
+              ],
+              "method": "Own back-photo calibration retained: origin[800,805],32px/mm. Six native sourcebores retainshape/pose; only observedRGB planes appended."
+            },
+            {
+              "id": "observed-lower-window-front-1",
+              "sourceArchiveName": "u236-rgb-side-photo.jpg",
+              "sourceSha256": "3245bf050d0ac8255f70519c4c8aa75ae7911a0bfcaec132ce886ec3b956d124",
+              "darkThreshold95OwnRoi": [
+                340,
+                800,
+                550,
+                970
+              ],
+              "sourceActualDarkBoundsPixels": [
+                435,
+                827,
+                503,
+                873
+              ],
+              "rootCenterMm": [
+                -9.152073732718895,
+                -11.5,
+                6.625429553264604
+              ],
+              "authoredExtentMm": [
+                1.880184331797235,
+                1.2646048109965635
+              ],
+              "uvFromMm": [
+                0.022604166666666665,
+                0,
+                0.293125,
+                0,
+                0.022734375,
+                0.46875
+              ]
+            },
+            {
+              "id": "observed-lower-window-front-2",
+              "sourceArchiveName": "u236-rgb-side-photo.jpg",
+              "sourceSha256": "3245bf050d0ac8255f70519c4c8aa75ae7911a0bfcaec132ce886ec3b956d124",
+              "darkThreshold95OwnRoi": [
+                1060,
+                800,
+                1260,
+                970
+              ],
+              "sourceActualDarkBoundsPixels": [
+                1091,
+                827,
+                1165,
+                873
+              ],
+              "rootCenterMm": [
+                9.069124423963133,
+                -11.5,
+                6.625429553264604
+              ],
+              "authoredExtentMm": [
+                2.046082949308756,
+                1.2646048109965635
+              ],
+              "uvFromMm": [
+                0.022604166666666665,
+                0,
+                0.705,
+                0,
+                0.022734375,
+                0.46875
+              ]
+            },
+            {
+              "id": "observed-lower-window-back-1",
+              "sourceArchiveName": "u236-photo-11.jpg",
+              "sourceSha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+              "darkThreshold95OwnRoi": [
+                340,
+                800,
+                550,
+                970
+              ],
+              "sourceActualDarkBoundsPixels": [
+                437,
+                825,
+                506,
+                869
+              ],
+              "rootCenterMm": [
+                9.134948096885813,
+                11.5,
+                6.6461538461538465
+              ],
+              "authoredExtentMm": [
+                1.9100346020761245,
+                1.2034188034188034
+              ],
+              "uvFromMm": [
+                -0.022578125,
+                0,
+                0.2946875,
+                0,
+                0.0228515625,
+                0.47062499999999996
+              ]
+            },
+            {
+              "id": "observed-lower-window-back-2",
+              "sourceArchiveName": "u236-photo-11.jpg",
+              "sourceSha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+              "darkThreshold95OwnRoi": [
+                1060,
+                800,
+                1260,
+                970
+              ],
+              "sourceActualDarkBoundsPixels": [
+                1093,
+                822,
+                1164,
+                867
+              ],
+              "rootCenterMm": [
+                -9.051903114186851,
+                11.5,
+                6.714529914529915
+              ],
+              "authoredExtentMm": [
+                1.9653979238754327,
+                1.2307692307692308
+              ],
+              "uvFromMm": [
+                -0.022578125,
+                0,
+                0.7053125,
+                0,
+                0.0228515625,
+                0.4721875
+              ]
+            },
+            {
+              "id": "observed-input-end-gray-face",
+              "sourceImage": "photo-10.jpg",
+              "duplicateOtherEndUrlNotProof": true
+            }
+          ],
+          "floorDepthFromExistingFiniteCarrierRearMm": 11.694999999999999,
+          "finiteCarrierOriginalUnchanged": true,
+          "allNativeCaseGeometryBytesUnchanged": true,
+          "noUnsupportedWhiteFiller": "Own native funnel alreadyhas6.8x4.8minimum; inspectsource wall/rim rather than addingopaque fill.",
+          "depthLimits": "Observationplanes are source-visible surrogates; fullmainboard/topology/installedcomponentheight unmeasured. Perfragment authoredreg ranges are not manufacturerassembly tolerance."
+        },
+        "sourceFaces": {
+          "faces": [
+            {
+              "file": "observed-back-m5-relief.webp",
+              "sourceId": "u236-photo-11-recheck-20261202",
+              "sourceArchiveName": "u236-photo-11.jpg",
+              "sourceSha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+              "cropXYXY": [
+                620,
+                735,
+                990,
+                970
+              ],
+              "bodyPixelBox": [
+                368,
+                505,
+                1235,
+                1090
+              ],
+              "outputSha256": "f4fb591541dddf9e72f463ca61ae1b521ff4a1558cfcc3d580d8a74dfc4d32d2",
+              "alphaRule": "Within fixed ownM5ROI, meanRGB<200, retaintwo largestcomponents; no generatedglyph/colorpixels.",
+              "depthClaim": "Source colour observation attached to actual own native case face; real target M5 relief depth/sign remains unverified.",
+              "currentGeometryMethod": "Clip actual outward +Y visible native faces in XZ, copy all source flat/bevel coordinates, offset outward by .001mm. No guessed free-floating observer plane.",
+              "projectedPhysicalBoundsXzMm": [
+                -5.217993079584775,
+                3.282051282051282,
+                5.024221453287198,
+                9.70940170940171
+              ],
+              "outwardRegistrationMm": 0.001
+            }
+          ]
+        },
+        "ownM5ConformalColourReview": {
+          "sourceSurfaceOf": "case-body-native",
+          "oldPlanarYmm": 12.015,
+          "nativeBackPanelYmm": 11.75,
+          "oldNominalSeparationMm": 0.26500000000000057,
+          "newOutwardRegistrationMm": 0.001,
+          "copiedNativeFaceBoundsMm": [
+            [
+              -5.217993079584775,
+              11.750777793884277,
+              3.282051282051282
+            ],
+            [
+              5.024221453287198,
+              12.001383159306876,
+              9.70940170940171
+            ]
+          ],
+          "vertices": 1839,
+          "unchangedOriginalLowerBytes": true,
+          "currentTextureRegistration": {
+            "file": "observed-back-m5-relief.webp",
+            "sourceId": "u236-photo-11-recheck-20261202",
+            "sourceArchiveName": "u236-photo-11.jpg",
+            "sourceSha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+            "cropXYXY": [
+              620,
+              735,
+              990,
+              970
+            ],
+            "bodyPixelBox": [
+              368,
+              505,
+              1235,
+              1090
+            ],
+            "outputSha256": "f4fb591541dddf9e72f463ca61ae1b521ff4a1558cfcc3d580d8a74dfc4d32d2",
+            "alphaRule": "Within fixed ownM5ROI, meanRGB<200, retaintwo largestcomponents; no generatedglyph/colorpixels.",
+            "depthClaim": "Source colour observation attached to actual own native case face; real target M5 relief depth/sign remains unverified.",
+            "projectedPhysicalBoundsXzMm": [
+              -5.217993079584775,
+              3.282051282051282,
+              5.024221453287198,
+              9.70940170940171
+            ],
+            "sourceSurfaceOf": "case-body-native",
+            "outwardRegistrationMm": 0.001,
+            "geometryMethod": "Clip actual outward +Y visible native faces in XZ, copy all source flat/bevel coordinates, offset outward by .001mm. No guessed free-floating observer plane."
+          },
+          "supersededTextureRegistration": {
+            "file": "observed-back-m5-relief.webp",
+            "sourceId": "u236-photo-11-recheck-20261202",
+            "sourceArchiveName": "u236-photo-11.jpg",
+            "sourceSha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+            "cropXYXY": [
+              620,
+              735,
+              990,
+              970
+            ],
+            "bodyPixelBox": [
+              368,
+              505,
+              1235,
+              1090
+            ],
+            "sizeMm": [
+              10.242214532871973,
+              6.427350427350428
+            ],
+            "centerRootMm": [
+              -0.09688581314878893,
+              12.015,
+              6.495726495726496
+            ],
+            "rotation": [
+              -1.5707963267948966,
+              0,
+              3.141592653589793
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "outputSha256": "f4fb591541dddf9e72f463ca61ae1b521ff4a1558cfcc3d580d8a74dfc4d32d2",
+            "alphaRule": "Within fixed ownM5ROI, meanRGB<200, retaintwo largestcomponents; no generatedglyph/colorpixels.",
+            "depthClaim": "Initialsource XYregistration only. Nextmandatoryconformstep replaces this temporaryplane with actualvisible nativecase faces; not a new caseplate."
+          },
+          "scope": "Case colour/material observation only; no new physical case plate or guessed M5 machining."
+        },
+        "historicalStagePendingClaims": [
+          "Actualnormalfactorysourceposition/4mouth finiteviews and 0..1carrier/reset.",
+          "Owncommercial native curvedfunnel/visiblewindow mustreview directly from ownCAD sections; do notadd unsupportedopaque fillers.",
+          "RGBnotch observation andpaperUV/nativeface fit; existing finiteboard/LTRpackage/sourceRGB mustindependentlyverify, not copyENV.",
+          "Fullmouthlocal/sourcepixel registration andincludedBridge front/back sourcebound viewing paths mayneedfurtherrefinement.",
+          "Independentrebuild/artifactclosure, exactsourceKB/indexafter, andstrictbeforeguards pending."
+        ],
+        "currentOwnNativeCheck": {
+          "itemId": "m5stack-chain-dlight-u236",
+          "nativeSourceStlSha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+          "nativeParts": [
+            {
+              "part": "case-body-native",
+              "sourceRawFaceCount": 3044,
+              "matrixRows": [
+                [
+                  -1.0,
+                  0.0,
+                  0.0,
+                  253.5336685180664
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  11.996872528921813
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  4.594933986663818
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "sourceUniqueVertexMaxErrorMm": 0.0,
+              "oldPartBytesExact": true
+            },
+            {
+              "part": "case-cap-native",
+              "sourceRawFaceCount": 800,
+              "matrixRows": [
+                [
+                  -1.0,
+                  0.0,
+                  0.0,
+                  253.5336685180664
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  11.996872528921813
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  4.594933986663818
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "sourceUniqueVertexMaxErrorMm": 0.0,
+              "oldPartBytesExact": true
+            }
+          ],
+          "nativeTriangleTotal": 3844,
+          "oldNativeBinaryPrefixBytes": 276768,
+          "frameEvidence": "Ownfrontphoto9 labelINleft/OUTright atfront-Y, ownbackphoto8 greytriangle+X andphoto11M5back+Y; existingnativeCAD framecorrect, not U227relatedlower fix.",
+          "nativeApertureSectionsMm": [
+            {
+              "zMm": 12.502,
+              "nativeApertureBoundsMm": [
+                -3.40005,
+                -2.39935,
+                3.40004,
+                2.40071
+              ],
+              "nativeApertureWidthHeightMm": [
+                6.80009,
+                4.80006
+              ],
+              "areaMm2": 32.3907543945
+            },
+            {
+              "zMm": 12.505,
+              "nativeApertureBoundsMm": [
+                -3.40016,
+                -2.39945,
+                3.40014,
+                2.40081
+              ],
+              "nativeApertureWidthHeightMm": [
+                6.8003,
+                4.80026
+              ],
+              "areaMm2": 32.393137381049996
+            },
+            {
+              "zMm": 13.4,
+              "nativeApertureBoundsMm": [
+                -3.82883,
+                -2.82755,
+                3.82881,
+                2.82968
+              ],
+              "nativeApertureWidthHeightMm": [
+                7.65764,
+                5.65723
+              ],
+              "areaMm2": 42.52982433879998
+            },
+            {
+              "zMm": 14.8,
+              "nativeApertureBoundsMm": [
+                -5.27858,
+                -4.27699,
+                5.27856,
+                4.27972
+              ],
+              "nativeApertureWidthHeightMm": [
+                10.55714,
+                8.556709999999999
+              ],
+              "areaMm2": 85.04751826789997
+            },
+            {
+              "zMm": 15.8,
+              "nativeApertureBoundsMm": [
+                -6.31411,
+                -5.31231,
+                6.31409,
+                5.31547
+              ],
+              "nativeApertureWidthHeightMm": [
+                12.6282,
+                10.627780000000001
+              ],
+              "areaMm2": 123.27254419735
+            }
+          ],
+          "ownMeasuredMinimumAt12_502Mm": [
+            6.80009,
+            4.80006
+          ],
+          "noAddedWhiteFiller": true,
+          "includedBridgeSource": "One providedBridge, independentlydisplayed at32/22 layout; twofemale mouthaliases readOnly, not extraCPU/physicalexecutionports.",
+          "limits": "Own native sourceface/matrix byteidentity exact. New source-observation depths and Bridge viewing travel remain authored, not mechanicalrelease certification."
+        },
+        "currentReviewedVisibleScope": {
+          "status": "BOUNDED_OWN_SOURCE_VISIBLE_REVIEW_WITH_DERIVED_DEPTH_BIAS_LIMIT",
+          "photographedScope": "Own top/front/back/bottom/INend, native3844face shell and continuous6.8x4.8minimumfunnel, finiteLTR/board/sourceRGB, completefrontcaption, M5 nativeconformalcolour, four lowerwindows/sixbores, two downwardChainmouths, andoneprovidedBridge/two readonlyfemale mouths.",
+          "knownVisibleGeometryMissingWithinReviewedPhotographedScope": [],
+          "rendererNegative": "Actualf54 derivedphoto-surface factor-1/units-2 andlabel factor-2/units-4 cause169strict4x4sampled rasterdifferences. All16subrays are non-own firstvisible.35pixels have16ownintersections;134havepartialownintersections. All actualownintersections liebehind neareropaquesurfaces(nativecase orsensorpackage); missingownintersections carryno depthclaim. Those actualoccluded fragments mustremainoccluded. Per-face factor0 diagnostic preservesconstantunits andeliminatesall169 differences. Not adopted. Do not callallrenderfitpassed.",
+          "limits": [
+            "Mouth/photoXY registration±.4mm, lowerwindowdepth±.5mm, INgraydepth±.6mm, bottomobservedfragmentdepth±2mm are authored conservative estimates, not vendorassemblytolerances.",
+            "Finite8x6board existingdepth/installedLTRheight are photo-registered estimates. Own LTR-308ALS-01 outline drawing2x2x.7mm hasgeneral±.2mm legend; sourcepackageenvelope unchanged. InstalledZ is authored registration, not measuredassemblyheight.",
+            "Inspection +/-Z24mm main andBridge+18/-12mm follows sourcecase/PCBplanes as viewingseparation; travel/release/linkagehidden unknown, not demonstratedphysicaldisassembly.",
+            "Endphoto10 andside12 are identicalbodies, not proof of oppositeendgraycontent; no mirroredhidden clip.",
+            "One providedBridge only; two female mouths readonlyoutsidegraph, not extraCPU, pin1 proof, routing or electricalexecution.",
+            "HiddenfullPCB/contact/mount/BOM and firmwarebehavior remain separateunknowns, not grounds to erasebounded visible-source results."
+          ],
+          "strictRayInterpretation": {
+            "strictPixels": 169,
+            "all16OwnIntersectionPixels": 35,
+            "partialOwnIntersectionPixels": 134,
+            "noDepthAssertionForMissedOwnPatchRays": true,
+            "allExistingOwnIntersectionsBehindFirstOpaqueSurface": true,
+            "nearerSurfacesIncludeSensorPackage": true,
+            "originalNumericDataUnchanged": true
+          }
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "u236-included-resources-photo-recheck-20261202",
+        "u236-oblique-photo-recheck-20261202",
+        "u236-photo-4-recheck-20261202",
+        "u236-back-photo-recheck-20261202",
+        "u236-rgb-side-photo-recheck-20261202",
+        "u236-port-side-photo-recheck-20261202",
+        "u236-dimensions-recheck-20261202",
+        "u236-photo-11-recheck-20261202",
+        "u236-photo-10-recheck-20261202",
+        "u236-bridge-back-photo-recheck-20261202"
+      ],
+      "method": "Own native STLrawFaceIndices/source matrices checked directly; preserveoriginal3844triangles andbinaryprefix. RegisterobservedRGB to own top/front/back/bottom/INend andnativeface/seam; distinguishtwo mainmouths fromtwo includedkit readonlyobservations. Recordsamecamera standardGPU depthnegatives andindependentper-face diagnostics withoutchangingdata orpermissions.",
+      "uncertainty": "Own nativevertex identity exact; photoXY±.4mm, observeddepth±.5/.6/2mm and viewingtravel are authored estimates as individuallydeclared, not manufacturertolerances. Own LTRpackage2x2x.7mm anddrawinggeneral±.2mm are sourcefacts; installedheight remainsauthoredregistration. Renderingnegative remains pendinggenericreview; hiddenfullBOM/mating/firmware notclaimed."
+    },
+    {
+      "id": "u236-frozen-source-observation-model-binding-20261202",
+      "label": "本SKU来源观察与派生模型及全部原始文件闭包绑定",
+      "value": {
+        "kind": "project-derived-model-binding-not-manufacturer-raw-asset",
+        "finalModelSha256": "40298cce124b2cef3bdf98eb2bf31b45592c5e25790b2fc523055363358c552f",
+        "finalLoaderAssets": [
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/model.json",
+            "sha256": "40298cce124b2cef3bdf98eb2bf31b45592c5e25790b2fc523055363358c552f",
+            "bytes": 279213
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/model-plan.json",
+            "sha256": "51e0b38a4807ee3fcff9aef99c4a23c1e2a67ad7e313590dc39677777bc968b6",
+            "bytes": 818821
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/geometry.bin",
+            "sha256": "907be5e1e6f1ff62574608ebf19902df65f6cae0e5306551daea1f8f005a82ad",
+            "bytes": 320904
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/rgb-side-paper-complete.webp",
+            "sha256": "65e21b9d15395ac37946fa0b48c37649773f649985e1b2f8035c48a7393bbdf6",
+            "bytes": 41690
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/observed-back-m5-relief.webp",
+            "sha256": "f4fb591541dddf9e72f463ca61ae1b521ff4a1558cfcc3d580d8a74dfc4d32d2",
+            "bytes": 35674
+          }
+        ],
+        "artifactClosure": [
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/Chain_DLight.stl",
+            "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+            "bytes": 384484,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/Chain_DLight.stl"
+            },
+            "modelDeclaredSha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/Chain_DLight_20260811.pdf",
+            "sha256": "83058fa9e950365f2bd2483dc7a513fe272b4658bba1a5f0c483d8058608265f",
+            "bytes": 385911,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/Chain_DLight_20260811.pdf"
+            },
+            "modelDeclaredSha256": "83058fa9e950365f2bd2483dc7a513fe272b4658bba1a5f0c483d8058608265f",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/Chain_DLight_model_size.pdf",
+            "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+            "bytes": 91426,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/Chain_DLight_model_size.pdf"
+            },
+            "modelDeclaredSha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/LICENSE-M5Stack.txt",
+            "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "bytes": 1063,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/LICENSE-M5Stack.txt"
+            },
+            "modelDeclaredSha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/LTR-308ALS-01_datasheet.pdf",
+            "sha256": "7a08d358c45cd4e12034083b00e29c8b58546ecd442f241ec129bad9204ea75d",
+            "bytes": 909103,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/LTR-308ALS-01_datasheet.pdf"
+            },
+            "modelDeclaredSha256": "7a08d358c45cd4e12034083b00e29c8b58546ecd442f241ec129bad9204ea75d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/M5Stack-Chain-DLight-Protocol-V1-CN.pdf",
+            "sha256": "8da065c4e106df52c1748c50f597a4cbbffe263e9cb836efde9d40c125a656de",
+            "bytes": 660771,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/M5Stack-Chain-DLight-Protocol-V1-CN.pdf"
+            },
+            "modelDeclaredSha256": "8da065c4e106df52c1748c50f597a4cbbffe263e9cb836efde9d40c125a656de",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/geometry.bin",
+            "sha256": "907be5e1e6f1ff62574608ebf19902df65f6cae0e5306551daea1f8f005a82ad",
+            "bytes": 320904,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "49d200dca1aac30c74ed0a22ee4eefe82fcb2ce9",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u236/platform/assets/m5stack-chain-dlight-u236/geometry.bin"
+            },
+            "modelDeclaredSha256": "907be5e1e6f1ff62574608ebf19902df65f6cae0e5306551daea1f8f005a82ad",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/included-bridge-geometry-snapshot.json",
+            "sha256": "7c251ae842063affddfeb0046d7f87df99fa3f07419bce180587c2a3b26c54cc",
+            "bytes": 53276,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/included-bridge-geometry-snapshot.json"
+            },
+            "modelDeclaredSha256": "7c251ae842063affddfeb0046d7f87df99fa3f07419bce180587c2a3b26c54cc",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/included-bridge-reference-back-photo.webp",
+            "sha256": "62bb7aa4cc2904cadd54d9a97dcbecd10b313acb98aae7fe8deb1f1e322801d3",
+            "bytes": 47758,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/included-bridge-reference-back-photo.webp"
+            },
+            "modelDeclaredSha256": "62bb7aa4cc2904cadd54d9a97dcbecd10b313acb98aae7fe8deb1f1e322801d3",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/included-bridge-reference-front-photo.webp",
+            "sha256": "09754b75678e28e0e57bf91e3ecf1673719c6b845bd1fb143ed37e6fd89f7300",
+            "bytes": 28640,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/included-bridge-reference-front-photo.webp"
+            },
+            "modelDeclaredSha256": "09754b75678e28e0e57bf91e3ecf1673719c6b845bd1fb143ed37e6fd89f7300",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/official-docs-extract.json",
+            "sha256": "d5a207395ed433ac6b9b3b31a05d9495808fdeeb22b3604c9b706a11b1d39bf0",
+            "bytes": 3155,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/official-docs-extract.json"
+            },
+            "modelDeclaredSha256": "d5a207395ed433ac6b9b3b31a05d9495808fdeeb22b3604c9b706a11b1d39bf0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-1.jpg",
+            "sha256": "dcea10cb1ccd839e00bc36f4364db4ead2dd90b695013ddf01579b4eece5682d",
+            "bytes": 720894,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-1.jpg"
+            },
+            "modelDeclaredSha256": "dcea10cb1ccd839e00bc36f4364db4ead2dd90b695013ddf01579b4eece5682d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-10.jpg",
+            "sha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+            "bytes": 248176,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-10.jpg"
+            },
+            "modelDeclaredSha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-11.jpg",
+            "sha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+            "bytes": 266648,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-11.jpg"
+            },
+            "modelDeclaredSha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-12.jpg",
+            "sha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+            "bytes": 248176,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-12.jpg"
+            },
+            "modelDeclaredSha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-2.jpg",
+            "sha256": "a313fc21f681eef9322776883836b72161c4957c7a9f845a9059c3675f526e8e",
+            "bytes": 229460,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-2.jpg"
+            },
+            "modelDeclaredSha256": "a313fc21f681eef9322776883836b72161c4957c7a9f845a9059c3675f526e8e",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-4.jpg",
+            "sha256": "a85942c6dfa0ed7654c9c11bfc7e7ecc333f04910883c8201417eadbe170c7db",
+            "bytes": 332941,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-4.jpg"
+            },
+            "modelDeclaredSha256": "a85942c6dfa0ed7654c9c11bfc7e7ecc333f04910883c8201417eadbe170c7db",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-5.jpg",
+            "sha256": "ff341496010374aed6449b1cac0ac4697eb034bcd6458347cf755fec1e93b24d",
+            "bytes": 347386,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-5.jpg"
+            },
+            "modelDeclaredSha256": "ff341496010374aed6449b1cac0ac4697eb034bcd6458347cf755fec1e93b24d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-6.jpg",
+            "sha256": "ccc04a984694577bc34972379f9d6282796848fc7e2b4640b2472032e8f91e33",
+            "bytes": 292012,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-6.jpg"
+            },
+            "modelDeclaredSha256": "ccc04a984694577bc34972379f9d6282796848fc7e2b4640b2472032e8f91e33",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-7.jpg",
+            "sha256": "42e708bd50e2d2d8a0deacf892bcd5780119348af83c439a5ad6edb1cece46cc",
+            "bytes": 243176,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-7.jpg"
+            },
+            "modelDeclaredSha256": "42e708bd50e2d2d8a0deacf892bcd5780119348af83c439a5ad6edb1cece46cc",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-8.jpg",
+            "sha256": "2492823ca3f98c563411ebe754e0c5f365fe3e4b22b8aa8915342ab2772af0df",
+            "bytes": 327025,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-8.jpg"
+            },
+            "modelDeclaredSha256": "2492823ca3f98c563411ebe754e0c5f365fe3e4b22b8aa8915342ab2772af0df",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-9.jpg",
+            "sha256": "3245bf050d0ac8255f70519c4c8aa75ae7911a0bfcaec132ce886ec3b956d124",
+            "bytes": 254184,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "e6977a60a28c5e2273d4c8bd27ea0b618b6bb609",
+              "materialCommit": "0e13db5e23a1d9598e302a991bed1c2d6186f77f",
+              "path": "web/platform/assets/m5stack-chain-dlight-u236/photo-9.jpg"
+            },
+            "modelDeclaredSha256": "3245bf050d0ac8255f70519c4c8aa75ae7911a0bfcaec132ce886ec3b956d124",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/model-plan.json",
+            "sha256": "51e0b38a4807ee3fcff9aef99c4a23c1e2a67ad7e313590dc39677777bc968b6",
+            "bytes": 818821,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "49d200dca1aac30c74ed0a22ee4eefe82fcb2ce9",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u236/platform/assets/m5stack-chain-dlight-u236/model-plan.json"
+            },
+            "modelDeclaredSha256": "51e0b38a4807ee3fcff9aef99c4a23c1e2a67ad7e313590dc39677777bc968b6",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/rgb-side-paper-complete.webp",
+            "sha256": "65e21b9d15395ac37946fa0b48c37649773f649985e1b2f8035c48a7393bbdf6",
+            "bytes": 41690,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "49d200dca1aac30c74ed0a22ee4eefe82fcb2ce9",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u236/platform/assets/m5stack-chain-dlight-u236/rgb-side-paper-complete.webp"
+            },
+            "modelDeclaredSha256": "65e21b9d15395ac37946fa0b48c37649773f649985e1b2f8035c48a7393bbdf6",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-chain-dlight-u236/observed-back-m5-relief.webp",
+            "sha256": "f4fb591541dddf9e72f463ca61ae1b521ff4a1558cfcc3d580d8a74dfc4d32d2",
+            "bytes": 35674,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "49d200dca1aac30c74ed0a22ee4eefe82fcb2ce9",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-u236/platform/assets/m5stack-chain-dlight-u236/observed-back-m5-relief.webp"
+            },
+            "modelDeclaredSha256": "f4fb591541dddf9e72f463ca61ae1b521ff4a1558cfcc3d580d8a74dfc4d32d2",
+            "matches": true
+          }
+        ],
+        "sourcePlans": [
+          {
+            "path": "inputs/u236-change-plan.json",
+            "sha256": "4825ade6c7d746876d5c56595f4212dc1f78c4d949204e6ebf6518b49f9d19da",
+            "bytes": 120117,
+            "commit": "49d200dca1aac30c74ed0a22ee4eefe82fcb2ce9",
+            "originalPath": "docs/platform/evidence/ports-m5stack-20261201/u236-change-plan.json"
+          }
+        ],
+        "currentHeadSemantics": "Current project-derived loader binding supersedes earlier current-model snapshot claims only. All older source measurements/facts/runtime/rawassets remain unchanged as historical receipts.",
+        "frozenObservationFactIds": [
+          "u236-source-bound-visible-mouth-carrier-review-20261202"
+        ],
+        "negativeResults": [
+          "u236-visible-derived-depth-diagnostic-manifest.json",
+          "u236-observed-surfaces-gpu-summary-draft.json"
+        ],
+        "evidenceCorrection": null,
+        "newElectricalOrRuntimePermission": false,
+        "requiredSharedFactorySha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21",
+        "sharedCandidateCentrallyAdopted": false,
+        "actualRuntimeSources": [
+          {
+            "path": "web/platform/app.js",
+            "bytes": 129362,
+            "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+          },
+          {
+            "path": "web/platform/accessory-view.js",
+            "bytes": 6757,
+            "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+          },
+          {
+            "path": "web/platform/assembly.js",
+            "bytes": 21498,
+            "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+          },
+          {
+            "path": "web/platform/assembly-picker.js",
+            "bytes": 6305,
+            "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+          },
+          {
+            "path": "web/platform/assembly-preview.js",
+            "bytes": 33662,
+            "sha256": "254f4815026d17e3d00d2d6aa6253d6735ee5816943392143b31387b44dc7028"
+          },
+          {
+            "path": "web/platform/scene-view.js",
+            "bytes": 62570,
+            "sha256": "af949f2cfb2151c1be05c586cbfa210a1f6d0adfc7a10096feebe8306253a917"
+          },
+          {
+            "path": "web/platform/viewer-camera.js",
+            "bytes": 14170,
+            "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+          },
+          {
+            "path": "web/platform/scene-interaction.js",
+            "bytes": 9124,
+            "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+          },
+          {
+            "path": "web/platform/manufacturer-model.js",
+            "bytes": 41973,
+            "sha256": "f54aad6ba58ce4711accd0421e80106b48eb9367129772e463be2bac9d15cd21"
+          },
+          {
+            "path": "web/platform/model-port-anchors.js",
+            "bytes": 3352,
+            "sha256": "7c3fe54697dc1979320d9e510c27f205ae0a8ca4b958522560cbf936b1831ef5"
+          },
+          {
+            "path": "web/platform/model-inspection.js",
+            "bytes": 5450,
+            "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+          },
+          {
+            "path": "web/platform/brand-assets.js",
+            "bytes": 11546,
+            "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+          },
+          {
+            "path": "web/platform/brand-asset-config.js",
+            "bytes": 119,
+            "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+          }
+        ],
+        "userVisualScope": "Source-bound model andphysicalmouth observations plus retainedactualvisible/estimated limitations. Pin1, firmwareexecution or manufacturingcertification are separate scopes, not prerequisites for visualtaskcompletion."
+      },
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "u236-included-resources-photo-recheck-20261202",
+        "u236-oblique-photo-recheck-20261202",
+        "u236-photo-4-recheck-20261202",
+        "u236-back-photo-recheck-20261202",
+        "u236-rgb-side-photo-recheck-20261202",
+        "u236-port-side-photo-recheck-20261202",
+        "u236-dimensions-recheck-20261202",
+        "u236-photo-11-recheck-20261202",
+        "u236-photo-10-recheck-20261202",
+        "u236-bridge-back-photo-recheck-20261202"
+      ],
+      "method": "ComputeSHA256 andbytes of exactfixedcommit loaderfiles andeverymodel.artifacts reference, inheritingunchangedfiles onlyfrom coree6977a60 pinnedM5material objects. Bindprojectderived observationmetadata to primarymanufacturer capture IDs; no derivedmodel insertedin rawassets.",
+      "uncertainty": "Cryptographicbyteidentity exact; numericgeometry/photo uncertainty remains in individualfrozen facts. No physicalmanufacturingtolerance or firmwareexecution measurement asserted."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "physical-pin1",
+      "label": "每口物理pin1/镜像/制造插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "back-photo",
+        "photo-4",
+        "port-side-photo"
+      ]
+    },
+    {
+      "id": "power-budget",
+      "label": "多模块供电总预算/实机级联限制",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "hidden-board",
+      "label": "完整板形/层叠/连接与固定",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "front-photo",
+        "schematic",
+        "manufacturer-cad"
+      ]
+    },
+    {
+      "id": "rgb-physical",
+      "label": "窄槽内RGB实际封装细节/光学",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "front-photo",
+        "oblique-photo"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "manufacturer-cad-license",
+      "title": "U236 manufacturer-cad-license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "kind": "license",
+      "status": "fetched",
+      "archiveName": "LICENSE-M5Stack.txt",
+      "fetchedAt": "2026-11-27T12:00:57Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:57.557859+00:00",
+      "mediaType": "text/plain",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "notes": "{\"originalRecord\": {\"id\": \"manufacturer-cad-license\", \"kind\": \"license\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE\", \"file\": \"LICENSE-M5Stack.txt\", \"revision\": \"98f478a296bf1cd28f1adf86e13a711c9ebe02fa\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:57.557859+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE\", \"mediaType\": \"text/plain\", \"bytes\": 1063, \"sha256\": \"44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea\", \"archiveName\": \"LICENSE-M5Stack.txt\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE"
+    },
+    {
+      "id": "included-resources-photo",
+      "title": "U236 included-resources-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_01.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-1.jpg",
+      "fetchedAt": "2026-11-27T12:00:37Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:37.117730+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "dcea10cb1ccd839e00bc36f4364db4ead2dd90b695013ddf01579b4eece5682d",
+      "bytes": 720894,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-1\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_01.jpg\", \"file\": \"U236/photo-1.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:37.117730+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_01.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 720894, \"sha256\": \"dcea10cb1ccd839e00bc36f4364db4ead2dd90b695013ddf01579b4eece5682d\", \"archiveName\": \"photo-1.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_01.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "title": "U236 oblique-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_02.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-2.jpg",
+      "fetchedAt": "2026-11-27T12:00:37Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:37.310154+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "a313fc21f681eef9322776883836b72161c4957c7a9f845a9059c3675f526e8e",
+      "bytes": 229460,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-2\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_02.jpg\", \"file\": \"U236/photo-2.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:37.310154+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_02.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 229460, \"sha256\": \"a313fc21f681eef9322776883836b72161c4957c7a9f845a9059c3675f526e8e\", \"archiveName\": \"photo-2.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_02.jpg"
+    },
+    {
+      "id": "photo-4",
+      "title": "U236 photo-4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_04.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-4.jpg",
+      "fetchedAt": "2026-11-27T12:00:43Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:43.381390+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "a85942c6dfa0ed7654c9c11bfc7e7ecc333f04910883c8201417eadbe170c7db",
+      "bytes": 332941,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-4\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_04.jpg\", \"file\": \"U236/photo-4.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:43.381390+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_04.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 332941, \"sha256\": \"a85942c6dfa0ed7654c9c11bfc7e7ecc333f04910883c8201417eadbe170c7db\", \"archiveName\": \"photo-4.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_04.jpg"
+    },
+    {
+      "id": "photo-5",
+      "title": "U236 photo-5",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_05.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-5.jpg",
+      "fetchedAt": "2026-11-27T12:00:43Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:43.399527+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "ff341496010374aed6449b1cac0ac4697eb034bcd6458347cf755fec1e93b24d",
+      "bytes": 347386,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-5\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_05.jpg\", \"file\": \"U236/photo-5.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:43.399527+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_05.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 347386, \"sha256\": \"ff341496010374aed6449b1cac0ac4697eb034bcd6458347cf755fec1e93b24d\", \"archiveName\": \"photo-5.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_05.jpg"
+    },
+    {
+      "id": "photo-6",
+      "title": "U236 photo-6",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_06.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-6.jpg",
+      "fetchedAt": "2026-11-27T12:00:43Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:43.589815+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "ccc04a984694577bc34972379f9d6282796848fc7e2b4640b2472032e8f91e33",
+      "bytes": 292012,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-6\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_06.jpg\", \"file\": \"U236/photo-6.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:43.589815+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_06.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 292012, \"sha256\": \"ccc04a984694577bc34972379f9d6282796848fc7e2b4640b2472032e8f91e33\", \"archiveName\": \"photo-6.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_06.jpg"
+    },
+    {
+      "id": "front-photo",
+      "title": "U236 front-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_07.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-7.jpg",
+      "fetchedAt": "2026-11-27T12:00:43Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:43.682021+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "42e708bd50e2d2d8a0deacf892bcd5780119348af83c439a5ad6edb1cece46cc",
+      "bytes": 243176,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-7\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_07.jpg\", \"file\": \"U236/photo-7.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:43.682021+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_07.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 243176, \"sha256\": \"42e708bd50e2d2d8a0deacf892bcd5780119348af83c439a5ad6edb1cece46cc\", \"archiveName\": \"photo-7.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_07.jpg"
+    },
+    {
+      "id": "back-photo",
+      "title": "U236 back-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_08.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-8.jpg",
+      "fetchedAt": "2026-11-27T12:00:43Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:43.707158+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "2492823ca3f98c563411ebe754e0c5f365fe3e4b22b8aa8915342ab2772af0df",
+      "bytes": 327025,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-8\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_08.jpg\", \"file\": \"U236/photo-8.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:43.707158+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_08.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 327025, \"sha256\": \"2492823ca3f98c563411ebe754e0c5f365fe3e4b22b8aa8915342ab2772af0df\", \"archiveName\": \"photo-8.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_08.jpg"
+    },
+    {
+      "id": "rgb-side-photo",
+      "title": "U236 rgb-side-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_09.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-9.jpg",
+      "fetchedAt": "2026-11-27T12:00:44Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:44.409184+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "3245bf050d0ac8255f70519c4c8aa75ae7911a0bfcaec132ce886ec3b956d124",
+      "bytes": 254184,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-9\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_09.jpg\", \"file\": \"U236/photo-9.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:44.409184+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_09.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 254184, \"sha256\": \"3245bf050d0ac8255f70519c4c8aa75ae7911a0bfcaec132ce886ec3b956d124\", \"archiveName\": \"photo-9.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_09.jpg"
+    },
+    {
+      "id": "photo-10",
+      "title": "U236 photo-10",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_10.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-10.jpg",
+      "fetchedAt": "2026-11-27T12:00:50Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:50.633426+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+      "bytes": 248176,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-10\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_10.jpg\", \"file\": \"U236/photo-10.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:50.633426+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_10.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 248176, \"sha256\": \"e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5\", \"archiveName\": \"photo-10.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_10.jpg"
+    },
+    {
+      "id": "photo-11",
+      "title": "U236 photo-11",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_11.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-11.jpg",
+      "fetchedAt": "2026-11-27T12:00:50Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:50.645169+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+      "bytes": 266648,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-11\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_11.jpg\", \"file\": \"U236/photo-11.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:50.645169+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_11.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 266648, \"sha256\": \"6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be\", \"archiveName\": \"photo-11.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_11.jpg"
+    },
+    {
+      "id": "port-side-photo",
+      "title": "U236 port-side-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_12.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "archiveName": "photo-12.jpg",
+      "fetchedAt": "2026-11-27T12:00:50Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:50.689262+00:00",
+      "mediaType": "image/jpeg",
+      "sha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+      "bytes": 248176,
+      "notes": "{\"originalRecord\": {\"id\": \"photo-12\", \"sku\": \"U236\", \"kind\": \"product-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_12.jpg\", \"file\": \"U236/photo-12.jpg\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:50.689262+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_12.jpg\", \"mediaType\": \"image/jpeg\", \"bytes\": 248176, \"sha256\": \"e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5\", \"archiveName\": \"photo-12.jpg\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_12.jpg"
+    },
+    {
+      "id": "schematic",
+      "title": "U236 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_20260811.pdf",
+      "kind": "official-pdf",
+      "status": "fetched",
+      "archiveName": "Chain_DLight_20260811.pdf",
+      "fetchedAt": "2026-11-27T12:00:50Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:50.745486+00:00",
+      "mediaType": "application/pdf",
+      "sha256": "83058fa9e950365f2bd2483dc7a513fe272b4658bba1a5f0c483d8058608265f",
+      "bytes": 385911,
+      "notes": "{\"originalRecord\": {\"id\": \"schematic\", \"sku\": \"U236\", \"kind\": \"official-pdf\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_20260811.pdf\", \"file\": \"U236/Chain_DLight_20260811.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:50.745486+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_20260811.pdf\", \"mediaType\": \"application/pdf\", \"bytes\": 385911, \"sha256\": \"83058fa9e950365f2bd2483dc7a513fe272b4658bba1a5f0c483d8058608265f\", \"archiveName\": \"Chain_DLight_20260811.pdf\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_20260811.pdf"
+    },
+    {
+      "id": "dimensions",
+      "title": "U236 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_model_size.pdf",
+      "kind": "official-pdf",
+      "status": "fetched",
+      "archiveName": "Chain_DLight_model_size.pdf",
+      "fetchedAt": "2026-11-27T12:00:50Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:50.780102+00:00",
+      "mediaType": "application/pdf",
+      "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+      "bytes": 91426,
+      "notes": "{\"originalRecord\": {\"id\": \"dimensions\", \"sku\": \"U236\", \"kind\": \"official-pdf\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_model_size.pdf\", \"file\": \"U236/Chain_DLight_model_size.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:50.780102+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_model_size.pdf\", \"mediaType\": \"application/pdf\", \"bytes\": 91426, \"sha256\": \"73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353\", \"archiveName\": \"Chain_DLight_model_size.pdf\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_model_size.pdf"
+    },
+    {
+      "id": "datasheet",
+      "title": "U236 datasheet",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/LTR-308ALS-01_datasheet.pdf",
+      "kind": "official-pdf",
+      "status": "fetched",
+      "archiveName": "LTR-308ALS-01_datasheet.pdf",
+      "fetchedAt": "2026-11-27T12:00:50Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:50.825623+00:00",
+      "mediaType": "application/pdf",
+      "sha256": "7a08d358c45cd4e12034083b00e29c8b58546ecd442f241ec129bad9204ea75d",
+      "bytes": 909103,
+      "notes": "{\"originalRecord\": {\"id\": \"datasheet\", \"sku\": \"U236\", \"kind\": \"official-pdf\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/LTR-308ALS-01_datasheet.pdf\", \"file\": \"U236/LTR-308ALS-01_datasheet.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:50.825623+00:00\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/LTR-308ALS-01_datasheet.pdf\", \"mediaType\": \"application/pdf\", \"bytes\": 909103, \"sha256\": \"7a08d358c45cd4e12034083b00e29c8b58546ecd442f241ec129bad9204ea75d\", \"archiveName\": \"LTR-308ALS-01_datasheet.pdf\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/LTR-308ALS-01_datasheet.pdf"
+    },
+    {
+      "id": "manufacturer-cad",
+      "title": "U236 manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U236_Chain_DLight/Structures/Chain_DLight.stl",
+      "kind": "manufacturer-cad",
+      "status": "fetched",
+      "archiveName": "Chain_DLight.stl",
+      "fetchedAt": "2026-11-27T12:00:57Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:00:57.512003+00:00",
+      "mediaType": "application/octet-stream",
+      "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+      "bytes": 384484,
+      "notes": "{\"originalRecord\": {\"id\": \"manufacturer-cad\", \"sku\": \"U236\", \"kind\": \"manufacturer-cad\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U236_Chain_DLight/Structures/Chain_DLight.stl\", \"file\": \"U236/Chain_DLight.stl\", \"revision\": \"98f478a296bf1cd28f1adf86e13a711c9ebe02fa\", \"gitBlob\": \"fdd585c45004600b184287a307c4c0dc57eea193\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:00:57.512003+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U236_Chain_DLight/Structures/Chain_DLight.stl\", \"mediaType\": \"application/octet-stream\", \"bytes\": 384484, \"sha256\": \"8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0\", \"archiveName\": \"Chain_DLight.stl\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U236_Chain_DLight/Structures/Chain_DLight.stl"
+    },
+    {
+      "id": "official-docs",
+      "title": "U236 official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/U236",
+      "kind": "manufacturer-source",
+      "status": "fetched",
+      "archiveName": "source-official-docs.html",
+      "fetchedAt": "2026-11-27T11:57:25Z",
+      "acquisitionTimestampOriginal": "2026-11-27T11:57:25.797256+00:00",
+      "mediaType": "text/html",
+      "sha256": "535614cc1cc29daa5aeef442bcca1e84dd8bd3fc734666858751429fac2d7197",
+      "bytes": 142517,
+      "notes": "{\"originalRecord\": {\"id\": \"official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/U236\", \"resolvedUrl\": \"https://docs.m5stack.com/en/chain/Chain_DLight\", \"fetchedAt\": \"2026-11-27T11:57:25.797256+00:00\", \"bytes\": 142517, \"sha256\": \"535614cc1cc29daa5aeef442bcca1e84dd8bd3fc734666858751429fac2d7197\", \"mediaType\": \"text/html\", \"status\": \"fetched\", \"title\": \"U236 official documentation\", \"retention\": \"HTTP identity retained; whole HTML not mirrored. Facts below are a derived summary.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_DLight"
+    },
+    {
+      "id": "firmware-driver-examples-dlight-example-dlight-example-ino",
+      "title": "U236 firmware-driver-examples-dlight_example-dlight_example.ino",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/DLight_Example/DLight_Example.ino",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "DLight_Example.ino",
+      "fetchedAt": "2026-11-27T12:29:20Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:20.208142+00:00",
+      "mediaType": "text/plain",
+      "sha256": "4b1a72d7997e8137c369d8ec23ae11483661ffb9b4ff8f8dc4fe1fc1ce0e6339",
+      "bytes": 12233,
+      "notes": "{\"originalRecord\": {\"id\": \"driver-examples-DLight_Example-DLight_Example.ino\", \"repository\": \"https://github.com/m5stack/M5Chain\", \"revision\": \"277dcfe84a5712ef1bb07299f923360c5482d107\", \"gitBlob\": \"c8daea3eb29440a34bd2bcbbbc4c675bea8e59be\", \"sourcePath\": \"examples/DLight_Example/DLight_Example.ino\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/DLight_Example/DLight_Example.ino\", \"file\": \"driver/examples/DLight_Example/DLight_Example.ino\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:20.208142+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/DLight_Example/DLight_Example.ino\", \"mediaType\": \"text/plain\", \"bytes\": 12233, \"sha256\": \"4b1a72d7997e8137c369d8ec23ae11483661ffb9b4ff8f8dc4fe1fc1ce0e6339\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/DLight_Example/DLight_Example.ino"
+    },
+    {
+      "id": "firmware-driver-src-chaindlight-chaindlight-cpp",
+      "title": "U236 firmware-driver-src-chaindlight-chaindlight.cpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.cpp",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "ChainDLight.cpp",
+      "fetchedAt": "2026-11-27T12:29:27Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:27.222176+00:00",
+      "mediaType": "text/plain",
+      "sha256": "876234865cca23bab32334bc66b02783a8d691dd45a4746bf372efd59322f87b",
+      "bytes": 18069,
+      "notes": "{\"originalRecord\": {\"id\": \"driver-src-ChainDLight-ChainDLight.cpp\", \"repository\": \"https://github.com/m5stack/M5Chain\", \"revision\": \"277dcfe84a5712ef1bb07299f923360c5482d107\", \"gitBlob\": \"c12b9e6daa61b1430ad1551c1cffaf00f9ad8f65\", \"sourcePath\": \"src/ChainDLight/ChainDLight.cpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.cpp\", \"file\": \"driver/src/ChainDLight/ChainDLight.cpp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:27.222176+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.cpp\", \"mediaType\": \"text/plain\", \"bytes\": 18069, \"sha256\": \"876234865cca23bab32334bc66b02783a8d691dd45a4746bf372efd59322f87b\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.cpp"
+    },
+    {
+      "id": "firmware-driver-src-chaindlight-chaindlight-hpp",
+      "title": "U236 firmware-driver-src-chaindlight-chaindlight.hpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.hpp",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "ChainDLight.hpp",
+      "fetchedAt": "2026-11-27T12:29:27Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:27.269829+00:00",
+      "mediaType": "text/plain",
+      "sha256": "d85903c9a5c6875bb8214bc476c322a8c8f947fb041f858d5c9059c93469432f",
+      "bytes": 15347,
+      "notes": "{\"originalRecord\": {\"id\": \"driver-src-ChainDLight-ChainDLight.hpp\", \"repository\": \"https://github.com/m5stack/M5Chain\", \"revision\": \"277dcfe84a5712ef1bb07299f923360c5482d107\", \"gitBlob\": \"465549bdd5ede84eafe54df62791b2ef9bde5987\", \"sourcePath\": \"src/ChainDLight/ChainDLight.hpp\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.hpp\", \"file\": \"driver/src/ChainDLight/ChainDLight.hpp\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:27.269829+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.hpp\", \"mediaType\": \"text/plain\", \"bytes\": 15347, \"sha256\": \"d85903c9a5c6875bb8214bc476c322a8c8f947fb041f858d5c9059c93469432f\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.hpp"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-readme-md",
+      "title": "U236 firmware-internal-firmware-chain-dlight-readme.md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/README.md",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "README.md",
+      "fetchedAt": "2026-11-27T12:29:33Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:33.201551+00:00",
+      "mediaType": "text/plain",
+      "sha256": "25c958cc0562d94d2bfd36f94e36967ffeaf4eb23a38a97aebf6cd7186ec599f",
+      "bytes": 180,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-README.md\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"eec3053a4943b7e336c06507fca26c497bdb44b7\", \"sourcePath\": \"Chain-DLight/README.md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/README.md\", \"file\": \"internal-firmware/Chain-DLight/README.md\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:33.201551+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/README.md\", \"mediaType\": \"text/plain\", \"bytes\": 180, \"sha256\": \"25c958cc0562d94d2bfd36f94e36967ffeaf4eb23a38a97aebf6cd7186ec599f\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/README.md"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-c",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-app-core-chain_function-base_function.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "base_function.c",
+      "fetchedAt": "2026-11-27T12:29:33Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:33.208946+00:00",
+      "mediaType": "text/plain",
+      "sha256": "1bef475eeb211fdcc23532f4e332ccc6b6c6cca8e2da1c6248ca7902cbd0a954",
+      "bytes": 15998,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-APP-Core-Chain_Function-base_function.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"f9a3c0cacba887f06b8ef8f1a381c1546de53439\", \"sourcePath\": \"Chain-DLight/code/APP/Core/Chain_Function/base_function.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.c\", \"file\": \"internal-firmware/Chain-DLight/code/APP/Core/Chain_Function/base_function.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:33.208946+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.c\", \"mediaType\": \"text/plain\", \"bytes\": 15998, \"sha256\": \"1bef475eeb211fdcc23532f4e332ccc6b6c6cca8e2da1c6248ca7902cbd0a954\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-h",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-app-core-chain_function-base_function.h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.h",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "base_function.h",
+      "fetchedAt": "2026-11-27T12:29:33Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:33.220825+00:00",
+      "mediaType": "text/plain",
+      "sha256": "6f08a31e3301f74dd8163fe67a1de3448e1e5caf39f5d4cda08d22b92044aa34",
+      "bytes": 5480,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-APP-Core-Chain_Function-base_function.h\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"64bd0a3f92d32faf62150e711f4ccb50301f3c56\", \"sourcePath\": \"Chain-DLight/code/APP/Core/Chain_Function/base_function.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.h\", \"file\": \"internal-firmware/Chain-DLight/code/APP/Core/Chain_Function/base_function.h\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:33.220825+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.h\", \"mediaType\": \"text/plain\", \"bytes\": 5480, \"sha256\": \"6f08a31e3301f74dd8163fe67a1de3448e1e5caf39f5d4cda08d22b92044aa34\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.h"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-c",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-app-core-chain_function-light_function.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "light_function.c",
+      "fetchedAt": "2026-11-27T12:29:33Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:33.228978+00:00",
+      "mediaType": "text/plain",
+      "sha256": "c833d0dffb44b3a307ceaa07fca0bb5e7b72c88d9db57a5b359371d1b2af62ac",
+      "bytes": 27379,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-APP-Core-Chain_Function-light_function.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"79398bbeafd77de3ffff229eb5dd578354163936\", \"sourcePath\": \"Chain-DLight/code/APP/Core/Chain_Function/light_function.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.c\", \"file\": \"internal-firmware/Chain-DLight/code/APP/Core/Chain_Function/light_function.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:33.228978+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.c\", \"mediaType\": \"text/plain\", \"bytes\": 27379, \"sha256\": \"c833d0dffb44b3a307ceaa07fca0bb5e7b72c88d9db57a5b359371d1b2af62ac\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-h",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-app-core-chain_function-light_function.h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.h",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "light_function.h",
+      "fetchedAt": "2026-11-27T12:29:40Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:40.078791+00:00",
+      "mediaType": "text/plain",
+      "sha256": "e3a1c4c24becfd1304985fb74b6ae70cb85f67db9d7f0e92f1080a1280afa60c",
+      "bytes": 3064,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-APP-Core-Chain_Function-light_function.h\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"761f4f32fb72a524ec2582a0dc509e986759e651\", \"sourcePath\": \"Chain-DLight/code/APP/Core/Chain_Function/light_function.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.h\", \"file\": \"internal-firmware/Chain-DLight/code/APP/Core/Chain_Function/light_function.h\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:40.078791+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.h\", \"mediaType\": \"text/plain\", \"bytes\": 3064, \"sha256\": \"e3a1c4c24becfd1304985fb74b6ae70cb85f67db9d7f0e92f1080a1280afa60c\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.h"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-c",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-app-core-sensor_function-light_sensor.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "light_sensor.c",
+      "fetchedAt": "2026-11-27T12:29:40Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:40.079441+00:00",
+      "mediaType": "text/plain",
+      "sha256": "361f8605745c82406f8c5977f9cf889697aba801ca1c2f842d105507477fd818",
+      "bytes": 12554,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-APP-Core-Sensor_Function-light_sensor.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"ab6467087826e26227f170a7755ced58d929d0bf\", \"sourcePath\": \"Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.c\", \"file\": \"internal-firmware/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:40.079441+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.c\", \"mediaType\": \"text/plain\", \"bytes\": 12554, \"sha256\": \"361f8605745c82406f8c5977f9cf889697aba801ca1c2f842d105507477fd818\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-h",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-app-core-sensor_function-light_sensor.h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.h",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "light_sensor.h",
+      "fetchedAt": "2026-11-27T12:29:40Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:40.122983+00:00",
+      "mediaType": "text/plain",
+      "sha256": "735fdd4557830dbe5198dda6371a161d07aab759337c756afa6e227bf0bfb482",
+      "bytes": 4721,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-APP-Core-Sensor_Function-light_sensor.h\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"61744a4d04e5ea9851b8530cca086539b83045b8\", \"sourcePath\": \"Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.h\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.h\", \"file\": \"internal-firmware/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.h\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:40.122983+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.h\", \"mediaType\": \"text/plain\", \"bytes\": 4721, \"sha256\": \"735fdd4557830dbe5198dda6371a161d07aab759337c756afa6e227bf0bfb482\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.h"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-app-core-src-main-c",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-app-core-src-main.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Src/main.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "main.c",
+      "fetchedAt": "2026-11-27T12:29:40Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:40.123597+00:00",
+      "mediaType": "text/plain",
+      "sha256": "39e66e10e7a4d11a16161b03a5b11a59ef0d8da846a1f5836c19a02858411070",
+      "bytes": 16040,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-APP-Core-Src-main.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"3573ea5eb7982d97b75070fa6040fe21cfff8895\", \"sourcePath\": \"Chain-DLight/code/APP/Core/Src/main.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Src/main.c\", \"file\": \"internal-firmware/Chain-DLight/code/APP/Core/Src/main.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:40.123597+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Src/main.c\", \"mediaType\": \"text/plain\", \"bytes\": 16040, \"sha256\": \"39e66e10e7a4d11a16161b03a5b11a59ef0d8da846a1f5836c19a02858411070\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Src/main.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-chain-iap-core-src-main-c",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-chain_iap-core-src-main.c",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/Chain_IAP/Core/Src/main.c",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "main.c",
+      "fetchedAt": "2026-11-27T12:29:45Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:45.571536+00:00",
+      "mediaType": "text/plain",
+      "sha256": "3e93634867e6720028c7418c7f432df57c051993fb95e604d6e559480ead5f42",
+      "bytes": 21913,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-Chain_IAP-Core-Src-main.c\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"6d7b687ed2e4e51f3aec726934e9719ed2bf11c4\", \"sourcePath\": \"Chain-DLight/code/Chain_IAP/Core/Src/main.c\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/Chain_IAP/Core/Src/main.c\", \"file\": \"internal-firmware/Chain-DLight/code/Chain_IAP/Core/Src/main.c\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:45.571536+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/Chain_IAP/Core/Src/main.c\", \"mediaType\": \"text/plain\", \"bytes\": 21913, \"sha256\": \"3e93634867e6720028c7418c7f432df57c051993fb95e604d6e559480ead5f42\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/Chain_IAP/Core/Src/main.c"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-code-readme-md",
+      "title": "U236 firmware-internal-firmware-chain-dlight-code-readme.md",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/README.md",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "README.md",
+      "fetchedAt": "2026-11-27T12:29:45Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:45.573341+00:00",
+      "mediaType": "text/plain",
+      "sha256": "3b46a54636879f3576068e9c2a39a6092d6552b42d59f82a20f8b8ff31951ef3",
+      "bytes": 1677,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-code-README.md\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"9bf0b06f6dbe9a88d50be7b85ae8c032d58a693f\", \"sourcePath\": \"Chain-DLight/code/README.md\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/README.md\", \"file\": \"internal-firmware/Chain-DLight/code/README.md\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:45.573341+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/README.md\", \"mediaType\": \"text/plain\", \"bytes\": 1677, \"sha256\": \"3b46a54636879f3576068e9c2a39a6092d6552b42d59f82a20f8b8ff31951ef3\", \"retention\": \"Exact HTTP identity and Git blob verified; original source text is not mirrored in public evidence.\"}, \"retention\": \"Original acquisition identity retained; intentionally not mirrored as a per-model local asset. No new HTTP.\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/README.md"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn-pdf",
+      "title": "U236 firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn.pdf",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf",
+      "kind": "manufacturer-firmware-or-protocol",
+      "status": "fetched",
+      "archiveName": "M5Stack-Chain-DLight-Protocol-V1-CN.pdf",
+      "fetchedAt": "2026-11-27T12:29:45Z",
+      "acquisitionTimestampOriginal": "2026-11-27T12:29:45.613152+00:00",
+      "mediaType": "application/octet-stream",
+      "sha256": "8da065c4e106df52c1748c50f597a4cbbffe263e9cb836efde9d40c125a656de",
+      "bytes": 660771,
+      "notes": "{\"originalRecord\": {\"id\": \"internal-firmware-Chain-DLight-protocol-M5Stack-Chain-DLight-Protocol-V1-CN.pdf\", \"repository\": \"https://github.com/m5stack/M5Chain-Series-Internal-FW\", \"revision\": \"421e922663bb4d3aad535cf8f24bd4e009fa608c\", \"gitBlob\": \"f9a42f06d187e03c1237f22e5ad41fdbeba60e31\", \"sourcePath\": \"Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf\", \"url\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf\", \"file\": \"internal-firmware/Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T12:29:45.613152+00:00\", \"resolvedUrl\": \"https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf\", \"mediaType\": \"application/octet-stream\", \"bytes\": 660771, \"sha256\": \"8da065c4e106df52c1748c50f597a4cbbffe263e9cb836efde9d40c125a656de\", \"archiveName\": \"M5Stack-Chain-DLight-Protocol-V1-CN.pdf\", \"retainedFor\": \"U236\"}, \"retention\": \"Exact unchanged original source body\", \"rights\": \"Manufacturer CAD originalMIT license retained; official photos/drawings retain original publisher copyright.\"}",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf"
+    },
+    {
+      "id": "bridge-official-docs",
+      "title": "M5Stack A155 official-docs",
+      "url": "https://docs.m5stack.com/en/accessory/converter/Chain_Bridge",
+      "resolvedUrl": "https://docs.m5stack.com/en/accessory/converter/Chain_Bridge",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:52:22Z",
+      "mediaType": "text/html; charset=UTF-8",
+      "bytes": 132291,
+      "sha256": "a72f9c774e552cb51be4bff56ee4639da881a1fb2a0ac310cdbbd7517108d7e8",
+      "archiveName": "included-bridge-A155-docs.html",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"official-docs\", \"title\": \"M5Stack A155 official-docs\", \"url\": \"https://docs.m5stack.com/en/accessory/converter/Chain_Bridge\", \"resolvedUrl\": \"https://docs.m5stack.com/en/accessory/converter/Chain_Bridge\", \"kind\": \"official-documentation\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:52:22Z\", \"mediaType\": \"text/html; charset=UTF-8\", \"bytes\": 132291, \"sha256\": \"a72f9c774e552cb51be4bff56ee4639da881a1fb2a0ac310cdbbd7517108d7e8\", \"archiveName\": \"A155-docs.html\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-docs\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:52:22.500110+00:00\\\", \\\"retention\\\": \\\"Acquisition identity only, raw HTML/store JSON intentionally not mirrored. Exact minimal technical tables retained.\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-official-store",
+      "title": "M5Stack A155 official-store",
+      "url": "https://shop.m5stack.com/products/chain-bridge-connector-for-chain-series.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/chain-bridge-connector-for-chain-series.json",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:52:21Z",
+      "mediaType": "application/json; charset=utf-8",
+      "bytes": 13319,
+      "sha256": "e4958455dab3caddf166e52284fb087881af2fad6a8d5d123723733d5523665b",
+      "archiveName": "included-bridge-A155-store.json",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"official-store\", \"title\": \"M5Stack A155 official-store\", \"url\": \"https://shop.m5stack.com/products/chain-bridge-connector-for-chain-series.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/chain-bridge-connector-for-chain-series.json\", \"kind\": \"official-documentation\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:52:21Z\", \"mediaType\": \"application/json; charset=utf-8\", \"bytes\": 13319, \"sha256\": \"e4958455dab3caddf166e52284fb087881af2fad6a8d5d123723733d5523665b\", \"archiveName\": \"A155-store.json\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-store\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:52:21.352989+00:00\\\", \\\"retention\\\": \\\"Acquisition identity only, raw HTML/store JSON intentionally not mirrored. Exact minimal technical tables retained.\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-included-resources-photo",
+      "title": "M5Stack A155 included-resources-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:04Z",
+      "mediaType": "image/webp",
+      "bytes": 132960,
+      "sha256": "b9f692a056424cb7b65d2290fab962029cac12141f663db14f77f2e23b85eb2a",
+      "archiveName": "included-bridge-reference-included-resources-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"included-resources-photo\", \"title\": \"M5Stack A155 included-resources-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:04Z\", \"mediaType\": \"image/webp\", \"bytes\": 132960, \"sha256\": \"b9f692a056424cb7b65d2290fab962029cac12141f663db14f77f2e23b85eb2a\", \"archiveName\": \"reference-included-resources-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-01\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:04.865016+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-back-oblique-photo",
+      "title": "M5Stack A155 back-oblique-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:04Z",
+      "mediaType": "image/webp",
+      "bytes": 32270,
+      "sha256": "04b17d13f4e71efadfd606b65b6895bc0c6fcd0d3a131f074a6ecd2db862ffee",
+      "archiveName": "included-bridge-reference-back-oblique-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"back-oblique-photo\", \"title\": \"M5Stack A155 back-oblique-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:04Z\", \"mediaType\": \"image/webp\", \"bytes\": 32270, \"sha256\": \"04b17d13f4e71efadfd606b65b6895bc0c6fcd0d3a131f074a6ecd2db862ffee\", \"archiveName\": \"reference-back-oblique-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-02\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:04.860715+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-front-oblique-photo",
+      "title": "M5Stack A155 front-oblique-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:04Z",
+      "mediaType": "image/webp",
+      "bytes": 41156,
+      "sha256": "16f00c713d312f9a3c94e1ae25ee64c1248cd06b9c6c798763bfb5716db8a009",
+      "archiveName": "included-bridge-reference-front-oblique-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"front-oblique-photo\", \"title\": \"M5Stack A155 front-oblique-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:04Z\", \"mediaType\": \"image/webp\", \"bytes\": 41156, \"sha256\": \"16f00c713d312f9a3c94e1ae25ee64c1248cd06b9c6c798763bfb5716db8a009\", \"archiveName\": \"reference-front-oblique-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-04\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:04.576685+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-socket-oblique-photo",
+      "title": "M5Stack A155 socket-oblique-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:11Z",
+      "mediaType": "image/webp",
+      "bytes": 42296,
+      "sha256": "fbff3b74df5c5f0747a93a8d02d0dd551ec1ac0ca3ea428508a2d00ce5eec441",
+      "archiveName": "included-bridge-reference-socket-oblique-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"socket-oblique-photo\", \"title\": \"M5Stack A155 socket-oblique-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:11Z\", \"mediaType\": \"image/webp\", \"bytes\": 42296, \"sha256\": \"fbff3b74df5c5f0747a93a8d02d0dd551ec1ac0ca3ea428508a2d00ce5eec441\", \"archiveName\": \"reference-socket-oblique-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-05\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:11.556725+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-side-photo",
+      "title": "M5Stack A155 side-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:11Z",
+      "mediaType": "image/webp",
+      "bytes": 21098,
+      "sha256": "2edd081dad63684a5e5cf5869b7820289fecc74c8041c53b670251c781626a2e",
+      "archiveName": "included-bridge-reference-side-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"side-photo\", \"title\": \"M5Stack A155 side-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:11Z\", \"mediaType\": \"image/webp\", \"bytes\": 21098, \"sha256\": \"2edd081dad63684a5e5cf5869b7820289fecc74c8041c53b670251c781626a2e\", \"archiveName\": \"reference-side-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-06\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:11.544773+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-end-photo",
+      "title": "M5Stack A155 end-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:11Z",
+      "mediaType": "image/webp",
+      "bytes": 33412,
+      "sha256": "335c2208b446243a727664dc376a3c6d9f4be6bb1ba7acc81054ecad133c0315",
+      "archiveName": "included-bridge-reference-end-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"end-photo\", \"title\": \"M5Stack A155 end-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:11Z\", \"mediaType\": \"image/webp\", \"bytes\": 33412, \"sha256\": \"335c2208b446243a727664dc376a3c6d9f4be6bb1ba7acc81054ecad133c0315\", \"archiveName\": \"reference-end-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-07\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:11.536936+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-front-photo",
+      "title": "M5Stack A155 front-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:11Z",
+      "mediaType": "image/webp",
+      "bytes": 28640,
+      "sha256": "09754b75678e28e0e57bf91e3ecf1673719c6b845bd1fb143ed37e6fd89f7300",
+      "archiveName": "included-bridge-reference-front-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"front-photo\", \"title\": \"M5Stack A155 front-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:11Z\", \"mediaType\": \"image/webp\", \"bytes\": 28640, \"sha256\": \"09754b75678e28e0e57bf91e3ecf1673719c6b845bd1fb143ed37e6fd89f7300\", \"archiveName\": \"reference-front-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-08\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:11.548804+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"Exact unchanged sharedBridge photo body copied\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-back-photo",
+      "title": "M5Stack A155 back-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:17Z",
+      "mediaType": "image/webp",
+      "bytes": 47758,
+      "sha256": "62bb7aa4cc2904cadd54d9a97dcbecd10b313acb98aae7fe8deb1f1e322801d3",
+      "archiveName": "included-bridge-reference-back-photo.webp",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"back-photo\", \"title\": \"M5Stack A155 back-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:17Z\", \"mediaType\": \"image/webp\", \"bytes\": 47758, \"sha256\": \"62bb7aa4cc2904cadd54d9a97dcbecd10b313acb98aae7fe8deb1f1e322801d3\", \"archiveName\": \"reference-back-photo.webp\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-09\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:17.952544+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"Exact unchanged sharedBridge photo body copied\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-mass-photo",
+      "title": "M5Stack A155 mass-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg",
+      "kind": "product-photo",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 199034,
+      "sha256": "e99766207a05452ca18f4f4bc618544468726a8109aba3c0932f61e6f2b3200f",
+      "archiveName": "included-bridge-reference-mass-photo.jpg",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"mass-photo\", \"title\": \"M5Stack A155 mass-photo\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg\", \"kind\": \"product-photo\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:18Z\", \"mediaType\": \"image/jpg\", \"bytes\": 199034, \"sha256\": \"e99766207a05452ca18f4f4bc618544468726a8109aba3c0932f61e6f2b3200f\", \"archiveName\": \"reference-mass-photo.jpg\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-10\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:18.117627+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-schematic-image",
+      "title": "M5Stack A155 schematic-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 538755,
+      "sha256": "2a94bdfb31a9a78bbe6e2889b6b10078fb0bf1d1998d5911c080d2ed2f64c66f",
+      "archiveName": "included-bridge-reference-schematic-image.png",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"schematic-image\", \"title\": \"M5Stack A155 schematic-image\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png\", \"kind\": \"official-documentation\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:18Z\", \"mediaType\": \"image/jpg\", \"bytes\": 538755, \"sha256\": \"2a94bdfb31a9a78bbe6e2889b6b10078fb0bf1d1998d5911c080d2ed2f64c66f\", \"archiveName\": \"reference-schematic-image.png\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-11\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:18.516849+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "bridge-dimension-image",
+      "title": "M5Stack A155 dimension-image",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png",
+      "kind": "official-documentation",
+      "status": "fetched",
+      "fetchedAt": "2026-11-27T13:54:18Z",
+      "mediaType": "image/jpg",
+      "bytes": 233261,
+      "sha256": "0dad9caf77a5b1ae1b96b723cbf2273d527dc72108a0b4a104d80fca1120ebef",
+      "archiveName": "included-bridge-reference-dimension-image.png",
+      "notes": "{\"sharedTypeSource\": {\"id\": \"dimension-image\", \"title\": \"M5Stack A155 dimension-image\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png\", \"kind\": \"official-documentation\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-27T13:54:18Z\", \"mediaType\": \"image/jpg\", \"bytes\": 233261, \"sha256\": \"0dad9caf77a5b1ae1b96b723cbf2273d527dc72108a0b4a104d80fca1120ebef\", \"archiveName\": \"reference-dimension-image.png\", \"notes\": \"{\\\"originalReceiptId\\\": \\\"A155-doc-asset-12\\\", \\\"acquisitionTimestampOriginal\\\": \\\"2026-11-27T13:54:18.026188+00:00\\\", \\\"retention\\\": \\\"Exact unchanged original body\\\", \\\"rights\\\": \\\"Official photographs/drawings retain publisher copyright, no project MIT relicensing.\\\"}\"}, \"retention\": \"intentionally not mirrored per-model; sharedBridge geometry evidence original identity preserved.\", \"kitIdentity\": \"Each exact own Chain Includes1Bridge and own photo1/5/6 bind shared shape. A155ten-pack quantity is NOT this kit quantity.\"}"
+    },
+    {
+      "id": "u236-manufacturer-cad-license-recheck-20261202",
+      "title": "Own Chain DLight U236 manufacturer-cad-license primary-source recheck",
+      "kind": "license",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "archiveName": "u236-manufacturer-cad-license.html",
+      "attemptedAt": "2026-12-02T12:14:30.667358Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.273505Z",
+      "sha256": "44611d917bece311f5c8eeffce83d8bf9e9ca3f815d262f694ff4a7996af50ea",
+      "bytes": 1063,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-included-resources-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 included-resources-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_01.jpg",
+      "archiveName": "u236-included-resources-photo.jpg",
+      "attemptedAt": "2026-12-02T12:14:30.667674Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_01.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.265514Z",
+      "sha256": "dcea10cb1ccd839e00bc36f4364db4ead2dd90b695013ddf01579b4eece5682d",
+      "bytes": 720894,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-oblique-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 oblique-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_02.jpg",
+      "archiveName": "u236-oblique-photo.jpg",
+      "attemptedAt": "2026-12-02T12:14:30.667755Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_02.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.138212Z",
+      "sha256": "a313fc21f681eef9322776883836b72161c4957c7a9f845a9059c3675f526e8e",
+      "bytes": 229460,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-photo-4-recheck-20261202",
+      "title": "Own Chain DLight U236 photo-4 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_04.jpg",
+      "archiveName": "u236-photo-4.jpg",
+      "attemptedAt": "2026-12-02T12:14:30.667813Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_04.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.206841Z",
+      "sha256": "a85942c6dfa0ed7654c9c11bfc7e7ecc333f04910883c8201417eadbe170c7db",
+      "bytes": 332941,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-photo-5-recheck-20261202",
+      "title": "Own Chain DLight U236 photo-5 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_05.jpg",
+      "archiveName": "u236-photo-5.jpg",
+      "attemptedAt": "2026-12-02T12:14:30.667888Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_05.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.208940Z",
+      "sha256": "ff341496010374aed6449b1cac0ac4697eb034bcd6458347cf755fec1e93b24d",
+      "bytes": 347386,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-photo-6-recheck-20261202",
+      "title": "Own Chain DLight U236 photo-6 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_06.jpg",
+      "archiveName": "u236-photo-6.jpg",
+      "attemptedAt": "2026-12-02T12:14:30.667948Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_06.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.220402Z",
+      "sha256": "ccc04a984694577bc34972379f9d6282796848fc7e2b4640b2472032e8f91e33",
+      "bytes": 292012,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-front-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 front-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_07.jpg",
+      "archiveName": "u236-front-photo.jpg",
+      "attemptedAt": "2026-12-02T12:14:32.138391Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_07.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.377637Z",
+      "sha256": "42e708bd50e2d2d8a0deacf892bcd5780119348af83c439a5ad6edb1cece46cc",
+      "bytes": 243176,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-back-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 back-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_08.jpg",
+      "archiveName": "u236-back-photo.jpg",
+      "attemptedAt": "2026-12-02T12:14:32.207107Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_08.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.482289Z",
+      "sha256": "2492823ca3f98c563411ebe754e0c5f365fe3e4b22b8aa8915342ab2772af0df",
+      "bytes": 327025,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-rgb-side-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 rgb-side-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_09.jpg",
+      "archiveName": "u236-rgb-side-photo.jpg",
+      "attemptedAt": "2026-12-02T12:14:32.209177Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_09.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.455618Z",
+      "sha256": "3245bf050d0ac8255f70519c4c8aa75ae7911a0bfcaec132ce886ec3b956d124",
+      "bytes": 254184,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-photo-10-recheck-20261202",
+      "title": "Own Chain DLight U236 photo-10 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_10.jpg",
+      "archiveName": "u236-photo-10.jpg",
+      "attemptedAt": "2026-12-02T12:14:32.220609Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_10.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.462112Z",
+      "sha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+      "bytes": 248176,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-photo-11-recheck-20261202",
+      "title": "Own Chain DLight U236 photo-11 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_11.jpg",
+      "archiveName": "u236-photo-11.jpg",
+      "attemptedAt": "2026-12-02T12:14:32.265984Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_11.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.519644Z",
+      "sha256": "6331e63bed79dc425b31399d507e7870d28c5f349f9e34e747154b7e119e62be",
+      "bytes": 266648,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-port-side-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 port-side-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_12.jpg",
+      "archiveName": "u236-port-side-photo.jpg",
+      "attemptedAt": "2026-12-02T12:14:32.273547Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_12.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.516624Z",
+      "sha256": "e5cf647b386baae39070a0064e7f951c7e72f681f5cd714f2f9aa04f14baa0d5",
+      "bytes": 248176,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-schematic-recheck-20261202",
+      "title": "Own Chain DLight U236 schematic primary-source recheck",
+      "kind": "official-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_20260811.pdf",
+      "archiveName": "u236-schematic.pdf",
+      "attemptedAt": "2026-12-02T12:14:32.378037Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_20260811.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.638152Z",
+      "sha256": "83058fa9e950365f2bd2483dc7a513fe272b4658bba1a5f0c483d8058608265f",
+      "bytes": 385911,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-dimensions-recheck-20261202",
+      "title": "Own Chain DLight U236 dimensions primary-source recheck",
+      "kind": "official-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_model_size.pdf",
+      "archiveName": "u236-dimensions.pdf",
+      "attemptedAt": "2026-12-02T12:14:32.455852Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_model_size.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:32.626221Z",
+      "sha256": "73a2a35757e0428884a2d9a6085063161b2fc3206889086c21fdef27eada7353",
+      "bytes": 91426,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-datasheet-recheck-20261202",
+      "title": "Own Chain DLight U236 datasheet primary-source recheck",
+      "kind": "official-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/LTR-308ALS-01_datasheet.pdf",
+      "archiveName": "u236-datasheet.pdf",
+      "attemptedAt": "2026-12-02T12:14:32.462316Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/LTR-308ALS-01_datasheet.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:33.638375Z",
+      "sha256": "7a08d358c45cd4e12034083b00e29c8b58546ecd442f241ec129bad9204ea75d",
+      "bytes": 909103,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-manufacturer-cad-recheck-20261202",
+      "title": "Own Chain DLight U236 manufacturer-cad primary-source recheck",
+      "kind": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U236_Chain_DLight/Structures/Chain_DLight.stl",
+      "archiveName": "u236-manufacturer-cad.stl",
+      "attemptedAt": "2026-12-02T12:14:32.482603Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U236_Chain_DLight/Structures/Chain_DLight.stl",
+      "mediaType": "application/octet-stream",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:37.472494Z",
+      "sha256": "8fd84c2adc3c3b2ebd86423612b5f3731a3724bf7d93e1ca1e3bdf7c843a77d0",
+      "bytes": 384484,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-official-docs-recheck-20261202",
+      "title": "Own Chain DLight U236 official-docs primary-source recheck",
+      "kind": "manufacturer-source",
+      "url": "https://docs.m5stack.com/en/products/sku/U236",
+      "archiveName": "u236-official-docs.html",
+      "attemptedAt": "2026-12-02T12:14:32.516924Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/chain/Chain_DLight",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:35.065796Z",
+      "sha256": "a77fbc180079c11d492a742f784e662d378cca5e29dd2381e3c191a0938a8e75",
+      "bytes": 159919,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-driver-examples-dlight-example-dlight-example-ino-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-driver-examples-dlight-example-dlight-example-ino primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/DLight_Example/DLight_Example.ino",
+      "archiveName": "u236-firmware-driver-examples-dlight-example-dlight-example-ino.ino",
+      "attemptedAt": "2026-12-02T12:14:32.519939Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/examples/DLight_Example/DLight_Example.ino",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:34.410819Z",
+      "sha256": "4b1a72d7997e8137c369d8ec23ae11483661ffb9b4ff8f8dc4fe1fc1ce0e6339",
+      "bytes": 12233,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-driver-src-chaindlight-chaindlight-cpp-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-driver-src-chaindlight-chaindlight-cpp primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.cpp",
+      "archiveName": "u236-firmware-driver-src-chaindlight-chaindlight-cpp.cpp",
+      "attemptedAt": "2026-12-02T12:14:32.626371Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.cpp",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:34.536384Z",
+      "sha256": "876234865cca23bab32334bc66b02783a8d691dd45a4746bf372efd59322f87b",
+      "bytes": 18069,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-driver-src-chaindlight-chaindlight-hpp-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-driver-src-chaindlight-chaindlight-hpp primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.hpp",
+      "archiveName": "u236-firmware-driver-src-chaindlight-chaindlight-hpp.hpp",
+      "attemptedAt": "2026-12-02T12:14:32.638453Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain/277dcfe84a5712ef1bb07299f923360c5482d107/src/ChainDLight/ChainDLight.hpp",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:34.480635Z",
+      "sha256": "d85903c9a5c6875bb8214bc476c322a8c8f947fb041f858d5c9059c93469432f",
+      "bytes": 15347,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-readme-md-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-readme-md primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/README.md",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-readme-md.md",
+      "attemptedAt": "2026-12-02T12:14:33.639095Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/README.md",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:51.192145Z",
+      "sha256": "25c958cc0562d94d2bfd36f94e36967ffeaf4eb23a38a97aebf6cd7186ec599f",
+      "bytes": 180,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-c-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-c primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.c",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-c.c",
+      "attemptedAt": "2026-12-02T12:14:34.410934Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.c",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:34.856632Z",
+      "sha256": "1bef475eeb211fdcc23532f4e332ccc6b6c6cca8e2da1c6248ca7902cbd0a954",
+      "bytes": 15998,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-h-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-h primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.h",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-app-core-chain-function-base-function-h.h",
+      "attemptedAt": "2026-12-02T12:14:34.480732Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/base_function.h",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:34.903434Z",
+      "sha256": "6f08a31e3301f74dd8163fe67a1de3448e1e5caf39f5d4cda08d22b92044aa34",
+      "bytes": 5480,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-c-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-c primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.c",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-c.c",
+      "attemptedAt": "2026-12-02T12:14:34.536498Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.c",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:34.940870Z",
+      "sha256": "c833d0dffb44b3a307ceaa07fca0bb5e7b72c88d9db57a5b359371d1b2af62ac",
+      "bytes": 27379,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-h-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-h primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.h",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-app-core-chain-function-light-function-h.h",
+      "attemptedAt": "2026-12-02T12:14:34.856709Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Chain_Function/light_function.h",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:35.327717Z",
+      "sha256": "e3a1c4c24becfd1304985fb74b6ae70cb85f67db9d7f0e92f1080a1280afa60c",
+      "bytes": 3064,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-c-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-c primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.c",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-c.c",
+      "attemptedAt": "2026-12-02T12:14:34.903491Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.c",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:35.370979Z",
+      "sha256": "361f8605745c82406f8c5977f9cf889697aba801ca1c2f842d105507477fd818",
+      "bytes": 12554,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-h-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-h primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.h",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-app-core-sensor-function-light-sensor-h.h",
+      "attemptedAt": "2026-12-02T12:14:34.940950Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Sensor_Function/light_sensor.h",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:35.454966Z",
+      "sha256": "735fdd4557830dbe5198dda6371a161d07aab759337c756afa6e227bf0bfb482",
+      "bytes": 4721,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-app-core-src-main-c-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-app-core-src-main-c primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Src/main.c",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-app-core-src-main-c.c",
+      "attemptedAt": "2026-12-02T12:14:35.065976Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/APP/Core/Src/main.c",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:35.552618Z",
+      "sha256": "39e66e10e7a4d11a16161b03a5b11a59ef0d8da846a1f5836c19a02858411070",
+      "bytes": 16040,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-chain-iap-core-src-main-c-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-chain-iap-core-src-main-c primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/Chain_IAP/Core/Src/main.c",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-chain-iap-core-src-main-c.c",
+      "attemptedAt": "2026-12-02T12:14:35.327774Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/Chain_IAP/Core/Src/main.c",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:35.950490Z",
+      "sha256": "3e93634867e6720028c7418c7f432df57c051993fb95e604d6e559480ead5f42",
+      "bytes": 21913,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-code-readme-md-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-code-readme-md primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/README.md",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-code-readme-md.md",
+      "attemptedAt": "2026-12-02T12:14:35.371058Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/code/README.md",
+      "mediaType": "text/plain",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:35.858668Z",
+      "sha256": "3b46a54636879f3576068e9c2a39a6092d6552b42d59f82a20f8b8ff31951ef3",
+      "bytes": 1677,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn-pdf-recheck-20261202",
+      "title": "Own Chain DLight U236 firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn-pdf primary-source recheck",
+      "kind": "manufacturer-firmware-or-protocol",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf",
+      "archiveName": "u236-firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn-pdf.pdf",
+      "attemptedAt": "2026-12-02T12:14:35.455020Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf",
+      "mediaType": "application/octet-stream",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.088699Z",
+      "sha256": "8da065c4e106df52c1748c50f597a4cbbffe263e9cb836efde9d40c125a656de",
+      "bytes": 660771,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-official-docs-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-official-docs primary-source recheck",
+      "kind": "official-documentation",
+      "url": "https://docs.m5stack.com/en/accessory/converter/Chain_Bridge",
+      "archiveName": "u236-bridge-official-docs.html",
+      "attemptedAt": "2026-12-02T12:14:35.552707Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/accessory/converter/Chain_Bridge",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:35.783406Z",
+      "sha256": "2acdce9e95396f64c949d394b6de2406a057906d7f4e9fe84d348fd12877db6e",
+      "bytes": 149511,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-included-resources-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-included-resources-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp",
+      "archiveName": "u236-bridge-included-resources-photo.webp",
+      "attemptedAt": "2026-12-02T12:14:35.858765Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/4.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.093743Z",
+      "sha256": "b9f692a056424cb7b65d2290fab962029cac12141f663db14f77f2e23b85eb2a",
+      "bytes": 132960,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-back-oblique-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-back-oblique-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp",
+      "archiveName": "u236-bridge-back-oblique-photo.webp",
+      "attemptedAt": "2026-12-02T12:14:35.950631Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/3.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.151255Z",
+      "sha256": "04b17d13f4e71efadfd606b65b6895bc0c6fcd0d3a131f074a6ecd2db862ffee",
+      "bytes": 32270,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-front-oblique-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-front-oblique-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp",
+      "archiveName": "u236-bridge-front-oblique-photo.webp",
+      "attemptedAt": "2026-12-02T12:14:36.089208Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/5.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.302972Z",
+      "sha256": "16f00c713d312f9a3c94e1ae25ee64c1248cd06b9c6c798763bfb5716db8a009",
+      "bytes": 41156,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-socket-oblique-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-socket-oblique-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp",
+      "archiveName": "u236-bridge-socket-oblique-photo.webp",
+      "attemptedAt": "2026-12-02T12:14:36.093869Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/6.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.270598Z",
+      "sha256": "fbff3b74df5c5f0747a93a8d02d0dd551ec1ac0ca3ea428508a2d00ce5eec441",
+      "bytes": 42296,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-side-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-side-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp",
+      "archiveName": "u236-bridge-side-photo.webp",
+      "attemptedAt": "2026-12-02T12:14:36.151347Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/7.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.351437Z",
+      "sha256": "2edd081dad63684a5e5cf5869b7820289fecc74c8041c53b670251c781626a2e",
+      "bytes": 21098,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-end-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-end-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp",
+      "archiveName": "u236-bridge-end-photo.webp",
+      "attemptedAt": "2026-12-02T12:14:36.270690Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/8.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.456747Z",
+      "sha256": "335c2208b446243a727664dc376a3c6d9f4be6bb1ba7acc81054ecad133c0315",
+      "bytes": 33412,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-front-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-front-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp",
+      "archiveName": "u236-bridge-front-photo.webp",
+      "attemptedAt": "2026-12-02T12:14:36.287550Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.498249Z",
+      "sha256": "09754b75678e28e0e57bf91e3ecf1673719c6b845bd1fb143ed37e6fd89f7300",
+      "bytes": 28640,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-back-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-back-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp",
+      "archiveName": "u236-bridge-back-photo.webp",
+      "attemptedAt": "2026-12-02T12:14:36.303098Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.528508Z",
+      "sha256": "62bb7aa4cc2904cadd54d9a97dcbecd10b313acb98aae7fe8deb1f1e322801d3",
+      "bytes": 47758,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-mass-photo-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-mass-photo primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg",
+      "archiveName": "u236-bridge-mass-photo.jpg",
+      "attemptedAt": "2026-12-02T12:14:36.351570Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/A155_weight.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:36.677256Z",
+      "sha256": "e99766207a05452ca18f4f4bc618544468726a8109aba3c0932f61e6f2b3200f",
+      "bytes": 199034,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-schematic-image-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-schematic-image primary-source recheck",
+      "kind": "official-documentation",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png",
+      "archiveName": "u236-bridge-schematic-image.png",
+      "attemptedAt": "2026-12-02T12:14:36.456864Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Schematics.png",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:37.415196Z",
+      "sha256": "2a94bdfb31a9a78bbe6e2889b6b10078fb0bf1d1998d5911c080d2ed2f64c66f",
+      "bytes": 538755,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "u236-bridge-dimension-image-recheck-20261202",
+      "title": "Own Chain DLight U236 bridge-dimension-image primary-source recheck",
+      "kind": "official-documentation",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png",
+      "archiveName": "u236-bridge-dimension-image.png",
+      "attemptedAt": "2026-12-02T12:14:36.498358Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/Chain_Bridge_Size.png",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T12:14:37.602811Z",
+      "sha256": "0dad9caf77a5b1ae1b96b723cbf2273d527dc72108a0b4a104d80fca1120ebef",
+      "bytes": 233261,
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "assets": [
+    {
+      "id": "manufacturer-cad-license",
+      "sourceId": "manufacturer-cad-license",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/LICENSE",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/LICENSE-M5Stack.txt"
+    },
+    {
+      "id": "included-resources-photo",
+      "sourceId": "included-resources-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_01.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-1.jpg"
+    },
+    {
+      "id": "oblique-photo",
+      "sourceId": "oblique-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_02.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-2.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_04.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_05.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_06.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-6.jpg"
+    },
+    {
+      "id": "front-photo",
+      "sourceId": "front-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_07.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-7.jpg"
+    },
+    {
+      "id": "back-photo",
+      "sourceId": "back-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_08.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-8.jpg"
+    },
+    {
+      "id": "rgb-side-photo",
+      "sourceId": "rgb-side-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_09.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-9.jpg"
+    },
+    {
+      "id": "photo-10",
+      "sourceId": "photo-10",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_10.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-10.jpg"
+    },
+    {
+      "id": "photo-11",
+      "sourceId": "photo-11",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_11.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-11.jpg"
+    },
+    {
+      "id": "port-side-photo",
+      "sourceId": "port-side-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/U236_Chain_DLight_Product_Image_12.jpg",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/photo-12.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_20260811.pdf",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/Chain_DLight_20260811.pdf"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/Chain_DLight_model_size.pdf",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/Chain_DLight_model_size.pdf"
+    },
+    {
+      "id": "datasheet",
+      "sourceId": "datasheet",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1299/LTR-308ALS-01_datasheet.pdf",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/LTR-308ALS-01_datasheet.pdf"
+    },
+    {
+      "id": "manufacturer-cad",
+      "sourceId": "manufacturer-cad",
+      "role": "manufacturer-cad",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/98f478a296bf1cd28f1adf86e13a711c9ebe02fa/Products/U236_Chain_DLight/Structures/Chain_DLight.stl",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/Chain_DLight.stl"
+    },
+    {
+      "id": "firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn-pdf",
+      "sourceId": "firmware-internal-firmware-chain-dlight-protocol-m5stack-chain-dlight-protocol-v1-cn-pdf",
+      "role": "source-reference",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Chain-Series-Internal-FW/421e922663bb4d3aad535cf8f24bd4e009fa608c/Chain-DLight/protocol/M5Stack-Chain-DLight-Protocol-V1-CN.pdf",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/M5Stack-Chain-DLight-Protocol-V1-CN.pdf"
+    },
+    {
+      "id": "bridge-front-photo",
+      "sourceId": "bridge-front-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/9.webp",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/included-bridge-reference-front-photo.webp"
+    },
+    {
+      "id": "bridge-back-photo",
+      "sourceId": "bridge-back-photo",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1154/10.webp",
+      "localUrl": "./assets/m5stack-chain-dlight-u236/included-bridge-reference-back-photo.webp"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：U236原厂壳体、可见传感器/端口和随附1只Bridge有界展示；完整PCB/隐藏连线、插座弹片与内部固定未知，不能称制造整机/整套细节完整。",
+    "原厂壳体3844原生面仅刚体变换，实测24.000046×24.001166×16.002359mm，不缩到标称24×24×16；旁边随附Bridge为独立检查摆放，不把全布局外框冒充本体尺寸。",
+    "可见传感器直接坐实在有限8×6×0.8mm板面覆盖，不猜完整板形/多层PCB/隐藏支撑；未见面UNKNOWN。LTR-308ALS-01封装按自身数据手册，照片未校色/未做光学与物理计量认证。",
+    "外部是方向性Chain UART1152008N1；MCU内部I2C和0x13/0x14命令不是外部I2C地址，不默认Qwiic/Grove仅凭外形互配。",
+    "每口只来源支持的几何口沿/法向；pin1/精确端视镜像/供电总预算未知，全禁自动连线；同面Bridge母座不可误作伸出公针/Hub/电平转换。",
+    "随附Bridge数量1已显示，采用明确冻结共享类型有界几何并绑定本SKU自己的Includes与photo1/5/6；A155十只包装/额外9只缺项不复制到本产品。",
+    "一颗文档RGB的实际封装细节在窄槽内未解析，只保留静态源外观；无新guest/LED动画/固件已部署/GPU/实机或制造插合认证。"
+  ]
+}
