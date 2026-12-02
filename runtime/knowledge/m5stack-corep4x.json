@@ -1,0 +1,1279 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-corep4x",
+  "catalogId": "m5stack-corep4x",
+  "kind": "product",
+  "title": "M5Stack CoreP4X · C157",
+  "summary": "ESP32-P4NRW32X、16MB Flash/32MB PSRAM，2.64英寸480×480 ST7102/CST3530、双MIC/音频、LAN与USB。提供自身来源估算3D外观；CoreP4X运行板型尚未适配。",
+  "summarySourceIds": [
+    "official-docs"
+  ],
+  "updatedAt": "2026-12-02T17:54:06.641101Z",
+  "hardwareRevision": "unspecified; schematic20261112 / Stamp-P4X V1.0",
+  "identity": {
+    "sku": "C157",
+    "manufacturer": "M5Stack"
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确型号/套件",
+      "value": {
+        "manufacturer": "M5Stack",
+        "sku": "C157",
+        "module": "Stamp-P4X",
+        "included": [
+          "1 x CoreP4X"
+        ],
+        "excludedOptional": [
+          "A172 C6ForP4 Wi-Fi module",
+          "battery",
+          "CSI camera"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "compute",
+      "label": "主控/存储",
+      "value": {
+        "soc": "ESP32-P4NRW32X",
+        "mainCore": "dual-core32bit RISC-V400MHz",
+        "lowPowerCoreMHz": 40,
+        "flashMB": 16,
+        "psramMB": 32
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "display-touch",
+      "label": "屏幕/触摸",
+      "value": {
+        "diagonalInches": 2.64,
+        "widthPixels": 480,
+        "heightPixels": 480,
+        "displayDriver": "ST7102",
+        "bus": "MIPI-DSI2lane",
+        "touch": "CST3530 up to5points",
+        "frame": "CNCmachined aluminum alloy",
+        "resetPowerBacklight": "M5IOE1 PYG11/10/9",
+        "touchReset": "M5IOE1 PYG8"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "音频",
+      "value": {
+        "codec": "ES8311",
+        "adc": "ES7210 dualMEMSwithAEC",
+        "amp": "AW8737A",
+        "speakerW": 1,
+        "speakerOhms": 8,
+        "audioRail": "M5IOE1 PYG1",
+        "speakerEnable": "M5IOE1 PYG3"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "sensors",
+      "label": "传感器/RTC",
+      "value": {
+        "imu": "LSM6DS3TR-C6axis",
+        "rtc": "RX8130CE",
+        "IR": "transmit+receive; pin conflict preserved"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "ethernet",
+      "label": "以太网",
+      "value": {
+        "phy": "IP101GRI",
+        "speedMbps": [
+          10,
+          100
+        ],
+        "gpioMap": {
+          "REF_CLK": 32,
+          "TXEN": 33,
+          "TXD0": 41,
+          "TXD1": 35,
+          "CRS_DV": 28,
+          "RXD0": 29,
+          "RXD1": 30,
+          "MDC": 31,
+          "MDIO": 36,
+          "RESET": 52
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "供电/PM1",
+      "value": {
+        "inputs": [
+          "USB-C Debug5V",
+          "M5Bus5V",
+          "battery3.7V"
+        ],
+        "chargerCurrentMA": [
+          180,
+          650
+        ],
+        "manager": "Stamp Timer Power2 / M5PM1",
+        "peripherals": "M5IOE1",
+        "button": {
+          "single": "on/reset",
+          "double": "off",
+          "longHold": "download/boot"
+        },
+        "physicalHardwareActionsPerformed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "usb-identity",
+      "label": "原厂USB身份",
+      "value": {
+        "USB_PHY_SEL": 1,
+        "debugDevice": {
+          "Dminus": 26,
+          "Dplus": 27,
+          "power": "5Vinput"
+        },
+        "usbCHost": {
+          "Dminus": 24,
+          "Dplus": 25,
+          "power": "5Voutput"
+        },
+        "usbAHost": "5Voutput;USB2_HOST_P/N",
+        "eFuseOperation": "recordonly; none performed"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "port-inventory",
+      "label": "接口与引脚库存",
+      "value": [
+        {
+          "id": "usb-debug",
+          "name": "USB-C DEBUG / Device · 5V输入",
+          "type": "USB-C",
+          "external": true,
+          "pins": [
+            {
+              "name": "D-",
+              "gpio": 26
+            },
+            {
+              "name": "D+",
+              "gpio": 27
+            },
+            {
+              "name": "VBUS",
+              "function": "VUSBIN (5V input)"
+            },
+            {
+              "name": "GND"
+            }
+          ],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "原厂USB_PHY_SEL eFuse=1将Serial/JTAG映射至G26/G27；只记录配置，平台不烧eFuse或真实刷机。插合/隐藏深度未校准。",
+          "modelAnchorId": "usb-debug",
+          "modelAnchorType": "USB-C",
+          "voltage": 5
+        },
+        {
+          "id": "usb-c-host",
+          "name": "USB-C HOST · 5V输出",
+          "type": "USB-C",
+          "external": true,
+          "pins": [
+            {
+              "name": "D-",
+              "gpio": 24
+            },
+            {
+              "name": "D+",
+              "gpio": 25
+            },
+            {
+              "name": "VBUS",
+              "function": "P4USBC_L3 (M5IOE1 PYG4 output enable)"
+            },
+            {
+              "name": "GND"
+            }
+          ],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "独立Host PHY；不与Debug口互换。未模拟USB或输出供电。",
+          "modelAnchorId": "usb-c-host",
+          "modelAnchorType": "USB-C",
+          "voltage": 5
+        },
+        {
+          "id": "usb-a-host",
+          "name": "USB-A HOST · 5V输出",
+          "type": "USB-A",
+          "external": true,
+          "pins": [
+            {
+              "name": "D-",
+              "function": "USB2_HOST_N"
+            },
+            {
+              "name": "D+",
+              "function": "USB2_HOST_P"
+            },
+            {
+              "name": "VBUS",
+              "function": "USBA_L3 (M5IOE1 PYG2 output enable)"
+            },
+            {
+              "name": "GND"
+            }
+          ],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "厂商声明Host/输出；本条不表示USB Host实现或与C口共用总线已核。",
+          "modelAnchorId": "usb-a-host",
+          "modelAnchorType": "USB-A",
+          "voltage": 5
+        },
+        {
+          "id": "lan",
+          "name": "LAN 10M/100M · IP101GRI",
+          "type": "RJ45",
+          "external": true,
+          "pins": [],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "IP101GRI RMII：REFCLK32/TXEN33/TXD0=41/TXD1=35/CRS_DV28/RXD0=29/RXD1=30/MDC31/MDIO36/RESET52；RJ45接触针序/磁性器件和PoE插合未核。",
+          "modelAnchorId": "lan",
+          "modelAnchorType": "RJ45"
+        },
+        {
+          "id": "port-a",
+          "name": "PORT.A",
+          "type": "HY2.0-4P",
+          "external": true,
+          "pins": [
+            {
+              "name": "GND",
+              "color": "black"
+            },
+            {
+              "name": "5V",
+              "color": "red"
+            },
+            {
+              "name": "G18",
+              "gpio": 18,
+              "color": "yellow",
+              "function": "SDA"
+            },
+            {
+              "name": "G16",
+              "gpio": 16,
+              "color": "white",
+              "function": "SCL"
+            }
+          ],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "官方色序：黑GND/红5V/黄G18/白G16；照片估算姿态，物理pin1、插深和平台电气路由未校准，禁止接线。",
+          "modelAnchorId": "port-a",
+          "modelAnchorType": "HY2.0-4P",
+          "voltage": 5
+        },
+        {
+          "id": "micro-sd",
+          "name": "microSD / TF",
+          "type": "microSD",
+          "external": true,
+          "pins": [
+            {
+              "name": "CS",
+              "gpio": 50
+            },
+            {
+              "name": "LPG7 / MOSI",
+              "gpio": 7
+            },
+            {
+              "name": "LPG8 / MISO",
+              "gpio": 8
+            },
+            {
+              "name": "LPG10 / SCK",
+              "gpio": 10
+            }
+          ],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "官方LP标签保留；引脚号须按精确driver核对。默认64MiB FAT32本地镜像，当前板型未实现，不能挂载给guest。",
+          "modelAnchorId": "micro-sd",
+          "modelAnchorType": "microSD"
+        },
+        {
+          "id": "m5-bus",
+          "name": "M5-Bus · 内部/展开观察",
+          "type": "M-BUS",
+          "external": false,
+          "pins": [
+            {
+              "number": 1,
+              "name": "GND",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 2,
+              "name": "G17",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 3,
+              "name": "GND",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 4,
+              "name": "G20",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 5,
+              "name": "GND",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 6,
+              "name": "RST",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 7,
+              "name": "LPG7",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 8,
+              "name": "G21",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 9,
+              "name": "LPG8",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 10,
+              "name": "G22",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 11,
+              "name": "LPG10",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 12,
+              "name": "3V3",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 13,
+              "name": "G38",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 14,
+              "name": "G37",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 15,
+              "name": "LPG15",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 16,
+              "name": "LPG14",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 17,
+              "name": "LPG11",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 18,
+              "name": "LPG9",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 19,
+              "name": "G18",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 20,
+              "name": "G16",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 21,
+              "name": "G39",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 22,
+              "name": "LPG12",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 23,
+              "name": "G34",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 24,
+              "name": "G23",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 25,
+              "name": "NC",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 26,
+              "name": "G19",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 27,
+              "name": "NC",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 28,
+              "name": "5V",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 29,
+              "name": "NC",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            },
+            {
+              "number": 30,
+              "name": "BAT",
+              "function": "Official BOTTOM VIEW; LP-domain label retained; model pin1 unknown"
+            }
+          ],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "官网BOTTOM VIEW 30pin完整表；模型位置/朝向仅按自身拆开图估算，模型局部针序未校准。",
+          "modelAnchorId": "m5-bus",
+          "modelAnchorType": "M-BUS"
+        },
+        {
+          "id": "usb-breakout",
+          "name": "USB breakout · 内部",
+          "type": "MX1.25-4P",
+          "external": false,
+          "pins": [],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "官方确认连接器类型；隐藏pin1/逐针方向/插合深度未知。",
+          "modelAnchorId": "usb-breakout",
+          "modelAnchorType": "MX1.25-4P"
+        },
+        {
+          "id": "battery",
+          "name": "3.7V battery connector · 未装电池",
+          "type": "MX1.25-2P",
+          "external": false,
+          "pins": [],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "Includes仅1CoreP4X，不画已装电池；极性/针序不从连接器形状推断。",
+          "modelAnchorId": "battery",
+          "modelAnchorType": "MX1.25-2P",
+          "voltage": 3.7
+        },
+        {
+          "id": "poe-power",
+          "name": "Base PwrCom PoE expansion · 内部",
+          "type": "MX1.25-6P",
+          "external": false,
+          "pins": [
+            {
+              "number": 1,
+              "name": "POE12"
+            },
+            {
+              "number": 2,
+              "name": "POE36"
+            },
+            {
+              "number": 3,
+              "name": "POE45"
+            },
+            {
+              "number": 4,
+              "name": "POE78"
+            },
+            {
+              "number": 5,
+              "name": "5V_INOUT"
+            },
+            {
+              "number": 6,
+              "name": "GND"
+            }
+          ],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "来源确认J5信号表，不代表内置PoE供电模块或PoE电气实现。",
+          "modelAnchorId": "poe-power",
+          "modelAnchorType": "MX1.25-6P"
+        },
+        {
+          "id": "wifi-btb",
+          "name": "Wi-Fi SDIO expansion · 未装A172",
+          "type": "HC-PBB40C-20DS-0.4V-2.5-02",
+          "external": false,
+          "pins": [],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "兼容Stamp-AddOn C6 For P4/A172，not included；本机ESP32-P4没有内置Wi-Fi。",
+          "modelAnchorId": "wifi-btb",
+          "modelAnchorType": "HC-PBB40C-20DS-0.4V-2.5-02"
+        },
+        {
+          "id": "mipi-csi",
+          "name": "MIPI CSI 2-lane expansion · 未装相机",
+          "type": "AXE516127D",
+          "external": false,
+          "pins": [],
+          "sourceIds": [
+            "official-docs",
+            "official-schematic"
+          ],
+          "notes": "仅扩展接口，Includes没有相机；逐针/插合未核。",
+          "modelAnchorId": "mipi-csi",
+          "modelAnchorType": "AXE516127D"
+        }
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "official-schematic"
+      ]
+    },
+    {
+      "id": "weight",
+      "label": "产品重量",
+      "value": 51.7,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "package",
+      "label": "包装尺寸/重量",
+      "value": {
+        "sizeMm": [
+          70,
+          68,
+          27
+        ],
+        "grossWeightG": 67.3,
+        "notProductBodyDimensions": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "body-size-unknown",
+      "label": "机身官方尺寸",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "reason": "官方Product Size=Work in progress; package values are a separate row."
+    },
+    {
+      "id": "estimated-appearance",
+      "label": "估算外观/屏壳关系",
+      "value": {
+        "bodyEstimateMm": [
+          58,
+          58,
+          23
+        ],
+        "broadEstimateBoundsMm": [
+          6,
+          6,
+          5
+        ],
+        "AAFromNominalDiagonalMm": [
+          47.41575231924512,
+          47.41575231924512
+        ],
+        "AAUncertaintyMm": 1.2,
+        "frameTopZMm": 11.5,
+        "glassTopZMm": 11.25,
+        "AASurfaceZMm": 11.26,
+        "glassFrameOverlapPerSideMm": 0.1,
+        "screenRecessMm": 0.24,
+        "modelSha256": "403f1178d25e5857e8c420bb755f2e486f1298bcfaabeed0eb6d24064a8cfb1c",
+        "geometrySha256": "8f07ddfbb076c448416b46094a6c2b72c3704bd815b4a3dfe59f94e37e120086"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-docs",
+        "official-front-photo",
+        "official-weight-photo"
+      ],
+      "method": "Own-SKU official front/weight photographs and user-supplied annotated view constrain proportions and visible port sides. 2.64-inch nominal square display diagonal supplies a bounded display-AA assumption. Body58×58×23mm is a broad photographic modeling estimate, not the 70×68×27mm package dimensions. No sibling CAD is rescaled.",
+      "uncertainty": "Author-selected broad modeling bounds, not manufacturing tolerance/statistical confidence. AA from nominal diagonal ±1.2mm per side; actual enclosure measurements, hidden faces and port depths unknown.",
+      "notes": "Additional private user reference and its actual SHA are in model provenance/source plan. That local image is not a fabricated official HTTP record."
+    },
+    {
+      "id": "runtime-scope",
+      "label": "平台运行支持",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "reason": "No exact CoreP4X board model in fixed af68 source. Generic P4/Tab5 support does not implement this SKU; no firmware execution or hardware validation claimed."
+    },
+    {
+      "id": "internal-i2c-lp-domain-mapping",
+      "value": {
+        "sda": {
+          "officialLabel": "LPG11",
+          "espIdfPin": "GPIO_NUM_11"
+        },
+        "scl": {
+          "officialLabel": "LPG9",
+          "espIdfPin": "GPIO_NUM_9"
+        },
+        "portA": {
+          "sda": "GPIO_NUM_18",
+          "scl": "GPIO_NUM_16"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "factory-components__m5_corep4_component__m5_corep4_pinmap.h",
+        "unified-inl"
+      ],
+      "notes": "OfficialUserDemo maps exact C157 LP-labelled signals to GPIO_NUM11/9; M5Unified same mapping. Keep LP function labels, do not invent a second physical bank.",
+      "label": "internal-i2c-lp-domain-mapping"
+    },
+    {
+      "id": "display-driver-source",
+      "value": {
+        "controller": "ST7102",
+        "bus": "MIPI-DSI",
+        "dataLanes": 2,
+        "resolution": [
+          480,
+          480
+        ],
+        "format": "RGB565",
+        "dpiClockMHz": 24,
+        "laneMbps": 700,
+        "hsync": 2,
+        "hBackPorch": 40,
+        "hFrontPorch": 40,
+        "vsync": 4,
+        "vBackPorch": 8,
+        "vFrontPorch": 200,
+        "ldoChannel": 3,
+        "ldoMilliVolts": 2500
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-component-h",
+        "factory-components__m5_corep4_component__m5_corep4_component.cpp"
+      ],
+      "label": "display-driver-source"
+    },
+    {
+      "id": "internal-i2c-devices",
+      "value": {
+        "ES8311": "0x18",
+        "RX8130CE": "0x32",
+        "ES7210": "0x40",
+        "CST3XX": "0x58",
+        "LSM6DS3TR-C": "0x6A/0x6B",
+        "M5PM1": "0x6E",
+        "M5IOE1": "0x4F"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-components__m5_corep4_component__m5_corep4_pinmap.h",
+        "unified-inl"
+      ],
+      "notes": "UserDemo pinmap I2C_ADDR_PYB0xFF is a sentinel/dynamic scan; actual Unified constructs M5IOE1_Class0x4F. Third-party Xiaozhi README RTC0x51 conflicts with manufacturerRX8130CE0x32.",
+      "label": "internal-i2c-devices"
+    },
+    {
+      "id": "firmware-revision-contract",
+      "value": {
+        "factoryMinRev": 300,
+        "uiFlowActualBinMinRev": 300,
+        "uiFlowActualBinMaxRev": 399,
+        "flashMiB": 16,
+        "psramMiB": 32,
+        "currentCoreP4XBoardModel": null
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-sdkconfig",
+        "uiflow-m5stack__boards__M5STACK_CoreP4X__sdkconfig.board",
+        "uiflow-release-bin"
+      ],
+      "notes": "Actual image headers and source demand P4revision>=3.0. Existing Tab5/PoEP4 profiles at af68 use rev<3 and reject these bytes; generic P4rev3 validation is only a byte validator, not this product runtime.",
+      "label": "firmware-revision-contract"
+    },
+    {
+      "id": "firmware-investigation",
+      "label": "出厂/UiFlow2/小智调查",
+      "value": {
+        "productId": "m5stack-corep4x",
+        "sku": "C157",
+        "factoryFirmwareIds": [
+          "m5stack-corep4x-factory-reference"
+        ],
+        "defaultFirmwareId": null,
+        "status": "reference-only",
+        "sourceUrls": [
+          "https://github.com/m5stack/M5CoreP4X-UserDemo/tree/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923",
+          "https://github.com/m5stack/M5CoreP4X-UserDemo/releases",
+          "https://burner.m5stack.com/api/v1/firmwares?deviceId=2093000000000000004&page=1&size=100"
+        ],
+        "conclusion": "Official preinstalled source fixed; no published factory BIN located in checked Release page/repo tree/exact Burnerdevice. UIFlow2 andXiaozhi complete images acquired separately. Current board unavailable; no guest execution/physical flashing.",
+        "factoryGitCommit": "2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923",
+        "uiFlow1": "No exact CoreP4X UiFlow1 entry in checked docs/Burnerdevice; not an assertion that none exists globally.",
+        "uiflow2": {
+          "githubPinnedImage": "590a0d0b0f23bec05d1b3fec06e6feaf0cec425cb2a5a20f2d13fcff0f6824a8",
+          "burnerProject": "2127283186374062082",
+          "burnerDevice": "2093000000000000004",
+          "burnerVersion": "2127283186374062083",
+          "burnerDownload": "HTTP400 BURN_CAPTCHA_INVALID; build not assumed same as GitHub"
+        },
+        "xiaozhi": {
+          "release": "v2.6.0",
+          "exactZipSha256": "e37751ab220cef7cd85dfa154af53b31bb4801c0ef7d6e65b7c85fb0ccd46230",
+          "upstreamPublisher": "78/xiaozhi-esp32 community, not M5Stack factory"
+        },
+        "checkedAt": "2026-12-02T17:54:34.652716Z"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "factory-readme",
+        "factory-sdkconfig",
+        "factory-partitions",
+        "factory-components__m5_corep4_component__m5_corep4_pinmap.h"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "url": "https://docs.m5stack.com/en/core/CoreP4X",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/core/CoreP4X",
+      "mediaType": "text/html; charset=UTF-8",
+      "fetchedAt": "2026-12-02T17:45:22.712340Z",
+      "bytes": 171028,
+      "sha256": "48ff385437d2dfbb2455b67d9d73e3be8095562d335c54456f5c763f4008d268",
+      "archiveName": "official-docs.html",
+      "title": "official-docs",
+      "kind": "manufacturer-document",
+      "status": "fetched"
+    },
+    {
+      "id": "official-front-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157_CoreP4X_PWR_button.png",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157_CoreP4X_PWR_button.png",
+      "mediaType": "image/png",
+      "fetchedAt": "2026-12-02T17:46:09.144938Z",
+      "bytes": 2241159,
+      "sha256": "3281c6faa1a5a88dd44a121c5dd3c2f6aae1325c7d9e06b05d15357066cd2dd4",
+      "archiveName": "official-0.png",
+      "title": "official-front-photo",
+      "kind": "manufacturer-photo",
+      "status": "fetched"
+    },
+    {
+      "id": "official-weight-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157_CoreP4X_weight.jpg",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157_CoreP4X_weight.jpg",
+      "mediaType": "image/jpeg",
+      "fetchedAt": "2026-12-02T17:46:08.948737Z",
+      "bytes": 109790,
+      "sha256": "666cced3610e65a7a236430d7bd2383bed3045b28676bc9160c680966b35e59b",
+      "archiveName": "official-1.jpg",
+      "title": "official-weight-photo",
+      "kind": "manufacturer-photo",
+      "status": "fetched"
+    },
+    {
+      "id": "official-schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/CoreP4X_SCH_20261112.pdf",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/CoreP4X_SCH_20261112.pdf",
+      "mediaType": "application/pdf",
+      "fetchedAt": "2026-12-02T17:46:09.145029Z",
+      "bytes": 991573,
+      "sha256": "60e1c626797a75300ec14fb94dc395643dbc72dd6de551c54c14154e2be07ecf",
+      "archiveName": "official-3.pdf",
+      "title": "official-schematic",
+      "kind": "manufacturer-document",
+      "status": "fetched"
+    },
+    {
+      "id": "stamp-p4x-schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1308/StampP4X_V1.0_sche_20260624.pdf",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1308/StampP4X_V1.0_sche_20260624.pdf",
+      "mediaType": "application/pdf",
+      "fetchedAt": "2026-12-02T17:46:09.779129Z",
+      "bytes": 606843,
+      "sha256": "23b7978e64d1ea69f4915123532f86c2aa120cfd180db268c8dfc12a30597d3b",
+      "archiveName": "official-10.pdf",
+      "title": "stamp-p4x-schematic",
+      "kind": "manufacturer-document",
+      "status": "fetched"
+    },
+    {
+      "id": "docs",
+      "title": "docs",
+      "url": "https://docs.m5stack.com/en/core/CoreP4X",
+      "resolvedUrl": "https://docs.m5stack.com/en/core/CoreP4X",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:45:37.810265Z",
+      "sha256": "48ff385437d2dfbb2455b67d9d73e3be8095562d335c54456f5c763f4008d268",
+      "bytes": 171028,
+      "mediaType": "text/html",
+      "archiveName": "docs.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/docs.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "factory-readme",
+      "title": "factory-readme",
+      "url": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/README.md",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:46:44.342596Z",
+      "sha256": "75a3afb67beaf2218c90c82f8ee427ef154af77d264af308f27bded0b365cc87",
+      "bytes": 3066,
+      "mediaType": "text/plain",
+      "archiveName": "factory-readme.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/factory-readme.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "factory-sdkconfig",
+      "title": "factory-sdkconfig",
+      "url": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/sdkconfig.defaults",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/sdkconfig.defaults",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:46:44.825259Z",
+      "sha256": "a4e0b178341dc4774be3465afe8b5163ef611eda2de93154b6d47d1c7a1baad1",
+      "bytes": 2426,
+      "mediaType": "text/plain",
+      "archiveName": "factory-sdkconfig.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/factory-sdkconfig.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "factory-partitions",
+      "title": "factory-partitions",
+      "url": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/partitions.csv",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/partitions.csv",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:46:44.809238Z",
+      "sha256": "da1000240f66a59f870d8b4d6993bda66ad1f4f441aadedd67715bf3d2126b07",
+      "bytes": 328,
+      "mediaType": "text/plain",
+      "archiveName": "factory-partitions.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/factory-partitions.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "factory-components__m5_corep4_component__m5_corep4_pinmap.h",
+      "title": "factory-components__m5_corep4_component__m5_corep4_pinmap.h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/components/m5_corep4_component/m5_corep4_pinmap.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/components/m5_corep4_component/m5_corep4_pinmap.h",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:47:59.946713Z",
+      "sha256": "b012f41c857eb514280e29435e63726743098d550b0ce67545766034ee5a8458",
+      "bytes": 5107,
+      "mediaType": "text/plain",
+      "archiveName": "factory-components__m5_corep4_component__m5_corep4_pinmap.h.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/factory-components__m5_corep4_component__m5_corep4_pinmap.h.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "factory-components__m5_corep4_component__m5_corep4_component.cpp",
+      "title": "factory-components__m5_corep4_component__m5_corep4_component.cpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/components/m5_corep4_component/m5_corep4_component.cpp",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/components/m5_corep4_component/m5_corep4_component.cpp",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:48:00.176737Z",
+      "sha256": "ec2257a9f01879e82a98bf00251fb45f324eccd31a5ea680bdca5f5f84121c2b",
+      "bytes": 249122,
+      "mediaType": "text/plain",
+      "archiveName": "factory-components__m5_corep4_component__m5_corep4_component.cpp.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/factory-components__m5_corep4_component__m5_corep4_component.cpp.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "factory-component-h",
+      "title": "factory-component-h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/components/m5_corep4_component/m5_corep4_component.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5CoreP4X-UserDemo/2bd4c4435ccb2d9deebe5783bf3b4fb3aed80923/components/m5_corep4_component/m5_corep4_component.h",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:01.406393Z",
+      "sha256": "a1618a9a8545615aa4458fbf8eb6934a609cb35e84b1426d5c1019fbdc73d53c",
+      "bytes": 47884,
+      "mediaType": "text/plain",
+      "archiveName": "factory-component-h.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/factory-component-h.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "unified-inl",
+      "title": "unified-inl",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Unified/fb20bf98cf73416bf15e004cd4b2237972900f7d/src/M5Unified.inl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Unified/fb20bf98cf73416bf15e004cd4b2237972900f7d/src/M5Unified.inl",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:46:44.366783Z",
+      "sha256": "1682cd6896ee6fabc6df6f7a9c619ffd4d93ff3630db2bf1f156b6512857a05a",
+      "bytes": 120413,
+      "mediaType": "text/plain",
+      "archiveName": "unified-inl.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/unified-inl.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "gfx-cpp",
+      "title": "gfx-cpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5GFX/504242a08f9f0518455596316cd83e92c66aeb10/src/M5GFX.cpp",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5GFX/504242a08f9f0518455596316cd83e92c66aeb10/src/M5GFX.cpp",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:46:44.388886Z",
+      "sha256": "814c6a929ad3fa0faa53759fa388994f40c2adb4bde9a12e584b1f78c2fc5bc0",
+      "bytes": 42180,
+      "mediaType": "text/plain",
+      "archiveName": "gfx-cpp.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/gfx-cpp.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "uiflow-doc",
+      "title": "uiflow-doc",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/controllers/corep4x.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/controllers/corep4x.html",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:46:13.822825Z",
+      "sha256": "a384c0bc10221fbe491b339b2b687b36053c8e0176c28be304ac7092361e2288",
+      "bytes": 469154,
+      "mediaType": "text/html",
+      "archiveName": "uiflow-doc.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/uiflow-doc.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "uiflow-m5stack__boards__M5STACK_CoreP4X__sdkconfig.board",
+      "title": "uiflow-m5stack__boards__M5STACK_CoreP4X__sdkconfig.board",
+      "url": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/a61a29409f09f1f4bebae05e15c4bd6dcc4956b6/m5stack/boards/M5STACK_CoreP4X/sdkconfig.board",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/a61a29409f09f1f4bebae05e15c4bd6dcc4956b6/m5stack/boards/M5STACK_CoreP4X/sdkconfig.board",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:48:00.995474Z",
+      "sha256": "e4a644469a58da7bfa63c53b78aa33cc597b14748758a31318cbfc067f3aafb0",
+      "bytes": 5038,
+      "mediaType": "text/plain",
+      "archiveName": "uiflow-m5stack__boards__M5STACK_CoreP4X__sdkconfig.board.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/uiflow-m5stack__boards__M5STACK_CoreP4X__sdkconfig.board.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "uiflow-m5stack__boards__M5STACK_CoreP4X__README.md",
+      "title": "uiflow-m5stack__boards__M5STACK_CoreP4X__README.md",
+      "url": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/a61a29409f09f1f4bebae05e15c4bd6dcc4956b6/m5stack/boards/M5STACK_CoreP4X/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/a61a29409f09f1f4bebae05e15c4bd6dcc4956b6/m5stack/boards/M5STACK_CoreP4X/README.md",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:48:00.821179Z",
+      "sha256": "5f55ce18821ddd0345c46af42fd989a15157475c17aa3a5967ede9cffe22dc58",
+      "bytes": 4323,
+      "mediaType": "text/plain",
+      "archiveName": "uiflow-m5stack__boards__M5STACK_CoreP4X__README.md.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/uiflow-m5stack__boards__M5STACK_CoreP4X__README.md.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "uiflow-m5stack__partitions_16mb_corep4x.csv",
+      "title": "uiflow-m5stack__partitions_16mb_corep4x.csv",
+      "url": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/a61a29409f09f1f4bebae05e15c4bd6dcc4956b6/m5stack/partitions_16mb_corep4x.csv",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/uiflow-micropython/a61a29409f09f1f4bebae05e15c4bd6dcc4956b6/m5stack/partitions_16mb_corep4x.csv",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:48:01.356227Z",
+      "sha256": "4e0cf185c4032648beb108c29bd6baba780ffd0b3110b2c8bcf72172a1faac2d",
+      "bytes": 338,
+      "mediaType": "text/plain",
+      "archiveName": "uiflow-m5stack__partitions_16mb_corep4x.csv.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/uiflow-m5stack__partitions_16mb_corep4x.csv.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "burner-uiflow-project",
+      "title": "burner-uiflow-project",
+      "url": "https://burner.m5stack.com/api/v1/firmwares/2127283186374062082",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/firmwares/2127283186374062082",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:46:13.101009Z",
+      "sha256": "2211f1629a01ef69aa8554fdbc9be3aef29c28a40a27722be6a5cdbc969822b0",
+      "bytes": 1491,
+      "mediaType": "application/json",
+      "archiveName": "burner-uiflow-project.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/burner-uiflow-project.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "burner-uiflow-versions",
+      "title": "burner-uiflow-versions",
+      "url": "https://burner.m5stack.com/api/v1/firmwares/2127283186374062082/versions?scope=PUBLIC",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/firmwares/2127283186374062082/versions?scope=PUBLIC",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:46:13.119428Z",
+      "sha256": "cc5384467b07fa8ded47fe80407bacde11d6e5475a73cb6c6a028dfa13caf4f7",
+      "bytes": 936,
+      "mediaType": "application/json",
+      "archiveName": "burner-uiflow-versions.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/burner-uiflow-versions.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "uiflow-release-bin",
+      "title": "uiflow-release-bin",
+      "url": "https://github.com/m5stack/uiflow-micropython/releases/download/2.5.5/uiflow-a61a294-esp32p4-16mb-corep4x-v2.5.5-20261118.bin",
+      "kind": "manufacturer-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:03.222606Z",
+      "sha256": "590a0d0b0f23bec05d1b3fec06e6feaf0cec425cb2a5a20f2d13fcff0f6824a8",
+      "bytes": 16773120,
+      "mediaType": "application/octet-stream",
+      "archiveName": "uiflow-release-bin.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/uiflow-release-bin.body; firmware binary is for source/layout audit only, not mirrored into site or Git. Full resolved URL contains an expiring publisher-signed query and is retained only in the original private HTTP receipt; omitted from this public candidate."
+    },
+    {
+      "id": "xiaozhi-main__boards__m5stack__corep4x__config.json",
+      "title": "xiaozhi-main__boards__m5stack__corep4x__config.json",
+      "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/71add1874812a780245acdae8581c1593fb6490a/main/boards/m5stack/corep4x/config.json",
+      "resolvedUrl": "https://raw.githubusercontent.com/78/xiaozhi-esp32/71add1874812a780245acdae8581c1593fb6490a/main/boards/m5stack/corep4x/config.json",
+      "kind": "upstream-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:48:01.838303Z",
+      "sha256": "4289870a3f6651dc4a8db0430200f4118648e3c89e0eae4cda6046c2568a3f0e",
+      "bytes": 1179,
+      "mediaType": "text/plain",
+      "archiveName": "xiaozhi-main__boards__m5stack__corep4x__config.json.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/xiaozhi-main__boards__m5stack__corep4x__config.json.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "xiaozhi-main__boards__m5stack__corep4x__config.h",
+      "title": "xiaozhi-main__boards__m5stack__corep4x__config.h",
+      "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/71add1874812a780245acdae8581c1593fb6490a/main/boards/m5stack/corep4x/config.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/78/xiaozhi-esp32/71add1874812a780245acdae8581c1593fb6490a/main/boards/m5stack/corep4x/config.h",
+      "kind": "upstream-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:48:01.562296Z",
+      "sha256": "f0240e635ce941f88f569e010d74bb46312e7c1293ae2a92b2fc685ec9a97363",
+      "bytes": 2018,
+      "mediaType": "text/plain",
+      "archiveName": "xiaozhi-main__boards__m5stack__corep4x__config.h.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/xiaozhi-main__boards__m5stack__corep4x__config.h.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "xiaozhi-main__boards__m5stack__corep4x__README.md",
+      "title": "xiaozhi-main__boards__m5stack__corep4x__README.md",
+      "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/71add1874812a780245acdae8581c1593fb6490a/main/boards/m5stack/corep4x/README.md",
+      "resolvedUrl": "https://raw.githubusercontent.com/78/xiaozhi-esp32/71add1874812a780245acdae8581c1593fb6490a/main/boards/m5stack/corep4x/README.md",
+      "kind": "upstream-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:48:01.463882Z",
+      "sha256": "c27e060b531bb4517e45db11c78f165e4cd7ca5a4ffd2983fe38213a0a30d86d",
+      "bytes": 1701,
+      "mediaType": "text/plain",
+      "archiveName": "xiaozhi-main__boards__m5stack__corep4x__README.md.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/xiaozhi-main__boards__m5stack__corep4x__README.md.body; firmware binary is for source/layout audit only, not mirrored into site or Git."
+    },
+    {
+      "id": "xiaozhi-release-zip",
+      "title": "xiaozhi-release-zip",
+      "url": "https://github.com/78/xiaozhi-esp32/releases/download/v2.6.0/v2.6.0_m5stack-corep4x.zip",
+      "kind": "upstream-document",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:01.281326Z",
+      "sha256": "e37751ab220cef7cd85dfa154af53b31bb4801c0ef7d6e65b7c85fb0ccd46230",
+      "bytes": 3286333,
+      "mediaType": "application/octet-stream",
+      "archiveName": "xiaozhi-release-zip.body",
+      "notes": "Raw HTTP body privately archived under firmware-investigation/raw/xiaozhi-release-zip.body; firmware binary is for source/layout audit only, not mirrored into site or Git. Full resolved URL contains an expiring publisher-signed query and is retained only in the original private HTTP receipt; omitted from this public candidate."
+    }
+  ],
+  "assets": [
+    {
+      "id": "model",
+      "sourceId": "official-front-photo",
+      "role": "source-photo-estimated-model",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157_CoreP4X_PWR_button.png",
+      "localUrl": "./assets/m5stack-corep4x/model.json"
+    },
+    {
+      "id": "model-plan",
+      "sourceId": "official-front-photo",
+      "role": "reconstruction-plan",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157_CoreP4X_PWR_button.png",
+      "localUrl": "./assets/m5stack-corep4x/model-plan.json"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "unknown-1",
+      "label": "Actual enclosure dimensions, unit manufacturing tolerance and hidden surface geometry",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "reason": "Actual enclosure dimensions, unit manufacturing tolerance and hidden surface geometry."
+    },
+    {
+      "id": "unknown-2",
+      "label": "PCB layout/stackup/components coordinates; fixed M5_Hardware scan found no matching C157/Stamp-P4X C",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "reason": "PCB layout/stackup/components coordinates; fixed M5_Hardware scan found no matching C157/Stamp-P4X CAD."
+    },
+    {
+      "id": "unknown-3",
+      "label": "All connector keyed mating, insertion depth/contact plane/pin1 remain uncalibrated; normals are esti",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "reason": "All connector keyed mating, insertion depth/contact plane/pin1 remain uncalibrated; normals are estimated observation directions."
+    },
+    {
+      "id": "unknown-4",
+      "label": "IR source conflict: docs current table G49 OUT/G13 IN vs user image OUT G13/IN G49; do not wire with",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "reason": "IR source conflict: docs current table G49 OUT/G13 IN vs user image OUT G13/IN G49; do not wire without hardware revision proof."
+    },
+    {
+      "id": "unknown-5",
+      "label": "Factory image not located in inspected release/Burner sources; repository provides exact preinstalle",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "reason": "Factory image not located in inspected release/Burner sources; repository provides exact preinstalled-source identity."
+    },
+    {
+      "id": "unknown-6",
+      "label": "No exact CoreP4X board runtime, DSI/PM1/IOE1/CST3530/SD/audio/network emulation or real hardware val",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "reason": "No exact CoreP4X board runtime, DSI/PM1/IOE1/CST3530/SD/audio/network emulation or real hardware validation claimed."
+    }
+  ],
+  "collectionNotes": [
+    "Sources are individually UTC/SHA bound; user-provided local annotated image has no invented URL/fetched timestamp and is retained as model provenance/private fixed source plan.",
+    "Publicly downloadable manufacturer photographs remain third-party references, no screen photo texture or implied MIT relicensing.",
+    "Independent新增1role：products728→729/accessories299 unchanged；既有1027scope不重写，未来总scope1028；本次非全1028验收。",
+    "完整UIFlow2与小智镜像仅私有调查核验，不镜像至材料或站点；两者均P4 revision>=3.0。GitHubUIFlow2与M5Burner同v2.5.5不同构建；验证码失败不伪装404/缺启动布局。"
+  ]
+}
