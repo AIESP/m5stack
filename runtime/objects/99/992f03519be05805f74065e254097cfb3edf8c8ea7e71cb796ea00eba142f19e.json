@@ -1,0 +1,4087 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-atomic-motion-v12-a090-v12",
+  "kind": "accessory",
+  "catalogId": "m5stack-atomic-motion-v12-a090-v12",
+  "title": "M5Stack Atomic Motion Base v1.2 · A090-V12",
+  "summary": "PARTIAL：A090-V12 主底座及1只随附18350电池外观，9裸针/2 HY/4舵机/2电机口均禁连；隐藏PCB/电源/夹持未知，未接客体I2C或电机电池。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-1",
+    "photo-3"
+  ],
+  "updatedAt": "2026-12-02T20:25:18.320996Z",
+  "hardwareRevision": "A090-V12; sourcecurrent18350 vsownschematicBT1old16340 revisionunknown",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A090-V12",
+    "roles": [
+      "atomic-base",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "A090-V12",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "label": "当前官方整体尺寸",
+      "value": {
+        "width": 24,
+        "height": 75.4,
+        "depth": 20.7
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "body-switch",
+      "label": "尺寸图壳体与开关分开",
+      "value": {
+        "mainCaseLengthMm": 72,
+        "switchExtensionMm": 3.4,
+        "wholeLengthMm": 75.4,
+        "caseDepthMm": 10.4
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions"
+      ],
+      "notes": "Whole20.7mm includes battery/holderhighestextent; not75.4mmcase plusanother switch."
+    },
+    {
+      "id": "mass",
+      "label": "含电池官方重量",
+      "value": 41,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "controller",
+      "label": "控制/驱动/电源角色",
+      "value": {
+        "mcu": "STM32F030F4P6",
+        "motorDriver": "RZ7899",
+        "monitor": "INA226",
+        "chargerBoost": "ETA9740",
+        "batteryProtection": "DW01-A"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "includes",
+      "label": "原厂随附功能件",
+      "value": {
+        "base": 1,
+        "cell": "1×18350 900mAh",
+        "host": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "battery-revision-conflict",
+      "label": "电池规格与自身旧原理图标记冲突",
+      "value": {
+        "currentArticle": "18350/900mAh",
+        "schematicBT1": "16340",
+        "modeled": "Sourcecurrent18350 nominal18x35mm exterior, not exactmeasuredcell"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic",
+        "photo-1",
+        "photo-3"
+      ],
+      "notes": "Keepindependent sourceidentities, no inventedbatteryrevision reconciliation or chemistry/hiddenprotection."
+    },
+    {
+      "id": "interfaces",
+      "label": "文档外接接口",
+      "value": {
+        "servos": {
+          "count": 4,
+          "contactsPerPort": 3,
+          "pitchMm": 2.54
+        },
+        "dcMotors": {
+          "count": 2,
+          "contactsPerPort": 2,
+          "pitchMm": 2.54
+        },
+        "hy2FourPin": {
+          "count": 2,
+          "sourceNames": [
+            "PORT.B",
+            "PORT.C"
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "OwnHY/B/C are not automatically I2C/Qwiic; all3Danchors disabled."
+    },
+    {
+      "id": "pin-table",
+      "label": "文档9针逻辑表",
+      "value": {
+        "1": "3V3",
+        "2": "I2C_SCL",
+        "3": "PORT.C",
+        "4": "I2C_SDA",
+        "5": "PORT.C",
+        "6": "5V",
+        "7": "PORT.B",
+        "8": "GND",
+        "9": "PORT.B"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "Logicaltable only, localphysicalpin1/endview/hostfit unknown. No universal9Pin stackthrough or crosshostmapping."
+    },
+    {
+      "id": "grove-logical",
+      "label": "原理图HY2端口逻辑",
+      "value": {
+        "J1": "GROVE-B",
+        "J2": "GROVE-C",
+        "listedNets": [
+          "GND",
+          "5V",
+          "IO1",
+          "IO2"
+        ]
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "Schematicnumbering is not verified3Dlocalpin1/endview. No cablewirecolour or QwiicJSTSH directmate inference."
+    },
+    {
+      "id": "voltage-domains",
+      "label": "源电源域分别保留",
+      "value": {
+        "domains": [
+          "BAT+",
+          "5V",
+          "3V3"
+        ],
+        "actuatorSection": "BAT+ label appears atactuator headers/driver in ownschematic",
+        "singleDefaultPortVoltage": null
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic",
+        "photo-7"
+      ],
+      "notes": "Do not declare allports5V. Actualterminalpolarity/route/load/railsharing not accepted; powerbudget/backfeed/levelcompat require laterverified wiring."
+    },
+    {
+      "id": "bus-resources",
+      "label": "官方驱动同一总线两个地址",
+      "value": {
+        "controller": "0x38",
+        "ina226Default": "0x40",
+        "sameBus": true,
+        "guestRegistered": false,
+        "plannedConflictRule": "Bothaddresses must be accounted on eachactualI2Csegment beforeallowing multiplemodules/hub"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "driver-m5atomicmotion-h",
+        "driver-m5atomicmotion-cpp",
+        "driver-ina226-h"
+      ],
+      "notes": "Fixeddriver declares0x38 andINA226_ADDRESS0x40; begin callsina226.begin(&_i2c). Source-derived resourceplan only, not currentguestbus or unknownaddressjumper approval."
+    },
+    {
+      "id": "protocol",
+      "label": "文档I2C控制表",
+      "value": {
+        "servoAngle": {
+          "channelsOneBased": [
+            1,
+            4
+          ],
+          "registers": [
+            "0x00",
+            "0x01",
+            "0x02",
+            "0x03"
+          ],
+          "bytes": 1,
+          "rangeDegrees": [
+            0,
+            180
+          ]
+        },
+        "servoPulse": {
+          "registers": [
+            "0x10",
+            "0x12",
+            "0x14",
+            "0x16"
+          ],
+          "bytes": 2,
+          "order": "MSB first",
+          "range": [
+            500,
+            2500
+          ]
+        },
+        "motor": {
+          "registers": [
+            "0x20",
+            "0x21"
+          ],
+          "bytes": 1,
+          "range": [
+            -127,
+            127
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "driver-m5atomicmotion-cpp"
+      ],
+      "notes": "CurrentAPIchannels zeroBased0..3/0..1. No guestregisterbehavior, interpolation/servoPWM/motorphysics acceptance."
+    },
+    {
+      "id": "power-claims",
+      "label": "原厂额定表述分别保留",
+      "value": {
+        "chargeCutoffV": 4.14,
+        "dischargeCutoffV": 2.5,
+        "overload": "5V@5A",
+        "fullLoadSteeringCurrentA": 3,
+        "singleMotorPeakA": 1,
+        "singleServoPeakA": 0.4
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Independentmanufacturerclaims, not a combinedsafeoperatingenvelope or measuredthermal/current model."
+    },
+    {
+      "id": "consumption",
+      "label": "文档测试条件",
+      "value": {
+        "standbySwitchOn": {
+          "voltageV": 4.04,
+          "currentuA": 40.97
+        },
+        "charging": {
+          "voltageV": 5,
+          "currentA": 1.18
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "temperature",
+      "label": "文档工作温度",
+      "value": {
+        "minimum": 0,
+        "maximum": 40
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "°C"
+    },
+    {
+      "id": "swd",
+      "label": "自身原理图SWD",
+      "value": {
+        "J3": [
+          "RST",
+          "CLK",
+          "DIO",
+          "VCC",
+          "GND"
+        ],
+        "modeledExternalPort": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "Internalschematicheader is not inventedaccessibleexternalconnector or firmwareupload approval."
+    },
+    {
+      "id": "software",
+      "label": "精确官方宿主软件",
+      "value": {
+        "arduino": {
+          "classicSdaScl": [
+            25,
+            21
+          ],
+          "s3FamilySdaScl": [
+            38,
+            39
+          ],
+          "i2cHz": 100000,
+          "registerBehavior": "Source API only, no guestexecution"
+        },
+        "uiFlow2": {
+          "sda": 38,
+          "scl": 39,
+          "i2cAddress": "0x38",
+          "powerMeasurements": [
+            "voltage",
+            "current",
+            "power"
+          ]
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "arduino-example",
+        "uiflow2-reference"
+      ],
+      "notes": "ClassicSDA25/SCL21 vsS3familySDA38/SCL39 and100kHz sourceexamples are separatehostprofiles, not verifiedlocal3Dmapping."
+    },
+    {
+      "id": "driver-repository",
+      "label": "精确链接驱动库调查",
+      "value": {
+        "defaultBranch": "master",
+        "fixedCommit": "63c7c70a749860c35467983387fb81ba2a11ebaf",
+        "entries": 25,
+        "truncated": false,
+        "scope": "Arduinohostdriver/examples only inthisfulltree, no establishedonboardfactorybinary"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "library-repository",
+        "library-fixed-tree"
+      ],
+      "notes": "A previousmainbranchtree request was404, recorded in technicalsurvey; actualdefaultbranch was acquired before surveying. No globalfactoryabsence proof."
+    },
+    {
+      "id": "ina226-calibration",
+      "label": "驱动INA226校准参数",
+      "value": {
+        "shuntOhms": 0.02,
+        "expectedCurrentParameterA": 8.192
+      },
+      "basis": "official",
+      "sourceIds": [
+        "driver-m5atomicmotion-cpp"
+      ],
+      "notes": "SourceAPIcalibrationconstants only; 8.192A is NOT a hardwarecurrentrating, not battery or motorapproval."
+    },
+    {
+      "id": "firmware",
+      "label": "独立出厂固件调查",
+      "value": {
+        "onboardController": "STM32F030F4P6 motorcontroller",
+        "factoryBinaryEstablished": false,
+        "hostExamplesOnly": true,
+        "simulationVerified": false,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "arduino-example",
+        "uiflow2-reference",
+        "library-fixed-tree",
+        "manufacturer-burner-device-metadata"
+      ]
+    },
+    {
+      "id": "burner",
+      "label": "官方Burner类别层精确查询",
+      "value": {
+        "categories": 55,
+        "aliases": [
+          "A090-V12",
+          "Atomic Motion Base v1.2",
+          "Atomic Motion v1.2"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Shared actually acquired55 publiccategory response only; no community/version enumeration or binarydownload. Zero category match is not globalfactoryabsence."
+    },
+    {
+      "id": "cad-survey",
+      "label": "原厂板级工程调查",
+      "value": {
+        "treeCommit": "98f478a296bf1cd28f1adf86e13a711c9ebe02fa",
+        "entries": 1002,
+        "truncated": false,
+        "exactTargetDirectoryAccepted": false,
+        "relatedGeometryUsed": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "m5-hardware-tree"
+      ],
+      "notes": "Completefixedtree path survey; owncurrentdimensiondrawing separately used, not nativeboardCAD/globalabsenceproof."
+    },
+    {
+      "id": "magnet",
+      "label": "文档背面磁吸",
+      "value": {
+        "sourceStated": true,
+        "hiddenGeometryEstablished": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-8"
+      ],
+      "notes": "No inventedhiddenmagnetlocation/material/dimensions."
+    },
+    {
+      "id": "model-completeness",
+      "label": "模型边界",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "Ownvisiblemainbase andoneincludedcell exterior; hiddenboard/contacts/cliproute unknown",
+        "includedFunctionalResources": [
+          {
+            "item": "AtomicMotionV1.2 mainbase",
+            "packageQuantity": 1,
+            "modeledQuantity": 1
+          },
+          {
+            "item": "18350/900mAh rechargeablecell",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "scope": "Nominal18x35mm exterior, exactcelltolerances/chemistry/internalprotection unknown"
+          }
+        ],
+        "guestBehavior": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-3",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "source-reconstruction",
+      "label": "自身外观估计边界",
+      "value": {
+        "nativeCAD": false,
+        "unknownPCB": true,
+        "includedCellExterior": true,
+        "physicalFit": false,
+        "guestMotion": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-5",
+        "photo-7",
+        "dimensions"
+      ],
+      "method": "Owncase/dock/tray/window/header/socket/paper/cell visiblefeatures. Finitecarrier support and genuinecavities; no independent1:1 photo calibration.",
+      "uncertainty": "Visiblepositions about±.8mm, paperposes±1.2..1.5mm, holder/hiddenviewingdepth estimates separately stated; not manufacturingtolerances."
+    },
+    {
+      "id": "a090v12-own-nine-source-mouths-visible-kit-and-occupied-bay-20261203",
+      "label": "本型号九个外接口、随附电池占位与空座可见部件的来源观察",
+      "value": {
+        "itemId": "m5stack-atomic-motion-v12-a090-v12",
+        "status": "SOURCE_DEFINED_VISIBLE_KIT_FRAME_AND_WINDOW_RECIPE_ACCEPTANCE_BOUND_BY_FINAL_CHANGE_PLAN",
+        "sourceExternalPhysicalMouths": [
+          {
+            "id": "servo4",
+            "positionMm": [
+              12,
+              7.2,
+              -7.45
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "physicalContacts": 3,
+            "sourcePrintedIdentity": "servo4",
+            "parentPart": "servo4-female-housing"
+          },
+          {
+            "id": "servo3",
+            "positionMm": [
+              12,
+              17.6,
+              -7.45
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "physicalContacts": 3,
+            "sourcePrintedIdentity": "servo3",
+            "parentPart": "servo3-female-housing"
+          },
+          {
+            "id": "motor2",
+            "positionMm": [
+              12,
+              26.4,
+              -7.45
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "physicalContacts": 2,
+            "sourcePrintedIdentity": "motor2",
+            "parentPart": "motor2-female-housing"
+          },
+          {
+            "id": "servo2",
+            "positionMm": [
+              -12,
+              7.2,
+              -7.45
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "physicalContacts": 3,
+            "sourcePrintedIdentity": "servo2",
+            "parentPart": "servo2-female-housing"
+          },
+          {
+            "id": "servo1",
+            "positionMm": [
+              -12,
+              17.6,
+              -7.45
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "physicalContacts": 3,
+            "sourcePrintedIdentity": "servo1",
+            "parentPart": "servo1-female-housing"
+          },
+          {
+            "id": "motor1",
+            "positionMm": [
+              -12,
+              26.4,
+              -7.45
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "physicalContacts": 2,
+            "sourcePrintedIdentity": "motor1",
+            "parentPart": "motor1-female-housing"
+          },
+          {
+            "id": "port-b",
+            "positionMm": [
+              12,
+              -5.2,
+              -7.65
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "physicalContacts": 4,
+            "parentPart": "port-b",
+            "reuseExistingVisualMouthLocalPlaneZ": 0
+          },
+          {
+            "id": "port-c",
+            "positionMm": [
+              -12,
+              -5.2,
+              -7.65
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "physicalContacts": 4,
+            "parentPart": "port-c",
+            "reuseExistingVisualMouthLocalPlaneZ": 0
+          },
+          {
+            "id": "in",
+            "modelAnchorId": "atom-dock-nine",
+            "positionMm": [
+              0,
+              -26.54,
+              4.15
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "physicalContacts": 9,
+            "sourcePhysicalIdentity": "OwnuniqueupstreamAtomic-Bus9P, attachedAtomcontrollernotincluded"
+          }
+        ],
+        "externalMouthCount": 9,
+        "sourceBodyAdditionalObservation": "Batterybaycompounddefaultoccupied; twointernalcell-contactregionsseparatefrom9externalmouths, notexecutablelogicalports.",
+        "oldUnboundAnchorRowsHistorical": [
+          {
+            "id": "port-b",
+            "type": "HY2.0-4P",
+            "centerMm": [
+              12,
+              -5.2,
+              -7.65
+            ],
+            "rotation": [
+              1.5707963267948966,
+              1.5707963267948966,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "unknown 3D local pin/color/mating depth",
+            "sourceIds": [
+              "photo-1",
+              "official-docs"
+            ]
+          },
+          {
+            "id": "port-c",
+            "type": "HY2.0-4P",
+            "centerMm": [
+              -12,
+              -5.2,
+              -7.65
+            ],
+            "rotation": [
+              1.5707963267948966,
+              -1.5707963267948966,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "unknown 3D local pin/color/mating depth",
+            "sourceIds": [
+              "photo-5",
+              "official-docs"
+            ]
+          },
+          {
+            "id": "servo4",
+            "type": "2.54mm-3P",
+            "centerMm": [
+              12,
+              7.2,
+              -7.45
+            ],
+            "rotation": [
+              1.5707963267948966,
+              1.5707963267948966,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "Localpin1/polarity/endview/matingdepth unverified",
+            "sourceIds": [
+              "photo-1",
+              "photo-5",
+              "official-docs"
+            ]
+          },
+          {
+            "id": "servo3",
+            "type": "2.54mm-3P",
+            "centerMm": [
+              12,
+              17.6,
+              -7.45
+            ],
+            "rotation": [
+              1.5707963267948966,
+              1.5707963267948966,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "Localpin1/polarity/endview/matingdepth unverified",
+            "sourceIds": [
+              "photo-1",
+              "photo-5",
+              "official-docs"
+            ]
+          },
+          {
+            "id": "motor2",
+            "type": "2.54mm-2P",
+            "centerMm": [
+              12,
+              26.4,
+              -7.45
+            ],
+            "rotation": [
+              1.5707963267948966,
+              1.5707963267948966,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "Localpin1/polarity/endview/matingdepth unverified",
+            "sourceIds": [
+              "photo-1",
+              "photo-5",
+              "official-docs"
+            ]
+          },
+          {
+            "id": "servo2",
+            "type": "2.54mm-3P",
+            "centerMm": [
+              -12,
+              7.2,
+              -7.45
+            ],
+            "rotation": [
+              1.5707963267948966,
+              -1.5707963267948966,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "Localpin1/polarity/endview/matingdepth unverified",
+            "sourceIds": [
+              "photo-1",
+              "photo-5",
+              "official-docs"
+            ]
+          },
+          {
+            "id": "servo1",
+            "type": "2.54mm-3P",
+            "centerMm": [
+              -12,
+              17.6,
+              -7.45
+            ],
+            "rotation": [
+              1.5707963267948966,
+              -1.5707963267948966,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "Localpin1/polarity/endview/matingdepth unverified",
+            "sourceIds": [
+              "photo-1",
+              "photo-5",
+              "official-docs"
+            ]
+          },
+          {
+            "id": "motor1",
+            "type": "2.54mm-2P",
+            "centerMm": [
+              -12,
+              26.4,
+              -7.45
+            ],
+            "rotation": [
+              1.5707963267948966,
+              -1.5707963267948966,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "Localpin1/polarity/endview/matingdepth unverified",
+            "sourceIds": [
+              "photo-1",
+              "photo-5",
+              "official-docs"
+            ]
+          },
+          {
+            "id": "atom-dock-nine",
+            "type": "ATOM-9P",
+            "centerMm": [
+              0,
+              -27,
+              4.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "Own4+5baremale, logicaltable not verifiedlocalpin1/hostfit",
+            "sourceIds": [
+              "photo-0",
+              "official-docs"
+            ]
+          }
+        ],
+        "newDeclaredRootBakedAnchors": [
+          {
+            "id": "servo4",
+            "type": "PinHeader-2.54mm-3P",
+            "parentPart": "servo4-female-housing",
+            "positionMm": [
+              12,
+              7.2,
+              -7.45
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                12,
+                4.46,
+                -7.65
+              ],
+              [
+                12,
+                4.46,
+                -7.45
+              ],
+              [
+                12,
+                4.46,
+                -7.25
+              ],
+              [
+                12,
+                4.66,
+                -7.65
+              ],
+              [
+                12,
+                4.66,
+                -7.45
+              ],
+              [
+                12,
+                4.66,
+                -7.25
+              ],
+              [
+                12,
+                4.86,
+                -7.65
+              ],
+              [
+                12,
+                4.86,
+                -7.45
+              ],
+              [
+                12,
+                4.86,
+                -7.25
+              ],
+              [
+                12,
+                7.0,
+                -7.65
+              ],
+              [
+                12,
+                7.0,
+                -7.45
+              ],
+              [
+                12,
+                7.0,
+                -7.25
+              ],
+              [
+                12,
+                7.2,
+                -7.65
+              ],
+              [
+                12,
+                7.2,
+                -7.45
+              ],
+              [
+                12,
+                7.2,
+                -7.25
+              ],
+              [
+                12,
+                7.4,
+                -7.65
+              ],
+              [
+                12,
+                7.4,
+                -7.45
+              ],
+              [
+                12,
+                7.4,
+                -7.25
+              ],
+              [
+                12,
+                9.540000000000001,
+                -7.65
+              ],
+              [
+                12,
+                9.540000000000001,
+                -7.45
+              ],
+              [
+                12,
+                9.540000000000001,
+                -7.25
+              ],
+              [
+                12,
+                9.74,
+                -7.65
+              ],
+              [
+                12,
+                9.74,
+                -7.45
+              ],
+              [
+                12,
+                9.74,
+                -7.25
+              ],
+              [
+                12,
+                9.94,
+                -7.65
+              ],
+              [
+                12,
+                9.94,
+                -7.45
+              ],
+              [
+                12,
+                9.94,
+                -7.25
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-1-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "Ownphoto1/5 actualprinted S1..4/M1..2 identity andownsource2.54mm separated female cavities. Rootbakedparentlocalmm, mouthplane±X. Existing authoredbody geometry unchanged; photo/Y/Zdepth±.8mm authorednotvendortolerance; no actualpin1/polarity/routing/execution claim."
+          },
+          {
+            "id": "servo3",
+            "type": "PinHeader-2.54mm-3P",
+            "parentPart": "servo3-female-housing",
+            "positionMm": [
+              12,
+              17.6,
+              -7.45
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                12,
+                14.860000000000003,
+                -7.65
+              ],
+              [
+                12,
+                14.860000000000003,
+                -7.45
+              ],
+              [
+                12,
+                14.860000000000003,
+                -7.25
+              ],
+              [
+                12,
+                15.060000000000002,
+                -7.65
+              ],
+              [
+                12,
+                15.060000000000002,
+                -7.45
+              ],
+              [
+                12,
+                15.060000000000002,
+                -7.25
+              ],
+              [
+                12,
+                15.260000000000002,
+                -7.65
+              ],
+              [
+                12,
+                15.260000000000002,
+                -7.45
+              ],
+              [
+                12,
+                15.260000000000002,
+                -7.25
+              ],
+              [
+                12,
+                17.400000000000002,
+                -7.65
+              ],
+              [
+                12,
+                17.400000000000002,
+                -7.45
+              ],
+              [
+                12,
+                17.400000000000002,
+                -7.25
+              ],
+              [
+                12,
+                17.6,
+                -7.65
+              ],
+              [
+                12,
+                17.6,
+                -7.45
+              ],
+              [
+                12,
+                17.6,
+                -7.25
+              ],
+              [
+                12,
+                17.8,
+                -7.65
+              ],
+              [
+                12,
+                17.8,
+                -7.45
+              ],
+              [
+                12,
+                17.8,
+                -7.25
+              ],
+              [
+                12,
+                19.94,
+                -7.65
+              ],
+              [
+                12,
+                19.94,
+                -7.45
+              ],
+              [
+                12,
+                19.94,
+                -7.25
+              ],
+              [
+                12,
+                20.14,
+                -7.65
+              ],
+              [
+                12,
+                20.14,
+                -7.45
+              ],
+              [
+                12,
+                20.14,
+                -7.25
+              ],
+              [
+                12,
+                20.34,
+                -7.65
+              ],
+              [
+                12,
+                20.34,
+                -7.45
+              ],
+              [
+                12,
+                20.34,
+                -7.25
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-1-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "Ownphoto1/5 actualprinted S1..4/M1..2 identity andownsource2.54mm separated female cavities. Rootbakedparentlocalmm, mouthplane±X. Existing authoredbody geometry unchanged; photo/Y/Zdepth±.8mm authorednotvendortolerance; no actualpin1/polarity/routing/execution claim."
+          },
+          {
+            "id": "motor2",
+            "type": "PinHeader-2.54mm-2P",
+            "parentPart": "motor2-female-housing",
+            "positionMm": [
+              12,
+              26.4,
+              -7.45
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                12,
+                24.93,
+                -7.65
+              ],
+              [
+                12,
+                24.93,
+                -7.45
+              ],
+              [
+                12,
+                24.93,
+                -7.25
+              ],
+              [
+                12,
+                25.13,
+                -7.65
+              ],
+              [
+                12,
+                25.13,
+                -7.45
+              ],
+              [
+                12,
+                25.13,
+                -7.25
+              ],
+              [
+                12,
+                25.33,
+                -7.65
+              ],
+              [
+                12,
+                25.33,
+                -7.45
+              ],
+              [
+                12,
+                25.33,
+                -7.25
+              ],
+              [
+                12,
+                27.47,
+                -7.65
+              ],
+              [
+                12,
+                27.47,
+                -7.45
+              ],
+              [
+                12,
+                27.47,
+                -7.25
+              ],
+              [
+                12,
+                27.669999999999998,
+                -7.65
+              ],
+              [
+                12,
+                27.669999999999998,
+                -7.45
+              ],
+              [
+                12,
+                27.669999999999998,
+                -7.25
+              ],
+              [
+                12,
+                27.869999999999997,
+                -7.65
+              ],
+              [
+                12,
+                27.869999999999997,
+                -7.45
+              ],
+              [
+                12,
+                27.869999999999997,
+                -7.25
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-1-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "Ownphoto1/5 actualprinted S1..4/M1..2 identity andownsource2.54mm separated female cavities. Rootbakedparentlocalmm, mouthplane±X. Existing authoredbody geometry unchanged; photo/Y/Zdepth±.8mm authorednotvendortolerance; no actualpin1/polarity/routing/execution claim."
+          },
+          {
+            "id": "servo2",
+            "type": "PinHeader-2.54mm-3P",
+            "parentPart": "servo2-female-housing",
+            "positionMm": [
+              -12,
+              7.2,
+              -7.45
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -12,
+                4.46,
+                -7.65
+              ],
+              [
+                -12,
+                4.46,
+                -7.45
+              ],
+              [
+                -12,
+                4.46,
+                -7.25
+              ],
+              [
+                -12,
+                4.66,
+                -7.65
+              ],
+              [
+                -12,
+                4.66,
+                -7.45
+              ],
+              [
+                -12,
+                4.66,
+                -7.25
+              ],
+              [
+                -12,
+                4.86,
+                -7.65
+              ],
+              [
+                -12,
+                4.86,
+                -7.45
+              ],
+              [
+                -12,
+                4.86,
+                -7.25
+              ],
+              [
+                -12,
+                7.0,
+                -7.65
+              ],
+              [
+                -12,
+                7.0,
+                -7.45
+              ],
+              [
+                -12,
+                7.0,
+                -7.25
+              ],
+              [
+                -12,
+                7.2,
+                -7.65
+              ],
+              [
+                -12,
+                7.2,
+                -7.45
+              ],
+              [
+                -12,
+                7.2,
+                -7.25
+              ],
+              [
+                -12,
+                7.4,
+                -7.65
+              ],
+              [
+                -12,
+                7.4,
+                -7.45
+              ],
+              [
+                -12,
+                7.4,
+                -7.25
+              ],
+              [
+                -12,
+                9.540000000000001,
+                -7.65
+              ],
+              [
+                -12,
+                9.540000000000001,
+                -7.45
+              ],
+              [
+                -12,
+                9.540000000000001,
+                -7.25
+              ],
+              [
+                -12,
+                9.74,
+                -7.65
+              ],
+              [
+                -12,
+                9.74,
+                -7.45
+              ],
+              [
+                -12,
+                9.74,
+                -7.25
+              ],
+              [
+                -12,
+                9.94,
+                -7.65
+              ],
+              [
+                -12,
+                9.94,
+                -7.45
+              ],
+              [
+                -12,
+                9.94,
+                -7.25
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-5-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "Ownphoto1/5 actualprinted S1..4/M1..2 identity andownsource2.54mm separated female cavities. Rootbakedparentlocalmm, mouthplane±X. Existing authoredbody geometry unchanged; photo/Y/Zdepth±.8mm authorednotvendortolerance; no actualpin1/polarity/routing/execution claim."
+          },
+          {
+            "id": "servo1",
+            "type": "PinHeader-2.54mm-3P",
+            "parentPart": "servo1-female-housing",
+            "positionMm": [
+              -12,
+              17.6,
+              -7.45
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -12,
+                14.860000000000003,
+                -7.65
+              ],
+              [
+                -12,
+                14.860000000000003,
+                -7.45
+              ],
+              [
+                -12,
+                14.860000000000003,
+                -7.25
+              ],
+              [
+                -12,
+                15.060000000000002,
+                -7.65
+              ],
+              [
+                -12,
+                15.060000000000002,
+                -7.45
+              ],
+              [
+                -12,
+                15.060000000000002,
+                -7.25
+              ],
+              [
+                -12,
+                15.260000000000002,
+                -7.65
+              ],
+              [
+                -12,
+                15.260000000000002,
+                -7.45
+              ],
+              [
+                -12,
+                15.260000000000002,
+                -7.25
+              ],
+              [
+                -12,
+                17.400000000000002,
+                -7.65
+              ],
+              [
+                -12,
+                17.400000000000002,
+                -7.45
+              ],
+              [
+                -12,
+                17.400000000000002,
+                -7.25
+              ],
+              [
+                -12,
+                17.6,
+                -7.65
+              ],
+              [
+                -12,
+                17.6,
+                -7.45
+              ],
+              [
+                -12,
+                17.6,
+                -7.25
+              ],
+              [
+                -12,
+                17.8,
+                -7.65
+              ],
+              [
+                -12,
+                17.8,
+                -7.45
+              ],
+              [
+                -12,
+                17.8,
+                -7.25
+              ],
+              [
+                -12,
+                19.94,
+                -7.65
+              ],
+              [
+                -12,
+                19.94,
+                -7.45
+              ],
+              [
+                -12,
+                19.94,
+                -7.25
+              ],
+              [
+                -12,
+                20.14,
+                -7.65
+              ],
+              [
+                -12,
+                20.14,
+                -7.45
+              ],
+              [
+                -12,
+                20.14,
+                -7.25
+              ],
+              [
+                -12,
+                20.34,
+                -7.65
+              ],
+              [
+                -12,
+                20.34,
+                -7.45
+              ],
+              [
+                -12,
+                20.34,
+                -7.25
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-5-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "Ownphoto1/5 actualprinted S1..4/M1..2 identity andownsource2.54mm separated female cavities. Rootbakedparentlocalmm, mouthplane±X. Existing authoredbody geometry unchanged; photo/Y/Zdepth±.8mm authorednotvendortolerance; no actualpin1/polarity/routing/execution claim."
+          },
+          {
+            "id": "motor1",
+            "type": "PinHeader-2.54mm-2P",
+            "parentPart": "motor1-female-housing",
+            "positionMm": [
+              -12,
+              26.4,
+              -7.45
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -12,
+                24.93,
+                -7.65
+              ],
+              [
+                -12,
+                24.93,
+                -7.45
+              ],
+              [
+                -12,
+                24.93,
+                -7.25
+              ],
+              [
+                -12,
+                25.13,
+                -7.65
+              ],
+              [
+                -12,
+                25.13,
+                -7.45
+              ],
+              [
+                -12,
+                25.13,
+                -7.25
+              ],
+              [
+                -12,
+                25.33,
+                -7.65
+              ],
+              [
+                -12,
+                25.33,
+                -7.45
+              ],
+              [
+                -12,
+                25.33,
+                -7.25
+              ],
+              [
+                -12,
+                27.47,
+                -7.65
+              ],
+              [
+                -12,
+                27.47,
+                -7.45
+              ],
+              [
+                -12,
+                27.47,
+                -7.25
+              ],
+              [
+                -12,
+                27.669999999999998,
+                -7.65
+              ],
+              [
+                -12,
+                27.669999999999998,
+                -7.45
+              ],
+              [
+                -12,
+                27.669999999999998,
+                -7.25
+              ],
+              [
+                -12,
+                27.869999999999997,
+                -7.65
+              ],
+              [
+                -12,
+                27.869999999999997,
+                -7.45
+              ],
+              [
+                -12,
+                27.869999999999997,
+                -7.25
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-5-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "Ownphoto1/5 actualprinted S1..4/M1..2 identity andownsource2.54mm separated female cavities. Rootbakedparentlocalmm, mouthplane±X. Existing authoredbody geometry unchanged; photo/Y/Zdepth±.8mm authorednotvendortolerance; no actualpin1/polarity/routing/execution claim."
+          },
+          {
+            "id": "atom-dock-nine",
+            "type": "ATOM-9P",
+            "parentPart": "atom-left-male-pin-0",
+            "positionMm": [
+              0,
+              -26.54,
+              4.15
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "tangent": [
+              1,
+              0,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -8.15,
+                -24.15,
+                4.15
+              ],
+              [
+                -8.15,
+                -24.0,
+                4.15
+              ],
+              [
+                -8.15,
+                -23.85,
+                4.15
+              ],
+              [
+                -8,
+                -24.15,
+                4.15
+              ],
+              [
+                -8,
+                -24.0,
+                4.15
+              ],
+              [
+                -8,
+                -23.85,
+                4.15
+              ],
+              [
+                -7.85,
+                -24.15,
+                4.15
+              ],
+              [
+                -7.85,
+                -24.0,
+                4.15
+              ],
+              [
+                -7.85,
+                -23.85,
+                4.15
+              ],
+              [
+                -8.15,
+                -26.689999999999998,
+                4.15
+              ],
+              [
+                -8.15,
+                -26.54,
+                4.15
+              ],
+              [
+                -8.15,
+                -26.39,
+                4.15
+              ],
+              [
+                -8,
+                -26.689999999999998,
+                4.15
+              ],
+              [
+                -8,
+                -26.54,
+                4.15
+              ],
+              [
+                -8,
+                -26.39,
+                4.15
+              ],
+              [
+                -7.85,
+                -26.689999999999998,
+                4.15
+              ],
+              [
+                -7.85,
+                -26.54,
+                4.15
+              ],
+              [
+                -7.85,
+                -26.39,
+                4.15
+              ],
+              [
+                -8.15,
+                -29.229999999999997,
+                4.15
+              ],
+              [
+                -8.15,
+                -29.08,
+                4.15
+              ],
+              [
+                -8.15,
+                -28.93,
+                4.15
+              ],
+              [
+                -8,
+                -29.229999999999997,
+                4.15
+              ],
+              [
+                -8,
+                -29.08,
+                4.15
+              ],
+              [
+                -8,
+                -28.93,
+                4.15
+              ],
+              [
+                -7.85,
+                -29.229999999999997,
+                4.15
+              ],
+              [
+                -7.85,
+                -29.08,
+                4.15
+              ],
+              [
+                -7.85,
+                -28.93,
+                4.15
+              ],
+              [
+                -8.15,
+                -31.77,
+                4.15
+              ],
+              [
+                -8.15,
+                -31.62,
+                4.15
+              ],
+              [
+                -8.15,
+                -31.470000000000002,
+                4.15
+              ],
+              [
+                -8,
+                -31.77,
+                4.15
+              ],
+              [
+                -8,
+                -31.62,
+                4.15
+              ],
+              [
+                -8,
+                -31.470000000000002,
+                4.15
+              ],
+              [
+                -7.85,
+                -31.77,
+                4.15
+              ],
+              [
+                -7.85,
+                -31.62,
+                4.15
+              ],
+              [
+                -7.85,
+                -31.470000000000002,
+                4.15
+              ],
+              [
+                7.85,
+                -21.61,
+                4.15
+              ],
+              [
+                7.85,
+                -21.46,
+                4.15
+              ],
+              [
+                7.85,
+                -21.310000000000002,
+                4.15
+              ],
+              [
+                8,
+                -21.61,
+                4.15
+              ],
+              [
+                8,
+                -21.46,
+                4.15
+              ],
+              [
+                8,
+                -21.310000000000002,
+                4.15
+              ],
+              [
+                8.15,
+                -21.61,
+                4.15
+              ],
+              [
+                8.15,
+                -21.46,
+                4.15
+              ],
+              [
+                8.15,
+                -21.310000000000002,
+                4.15
+              ],
+              [
+                7.85,
+                -24.15,
+                4.15
+              ],
+              [
+                7.85,
+                -24.0,
+                4.15
+              ],
+              [
+                7.85,
+                -23.85,
+                4.15
+              ],
+              [
+                8,
+                -24.15,
+                4.15
+              ],
+              [
+                8,
+                -24.0,
+                4.15
+              ],
+              [
+                8,
+                -23.85,
+                4.15
+              ],
+              [
+                8.15,
+                -24.15,
+                4.15
+              ],
+              [
+                8.15,
+                -24.0,
+                4.15
+              ],
+              [
+                8.15,
+                -23.85,
+                4.15
+              ],
+              [
+                7.85,
+                -26.689999999999998,
+                4.15
+              ],
+              [
+                7.85,
+                -26.54,
+                4.15
+              ],
+              [
+                7.85,
+                -26.39,
+                4.15
+              ],
+              [
+                8,
+                -26.689999999999998,
+                4.15
+              ],
+              [
+                8,
+                -26.54,
+                4.15
+              ],
+              [
+                8,
+                -26.39,
+                4.15
+              ],
+              [
+                8.15,
+                -26.689999999999998,
+                4.15
+              ],
+              [
+                8.15,
+                -26.54,
+                4.15
+              ],
+              [
+                8.15,
+                -26.39,
+                4.15
+              ],
+              [
+                7.85,
+                -29.23,
+                4.15
+              ],
+              [
+                7.85,
+                -29.080000000000002,
+                4.15
+              ],
+              [
+                7.85,
+                -28.930000000000003,
+                4.15
+              ],
+              [
+                8,
+                -29.23,
+                4.15
+              ],
+              [
+                8,
+                -29.080000000000002,
+                4.15
+              ],
+              [
+                8,
+                -28.930000000000003,
+                4.15
+              ],
+              [
+                8.15,
+                -29.23,
+                4.15
+              ],
+              [
+                8.15,
+                -29.080000000000002,
+                4.15
+              ],
+              [
+                8.15,
+                -28.930000000000003,
+                4.15
+              ],
+              [
+                7.85,
+                -31.77,
+                4.15
+              ],
+              [
+                7.85,
+                -31.62,
+                4.15
+              ],
+              [
+                7.85,
+                -31.470000000000002,
+                4.15
+              ],
+              [
+                8,
+                -31.77,
+                4.15
+              ],
+              [
+                8,
+                -31.62,
+                4.15
+              ],
+              [
+                8,
+                -31.470000000000002,
+                4.15
+              ],
+              [
+                8.15,
+                -31.77,
+                4.15
+              ],
+              [
+                8.15,
+                -31.62,
+                4.15
+              ],
+              [
+                8.15,
+                -31.470000000000002,
+                4.15
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-3-recheck-20261203",
+              "a090v12-photo-5-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "Ownexactproduct4+5baremale9post tips+Z. Compounddatum maybetweenposts;81samplesonactual9tips. Parentgeometry bakedrootmm. UniqueupstreamAtomic-Buscontroller identity sourced independently; oldsyntheticgraphin initialphysicalassignmentnotclaimedhistoricallyverified. No localpin1/hostmating/firmware or connectorregistry grant."
+          },
+          {
+            "id": "battery-bay",
+            "type": "Battery-18350",
+            "parentPart": "battery-holder-source-floor",
+            "positionMm": [
+              0,
+              10,
+              6.4
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -4,
+                -1,
+                6.4
+              ],
+              [
+                -4,
+                10,
+                6.4
+              ],
+              [
+                -4,
+                21,
+                6.4
+              ],
+              [
+                0,
+                -1,
+                6.4
+              ],
+              [
+                0,
+                10,
+                6.4
+              ],
+              [
+                0,
+                21,
+                6.4
+              ],
+              [
+                4,
+                -1,
+                6.4
+              ],
+              [
+                4,
+                10,
+                6.4
+              ],
+              [
+                4,
+                21,
+                6.4
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-1-recheck-20261203",
+              "a090v12-photo-3-recheck-20261203",
+              "a090v12-photo-6-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "Sourceholderopening observation, defaultactuallyoccupiedbyoneincludedblue18350cell. Receivingdatum/authoredheight6.4 estimate; samplescanbeininstalledcell andplanner musttruthfullyreportblocked, notunplug/hidecell forclear. TwoinstalledcontactregionsnotextraGPIOs; no cellfit/polarity/charge/runtime permission."
+          }
+        ],
+        "reusedStockGroveIds": [
+          "port-b",
+          "port-c"
+        ],
+        "sourceFrame": "+Zbattery/Atomposts, -Ztechnicalbackpaper, -Yindependentpowerswitch/Atomdockend,+Ybatterylongend. Ownphotos1/5 oppositeviewsand4+5post/printedS1..4/M1..2/B/C identifyaxes, no ordinal/siblingcopy.",
+        "sourceDimensions": {
+          "bodyWidthMm": 24,
+          "caseLengthMm": 72,
+          "totalSwitchLengthMm": 75.4,
+          "wholeHeightIncludingCellMm": 20.7,
+          "dockHoleDiameterMm": 4.85,
+          "dockHoleCentresMm": [
+            [
+              -8,
+              -16
+            ],
+            [
+              8,
+              -16
+            ]
+          ]
+        },
+        "retainedOriginalGeometryBytesSha256": "ef2f7cd1f8baf83c144e2a1f75f0ba093b2b1a27ea577a9bb1df7559ace319c9",
+        "retainedOriginalProjectPhysicalPartCount": 52,
+        "oldGraphInOrigin": "Syntheticcoveragein hascompositeinterfaceAudit.type. Newuniqueupstreamsourceidentity mapping is a deliberate source presentation fact, never claim originalgenerator hadverifiedthisphysicalcorrespondence.",
+        "noNewElectricalOrRuntimePermission": true,
+        "oldPinsProtocolsNoConnectorRegistryAndSimulationUnchanged": true,
+        "defaultIncludedCellPreserved": {
+          "quantity": 1,
+          "sourceSpecification": "18350/900mAh",
+          "actualOwnVisibleBlueExteriorModeled": true,
+          "defaultOccupiedHolder": true,
+          "noExtraHostOrCpu": true,
+          "hiddenChemistryProtectionSpringRouteAndMatingUnknown": true
+        },
+        "inspectionBefore": [
+          {
+            "id": "front-case-inspection",
+            "parts": [
+              "case-front",
+              "dock-through-cup-0",
+              "dock-through-cup-1",
+              "dock-source-visible-head",
+              "dock-head-own-face",
+              "side-atom-motion-paper-1",
+              "side-atom-motion-paper--1",
+              "side-port-labels-paper-1",
+              "side-port-labels-paper--1"
+            ],
+            "offsetMm": [
+              30,
+              0,
+              23
+            ],
+            "sourceIds": [
+              "official-docs",
+              "dimensions",
+              "photo-0",
+              "photo-7"
+            ],
+            "notes": "Ownsourcecover/sidepaper remain rigid ininspection; paperbridgingcaseseam not a realassemblyprocedure."
+          },
+          {
+            "id": "rear-case-inspection",
+            "parts": [
+              "case-rear",
+              "rear-technical-own-paper",
+              "rear-m5-switch-own-paper"
+            ],
+            "offsetMm": [
+              -30,
+              0,
+              -20
+            ],
+            "sourceIds": [
+              "official-docs",
+              "dimensions",
+              "photo-0",
+              "photo-7"
+            ],
+            "notes": "Ownrearcase/backpaper move rigid; sourcehiddenmagnet not invented."
+          },
+          {
+            "id": "included-cell-inspection",
+            "parts": [
+              "included-18350-blue-wrap",
+              "included-18350-negative-visible-cap",
+              "included-18350-positive-visible-cap"
+            ],
+            "offsetMm": [
+              0,
+              0,
+              25
+            ],
+            "sourceIds": [
+              "official-docs",
+              "photo-1",
+              "photo-3"
+            ],
+            "notes": "Oneincludedbattery exterior moves rigid to expose ownemptytray; no simulatedremoval/powercontact approval."
+          }
+        ],
+        "inspectionAfter": [
+          {
+            "id": "included-cell-inspection",
+            "parts": [
+              "included-18350-blue-wrap",
+              "included-18350-negative-visible-cap",
+              "included-18350-positive-visible-cap"
+            ],
+            "offsetMm": [
+              0,
+              0,
+              25
+            ],
+            "sourceIds": [
+              "a090v12-official-docs-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203",
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-1-recheck-20261203",
+              "a090v12-photo-3-recheck-20261203",
+              "a090v12-photo-6-recheck-20261203"
+            ],
+            "notes": "Onlyoneownincludedremovable18350cell exterior moves +Z25mm forinspection. Bothsourcecovers/PCB/all9externalports stayassembled, no unsourcedlateralorverticalcover sweep.25mmtravel authoredviewseparationnotactualspringrelease/powerextraction/mechanicaldisassembly. Default0andoriginalgeometry retained; hiddenfullPCB notforcedvisible."
+          }
+        ],
+        "sourceAxisInspectionCandidate": true,
+        "fixedSourceCarrier": "Bothcovers/board/all9externalports remainassembled; remove unsourcedfront/rearcover motion, notgeometry. Onlyoneincludedremovablecell+Z25 authoredinspection; actualspringrelease/contactpower/industrialdisassembly unknown. Olddefault2cup/rearproxyoverlaps5.637mm3each retainedasinternalmodelapproximation, notrealmanufacturinginterference orcertification.",
+        "sourceCaptureFailures": [
+          {
+            "id": "a090v12-official-shop-recheck-20261203",
+            "title": "Own Atomic Motion Base v1.2 A090-V12 official-shop primary-source recheck",
+            "kind": "product-page",
+            "url": "https://shop.m5stack.com/products/atomic-motion-base-v1-2-with-power-monitor.json",
+            "archiveName": "a090v12-official-shop.json",
+            "attemptedAt": "2026-12-02T17:49:05.402199Z",
+            "status": "failed",
+            "error": "HTTP Error 429: Too Many Requests"
+          },
+          {
+            "id": "a090v12-hardware-tree-survey-20261203",
+            "title": "M5Stack official hardware repository exact A090-V12 CAD path survey",
+            "kind": "repository",
+            "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+            "archiveName": "a090v12-hardware-tree.json",
+            "attemptedAt": "2026-12-02T17:51:51.328363Z",
+            "status": "failed",
+            "error": "HTTP Error 403: rate limit exceeded"
+          }
+        ],
+        "sourceBoundary": "Actualsource12HTTPbodies from14attempts; old/new9photo+dimension decodedRGBexactbutrawSHA differ, preserve bothidentities. Shop429/hardwaretree403 not CADabsenceproof.",
+        "visibleWindowDepthReview": "Fiveactualvisible package/fragments shallowenvelopes nowrepresented with sourcecolour ontheirphysicalfrontfaces; underlying sourcepatch maskedtoavoidduplicates. Whitefeature remains sourcecolour/no inventedmetal/net; fullhiddenBOM UNKNOWN.",
+        "uncertainty": "Allretainedphysicalenvelopes photo-reconstructed, mouthY/Z±.8mm/sidepaper±1.2..1.5/holderclip±.8..1.2 authoredestimates, notvendor tolerances orcellfit. Barepost1/mating/industrialrelease/guestexecution unknown andnot gates fordocumentedvisiblefit.",
+        "visibleWindowDetails": {
+          "status": "WIP_OWN_VISIBLE_WINDOW_SOURCE_ESTIMATES_PENDING_ACTUAL_GPU",
+          "sourceRawPhotoSha256": "1491367f2cb090aac019506d85dd6c4bab1873fffb57ab0aa7bfb18acf77d2d3",
+          "sourceImagePixelSize": [
+            1200,
+            1200
+          ],
+          "sourcePixelToRootMm": {
+            "X": "(u-600)/11.1",
+            "Y": "(585-v)/11.1",
+            "ZSupportMm": -8.4,
+            "registrationAuthoredUncertaintyMm": 0.8
+          },
+          "visiblePackages": [
+            {
+              "part": "observed-window-package-0",
+              "sourceCropXYXY": [
+                635,
+                437,
+                642,
+                455
+              ],
+              "rootBoundsMm": [
+                [
+                  3.1531531531531534,
+                  11.711711711711713,
+                  -8.4
+                ],
+                [
+                  3.7837837837837838,
+                  13.333333333333334,
+                  -8.049999999999999
+                ]
+              ],
+              "sourceTextureSha256": "171d7c386fd9b3144d3aebf8a3c680ee37371fce76e4ad2e297582e86f062ed0",
+              "heightAuthoredEstimateMm": 0.35,
+              "notElectricalIdentity": true
+            },
+            {
+              "part": "observed-window-package-1",
+              "sourceCropXYXY": [
+                644,
+                466,
+                649,
+                475
+              ],
+              "rootBoundsMm": [
+                [
+                  3.9639639639639643,
+                  9.90990990990991,
+                  -8.4
+                ],
+                [
+                  4.414414414414415,
+                  10.72072072072072,
+                  -8.049999999999999
+                ]
+              ],
+              "sourceTextureSha256": "65c8e784cf1beaea29c0069ae26acfa08ee2568817eff5c171d42998d75f6778",
+              "heightAuthoredEstimateMm": 0.35,
+              "notElectricalIdentity": true
+            },
+            {
+              "part": "observed-window-package-2",
+              "sourceCropXYXY": [
+                551,
+                471,
+                564,
+                487
+              ],
+              "rootBoundsMm": [
+                [
+                  -4.414414414414415,
+                  8.82882882882883,
+                  -8.4
+                ],
+                [
+                  -3.243243243243244,
+                  10.27027027027027,
+                  -8.049999999999999
+                ]
+              ],
+              "sourceTextureSha256": "bd01c2ca94fdcbf02b4e2bb49ff6c79e67761cfd04ea2e2b5a25b219657dc629",
+              "heightAuthoredEstimateMm": 0.35,
+              "notElectricalIdentity": true
+            },
+            {
+              "part": "observed-window-package-3",
+              "sourceCropXYXY": [
+                551,
+                535,
+                563,
+                551
+              ],
+              "rootBoundsMm": [
+                [
+                  -4.414414414414415,
+                  3.0630630630630638,
+                  -8.4
+                ],
+                [
+                  -3.333333333333334,
+                  4.504504504504505,
+                  -8.049999999999999
+                ]
+              ],
+              "sourceTextureSha256": "84c91494ccd492c39dfa350f5f265b16f150fcb1df00d3eafbf646a3fcac4001",
+              "heightAuthoredEstimateMm": 0.35,
+              "notElectricalIdentity": true
+            },
+            {
+              "part": "observed-window-package-4",
+              "sourceCropXYXY": [
+                561,
+                567,
+                567,
+                573
+              ],
+              "rootBoundsMm": [
+                [
+                  -3.5135135135135136,
+                  1.0810810810810811,
+                  -8.4
+                ],
+                [
+                  -2.9729729729729732,
+                  1.6216216216216215,
+                  -8.1
+                ]
+              ],
+              "sourceTextureSha256": "b5fc0cf2117be6cc37f2f85b03036aa8be009e17169684f2af31898709453f93",
+              "heightAuthoredEstimateMm": 0.3,
+              "notElectricalIdentity": true
+            }
+          ],
+          "originalTileBefore": {
+            "id": "tray-window-known-pcb",
+            "kind": "photo-surface",
+            "texture": "reference-photo-0.jpg",
+            "geometry": {
+              "outlineMm": [
+                [
+                  -4.45,
+                  -9.0
+                ],
+                [
+                  4.45,
+                  -9.0
+                ],
+                [
+                  4.45,
+                  9.0
+                ],
+                [
+                  -4.45,
+                  9.0
+                ]
+              ],
+              "holesMm": [],
+              "depthMm": 0.001,
+              "centerMm": [
+                0,
+                9.5,
+                -8.39
+              ],
+              "uvFromMm": [
+                0.00924999075,
+                0.0,
+                0.5,
+                0.0,
+                0.00924999075,
+                0.600374899625
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "side": "front"
+            },
+            "basis": "image-measurement",
+            "sourceIds": [
+              "photo-0",
+              "dimensions"
+            ],
+            "notes": "OwnfinitewindowPCBpixels only; origin600/585px,11.1px/mm estimate±.8. Sourcewidefloor/hiddenreceiver not painted as completePCB."
+          },
+          "tileAfter": {
+            "id": "tray-window-known-pcb",
+            "kind": "label",
+            "texture": "tray-window-source-with-physical-packages.webp",
+            "geometry": {
+              "sizeMm": [
+                9.1,
+                18.3
+              ],
+              "centerMm": [
+                0,
+                9.5,
+                -8.39
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            "basis": "image-measurement",
+            "sourceIds": [
+              "a090v12-photo-0-recheck-20261203",
+              "a090v12-photo-4-recheck-20261203",
+              "a090v12-dimensions-recheck-20261203"
+            ],
+            "notes": "Ownactualfiniteemptytray-window RGB, Same11.1px/mm sourcephoto calibration, nowactualexistingroundedholderopening9.1x18.3mm (oldundersized8.9x18tileleftgreenUNKNOWNseam). Fiveactualshallowvisiblepackageenvelopes separate; onlytexelsfullywithintheirphysicalfootprints alpha-masked, partiallycoverededge texelsretaintrueRGB. No globallyrecolouredUNKNOWNPCB or inventedfilllayer. Source centralwhitefeature andprinted R2/C2/ALERTcolour retained; no inferred metal/strap/net/thickness forwhitefeature. Hiddenfullboard remainsUNKNOWN; registration±.8mm authored, notphotogrammetryCAD."
+          },
+          "sourceVisiblePackageEnvelopeCount": 5,
+          "oldBinaryPrefixBytes": 1492704,
+          "oldBinaryPrefixSha256": "ef2f7cd1f8baf83c144e2a1f75f0ba093b2b1a27ea577a9bb1df7559ace319c9",
+          "noDuplicateCpuOrElectricalPermission": true,
+          "centralWhiteFeature": "Sourcecolour only, material/thickness/net unknown; no invented metal bridge or power continuity.",
+          "limits": "Fivebounded visible fragments only, C2/right andleftedge maycontinue underactualholder; hidden completebody/leadgeometry/BOM unknown. Actualdefaultprovidedcell staysinstalled, sourceemptywindow revealedbyinspection notfakeunplugdefault."
+        },
+        "retainedBaselineInternalModelApproximation": {
+          "cupRearNominalOverlapsMm3": [
+            5.637366218179068,
+            5.637366218179068
+          ],
+          "scope": "Originaldefault internal source-reconstructed proxy overlap, not sourceprovenrealproduct interference/industrialtolerance; retainedfixed, neverclaimallsolidsdisjoint.",
+          "negativeReceipt": "a090v12-rear-Z-candidate-interference-negative.json"
+        },
+        "defaultRealOccupancyKept": "Providedcell staysinstalledatinspection0; bayframesinrealoccupiedregion mustreportblocked, notnewexternalfreepowerport. Trueemptybaylook onlywhen sourceinspectionmovesonecell.",
+        "authorEstimatesNotVendorTolerance": true,
+        "websiteVisibleScope": "Ownmanufacturer listedonebase+oneblue18350cell exterior/9sourceexternalmouths/defaultoccupiedbay; sourceprint andwindowcomponents. No inventedAtomhost/secondCPU/hiddenPCB/realrelease or route."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a090v12-official-docs-recheck-20261203",
+        "a090v12-photo-0-recheck-20261203",
+        "a090v12-photo-1-recheck-20261203",
+        "a090v12-photo-2-recheck-20261203",
+        "a090v12-photo-3-recheck-20261203",
+        "a090v12-photo-4-recheck-20261203",
+        "a090v12-photo-5-recheck-20261203",
+        "a090v12-photo-6-recheck-20261203",
+        "a090v12-photo-7-recheck-20261203",
+        "a090v12-photo-8-recheck-20261203",
+        "a090v12-dimensions-recheck-20261203",
+        "a090v12-schematic-recheck-20261203"
+      ],
+      "method": "Own exactSKU opposite sidephotographs/printed S1..4 M1..2 B/C, asymmetricalswitch and4+5bareposts fixcanonicalaxes; own72/75.4/24/20.7dimension drawing bounds retainedphysicalgeometry. Addparent-local normal/tangent/finite samples; preservefront/board/externalportassembly andonlyremovablecell +Z authoredviewtravel, bothcovers/board/9ports retainedassembled. Fiveownwindow fragments useactualsameRGBsource crops/shallowenvelopes, not inferredhiddenBOM. Actualnormalfactory/GPU/occupiedbay/continuousinspection bound separately by runtimeSHA.",
+      "uncertainty": "Existingphoto-reconstructed case/connectorpositions/depth ±.8mm, visibleclip±.8..1.2mm/sidepaper±1.2..1.5mm, fivewindowfragmentheights0.30–0.35±.25mm andXY±.8mm authoredestimates, notmanufacturer tolerance. Centralwhitefeature material/thickness/net, hiddenfullPCB/BOM, pin1/mating/realrelease/cellchemistry andguestbehavior unknown, separatefromdocumentedvisiblefit."
+    },
+    {
+      "id": "a090v12-normal-factory-source-visible-frames-and-actual-occupancy-20261203",
+      "label": "九个外口及随附电池真实占位的正常模型核验",
+      "value": {
+        "modelSha256": "adb20710efb23bd68ab63b804dbbeeba36f148b002195fd5635fef31112f7707",
+        "actualCoreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+        "actualFactorySha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06",
+        "scope": "ImmutablepublishedcoreGitblobs withoriginalcore-nullbrandindex inownedlocalfixture; notonlineactivatedrawindex/Pages transport orfirmware proof.",
+        "normalFactoryPoses": 80,
+        "actualSceneViewSelections": 20,
+        "sourceExternalMouths": 9,
+        "externalFiniteContexts": 1107,
+        "externalMouthRays": 29889,
+        "externalAllClear": true,
+        "additionalOccupiedBatteryBayContexts": 123,
+        "bayOccludedContexts": 75,
+        "defaultBatteryBayVisibleSamples": "0/9inall3aspects, installedcellretained",
+        "sourceColourFeatures": 13,
+        "actualGpuContexts": 416,
+        "strictUnsupportedSamples": 0,
+        "onlyInspectionMovement": "Oneincludedcell3meshes+Z25authoredvisualization; bothcovers/board/all9externalports assembledfixed",
+        "continuousMovingCellMeshChecks": 41,
+        "actualManifoldOperations": 96,
+        "positiveMovingIntersections": 0,
+        "oldDefaultCupRearProxyNominalOverlapMm3": [
+          5.637366218179068,
+          5.637366218179068
+        ],
+        "notRealProductInterferenceOrMechanicalDisassemblyCertification": true,
+        "oldNegativeResults": [
+          {
+            "commit": "71995f8901dbcdaf6376e870d540a998b8880806",
+            "paths": [
+              "a090v12-original-inspection-mouth-negative.json",
+              "a090v12-original-path-collision-negative.json"
+            ],
+            "scope": "Olddiagonalcoverlayout42externaloccludedcontexts andactualbarepostpositiveintersection4.84mm3at.1; not normalproductocclusion."
+          },
+          {
+            "commit": "699d884478532deecaddc1a46793769c65140ebf",
+            "path": "a090v12-initial-window-footprint-negative.json",
+            "scope": "Initialexpandedalphaerase exposedgreenUNKNOWN; refinedactualpackage crops/fullycoveredtexelmask/wholeexistingwindowcolour, no inventedfill/globalPCBcolour or bias tweak."
+          },
+          {
+            "commit": "1616cb6bc19f6ff4920403489c27955bfe7b8f55",
+            "paths": [
+              "a090v12-rear-Z-candidate-interference-negative.json",
+              "a090v12-endpoint-cover-diagnostic.json",
+              "a090v12-depth-restoration-diagnostic.json",
+              "historical/a090v12-stage2/reconstruction-receipt.json"
+            ],
+            "scope": "Rear-Zcandidate56proxyintersections andindependentcoveratmouthendpoint excludedbydistance-.001, notclearproof. Historical52811source-colour strictpixels removeddiagnosticallybyfactor0, fourRGBA/decodedPNGrestoresbyteexact. Finalcurrentaf68/29c tests separate, bothcoversfixed; no commonmutation."
+          }
+        ],
+        "receiptBindings": [
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a090v12-visible-fit-browser-published-runtime.json",
+            "sha256": "c70dcb863a1bd09b53af20c73dcf8781bae07fcd59768331f92bf683819eade3",
+            "bytes": 129157,
+            "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a090v12-progress-browser-published-runtime.json",
+            "sha256": "e12a65ca6fdeb1d924d7152c380edf9304d0ef8b20e1fcf3ec00c0a73df4c4c0",
+            "bytes": 431002,
+            "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a090v12-source-surfaces-gpu-published-runtime.json",
+            "sha256": "00f0b027f75b4ff52abcca126fcc61a93bf45662f0e40d5040a2a466889df3fc",
+            "bytes": 314296,
+            "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a090v12-inspection-clearance.json",
+            "sha256": "b6bd8a5a26f2c20082876f2ae6f02e119d86f1db6590135902b87f03967f9781",
+            "bytes": 4488,
+            "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead"
+          }
+        ],
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a090v12-official-docs-recheck-20261203",
+        "a090v12-photo-0-recheck-20261203",
+        "a090v12-photo-1-recheck-20261203",
+        "a090v12-photo-2-recheck-20261203",
+        "a090v12-photo-3-recheck-20261203",
+        "a090v12-photo-4-recheck-20261203",
+        "a090v12-photo-5-recheck-20261203",
+        "a090v12-photo-6-recheck-20261203",
+        "a090v12-photo-7-recheck-20261203",
+        "a090v12-photo-8-recheck-20261203",
+        "a090v12-dimensions-recheck-20261203",
+        "a090v12-schematic-recheck-20261203"
+      ],
+      "method": "Actualnormalmanufacturerfactory/app projection/SceneView with2instances/sourceparent-local frames androtations;41progressx3framefinite observations, actualphysicalsource42rays/3bores, sourcecolour contribution withalpha-aware4x4 firsthits over13featuresx32contexts. Celloccupationtruthful; no case motion forcedto exposeunknowninternals.",
+      "uncertainty": "Software/sourcefile byteidentity andsample counts exact forrecordedfixedruntime. Sourcecase/socket±.8mm/clip±.8..1.2/printedpapers±1.2..1.5/windowheight0.30–0.35±.25mm authoredestimatesnotmanufacturer tolerances. Internalfixedproxyoverlapsnot industrialfit; unknownspring/chemistry/pin1/hiddenBOM/realrelease/guestexecution remain separate."
+    },
+    {
+      "id": "a090v12-frozen-source-observation-model-binding-20261203",
+      "label": "本SKU来源观察与派生模型及全部原始文件闭包绑定",
+      "value": {
+        "kind": "project-derived-model-binding-not-manufacturer-raw-asset",
+        "finalModelSha256": "adb20710efb23bd68ab63b804dbbeeba36f148b002195fd5635fef31112f7707",
+        "finalLoaderAssets": [
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/model.json",
+            "sha256": "adb20710efb23bd68ab63b804dbbeeba36f148b002195fd5635fef31112f7707",
+            "bytes": 167937
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/model-plan.json",
+            "sha256": "0b79e8f2c3019ebf0a559d31b223aed6d80eb18160d3be44fe6007c34871c214",
+            "bytes": 202644
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/geometry.bin",
+            "sha256": "51a05f612b8f9f5aa2ad00ffd87a3151a048fcf1e8c726964aad4e3fff607b8e",
+            "bytes": 1497024
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-0-source.webp",
+            "sha256": "171d7c386fd9b3144d3aebf8a3c680ee37371fce76e4ad2e297582e86f062ed0",
+            "bytes": 6916
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-1-source.webp",
+            "sha256": "65c8e784cf1beaea29c0069ae26acfa08ee2568817eff5c171d42998d75f6778",
+            "bytes": 3814
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-2-source.webp",
+            "sha256": "bd01c2ca94fdcbf02b4e2bb49ff6c79e67761cfd04ea2e2b5a25b219657dc629",
+            "bytes": 3912
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-3-source.webp",
+            "sha256": "84c91494ccd492c39dfa350f5f265b16f150fcb1df00d3eafbf646a3fcac4001",
+            "bytes": 3902
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-4-source.webp",
+            "sha256": "b5fc0cf2117be6cc37f2f85b03036aa8be009e17169684f2af31898709453f93",
+            "bytes": 2608
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/tray-window-source-with-physical-packages.webp",
+            "sha256": "3f8020e1583c37811bf6b61954f80b870ae084da0073c4d870c13de6f311a811",
+            "bytes": 55246
+          }
+        ],
+        "artifactClosure": [
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/geometry.bin",
+            "sha256": "51a05f612b8f9f5aa2ad00ffd87a3151a048fcf1e8c726964aad4e3fff607b8e",
+            "bytes": 1497024,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a090v12/platform/assets/m5stack-atomic-motion-v12-a090-v12/geometry.bin"
+            },
+            "modelDeclaredSha256": "51a05f612b8f9f5aa2ad00ffd87a3151a048fcf1e8c726964aad4e3fff607b8e",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/model-plan.json",
+            "sha256": "0b79e8f2c3019ebf0a559d31b223aed6d80eb18160d3be44fe6007c34871c214",
+            "bytes": 202644,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a090v12/platform/assets/m5stack-atomic-motion-v12-a090-v12/model-plan.json"
+            },
+            "modelDeclaredSha256": "0b79e8f2c3019ebf0a559d31b223aed6d80eb18160d3be44fe6007c34871c214",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/official-docs-excerpt.json",
+            "sha256": "103fc2518850bb1fa9321369ed09d941c68b9da5aadd4ee520942ad5ed7b7dc9",
+            "bytes": 14787,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/official-docs-excerpt.json"
+            },
+            "modelDeclaredSha256": "103fc2518850bb1fa9321369ed09d941c68b9da5aadd4ee520942ad5ed7b7dc9",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/rear-m5-switch-own-paper.webp",
+            "sha256": "1744151ac4e27b883c0a2eab4868e16045fa9ef980829a7c4f425be759c124e1",
+            "bytes": 26112,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/rear-m5-switch-own-paper.webp"
+            },
+            "modelDeclaredSha256": "1744151ac4e27b883c0a2eab4868e16045fa9ef980829a7c4f425be759c124e1",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/rear-technical-own-paper.webp",
+            "sha256": "452711c30089bfe5f704dfdbbf738b7fc55e1ee127dce1bfc2fde6986df5627b",
+            "bytes": 44396,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/rear-technical-own-paper.webp"
+            },
+            "modelDeclaredSha256": "452711c30089bfe5f704dfdbbf738b7fc55e1ee127dce1bfc2fde6986df5627b",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-dimensions.jpg",
+            "sha256": "e0c9a3b6af92742cb0a90c4e742473bb9f722fd19ce2b5ce8f5f585c1fc1aa89",
+            "bytes": 526523,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-dimensions.jpg"
+            },
+            "modelDeclaredSha256": "e0c9a3b6af92742cb0a90c4e742473bb9f722fd19ce2b5ce8f5f585c1fc1aa89",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-0.jpg",
+            "sha256": "8824a3f375f913bae1606a009c5f12baa61268ada26abab6c8b4e7bf8c985c51",
+            "bytes": 50893,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-0.jpg"
+            },
+            "modelDeclaredSha256": "8824a3f375f913bae1606a009c5f12baa61268ada26abab6c8b4e7bf8c985c51",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-1.jpg",
+            "sha256": "1b6f4a72c134db31ffc39bdf544b13b34260cb80bd8ff312a8254caf849c8bcc",
+            "bytes": 57711,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-1.jpg"
+            },
+            "modelDeclaredSha256": "1b6f4a72c134db31ffc39bdf544b13b34260cb80bd8ff312a8254caf849c8bcc",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-2.jpg",
+            "sha256": "3a1f71c5845ebb9933aa0556ed1764c53b37529fbcb55ac8b75091749bcef510",
+            "bytes": 67484,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-2.jpg"
+            },
+            "modelDeclaredSha256": "3a1f71c5845ebb9933aa0556ed1764c53b37529fbcb55ac8b75091749bcef510",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-3.jpg",
+            "sha256": "2b8e31e5fc2e5e3c29597c18d66dd291a6d96c3c0651608ed810f041db3cc4cc",
+            "bytes": 86768,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-3.jpg"
+            },
+            "modelDeclaredSha256": "2b8e31e5fc2e5e3c29597c18d66dd291a6d96c3c0651608ed810f041db3cc4cc",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-4.jpg",
+            "sha256": "da0ab5866601e2fa593f6115676112e70c4517985ea939f0480560b04be8628c",
+            "bytes": 61320,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-4.jpg"
+            },
+            "modelDeclaredSha256": "da0ab5866601e2fa593f6115676112e70c4517985ea939f0480560b04be8628c",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-5.jpg",
+            "sha256": "a8e3b028a50bb545af3c4985d64b56def48e3408e1470fd38e68d46451f33e70",
+            "bytes": 57790,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-5.jpg"
+            },
+            "modelDeclaredSha256": "a8e3b028a50bb545af3c4985d64b56def48e3408e1470fd38e68d46451f33e70",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-6.jpg",
+            "sha256": "4bb76c9dca56cf2ea26e612b2aa745dd38f0ef96ed6b3e84e844d913561637ba",
+            "bytes": 37948,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-6.jpg"
+            },
+            "modelDeclaredSha256": "4bb76c9dca56cf2ea26e612b2aa745dd38f0ef96ed6b3e84e844d913561637ba",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-7.jpg",
+            "sha256": "3bcf21c0575ce0336e7fa94581eed4eab7c4911e203122719d767289e440332f",
+            "bytes": 58656,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-7.jpg"
+            },
+            "modelDeclaredSha256": "3bcf21c0575ce0336e7fa94581eed4eab7c4911e203122719d767289e440332f",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-8.jpg",
+            "sha256": "fc7c533ddb67debe3cdce32295f7ea9a34ceb5044e8be0f539442cda32f9c67b",
+            "bytes": 222339,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-8.jpg"
+            },
+            "modelDeclaredSha256": "fc7c533ddb67debe3cdce32295f7ea9a34ceb5044e8be0f539442cda32f9c67b",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-schematic.pdf",
+            "sha256": "d75473d0c3c303e1b38efdb899f761a99ee252ae871ae09141b40dfe8de163b4",
+            "bytes": 87943,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/reference-schematic.pdf"
+            },
+            "modelDeclaredSha256": "d75473d0c3c303e1b38efdb899f761a99ee252ae871ae09141b40dfe8de163b4",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/shop-technical-excerpt.json",
+            "sha256": "dccc220de097996bbf67132e9e446a084d4be7c618149cbc94032d4932d8d1e6",
+            "bytes": 10116,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/shop-technical-excerpt.json"
+            },
+            "modelDeclaredSha256": "dccc220de097996bbf67132e9e446a084d4be7c618149cbc94032d4932d8d1e6",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/side-atom-motion-paper--1.webp",
+            "sha256": "57109a295ee17679146eb45b8539e30a6441063633c60f2e1a5a9dee97ab517c",
+            "bytes": 22420,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/side-atom-motion-paper--1.webp"
+            },
+            "modelDeclaredSha256": "57109a295ee17679146eb45b8539e30a6441063633c60f2e1a5a9dee97ab517c",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/side-atom-motion-paper-1.webp",
+            "sha256": "c490084d067d2f6998f60b78cfbdccaf31a9916851519036231a9d1b5a5594ec",
+            "bytes": 23166,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/side-atom-motion-paper-1.webp"
+            },
+            "modelDeclaredSha256": "c490084d067d2f6998f60b78cfbdccaf31a9916851519036231a9d1b5a5594ec",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/side-port-labels-paper--1.webp",
+            "sha256": "26da79cd4281f011f6c8dd98bbd90c6668e4ddfba8c607c0247715e72ccde41e",
+            "bytes": 26262,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/side-port-labels-paper--1.webp"
+            },
+            "modelDeclaredSha256": "26da79cd4281f011f6c8dd98bbd90c6668e4ddfba8c607c0247715e72ccde41e",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/side-port-labels-paper-1.webp",
+            "sha256": "1ab3a7fd6ab6dd3c10382b2fac668b04ef750f86555e10a6b0300c23e027eb48",
+            "bytes": 22740,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/side-port-labels-paper-1.webp"
+            },
+            "modelDeclaredSha256": "1ab3a7fd6ab6dd3c10382b2fac668b04ef750f86555e10a6b0300c23e027eb48",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-0-source.webp",
+            "sha256": "171d7c386fd9b3144d3aebf8a3c680ee37371fce76e4ad2e297582e86f062ed0",
+            "bytes": 6916,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a090v12/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-0-source.webp"
+            },
+            "modelDeclaredSha256": "171d7c386fd9b3144d3aebf8a3c680ee37371fce76e4ad2e297582e86f062ed0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-1-source.webp",
+            "sha256": "65c8e784cf1beaea29c0069ae26acfa08ee2568817eff5c171d42998d75f6778",
+            "bytes": 3814,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a090v12/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-1-source.webp"
+            },
+            "modelDeclaredSha256": "65c8e784cf1beaea29c0069ae26acfa08ee2568817eff5c171d42998d75f6778",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-2-source.webp",
+            "sha256": "bd01c2ca94fdcbf02b4e2bb49ff6c79e67761cfd04ea2e2b5a25b219657dc629",
+            "bytes": 3912,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a090v12/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-2-source.webp"
+            },
+            "modelDeclaredSha256": "bd01c2ca94fdcbf02b4e2bb49ff6c79e67761cfd04ea2e2b5a25b219657dc629",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-3-source.webp",
+            "sha256": "84c91494ccd492c39dfa350f5f265b16f150fcb1df00d3eafbf646a3fcac4001",
+            "bytes": 3902,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a090v12/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-3-source.webp"
+            },
+            "modelDeclaredSha256": "84c91494ccd492c39dfa350f5f265b16f150fcb1df00d3eafbf646a3fcac4001",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-4-source.webp",
+            "sha256": "b5fc0cf2117be6cc37f2f85b03036aa8be009e17169684f2af31898709453f93",
+            "bytes": 2608,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a090v12/platform/assets/m5stack-atomic-motion-v12-a090-v12/observed-window-package-4-source.webp"
+            },
+            "modelDeclaredSha256": "b5fc0cf2117be6cc37f2f85b03036aa8be009e17169684f2af31898709453f93",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-motion-v12-a090-v12/tray-window-source-with-physical-packages.webp",
+            "sha256": "3f8020e1583c37811bf6b61954f80b870ae084da0073c4d870c13de6f311a811",
+            "bytes": 55246,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a090v12/platform/assets/m5stack-atomic-motion-v12-a090-v12/tray-window-source-with-physical-packages.webp"
+            },
+            "modelDeclaredSha256": "3f8020e1583c37811bf6b61954f80b870ae084da0073c4d870c13de6f311a811",
+            "matches": true
+          }
+        ],
+        "sourcePlans": [
+          {
+            "path": "inputs/a090v12-change-plan.json",
+            "sha256": "fdbf0690c812c576a83d8bd13ac06a59483fd67a3ba65b6020c86cb618f564c0",
+            "bytes": 188634,
+            "commit": "bda89ab7d5a3a8e24202152883d1e929aa99eead",
+            "originalPath": "docs/platform/evidence/ports-m5stack-20261201/a090v12-change-plan.json"
+          }
+        ],
+        "currentHeadSemantics": "Current project-derived loader binding supersedes earlier current-model snapshot claims only. All older source measurements/facts/runtime/rawassets remain unchanged as historical receipts.",
+        "frozenObservationFactIds": [
+          "a090v12-own-nine-source-mouths-visible-kit-and-occupied-bay-20261203",
+          "a090v12-normal-factory-source-visible-frames-and-actual-occupancy-20261203"
+        ],
+        "negativeResults": [
+          {
+            "commit": "71995f8901dbcdaf6376e870d540a998b8880806",
+            "paths": [
+              "a090v12-original-inspection-mouth-negative.json",
+              "a090v12-original-path-collision-negative.json"
+            ],
+            "scope": "Olddiagonalcoverlayout42externaloccludedcontexts andactualbarepostpositiveintersection4.84mm3at.1; not normalproductocclusion."
+          },
+          {
+            "commit": "699d884478532deecaddc1a46793769c65140ebf",
+            "path": "a090v12-initial-window-footprint-negative.json",
+            "scope": "Initialexpandedalphaerase exposedgreenUNKNOWN; refinedactualpackage crops/fullycoveredtexelmask/wholeexistingwindowcolour, no inventedfill/globalPCBcolour or bias tweak."
+          },
+          {
+            "commit": "1616cb6bc19f6ff4920403489c27955bfe7b8f55",
+            "paths": [
+              "a090v12-rear-Z-candidate-interference-negative.json",
+              "a090v12-endpoint-cover-diagnostic.json",
+              "a090v12-depth-restoration-diagnostic.json",
+              "historical/a090v12-stage2/reconstruction-receipt.json"
+            ],
+            "scope": "Rear-Zcandidate56proxyintersections andindependentcoveratmouthendpoint excludedbydistance-.001, notclearproof. Historical52811source-colour strictpixels removeddiagnosticallybyfactor0, fourRGBA/decodedPNGrestoresbyteexact. Finalcurrentaf68/29c tests separate, bothcoversfixed; no commonmutation."
+          }
+        ],
+        "evidenceCorrection": null,
+        "supersedesModelSnapshotClaims": [
+          {
+            "factId": "model-completeness",
+            "field": "value",
+            "scope": "Onlyolderprojectmodel/current-GPU/inspection snapshots superseded bysource-bound9externalframes/realoccupiedcell/currentaf68normal checks; manufacturerIncludes/quantity/voltage/conflict facts unchanged."
+          },
+          {
+            "factId": "source-reconstruction",
+            "field": "value",
+            "scope": "Currentvisiblewindow5fragments/sourceRGBAcorrected andbothcoversretainedassembled; originalsourceestimates andhiddenPCB/BOM unknown remain, not upgraded toCAD/industrialfit or guest behavior."
+          }
+        ],
+        "newElectricalOrRuntimePermission": false,
+        "requiredSharedFactorySha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06",
+        "sharedRuntimeModifiedByThisLane": false,
+        "actualRuntimeSources": [
+          {
+            "path": "web/platform/app.js",
+            "bytes": 129362,
+            "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+          },
+          {
+            "path": "web/platform/accessory-view.js",
+            "bytes": 6757,
+            "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+          },
+          {
+            "path": "web/platform/assembly.js",
+            "bytes": 21498,
+            "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+          },
+          {
+            "path": "web/platform/assembly-picker.js",
+            "bytes": 6305,
+            "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+          },
+          {
+            "path": "web/platform/assembly-preview.js",
+            "bytes": 33689,
+            "sha256": "aa1f4c53256b2f511c6ac73ff7493fd3b49ce69c1c9902c74f45fabe9641478b"
+          },
+          {
+            "path": "web/platform/scene-view.js",
+            "bytes": 62744,
+            "sha256": "ccca92b8d253e61b5e0cc675f7c53784fd245e7564e3f1b82800b06b5e148372"
+          },
+          {
+            "path": "web/platform/viewer-camera.js",
+            "bytes": 14170,
+            "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+          },
+          {
+            "path": "web/platform/scene-interaction.js",
+            "bytes": 9124,
+            "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+          },
+          {
+            "path": "web/platform/manufacturer-model.js",
+            "bytes": 42118,
+            "sha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06"
+          },
+          {
+            "path": "web/platform/model-port-anchors.js",
+            "bytes": 5601,
+            "sha256": "2518d2d6f2ab78ac7238209603d5aef370bac6f9737cdfc164a0083b15a7c983"
+          },
+          {
+            "path": "web/platform/model-inspection.js",
+            "bytes": 5450,
+            "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+          },
+          {
+            "path": "web/platform/brand-assets.js",
+            "bytes": 11546,
+            "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+          },
+          {
+            "path": "web/platform/brand-asset-config.js",
+            "bytes": 119,
+            "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+          },
+          {
+            "path": "web/platform/grove-geometry.js",
+            "bytes": 3862,
+            "sha256": "fa5b69dfba9e272400a0ca3a980c9cbd547608a4e147a85ce9b7869ab837e639"
+          },
+          {
+            "path": "web/platform/pcb-placeholder.js",
+            "bytes": 1616,
+            "sha256": "70de8a90e80458ef5be1b3a3b828c6508b038d40e9c377810cbb6804d0fbd5ac"
+          },
+          {
+            "path": "web/platform/projected-texture.js",
+            "bytes": 1252,
+            "sha256": "e31f8403669e728a2092bac56bac8e01827a5f121c112b9012b3dbc0e1819b2a"
+          },
+          {
+            "path": "web/platform/model-scale.js",
+            "bytes": 5266,
+            "sha256": "e9cff05b4858258a766325ed7ab1505ed32a20150d287b3406477a9a14ce5f08"
+          },
+          {
+            "path": "web/platform/model-binary.js",
+            "bytes": 3498,
+            "sha256": "cdcf4739f4e567d56a9a8cab122e787c3390cedea305e026dceee0f9339ac4c2"
+          },
+          {
+            "path": "web/platform/geometry-transport.js",
+            "bytes": 1450,
+            "sha256": "0f3174ef0cc464ddeb5b556931a1b85007da6b19218af1709a2484bf0bcffea2"
+          },
+          {
+            "path": "web/platform/vendor/three.module.min.js",
+            "bytes": 338908,
+            "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+          }
+        ],
+        "userVisualScope": "Source-bound model andphysicalmouth observations plus retainedactualvisible/estimated limitations. Pin1, firmwareexecution or manufacturingcertification are separate scopes, not prerequisites for visualtaskcompletion."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a090v12-official-docs-recheck-20261203",
+        "a090v12-photo-0-recheck-20261203",
+        "a090v12-photo-1-recheck-20261203",
+        "a090v12-photo-2-recheck-20261203",
+        "a090v12-photo-3-recheck-20261203",
+        "a090v12-photo-4-recheck-20261203",
+        "a090v12-photo-5-recheck-20261203",
+        "a090v12-photo-6-recheck-20261203",
+        "a090v12-photo-7-recheck-20261203",
+        "a090v12-photo-8-recheck-20261203",
+        "a090v12-dimensions-recheck-20261203",
+        "a090v12-schematic-recheck-20261203"
+      ],
+      "method": "ComputeSHA256 andbytes of exactfixedcommit loaderfiles andeverymodel.artifacts reference, inheritingunchangedfiles onlyfrom core af68e1cf37f29044e2acef5416736e232f01037a pinnedM5material objects. Bindprojectderived observationmetadata to primarymanufacturer capture IDs; no derivedmodel insertedin rawassets.",
+      "uncertainty": "Cryptographicbyteidentity exact; numericgeometry/photo uncertainty remains in individualfrozen facts. No physicalmanufacturingtolerance or firmwareexecution measurement asserted."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "real-pcb",
+      "label": "实际PCB轮廓/层叠/电机电源布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic",
+        "photo-0"
+      ]
+    },
+    {
+      "id": "battery-interior",
+      "label": "实际电芯公差/内部/保护/夹持/热电模型",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-1",
+        "photo-6"
+      ]
+    },
+    {
+      "id": "firmware-binary",
+      "label": "本底座STM32精确出厂二进制/刷写布局",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "library-fixed-tree",
+        "official-docs"
+      ]
+    },
+    {
+      "id": "hidden-mould",
+      "label": "托架隐藏下模具与触点弹簧路径",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-4"
+      ]
+    },
+    {
+      "id": "pin1-fit",
+      "label": "各口局部pin1/端视镜像/真实插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-1",
+        "photo-5",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "revision",
+      "label": "18350与原理图16340版次对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "cross-brand",
+      "label": "各Atom/跨品牌电气互配与多模块电源预算",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "magnet-interior",
+      "label": "背面隐藏磁铁几何/材质",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "photo-8"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "A090-V12 official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/A090-V12",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atomic_Motion_Base_v1.2",
+      "kind": "product-page",
+      "archiveName": "official-docs-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:32:25Z",
+      "mediaType": "application/json",
+      "bytes": 14787,
+      "sha256": "103fc2518850bb1fa9321369ed09d941c68b9da5aadd4ee520942ad5ed7b7dc9",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"title\": \"A090-V12 official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/A090-V12\", \"resolvedUrl\": \"https://docs.m5stack.com/en/atom/Atomic_Motion_Base_v1.2\", \"kind\": \"product-page\", \"archiveName\": \"official-docs.html\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:32:25.184561Z\", \"mediaType\": \"text/html\", \"bytes\": 142017, \"sha256\": \"45f1ddd040fc7ac720ca7289187ba7d072f65bfeed58ca93cf8f74f7444e673f\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Minimal exactSKU technical excerpt, no footer/navigation/prices/account/package. OriginalHTTP identity retained in notes; raw remains private.\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "A090-V12 official-shop",
+      "url": "https://shop.m5stack.com/products/atomic-motion-base-v1-2-with-power-monitor.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/atomic-motion-base-v1-2-with-power-monitor.json",
+      "kind": "product-page",
+      "archiveName": "shop-technical-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:33:20Z",
+      "mediaType": "application/json",
+      "bytes": 10116,
+      "sha256": "dccc220de097996bbf67132e9e446a084d4be7c618149cbc94032d4932d8d1e6",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"title\": \"A090-V12 official-shop\", \"url\": \"https://shop.m5stack.com/products/atomic-motion-base-v1-2-with-power-monitor.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/atomic-motion-base-v1-2-with-power-monitor.json\", \"kind\": \"product-page\", \"archiveName\": \"official-shop.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:33:20.392642Z\", \"mediaType\": \"application/json\", \"bytes\": 17179, \"sha256\": \"7b860d3c6ae8e4d781dd35a76b04e4fcb2fa3eef6a518b37208ccdf6da06d50e\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Minimal exactSKU technical excerpt, no footer/navigation/prices/account/package. OriginalHTTP identity retained in notes; raw remains private.\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "A090-V12 shop-photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_601b6955-3b3d-4424-b20f-85a4f15ff855.webp?v=1749117338",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_601b6955-3b3d-4424-b20f-85a4f15ff855.webp?v=1749117338",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:41Z",
+      "mediaType": "image/jpeg",
+      "bytes": 50893,
+      "sha256": "8824a3f375f913bae1606a009c5f12baa61268ada26abab6c8b4e7bf8c985c51",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-2\", \"title\": \"A090-V12 shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_601b6955-3b3d-4424-b20f-85a4f15ff855.webp?v=1749117338\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_601b6955-3b3d-4424-b20f-85a4f15ff855.webp?v=1749117338\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-2.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:41.172366Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 51511, \"sha256\": \"1491367f2cb090aac019506d85dd6c4bab1873fffb57ab0aa7bfb18acf77d2d3\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "A090-V12 shop-photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2b01c24a-87f1-4059-8194-bd3ce7b2896e.webp?v=1749117338",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2b01c24a-87f1-4059-8194-bd3ce7b2896e.webp?v=1749117338",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:41Z",
+      "mediaType": "image/jpeg",
+      "bytes": 57711,
+      "sha256": "1b6f4a72c134db31ffc39bdf544b13b34260cb80bd8ff312a8254caf849c8bcc",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-4\", \"title\": \"A090-V12 shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2b01c24a-87f1-4059-8194-bd3ce7b2896e.webp?v=1749117338\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2b01c24a-87f1-4059-8194-bd3ce7b2896e.webp?v=1749117338\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-4.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:41.402111Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 58329, \"sha256\": \"276333ee28f5b4ea7aa7a0b23a4dadb42b39caaa0045601cdbd8b6320295a27e\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "A090-V12 shop-photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2e38ae4e-9957-46ec-8c9a-82c53eb5a232.webp?v=1749117338",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2e38ae4e-9957-46ec-8c9a-82c53eb5a232.webp?v=1749117338",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:41Z",
+      "mediaType": "image/jpeg",
+      "bytes": 67484,
+      "sha256": "3a1f71c5845ebb9933aa0556ed1764c53b37529fbcb55ac8b75091749bcef510",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-3\", \"title\": \"A090-V12 shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2e38ae4e-9957-46ec-8c9a-82c53eb5a232.webp?v=1749117338\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2e38ae4e-9957-46ec-8c9a-82c53eb5a232.webp?v=1749117338\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-3.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:41.346932Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 68102, \"sha256\": \"f9f5d54159110bebf86de9641a188f8bdb415d348e26fd6c81d96b5de26cef83\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "A090-V12 shop-photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6bc295d9-fd58-4b47-adb0-4b11b3d1bd36.webp?v=1749117312",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6bc295d9-fd58-4b47-adb0-4b11b3d1bd36.webp?v=1749117312",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:35Z",
+      "mediaType": "image/jpeg",
+      "bytes": 86768,
+      "sha256": "2b8e31e5fc2e5e3c29597c18d66dd291a6d96c3c0651608ed810f041db3cc4cc",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-0\", \"title\": \"A090-V12 shop-photo-0\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6bc295d9-fd58-4b47-adb0-4b11b3d1bd36.webp?v=1749117312\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6bc295d9-fd58-4b47-adb0-4b11b3d1bd36.webp?v=1749117312\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-0.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:35.772757Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 87386, \"sha256\": \"8680210895f2ba00e024d171e40c393a5fd4792777945ac56426756e07b62f25\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "A090-V12 shop-photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_a8b9a59a-d11d-43ab-a5d3-db7e3298e5a9.webp?v=1749117338",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_a8b9a59a-d11d-43ab-a5d3-db7e3298e5a9.webp?v=1749117338",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:43Z",
+      "mediaType": "image/jpeg",
+      "bytes": 61320,
+      "sha256": "da0ab5866601e2fa593f6115676112e70c4517985ea939f0480560b04be8628c",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-5\", \"title\": \"A090-V12 shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_a8b9a59a-d11d-43ab-a5d3-db7e3298e5a9.webp?v=1749117338\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_a8b9a59a-d11d-43ab-a5d3-db7e3298e5a9.webp?v=1749117338\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-5.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:43.584622Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 61938, \"sha256\": \"49a241c374d9c9ba15ccb66606f49b8ab1a42fe5d8395ca1b52ffb54c1312455\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "A090-V12 shop-photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_99d495a9-2c70-41d7-9c96-c09c6f36d13a.webp?v=1749117338",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_99d495a9-2c70-41d7-9c96-c09c6f36d13a.webp?v=1749117338",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 57790,
+      "sha256": "a8e3b028a50bb545af3c4985d64b56def48e3408e1470fd38e68d46451f33e70",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-6\", \"title\": \"A090-V12 shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_99d495a9-2c70-41d7-9c96-c09c6f36d13a.webp?v=1749117338\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_99d495a9-2c70-41d7-9c96-c09c6f36d13a.webp?v=1749117338\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-6.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:46.943450Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 58408, \"sha256\": \"9b28202234dd6af0fea2e1b98ba7c5d3de2e23816961e3e73b152993cc6e4dcb\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "A090-V12 shop-photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e1699892-0713-4360-9d95-3d08c15ffafa.webp?v=1749117338",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e1699892-0713-4360-9d95-3d08c15ffafa.webp?v=1749117338",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 37948,
+      "sha256": "4bb76c9dca56cf2ea26e612b2aa745dd38f0ef96ed6b3e84e844d913561637ba",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-7\", \"title\": \"A090-V12 shop-photo-7\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e1699892-0713-4360-9d95-3d08c15ffafa.webp?v=1749117338\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e1699892-0713-4360-9d95-3d08c15ffafa.webp?v=1749117338\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-7.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:46.962919Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 38566, \"sha256\": \"8dcd1b1667fa4718f20fdd477b1f54d7c1eee381f1fa20d46fbb868b0a5afdd6\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-7",
+      "title": "A090-V12 shop-photo-8",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_f30d4e2e-246d-44cd-b5db-65c8afc6f381.webp?v=1749117312",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_f30d4e2e-246d-44cd-b5db-65c8afc6f381.webp?v=1749117312",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:46Z",
+      "mediaType": "image/jpeg",
+      "bytes": 58656,
+      "sha256": "3bcf21c0575ce0336e7fa94581eed4eab7c4911e203122719d767289e440332f",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-8\", \"title\": \"A090-V12 shop-photo-8\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_f30d4e2e-246d-44cd-b5db-65c8afc6f381.webp?v=1749117312\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_f30d4e2e-246d-44cd-b5db-65c8afc6f381.webp?v=1749117312\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-8.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:46.975214Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 59274, \"sha256\": \"cade41f8d2e265eaf10d81035936ee10b4d5e356b13202098b970ed9ea523731\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "photo-8",
+      "title": "A090-V12 shop-photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_189756c2-4b4e-4a72-acc2-dc9d2be75d13.webp?v=1749117338",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_189756c2-4b4e-4a72-acc2-dc9d2be75d13.webp?v=1749117338",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-8.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:40Z",
+      "mediaType": "image/jpeg",
+      "bytes": 222339,
+      "sha256": "fc7c533ddb67debe3cdce32295f7ea9a34ceb5044e8be0f539442cda32f9c67b",
+      "notes": "{\"originalAcquisition\": {\"id\": \"shop-photo-1\", \"title\": \"A090-V12 shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_189756c2-4b4e-4a72-acc2-dc9d2be75d13.webp?v=1749117338\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_189756c2-4b4e-4a72-acc2-dc9d2be75d13.webp?v=1749117338\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-1.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:40.579885Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 222957, \"sha256\": \"c43eacb6ab40a9800a3cc811bc8c7730a08aa03f60cf1985930d8974147ba08a\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Exact ownSKU source. Only JPEG metadata segments stripped; compressed scan preserved, every decodedRGBA byte identical. Product printing unchanged; package image excluded.\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "A090-V12 dimensions",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg",
+      "kind": "dimension-image",
+      "archiveName": "reference-dimensions.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:54Z",
+      "mediaType": "image/jpeg",
+      "bytes": 526523,
+      "sha256": "e0c9a3b6af92742cb0a90c4e742473bb9f722fd19ce2b5ce8f5f585c1fc1aa89",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"title\": \"A090-V12 dimensions\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg\", \"kind\": \"dimension-image\", \"archiveName\": \"dimensions.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:54.452082Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 540384, \"sha256\": \"aa89e575f2723295cb4347a76d8654a8c8d6ba7cbc79f4251f1d5f4d17a1f8dc\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Raster metadata omitted; every decodedRGBA byte identical.\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "A090-V12 schematic",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1151/A090-V12_schematic.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1151/A090-V12_schematic.pdf",
+      "kind": "technical-resource",
+      "archiveName": "reference-schematic.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:54Z",
+      "mediaType": "application/pdf",
+      "bytes": 87943,
+      "sha256": "d75473d0c3c303e1b38efdb899f761a99ee252ae871ae09141b40dfe8de163b4",
+      "notes": "{\"originalAcquisition\": {\"id\": \"schematic\", \"title\": \"A090-V12 schematic\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1151/A090-V12_schematic.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1151/A090-V12_schematic.pdf\", \"kind\": \"technical-resource\", \"archiveName\": \"schematic.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:35:54.583437Z\", \"mediaType\": \"application/pdf\", \"bytes\": 89808, \"sha256\": \"799bc065e3281ed8f947e28ad28ff33db39c1d3b98be77d9b1d3f5413c0e456d\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"PDF Info/XML metadata omitted; all page text/96dpi raster/vector records identical. Own dimension drawing is a separate source, not automatically current manufactured revision.\"}"
+    },
+    {
+      "id": "arduino-example",
+      "title": "Official A090-V12 host arduino-example",
+      "url": "https://docs.m5stack.com/en/arduino/projects/atomic/atomic_motion_base",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/atomic/atomic_motion_base",
+      "kind": "host-software-reference",
+      "archiveName": "arduino-example.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:54Z",
+      "mediaType": "text/html",
+      "bytes": 369027,
+      "sha256": "54ac365d775677e0e809912c25b0d934577e2f25e26ab72aedcf6d2611f2b6a4",
+      "notes": "OriginalHTML cacheidentity only; minimal exactsoftware facts retained in firmware-survey.json; hostexample/API not identified standalonebasefactory image.",
+      "acquisitionTimestampOriginal": "2026-11-30T14:35:54.614642Z"
+    },
+    {
+      "id": "uiflow2-reference",
+      "title": "Official A090-V12 host uiflow2-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/base/motion.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/base/motion.html",
+      "kind": "host-software-reference",
+      "archiveName": "uiflow2-reference.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:35:54Z",
+      "mediaType": "text/html",
+      "bytes": 55603,
+      "sha256": "a03403b491b4c5a15eaa4945b8d735facbdf506a514884da84dcc1fed3bc6d66",
+      "notes": "OriginalHTML cacheidentity only; minimal exactsoftware facts retained in firmware-survey.json; hostexample/API not identified standalonebasefactory image.",
+      "acquisitionTimestampOriginal": "2026-11-30T14:35:54.629955Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "Official M5Burner publiccategories",
+      "kind": "firmware-metadata",
+      "notes": "Shared actually acquired55 publiccategory response only; no community/version enumeration or binarydownload. Zero category match is not globalfactoryabsence."
+    },
+    {
+      "id": "m5-hardware-tree",
+      "url": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:25Z",
+      "mediaType": "application/json",
+      "bytes": 246017,
+      "sha256": "4c8b95a9d1c6476961431aabc813a07074c2aadc03200c6c2e21a6b5b27e9107",
+      "archiveName": "m5-hardware-tree.json",
+      "title": "Official fixed M5_Hardware complete tree",
+      "kind": "hardware-metadata",
+      "notes": "Exacttargetpath survey only; rawtree privately retained. No relatedolderMotion/CommonAtomic geometry borrowed.",
+      "acquisitionTimestampOriginal": "2026-11-30T13:57:25.027982Z"
+    },
+    {
+      "id": "library-repository",
+      "title": "A090-V12 library-repository",
+      "url": "https://api.github.com/repos/m5stack/M5Atomic-Motion",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Atomic-Motion",
+      "kind": "official-driver-repository-metadata",
+      "archiveName": "library-repository.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:00:42Z",
+      "mediaType": "application/json",
+      "bytes": 6342,
+      "sha256": "5a9998051572485f94f7e1910272e95ba5db3d2bb175905a31a4dd897df301a0",
+      "notes": "Actualexactarticle-linked officialdriverrepository survey; fixedcommit63c7c70a749860c35467983387fb81ba2a11ebaf. Minimalpath/API/addressfacts retained, rawrepository/tree/code caches remainprivate. Not onboardfactorybinary or guestacceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:00:42.565771Z"
+    },
+    {
+      "id": "library-fixed-tree",
+      "title": "A090-V12 library-fixed-tree",
+      "url": "https://api.github.com/repos/m5stack/M5Atomic-Motion/git/trees/master?recursive=1",
+      "resolvedUrl": "https://api.github.com/repos/m5stack/M5Atomic-Motion/git/trees/master?recursive=1",
+      "kind": "official-driver-repository-tree",
+      "archiveName": "library-fixed-tree.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:00:49Z",
+      "mediaType": "application/json",
+      "bytes": 5958,
+      "sha256": "46783aa4159bd3bd6c962f3e7e4a7d1288255bc9d8d905115968d256ca6c2fcd",
+      "notes": "Actualexactarticle-linked officialdriverrepository survey; fixedcommit63c7c70a749860c35467983387fb81ba2a11ebaf. Minimalpath/API/addressfacts retained, rawrepository/tree/code caches remainprivate. Not onboardfactorybinary or guestacceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:00:49.701472Z"
+    },
+    {
+      "id": "driver-m5atomicmotion-h",
+      "title": "A090-V12 driver-M5AtomicMotion-h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Atomic-Motion/63c7c70a749860c35467983387fb81ba2a11ebaf/src/M5AtomicMotion.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Atomic-Motion/63c7c70a749860c35467983387fb81ba2a11ebaf/src/M5AtomicMotion.h",
+      "kind": "official-driver-source",
+      "archiveName": "driver-M5AtomicMotion-h.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:09:14Z",
+      "mediaType": "text/plain",
+      "bytes": 841,
+      "sha256": "9ca21461197d458337592eff371a28868fd112bd359ab32909eca3bc845b0366",
+      "notes": "Actualexactarticle-linked officialdriverrepository survey; fixedcommit63c7c70a749860c35467983387fb81ba2a11ebaf. Minimalpath/API/addressfacts retained, rawrepository/tree/code caches remainprivate. Not onboardfactorybinary or guestacceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:09:14.012475Z"
+    },
+    {
+      "id": "driver-m5atomicmotion-cpp",
+      "title": "A090-V12 driver-M5AtomicMotion-cpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Atomic-Motion/63c7c70a749860c35467983387fb81ba2a11ebaf/src/M5AtomicMotion.cpp",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Atomic-Motion/63c7c70a749860c35467983387fb81ba2a11ebaf/src/M5AtomicMotion.cpp",
+      "kind": "official-driver-source",
+      "archiveName": "driver-M5AtomicMotion-cpp.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:09:14Z",
+      "mediaType": "text/plain",
+      "bytes": 1939,
+      "sha256": "e963ff07ae816f571123d8c506b5f375aea0a9fd8921d7eec9a179179c813198",
+      "notes": "Actualexactarticle-linked officialdriverrepository survey; fixedcommit63c7c70a749860c35467983387fb81ba2a11ebaf. Minimalpath/API/addressfacts retained, rawrepository/tree/code caches remainprivate. Not onboardfactorybinary or guestacceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:09:14.013242Z"
+    },
+    {
+      "id": "driver-ina226-h",
+      "title": "A090-V12 driver-INA226-h",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Atomic-Motion/63c7c70a749860c35467983387fb81ba2a11ebaf/src/INA226.h",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Atomic-Motion/63c7c70a749860c35467983387fb81ba2a11ebaf/src/INA226.h",
+      "kind": "official-driver-source",
+      "archiveName": "driver-INA226-h.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:09:14Z",
+      "mediaType": "text/plain",
+      "bytes": 5341,
+      "sha256": "be0ffa900b549e187e8158bdc1cf5d781114ec9ffcde47ca783ed9a57b81c1a1",
+      "notes": "Actualexactarticle-linked officialdriverrepository survey; fixedcommit63c7c70a749860c35467983387fb81ba2a11ebaf. Minimalpath/API/addressfacts retained, rawrepository/tree/code caches remainprivate. Not onboardfactorybinary or guestacceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:09:14.013820Z"
+    },
+    {
+      "id": "driver-ina226-cpp",
+      "title": "A090-V12 driver-INA226-cpp",
+      "url": "https://raw.githubusercontent.com/m5stack/M5Atomic-Motion/63c7c70a749860c35467983387fb81ba2a11ebaf/src/INA226.cpp",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5Atomic-Motion/63c7c70a749860c35467983387fb81ba2a11ebaf/src/INA226.cpp",
+      "kind": "official-driver-source",
+      "archiveName": "driver-INA226-cpp.txt",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T15:09:14Z",
+      "mediaType": "text/plain",
+      "bytes": 7167,
+      "sha256": "ed13a1bab478316533c2ab7624978b7e36f7c3915322b5ee46801633f1f0f79c",
+      "notes": "Actualexactarticle-linked officialdriverrepository survey; fixedcommit63c7c70a749860c35467983387fb81ba2a11ebaf. Minimalpath/API/addressfacts retained, rawrepository/tree/code caches remainprivate. Not onboardfactorybinary or guestacceptance.",
+      "acquisitionTimestampOriginal": "2026-11-30T15:09:14.014408Z"
+    },
+    {
+      "id": "a090v12-official-docs-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 official-docs primary-source recheck",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/A090-V12",
+      "archiveName": "a090v12-official-docs.html",
+      "attemptedAt": "2026-12-02T17:49:05.401893Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atomic_Motion_Base_v1.2",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:05.792062Z",
+      "sha256": "4643fbcccad7872647389fdd6a5e2996100b0369694ba83d7e062d3bae9f2f16",
+      "bytes": 159966,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-0-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-0 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_601b6955-3b3d-4424-b20f-85a4f15ff855.webp?v=1749117338",
+      "archiveName": "a090v12-photo-0.webp",
+      "attemptedAt": "2026-12-02T17:49:05.402293Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_601b6955-3b3d-4424-b20f-85a4f15ff855.webp?v=1749117338",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:05.990682Z",
+      "sha256": "1491367f2cb090aac019506d85dd6c4bab1873fffb57ab0aa7bfb18acf77d2d3",
+      "bytes": 51511,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-1-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-1 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2b01c24a-87f1-4059-8194-bd3ce7b2896e.webp?v=1749117338",
+      "archiveName": "a090v12-photo-1.webp",
+      "attemptedAt": "2026-12-02T17:49:05.402365Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2b01c24a-87f1-4059-8194-bd3ce7b2896e.webp?v=1749117338",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.032869Z",
+      "sha256": "276333ee28f5b4ea7aa7a0b23a4dadb42b39caaa0045601cdbd8b6320295a27e",
+      "bytes": 58329,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-2-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-2 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2e38ae4e-9957-46ec-8c9a-82c53eb5a232.webp?v=1749117338",
+      "archiveName": "a090v12-photo-2.webp",
+      "attemptedAt": "2026-12-02T17:49:05.402449Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2e38ae4e-9957-46ec-8c9a-82c53eb5a232.webp?v=1749117338",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.167445Z",
+      "sha256": "f9f5d54159110bebf86de9641a188f8bdb415d348e26fd6c81d96b5de26cef83",
+      "bytes": 68102,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-3-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-3 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6bc295d9-fd58-4b47-adb0-4b11b3d1bd36.webp?v=1749117312",
+      "archiveName": "a090v12-photo-3.webp",
+      "attemptedAt": "2026-12-02T17:49:05.402495Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6bc295d9-fd58-4b47-adb0-4b11b3d1bd36.webp?v=1749117312",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:05.747654Z",
+      "sha256": "8680210895f2ba00e024d171e40c393a5fd4792777945ac56426756e07b62f25",
+      "bytes": 87386,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-4-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-4 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_a8b9a59a-d11d-43ab-a5d3-db7e3298e5a9.webp?v=1749117338",
+      "archiveName": "a090v12-photo-4.webp",
+      "attemptedAt": "2026-12-02T17:49:05.735061Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_a8b9a59a-d11d-43ab-a5d3-db7e3298e5a9.webp?v=1749117338",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.321500Z",
+      "sha256": "49a241c374d9c9ba15ccb66606f49b8ab1a42fe5d8395ca1b52ffb54c1312455",
+      "bytes": 61938,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-5-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-5 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_99d495a9-2c70-41d7-9c96-c09c6f36d13a.webp?v=1749117338",
+      "archiveName": "a090v12-photo-5.webp",
+      "attemptedAt": "2026-12-02T17:49:05.747837Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_99d495a9-2c70-41d7-9c96-c09c6f36d13a.webp?v=1749117338",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.340643Z",
+      "sha256": "9b28202234dd6af0fea2e1b98ba7c5d3de2e23816961e3e73b152993cc6e4dcb",
+      "bytes": 58408,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-6-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-6 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e1699892-0713-4360-9d95-3d08c15ffafa.webp?v=1749117338",
+      "archiveName": "a090v12-photo-6.webp",
+      "attemptedAt": "2026-12-02T17:49:05.792254Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e1699892-0713-4360-9d95-3d08c15ffafa.webp?v=1749117338",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.308235Z",
+      "sha256": "8dcd1b1667fa4718f20fdd477b1f54d7c1eee381f1fa20d46fbb868b0a5afdd6",
+      "bytes": 38566,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-7-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-7 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_f30d4e2e-246d-44cd-b5db-65c8afc6f381.webp?v=1749117312",
+      "archiveName": "a090v12-photo-7.webp",
+      "attemptedAt": "2026-12-02T17:49:05.990810Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_f30d4e2e-246d-44cd-b5db-65c8afc6f381.webp?v=1749117312",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.576760Z",
+      "sha256": "cade41f8d2e265eaf10d81035936ee10b4d5e356b13202098b970ed9ea523731",
+      "bytes": 59274,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-photo-8-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 photo-8 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_189756c2-4b4e-4a72-acc2-dc9d2be75d13.webp?v=1749117338",
+      "archiveName": "a090v12-photo-8.webp",
+      "attemptedAt": "2026-12-02T17:49:06.033007Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_189756c2-4b4e-4a72-acc2-dc9d2be75d13.webp?v=1749117338",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.717908Z",
+      "sha256": "c43eacb6ab40a9800a3cc811bc8c7730a08aa03f60cf1985930d8974147ba08a",
+      "bytes": 222957,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-dimensions-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 dimensions primary-source recheck",
+      "kind": "dimension-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg",
+      "archiveName": "a090v12-dimensions.jpg",
+      "attemptedAt": "2026-12-02T17:49:06.167616Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.596281Z",
+      "sha256": "aa89e575f2723295cb4347a76d8654a8c8d6ba7cbc79f4251f1d5f4d17a1f8dc",
+      "bytes": 540384,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a090v12-schematic-recheck-20261203",
+      "title": "Own Atomic Motion Base v1.2 A090-V12 schematic primary-source recheck",
+      "kind": "technical-resource",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1151/A090-V12_schematic.pdf",
+      "archiveName": "a090v12-schematic.pdf",
+      "attemptedAt": "2026-12-02T17:49:06.308361Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1151/A090-V12_schematic.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T17:49:06.509410Z",
+      "sha256": "799bc065e3281ed8f947e28ad28ff33db39c1d3b98be77d9b1d3f5413c0e456d",
+      "bytes": 89808,
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/A090-V12",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/atomic-motion-base-v1-2-with-power-monitor.json",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/shop-technical-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/11_601b6955-3b3d-4424-b20f-85a4f15ff855.webp?v=1749117338",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_2b01c24a-87f1-4059-8194-bd3ce7b2896e.webp?v=1749117338",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_2e38ae4e-9957-46ec-8c9a-82c53eb5a232.webp?v=1749117338",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_6bc295d9-fd58-4b47-adb0-4b11b3d1bd36.webp?v=1749117312",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_a8b9a59a-d11d-43ab-a5d3-db7e3298e5a9.webp?v=1749117338",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_99d495a9-2c70-41d7-9c96-c09c6f36d13a.webp?v=1749117338",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_e1699892-0713-4360-9d95-3d08c15ffafa.webp?v=1749117338",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/12_f30d4e2e-246d-44cd-b5db-65c8afc6f381.webp?v=1749117312",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-7.jpg"
+    },
+    {
+      "id": "photo-8",
+      "sourceId": "photo-8",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_189756c2-4b4e-4a72-acc2-dc9d2be75d13.webp?v=1749117338",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-photo-8.jpg"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-dimensions.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1151/A090-V12_schematic.pdf",
+      "localUrl": "./assets/m5stack-atomic-motion-v12-a090-v12/reference-schematic.pdf"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：主底座与1只随附18350/900mAh电池均有界外观；电芯内部/保护电路/真实触点夹持未知，不是充放电/电机仿真。",
+    "自身尺寸图72mm壳体与含开关总75.4mm分别保留，20.7mm为电池/支架最高整体；18350为官方规格，不是实测电芯公差。原理图BT1旧16340标记与当前18350表述冲突保留。",
+    "PARTIAL：精确SKU自身照片/尺寸图的有界外观；真实PCB轮廓/层叠/隐藏器件未知，UNKNOWN保留。",
+    "未取得精确SKU原厂制造CAD；不借用同族/旧款底座的内部布局或接口。",
+    "9针按自身照片4+5公针；局部pin1/镜像/插合未验证，全部连接锚点禁用。",
+    "照片估计位置/壳厚/PCB/隐藏深度有误差；纸面和连接器保持自身材质。",
+    "无客体I2C/电机/舵机/电池/供电/热/实机/GPU验收；宿主无线/固件不能继承给底座。"
+  ]
+}

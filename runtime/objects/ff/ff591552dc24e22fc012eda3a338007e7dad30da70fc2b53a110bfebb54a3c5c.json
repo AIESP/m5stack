@@ -1,0 +1,3906 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-atomic-pwm-a114",
+  "kind": "accessory",
+  "catalogId": "m5stack-atomic-pwm-a114",
+  "title": "M5Stack Atomic PWM Base · A114",
+  "summary": "PARTIAL：A114主底座及1只随附HT3.96端子的有界外观；隐藏PCB/夹持/触点与PWM功率驱动未还原，18/17.5mm旧图冲突保留。",
+  "summarySourceIds": [
+    "official-docs",
+    "photo-0",
+    "photo-6"
+  ],
+  "updatedAt": "2026-12-02T21:59:41.825345Z",
+  "hardwareRevision": "A114; exact manufactured revisionunknown, current18mm vsold17.5mm drawingconflict",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A114",
+    "roles": [
+      "atomic-base",
+      "visual-only"
+    ]
+  },
+  "facts": [
+    {
+      "id": "identity",
+      "label": "精确SKU",
+      "value": "A114",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "dimensions-current",
+      "label": "当前官方主模块尺寸",
+      "value": {
+        "width": 24,
+        "height": 48,
+        "depth": 18
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "legacy-drawing-conflict",
+      "label": "旧尺寸图厚度及顶面冲突",
+      "value": {
+        "legacyDepthMm": 17.5,
+        "currentArticleDepthMm": 18,
+        "oldDrawingTop": "grille",
+        "currentPhotoTop": "continuous printedpanel"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "dimensions",
+        "official-docs",
+        "photo-0"
+      ],
+      "notes": "Preserve independent sources. Legacydrawing is not scaled into exact currentCAD; actualmanufacturingrevision/hiddenroof unknown."
+    },
+    {
+      "id": "model-completeness",
+      "label": "模型边界",
+      "value": {
+        "status": "partial",
+        "fullIncludedProductModeled": false,
+        "mainProductModeled": "bounded visible exterior only",
+        "includedFunctionalResources": [
+          {
+            "item": "HT3.96-4P suppliedmate",
+            "packageQuantity": 1,
+            "modeledQuantity": 1,
+            "hiddenDetail": "clamp/contact paths and mating tolerance unknown"
+          }
+        ],
+        "guestBehavior": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "photo-0",
+        "photo-6"
+      ]
+    },
+    {
+      "id": "host-dock",
+      "label": "自有9针外观",
+      "value": {
+        "malePosts": 9,
+        "arrangement": "4+5",
+        "allConnectionAnchorsDisabled": true,
+        "physicalPin1Verified": false
+      },
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "photo-3"
+      ],
+      "notes": "Ownphoto/drawing placement only; no universalAtomGPIO, voltage or fit inheritance."
+    },
+    {
+      "id": "host-software",
+      "label": "精确宿主软件资料调查",
+      "value": {
+        "arduino": {
+          "host": "AtomS3",
+          "outputPin": 5,
+          "frequencyHz": 10000,
+          "resolutionBits": 10
+        },
+        "uiflow2": {
+          "project": "atoms3r_pwm_base_example.m5f2",
+          "outPin": 5,
+          "frequencyHz": 1000,
+          "dutyU16Inclusive": [
+            0,
+            65535
+          ]
+        },
+        "classicSourceNet": "G22 on product printing; do not carry it toAtomS3G5 or otherhosts"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "arduino-example",
+        "uiflow2-reference"
+      ]
+    },
+    {
+      "id": "firmware-identity",
+      "label": "独立出厂固件调查",
+      "value": {
+        "standaloneBaseMcuEstablished": false,
+        "factoryBinaryEstablished": false,
+        "hostExamplesOnly": true,
+        "simulationVerified": false,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "arduino-example",
+        "uiflow2-reference",
+        "manufacturer-burner-device-metadata"
+      ]
+    },
+    {
+      "id": "burner-categories",
+      "label": "官方M5Burner类别层精确查询",
+      "value": {
+        "categories": 55,
+        "aliases": [
+          "a114",
+          "atomicpwm",
+          "atomicpwmbase",
+          "atompwmbase"
+        ],
+        "exactMatches": 0,
+        "binaryDownloads": 0
+      },
+      "basis": "official",
+      "sourceIds": [
+        "manufacturer-burner-device-metadata"
+      ],
+      "notes": "Actual shared55-category response only. No community/version enumeration or binary download. A missing category match is not a globalfactoryfirmware absence proof."
+    },
+    {
+      "id": "source-bounded-position",
+      "label": "照片估计与隐藏细节",
+      "value": {
+        "nativeCAD": false,
+        "bodyNominal": [
+          24,
+          48,
+          18
+        ],
+        "unknownPCB": true,
+        "guestExecution": false,
+        "physicalMating": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-2",
+        "dimensions"
+      ],
+      "method": "Own visible-feature registration, finite sourcephoto surfaces and separate3D cavities; no manufacturer/nativeboard geometry or same-view1:1 calibration.",
+      "uncertainty": "Main visiblepositions about±0.8mm; wall/PCB/connector depth estimates individually noted, not manufacturing tolerances."
+    },
+    {
+      "id": "driver",
+      "label": "三种芯片角色",
+      "value": {
+        "gateDriver": "EG27324",
+        "mosfet": "FDD8447L",
+        "stepDown": "ME3116AM6G"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "input-range",
+      "label": "外部DC输入",
+      "value": {
+        "minimum": 12,
+        "maximum": 24
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "V"
+    },
+    {
+      "id": "rated-example",
+      "label": "官方负载表述",
+      "value": {
+        "voltageV": 12,
+        "powerW": 100
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "12V@100W, not100W@24V or verifiedthermal/currentrating."
+    },
+    {
+      "id": "single-channel",
+      "label": "通道及开关",
+      "value": {
+        "channels": 1,
+        "topology": "low-side MOSFET"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "includes",
+      "label": "原厂随附",
+      "value": {
+        "base": 1,
+        "ht396FourPinMate": 1
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "mass-current",
+      "label": "当前文档净重",
+      "value": 13,
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "unit": "g"
+    },
+    {
+      "id": "host-family",
+      "label": "官方宿主列举",
+      "value": [
+        "Atom-Lite",
+        "Atom-Matrix",
+        "AtomS3",
+        "AtomS3-Lite"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "Source compatibility statement only, no validatedlocal9P mating or crosshostGPIO."
+    },
+    {
+      "id": "grove-clearance",
+      "label": "ReservedGrove说明",
+      "value": "Host expansionclearance; independentbaseGrove socket not established",
+      "basis": "official",
+      "sourceIds": [
+        "photo-0",
+        "photo-2",
+        "schematic"
+      ],
+      "notes": "No fictitiousGrove/USB/I2C/Qwiic connector or radio-host added."
+    },
+    {
+      "id": "dock-logical-table",
+      "label": "文档9针逻辑表",
+      "value": {
+        "1": "3V3",
+        "3": "PWM",
+        "6": "5V",
+        "8": "GND"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-docs",
+        "schematic"
+      ],
+      "notes": "Unassigned cells remainunknown; ClassicpaperG22 notallAtomS3GPIO5."
+    },
+    {
+      "id": "terminal-logical-nets",
+      "label": "端子原理图逻辑网络",
+      "value": [
+        "LED-",
+        "LED+/VIN",
+        "VIN",
+        "GND"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "LogicalJ1, not verifiedlocalcontact-number/end-view mirror."
+    },
+    {
+      "id": "jumpers",
+      "label": "源图0欧电阻",
+      "value": {
+        "R5": "5VIN to MOSV",
+        "R6": "3V3 to MOSV",
+        "population": "unverified"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "schematic"
+      ],
+      "notes": "Do not infer both populated or shortboth hostrails."
+    },
+    {
+      "id": "indicator",
+      "label": "文档电源指示",
+      "value": "Red",
+      "basis": "official",
+      "sourceIds": [
+        "official-docs"
+      ],
+      "notes": "No inventedlocation/glow or guestLED behavior."
+    },
+    {
+      "id": "a114-own-visible-kit-four-compound-source-observations-20261203",
+      "label": "A114 同款可见底座与随附端子、端视修正和观察边界",
+      "value": {
+        "itemId": "m5stack-atomic-pwm-a114",
+        "status": "SOURCE_DEFINED_VISIBLE_BASE_AND_PROVIDED_TERMINAL_WITH_EXPLICIT_HIDDEN_MATING_AND_RASTER_EDGE_LIMITS",
+        "changedNativeParts": [
+          "case-rear",
+          "case-front",
+          "ht396-main-housing",
+          "ht396-main-contact-0",
+          "ht396-main-contact-1",
+          "ht396-main-contact-2",
+          "ht396-main-contact-3",
+          "ht396-top-neutral-bar"
+        ],
+        "unchangedNativePartNames": [
+          "dock-through-cup-0",
+          "back-visible-gold-insert-0",
+          "dock-through-cup-1",
+          "back-visible-gold-insert-1",
+          "back-black-visible-inset-0",
+          "back-black-visible-inset-1",
+          "back-black-visible-inset-2",
+          "back-black-visible-inset-3",
+          "dock-center-open-post",
+          "dock-front-visible-head",
+          "inductor-visible-body",
+          "capacitor-visible-can",
+          "capacitor-visible-dark-top",
+          "mosfet-visible-black-body",
+          "mosfet-visible-neutral-flange",
+          "atom-left-insulator",
+          "atom-left-male-pin-0",
+          "atom-left-male-pin-1",
+          "atom-left-male-pin-2",
+          "atom-left-male-pin-3",
+          "atom-right-insulator",
+          "atom-right-male-pin-0",
+          "atom-right-male-pin-1",
+          "atom-right-male-pin-2",
+          "atom-right-male-pin-3",
+          "atom-right-male-pin-4",
+          "included-ht396-mate-visible-body",
+          "included-mate-visible-metal-0",
+          "included-mate-visible-metal-1",
+          "included-mate-visible-metal-2",
+          "included-mate-visible-metal-3"
+        ],
+        "originalBinaryPrefixSha256": "81a40b92c8076955b9ec873a4ff5b2e366e025e5dbe7014d7d8c6b9bf56f780f",
+        "originalBinaryPrefixBytes": 1497024,
+        "sourceObservationCount": 4,
+        "inventory": [
+          {
+            "id": "in",
+            "physicalIdentity": "uniqueupstreamAtomicBus9male",
+            "status": "source-located",
+            "modelAnchorId": "atom-dock-nine",
+            "external": true
+          },
+          {
+            "id": "ht396-main",
+            "physicalIdentity": "basefourpole mainmatingmouth",
+            "status": "source-corrected-location",
+            "external": true
+          },
+          {
+            "id": "included-wire-entry",
+            "physicalIdentity": "oneprovidedterminalfourwireentries",
+            "status": "source-located",
+            "external": true
+          },
+          {
+            "id": "included-screw-access",
+            "physicalIdentity": "oneprovidedterminalfourtoptoolaccess",
+            "status": "source-located-mechanical-observation",
+            "external": false
+          },
+          {
+            "id": "included-hidden-mating-counterface",
+            "physicalIdentity": "providedpluggableterminal rearcontactcounterface",
+            "status": "UNKNOWN-not-visible-in-ownsource",
+            "modelAnchorId": null,
+            "notes": "Sourceonlyposterfront/top, do not clonewireentryasbackface. Physicalmain+matingidentityknown, hiddenexactlocalplane/contactdepth unknown. No UI fakeanchor."
+          }
+        ],
+        "reservedGrove": "Ownofficialarticle reservedGrove is hostcontroller interface reservation, not separateGrove onbase. Do not modelanotherCPU/controller orinventbaseUSB/I2C/Grove.",
+        "oldUnboundAnchors": [
+          {
+            "id": "ht396-main",
+            "type": "HT3.96-4P",
+            "centerMm": [
+              0,
+              24,
+              2.5
+            ],
+            "rotation": [
+              -1.5707963267948966,
+              0,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "schematic logicalnet known; localpin1/face mirror/depth unknown",
+            "sourceIds": [
+              "photo-2",
+              "schematic"
+            ]
+          },
+          {
+            "id": "atom-dock-nine",
+            "type": "ATOM-9P",
+            "centerMm": [
+              0,
+              -15,
+              4.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "4+5 visibleposts; localpin1/hostmating unknown",
+            "sourceIds": [
+              "photo-0",
+              "photo-4"
+            ]
+          },
+          {
+            "id": "included-mate-pose",
+            "type": "HT3.96-4P-mate",
+            "centerMm": [
+              32,
+              15,
+              -5.1
+            ],
+            "rotation": [
+              1.5707963267948966,
+              0,
+              0
+            ],
+            "allowConnections": false,
+            "pinOrderStatus": "Separate inspection; no localmapping/insertion approval",
+            "sourceIds": [
+              "photo-6"
+            ]
+          }
+        ],
+        "inspectionBefore": [
+          {
+            "id": "front-cover-inspection",
+            "parts": [
+              "case-front",
+              "top-pwm-paper"
+            ],
+            "offsetMm": [
+              0,
+              0,
+              23
+            ],
+            "sourceIds": [
+              "official-docs",
+              "dimensions",
+              "photo-0",
+              "photo-1"
+            ],
+            "notes": "Own cover and printedpanel rigid together; hidden disassembly unknown."
+          },
+          {
+            "id": "rear-case-inspection",
+            "parts": [
+              "case-rear",
+              "dock-through-cup-0",
+              "back-visible-gold-insert-0",
+              "dock-through-cup-1",
+              "back-visible-gold-insert-1",
+              "back-black-visible-inset-0",
+              "back-black-visible-inset-1",
+              "back-black-visible-inset-2",
+              "back-black-visible-inset-3",
+              "dock-center-open-post"
+            ],
+            "offsetMm": [
+              -28,
+              0,
+              -16
+            ],
+            "sourceIds": [
+              "official-docs",
+              "dimensions",
+              "photo-0",
+              "photo-1"
+            ],
+            "notes": "Own rear frame/cups/post/insets rigid together; inspection arrangement only."
+          },
+          {
+            "id": "included-mate-inspection",
+            "parts": [
+              "included-ht396-mate-visible-body",
+              "included-mate-visible-metal-0",
+              "included-mate-own-metal-face-0",
+              "included-mate-visible-metal-1",
+              "included-mate-own-metal-face-1",
+              "included-mate-visible-metal-2",
+              "included-mate-own-metal-face-2",
+              "included-mate-visible-metal-3",
+              "included-mate-own-metal-face-3"
+            ],
+            "offsetMm": [
+              15,
+              12,
+              8
+            ],
+            "sourceIds": [
+              "photo-6"
+            ],
+            "notes": "Included functional terminal, not consumable or independentSKU."
+          }
+        ],
+        "inspectionAfter": [
+          {
+            "id": "included-mate-inspection",
+            "parts": [
+              "included-ht396-mate-visible-body",
+              "included-mate-visible-metal-0",
+              "included-mate-own-metal-face-0",
+              "included-mate-visible-metal-1",
+              "included-mate-own-metal-face-1",
+              "included-mate-visible-metal-2",
+              "included-mate-own-metal-face-2",
+              "included-mate-visible-metal-3",
+              "included-mate-own-metal-face-3"
+            ],
+            "offsetMm": [
+              15,
+              12,
+              8
+            ],
+            "sourceIds": [
+              "photo-6"
+            ],
+            "notes": "Only actualincludedterminal rigid +[15,12,8] authored separate inspection view. Bothsourcecasepieces/PCB/Atomposts/mainHT fixed assembled; do not claim mechanicaldisassembly/insertion/hiddenjaws. Default0 unchangedexcept explicitly source-correctedendwall/HT geometry."
+          }
+        ],
+        "oldNegative": "Originalrearcase[-28,0,-16] intersectsoriginalbareposts p.075/.1/.125:6.981/11.519/6.620mm3. Sourceviewlayout nottrueassemblyaxis. Keepcasesfixed ratherthan inventrelease.",
+        "geometryCorrectionBasis": "a114-end-photo-registration.json, actualownphoto2 andsourcecurrent24x48x18; legacyPDF17.5conflict retained. Sameouterframe, normals, nonHT/PCB parts unchanged.",
+        "manufacturerCAD": false,
+        "hiddenPCB": "Originalestimatedcoverage retained; boundedsitevisiblefit doesnotrequirehiddenBOM ormechanicalcertification.",
+        "guestExecution": false,
+        "noNewElectricalOrRuntimePermission": true,
+        "visiblePackageDetails": {
+          "itemId": "m5stack-atomic-pwm-a114",
+          "sourcePhotoRawSha256": "fdd630aac1f9389ed2d04bc25571d311ef35d1be4504c64604cdf3c0bd462e9c",
+          "sourceImagePixels": [
+            800,
+            800
+          ],
+          "pixelToRootMm": {
+            "X": "(u-399)/11",
+            "Y": "(400-v)/11",
+            "supportZMm": -1.4,
+            "authoredRegistrationUncertaintyMm": 0.8
+          },
+          "visiblePackageFragments": [
+            {
+              "part": "observed-smd-fragment-0",
+              "sourceCropXYXY": [
+                404,
+                412,
+                412,
+                432
+              ],
+              "rootBoundsMm": [
+                [
+                  0.4545454545454546,
+                  -2.909090909090909,
+                  -1.4
+                ],
+                [
+                  1.1818181818181819,
+                  -1.0909090909090908,
+                  -1.0499999999999998
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.35,
+              "textureSha256": "9940b46db3444a8d9af076e54e46e1c8f5ccd0a3f1b6290ae3eb0b9f7d9f636b"
+            },
+            {
+              "part": "observed-smd-fragment-1",
+              "sourceCropXYXY": [
+                423,
+                404,
+                438,
+                418
+              ],
+              "rootBoundsMm": [
+                [
+                  2.1818181818181817,
+                  -1.6363636363636365,
+                  -1.4
+                ],
+                [
+                  3.545454545454545,
+                  -0.36363636363636354,
+                  -0.9499999999999998
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.45,
+              "textureSha256": "73da0ac771c2fc8401a7012fa83d4ceaf79fcf3dc1a775bcd938877e18e77cf8"
+            },
+            {
+              "part": "observed-smd-fragment-2",
+              "sourceCropXYXY": [
+                415,
+                442,
+                428,
+                451
+              ],
+              "rootBoundsMm": [
+                [
+                  1.4545454545454546,
+                  -4.636363636363637,
+                  -1.4
+                ],
+                [
+                  2.6363636363636362,
+                  -3.8181818181818183,
+                  -1.15
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.25,
+              "textureSha256": "cff9a46a992728643d2e52946448ac62633eba02f476b147d7b8482438302e85"
+            },
+            {
+              "part": "observed-smd-fragment-3",
+              "sourceCropXYXY": [
+                414,
+                460,
+                429,
+                467
+              ],
+              "rootBoundsMm": [
+                [
+                  1.3636363636363638,
+                  -6.090909090909091,
+                  -1.4
+                ],
+                [
+                  2.727272727272727,
+                  -5.454545454545454,
+                  -1.15
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.25,
+              "textureSha256": "6109c63e35ffed5c404e697e90bff71363472e1bd1bc33f89741c25e7b845a88"
+            },
+            {
+              "part": "observed-smd-fragment-4",
+              "sourceCropXYXY": [
+                414,
+                477,
+                431,
+                485
+              ],
+              "rootBoundsMm": [
+                [
+                  1.3636363636363633,
+                  -7.727272727272727,
+                  -1.4
+                ],
+                [
+                  2.909090909090909,
+                  -7.0,
+                  -1.15
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.25,
+              "textureSha256": "4241448f36a311044c4ffe759305932f7f41df0e8f266a7d40ea779fb51e213a"
+            },
+            {
+              "part": "observed-smd-fragment-5",
+              "sourceCropXYXY": [
+                383,
+                477,
+                398,
+                485
+              ],
+              "rootBoundsMm": [
+                [
+                  -1.4545454545454546,
+                  -7.727272727272727,
+                  -1.4
+                ],
+                [
+                  -0.09090909090909083,
+                  -7.0,
+                  -1.15
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.25,
+              "textureSha256": "94be6af7117c72d33b79c083903ef54782ef2afec0af85f068416ceb745651f4"
+            },
+            {
+              "part": "observed-smd-fragment-6",
+              "sourceCropXYXY": [
+                347,
+                496,
+                363,
+                504
+              ],
+              "rootBoundsMm": [
+                [
+                  -4.7272727272727275,
+                  -9.454545454545453,
+                  -1.4
+                ],
+                [
+                  -3.2727272727272725,
+                  -8.727272727272727,
+                  -1.15
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.25,
+              "textureSha256": "eb03c667e44c4528ae0d19f053683f583c6021cfb5bcf582b72b6649a963b451"
+            },
+            {
+              "part": "observed-smd-fragment-7",
+              "sourceCropXYXY": [
+                351,
+                619,
+                368,
+                626
+              ],
+              "rootBoundsMm": [
+                [
+                  -4.363636363636363,
+                  -20.545454545454547,
+                  -1.4
+                ],
+                [
+                  -2.8181818181818183,
+                  -19.909090909090907,
+                  -1.15
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.25,
+              "textureSha256": "4f5e99f6599c19e1361ce155e6e42b90f93dd2a722960e0053fcc27de8a0d788"
+            },
+            {
+              "part": "observed-smd-fragment-8",
+              "sourceCropXYXY": [
+                430,
+                619,
+                446,
+                627
+              ],
+              "rootBoundsMm": [
+                [
+                  2.8181818181818183,
+                  -20.636363636363637,
+                  -1.4
+                ],
+                [
+                  4.2727272727272725,
+                  -19.90909090909091,
+                  -1.1
+                ]
+              ],
+              "heightMmAuthoredEstimate": 0.3,
+              "textureSha256": "6a57d391dae1d7431d784d2c06b0cc67c1420bcacf30fdbaf9d6c619f31242a0"
+            }
+          ],
+          "addedPhysicalParts": 9,
+          "oldBoardPhotoBefore": [
+            {
+              "id": "pcb-known-lower-face-0",
+              "kind": "photo-surface",
+              "texture": "reference-photo-0.jpg",
+              "geometry": {
+                "outlineMm": [
+                  [
+                    -9.965,
+                    -6.997750838093249
+                  ],
+                  [
+                    -9.843063758900108,
+                    -7.0749661111887
+                  ],
+                  [
+                    -9.689962272174194,
+                    -7.1616970321265425
+                  ],
+                  [
+                    -9.532789518311427,
+                    -7.240811147982027
+                  ],
+                  [
+                    -9.371924140242506,
+                    -7.312117865920507
+                  ],
+                  [
+                    -9.207753676753397,
+                    -7.375445401812716
+                  ],
+                  [
+                    -9.040673628870245,
+                    -7.430641194077863
+                  ],
+                  [
+                    -8.871086507062927,
+                    -7.47757227121779
+                  ],
+                  [
+                    -8.699400861561895,
+                    -7.516125572157006
+                  ],
+                  [
+                    -8.526030298125116,
+                    -7.546208218616661
+                  ],
+                  [
+                    -8.351392481625306,
+                    -7.567747738866519
+                  ],
+                  [
+                    -8.175908129858932,
+                    -7.580692242315651
+                  ],
+                  [
+                    -8.0,
+                    -7.585010544521445
+                  ],
+                  [
+                    -7.824091870141068,
+                    -7.580692242315651
+                  ],
+                  [
+                    -7.648607518374691,
+                    -7.567747738866519
+                  ],
+                  [
+                    -7.4739697018748865,
+                    -7.546208218616662
+                  ],
+                  [
+                    -7.3005991384381055,
+                    -7.516125572157006
+                  ],
+                  [
+                    -7.128913492937078,
+                    -7.477572271217791
+                  ],
+                  [
+                    -6.959326371129744,
+                    -7.43064119407786
+                  ],
+                  [
+                    -6.792246323246616,
+                    -7.37544540181272
+                  ],
+                  [
+                    -6.628075859757481,
+                    -7.312117865920501
+                  ],
+                  [
+                    -6.467210481688588,
+                    -7.240811147982033
+                  ],
+                  [
+                    -6.310037727825798,
+                    -7.161697032126538
+                  ],
+                  [
+                    -6.156936241099883,
+                    -7.074966111188695
+                  ],
+                  [
+                    -6.008274856402495,
+                    -6.980827327553786
+                  ],
+                  [
+                    -5.864411712030533,
+                    -6.879507469797152
+                  ],
+                  [
+                    -5.725693386899742,
+                    -6.7712506263307155
+                  ],
+                  [
+                    -5.592454065605631,
+                    -6.656317597372553
+                  ],
+                  [
+                    -5.465014733343608,
+                    -6.534985266656391
+                  ],
+                  [
+                    -5.343682402627447,
+                    -6.407545934394369
+                  ],
+                  [
+                    -5.2287493736692845,
+                    -6.274306613100258
+                  ],
+                  [
+                    -5.120492530202848,
+                    -6.135588287969467
+                  ],
+                  [
+                    -5.019172672446214,
+                    -5.991725143597505
+                  ],
+                  [
+                    -4.925033888811305,
+                    -5.843063758900117
+                  ],
+                  [
+                    -4.838302967873462,
+                    -5.689962272174201
+                  ],
+                  [
+                    -4.759188852017967,
+                    -5.532789518311413
+                  ],
+                  [
+                    -4.687882134079499,
+                    -5.371924140242519
+                  ],
+                  [
+                    -4.62455459818728,
+                    -5.207753676753384
+                  ],
+                  [
+                    -4.56935880592214,
+                    -5.040673628870256
+                  ],
+                  [
+                    -4.522427728782209,
+                    -4.8710865070629215
+                  ],
+                  [
+                    -4.483874427842994,
+                    -4.6994008615618945
+                  ],
+                  [
+                    -4.453791781383338,
+                    -4.5260302981251135
+                  ],
+                  [
+                    -4.432252261133481,
+                    -4.351392481625308
+                  ],
+                  [
+                    -4.419307757684349,
+                    -4.175908129858932
+                  ],
+                  [
+                    -4.414989455478555,
+                    -4.0
+                  ],
+                  [
+                    -4.419307757684349,
+                    -3.8240918701410673
+                  ],
+                  [
+                    -4.432252261133481,
+                    -3.6486075183746927
+                  ],
+                  [
+                    -4.453791781383339,
+                    -3.4739697018748847
+                  ],
+                  [
+                    -4.4838744278429985,
+                    -3.300599138438084
+                  ],
+                  [
+                    -4.522427728782205,
+                    -3.1289134929370936
+                  ],
+                  [
+                    -4.56935880592214,
+                    -2.959326371129745
+                  ],
+                  [
+                    -4.624554598187282,
+                    -2.7922463232466126
+                  ],
+                  [
+                    -4.687882134079498,
+                    -2.628075859757482
+                  ],
+                  [
+                    -4.759188852017968,
+                    -2.467210481688586
+                  ],
+                  [
+                    -4.838302967873464,
+                    -2.3100377278257938
+                  ],
+                  [
+                    -4.925033888811304,
+                    -2.1569362410998862
+                  ],
+                  [
+                    -5.019172672446214,
+                    -2.008274856402495
+                  ],
+                  [
+                    -5.120492530202847,
+                    -1.8644117120305361
+                  ],
+                  [
+                    -5.228749373669285,
+                    -1.7256933868997404
+                  ],
+                  [
+                    -5.343682402627438,
+                    -1.59245406560564
+                  ],
+                  [
+                    -5.465014733343617,
+                    -1.4650147333436014
+                  ],
+                  [
+                    -5.592454065605636,
+                    -1.343682402627442
+                  ],
+                  [
+                    -5.725693386899741,
+                    -1.2287493736692845
+                  ],
+                  [
+                    -5.864411712030535,
+                    -1.1204925302028472
+                  ],
+                  [
+                    -6.00827485640249,
+                    -1.019172672446217
+                  ],
+                  [
+                    -6.156936241099887,
+                    -0.925033888811303
+                  ],
+                  [
+                    -6.310037727825803,
+                    -0.8383029678734596
+                  ],
+                  [
+                    -6.467210481688586,
+                    -0.7591888520179682
+                  ],
+                  [
+                    -6.62807585975749,
+                    -0.6878821340794953
+                  ],
+                  [
+                    -6.765167637288535,
+                    -0.635
+                  ],
+                  [
+                    6.765167637288535,
+                    -0.635
+                  ],
+                  [
+                    6.628075859757491,
+                    -0.6878821340794945
+                  ],
+                  [
+                    6.467210481688582,
+                    -0.75918885201797
+                  ],
+                  [
+                    6.310037727825803,
+                    -0.8383029678734593
+                  ],
+                  [
+                    6.156936241099883,
+                    -0.9250338888113059
+                  ],
+                  [
+                    6.008274856402491,
+                    -1.0191726724462156
+                  ],
+                  [
+                    5.864411712030535,
+                    -1.1204925302028477
+                  ],
+                  [
+                    5.725693386899738,
+                    -1.2287493736692876
+                  ],
+                  [
+                    5.592454065605637,
+                    -1.34368240262744
+                  ],
+                  [
+                    5.465014733343608,
+                    -1.4650147333436092
+                  ],
+                  [
+                    5.343682402627447,
+                    -1.592454065605631
+                  ],
+                  [
+                    5.228749373669281,
+                    -1.725693386899747
+                  ],
+                  [
+                    5.120492530202847,
+                    -1.8644117120305357
+                  ],
+                  [
+                    5.0191726724462145,
+                    -2.0082748564024917
+                  ],
+                  [
+                    4.9250338888113,
+                    -2.1569362410998916
+                  ],
+                  [
+                    4.838302967873464,
+                    -2.3100377278257946
+                  ],
+                  [
+                    4.759188852017966,
+                    -2.4672104816885887
+                  ],
+                  [
+                    4.687882134079497,
+                    -2.6280758597574843
+                  ],
+                  [
+                    4.624554598187282,
+                    -2.7922463232466117
+                  ],
+                  [
+                    4.569358805922139,
+                    -2.959326371129747
+                  ],
+                  [
+                    4.522427728782209,
+                    -3.1289134929370777
+                  ],
+                  [
+                    4.483874427842995,
+                    -3.300599138438103
+                  ],
+                  [
+                    4.453791781383338,
+                    -3.4739697018748874
+                  ],
+                  [
+                    4.432252261133481,
+                    -3.6486075183746927
+                  ],
+                  [
+                    4.419307757684349,
+                    -3.8240918701410687
+                  ],
+                  [
+                    4.414989455478555,
+                    -4.0
+                  ],
+                  [
+                    4.419307757684349,
+                    -4.175908129858932
+                  ],
+                  [
+                    4.432252261133481,
+                    -4.351392481625309
+                  ],
+                  [
+                    4.453791781383338,
+                    -4.5260302981251135
+                  ],
+                  [
+                    4.483874427842994,
+                    -4.699400861561895
+                  ],
+                  [
+                    4.522427728782209,
+                    -4.871086507062922
+                  ],
+                  [
+                    4.56935880592214,
+                    -5.040673628870256
+                  ],
+                  [
+                    4.624554598187286,
+                    -5.207753676753402
+                  ],
+                  [
+                    4.687882134079492,
+                    -5.371924140242504
+                  ],
+                  [
+                    4.759188852017967,
+                    -5.532789518311413
+                  ],
+                  [
+                    4.838302967873466,
+                    -5.68996227217421
+                  ],
+                  [
+                    4.925033888811301,
+                    -5.843063758900109
+                  ],
+                  [
+                    5.019172672446213,
+                    -5.991725143597505
+                  ],
+                  [
+                    5.120492530202848,
+                    -6.135588287969467
+                  ],
+                  [
+                    5.2287493736692845,
+                    -6.274306613100258
+                  ],
+                  [
+                    5.343682402627438,
+                    -6.40754593439436
+                  ],
+                  [
+                    5.465014733343609,
+                    -6.534985266656392
+                  ],
+                  [
+                    5.59245406560564,
+                    -6.656317597372562
+                  ],
+                  [
+                    5.725693386899742,
+                    -6.7712506263307155
+                  ],
+                  [
+                    5.864411712030533,
+                    -6.879507469797152
+                  ],
+                  [
+                    6.008274856402496,
+                    -6.980827327553788
+                  ],
+                  [
+                    6.156936241099883,
+                    -7.074966111188695
+                  ],
+                  [
+                    6.310037727825799,
+                    -7.161697032126538
+                  ],
+                  [
+                    6.467210481688588,
+                    -7.240811147982034
+                  ],
+                  [
+                    6.628075859757481,
+                    -7.312117865920501
+                  ],
+                  [
+                    6.792246323246616,
+                    -7.37544540181272
+                  ],
+                  [
+                    6.959326371129745,
+                    -7.43064119407786
+                  ],
+                  [
+                    7.1289134929370785,
+                    -7.477572271217791
+                  ],
+                  [
+                    7.3005991384381055,
+                    -7.516125572157006
+                  ],
+                  [
+                    7.473969701874887,
+                    -7.546208218616662
+                  ],
+                  [
+                    7.648607518374692,
+                    -7.567747738866519
+                  ],
+                  [
+                    7.824091870141068,
+                    -7.580692242315651
+                  ],
+                  [
+                    8.0,
+                    -7.585010544521445
+                  ],
+                  [
+                    8.175908129858932,
+                    -7.580692242315651
+                  ],
+                  [
+                    8.351392481625306,
+                    -7.567747738866519
+                  ],
+                  [
+                    8.526030298125116,
+                    -7.546208218616661
+                  ],
+                  [
+                    8.699400861561895,
+                    -7.516125572157006
+                  ],
+                  [
+                    8.871086507062927,
+                    -7.47757227121779
+                  ],
+                  [
+                    9.040673628870245,
+                    -7.430641194077863
+                  ],
+                  [
+                    9.207753676753411,
+                    -7.37544540181271
+                  ],
+                  [
+                    9.371924140242506,
+                    -7.312117865920508
+                  ],
+                  [
+                    9.532789518311398,
+                    -7.240811147982039
+                  ],
+                  [
+                    9.689962272174208,
+                    -7.1616970321265345
+                  ],
+                  [
+                    9.843063758900108,
+                    -7.0749661111887
+                  ],
+                  [
+                    9.965,
+                    -6.997750838093248
+                  ],
+                  [
+                    9.965,
+                    -22.015
+                  ],
+                  [
+                    1.0347488809796264,
+                    -22.015
+                  ],
+                  [
+                    1.0931145051077213,
+                    -21.973894289706013
+                  ],
+                  [
+                    1.164118365813854,
+                    -21.918482332945946
+                  ],
+                  [
+                    1.232317763412071,
+                    -21.85965312800139
+                  ],
+                  [
+                    1.2975483995799402,
+                    -21.797548399579927
+                  ],
+                  [
+                    1.3596531280013984,
+                    -21.732317763412063
+                  ],
+                  [
+                    1.4184823329459193,
+                    -21.664118365813888
+                  ],
+                  [
+                    1.4738942897060212,
+                    -21.59311450510771
+                  ],
+                  [
+                    1.5257555060243202,
+                    -21.519477235813216
+                  ],
+                  [
+                    1.5739410436882293,
+                    -21.443383956561963
+                  ],
+                  [
+                    1.6183348195169112,
+                    -21.365017982728716
+                  ],
+                  [
+                    1.6588298850160068,
+                    -21.284568104808418
+                  ],
+                  [
+                    1.6953286840257598,
+                    -21.20222813360359
+                  ],
+                  [
+                    1.727743287742432,
+                    -21.118196433317006
+                  ],
+                  [
+                    1.7559956065464943,
+                    -21.032675443674947
+                  ],
+                  [
+                    1.7800175781273395,
+                    -20.94587119223221
+                  ],
+                  [
+                    1.799751331451352,
+                    -20.85799279803367
+                  ],
+                  [
+                    1.8151493261782952,
+                    -20.769251967828232
+                  ],
+                  [
+                    1.8261744671901743,
+                    -20.67986248604858
+                  ],
+                  [
+                    1.832800193956599,
+                    -20.590039699785958
+                  ],
+                  [
+                    1.8350105445214455,
+                    -20.5
+                  ],
+                  [
+                    1.832800193956599,
+                    -20.409960300214042
+                  ],
+                  [
+                    1.8261744671901743,
+                    -20.32013751395142
+                  ],
+                  [
+                    1.815149326178295,
+                    -20.230748032171768
+                  ],
+                  [
+                    1.7997513314513518,
+                    -20.142007201966326
+                  ],
+                  [
+                    1.7800175781273393,
+                    -20.05412880776779
+                  ],
+                  [
+                    1.7559956065464943,
+                    -19.967324556325053
+                  ],
+                  [
+                    1.727743287742432,
+                    -19.881803566682994
+                  ],
+                  [
+                    1.6953286840257593,
+                    -19.79777186639641
+                  ],
+                  [
+                    1.6588298850160048,
+                    -19.71543189519158
+                  ],
+                  [
+                    1.6183348195169147,
+                    -19.634982017271287
+                  ],
+                  [
+                    1.5739410436882266,
+                    -19.556616043438034
+                  ],
+                  [
+                    1.5257555060243184,
+                    -19.48052276418678
+                  ],
+                  [
+                    1.4738942897060257,
+                    -19.406885494892293
+                  ],
+                  [
+                    1.4184823329459162,
+                    -19.33588163418611
+                  ],
+                  [
+                    1.3596531280014004,
+                    -19.26768223658794
+                  ],
+                  [
+                    1.2975483995799375,
+                    -19.202451600420073
+                  ],
+                  [
+                    1.2323177634120712,
+                    -19.14034687199861
+                  ],
+                  [
+                    1.1641183658138914,
+                    -19.081517667054086
+                  ],
+                  [
+                    1.0931145051076885,
+                    -19.02610571029396
+                  ],
+                  [
+                    1.0194772358132127,
+                    -18.974244493975675
+                  ],
+                  [
+                    0.9433839565619603,
+                    -18.92605895631177
+                  ],
+                  [
+                    0.8650179827287137,
+                    -18.881665180483086
+                  ],
+                  [
+                    0.7845681048083951,
+                    -18.84117011498398
+                  ],
+                  [
+                    0.7022281336035973,
+                    -18.804671315974243
+                  ],
+                  [
+                    0.6181964333170152,
+                    -18.772256712257573
+                  ],
+                  [
+                    0.5326754436749676,
+                    -18.74400439345351
+                  ],
+                  [
+                    0.4458711922321758,
+                    -18.71998242187265
+                  ],
+                  [
+                    0.3579927980336693,
+                    -18.700248668548646
+                  ],
+                  [
+                    0.2692519678282645,
+                    -18.68485067382171
+                  ],
+                  [
+                    0.17986248604855964,
+                    -18.673825532809822
+                  ],
+                  [
+                    0.09003969978600417,
+                    -18.667199806043403
+                  ],
+                  [
+                    6.455882867748414e-18,
+                    -18.664989455478555
+                  ],
+                  [
+                    -0.09003969978600483,
+                    -18.667199806043403
+                  ],
+                  [
+                    -0.17986248604856028,
+                    -18.673825532809822
+                  ],
+                  [
+                    -0.26925196782826516,
+                    -18.68485067382171
+                  ],
+                  [
+                    -0.3579927980336699,
+                    -18.700248668548646
+                  ],
+                  [
+                    -0.44587119223217647,
+                    -18.71998242187265
+                  ],
+                  [
+                    -0.5326754436749682,
+                    -18.74400439345351
+                  ],
+                  [
+                    -0.6181964333170158,
+                    -18.772256712257573
+                  ],
+                  [
+                    -0.7022281336035979,
+                    -18.804671315974243
+                  ],
+                  [
+                    -0.7845681048083957,
+                    -18.84117011498398
+                  ],
+                  [
+                    -0.8650179827287141,
+                    -18.881665180483086
+                  ],
+                  [
+                    -0.9433839565619607,
+                    -18.92605895631177
+                  ],
+                  [
+                    -1.0194772358132227,
+                    -18.974244493975682
+                  ],
+                  [
+                    -1.0931145051077182,
+                    -19.026105710293987
+                  ],
+                  [
+                    -1.164118365813857,
+                    -19.081517667054054
+                  ],
+                  [
+                    -1.2323177634120719,
+                    -19.14034687199861
+                  ],
+                  [
+                    -1.2975483995799404,
+                    -19.202451600420073
+                  ],
+                  [
+                    -1.3596531280013984,
+                    -19.267682236587937
+                  ],
+                  [
+                    -1.4184823329459195,
+                    -19.335881634186112
+                  ],
+                  [
+                    -1.4738942897060212,
+                    -19.40688549489229
+                  ],
+                  [
+                    -1.5257555060243253,
+                    -19.480522764186787
+                  ],
+                  [
+                    -1.5739410436882233,
+                    -19.55661604343803
+                  ],
+                  [
+                    -1.6183348195169127,
+                    -19.634982017271287
+                  ],
+                  [
+                    -1.6588298850160068,
+                    -19.715431895191582
+                  ],
+                  [
+                    -1.69532868402576,
+                    -19.79777186639641
+                  ],
+                  [
+                    -1.727743287742432,
+                    -19.881803566682994
+                  ],
+                  [
+                    -1.7559956065464943,
+                    -19.967324556325053
+                  ],
+                  [
+                    -1.7800175781273395,
+                    -20.05412880776779
+                  ],
+                  [
+                    -1.799751331451352,
+                    -20.14200720196633
+                  ],
+                  [
+                    -1.8151493261782952,
+                    -20.230748032171768
+                  ],
+                  [
+                    -1.8261744671901743,
+                    -20.32013751395142
+                  ],
+                  [
+                    -1.832800193956599,
+                    -20.409960300214042
+                  ],
+                  [
+                    -1.8350105445214455,
+                    -20.5
+                  ],
+                  [
+                    -1.832800193956599,
+                    -20.590039699785958
+                  ],
+                  [
+                    -1.826174467190174,
+                    -20.67986248604858
+                  ],
+                  [
+                    -1.8151493261782952,
+                    -20.769251967828232
+                  ],
+                  [
+                    -1.799751331451352,
+                    -20.857992798033674
+                  ],
+                  [
+                    -1.7800175781273393,
+                    -20.94587119223221
+                  ],
+                  [
+                    -1.7559956065464943,
+                    -21.032675443674947
+                  ],
+                  [
+                    -1.7277432877424317,
+                    -21.118196433317006
+                  ],
+                  [
+                    -1.6953286840257598,
+                    -21.20222813360359
+                  ],
+                  [
+                    -1.6588298850160053,
+                    -21.28456810480842
+                  ],
+                  [
+                    -1.618334819516915,
+                    -21.365017982728713
+                  ],
+                  [
+                    -1.5739410436882249,
+                    -21.44338395656197
+                  ],
+                  [
+                    -1.5257555060243226,
+                    -21.519477235813216
+                  ],
+                  [
+                    -1.4738942897060212,
+                    -21.59311450510771
+                  ],
+                  [
+                    -1.418482332945919,
+                    -21.664118365813888
+                  ],
+                  [
+                    -1.3596531280013981,
+                    -21.732317763412063
+                  ],
+                  [
+                    -1.29754839957994,
+                    -21.797548399579927
+                  ],
+                  [
+                    -1.2323177634120712,
+                    -21.85965312800139
+                  ],
+                  [
+                    -1.1641183658138536,
+                    -21.918482332945946
+                  ],
+                  [
+                    -1.0931145051077231,
+                    -21.97389428970601
+                  ],
+                  [
+                    -1.0347488809796275,
+                    -22.015
+                  ],
+                  [
+                    -9.965,
+                    -22.015
+                  ]
+                ],
+                "holesMm": [
+                  [
+                    [
+                      6.715,
+                      -20.895
+                    ],
+                    [
+                      9.285,
+                      -20.895
+                    ],
+                    [
+                      9.285,
+                      -8.265
+                    ],
+                    [
+                      6.715,
+                      -8.265
+                    ]
+                  ],
+                  [
+                    [
+                      2.1985153203339403,
+                      -11.21335863998688
+                    ],
+                    [
+                      2.157268450281401,
+                      -11.106430150213864
+                    ],
+                    [
+                      2.110824531577728,
+                      -11.00165434847644
+                    ],
+                    [
+                      2.05929545169109,
+                      -10.899283648858288
+                    ],
+                    [
+                      2.002805348688363,
+                      -10.799564671341425
+                    ],
+                    [
+                      1.9414903121755969,
+                      -10.702737647676987
+                    ],
+                    [
+                      1.8754980554463434,
+                      -10.609035842646072
+                    ],
+                    [
+                      1.8049875596272988,
+                      -10.518684992104305
+                    ],
+                    [
+                      1.730128690678861,
+                      -10.431902759164412
+                    ],
+                    [
+                      1.6511017901731952,
+                      -10.348898209826782
+                    ],
+                    [
+                      1.568097240835598,
+                      -10.269871309321147
+                    ],
+                    [
+                      1.481315007895699,
+                      -10.195012440372704
+                    ],
+                    [
+                      1.3909641573539195,
+                      -10.124501944553652
+                    ],
+                    [
+                      1.2972623523230182,
+                      -10.058509687824406
+                    ],
+                    [
+                      1.2004353286585738,
+                      -9.997194651311636
+                    ],
+                    [
+                      1.100716351141706,
+                      -9.940704548308906
+                    ],
+                    [
+                      0.9983456515235728,
+                      -9.889175468422279
+                    ],
+                    [
+                      0.8935698497861394,
+                      -9.842731549718602
+                    ],
+                    [
+                      0.7866413600130953,
+                      -9.801484679666052
+                    ],
+                    [
+                      0.6778177823021946,
+                      -9.765534225587405
+                    ],
+                    [
+                      0.56736128218384,
+                      -9.734966795275389
+                    ],
+                    [
+                      0.4555379590417355,
+                      -9.709856028347033
+                    ],
+                    [
+                      0.3426172050559138,
+                      -9.690262418839314
+                    ],
+                    [
+                      0.22887105621333667,
+                      -9.676233169473726
+                    ],
+                    [
+                      0.11457353694967715,
+                      -9.667802077940815
+                    ],
+                    [
+                      6.3914496342668534e-18,
+                      -9.664989455478553
+                    ],
+                    [
+                      -0.11457353694967798,
+                      -9.667802077940815
+                    ],
+                    [
+                      -0.2288710562133375,
+                      -9.676233169473726
+                    ],
+                    [
+                      -0.34261720505591464,
+                      -9.690262418839314
+                    ],
+                    [
+                      -0.45553795904173633,
+                      -9.709856028347033
+                    ],
+                    [
+                      -0.5673612821838409,
+                      -9.734966795275389
+                    ],
+                    [
+                      -0.6778177823021955,
+                      -9.765534225587405
+                    ],
+                    [
+                      -0.786641360013096,
+                      -9.801484679666052
+                    ],
+                    [
+                      -0.8935698497861402,
+                      -9.842731549718602
+                    ],
+                    [
+                      -0.9983456515235736,
+                      -9.889175468422279
+                    ],
+                    [
+                      -1.1007163511417086,
+                      -9.940704548308908
+                    ],
+                    [
+                      -1.2004353286585767,
+                      -9.997194651311638
+                    ],
+                    [
+                      -1.2972623523230107,
+                      -10.058509687824403
+                    ],
+                    [
+                      -1.390964157353924,
+                      -10.124501944553653
+                    ],
+                    [
+                      -1.4813150078957047,
+                      -10.195012440372707
+                    ],
+                    [
+                      -1.5680972408355895,
+                      -10.26987130932114
+                    ],
+                    [
+                      -1.6511017901732028,
+                      -10.348898209826789
+                    ],
+                    [
+                      -1.7301286906788569,
+                      -10.431902759164407
+                    ],
+                    [
+                      -1.8049875596273022,
+                      -10.518684992104308
+                    ],
+                    [
+                      -1.8754980554463456,
+                      -10.609035842646076
+                    ],
+                    [
+                      -1.941490312175598,
+                      -10.702737647676988
+                    ],
+                    [
+                      -2.0028053486883595,
+                      -10.79956467134142
+                    ],
+                    [
+                      -2.059295451691094,
+                      -10.899283648858296
+                    ],
+                    [
+                      -2.110824531577731,
+                      -11.001654348476448
+                    ],
+                    [
+                      -2.1572684502813995,
+                      -11.106430150213857
+                    ],
+                    [
+                      -2.1985153203339363,
+                      -11.21335863998687
+                    ],
+                    [
+                      -2.234465774412604,
+                      -11.32218221769784
+                    ],
+                    [
+                      -2.2650332047246104,
+                      -11.432638717816154
+                    ],
+                    [
+                      -2.2901439716529657,
+                      -11.544462040958257
+                    ],
+                    [
+                      -2.309737581160687,
+                      -11.657382794944102
+                    ],
+                    [
+                      -2.3237668305262718,
+                      -11.77112894378663
+                    ],
+                    [
+                      -2.3321979220591853,
+                      -11.885426463050344
+                    ],
+                    [
+                      -2.3350105445214457,
+                      -12.0
+                    ],
+                    [
+                      -2.3321979220591853,
+                      -12.11457353694966
+                    ],
+                    [
+                      -2.3237668305262718,
+                      -12.228871056213364
+                    ],
+                    [
+                      -2.309737581160686,
+                      -12.342617205055905
+                    ],
+                    [
+                      -2.2901439716529657,
+                      -12.455537959041743
+                    ],
+                    [
+                      -2.2650332047246104,
+                      -12.567361282183846
+                    ],
+                    [
+                      -2.234465774412604,
+                      -12.67781778230216
+                    ],
+                    [
+                      -2.1985153203339363,
+                      -12.78664136001313
+                    ],
+                    [
+                      -2.157268450281396,
+                      -12.89356984978615
+                    ],
+                    [
+                      -2.110824531577735,
+                      -12.998345651523545
+                    ],
+                    [
+                      -2.059295451691094,
+                      -13.100716351141704
+                    ],
+                    [
+                      -2.002805348688355,
+                      -13.200435328658587
+                    ],
+                    [
+                      -1.9414903121755978,
+                      -13.297262352323013
+                    ],
+                    [
+                      -1.8754980554463474,
+                      -13.390964157353922
+                    ],
+                    [
+                      -1.8049875596272995,
+                      -13.481315007895695
+                    ],
+                    [
+                      -1.7301286906788587,
+                      -13.56809724083559
+                    ],
+                    [
+                      -1.6511017901731975,
+                      -13.651101790173216
+                    ],
+                    [
+                      -1.5680972408355935,
+                      -13.730128690678855
+                    ],
+                    [
+                      -1.481315007895699,
+                      -13.804987559627296
+                    ],
+                    [
+                      -1.3909641573539249,
+                      -13.875498055446347
+                    ],
+                    [
+                      -1.2972623523230162,
+                      -13.941490312175596
+                    ],
+                    [
+                      -1.200435328658574,
+                      -14.002805348688364
+                    ],
+                    [
+                      -1.1007163511417062,
+                      -14.059295451691094
+                    ],
+                    [
+                      -0.9983456515235712,
+                      -14.110824531577721
+                    ],
+                    [
+                      -0.8935698497861382,
+                      -14.1572684502814
+                    ],
+                    [
+                      -0.7866413600130968,
+                      -14.198515320333948
+                    ],
+                    [
+                      -0.6778177823021947,
+                      -14.234465774412595
+                    ],
+                    [
+                      -0.5673612821838407,
+                      -14.265033204724611
+                    ],
+                    [
+                      -0.4555379590417354,
+                      -14.290143971652967
+                    ],
+                    [
+                      -0.34261720505591287,
+                      -14.309737581160686
+                    ],
+                    [
+                      -0.2288710562133382,
+                      -14.323766830526274
+                    ],
+                    [
+                      -0.11457353694967791,
+                      -14.332197922059185
+                    ],
+                    [
+                      -2.1486907784531392e-18,
+                      -14.335010544521447
+                    ],
+                    [
+                      0.11457353694967819,
+                      -14.332197922059185
+                    ],
+                    [
+                      0.22887105621333848,
+                      -14.323766830526274
+                    ],
+                    [
+                      0.3426172050559131,
+                      -14.309737581160686
+                    ],
+                    [
+                      0.4555379590417357,
+                      -14.290143971652967
+                    ],
+                    [
+                      0.567361282183841,
+                      -14.265033204724611
+                    ],
+                    [
+                      0.677817782302195,
+                      -14.234465774412595
+                    ],
+                    [
+                      0.786641360013097,
+                      -14.198515320333948
+                    ],
+                    [
+                      0.8935698497861375,
+                      -14.1572684502814
+                    ],
+                    [
+                      0.9983456515235728,
+                      -14.110824531577721
+                    ],
+                    [
+                      1.1007163511417084,
+                      -14.059295451691092
+                    ],
+                    [
+                      1.2004353286585765,
+                      -14.002805348688362
+                    ],
+                    [
+                      1.297262352323011,
+                      -13.941490312175597
+                    ],
+                    [
+                      1.3909641573539273,
+                      -13.875498055446345
+                    ],
+                    [
+                      1.4813150078956967,
+                      -13.804987559627298
+                    ],
+                    [
+                      1.568097240835598,
+                      -13.730128690678853
+                    ],
+                    [
+                      1.6511017901731957,
+                      -13.651101790173218
+                    ],
+                    [
+                      1.730128690678859,
+                      -13.56809724083559
+                    ],
+                    [
+                      1.8049875596272995,
+                      -13.481315007895695
+                    ],
+                    [
+                      1.8754980554463476,
+                      -13.390964157353922
+                    ],
+                    [
+                      1.9414903121755973,
+                      -13.297262352323013
+                    ],
+                    [
+                      2.0028053486883595,
+                      -13.20043532865858
+                    ],
+                    [
+                      2.059295451691094,
+                      -13.100716351141704
+                    ],
+                    [
+                      2.1108245315777285,
+                      -12.99834565152356
+                    ],
+                    [
+                      2.1572684502814012,
+                      -12.893569849786136
+                    ],
+                    [
+                      2.1985153203339363,
+                      -12.78664136001313
+                    ],
+                    [
+                      2.234465774412604,
+                      -12.67781778230216
+                    ],
+                    [
+                      2.2650332047246104,
+                      -12.567361282183846
+                    ],
+                    [
+                      2.2901439716529657,
+                      -12.455537959041743
+                    ],
+                    [
+                      2.309737581160687,
+                      -12.3426172050559
+                    ],
+                    [
+                      2.3237668305262718,
+                      -12.22887105621337
+                    ],
+                    [
+                      2.3321979220591853,
+                      -12.11457353694966
+                    ],
+                    [
+                      2.3350105445214457,
+                      -12.0
+                    ],
+                    [
+                      2.3321979220591853,
+                      -11.88542646305034
+                    ],
+                    [
+                      2.323766830526272,
+                      -11.771128943786637
+                    ],
+                    [
+                      2.309737581160686,
+                      -11.657382794944095
+                    ],
+                    [
+                      2.2901439716529652,
+                      -11.544462040958257
+                    ],
+                    [
+                      2.2650332047246104,
+                      -11.432638717816154
+                    ],
+                    [
+                      2.234465774412601,
+                      -11.322182217697828
+                    ]
+                  ],
+                  [
+                    [
+                      -4.1850000000000005,
+                      -1.8150000000000002
+                    ],
+                    [
+                      -4.1850000000000005,
+                      -6.1850000000000005
+                    ],
+                    [
+                      0.185,
+                      -6.1850000000000005
+                    ],
+                    [
+                      0.185,
+                      -1.8150000000000002
+                    ]
+                  ],
+                  [
+                    [
+                      -6.715,
+                      -20.895
+                    ],
+                    [
+                      -6.715,
+                      -10.805
+                    ],
+                    [
+                      -9.285,
+                      -10.805
+                    ],
+                    [
+                      -9.285,
+                      -20.895
+                    ]
+                  ]
+                ],
+                "depthMm": 0.001,
+                "centerMm": [
+                  0,
+                  0,
+                  -1.39
+                ],
+                "uvFromMm": [
+                  0.01374998625,
+                  0.0,
+                  0.49875000125,
+                  0.0,
+                  0.01374998625,
+                  0.5
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "side": "front"
+              },
+              "basis": "image-measurement",
+              "sourceIds": [
+                "photo-0",
+                "dimensions"
+              ],
+              "notes": "Own visible lowerPCB face only; UVapprox11px/mm, origin399/400px, uncertainty±.8mm. Components/cups/pins/head excluded; finite .035mm carrier edge margin, not whole-photo shrinking."
+            },
+            {
+              "id": "pcb-known-lower-face-1",
+              "kind": "photo-surface",
+              "texture": "reference-photo-0.jpg",
+              "geometry": {
+                "outlineMm": [
+                  [
+                    9.234832362711465,
+                    -0.635
+                  ],
+                  [
+                    9.965,
+                    -0.635
+                  ],
+                  [
+                    9.965,
+                    -1.002249161906751
+                  ],
+                  [
+                    9.843063758900106,
+                    -0.9250338888112991
+                  ],
+                  [
+                    9.689962272174204,
+                    -0.8383029678734637
+                  ],
+                  [
+                    9.532789518311413,
+                    -0.7591888520179682
+                  ],
+                  [
+                    9.371924140242497,
+                    -0.68788213407949
+                  ]
+                ],
+                "holesMm": [],
+                "depthMm": 0.001,
+                "centerMm": [
+                  0,
+                  0,
+                  -1.39
+                ],
+                "uvFromMm": [
+                  0.01374998625,
+                  0.0,
+                  0.49875000125,
+                  0.0,
+                  0.01374998625,
+                  0.5
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "side": "front"
+              },
+              "basis": "image-measurement",
+              "sourceIds": [
+                "photo-0",
+                "dimensions"
+              ],
+              "notes": "Own visible lowerPCB face only; UVapprox11px/mm, origin399/400px, uncertainty±.8mm. Components/cups/pins/head excluded; finite .035mm carrier edge margin, not whole-photo shrinking."
+            },
+            {
+              "id": "pcb-known-lower-face-2",
+              "kind": "photo-surface",
+              "texture": "reference-photo-0.jpg",
+              "geometry": {
+                "outlineMm": [
+                  [
+                    -9.965,
+                    -1.002249161906752
+                  ],
+                  [
+                    -9.965,
+                    -0.635
+                  ],
+                  [
+                    -9.234832362711465,
+                    -0.635
+                  ],
+                  [
+                    -9.37192414024251,
+                    -0.6878821340794945
+                  ],
+                  [
+                    -9.532789518311402,
+                    -0.7591888520179626
+                  ],
+                  [
+                    -9.689962272174206,
+                    -0.8383029678734651
+                  ],
+                  [
+                    -9.843063758900106,
+                    -0.9250338888113
+                  ]
+                ],
+                "holesMm": [],
+                "depthMm": 0.001,
+                "centerMm": [
+                  0,
+                  0,
+                  -1.39
+                ],
+                "uvFromMm": [
+                  0.01374998625,
+                  0.0,
+                  0.49875000125,
+                  0.0,
+                  0.01374998625,
+                  0.5
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "side": "front"
+              },
+              "basis": "image-measurement",
+              "sourceIds": [
+                "photo-0",
+                "dimensions"
+              ],
+              "notes": "Own visible lowerPCB face only; UVapprox11px/mm, origin399/400px, uncertainty±.8mm. Components/cups/pins/head excluded; finite .035mm carrier edge margin, not whole-photo shrinking."
+            }
+          ],
+          "scope": "OwnboundedvisibleSMDfragments only. ActualcontinuousoriginalPCBcoverage retained andfinitecropRGBA masked strictlyoncompletepixelcoveredfootprints. No hiddenlead/fullBOM/net/firmwareclaim, no newexternalmouth. FourAtomicmale+fiveAtomposts unchanged; existinginductor/can/MOSFET preserved."
+        },
+        "websiteVisibleScope": "Ownwebsite1base+1suppliedHTterminal boundedvisibleexterior/printing/openings/9shallowSMDfragments/current4compoundobservations checked; no extraAtomcontroller/CPU, hiddenmatingcounterfaceUNKNOWN andnotfakecleared.",
+        "standardProductionRasterLimit": {
+          "report": "a114-source-surfaces-gpu-with-packages.json",
+          "featureCount": 20,
+          "contexts": 640,
+          "strictUnsupportedSamples": 2,
+          "sourceFeature": "dock-front-head-own-photo",
+          "samePixel": [
+            454,
+            404
+          ],
+          "progress": [
+            0,
+            1
+          ],
+          "firstPhysicalObject": "atom-right-male-pin-4",
+          "interpretation": "4x4 strictsamples allfirstanotherrealpin atoneMSAAedgepixel, sourcecolourcontributionpresent. Narrowraster/alphaedgeclassificationnotfullyattributed; retainoriginalnotclaimallzero. Nativegeometry/defaultports notmissing.",
+          "noCommonBiasOrProductionVisibilityChange": true
+        },
+        "authorEstimatesNotVendorTolerance": true,
+        "sourceCaptureFailures": [
+          {
+            "id": "a114-official-shop-recheck-20261203",
+            "title": "Own Atomic PWM Base A114 official-shop primary-source recheck",
+            "kind": "product-page",
+            "url": "https://shop.m5stack.com/products/atomic-pwm-base-fdd8447l.json",
+            "archiveName": "a114-official-shop.json",
+            "attemptedAt": "2026-12-02T19:14:59.201311Z",
+            "status": "failed",
+            "error": "HTTP Error 429: Too Many Requests"
+          }
+        ]
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a114-official-docs-recheck-20261203",
+        "a114-photo-0-recheck-20261203",
+        "a114-photo-1-recheck-20261203",
+        "a114-photo-2-recheck-20261203",
+        "a114-photo-3-recheck-20261203",
+        "a114-photo-4-recheck-20261203",
+        "a114-photo-5-recheck-20261203",
+        "a114-photo-6-recheck-20261203",
+        "a114-photo-7-recheck-20261203",
+        "a114-schematic-recheck-20261203",
+        "a114-dimensions-recheck-20261203"
+      ],
+      "method": "Ownsourcefront/end/back/oppositeobliqueimages establish +Zpaper,+YHT,-Y4+5Atomdock, current24x48x18mm andold17.5conflict retained. Endcase24x18 landmarks mapwrongoldZ+2.5contactand19/19.4widths tosourceboundedZ0/16.6/16.8. Restoreoldendwallwithin samenativeparts thennewwindow, true4bores retained; ninevisibleSMDfragments useactualRGBonphysicaltops, finiteunderlaymaskedonlyinsidefootprints. Preservebothcases/board/ports, onlyprovidedterminal moves authoredinspection. Fourcompoundobservations usecarrierlocalfinitepoints; hiddenmatingcounterfacenotfabricated. Runtime/raster/movingpartclearance separatelybound byfinalmodel/runtimeSHA.",
+      "uncertainty": "PhotoXY/Z±.6/.8mm/outercornerR1.2±.5, suppliedterminalenvelope±1.5/2/2.5 andSMDheights.25-.45±.2mm authoredestimates, notvendor tolerance/photogrammetry/physicalmating cert. Exacthiddenmatingcounterface/fullPCB/BOM/pin1/industrialrelease/guestpower unknown; twoexistingstrictsourcephotographpixel samples remain narrowrasterlimit, separatefromboundedvisiblekit."
+    },
+    {
+      "id": "a114-normal-factory-source-visible-kit-and-four-compound-observations-20261203",
+      "label": "本型号可见底座、随附端子与四组来源观察的正常模型核验",
+      "value": {
+        "modelSha256": "4f7086e83fb151e9b41863a604f6c3d65d3a24ba8bca7eb73c6fbfc6a72fa708",
+        "actualCoreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+        "actualFactorySha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06",
+        "scope": "Immutableaf68core195Gitblobs/originalnullbrandindexinownedlocal14assetfixture; notonlineactivatedPages/rawtransport/firmware proof.",
+        "normalFactoryPoses": 32,
+        "actualSceneViewSelections": 8,
+        "sourceCompoundObservations": 4,
+        "baseExternalInterfaces": 2,
+        "providedTerminalWireEntryGroups": 1,
+        "providedTerminalToolAccessGroups": 1,
+        "hiddenMatingCounterfaceUnlocalized": 1,
+        "finiteContexts": 492,
+        "finiteRays": 23247,
+        "allRegisteredObservationsFiniteClear": true,
+        "sourceColourFeatures": 20,
+        "actualGpuContexts": 640,
+        "strictUnsupported4x4Samples": 2,
+        "rasterLimit": {
+          "report": "a114-source-surfaces-gpu-with-packages.json",
+          "featureCount": 20,
+          "contexts": 640,
+          "strictUnsupportedSamples": 2,
+          "sourceFeature": "dock-front-head-own-photo",
+          "samePixel": [
+            454,
+            404
+          ],
+          "progress": [
+            0,
+            1
+          ],
+          "firstPhysicalObject": "atom-right-male-pin-4",
+          "interpretation": "4x4 strictsamples allfirstanotherrealpin atoneMSAAedgepixel, sourcecolourcontributionpresent. Narrowraster/alphaedgeclassificationnotfullyattributed; retainoriginalnotclaimallzero. Nativegeometry/defaultports notmissing.",
+          "noCommonBiasOrProductionVisibilityChange": true
+        },
+        "onlyInspectionMovement": "Oneprovidedterminal +[15,12,8] authoredinspection; cases/board/Atomposts/mainHTfixed. Notmechanicalrelease/insertioncertification.",
+        "continuousInspectionSteps": 41,
+        "actualNativeMovingFixedAabbPairChecks": 8815,
+        "potentialMovingOverlapPairs": 0,
+        "oldNegativeResults": [
+          {
+            "commit": "f7f74a357aaf04783920c72e5419af1cbdd9fcd4",
+            "paths": [
+              "a114-original-path-collision-negative.json",
+              "a114-end-photo-registration.json"
+            ],
+            "scope": "Oldrearcase diagonalsweep actualbarepostpositives11.519mm3at.1 andoldmaincontact+2.5mm/oversizedwindow independentownendphoto mismatch. Original/sourcehistorypreserved."
+          },
+          {
+            "paths": [
+              "a114-source-surfaces-gpu.json",
+              "a114-source-surfaces-gpu-with-packages.json",
+              "a114-source-surfaces-gpu-final.json"
+            ],
+            "scope": "Sameoldheadsourcecolourstrictsampletwoprogress endpointnegatives; onepixelfirstotherrealpin16/16samples. Retaintruecontribution/alphaedgeunresolvedlimit; do notassertcommonenginefailure orallzero."
+          }
+        ],
+        "receiptBindings": [
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a114-visible-fit-browser-final.json",
+            "sha256": "3ee1d4f9abd932382b2a6e0b98c0c29617dada7822ab89369796c4bac560a997",
+            "bytes": 29178,
+            "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a114-progress-browser-final.json",
+            "sha256": "819140101e0c58692d62c5a9d00ec1218cc1f681228c4318cae51e76a3ee44a8",
+            "bytes": 104065,
+            "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a114-source-surfaces-gpu-final.json",
+            "sha256": "3c6225406d19386228ba4d270985505fa6b29b2a7a5ce273655853aae158095b",
+            "bytes": 563983,
+            "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a114-inspection-clearance.json",
+            "sha256": "a9bb3fdb70df2d17cdc7515ffa75bddf1b3608aab6f3ca51d754177e93f856ba",
+            "bytes": 9132,
+            "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b"
+          }
+        ],
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a114-official-docs-recheck-20261203",
+        "a114-photo-0-recheck-20261203",
+        "a114-photo-1-recheck-20261203",
+        "a114-photo-2-recheck-20261203",
+        "a114-photo-3-recheck-20261203",
+        "a114-photo-4-recheck-20261203",
+        "a114-photo-5-recheck-20261203",
+        "a114-photo-6-recheck-20261203",
+        "a114-photo-7-recheck-20261203",
+        "a114-schematic-recheck-20261203",
+        "a114-dimensions-recheck-20261203"
+      ],
+      "method": "Actualnormalmanufacturerfactory/app projection/SceneView with2instances/sourceparent-localframes androtation,41progressx3finiteobservations,22physicalsource rays/3bores/actualcarrier matrices. GPU sourceRGBAcontribution/alpha-awarefirsthit4x4 over20featuresx32contexts. 2strictoldphotographedge samples retained, no camera/normal/bias workaround.",
+      "uncertainty": "Software/filebyteidentity andcountsexact forfixedruntime. EndphotoXY/Z±.6/.8mm/outerR1.2±.5/SMDheight.25-.45±.2mm andterminalenvelope±1.5/2/2.5 areauthoredestimates, notvendor tolerance/industrialfit. Hiddenmatingcounterface/fullPCB/BOM/guestexecution unknown, notgatesforboundedwebsitevisiblefit."
+    },
+    {
+      "id": "a114-frozen-source-observation-model-binding-20261203",
+      "label": "本SKU来源观察与派生模型及全部原始文件闭包绑定",
+      "value": {
+        "kind": "project-derived-model-binding-not-manufacturer-raw-asset",
+        "finalModelSha256": "4f7086e83fb151e9b41863a604f6c3d65d3a24ba8bca7eb73c6fbfc6a72fa708",
+        "finalLoaderAssets": [
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/model.json",
+            "sha256": "4f7086e83fb151e9b41863a604f6c3d65d3a24ba8bca7eb73c6fbfc6a72fa708",
+            "bytes": 230060
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/model-plan.json",
+            "sha256": "fa9293ac67c341d4a56248784c870a8aa97c59e93bd97193840834d4904085c0",
+            "bytes": 279679
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/geometry.bin",
+            "sha256": "c56f3e28c23d8de695c2e8992d4b59399def098997026eb7bfa321a3c58dc2e3",
+            "bytes": 2104992
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/ht396-own-end-face.webp",
+            "sha256": "5a96f68cffb1e180eea464bc36d4c3da6c2fbde826d2c74a712caabb666b9a89",
+            "bytes": 33498
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-0-source.webp",
+            "sha256": "9940b46db3444a8d9af076e54e46e1c8f5ccd0a3f1b6290ae3eb0b9f7d9f636b",
+            "bytes": 368
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-1-source.webp",
+            "sha256": "73da0ac771c2fc8401a7012fa83d4ceaf79fcf3dc1a775bcd938877e18e77cf8",
+            "bytes": 350
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-2-source.webp",
+            "sha256": "cff9a46a992728643d2e52946448ac62633eba02f476b147d7b8482438302e85",
+            "bytes": 298
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-3-source.webp",
+            "sha256": "6109c63e35ffed5c404e697e90bff71363472e1bd1bc33f89741c25e7b845a88",
+            "bytes": 260
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-4-source.webp",
+            "sha256": "4241448f36a311044c4ffe759305932f7f41df0e8f266a7d40ea779fb51e213a",
+            "bytes": 326
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-5-source.webp",
+            "sha256": "94be6af7117c72d33b79c083903ef54782ef2afec0af85f068416ceb745651f4",
+            "bytes": 294
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-6-source.webp",
+            "sha256": "eb03c667e44c4528ae0d19f053683f583c6021cfb5bcf582b72b6649a963b451",
+            "bytes": 322
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-7-source.webp",
+            "sha256": "4f5e99f6599c19e1361ce155e6e42b90f93dd2a722960e0053fcc27de8a0d788",
+            "bytes": 322
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-8-source.webp",
+            "sha256": "6a57d391dae1d7431d784d2c06b0cc67c1420bcacf30fdbaf9d6c619f31242a0",
+            "bytes": 316
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/finite-board-source-with-observed-smd.webp",
+            "sha256": "8106e5fb434b4a84be4da5a962a2626e43e7f3248e70a0194fe4fd4e0088c6a3",
+            "bytes": 78542
+          }
+        ],
+        "artifactClosure": [
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/geometry.bin",
+            "sha256": "c56f3e28c23d8de695c2e8992d4b59399def098997026eb7bfa321a3c58dc2e3",
+            "bytes": 2104992,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/geometry.bin"
+            },
+            "modelDeclaredSha256": "c56f3e28c23d8de695c2e8992d4b59399def098997026eb7bfa321a3c58dc2e3",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/model-plan.json",
+            "sha256": "fa9293ac67c341d4a56248784c870a8aa97c59e93bd97193840834d4904085c0",
+            "bytes": 279679,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/model-plan.json"
+            },
+            "modelDeclaredSha256": "fa9293ac67c341d4a56248784c870a8aa97c59e93bd97193840834d4904085c0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/official-docs-excerpt.json",
+            "sha256": "d75e2de6136e76ae6813056268ffd0d2bc9dd037166b88550023801d4effddb0",
+            "bytes": 7985,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/official-docs-excerpt.json"
+            },
+            "modelDeclaredSha256": "d75e2de6136e76ae6813056268ffd0d2bc9dd037166b88550023801d4effddb0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-dimensions.pdf",
+            "sha256": "028f9a650765280b84258c4bc60d80b30e7edb460701ad210ca17c76858d6df3",
+            "bytes": 86081,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-dimensions.pdf"
+            },
+            "modelDeclaredSha256": "028f9a650765280b84258c4bc60d80b30e7edb460701ad210ca17c76858d6df3",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-0.jpg",
+            "sha256": "fd9e180f7fa1b08dbf38dad181379f4b579d3f2b280815d791a80dff11008cfd",
+            "bytes": 44074,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-0.jpg"
+            },
+            "modelDeclaredSha256": "fd9e180f7fa1b08dbf38dad181379f4b579d3f2b280815d791a80dff11008cfd",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-1.jpg",
+            "sha256": "9f9d6371dc1099712ee6830143fbb22dc02f34341446b92c64545d62362d7217",
+            "bytes": 20463,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-1.jpg"
+            },
+            "modelDeclaredSha256": "9f9d6371dc1099712ee6830143fbb22dc02f34341446b92c64545d62362d7217",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-2.jpg",
+            "sha256": "251773339433612257f027a5e9a55408bf8b0534d9432404919a4798b2b879b5",
+            "bytes": 17966,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-2.jpg"
+            },
+            "modelDeclaredSha256": "251773339433612257f027a5e9a55408bf8b0534d9432404919a4798b2b879b5",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-3.jpg",
+            "sha256": "bdf95b551349f3b71ea1cf4623a8cdb3492f2721cfcd3162421dba523db153d2",
+            "bytes": 24246,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-3.jpg"
+            },
+            "modelDeclaredSha256": "bdf95b551349f3b71ea1cf4623a8cdb3492f2721cfcd3162421dba523db153d2",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-4.jpg",
+            "sha256": "5d6feb6841ec424f0f62ccfd32f7fec133a73e3dee83f288e8e6b7b2c9b3c845",
+            "bytes": 45289,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-4.jpg"
+            },
+            "modelDeclaredSha256": "5d6feb6841ec424f0f62ccfd32f7fec133a73e3dee83f288e8e6b7b2c9b3c845",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-5.jpg",
+            "sha256": "c7f020882e4572a72d68957fedc3601dc2ceee60ea735d74dcd10a2d8c09935e",
+            "bytes": 18733,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-5.jpg"
+            },
+            "modelDeclaredSha256": "c7f020882e4572a72d68957fedc3601dc2ceee60ea735d74dcd10a2d8c09935e",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-6.jpg",
+            "sha256": "48880f9b4018dae1772abd85347b20d87307345d6b4dc40b87c530d29b799706",
+            "bytes": 121900,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-6.jpg"
+            },
+            "modelDeclaredSha256": "48880f9b4018dae1772abd85347b20d87307345d6b4dc40b87c530d29b799706",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-7.jpg",
+            "sha256": "500daba179933bd6e816768e97ca1884e70eb8d688d87cf6fac229138d3a47a9",
+            "bytes": 61616,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-photo-7.jpg"
+            },
+            "modelDeclaredSha256": "500daba179933bd6e816768e97ca1884e70eb8d688d87cf6fac229138d3a47a9",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-schematic.webp",
+            "sha256": "9471fef4dad6c055ec8edaa92026eea7993fdb6e439005a10dc113fb887560ea",
+            "bytes": 134944,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/reference-schematic.webp"
+            },
+            "modelDeclaredSha256": "9471fef4dad6c055ec8edaa92026eea7993fdb6e439005a10dc113fb887560ea",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/shop-technical-excerpt.json",
+            "sha256": "f4010de506e062c432cb41da6c6258bbf28c3e5c923454b3fc52af02d86513f9",
+            "bytes": 8185,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/shop-technical-excerpt.json"
+            },
+            "modelDeclaredSha256": "f4010de506e062c432cb41da6c6258bbf28c3e5c923454b3fc52af02d86513f9",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/top-pwm-paper.webp",
+            "sha256": "3d7aa87da471ca74f8118ca763d8efad9ef16b0f79c692f159bd2480627fa862",
+            "bytes": 31256,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-atomic-pwm-a114/top-pwm-paper.webp"
+            },
+            "modelDeclaredSha256": "3d7aa87da471ca74f8118ca763d8efad9ef16b0f79c692f159bd2480627fa862",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/ht396-own-end-face.webp",
+            "sha256": "5a96f68cffb1e180eea464bc36d4c3da6c2fbde826d2c74a712caabb666b9a89",
+            "bytes": 33498,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/ht396-own-end-face.webp"
+            },
+            "modelDeclaredSha256": "5a96f68cffb1e180eea464bc36d4c3da6c2fbde826d2c74a712caabb666b9a89",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-0-source.webp",
+            "sha256": "9940b46db3444a8d9af076e54e46e1c8f5ccd0a3f1b6290ae3eb0b9f7d9f636b",
+            "bytes": 368,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-0-source.webp"
+            },
+            "modelDeclaredSha256": "9940b46db3444a8d9af076e54e46e1c8f5ccd0a3f1b6290ae3eb0b9f7d9f636b",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-1-source.webp",
+            "sha256": "73da0ac771c2fc8401a7012fa83d4ceaf79fcf3dc1a775bcd938877e18e77cf8",
+            "bytes": 350,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-1-source.webp"
+            },
+            "modelDeclaredSha256": "73da0ac771c2fc8401a7012fa83d4ceaf79fcf3dc1a775bcd938877e18e77cf8",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-2-source.webp",
+            "sha256": "cff9a46a992728643d2e52946448ac62633eba02f476b147d7b8482438302e85",
+            "bytes": 298,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-2-source.webp"
+            },
+            "modelDeclaredSha256": "cff9a46a992728643d2e52946448ac62633eba02f476b147d7b8482438302e85",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-3-source.webp",
+            "sha256": "6109c63e35ffed5c404e697e90bff71363472e1bd1bc33f89741c25e7b845a88",
+            "bytes": 260,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-3-source.webp"
+            },
+            "modelDeclaredSha256": "6109c63e35ffed5c404e697e90bff71363472e1bd1bc33f89741c25e7b845a88",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-4-source.webp",
+            "sha256": "4241448f36a311044c4ffe759305932f7f41df0e8f266a7d40ea779fb51e213a",
+            "bytes": 326,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-4-source.webp"
+            },
+            "modelDeclaredSha256": "4241448f36a311044c4ffe759305932f7f41df0e8f266a7d40ea779fb51e213a",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-5-source.webp",
+            "sha256": "94be6af7117c72d33b79c083903ef54782ef2afec0af85f068416ceb745651f4",
+            "bytes": 294,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-5-source.webp"
+            },
+            "modelDeclaredSha256": "94be6af7117c72d33b79c083903ef54782ef2afec0af85f068416ceb745651f4",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-6-source.webp",
+            "sha256": "eb03c667e44c4528ae0d19f053683f583c6021cfb5bcf582b72b6649a963b451",
+            "bytes": 322,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-6-source.webp"
+            },
+            "modelDeclaredSha256": "eb03c667e44c4528ae0d19f053683f583c6021cfb5bcf582b72b6649a963b451",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-7-source.webp",
+            "sha256": "4f5e99f6599c19e1361ce155e6e42b90f93dd2a722960e0053fcc27de8a0d788",
+            "bytes": 322,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-7-source.webp"
+            },
+            "modelDeclaredSha256": "4f5e99f6599c19e1361ce155e6e42b90f93dd2a722960e0053fcc27de8a0d788",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-8-source.webp",
+            "sha256": "6a57d391dae1d7431d784d2c06b0cc67c1420bcacf30fdbaf9d6c619f31242a0",
+            "bytes": 316,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/observed-smd-fragment-8-source.webp"
+            },
+            "modelDeclaredSha256": "6a57d391dae1d7431d784d2c06b0cc67c1420bcacf30fdbaf9d6c619f31242a0",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-atomic-pwm-a114/finite-board-source-with-observed-smd.webp",
+            "sha256": "8106e5fb434b4a84be4da5a962a2626e43e7f3248e70a0194fe4fd4e0088c6a3",
+            "bytes": 78542,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a114/platform/assets/m5stack-atomic-pwm-a114/finite-board-source-with-observed-smd.webp"
+            },
+            "modelDeclaredSha256": "8106e5fb434b4a84be4da5a962a2626e43e7f3248e70a0194fe4fd4e0088c6a3",
+            "matches": true
+          }
+        ],
+        "sourcePlans": [
+          {
+            "path": "inputs/a114-change-plan.json",
+            "sha256": "1abb001209fbec2dbd56cf554eb16a80d9a4f21ddc7bf58422eead1caeaba3bc",
+            "bytes": 204315,
+            "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+            "originalPath": "docs/platform/evidence/ports-m5stack-20261201/a114-change-plan.json"
+          }
+        ],
+        "currentHeadSemantics": "Current project-derived loader binding supersedes earlier current-model snapshot claims only. All older source measurements/facts/runtime/rawassets remain unchanged as historical receipts.",
+        "frozenObservationFactIds": [
+          "a114-own-visible-kit-four-compound-source-observations-20261203",
+          "a114-normal-factory-source-visible-kit-and-four-compound-observations-20261203"
+        ],
+        "negativeResults": [
+          {
+            "commit": "f7f74a357aaf04783920c72e5419af1cbdd9fcd4",
+            "paths": [
+              "a114-original-path-collision-negative.json",
+              "a114-end-photo-registration.json"
+            ],
+            "scope": "Oldrearcase diagonalsweep actualbarepostpositives11.519mm3at.1 andoldmaincontact+2.5mm/oversizedwindow independentownendphoto mismatch. Original/sourcehistorypreserved."
+          },
+          {
+            "paths": [
+              "a114-source-surfaces-gpu.json",
+              "a114-source-surfaces-gpu-with-packages.json",
+              "a114-source-surfaces-gpu-final.json"
+            ],
+            "scope": "Sameoldheadsourcecolourstrictsampletwoprogress endpointnegatives; onepixelfirstotherrealpin16/16samples. Retaintruecontribution/alphaedgeunresolvedlimit; do notassertcommonenginefailure orallzero."
+          }
+        ],
+        "evidenceCorrection": null,
+        "supersedesModelSnapshotClaims": [
+          {
+            "factId": "model-completeness",
+            "field": "value",
+            "scope": "Onlyolderprojectmodel/current-GPU/inspection snapshots superseded bysource-bound4compoundobservations/correctedownendwindow/currentaf68normalchecks; manufacturerIncludes/quantity/voltage/conflict facts unchanged."
+          }
+        ],
+        "newElectricalOrRuntimePermission": false,
+        "requiredSharedFactorySha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06",
+        "sharedRuntimeModifiedByThisLane": false,
+        "actualRuntimeSources": [
+          {
+            "path": "web/platform/app.js",
+            "bytes": 129362,
+            "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+          },
+          {
+            "path": "web/platform/accessory-view.js",
+            "bytes": 6757,
+            "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+          },
+          {
+            "path": "web/platform/assembly.js",
+            "bytes": 21498,
+            "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+          },
+          {
+            "path": "web/platform/assembly-picker.js",
+            "bytes": 6305,
+            "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+          },
+          {
+            "path": "web/platform/assembly-preview.js",
+            "bytes": 33689,
+            "sha256": "aa1f4c53256b2f511c6ac73ff7493fd3b49ce69c1c9902c74f45fabe9641478b"
+          },
+          {
+            "path": "web/platform/scene-view.js",
+            "bytes": 62744,
+            "sha256": "ccca92b8d253e61b5e0cc675f7c53784fd245e7564e3f1b82800b06b5e148372"
+          },
+          {
+            "path": "web/platform/viewer-camera.js",
+            "bytes": 14170,
+            "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+          },
+          {
+            "path": "web/platform/scene-interaction.js",
+            "bytes": 9124,
+            "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+          },
+          {
+            "path": "web/platform/manufacturer-model.js",
+            "bytes": 42118,
+            "sha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06"
+          },
+          {
+            "path": "web/platform/model-port-anchors.js",
+            "bytes": 5601,
+            "sha256": "2518d2d6f2ab78ac7238209603d5aef370bac6f9737cdfc164a0083b15a7c983"
+          },
+          {
+            "path": "web/platform/model-inspection.js",
+            "bytes": 5450,
+            "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+          },
+          {
+            "path": "web/platform/brand-assets.js",
+            "bytes": 11546,
+            "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+          },
+          {
+            "path": "web/platform/brand-asset-config.js",
+            "bytes": 119,
+            "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+          },
+          {
+            "path": "web/platform/grove-geometry.js",
+            "bytes": 3862,
+            "sha256": "fa5b69dfba9e272400a0ca3a980c9cbd547608a4e147a85ce9b7869ab837e639"
+          },
+          {
+            "path": "web/platform/pcb-placeholder.js",
+            "bytes": 1616,
+            "sha256": "70de8a90e80458ef5be1b3a3b828c6508b038d40e9c377810cbb6804d0fbd5ac"
+          },
+          {
+            "path": "web/platform/projected-texture.js",
+            "bytes": 1252,
+            "sha256": "e31f8403669e728a2092bac56bac8e01827a5f121c112b9012b3dbc0e1819b2a"
+          },
+          {
+            "path": "web/platform/model-scale.js",
+            "bytes": 5266,
+            "sha256": "e9cff05b4858258a766325ed7ab1505ed32a20150d287b3406477a9a14ce5f08"
+          },
+          {
+            "path": "web/platform/model-binary.js",
+            "bytes": 3498,
+            "sha256": "cdcf4739f4e567d56a9a8cab122e787c3390cedea305e026dceee0f9339ac4c2"
+          },
+          {
+            "path": "web/platform/geometry-transport.js",
+            "bytes": 1450,
+            "sha256": "0f3174ef0cc464ddeb5b556931a1b85007da6b19218af1709a2484bf0bcffea2"
+          },
+          {
+            "path": "web/platform/vendor/three.module.min.js",
+            "bytes": 338908,
+            "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+          }
+        ],
+        "userVisualScope": "Source-bound model andphysicalmouth observations plus retainedactualvisible/estimated limitations. Pin1, firmwareexecution or manufacturingcertification are separate scopes, not prerequisites for visualtaskcompletion."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a114-official-docs-recheck-20261203",
+        "a114-photo-0-recheck-20261203",
+        "a114-photo-1-recheck-20261203",
+        "a114-photo-2-recheck-20261203",
+        "a114-photo-3-recheck-20261203",
+        "a114-photo-4-recheck-20261203",
+        "a114-photo-5-recheck-20261203",
+        "a114-photo-6-recheck-20261203",
+        "a114-photo-7-recheck-20261203",
+        "a114-schematic-recheck-20261203",
+        "a114-dimensions-recheck-20261203"
+      ],
+      "method": "ComputeSHA256 andbytes of exactfixedcommit loaderfiles andeverymodel.artifacts reference, inheritingunchangedfiles onlyfrom core af68e1cf37f29044e2acef5416736e232f01037a pinnedM5material objects. Bindprojectderived observationmetadata to primarymanufacturer capture IDs; no derivedmodel insertedin rawassets.",
+      "uncertainty": "Cryptographicbyteidentity exact; numericgeometry/photo uncertainty remains in individualfrozen facts. No physicalmanufacturingtolerance or firmwareexecution measurement asserted."
+    },
+    {
+      "id": "a114-progress-caller-identity-correction-20261203",
+      "label": "本型号逐进度检查调用器身份更正与固定模型重新执行",
+      "value": {
+        "kind": "project-derived-progress-caller-correction-not-new-manufacturer-raw-asset",
+        "assetModelSha256": "4f7086e83fb151e9b41863a604f6c3d65d3a24ba8bca7eb73c6fbfc6a72fa708",
+        "assetCommit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+        "oldWrongProgressReceipt": {
+          "path": "docs/platform/evidence/ports-m5stack-20261201/a114-progress-browser-final.json",
+          "sha256": "819140101e0c58692d62c5a9d00ec1218cc1f681228c4318cae51e76a3ee44a8",
+          "incorrectReturnedItemId": "m5stack-atomic-motion-v12-a090-v12",
+          "incorrectCallerGraphCatalogId": "m5stack-atomic-motion-v12-a090-v12"
+        },
+        "correctedActualProgressReceipt": {
+          "path": "docs/platform/evidence/ports-m5stack-20261201/atomic-progress-identity-correction/a114-progress-guarded.json",
+          "sha256": "e5fead4a2789186abff94821ac941f4bda6ba65573325f27d62715872109f9f0",
+          "bytes": 115983,
+          "commit": "9598a40809bc713a57358edfa113314a5203fb2a"
+        },
+        "correctedGuardedCaller": {
+          "path": "docs/platform/evidence/ports-m5stack-20261201/atomic-progress-identity-correction/a114-guarded-caller.js",
+          "sha256": "5795c1425577cc9c3fa5a11446f12c0333aa499b2a9d68d9d4626aeec97693ec",
+          "commit": "9598a40809bc713a57358edfa113314a5203fb2a"
+        },
+        "supersedesOnlyPriorProgressReceiptBindingsInFacts": [
+          "a114-normal-factory-source-visible-kit-and-four-compound-observations-20261203"
+        ],
+        "actualChecksAndCounts": {
+          "rowsReexecuted": 492,
+          "raysReexecuted": 23247,
+          "carrierStepsReexecuted": 41,
+          "allNumericalRowsAndCarriersExactlyEqualToOriginal": true,
+          "preExecutionChecks": "Single immutable asset plan derives expectedSKU/modelSHA/partregistry/profile/artifact hashes/runtime. Beforemeasurement assertloadedordinaryfactory.itemId/profile.catalogId/metadata.id andcallergraph.catalogId all equalexpectedSKU; actual20module/wholeartifact bytesmatch. Factoryshell alias explicitlysameexistingmesh, notadditionalpart.",
+          "originalWrongGraphEffect": "Affectedactualprogresscalleridentity corrected and reexecuted. Originalprogress builds normalization presentation with explicitfixedownprofile ports andalreadyloadedcorrectownmodel; graph.catalogId isnotpassedtoassemblyContext/model/profile selection. Normalfactory independentlyexercises actualowncatalog definitions. No claimoriginalwronggraph was acceptable measurement identity."
+        },
+        "independentGpuAndNormalProofsNotResigned": [
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a114-visible-fit-browser-final.json",
+            "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+            "sha256": "3ee1d4f9abd932382b2a6e0b98c0c29617dada7822ab89369796c4bac560a997",
+            "itemId": "m5stack-atomic-pwm-a114",
+            "modelSha256": "4f7086e83fb151e9b41863a604f6c3d65d3a24ba8bca7eb73c6fbfc6a72fa708",
+            "scope": "Independent actualfactory/sourcefit orGPU measurement already ownSKU/ownfinalmodel; unchanged, notrerun norresigned as thisprogresscorrection.",
+            "strictUnsupportedSamples": null
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a114-source-surfaces-gpu-final.json",
+            "commit": "12ae643ff7f0ab666ae83809b6ea84863ca39b9b",
+            "sha256": "3c6225406d19386228ba4d270985505fa6b29b2a7a5ce273655853aae158095b",
+            "itemId": "m5stack-atomic-pwm-a114",
+            "modelSha256": "4f7086e83fb151e9b41863a604f6c3d65d3a24ba8bca7eb73c6fbfc6a72fa708",
+            "scope": "Independent actualfactory/sourcefit orGPU measurement already ownSKU/ownfinalmodel; unchanged, notrerun norresigned as thisprogresscorrection.",
+            "strictUnsupportedSamples": 2
+          }
+        ],
+        "oldModelSourceFactsRuntimeAndRawAssetsRetained": true,
+        "noNewAssetsSourceCapturesOrPermissions": true,
+        "actualCoreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+        "actualFactorySha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06"
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a114-official-docs-recheck-20261203",
+        "a114-photo-0-recheck-20261203",
+        "a114-photo-1-recheck-20261203",
+        "a114-photo-2-recheck-20261203",
+        "a114-photo-3-recheck-20261203",
+        "a114-photo-4-recheck-20261203",
+        "a114-photo-5-recheck-20261203",
+        "a114-photo-6-recheck-20261203",
+        "a114-photo-7-recheck-20261203",
+        "a114-schematic-recheck-20261203",
+        "a114-dimensions-recheck-20261203"
+      ],
+      "method": "DeriveexpectedSKU/modelSHA/wholeartifact/profile/partregistry fromsingleimmutableownassetplan. Beforeactualfinite-camera andcarrier progressmeasurement, assertnormalfactory.itemId/metadata.id/profile.catalogId/callergraph.catalogId allmatch. Reexecute41stepsxsourceportsx3aspects, compareallnumericrows withoriginal. IndependentGPU/normal/sourcegeometry measurements remainonlytheiroriginalownSKU/finalSHA scope.",
+      "uncertainty": "Cryptographicidentity/rowequalityexact; previouswrongcalleridentity isretainednegative, notsilentlyrelabelled. Sourcephoto/geometric/hiddenlayer/matinguncertainties fromoriginalfacts unchanged. No manufacturing/PWM/firmwarecertification inferred."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "hidden-jaws",
+      "label": "随附端子隐藏夹持/接触通道/公差",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-6"
+      ]
+    },
+    {
+      "id": "hidden-pcb",
+      "label": "真实PCB轮廓/布局/层叠/保护电路",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-4",
+        "schematic"
+      ]
+    },
+    {
+      "id": "jumpers-population",
+      "label": "R5/R6实际贴装与电源选择",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "schematic"
+      ]
+    },
+    {
+      "id": "thermal-current",
+      "label": "额定电流/功率热/电源路由的仿真与实测",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs"
+      ]
+    },
+    {
+      "id": "cross-host",
+      "label": "各Atom型号与跨品牌互配",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "arduino-example"
+      ]
+    },
+    {
+      "id": "physical-pin1",
+      "label": "各口局部pin1/镜像/实际插合",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-2",
+        "schematic"
+      ]
+    },
+    {
+      "id": "revision-match",
+      "label": "当前18mm与旧17.5mm/grille版次对应",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-docs",
+        "dimensions"
+      ]
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "official-docs",
+      "title": "A114 official-docs",
+      "url": "https://docs.m5stack.com/en/products/sku/A114",
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atomic_PWM_Base",
+      "kind": "product-page",
+      "archiveName": "official-docs-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:57:36Z",
+      "mediaType": "application/json",
+      "bytes": 7985,
+      "sha256": "d75e2de6136e76ae6813056268ffd0d2bc9dd037166b88550023801d4effddb0",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-docs\", \"title\": \"A114 official-docs\", \"url\": \"https://docs.m5stack.com/en/products/sku/A114\", \"resolvedUrl\": \"https://docs.m5stack.com/en/atom/Atomic_PWM_Base\", \"kind\": \"product-page\", \"archiveName\": \"official-docs.html\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T13:57:36.980342Z\", \"mediaType\": \"text/html\", \"bytes\": 132477, \"sha256\": \"1d5be0c9f9b2f85d3298a8a571772d9a56c08ccae412f75c32daaf79aeedbb8d\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Minimal exact-SKU technical excerpt; originalHTTP identity in notes; raw HTML/store JSON retained privately only\"}"
+    },
+    {
+      "id": "official-shop",
+      "title": "A114 official-shop",
+      "url": "https://shop.m5stack.com/products/atomic-pwm-base-fdd8447l.json",
+      "resolvedUrl": "https://shop.m5stack.com/products/atomic-pwm-base-fdd8447l.json",
+      "kind": "product-page",
+      "archiveName": "shop-technical-excerpt.json",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T13:59:22Z",
+      "mediaType": "application/json",
+      "bytes": 8185,
+      "sha256": "f4010de506e062c432cb41da6c6258bbf28c3e5c923454b3fc52af02d86513f9",
+      "notes": "{\"originalAcquisition\": {\"id\": \"official-shop\", \"title\": \"A114 official-shop\", \"url\": \"https://shop.m5stack.com/products/atomic-pwm-base-fdd8447l.json\", \"resolvedUrl\": \"https://shop.m5stack.com/products/atomic-pwm-base-fdd8447l.json\", \"kind\": \"product-page\", \"archiveName\": \"official-shop.json\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T13:59:22.109800Z\", \"mediaType\": \"application/json\", \"bytes\": 13610, \"sha256\": \"5669b53214cd7c882edd44f8f8d1158ed6b217ca9639d1b8b0bf9ab8c12e4000\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"Minimal exact-SKU technical excerpt; originalHTTP identity in notes; raw HTML/store JSON retained privately only\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "A114 shop-photo-2",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_eaacdfbb-e23a-44aa-9732-aaff1e554e9c.webp?v=1702624182",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_eaacdfbb-e23a-44aa-9732-aaff1e554e9c.webp?v=1702624182",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-0.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:17Z",
+      "mediaType": "image/jpeg",
+      "bytes": 44074,
+      "sha256": "fd9e180f7fa1b08dbf38dad181379f4b579d3f2b280815d791a80dff11008cfd",
+      "notes": "{\"originalAcquisition\": {\"id\": \"photo-0\", \"title\": \"A114 shop-photo-2\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_eaacdfbb-e23a-44aa-9732-aaff1e554e9c.webp?v=1702624182\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_eaacdfbb-e23a-44aa-9732-aaff1e554e9c.webp?v=1702624182\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-2.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:17.575655Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 44692, \"sha256\": \"fdd630aac1f9389ed2d04bc25571d311ef35d1be4504c64604cdf3c0bd462e9c\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"OriginalJPEG compressed scans preserved; EXIF/XMP/ICC/Photoshop/comment segments omitted; every decodedRGBA byte equal. Ordinary product printing unchanged, package source excluded.\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "A114 shop-photo-5",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_98cafe14-55aa-4759-b475-735f9c4851be.webp?v=1702624182",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_98cafe14-55aa-4759-b475-735f9c4851be.webp?v=1702624182",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-1.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 20463,
+      "sha256": "9f9d6371dc1099712ee6830143fbb22dc02f34341446b92c64545d62362d7217",
+      "notes": "{\"originalAcquisition\": {\"id\": \"photo-1\", \"title\": \"A114 shop-photo-5\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_98cafe14-55aa-4759-b475-735f9c4851be.webp?v=1702624182\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_98cafe14-55aa-4759-b475-735f9c4851be.webp?v=1702624182\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-5.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:20.422676Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 21081, \"sha256\": \"5fc46dd994885bd39200280d8c9a9078137337843f7f8b358176df17520fa295\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"OriginalJPEG compressed scans preserved; EXIF/XMP/ICC/Photoshop/comment segments omitted; every decodedRGBA byte equal. Ordinary product printing unchanged, package source excluded.\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "A114 shop-photo-3",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0b4e1ab8-b209-4d58-abc9-a8ee007160bc.webp?v=1702624182",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0b4e1ab8-b209-4d58-abc9-a8ee007160bc.webp?v=1702624182",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-2.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 17966,
+      "sha256": "251773339433612257f027a5e9a55408bf8b0534d9432404919a4798b2b879b5",
+      "notes": "{\"originalAcquisition\": {\"id\": \"photo-2\", \"title\": \"A114 shop-photo-3\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0b4e1ab8-b209-4d58-abc9-a8ee007160bc.webp?v=1702624182\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0b4e1ab8-b209-4d58-abc9-a8ee007160bc.webp?v=1702624182\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-3.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:20.123726Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 18584, \"sha256\": \"4cecc1bab49f92741857794d1d5630473ddd0aed23bd157a54f60e9a8482756d\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"OriginalJPEG compressed scans preserved; EXIF/XMP/ICC/Photoshop/comment segments omitted; every decodedRGBA byte equal. Ordinary product printing unchanged, package source excluded.\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "A114 shop-photo-6",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_e4dfb083-e01d-41e1-9acd-c453aec855ac.webp?v=1702624182",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_e4dfb083-e01d-41e1-9acd-c453aec855ac.webp?v=1702624182",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-3.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:21Z",
+      "mediaType": "image/jpeg",
+      "bytes": 24246,
+      "sha256": "bdf95b551349f3b71ea1cf4623a8cdb3492f2721cfcd3162421dba523db153d2",
+      "notes": "{\"originalAcquisition\": {\"id\": \"photo-3\", \"title\": \"A114 shop-photo-6\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_e4dfb083-e01d-41e1-9acd-c453aec855ac.webp?v=1702624182\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_e4dfb083-e01d-41e1-9acd-c453aec855ac.webp?v=1702624182\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-6.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:21.183421Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 24864, \"sha256\": \"ddcc8a3d6f11d964fef461a3ca7ffd022597cc428474503153c114ae546af73f\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"OriginalJPEG compressed scans preserved; EXIF/XMP/ICC/Photoshop/comment segments omitted; every decodedRGBA byte equal. Ordinary product printing unchanged, package source excluded.\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "A114 shop-photo-4",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_15dc7835-2402-4ecd-b18c-81b236b988c1.webp?v=1702624182",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_15dc7835-2402-4ecd-b18c-81b236b988c1.webp?v=1702624182",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-4.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:20Z",
+      "mediaType": "image/jpeg",
+      "bytes": 45289,
+      "sha256": "5d6feb6841ec424f0f62ccfd32f7fec133a73e3dee83f288e8e6b7b2c9b3c845",
+      "notes": "{\"originalAcquisition\": {\"id\": \"photo-4\", \"title\": \"A114 shop-photo-4\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_15dc7835-2402-4ecd-b18c-81b236b988c1.webp?v=1702624182\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_15dc7835-2402-4ecd-b18c-81b236b988c1.webp?v=1702624182\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-4.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:20.171402Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 45907, \"sha256\": \"1e89f9d85fba5ecdec5ffcd69e5da7a0853494d6f29eded2571158928aac3c31\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"OriginalJPEG compressed scans preserved; EXIF/XMP/ICC/Photoshop/comment segments omitted; every decodedRGBA byte equal. Ordinary product printing unchanged, package source excluded.\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "A114 shop-photo-7",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3bb70c15-08a2-45ed-895b-08e4d8e7b92f.webp?v=1702624182",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3bb70c15-08a2-45ed-895b-08e4d8e7b92f.webp?v=1702624182",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-5.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:27Z",
+      "mediaType": "image/jpeg",
+      "bytes": 18733,
+      "sha256": "c7f020882e4572a72d68957fedc3601dc2ceee60ea735d74dcd10a2d8c09935e",
+      "notes": "{\"originalAcquisition\": {\"id\": \"photo-5\", \"title\": \"A114 shop-photo-7\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3bb70c15-08a2-45ed-895b-08e4d8e7b92f.webp?v=1702624182\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3bb70c15-08a2-45ed-895b-08e4d8e7b92f.webp?v=1702624182\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-7.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:27.483324Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 19351, \"sha256\": \"56f311344120a40b1f62524c7d0dc83c57c4ff75e258be8dedc0ebacc99f4032\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"OriginalJPEG compressed scans preserved; EXIF/XMP/ICC/Photoshop/comment segments omitted; every decodedRGBA byte equal. Ordinary product printing unchanged, package source excluded.\"}"
+    },
+    {
+      "id": "photo-6",
+      "title": "A114 shop-photo-1",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d44e4408-6e88-4539-8e63-e1c58b4e9918.webp?v=1702624182",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d44e4408-6e88-4539-8e63-e1c58b4e9918.webp?v=1702624182",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-6.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:12Z",
+      "mediaType": "image/jpeg",
+      "bytes": 121900,
+      "sha256": "48880f9b4018dae1772abd85347b20d87307345d6b4dc40b87c530d29b799706",
+      "notes": "{\"originalAcquisition\": {\"id\": \"photo-6\", \"title\": \"A114 shop-photo-1\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d44e4408-6e88-4539-8e63-e1c58b4e9918.webp?v=1702624182\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d44e4408-6e88-4539-8e63-e1c58b4e9918.webp?v=1702624182\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-1.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:12.885155Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 122518, \"sha256\": \"5a3022b489ceaaf10c65f9efff85623e29298fe5eccab1075084cd36dcb77e93\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"OriginalJPEG compressed scans preserved; EXIF/XMP/ICC/Photoshop/comment segments omitted; every decodedRGBA byte equal. Ordinary product printing unchanged, package source excluded.\"}"
+    },
+    {
+      "id": "photo-7",
+      "title": "A114 shop-photo-0",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_7a6bca07-ac6b-4e63-8df2-0504532aafad.webp?v=1702624182",
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_7a6bca07-ac6b-4e63-8df2-0504532aafad.webp?v=1702624182",
+      "kind": "product-photo",
+      "archiveName": "reference-photo-7.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:12Z",
+      "mediaType": "image/jpeg",
+      "bytes": 61616,
+      "sha256": "500daba179933bd6e816768e97ca1884e70eb8d688d87cf6fac229138d3a47a9",
+      "notes": "{\"originalAcquisition\": {\"id\": \"photo-7\", \"title\": \"A114 shop-photo-0\", \"url\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_7a6bca07-ac6b-4e63-8df2-0504532aafad.webp?v=1702624182\", \"resolvedUrl\": \"https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_7a6bca07-ac6b-4e63-8df2-0504532aafad.webp?v=1702624182\", \"kind\": \"product-photo\", \"archiveName\": \"shop-photo-0.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:12.783539Z\", \"mediaType\": \"image/jpeg\", \"bytes\": 62234, \"sha256\": \"d5b29884fd2ac0d69dda3d711ba7e6b54ced5e1a4d176b9c1700cd6b81277a59\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"OriginalJPEG compressed scans preserved; EXIF/XMP/ICC/Photoshop/comment segments omitted; every decodedRGBA byte equal. Ordinary product printing unchanged, package source excluded.\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "A114 schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20PWM%20Base/img-2d6a7113-0f87-4c13-be7a-4a9eecf72550.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20PWM%20Base/img-2d6a7113-0f87-4c13-be7a-4a9eecf72550.webp",
+      "kind": "reference-image",
+      "archiveName": "reference-schematic.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:27Z",
+      "mediaType": "image/webp",
+      "bytes": 134944,
+      "sha256": "9471fef4dad6c055ec8edaa92026eea7993fdb6e439005a10dc113fb887560ea",
+      "notes": "{\"originalAcquisition\": {\"id\": \"schematic\", \"title\": \"A114 schematic\", \"url\": \"https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20PWM%20Base/img-2d6a7113-0f87-4c13-be7a-4a9eecf72550.webp\", \"resolvedUrl\": \"https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20PWM%20Base/img-2d6a7113-0f87-4c13-be7a-4a9eecf72550.webp\", \"kind\": \"reference-image\", \"archiveName\": \"schematic.image\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:27.591837Z\", \"mediaType\": \"image/webp\", \"bytes\": 134944, \"sha256\": \"9471fef4dad6c055ec8edaa92026eea7993fdb6e439005a10dc113fb887560ea\"}, \"retainedArtifactIsDerived\": false, \"scope\": \"Exact necessary source, no package/footer/radio/controller identity borrowed\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "A114 dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf",
+      "kind": "technical-resource",
+      "archiveName": "reference-dimensions.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:27Z",
+      "mediaType": "application/pdf",
+      "bytes": 86081,
+      "sha256": "028f9a650765280b84258c4bc60d80b30e7edb460701ad210ca17c76858d6df3",
+      "notes": "{\"originalAcquisition\": {\"id\": \"dimensions\", \"title\": \"A114 dimensions\", \"url\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf\", \"resolvedUrl\": \"https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf\", \"kind\": \"technical-resource\", \"archiveName\": \"dimensions.pdf\", \"status\": \"fetched\", \"fetchedAt\": \"2026-11-30T14:01:27.592321Z\", \"mediaType\": \"application/pdf\", \"bytes\": 65383, \"sha256\": \"35bfdf3aecc0675f65a9171b59a3ed65b2507281207bfa6c52ea44c2c5c9112f\"}, \"retainedArtifactIsDerived\": true, \"scope\": \"PDF only Info/XML metadata omitted; all page text,96dpiRGB and vector drawing records identical; no embeddedfiles. ExactA114 link has oldA092filename and17.5mm conflict retained.\"}"
+    },
+    {
+      "id": "arduino-example",
+      "title": "Official A114 host arduino-example",
+      "url": "https://docs.m5stack.com/en/arduino/projects/atomic/atomic_pwm_base",
+      "resolvedUrl": "https://docs.m5stack.com/en/arduino/projects/atomic/atomic_pwm_base",
+      "kind": "host-software-reference",
+      "archiveName": "arduino-example.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:32Z",
+      "mediaType": "text/html",
+      "bytes": 354143,
+      "sha256": "43f509829812bec1b5ec8a55f83d742afd1f2963e13ca949f4bc7e41038e7802",
+      "notes": "OriginalHTML acquisition-cache only; minimal facts retained in firmware-survey.json, not the HTML footer/navigation. Host example/API does not establish standalonebasefactory image.",
+      "acquisitionTimestampOriginal": "2026-11-30T14:01:32.691686Z"
+    },
+    {
+      "id": "uiflow2-reference",
+      "title": "Official A114 host uiflow2-reference",
+      "url": "https://uiflow-micropython.readthedocs.io/en/latest/base/pwm.html",
+      "resolvedUrl": "https://uiflow-micropython.readthedocs.io/en/latest/base/pwm.html",
+      "kind": "host-software-reference",
+      "archiveName": "uiflow2-reference.html",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:01:33Z",
+      "mediaType": "text/html",
+      "bytes": 32111,
+      "sha256": "ec677c59bcf0132624bfa2a953acdc4a6e1e4244fb6c81948032fd7c4b72bed0",
+      "notes": "OriginalHTML acquisition-cache only; minimal facts retained in firmware-survey.json, not the HTML footer/navigation. Host example/API does not establish standalonebasefactory image.",
+      "acquisitionTimestampOriginal": "2026-11-30T14:01:33.421560Z"
+    },
+    {
+      "id": "manufacturer-burner-device-metadata",
+      "url": "https://burner.m5stack.com/api/v1/devices",
+      "resolvedUrl": "https://burner.m5stack.com/api/v1/devices",
+      "status": "fetched",
+      "fetchedAt": "2026-11-30T14:00:14Z",
+      "mediaType": "application/json",
+      "bytes": 13272,
+      "sha256": "9cd037d7c697d0f96615751aa8c73d4cb2459cdd182be5db3a57f0fdca1bf2ee",
+      "archiveName": "burner-devices.json",
+      "title": "Official M5Burner public device categories",
+      "kind": "firmware-metadata",
+      "notes": "Actual shared55-category response only. No community/version enumeration or binary download. A missing category match is not a globalfactoryfirmware absence proof. Full JSON retained privately, no public localURL."
+    },
+    {
+      "id": "a114-official-docs-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 official-docs primary-source recheck",
+      "kind": "product-page",
+      "url": "https://docs.m5stack.com/en/products/sku/A114",
+      "archiveName": "a114-official-docs.html",
+      "attemptedAt": "2026-12-02T19:14:59.200964Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/atom/Atomic_PWM_Base",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:14:59.583044Z",
+      "sha256": "4159471a2e52cd7943c1b2c729a9caed8fd03fa01a414ef8fa61b3d7cd0a12aa",
+      "bytes": 150266,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-photo-0-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 photo-0 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_eaacdfbb-e23a-44aa-9732-aaff1e554e9c.webp?v=1702624182",
+      "archiveName": "a114-photo-0.webp",
+      "attemptedAt": "2026-12-02T19:14:59.201399Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_eaacdfbb-e23a-44aa-9732-aaff1e554e9c.webp?v=1702624182",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:14:59.839856Z",
+      "sha256": "fdd630aac1f9389ed2d04bc25571d311ef35d1be4504c64604cdf3c0bd462e9c",
+      "bytes": 44692,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-photo-1-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 photo-1 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_98cafe14-55aa-4759-b475-735f9c4851be.webp?v=1702624182",
+      "archiveName": "a114-photo-1.webp",
+      "attemptedAt": "2026-12-02T19:14:59.201449Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_98cafe14-55aa-4759-b475-735f9c4851be.webp?v=1702624182",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:14:59.722047Z",
+      "sha256": "5fc46dd994885bd39200280d8c9a9078137337843f7f8b358176df17520fa295",
+      "bytes": 21081,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-photo-2-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 photo-2 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0b4e1ab8-b209-4d58-abc9-a8ee007160bc.webp?v=1702624182",
+      "archiveName": "a114-photo-2.webp",
+      "attemptedAt": "2026-12-02T19:14:59.201495Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0b4e1ab8-b209-4d58-abc9-a8ee007160bc.webp?v=1702624182",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:14:59.710368Z",
+      "sha256": "4cecc1bab49f92741857794d1d5630473ddd0aed23bd157a54f60e9a8482756d",
+      "bytes": 18584,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-photo-3-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 photo-3 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_e4dfb083-e01d-41e1-9acd-c453aec855ac.webp?v=1702624182",
+      "archiveName": "a114-photo-3.webp",
+      "attemptedAt": "2026-12-02T19:14:59.201566Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_e4dfb083-e01d-41e1-9acd-c453aec855ac.webp?v=1702624182",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:14:59.721870Z",
+      "sha256": "ddcc8a3d6f11d964fef461a3ca7ffd022597cc428474503153c114ae546af73f",
+      "bytes": 24864,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-photo-4-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 photo-4 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_15dc7835-2402-4ecd-b18c-81b236b988c1.webp?v=1702624182",
+      "archiveName": "a114-photo-4.webp",
+      "attemptedAt": "2026-12-02T19:14:59.583317Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_15dc7835-2402-4ecd-b18c-81b236b988c1.webp?v=1702624182",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:15:00.116151Z",
+      "sha256": "1e89f9d85fba5ecdec5ffcd69e5da7a0853494d6f29eded2571158928aac3c31",
+      "bytes": 45907,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-photo-5-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 photo-5 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3bb70c15-08a2-45ed-895b-08e4d8e7b92f.webp?v=1702624182",
+      "archiveName": "a114-photo-5.webp",
+      "attemptedAt": "2026-12-02T19:14:59.612157Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3bb70c15-08a2-45ed-895b-08e4d8e7b92f.webp?v=1702624182",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:15:00.116112Z",
+      "sha256": "56f311344120a40b1f62524c7d0dc83c57c4ff75e258be8dedc0ebacc99f4032",
+      "bytes": 19351,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-photo-6-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 photo-6 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d44e4408-6e88-4539-8e63-e1c58b4e9918.webp?v=1702624182",
+      "archiveName": "a114-photo-6.webp",
+      "attemptedAt": "2026-12-02T19:14:59.710410Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d44e4408-6e88-4539-8e63-e1c58b4e9918.webp?v=1702624182",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:15:00.174015Z",
+      "sha256": "5a3022b489ceaaf10c65f9efff85623e29298fe5eccab1075084cd36dcb77e93",
+      "bytes": 122518,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-photo-7-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 photo-7 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_7a6bca07-ac6b-4e63-8df2-0504532aafad.webp?v=1702624182",
+      "archiveName": "a114-photo-7.webp",
+      "attemptedAt": "2026-12-02T19:14:59.721907Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_7a6bca07-ac6b-4e63-8df2-0504532aafad.webp?v=1702624182",
+      "mediaType": "image/jpeg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:15:00.158074Z",
+      "sha256": "d5b29884fd2ac0d69dda3d711ba7e6b54ced5e1a4d176b9c1700cd6b81277a59",
+      "bytes": 62234,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-schematic-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 schematic primary-source recheck",
+      "kind": "reference-image",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20PWM%20Base/img-2d6a7113-0f87-4c13-be7a-4a9eecf72550.webp",
+      "archiveName": "a114-schematic.webp",
+      "attemptedAt": "2026-12-02T19:14:59.722168Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20PWM%20Base/img-2d6a7113-0f87-4c13-be7a-4a9eecf72550.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:15:00.098346Z",
+      "sha256": "9471fef4dad6c055ec8edaa92026eea7993fdb6e439005a10dc113fb887560ea",
+      "bytes": 134944,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a114-dimensions-recheck-20261203",
+      "title": "Own Atomic PWM Base A114 dimensions primary-source recheck",
+      "kind": "technical-resource",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf",
+      "archiveName": "a114-dimensions.pdf",
+      "attemptedAt": "2026-12-02T19:14:59.839931Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T19:15:00.041654Z",
+      "sha256": "35bfdf3aecc0675f65a9171b59a3ed65b2507281207bfa6c52ea44c2c5c9112f",
+      "bytes": 65383,
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "assets": [
+    {
+      "id": "official-docs",
+      "sourceId": "official-docs",
+      "role": "source-reference",
+      "url": "https://docs.m5stack.com/en/products/sku/A114",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/official-docs-excerpt.json"
+    },
+    {
+      "id": "official-shop",
+      "sourceId": "official-shop",
+      "role": "source-reference",
+      "url": "https://shop.m5stack.com/products/atomic-pwm-base-fdd8447l.json",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/shop-technical-excerpt.json"
+    },
+    {
+      "id": "photo-0",
+      "sourceId": "photo-0",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/7_eaacdfbb-e23a-44aa-9732-aaff1e554e9c.webp?v=1702624182",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-photo-0.jpg"
+    },
+    {
+      "id": "photo-1",
+      "sourceId": "photo-1",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/8_98cafe14-55aa-4759-b475-735f9c4851be.webp?v=1702624182",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-photo-1.jpg"
+    },
+    {
+      "id": "photo-2",
+      "sourceId": "photo-2",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/10_0b4e1ab8-b209-4d58-abc9-a8ee007160bc.webp?v=1702624182",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-photo-2.jpg"
+    },
+    {
+      "id": "photo-3",
+      "sourceId": "photo-3",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/6_e4dfb083-e01d-41e1-9acd-c453aec855ac.webp?v=1702624182",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-photo-3.jpg"
+    },
+    {
+      "id": "photo-4",
+      "sourceId": "photo-4",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/9_15dc7835-2402-4ecd-b18c-81b236b988c1.webp?v=1702624182",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-photo-4.jpg"
+    },
+    {
+      "id": "photo-5",
+      "sourceId": "photo-5",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/5_3bb70c15-08a2-45ed-895b-08e4d8e7b92f.webp?v=1702624182",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-photo-5.jpg"
+    },
+    {
+      "id": "photo-6",
+      "sourceId": "photo-6",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/4_d44e4408-6e88-4539-8e63-e1c58b4e9918.webp?v=1702624182",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-photo-6.jpg"
+    },
+    {
+      "id": "photo-7",
+      "sourceId": "photo-7",
+      "role": "source-reference",
+      "url": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_7a6bca07-ac6b-4e63-8df2-0504532aafad.webp?v=1702624182",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-photo-7.jpg"
+    },
+    {
+      "id": "schematic",
+      "sourceId": "schematic",
+      "role": "source-reference",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20PWM%20Base/img-2d6a7113-0f87-4c13-be7a-4a9eecf72550.webp",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-schematic.webp"
+    },
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "source-reference",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/931/A092-atom-pwm.pdf",
+      "localUrl": "./assets/m5stack-atomic-pwm-a114/reference-dimensions.pdf"
+    }
+  ],
+  "collectionNotes": [
+    "PARTIAL：主底座及1只随附HT3.96-4P端子有界外观；隐藏夹持/接触通道/真实插合和功率驱动/降压电路未还原。Reserved Grove是宿主位置说明，不虚构独立Grove/USB/I2C口。",
+    "PARTIAL：仅该SKU自身照片/尺寸图的有界外观，真实PCB布局/层叠/隐藏插合未知；当前24×48×18mm与自身旧图17.5mm/grille冲突保留。",
+    "无精确SKU原厂CAD；通用Atomic_Type_A不是本型号板级CAD，不借用内部布局。9针按自身照片4+5公针，物理pin1/镜像/插合未核，全禁连。",
+    "照片/器件高度/壳厚/内部板轮廓为有误差估计；未知PCB保留UNKNOWN，纸面与连接器不随外壳材质改色。",
+    "无客体总线/供电/音频/PWM/热/实机/GPU验收；宿主无线/固件不能继承为底座功能。"
+  ]
+}

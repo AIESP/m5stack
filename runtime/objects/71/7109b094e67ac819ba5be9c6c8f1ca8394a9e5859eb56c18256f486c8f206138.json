@@ -1,0 +1,3125 @@
+{
+  "schemaVersion": "1",
+  "id": "m5stack-hat-cback-driver-a100",
+  "kind": "accessory",
+  "catalogId": "m5stack-hat-cback-driver-a100",
+  "title": "M5Stack CBack Driver HAT · A100",
+  "summary": "CBack Driver 主体有限预览；舵机电压直连 BAT，PortA 共用 I2C，PortB INPUT 同时连主机 G36。无舵机/GPIO行为。",
+  "summarySourceIds": [
+    "docs"
+  ],
+  "updatedAt": "2026-12-02T23:15:47.432185Z",
+  "hardwareRevision": "A100; physical/userboard/firmware revision unspecified",
+  "identity": {
+    "manufacturer": "M5Stack",
+    "sku": "A100",
+    "family": "Stick HAT"
+  },
+  "facts": [
+    {
+      "id": "devices",
+      "label": "Exacttarget devices",
+      "value": [
+        "STM32F030F4P6"
+      ],
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "circuit",
+      "label": "Targetsource electricalreview",
+      "value": {
+        "supply": "MCU3V3, Grove5VOUT, servoBATdirect",
+        "i2c": "0x38 SDA=G0 SCL=G26; no externalpullup shown, internal/hostpullups unknown",
+        "servoP3": [
+          "CH2",
+          "CH1",
+          "BAT",
+          "BAT",
+          "GND",
+          "GND"
+        ],
+        "servoP4": [
+          "CH4",
+          "CH3",
+          "BAT",
+          "BAT",
+          "GND",
+          "GND"
+        ],
+        "servoPower": "DirecthostBAT, no regulated5V claim;15mAboardconsumption not4servobudget",
+        "documentConflict": "PortBOUTPUT register0x30 markedR despite outputrole; do not silently reinterpret",
+        "includes": "No includedservos; SG90 isexample only. Board,2M2screws,hexkey,optionalLEGOpiece"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "interface",
+      "label": "Targetinterfaces",
+      "value": {
+        "protocol": "I2C / GPIO / PWM",
+        "header": {
+          "type": "Stick-HAT-8P",
+          "pitchMm": 2.54,
+          "localPin1": "unknown",
+          "autoconnections": false,
+          "schematicP2": {
+            "1": "GND",
+            "2": "5VOUT",
+            "3": "G26/SCL",
+            "4": "G36/INPUT",
+            "5": "G0/SDA",
+            "6": "BAT",
+            "7": "3V3",
+            "8": "5VIN_NC"
+          }
+        },
+        "grove": {
+          "count": 2,
+          "portA": "PassivehostI2Ccontinuation withMCU0x38 onsharedbus",
+          "portB": "INPUT=MCUPA5 ANDHATP2.4G36; OUTPUT=MCUPA4 only; 5V/GND"
+        }
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "schematic"
+      ]
+    },
+    {
+      "id": "host-default-address",
+      "label": "Hostdefaultaddress",
+      "value": "0x38",
+      "basis": "official",
+      "sourceIds": [
+        "docs"
+      ]
+    },
+    {
+      "id": "included-mechanical-connector",
+      "label": "Included detachable connector and selected source state",
+      "value": {
+        "includes": "1 LEGO compatible connector,2M2×5screws,hexkey",
+        "geometry": "Separate raised crossbar/bosses/centralstep/lowerringears",
+        "selectedState": "Photo3 no-host fitted connector, empty small bores",
+        "hostContext": "Photo0/4 Stick host excluded; do not add host-installed screws"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "docs",
+        "photo-0",
+        "photo-3",
+        "photo-4",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "a100-own-source-hat-bank-and-visible-print-repair-20261203",
+      "label": "本型号HAT、两组舵机针排及来源铭牌和可见面修复",
+      "value": {
+        "itemId": "m5stack-hat-cback-driver-a100",
+        "sourceIds": [
+          "a100-docs-recheck-20261203",
+          "a100-photo-0-recheck-20261203",
+          "a100-photo-1-recheck-20261203",
+          "a100-photo-2-recheck-20261203",
+          "a100-photo-3-recheck-20261203",
+          "a100-photo-4-recheck-20261203",
+          "a100-photo-5-recheck-20261203",
+          "a100-schematic-recheck-20261203",
+          "a100-dimensions-recheck-20261203",
+          "a100-dimensions-pdf-recheck-20261203"
+        ],
+        "originalBinaryPrefixBytes": 561312,
+        "originalBinaryPrefixSha256": "a4eb98decdab016fcfddb212e8da3de5fb3e5897867ce2a4f87b11f13819466f",
+        "changedOriginalNativeParts": [
+          "hat-header-insulator",
+          "hat-pin-0",
+          "hat-pin-1",
+          "hat-pin-2",
+          "hat-pin-3",
+          "hat-pin-4",
+          "hat-pin-5",
+          "hat-pin-6",
+          "hat-pin-7",
+          "servo-header-0",
+          "servo-pin-0-0-16.2",
+          "servo-pin-0-0-19.0",
+          "servo-pin-0-1-16.2",
+          "servo-pin-0-1-19.0",
+          "servo-pin-0-2-16.2",
+          "servo-pin-0-2-19.0",
+          "servo-header-1",
+          "servo-pin-1-0-16.2",
+          "servo-pin-1-0-19.0",
+          "servo-pin-1-1-16.2",
+          "servo-pin-1-1-19.0",
+          "servo-pin-1-2-16.2",
+          "servo-pin-1-2-19.0",
+          "pcb-main"
+        ],
+        "addedSourceVisibleParts": [
+          "observed-front-gap-surface",
+          "included-loose-m2x5-0",
+          "included-loose-m2x5-1",
+          "included-l-hex-key"
+        ],
+        "originalUntouchedNativeCount": 23,
+        "hatSourceFrameProposal": {
+          "mechanicalPdf": {
+            "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf",
+            "sha256": "ce61b7249b1f29e2a1c6aee7dacb7162f2d8f83201dcaa677f09c9193755472d",
+            "fetchedAt": "2026-12-02T22:25:30.381917Z"
+          },
+          "renderedPdfPixels": {
+            "drawingRenderLongSidePx": 1800,
+            "endViewOverallHeightPixels": [
+              148,
+              276
+            ],
+            "endViewHeaderBottomPixel": 227,
+            "endViewHoleCentrePixel": 220,
+            "drawingExplicitOverallDepthMm": 21,
+            "drawingExplicitTopToHeaderBottomMm": 13,
+            "derivedHeaderBottomZMm": 8,
+            "derivedContactCentreZMm": 9.2,
+            "canonicalFrontWholeTopBottomYPixels": [
+              445,
+              742
+            ],
+            "drawingTotalLengthMm": 49.12,
+            "frontEightFreeTipYPixelApprox": 535,
+            "derivedTipYmm": 9.675151515151514
+          },
+          "independentOwnBackPhoto": {
+            "sourceId": "a100-photo-1-recheck-20261203",
+            "sha256": "7e747d669730826217e7e8dc2bcfdcbbe715d02c6c912762589a73f6c934eb8c",
+            "imagePixels": [
+              1200,
+              1200
+            ],
+            "bodyWholeTopBottomYPixels": [
+              229,
+              960
+            ],
+            "freeTipEndYPixelApprox": 443,
+            "derivedFreeTipYmm": 10.180136798905608
+          },
+          "authoredAppliedTargetProposalMm": {
+            "contactCentreZ": 9.2,
+            "contactTipY": 9.9,
+            "hatPolymerBoundsZ": [
+              8,
+              10.5
+            ],
+            "hatBendY": 16.3,
+            "hatInsulatorCentreY": 16.1
+          },
+          "canonicalAxes": "Rootmm X across23.74body, +YtowardCBackhook/warning, +ZfromrearCBacklabelZ0tofrontServoBatterywarningZ21. SameSKUfront/back/side asymmetryandredAupper/blackBlower confirm signs; no siblingcoordinates.",
+          "oldModel": {
+            "horizontalLegCentreZ": 5.0,
+            "hatInsulatorBoundsZ": [
+              4.1,
+              6.6
+            ],
+            "freeTipY": 11,
+            "bendY": 17.5
+          },
+          "method": "IndependentoverallPDFendview13mm dimensionfrom21mmtoptoheaderbottom, sourceeightpin centreoffset estimate; frontPDF andseparatewholebackphoto normaliseby49.12mm ownbodylength. Not fitbycamera planner orGrove matching.",
+          "uncertainty": "Explicitdrawingnumbers aswritten. Pixel/free-tipY proposal9.9±.5mm andZ9.2±.3mm author sourceregistration estimates, notmanufacturer tolerance oractualelectricalpinorder."
+        },
+        "servoBankYShiftMm": -2,
+        "servoBankCentresYmm": [
+          10.2,
+          -0.5
+        ],
+        "printedSourceRegistration": [
+          {
+            "file": "rear-cback-print.webp",
+            "sourceId": "a100-photo-1-recheck-20261203",
+            "sourceRawSha256": "7e747d669730826217e7e8dc2bcfdcbbe715d02c6c912762589a73f6c934eb8c",
+            "cropXYXY": [
+              441,
+              259,
+              757,
+              325
+            ],
+            "sizeMm": [
+              21.2,
+              4.4
+            ],
+            "centreMm": [
+              0,
+              20.25,
+              -0.005
+            ],
+            "method": "OriginalownsourceRGB boundedcrop andsourcepaper-roundedmask only; no generatedtext orpinorder interpretation."
+          },
+          {
+            "file": "servo-battery-warning.webp",
+            "sourceId": "a100-photo-3-recheck-20261203",
+            "sourceRawSha256": "57a7c6ee9841a91c49d24283d8fe68c1a2fc6ecc57b1ee6d6f84c042b5f0dc94",
+            "cropXYXY": [
+              299,
+              174,
+              503,
+              236
+            ],
+            "sizeMm": [
+              21.6,
+              6.4
+            ],
+            "centreMm": [
+              0,
+              20.25,
+              21.005
+            ],
+            "method": "OriginalownsourceRGB boundedcrop andsourcepaper-roundedmask only; no generatedtext orpinorder interpretation."
+          },
+          {
+            "file": "port-source-print.webp",
+            "sourceId": "a100-photo-3-recheck-20261203",
+            "sourceRawSha256": "57a7c6ee9841a91c49d24283d8fe68c1a2fc6ecc57b1ee6d6f84c042b5f0dc94",
+            "cropXYXY": [
+              384,
+              249,
+              434,
+              442
+            ],
+            "sizeMm": [
+              5.2,
+              20.2
+            ],
+            "centreMm": [
+              1,
+              5.7,
+              20.805
+            ],
+            "method": "OriginalownsourceRGB boundedcrop andsourcepaper-roundedmask only; no generatedtext orpinorder interpretation."
+          },
+          {
+            "file": "observed-front-gap-source.webp",
+            "sourceId": "a100-photo-3-recheck-20261203",
+            "sourceRawSha256": "57a7c6ee9841a91c49d24283d8fe68c1a2fc6ecc57b1ee6d6f84c042b5f0dc94",
+            "cropXYXY": [
+              294,
+              441,
+              511,
+              461
+            ],
+            "sizeMm": null,
+            "centreMm": null,
+            "method": "OriginalownsourceRGB boundedcrop andsourcepaper-roundedmask only; no generatedtext orpinorder interpretation."
+          }
+        ],
+        "pcbSourceFacePartition": {
+          "actualFloat32OldTopAreaMm2": 510.88000356674183,
+          "actualFloat32UncoveredAreaMm2": 0.0,
+          "actualFloat32OverlapAreaMm2": 0.0,
+          "sourceOldPcbTopAreaMm2": 510.88,
+          "regularTopAreaMm2": 456.0,
+          "patchAreaMm2": 54.88000000000001,
+          "unionUncoveredAreaMm2": 0.0,
+          "overlapAreaMm2": 0.0,
+          "planeZmm": 15,
+          "oldNonTopTriangleValuesPreserved": true,
+          "removedNonphysicalUnknownAnnotation": [
+            {
+              "id": "pcb-unknown-front",
+              "kind": "label",
+              "texture": "pcb-unknown-front.webp",
+              "geometry": {
+                "sizeMm": [
+                  10,
+                  2
+                ],
+                "centerMm": [
+                  0,
+                  -4.8,
+                  15.015
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "sourceIds": [
+                "docs"
+              ],
+              "basis": "unknown",
+              "notes": "True boardlayout/stackup/hiddencomponents remain UNKNOWN."
+            }
+          ],
+          "scope": "Surfacecolourregistration partition only; oldregular+patch exactlycoverssamephysicalnativebox. No surfaceheightchange, no hiddenCAD/PCB/BOM assertion."
+        },
+        "registeredSourceAnchors": [
+          {
+            "allowConnections": false,
+            "sourceIds": [
+              "a100-docs-recheck-20261203",
+              "a100-photo-0-recheck-20261203",
+              "a100-photo-1-recheck-20261203",
+              "a100-photo-3-recheck-20261203",
+              "a100-dimensions-pdf-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "id": "hat-bus",
+            "type": "Stick-HAT-8P",
+            "parentPart": "hat-pin-0",
+            "positionMm": [
+              0,
+              9.9,
+              9.2
+            ],
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "tangent": [
+              1,
+              0,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -9.040000000000001,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -9.040000000000001,
+                9.9,
+                9.2
+              ],
+              [
+                -9.040000000000001,
+                9.9,
+                9.35
+              ],
+              [
+                -8.89,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -8.89,
+                9.9,
+                9.2
+              ],
+              [
+                -8.89,
+                9.9,
+                9.35
+              ],
+              [
+                -8.74,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -8.74,
+                9.9,
+                9.2
+              ],
+              [
+                -8.74,
+                9.9,
+                9.35
+              ],
+              [
+                -6.5,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -6.5,
+                9.9,
+                9.2
+              ],
+              [
+                -6.5,
+                9.9,
+                9.35
+              ],
+              [
+                -6.35,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -6.35,
+                9.9,
+                9.2
+              ],
+              [
+                -6.35,
+                9.9,
+                9.35
+              ],
+              [
+                -6.199999999999999,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -6.199999999999999,
+                9.9,
+                9.2
+              ],
+              [
+                -6.199999999999999,
+                9.9,
+                9.35
+              ],
+              [
+                -3.96,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -3.96,
+                9.9,
+                9.2
+              ],
+              [
+                -3.96,
+                9.9,
+                9.35
+              ],
+              [
+                -3.81,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -3.81,
+                9.9,
+                9.2
+              ],
+              [
+                -3.81,
+                9.9,
+                9.35
+              ],
+              [
+                -3.66,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -3.66,
+                9.9,
+                9.2
+              ],
+              [
+                -3.66,
+                9.9,
+                9.35
+              ],
+              [
+                -1.42,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -1.42,
+                9.9,
+                9.2
+              ],
+              [
+                -1.42,
+                9.9,
+                9.35
+              ],
+              [
+                -1.27,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -1.27,
+                9.9,
+                9.2
+              ],
+              [
+                -1.27,
+                9.9,
+                9.35
+              ],
+              [
+                -1.12,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                -1.12,
+                9.9,
+                9.2
+              ],
+              [
+                -1.12,
+                9.9,
+                9.35
+              ],
+              [
+                1.12,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                1.12,
+                9.9,
+                9.2
+              ],
+              [
+                1.12,
+                9.9,
+                9.35
+              ],
+              [
+                1.27,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                1.27,
+                9.9,
+                9.2
+              ],
+              [
+                1.27,
+                9.9,
+                9.35
+              ],
+              [
+                1.42,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                1.42,
+                9.9,
+                9.2
+              ],
+              [
+                1.42,
+                9.9,
+                9.35
+              ],
+              [
+                3.66,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                3.66,
+                9.9,
+                9.2
+              ],
+              [
+                3.66,
+                9.9,
+                9.35
+              ],
+              [
+                3.81,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                3.81,
+                9.9,
+                9.2
+              ],
+              [
+                3.81,
+                9.9,
+                9.35
+              ],
+              [
+                3.96,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                3.96,
+                9.9,
+                9.2
+              ],
+              [
+                3.96,
+                9.9,
+                9.35
+              ],
+              [
+                6.199999999999999,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                6.199999999999999,
+                9.9,
+                9.2
+              ],
+              [
+                6.199999999999999,
+                9.9,
+                9.35
+              ],
+              [
+                6.35,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                6.35,
+                9.9,
+                9.2
+              ],
+              [
+                6.35,
+                9.9,
+                9.35
+              ],
+              [
+                6.5,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                6.5,
+                9.9,
+                9.2
+              ],
+              [
+                6.5,
+                9.9,
+                9.35
+              ],
+              [
+                8.74,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                8.74,
+                9.9,
+                9.2
+              ],
+              [
+                8.74,
+                9.9,
+                9.35
+              ],
+              [
+                8.89,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                8.89,
+                9.9,
+                9.2
+              ],
+              [
+                8.89,
+                9.9,
+                9.35
+              ],
+              [
+                9.040000000000001,
+                9.9,
+                9.049999999999999
+              ],
+              [
+                9.040000000000001,
+                9.9,
+                9.2
+              ],
+              [
+                9.040000000000001,
+                9.9,
+                9.35
+              ]
+            ],
+            "notes": "Own8actualbaretipssourceframe; uniqueupstreamhostcounterface. Oldin sourcealias notoriginalsyntheticassignmentproof. Local3Dpin1/GPIO/hostrevision/mating unknown, no connectiongrant."
+          },
+          {
+            "allowConnections": false,
+            "sourceIds": [
+              "a100-docs-recheck-20261203",
+              "a100-photo-0-recheck-20261203",
+              "a100-photo-1-recheck-20261203",
+              "a100-photo-3-recheck-20261203",
+              "a100-dimensions-pdf-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "id": "servo-upper-bank",
+            "type": "servo-2x3-observation",
+            "parentPart": "servo-pin-0-0-16.2",
+            "positionMm": [
+              -10.3,
+              10.2,
+              17.6
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              -1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -10.3,
+                7.509999999999999,
+                16.05
+              ],
+              [
+                -10.3,
+                7.509999999999999,
+                16.2
+              ],
+              [
+                -10.3,
+                7.509999999999999,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                7.659999999999999,
+                16.05
+              ],
+              [
+                -10.3,
+                7.659999999999999,
+                16.2
+              ],
+              [
+                -10.3,
+                7.659999999999999,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                7.81,
+                16.05
+              ],
+              [
+                -10.3,
+                7.81,
+                16.2
+              ],
+              [
+                -10.3,
+                7.81,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                7.509999999999999,
+                18.85
+              ],
+              [
+                -10.3,
+                7.509999999999999,
+                19
+              ],
+              [
+                -10.3,
+                7.509999999999999,
+                19.15
+              ],
+              [
+                -10.3,
+                7.659999999999999,
+                18.85
+              ],
+              [
+                -10.3,
+                7.659999999999999,
+                19
+              ],
+              [
+                -10.3,
+                7.659999999999999,
+                19.15
+              ],
+              [
+                -10.3,
+                7.81,
+                18.85
+              ],
+              [
+                -10.3,
+                7.81,
+                19
+              ],
+              [
+                -10.3,
+                7.81,
+                19.15
+              ],
+              [
+                -10.3,
+                10.049999999999999,
+                16.05
+              ],
+              [
+                -10.3,
+                10.049999999999999,
+                16.2
+              ],
+              [
+                -10.3,
+                10.049999999999999,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                10.2,
+                16.05
+              ],
+              [
+                -10.3,
+                10.2,
+                16.2
+              ],
+              [
+                -10.3,
+                10.2,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                10.35,
+                16.05
+              ],
+              [
+                -10.3,
+                10.35,
+                16.2
+              ],
+              [
+                -10.3,
+                10.35,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                10.049999999999999,
+                18.85
+              ],
+              [
+                -10.3,
+                10.049999999999999,
+                19
+              ],
+              [
+                -10.3,
+                10.049999999999999,
+                19.15
+              ],
+              [
+                -10.3,
+                10.2,
+                18.85
+              ],
+              [
+                -10.3,
+                10.2,
+                19
+              ],
+              [
+                -10.3,
+                10.2,
+                19.15
+              ],
+              [
+                -10.3,
+                10.35,
+                18.85
+              ],
+              [
+                -10.3,
+                10.35,
+                19
+              ],
+              [
+                -10.3,
+                10.35,
+                19.15
+              ],
+              [
+                -10.3,
+                12.589999999999998,
+                16.05
+              ],
+              [
+                -10.3,
+                12.589999999999998,
+                16.2
+              ],
+              [
+                -10.3,
+                12.589999999999998,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                12.739999999999998,
+                16.05
+              ],
+              [
+                -10.3,
+                12.739999999999998,
+                16.2
+              ],
+              [
+                -10.3,
+                12.739999999999998,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                12.889999999999999,
+                16.05
+              ],
+              [
+                -10.3,
+                12.889999999999999,
+                16.2
+              ],
+              [
+                -10.3,
+                12.889999999999999,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                12.589999999999998,
+                18.85
+              ],
+              [
+                -10.3,
+                12.589999999999998,
+                19
+              ],
+              [
+                -10.3,
+                12.589999999999998,
+                19.15
+              ],
+              [
+                -10.3,
+                12.739999999999998,
+                18.85
+              ],
+              [
+                -10.3,
+                12.739999999999998,
+                19
+              ],
+              [
+                -10.3,
+                12.739999999999998,
+                19.15
+              ],
+              [
+                -10.3,
+                12.889999999999999,
+                18.85
+              ],
+              [
+                -10.3,
+                12.889999999999999,
+                19
+              ],
+              [
+                -10.3,
+                12.889999999999999,
+                19.15
+              ]
+            ],
+            "notes": "Oneactual6pinopenhousing/two3Pservo rows. SourcewholebankY-2 independentofcamera. Printedchannelpair1/2 observed, exactlower/upperZrow→manufacturerchannel and3Dpin1 notproven. Do not inventlogicchildports orautowiring. Tangent-Y givesright-handednormal-X/physicalopenroof+Z, basedsourcehousingopenup, notcamera-clearance adjustment; Zrowelectricalordinal stillunknown."
+          },
+          {
+            "allowConnections": false,
+            "sourceIds": [
+              "a100-docs-recheck-20261203",
+              "a100-photo-0-recheck-20261203",
+              "a100-photo-1-recheck-20261203",
+              "a100-photo-3-recheck-20261203",
+              "a100-dimensions-pdf-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "id": "servo-lower-bank",
+            "type": "servo-2x3-observation",
+            "parentPart": "servo-pin-1-0-16.2",
+            "positionMm": [
+              -10.3,
+              -0.5,
+              17.6
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              -1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -10.3,
+                -3.19,
+                16.05
+              ],
+              [
+                -10.3,
+                -3.19,
+                16.2
+              ],
+              [
+                -10.3,
+                -3.19,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                -3.04,
+                16.05
+              ],
+              [
+                -10.3,
+                -3.04,
+                16.2
+              ],
+              [
+                -10.3,
+                -3.04,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                -2.89,
+                16.05
+              ],
+              [
+                -10.3,
+                -2.89,
+                16.2
+              ],
+              [
+                -10.3,
+                -2.89,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                -3.19,
+                18.85
+              ],
+              [
+                -10.3,
+                -3.19,
+                19
+              ],
+              [
+                -10.3,
+                -3.19,
+                19.15
+              ],
+              [
+                -10.3,
+                -3.04,
+                18.85
+              ],
+              [
+                -10.3,
+                -3.04,
+                19
+              ],
+              [
+                -10.3,
+                -3.04,
+                19.15
+              ],
+              [
+                -10.3,
+                -2.89,
+                18.85
+              ],
+              [
+                -10.3,
+                -2.89,
+                19
+              ],
+              [
+                -10.3,
+                -2.89,
+                19.15
+              ],
+              [
+                -10.3,
+                -0.65,
+                16.05
+              ],
+              [
+                -10.3,
+                -0.65,
+                16.2
+              ],
+              [
+                -10.3,
+                -0.65,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                -0.5,
+                16.05
+              ],
+              [
+                -10.3,
+                -0.5,
+                16.2
+              ],
+              [
+                -10.3,
+                -0.5,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                -0.35,
+                16.05
+              ],
+              [
+                -10.3,
+                -0.35,
+                16.2
+              ],
+              [
+                -10.3,
+                -0.35,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                -0.65,
+                18.85
+              ],
+              [
+                -10.3,
+                -0.65,
+                19
+              ],
+              [
+                -10.3,
+                -0.65,
+                19.15
+              ],
+              [
+                -10.3,
+                -0.5,
+                18.85
+              ],
+              [
+                -10.3,
+                -0.5,
+                19
+              ],
+              [
+                -10.3,
+                -0.5,
+                19.15
+              ],
+              [
+                -10.3,
+                -0.35,
+                18.85
+              ],
+              [
+                -10.3,
+                -0.35,
+                19
+              ],
+              [
+                -10.3,
+                -0.35,
+                19.15
+              ],
+              [
+                -10.3,
+                1.8900000000000001,
+                16.05
+              ],
+              [
+                -10.3,
+                1.8900000000000001,
+                16.2
+              ],
+              [
+                -10.3,
+                1.8900000000000001,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                2.04,
+                16.05
+              ],
+              [
+                -10.3,
+                2.04,
+                16.2
+              ],
+              [
+                -10.3,
+                2.04,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                2.19,
+                16.05
+              ],
+              [
+                -10.3,
+                2.19,
+                16.2
+              ],
+              [
+                -10.3,
+                2.19,
+                16.349999999999998
+              ],
+              [
+                -10.3,
+                1.8900000000000001,
+                18.85
+              ],
+              [
+                -10.3,
+                1.8900000000000001,
+                19
+              ],
+              [
+                -10.3,
+                1.8900000000000001,
+                19.15
+              ],
+              [
+                -10.3,
+                2.04,
+                18.85
+              ],
+              [
+                -10.3,
+                2.04,
+                19
+              ],
+              [
+                -10.3,
+                2.04,
+                19.15
+              ],
+              [
+                -10.3,
+                2.19,
+                18.85
+              ],
+              [
+                -10.3,
+                2.19,
+                19
+              ],
+              [
+                -10.3,
+                2.19,
+                19.15
+              ]
+            ],
+            "notes": "Oneactual6pinopenhousing/two3Pservo rows. SourcewholebankY-2 independentofcamera. Printedchannelpair3/4 observed, exactlower/upperZrow→manufacturerchannel and3Dpin1 notproven. Do not inventlogicchildports orautowiring. Tangent-Y givesright-handednormal-X/physicalopenroof+Z, basedsourcehousingopenup, notcamera-clearance adjustment; Zrowelectricalordinal stillunknown."
+          },
+          {
+            "allowConnections": false,
+            "sourceIds": [
+              "a100-docs-recheck-20261203",
+              "a100-photo-0-recheck-20261203",
+              "a100-photo-1-recheck-20261203",
+              "a100-photo-3-recheck-20261203",
+              "a100-dimensions-pdf-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "id": "lego-mount-observation",
+            "type": "lego-mount-observation",
+            "parentPart": "included-lego-compatible-connector",
+            "positionMm": [
+              0,
+              -17.8,
+              16.3
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "tangent": [
+              1,
+              0,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                -8.25,
+                -11.69,
+                19.5
+              ],
+              [
+                -8.25,
+                -11.44,
+                19.5
+              ],
+              [
+                -8.25,
+                -11.19,
+                19.5
+              ],
+              [
+                -8,
+                -11.69,
+                19.5
+              ],
+              [
+                -8,
+                -11.44,
+                19.5
+              ],
+              [
+                -8,
+                -11.19,
+                19.5
+              ],
+              [
+                -7.75,
+                -11.69,
+                19.5
+              ],
+              [
+                -7.75,
+                -11.44,
+                19.5
+              ],
+              [
+                -7.75,
+                -11.19,
+                19.5
+              ],
+              [
+                7.75,
+                -11.69,
+                19.5
+              ],
+              [
+                7.75,
+                -11.44,
+                19.5
+              ],
+              [
+                7.75,
+                -11.19,
+                19.5
+              ],
+              [
+                8,
+                -11.69,
+                19.5
+              ],
+              [
+                8,
+                -11.44,
+                19.5
+              ],
+              [
+                8,
+                -11.19,
+                19.5
+              ],
+              [
+                8.25,
+                -11.69,
+                19.5
+              ],
+              [
+                8.25,
+                -11.44,
+                19.5
+              ],
+              [
+                8.25,
+                -11.19,
+                19.5
+              ],
+              [
+                -8.25,
+                -22.3,
+                16.3
+              ],
+              [
+                -8.25,
+                -22.05,
+                16.3
+              ],
+              [
+                -8.25,
+                -21.8,
+                16.3
+              ],
+              [
+                -8,
+                -22.3,
+                16.3
+              ],
+              [
+                -8,
+                -22.05,
+                16.3
+              ],
+              [
+                -8,
+                -21.8,
+                16.3
+              ],
+              [
+                -7.75,
+                -22.3,
+                16.3
+              ],
+              [
+                -7.75,
+                -22.05,
+                16.3
+              ],
+              [
+                -7.75,
+                -21.8,
+                16.3
+              ],
+              [
+                7.75,
+                -22.3,
+                16.3
+              ],
+              [
+                7.75,
+                -22.05,
+                16.3
+              ],
+              [
+                7.75,
+                -21.8,
+                16.3
+              ],
+              [
+                8,
+                -22.3,
+                16.3
+              ],
+              [
+                8,
+                -22.05,
+                16.3
+              ],
+              [
+                8,
+                -21.8,
+                16.3
+              ],
+              [
+                8.25,
+                -22.3,
+                16.3
+              ],
+              [
+                8.25,
+                -22.05,
+                16.3
+              ],
+              [
+                8.25,
+                -21.8,
+                16.3
+              ],
+              [
+                -0.25,
+                -18.05,
+                16.3
+              ],
+              [
+                -0.25,
+                -17.8,
+                16.3
+              ],
+              [
+                -0.25,
+                -17.55,
+                16.3
+              ],
+              [
+                0,
+                -18.05,
+                16.3
+              ],
+              [
+                0,
+                -17.8,
+                16.3
+              ],
+              [
+                0,
+                -17.55,
+                16.3
+              ],
+              [
+                0.25,
+                -18.05,
+                16.3
+              ],
+              [
+                0.25,
+                -17.8,
+                16.3
+              ],
+              [
+                0.25,
+                -17.55,
+                16.3
+              ]
+            ],
+            "notes": "Singlecompoundreadonlyobservation of5actualopenmountbores atmultipleplanes; ownPDF4.9/16/10.6 constraints, shallow/thread/tool/hiddendepth unknown. No electricalpermission."
+          },
+          {
+            "id": "port-a",
+            "type": "HY2.0-4P",
+            "parentPart": "source-port-a-housing",
+            "positionMm": [
+              11.87,
+              10.2,
+              17.6
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                11.87,
+                6.699999999999999,
+                16.2
+              ],
+              [
+                11.87,
+                6.699999999999999,
+                17.8
+              ],
+              [
+                11.87,
+                6.699999999999999,
+                19.6
+              ],
+              [
+                11.87,
+                10.2,
+                16.2
+              ],
+              [
+                11.87,
+                10.2,
+                17.8
+              ],
+              [
+                11.87,
+                10.2,
+                19.6
+              ],
+              [
+                11.87,
+                13.7,
+                16.2
+              ],
+              [
+                11.87,
+                13.7,
+                17.8
+              ],
+              [
+                11.87,
+                13.7,
+                19.6
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a100-photo-0-recheck-20261203",
+              "a100-photo-3-recheck-20261203",
+              "a100-dimensions-pdf-recheck-20261203",
+              "a100-schematic-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "OwnphysicalGroveArednativeopenroofhousing, existingID/mouthdatum/normal+X preserved. Nineactualwideopeningpoints inparent-localabsolutemm, physicalroofup+Z. Sourceinnergeometry±.5mm/3Dpin1/matingunknown; notnewroute."
+          },
+          {
+            "id": "port-b",
+            "type": "HY2.0-4P",
+            "parentPart": "source-port-b-housing",
+            "positionMm": [
+              11.87,
+              -0.5,
+              17.6
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              0,
+              1,
+              0
+            ],
+            "mouthViewSamplesMm": [
+              [
+                11.87,
+                -4.0,
+                16.2
+              ],
+              [
+                11.87,
+                -4.0,
+                17.8
+              ],
+              [
+                11.87,
+                -4.0,
+                19.6
+              ],
+              [
+                11.87,
+                -0.5,
+                16.2
+              ],
+              [
+                11.87,
+                -0.5,
+                17.8
+              ],
+              [
+                11.87,
+                -0.5,
+                19.6
+              ],
+              [
+                11.87,
+                3.0,
+                16.2
+              ],
+              [
+                11.87,
+                3.0,
+                17.8
+              ],
+              [
+                11.87,
+                3.0,
+                19.6
+              ]
+            ],
+            "allowConnections": false,
+            "sourceIds": [
+              "a100-photo-0-recheck-20261203",
+              "a100-photo-3-recheck-20261203",
+              "a100-dimensions-pdf-recheck-20261203",
+              "a100-schematic-recheck-20261203"
+            ],
+            "basis": "image-measurement",
+            "notes": "OwnphysicalGroveBblacknativeopenroofhousing, existingID/mouthdatum/normal+X preserved. Nineactualwideopeningpoints inparent-localabsolutemm, physicalroofup+Z. Sourceinnergeometry±.5mm/3Dpin1/matingunknown; notnewroute."
+          }
+        ],
+        "existingGroveVisualGeometryUnchanged": false,
+        "modelObservationNormals": {
+          "hat-bus": [
+            0,
+            -1,
+            0
+          ],
+          "port-a": [
+            1,
+            0,
+            0
+          ],
+          "port-b": [
+            1,
+            0,
+            0
+          ],
+          "servo-upper-bank": [
+            -1,
+            0,
+            0
+          ],
+          "servo-lower-bank": [
+            -1,
+            0,
+            0
+          ],
+          "lego-mount-observation": [
+            0,
+            0,
+            1
+          ]
+        },
+        "sourceElectricalInterfaceGroups": 5,
+        "servo3PinRowsInTwoHousings": 4,
+        "mechanicalObservationGroups": 1,
+        "looseIncludedScrews": 2,
+        "looseIncludedKey": 1,
+        "noNewElectricalOrRuntimePermission": true,
+        "groveSourceDepthRepair": {
+          "itemId": "m5stack-hat-cback-driver-a100",
+          "beforeGenericVisualParts": [
+            {
+              "id": "port-a",
+              "kind": "connector-visual",
+              "connectorType": "HY2.0-4P",
+              "housingColor": "#ac3a32",
+              "housingVariant": "open-roof",
+              "allowConnections": false,
+              "geometry": {
+                "centerMm": [
+                  11.87,
+                  10.2,
+                  17.6
+                ],
+                "rotation": [
+                  1.5707963267948966,
+                  1.5707963267948966,
+                  0
+                ]
+              },
+              "sourceIds": [
+                "photo-3",
+                "schematic",
+                "a100-docs-recheck-20261203",
+                "a100-photo-0-recheck-20261203",
+                "a100-photo-1-recheck-20261203",
+                "a100-photo-3-recheck-20261203",
+                "a100-dimensions-pdf-recheck-20261203"
+              ],
+              "basis": "image-measurement",
+              "notes": "Targetsource-reviewed open-roof approximation; no measured insertion/keying or local3D pin1. Connectedanchors disabled. ExistingexactownGroveA/Bgeometry/normalunchanged, sourceexplicitdisplayalias only; oldgraphnewroutingnotgranted."
+            },
+            {
+              "id": "port-b",
+              "kind": "connector-visual",
+              "connectorType": "HY2.0-4P",
+              "housingColor": "#252925",
+              "housingVariant": "open-roof",
+              "allowConnections": false,
+              "geometry": {
+                "centerMm": [
+                  11.87,
+                  -0.5,
+                  17.6
+                ],
+                "rotation": [
+                  1.5707963267948966,
+                  1.5707963267948966,
+                  0
+                ]
+              },
+              "sourceIds": [
+                "photo-3",
+                "schematic",
+                "a100-docs-recheck-20261203",
+                "a100-photo-0-recheck-20261203",
+                "a100-photo-1-recheck-20261203",
+                "a100-photo-3-recheck-20261203",
+                "a100-dimensions-pdf-recheck-20261203"
+              ],
+              "basis": "image-measurement",
+              "notes": "Targetsource-reviewed open-roof approximation; no measured insertion/keying or local3D pin1. Connectedanchors disabled. ExistingexactownGroveA/Bgeometry/normalunchanged, sourceexplicitdisplayalias only; oldgraphnewroutingnotgranted."
+            }
+          ],
+          "sourcePhotoRegistration": {
+            "sourceId": "a100-photo-3-recheck-20261203",
+            "bodyWidthPixels": 222,
+            "bodyWidthMm": 23.74,
+            "backToMouthPixels": 78,
+            "depthDerivedMm": 8.34108108108108,
+            "outerYpixelsApprox": 93,
+            "outerWidthDerivedMm": 9.945135135135134
+          },
+          "appliedGeometryMm": {
+            "depthX": 8.3,
+            "outerWidthY": 9.8,
+            "zBounds": [
+              15,
+              20.8
+            ],
+            "mouthX": 11.87,
+            "mouthCentresY": [
+              10.2,
+              -0.5
+            ],
+            "datumZ": 17.6,
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "contactPitch": 2
+          },
+          "newNativeParts": [
+            "source-port-a-housing",
+            "source-port-a-visible-contacts",
+            "source-port-b-housing",
+            "source-port-b-visible-contacts"
+          ],
+          "oldGenericDerivedExplicitlyReplaced": true,
+          "physicalMouthDatumNormalAndInterfaceIdentityUnchanged": true,
+          "servoTangentSourceRoofUpCorrection": {
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "beforeTangent": [
+              0,
+              1,
+              0
+            ],
+            "afterTangent": [
+              0,
+              -1,
+              0
+            ],
+            "sourceUp": [
+              0,
+              0,
+              1
+            ],
+            "reason": "Right-handedframewithactualopenroof+Z, nophysicalnormal/contactposition changed."
+          },
+          "stageInputBinaryPrefixBytes": 659376,
+          "stageInputBinaryPrefixSha256": "78105b84592874a9e9382e54c1c3c859e46e3a8def7d78fc6ebae718961bf206",
+          "method": "Ownnearorthographicfrontphoto/PDF/openroofs/sourcepaper adjacency. Nativephysicalbackwall extendsactualsocket, no fabricatedseal/landing; normal/datums not moved, no commonrenderer/camera/materialbias branch.",
+          "uncertainty": "Depth±.6/width±.5/vertical±.5mm authorregistration estimates, trueinternalkey/contactdepth/material/mating/localpin1 unknown; notvendor tolerance or industrialfit.",
+          "noNewElectricalOrRuntimePermissions": true
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a100-docs-recheck-20261203",
+        "a100-photo-0-recheck-20261203",
+        "a100-photo-1-recheck-20261203",
+        "a100-photo-2-recheck-20261203",
+        "a100-photo-3-recheck-20261203",
+        "a100-photo-4-recheck-20261203",
+        "a100-photo-5-recheck-20261203",
+        "a100-schematic-recheck-20261203",
+        "a100-dimensions-recheck-20261203",
+        "a100-dimensions-pdf-recheck-20261203"
+      ],
+      "method": "SameSKUmechanicalPDF21-13=8headerbottom andfreecontact offset; independentfront/backsourceyregistration, bankalignmenttoownGrove/PDF/photo. SourceRGBcrop/truePCBfacepartition exactsameplane, noport/cameranormalhack. Fiveelectricalgroups/two6Pbank4rows vsonecompoundmechanicalgroup, no rowchannelautowiring.",
+      "uncertainty": "HATY±.5/Z±.3 andotherphoto/print/face registration±.5..1.2mm authoredestimates, notmanufacturer tolerances. Tool/head/thread/hiddenjoining/BOM/runtime unknown; disclosedcurrent429failure notfakefetch."
+    },
+    {
+      "id": "a100-own-current-interface-data-flow-facts-20261203",
+      "label": "本型号HAT与Grove及四路舵机信号方向和未定位编程接口来源事实",
+      "value": {
+        "hat": {
+          "role": "PrimaryupstreamhostHAT, bidirectionalI2C onhostG0/G26 withseparatepower/INPUT/NC contacts",
+          "manufacturerCurrentHtmlFrontViewLogicalPins": {
+            "1": "GND",
+            "2": "5V",
+            "3": "I2C_SCL",
+            "4": "INPUT",
+            "5": "I2C_SDA",
+            "6": "BAT",
+            "7": "3V3",
+            "8": "NC"
+          },
+          "schematicP2Pin8": "Symbol5VIN butexplicitNCcross/no externalnet. Not 5VINbackfeedacceptance; notlocal3Dpin1mapping."
+        },
+        "portA": {
+          "J1": {
+            "1": "SCL",
+            "2": "SDA",
+            "3": "5VOUT",
+            "4": "GND"
+          },
+          "dataFlow": "PassivehostI2Ccontinuation/sharedSTM32slave0x38, bidirectionalbus, no newruntimebridge."
+        },
+        "portB": {
+          "J2": {
+            "1": "INPUT→MCUPA5 andhostG36",
+            "2": "OUTPUT←MCUPA4",
+            "3": "5VOUT",
+            "4": "GND"
+          },
+          "dataFlow": "TwoseparateIN/OUTlines inone4Pinmouth, plusADCreading onINPUT; notwholeportoneway andnotsamewireautodirection."
+        },
+        "servoBanks": {
+          "P3": [
+            "CH2",
+            "CH1",
+            "BAT",
+            "BAT",
+            "GND",
+            "GND"
+          ],
+          "P4": [
+            "CH4",
+            "CH3",
+            "BAT",
+            "BAT",
+            "GND",
+            "GND"
+          ],
+          "mcuCH1to4": [
+            "PA0",
+            "PA1",
+            "PA2",
+            "PA3"
+          ],
+          "dataFlow": "FourPWMSIGNALoutputs anddirecthostBATpower. Physicalbank1/2 and3/4 identitysupported; localZrow assignmentnotproven, no newchildports/routing."
+        },
+        "P1Programming": {
+          "schematicContacts": [
+            "3V3",
+            "SWCLK",
+            "SWDIO",
+            "NRST",
+            "GND"
+          ],
+          "physicalLocationAndPopulation": "UNKNOWN-unlocalized acrossownphotos; schematicexistence notexternalpopulatedsocketproof",
+          "noNewExternalSocketOrPermission": true
+        },
+        "protocolLimit": "CurrentdocumentationOUTPUT0x30 markedR despiteoutputrole, retainconflict, no silentwrite implementation. Board15mA isnotfourservopowerbudget.",
+        "noNewFirmwareOrElectricalPermission": true
+      },
+      "basis": "official",
+      "sourceIds": [
+        "a100-docs-recheck-20261203",
+        "a100-schematic-recheck-20261203",
+        "a100-photo-0-recheck-20261203",
+        "a100-photo-3-recheck-20261203"
+      ],
+      "method": "ActualsameSKUcurrentdocumentation/PinMap andschematicJ1/J2/P2/P3/P4/U1/P1 netlabels comparedtoownredA/blackB andservo1..4 paper. Electricalnumbers arelogicaldocument facts, never automatic3Dpin1 orsimulatedrouting.",
+      "uncertainty": "Unmeasuredrealbehavior/hostrevision/3Dpinorder andservoZrow→manufacturerordinal unknown. P1onlyschematicdocumented, physicalpopulation/locationunknown, notadditionalexternalport. Documentation0x30R/outputconflict retained."
+    },
+    {
+      "id": "a100-normal-factory-source-visible-body-and-socket-fit-20261203",
+      "label": "本型号CBack五组电接口及五孔机械观察和来源可见结构的正常模型核验",
+      "value": {
+        "modelSha256": "b78e0a45f338aec259880346b3a47c4e60a3399bfabd84dab2455c93dfc34a7c",
+        "actualCoreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+        "actualFactorySha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06",
+        "normalFactoryPoses": 48,
+        "sceneViewSelections": 12,
+        "sourceElectricalInterfaces": 5,
+        "sourceMechanicalObservationGroups": 1,
+        "sourceObservationPositions": 6,
+        "servoSignalRowsInTwoSixPinHousings": 4,
+        "internalP1ProgrammingContactsUnlocalized": 5,
+        "finiteContexts": 738,
+        "finiteRays": 29889,
+        "actualSourceMeshRays": 24,
+        "actualSourceGroveCavityRays": 18,
+        "actualSourceBores": 5,
+        "carrierPoses": 9,
+        "continuousCarrierSteps": 41,
+        "movingKitFixedBodyPairContexts": 6765,
+        "positiveMovingFixedAabbPairs": 0,
+        "sourceColourFeatures": 5,
+        "actualGpuContexts": 160,
+        "strictUnsupportedSamples": 0,
+        "actualSourceRgbaContributionPixels": {
+          "servo-battery-source-warning": 700150,
+          "port-physical-source-print": 499740,
+          "observed-front-gap-surface": 97246,
+          "rear-cback-source-print": 83584,
+          "pcb-main": 470474
+        },
+        "freshIndependentAssetOutputsExact": 7,
+        "freshProducerPlanInputByteExact": true,
+        "sourceCapturesSucceeded": 10,
+        "sourceCapturesAttempts": 11,
+        "currentShopFailure": "429 retained, no fake fetchedAt",
+        "beforeMeasurementPlanIdentityGuards": {
+          "itemId": "m5stack-hat-cback-driver-a100",
+          "profileCatalogId": "m5stack-hat-cback-driver-a100",
+          "graphCatalogIds": [
+            "m5stack-hat-cback-driver-a100",
+            "m5stack-hat-cback-driver-a100"
+          ],
+          "modelSha256": "b78e0a45f338aec259880346b3a47c4e60a3399bfabd84dab2455c93dfc34a7c",
+          "profileSha256": "ffba04dc38771364024ecbf118205f5bbe954b68e72064405bc7c3addbf1bee5",
+          "partRegistryExact": true,
+          "wholeArtifactBytesExact": true,
+          "actualRuntimeBeforeMeasurement": [
+            {
+              "path": "web/platform/app.js",
+              "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+            },
+            {
+              "path": "web/platform/accessory-view.js",
+              "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+            },
+            {
+              "path": "web/platform/assembly.js",
+              "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+            },
+            {
+              "path": "web/platform/assembly-picker.js",
+              "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+            },
+            {
+              "path": "web/platform/assembly-preview.js",
+              "sha256": "aa1f4c53256b2f511c6ac73ff7493fd3b49ce69c1c9902c74f45fabe9641478b"
+            },
+            {
+              "path": "web/platform/scene-view.js",
+              "sha256": "ccca92b8d253e61b5e0cc675f7c53784fd245e7564e3f1b82800b06b5e148372"
+            },
+            {
+              "path": "web/platform/viewer-camera.js",
+              "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+            },
+            {
+              "path": "web/platform/scene-interaction.js",
+              "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+            },
+            {
+              "path": "web/platform/manufacturer-model.js",
+              "sha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06"
+            },
+            {
+              "path": "web/platform/model-port-anchors.js",
+              "sha256": "2518d2d6f2ab78ac7238209603d5aef370bac6f9737cdfc164a0083b15a7c983"
+            },
+            {
+              "path": "web/platform/model-inspection.js",
+              "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+            },
+            {
+              "path": "web/platform/brand-assets.js",
+              "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+            },
+            {
+              "path": "web/platform/brand-asset-config.js",
+              "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+            },
+            {
+              "path": "web/platform/grove-geometry.js",
+              "sha256": "fa5b69dfba9e272400a0ca3a980c9cbd547608a4e147a85ce9b7869ab837e639"
+            },
+            {
+              "path": "web/platform/pcb-placeholder.js",
+              "sha256": "70de8a90e80458ef5be1b3a3b828c6508b038d40e9c377810cbb6804d0fbd5ac"
+            },
+            {
+              "path": "web/platform/projected-texture.js",
+              "sha256": "e31f8403669e728a2092bac56bac8e01827a5f121c112b9012b3dbc0e1819b2a"
+            },
+            {
+              "path": "web/platform/model-scale.js",
+              "sha256": "e9cff05b4858258a766325ed7ab1505ed32a20150d287b3406477a9a14ce5f08"
+            },
+            {
+              "path": "web/platform/model-binary.js",
+              "sha256": "cdcf4739f4e567d56a9a8cab122e787c3390cedea305e026dceee0f9339ac4c2"
+            },
+            {
+              "path": "web/platform/geometry-transport.js",
+              "sha256": "0f3174ef0cc464ddeb5b556931a1b85007da6b19218af1709a2484bf0bcffea2"
+            },
+            {
+              "path": "web/platform/vendor/three.module.min.js",
+              "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+            }
+          ],
+          "checkedBeforeMeasurement": true
+        },
+        "sourceDimensionScope": "OwnPDF21-13=8headerbottom; sourceHATtipY9.9/Z9.2, servo centres10.2/-.5 withsameSKUphoto/PDF. OwnGrove8.3depth/9.8width/openroof+Z replaceswrong5.1genericbody, mouthX11.87/Z17.6/+X unchanged. Photosourcevisiblegap exactlypartitionsexistingPCBZ15face, not newcover/hiddenPCB reconstruction.",
+        "onlyInspectionMovement": "Actualframe/PCB/HAT/twoGroves/two6Pbanks/fittedLEGO remainfixed; onlytwoincludedM2x5 andoneestimatedLkey alongZ12 authoredinspection, notrealrelease/thread/matingcertificate.",
+        "inventoryBoundary": "Fiveexternal electricalgroups containfour3Pservo rowsintwo6Phousings, no Zrowchannelordinal claim. FiveLEGOmountbores areonecompoundmechanicalobservation. P1SWDfivecontacts onlyschematic documented, physicalposition/population unknown, noadditionalexternalmouth/route.",
+        "oldNegativeResults": [
+          {
+            "commit": "7c6edda6",
+            "paths": [
+              "a100-hat-source-datum-negative.json",
+              "a100-old-inspection-native-intersection-negative.json"
+            ],
+            "scope": "OldhatY11/Z5 allclear didnotprove21-13=8 sourcefit; oldPCB/case authoredpath33positive nativeintersections retained. Newmainassemblyfixed, no physicalreleaseclaim."
+          },
+          {
+            "commit": "eeceaeac",
+            "paths": [
+              "a100-source-print-and-servo-bank-negative.json"
+            ],
+            "scope": "Ownrearlabelcrop previously8metallegs, portpaper undersized, bothservo banks+2Y vsownPDF/photo."
+          },
+          {
+            "paths": [
+              "a100-grove-depth-source-fit-negative.json",
+              "historical/a100-short-grove-source-fit-negative"
+            ],
+            "scope": "Stage1actual48poses/738finite/160GPUallclear stillnot sourcefit; generic5.1mm socket has~3mm sourcewrongemptyrear gap. Oldactualreceipts/model retained separately, notretagged."
+          },
+          {
+            "paths": [
+              "a100-caller-normal-scope-negative.json"
+            ],
+            "scope": "Initialcaller variable shadowing failedbeforeactualmeasurements, notproductevidence."
+          }
+        ],
+        "receiptBindings": [
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a100-visible-fit-browser-native-grove.json",
+            "sha256": "adf6544c869e06b41df972c390a1d715ffd9db4b350fd41709efcfe367eb7d2f",
+            "bytes": 68025,
+            "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a100-progress-browser-native-grove.json",
+            "sha256": "c6522b1634badca5d09c95e0233b4af6648561512d9535a39319b901d2c2fa6f",
+            "bytes": 155486,
+            "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a100-source-surfaces-gpu-native-grove.json",
+            "sha256": "424f7a7f0b68486de2d089af5f058dc6ff62956506c4f5a9619ffca3eaa47184",
+            "bytes": 111697,
+            "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a100-inspection-clearance.json",
+            "sha256": "40020650ff2938cef6755cf2e1edf73ab8299c3ebbfbeb1737cb3380a25ca4be",
+            "bytes": 5659,
+            "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a100-grove-source-depth-check.json",
+            "sha256": "42982178110da3f280a3ad99c04ad917a6d5ff18b5fa19ae132f69dfbfdb5ee9",
+            "bytes": 3895,
+            "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5"
+          },
+          {
+            "path": "docs/platform/evidence/ports-m5stack-20261201/a100-own-source-inventory.json",
+            "sha256": "7ef602280931000b9b8de9d1d912f252bea5303edc291b0054d7b1c29ec78aa6",
+            "bytes": 6894,
+            "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5"
+          }
+        ],
+        "newElectricalOrRuntimePermission": false
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a100-docs-recheck-20261203",
+        "a100-photo-0-recheck-20261203",
+        "a100-photo-1-recheck-20261203",
+        "a100-photo-2-recheck-20261203",
+        "a100-photo-3-recheck-20261203",
+        "a100-photo-4-recheck-20261203",
+        "a100-photo-5-recheck-20261203",
+        "a100-schematic-recheck-20261203",
+        "a100-dimensions-recheck-20261203",
+        "a100-dimensions-pdf-recheck-20261203"
+      ],
+      "method": "ActualsameSKU sixgallery/docs/mechanicalPDF+PNG/electricalschematic. SingleplanSKU/model/profile/graph/parts/artifacts/20runtimehashes asserted beforemeasurement. Actualnormalaccessoryfactory/app projection/SceneView2instances48poses12selections,41stepsx6observationsx3aspects738contexts29889rays,24mesh/18cavity/5bore checks,5sourcecolourfeatures160GPU contexts;3movingloosepieces6765bounds checks. Independentfresh7assets andactualproducerinput byteexact; actualCAT10sources schema0→0.",
+      "uncertainty": "Exactcounts/bytes/guard/numericcomparisons forfixedaf68/29c ownedlocalfixture, notPagesactivation orPWM/ADC/I2Cguestbehavior. HATY±.5/Z±.3,Grove depth±.6/width±.5/height±.5,photo/print/PCBgapdepth±.5..1.2mm andtool±25% authoredestimates, notmanufacturer tolerances. Sourcevisiblefit bounded; actualinternalkey/contactdepth/pin1/material/hiddenBOM/release/firmware remainunknown. Currentshop429 failedwithoutfetchedAt,10success11attempts."
+    },
+    {
+      "id": "a100-frozen-source-observation-model-binding-20261203",
+      "label": "本SKU来源观察与派生模型及全部原始文件闭包绑定",
+      "value": {
+        "kind": "project-derived-model-binding-not-manufacturer-raw-asset",
+        "finalModelSha256": "b78e0a45f338aec259880346b3a47c4e60a3399bfabd84dab2455c93dfc34a7c",
+        "finalLoaderAssets": [
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/model.json",
+            "sha256": "b78e0a45f338aec259880346b3a47c4e60a3399bfabd84dab2455c93dfc34a7c",
+            "bytes": 98813
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/model-plan.json",
+            "sha256": "eca171838ddb08120c8c0e12f9303a8088d12d9af8bc5c052446bc2b877cc1af",
+            "bytes": 129597
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/geometry.bin",
+            "sha256": "c134a39891e097f253872dd7291eb3a261dcfdb847a213da95d9ba4f1f1cd890",
+            "bytes": 679824
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/rear-cback-print.webp",
+            "sha256": "ddb24802de071727fe40c31a4b75ed14e60de3f26ac018de21d2176b28cf2d75",
+            "bytes": 13544
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/servo-battery-warning.webp",
+            "sha256": "6deb5445adf88712eac1e5c6686b0b2fcc3dc8b4a0f3fedec6b48cdd4a46ed32",
+            "bytes": 12528
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/port-source-print.webp",
+            "sha256": "058f451e6d140c5e4bcdd0fd2e54e074909a91474cdbfea9388f09231d6b333d",
+            "bytes": 13610
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/observed-front-gap-source.webp",
+            "sha256": "5276357ff71b2a12034757dec2c5952efb583cdf9d663f644bb76a70bfd43beb",
+            "bytes": 2566
+          }
+        ],
+        "artifactClosure": [
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/dimensions-pdf.pdf",
+            "sha256": "ce61b7249b1f29e2a1c6aee7dacb7162f2d8f83201dcaa677f09c9193755472d",
+            "bytes": 65567,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/dimensions-pdf.pdf"
+            },
+            "modelDeclaredSha256": "ce61b7249b1f29e2a1c6aee7dacb7162f2d8f83201dcaa677f09c9193755472d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/dimensions.png",
+            "sha256": "58736062d80c8ad66d3e0fc8178cd38c61acf7bbdeed607c4bb283639e9ba338",
+            "bytes": 290297,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/dimensions.png"
+            },
+            "modelDeclaredSha256": "58736062d80c8ad66d3e0fc8178cd38c61acf7bbdeed607c4bb283639e9ba338",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/documentation-evidence.json",
+            "sha256": "867df2bc5efdebe6431a407463274e6e6739742ced5304d11f46388979f40611",
+            "bytes": 10745,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/documentation-evidence.json"
+            },
+            "modelDeclaredSha256": "867df2bc5efdebe6431a407463274e6e6739742ced5304d11f46388979f40611",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/geometry.bin",
+            "sha256": "c134a39891e097f253872dd7291eb3a261dcfdb847a213da95d9ba4f1f1cd890",
+            "bytes": 679824,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a100/platform/assets/m5stack-hat-cback-driver-a100/geometry.bin"
+            },
+            "modelDeclaredSha256": "c134a39891e097f253872dd7291eb3a261dcfdb847a213da95d9ba4f1f1cd890",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/model-plan.json",
+            "sha256": "eca171838ddb08120c8c0e12f9303a8088d12d9af8bc5c052446bc2b877cc1af",
+            "bytes": 129597,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a100/platform/assets/m5stack-hat-cback-driver-a100/model-plan.json"
+            },
+            "modelDeclaredSha256": "eca171838ddb08120c8c0e12f9303a8088d12d9af8bc5c052446bc2b877cc1af",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/pcb-rear-source.webp",
+            "sha256": "86830307791243a5fe2c9f15a3df231d9bd77f4d92cc6ef63154b4e13790fc55",
+            "bytes": 36144,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/pcb-rear-source.webp"
+            },
+            "modelDeclaredSha256": "86830307791243a5fe2c9f15a3df231d9bd77f4d92cc6ef63154b4e13790fc55",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/pcb-unknown-front.webp",
+            "sha256": "9c75b76be91489b80b9454979422a45ce2713b628ebd4050f66b6e3cd1fd937d",
+            "bytes": 4024,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/pcb-unknown-front.webp"
+            },
+            "modelDeclaredSha256": "9c75b76be91489b80b9454979422a45ce2713b628ebd4050f66b6e3cd1fd937d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/port-source-print.webp",
+            "sha256": "058f451e6d140c5e4bcdd0fd2e54e074909a91474cdbfea9388f09231d6b333d",
+            "bytes": 13610,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a100/platform/assets/m5stack-hat-cback-driver-a100/port-source-print.webp"
+            },
+            "modelDeclaredSha256": "058f451e6d140c5e4bcdd0fd2e54e074909a91474cdbfea9388f09231d6b333d",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/rear-cback-print.webp",
+            "sha256": "ddb24802de071727fe40c31a4b75ed14e60de3f26ac018de21d2176b28cf2d75",
+            "bytes": 13544,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a100/platform/assets/m5stack-hat-cback-driver-a100/rear-cback-print.webp"
+            },
+            "modelDeclaredSha256": "ddb24802de071727fe40c31a4b75ed14e60de3f26ac018de21d2176b28cf2d75",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-0.jpg",
+            "sha256": "5b675df56c582d2774b8f207da06f606fd8ec784b05a2177f2f5f25f61f33fe6",
+            "bytes": 279746,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-0.jpg"
+            },
+            "modelDeclaredSha256": "5b675df56c582d2774b8f207da06f606fd8ec784b05a2177f2f5f25f61f33fe6",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-1.jpg",
+            "sha256": "7e747d669730826217e7e8dc2bcfdcbbe715d02c6c912762589a73f6c934eb8c",
+            "bytes": 86168,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-1.jpg"
+            },
+            "modelDeclaredSha256": "7e747d669730826217e7e8dc2bcfdcbbe715d02c6c912762589a73f6c934eb8c",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-2.jpg",
+            "sha256": "834509d9c8ab24685d46a07ad788deb6b6f141a08b77121956ec9733d6b005ce",
+            "bytes": 225875,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-2.jpg"
+            },
+            "modelDeclaredSha256": "834509d9c8ab24685d46a07ad788deb6b6f141a08b77121956ec9733d6b005ce",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-3.webp",
+            "sha256": "57a7c6ee9841a91c49d24283d8fe68c1a2fc6ecc57b1ee6d6f84c042b5f0dc94",
+            "bytes": 28902,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-3.webp"
+            },
+            "modelDeclaredSha256": "57a7c6ee9841a91c49d24283d8fe68c1a2fc6ecc57b1ee6d6f84c042b5f0dc94",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-4.jpg",
+            "sha256": "4ed1987d3e284cd71f1217a6d44a1ac451e08bd18923a974007a20c316fabcad",
+            "bytes": 80766,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-4.jpg"
+            },
+            "modelDeclaredSha256": "4ed1987d3e284cd71f1217a6d44a1ac451e08bd18923a974007a20c316fabcad",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-5.webp",
+            "sha256": "f7b78893f0d3a7c722e0d4bb7e631c4b141746112d1f3c2f8a89d961290409e4",
+            "bytes": 36234,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/reference-photo-5.webp"
+            },
+            "modelDeclaredSha256": "f7b78893f0d3a7c722e0d4bb7e631c4b141746112d1f3c2f8a89d961290409e4",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/schematic.webp",
+            "sha256": "38624912fb9135b9b6b37974f2d7311e75a49e5973e6544ee964d0aec3d97a4a",
+            "bytes": 137832,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/schematic.webp"
+            },
+            "modelDeclaredSha256": "38624912fb9135b9b6b37974f2d7311e75a49e5973e6544ee964d0aec3d97a4a",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/servo-battery-warning.webp",
+            "sha256": "6deb5445adf88712eac1e5c6686b0b2fcc3dc8b4a0f3fedec6b48cdd4a46ed32",
+            "bytes": 12528,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a100/platform/assets/m5stack-hat-cback-driver-a100/servo-battery-warning.webp"
+            },
+            "modelDeclaredSha256": "6deb5445adf88712eac1e5c6686b0b2fcc3dc8b4a0f3fedec6b48cdd4a46ed32",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/shop.json",
+            "sha256": "54a0806e45061115714a5f7afc908eba0a1c864a5fa369b274cad47890ead0f5",
+            "bytes": 13837,
+            "origin": {
+              "kind": "pinned-baseline",
+              "coreCommit": "af68e1cf37f29044e2acef5416736e232f01037a",
+              "materialCommit": "2be684ad36f3fc0683697f35444c0695e0b5defc",
+              "path": "web/platform/assets/m5stack-hat-cback-driver-a100/shop.json"
+            },
+            "modelDeclaredSha256": "54a0806e45061115714a5f7afc908eba0a1c864a5fa369b274cad47890ead0f5",
+            "matches": true
+          },
+          {
+            "path": "web/platform/assets/m5stack-hat-cback-driver-a100/observed-front-gap-source.webp",
+            "sha256": "5276357ff71b2a12034757dec2c5952efb583cdf9d663f644bb76a70bfd43beb",
+            "bytes": 2566,
+            "origin": {
+              "kind": "frozen-payload",
+              "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5",
+              "path": "docs/platform/evidence/ports-m5stack-20261201/payload-a100/platform/assets/m5stack-hat-cback-driver-a100/observed-front-gap-source.webp"
+            },
+            "modelDeclaredSha256": "5276357ff71b2a12034757dec2c5952efb583cdf9d663f644bb76a70bfd43beb",
+            "matches": true
+          }
+        ],
+        "sourcePlans": [
+          {
+            "path": "inputs/a100-change-plan.json",
+            "sha256": "9f10583df180acc82ea2b6d314a3e9ddb73afab84b87d8942372242e16bffa63",
+            "bytes": 154537,
+            "commit": "e18fe43fb44bd91ff4b5fd35c5c672f477fd05e5",
+            "originalPath": "docs/platform/evidence/ports-m5stack-20261201/a100-change-plan.json"
+          }
+        ],
+        "currentHeadSemantics": "Current independent project-derived loader binding records the source-bound final model; no individual older fact is overwritten or implicitly made current. All older measurements/facts/runtime/rawassets remain unchanged as historical receipts.",
+        "frozenObservationFactIds": [
+          "a100-own-source-hat-bank-and-visible-print-repair-20261203",
+          "a100-own-current-interface-data-flow-facts-20261203",
+          "a100-normal-factory-source-visible-body-and-socket-fit-20261203"
+        ],
+        "negativeResults": [
+          {
+            "commit": "7c6edda6",
+            "paths": [
+              "a100-hat-source-datum-negative.json",
+              "a100-old-inspection-native-intersection-negative.json"
+            ],
+            "scope": "OldhatY11/Z5 allclear didnotprove21-13=8 sourcefit; oldPCB/case authoredpath33positive nativeintersections retained. Newmainassemblyfixed, no physicalreleaseclaim."
+          },
+          {
+            "commit": "eeceaeac",
+            "paths": [
+              "a100-source-print-and-servo-bank-negative.json"
+            ],
+            "scope": "Ownrearlabelcrop previously8metallegs, portpaper undersized, bothservo banks+2Y vsownPDF/photo."
+          },
+          {
+            "paths": [
+              "a100-grove-depth-source-fit-negative.json",
+              "historical/a100-short-grove-source-fit-negative"
+            ],
+            "scope": "Stage1actual48poses/738finite/160GPUallclear stillnot sourcefit; generic5.1mm socket has~3mm sourcewrongemptyrear gap. Oldactualreceipts/model retained separately, notretagged."
+          },
+          {
+            "paths": [
+              "a100-caller-normal-scope-negative.json"
+            ],
+            "scope": "Initialcaller variable shadowing failedbeforeactualmeasurements, notproductevidence."
+          }
+        ],
+        "evidenceCorrection": null,
+        "supersedesModelSnapshotClaims": [],
+        "newElectricalOrRuntimePermission": false,
+        "requiredSharedFactorySha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06",
+        "sharedRuntimeModifiedByThisLane": false,
+        "actualRuntimeSources": [
+          {
+            "path": "web/platform/app.js",
+            "bytes": 129362,
+            "sha256": "b2571cc7594b5b1ae54f882a95a64245d119bac2c9a0276b4f82840d290626de"
+          },
+          {
+            "path": "web/platform/accessory-view.js",
+            "bytes": 6757,
+            "sha256": "5ff1fdc8ba991c3f2ec225a55499c30fc8bd3ef49a8bbaecea1112c134fa6ff5"
+          },
+          {
+            "path": "web/platform/assembly.js",
+            "bytes": 21498,
+            "sha256": "3e47c5087962289a812cf1b22e2ac68d48f3b8b567d7eed62b72b5ceaf61448f"
+          },
+          {
+            "path": "web/platform/assembly-picker.js",
+            "bytes": 6305,
+            "sha256": "86a38c150219f31ef42ec368eb5708a245ac7d298e468edc2deba8097849f0ac"
+          },
+          {
+            "path": "web/platform/assembly-preview.js",
+            "bytes": 33689,
+            "sha256": "aa1f4c53256b2f511c6ac73ff7493fd3b49ce69c1c9902c74f45fabe9641478b"
+          },
+          {
+            "path": "web/platform/scene-view.js",
+            "bytes": 62744,
+            "sha256": "ccca92b8d253e61b5e0cc675f7c53784fd245e7564e3f1b82800b06b5e148372"
+          },
+          {
+            "path": "web/platform/viewer-camera.js",
+            "bytes": 14170,
+            "sha256": "d11294c4363fdbdb33932a93981c9968545aa435980d549eff18ee286ab8d648"
+          },
+          {
+            "path": "web/platform/scene-interaction.js",
+            "bytes": 9124,
+            "sha256": "a3ad6c5898c1236f645120e044e9e54ebc51c61af78c1aed57a7c42d650d7651"
+          },
+          {
+            "path": "web/platform/manufacturer-model.js",
+            "bytes": 42118,
+            "sha256": "29c4ee2bb13d484af87dcb2b6cafa6a14d5b32d99a31b7b3fc3a47497bf1ef06"
+          },
+          {
+            "path": "web/platform/model-port-anchors.js",
+            "bytes": 5601,
+            "sha256": "2518d2d6f2ab78ac7238209603d5aef370bac6f9737cdfc164a0083b15a7c983"
+          },
+          {
+            "path": "web/platform/model-inspection.js",
+            "bytes": 5450,
+            "sha256": "a30a60d09e7733a6731744707a55819863747ee0b5801da37589d917f0169028"
+          },
+          {
+            "path": "web/platform/brand-assets.js",
+            "bytes": 11546,
+            "sha256": "f654aba4220830c1a477713a1818757cc4e52e23d01f479849432f6ef2e7b0ee"
+          },
+          {
+            "path": "web/platform/brand-asset-config.js",
+            "bytes": 119,
+            "sha256": "f6043d6eafe2f8e9af58e77709653749ca0b31db8dbfb52a9e1ac2e01433ba67"
+          },
+          {
+            "path": "web/platform/grove-geometry.js",
+            "bytes": 3862,
+            "sha256": "fa5b69dfba9e272400a0ca3a980c9cbd547608a4e147a85ce9b7869ab837e639"
+          },
+          {
+            "path": "web/platform/pcb-placeholder.js",
+            "bytes": 1616,
+            "sha256": "70de8a90e80458ef5be1b3a3b828c6508b038d40e9c377810cbb6804d0fbd5ac"
+          },
+          {
+            "path": "web/platform/projected-texture.js",
+            "bytes": 1252,
+            "sha256": "e31f8403669e728a2092bac56bac8e01827a5f121c112b9012b3dbc0e1819b2a"
+          },
+          {
+            "path": "web/platform/model-scale.js",
+            "bytes": 5266,
+            "sha256": "e9cff05b4858258a766325ed7ab1505ed32a20150d287b3406477a9a14ce5f08"
+          },
+          {
+            "path": "web/platform/model-binary.js",
+            "bytes": 3498,
+            "sha256": "cdcf4739f4e567d56a9a8cab122e787c3390cedea305e026dceee0f9339ac4c2"
+          },
+          {
+            "path": "web/platform/geometry-transport.js",
+            "bytes": 1450,
+            "sha256": "0f3174ef0cc464ddeb5b556931a1b85007da6b19218af1709a2484bf0bcffea2"
+          },
+          {
+            "path": "web/platform/vendor/three.module.min.js",
+            "bytes": 338908,
+            "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+          }
+        ],
+        "userVisualScope": "Source-bound model andphysicalmouth observations plus retainedactualvisible/estimated limitations. Pin1, firmwareexecution or manufacturingcertification are separate scopes, not prerequisites for visualtaskcompletion."
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "a100-docs-recheck-20261203",
+        "a100-photo-0-recheck-20261203",
+        "a100-photo-1-recheck-20261203",
+        "a100-photo-2-recheck-20261203",
+        "a100-photo-3-recheck-20261203",
+        "a100-photo-4-recheck-20261203",
+        "a100-photo-5-recheck-20261203",
+        "a100-schematic-recheck-20261203",
+        "a100-dimensions-recheck-20261203",
+        "a100-dimensions-pdf-recheck-20261203"
+      ],
+      "method": "ComputeSHA256 andbytes of exactfixedcommit loaderfiles andeverymodel.artifacts reference, inheritingunchangedfiles onlyfrom coreaf68e1cf37f29044e2acef5416736e232f01037a pinnedM5material objects. Bindprojectderived observationmetadata to primarymanufacturer capture IDs; no derivedmodel insertedin rawassets.",
+      "uncertainty": "Cryptographicbyteidentity exact; numericgeometry/photo uncertainty remains in individualfrozen facts. No physicalmanufacturingtolerance or firmwareexecution measurement asserted."
+    }
+  ],
+  "revisions": [],
+  "sources": [
+    {
+      "id": "docs",
+      "title": "A100 official documentation",
+      "url": "https://docs.m5stack.com/en/products/sku/A100",
+      "resolvedUrl": "https://docs.m5stack.com/en/hat/Hat_CBack_Driver",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:31Z",
+      "mediaType": "text/html",
+      "bytes": 134760,
+      "sha256": "e77ccc014d73a74c749ca7b6cf188719c276c3c88df54a93cc48ddd687b65f4d",
+      "archiveName": "docs.html",
+      "kind": "product-doc",
+      "notes": "Raw HTML archive is research-local, not publicly mirrored or needed by frozen geometry rebuild. Original archiveName/URL/UTC/SHA/bytes identify unchanged acquired HTTP bytes, not a public local URL. documentation-evidence.json is an independently hashed derived complete-product-article excerpt, not HTTP bytes.\nPreserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"docs.html\"}"
+    },
+    {
+      "id": "shop",
+      "title": "A100 official product",
+      "url": "https://shop.m5stack.com/products/c-back-hat-with-servo-driver-stm32f0.js",
+      "resolvedUrl": "https://shop.m5stack.com/products/c-back-hat-with-servo-driver-stm32f0.js",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:35Z",
+      "mediaType": "text/javascript",
+      "bytes": 13837,
+      "sha256": "54a0806e45061115714a5f7afc908eba0a1c864a5fa369b274cad47890ead0f5",
+      "archiveName": "shop.json",
+      "kind": "shop-product",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"shop.json\"}"
+    },
+    {
+      "id": "photo-0",
+      "title": "A100 official photo 0",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_01.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_01.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:41Z",
+      "mediaType": "image/jpg",
+      "bytes": 279746,
+      "sha256": "5b675df56c582d2774b8f207da06f606fd8ec784b05a2177f2f5f25f61f33fe6",
+      "archiveName": "reference-photo-0.jpg",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-0.jpg\"}"
+    },
+    {
+      "id": "photo-1",
+      "title": "A100 official photo 1",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_02.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_02.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:41Z",
+      "mediaType": "image/jpg",
+      "bytes": 86168,
+      "sha256": "7e747d669730826217e7e8dc2bcfdcbbe715d02c6c912762589a73f6c934eb8c",
+      "archiveName": "reference-photo-1.jpg",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-1.jpg\"}"
+    },
+    {
+      "id": "photo-2",
+      "title": "A100 official photo 2",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-weight.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-weight.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:41Z",
+      "mediaType": "image/jpg",
+      "bytes": 225875,
+      "sha256": "834509d9c8ab24685d46a07ad788deb6b6f141a08b77121956ec9733d6b005ce",
+      "archiveName": "reference-photo-2.jpg",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-2.jpg\"}"
+    },
+    {
+      "id": "photo-3",
+      "title": "A100 official photo 3",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_03.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_03.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:42Z",
+      "mediaType": "image/webp",
+      "bytes": 28902,
+      "sha256": "57a7c6ee9841a91c49d24283d8fe68c1a2fc6ecc57b1ee6d6f84c042b5f0dc94",
+      "archiveName": "reference-photo-3.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-3.webp\"}"
+    },
+    {
+      "id": "photo-4",
+      "title": "A100 official photo 4",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_03.jpg",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_03.jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:45Z",
+      "mediaType": "image/jpg",
+      "bytes": 80766,
+      "sha256": "4ed1987d3e284cd71f1217a6d44a1ac451e08bd18923a974007a20c316fabcad",
+      "archiveName": "reference-photo-4.jpg",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-4.jpg\"}"
+    },
+    {
+      "id": "photo-5",
+      "title": "A100 official photo 5",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_05.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_05.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:43:47Z",
+      "mediaType": "image/webp",
+      "bytes": 36234,
+      "sha256": "f7b78893f0d3a7c722e0d4bb7e631c4b141746112d1f3c2f8a89d961290409e4",
+      "archiveName": "reference-photo-5.webp",
+      "kind": "product-photo",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"photo-5.webp\"}"
+    },
+    {
+      "id": "schematic",
+      "title": "A100 official schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_sch_01.webp",
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_sch_01.webp",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:48Z",
+      "mediaType": "image/webp",
+      "bytes": 137832,
+      "sha256": "38624912fb9135b9b6b37974f2d7311e75a49e5973e6544ee964d0aec3d97a4a",
+      "archiveName": "schematic.webp",
+      "kind": "schematic",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"schematic.webp\"}"
+    },
+    {
+      "id": "dimensions",
+      "title": "A100 official dimensions",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-hatcback_page_01.png",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-hatcback_page_01.png",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:52Z",
+      "mediaType": "image/jpg",
+      "bytes": 290297,
+      "sha256": "58736062d80c8ad66d3e0fc8178cd38c61acf7bbdeed607c4bb283639e9ba338",
+      "archiveName": "dimensions.png",
+      "kind": "dimension-drawing",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"dimensions.png\"}"
+    },
+    {
+      "id": "dimensions-pdf",
+      "title": "A100 official dimensions-pdf",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-11-26T11:45:58Z",
+      "mediaType": "application/pdf",
+      "bytes": 65567,
+      "sha256": "ce61b7249b1f29e2a1c6aee7dacb7162f2d8f83201dcaa677f09c9193755472d",
+      "archiveName": "dimensions-pdf.pdf",
+      "kind": "dimension-drawing",
+      "notes": "Preserved acquisition metadata: {\"acquisitionArchiveNameOriginal\": \"dimensions-pdf.pdf\"}"
+    },
+    {
+      "id": "a100-docs-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 docs primary-source recheck",
+      "kind": "product-doc",
+      "url": "https://docs.m5stack.com/en/products/sku/A100",
+      "archiveName": "a100-docs.html",
+      "attemptedAt": "2026-12-02T22:25:29.789181Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://docs.m5stack.com/en/hat/Hat_CBack_Driver",
+      "mediaType": "text/html",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.182572Z",
+      "sha256": "0cb34b9d9851ebfc1ab5f40e0a8d43d4b1cc9400f4a5ac136c40f711e6af7583",
+      "bytes": 154262,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-photo-0-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 photo-0 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_01.jpg",
+      "archiveName": "a100-photo-0.jpg",
+      "attemptedAt": "2026-12-02T22:25:29.789606Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_01.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.066655Z",
+      "sha256": "5b675df56c582d2774b8f207da06f606fd8ec784b05a2177f2f5f25f61f33fe6",
+      "bytes": 279746,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-photo-1-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 photo-1 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_02.jpg",
+      "archiveName": "a100-photo-1.jpg",
+      "attemptedAt": "2026-12-02T22:25:29.789657Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_02.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.000322Z",
+      "sha256": "7e747d669730826217e7e8dc2bcfdcbbe715d02c6c912762589a73f6c934eb8c",
+      "bytes": 86168,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-photo-2-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 photo-2 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-weight.jpg",
+      "archiveName": "a100-photo-2.jpg",
+      "attemptedAt": "2026-12-02T22:25:29.789705Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-weight.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.048176Z",
+      "sha256": "834509d9c8ab24685d46a07ad788deb6b6f141a08b77121956ec9733d6b005ce",
+      "bytes": 225875,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-photo-3-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 photo-3 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_03.webp",
+      "archiveName": "a100-photo-3.webp",
+      "attemptedAt": "2026-12-02T22:25:29.789747Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_03.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.307411Z",
+      "sha256": "57a7c6ee9841a91c49d24283d8fe68c1a2fc6ecc57b1ee6d6f84c042b5f0dc94",
+      "bytes": 28902,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-photo-4-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 photo-4 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_03.jpg",
+      "archiveName": "a100-photo-4.jpg",
+      "attemptedAt": "2026-12-02T22:25:30.000481Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100_Hat_CBack_Driver_main_pictures_03.jpg",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.231917Z",
+      "sha256": "4ed1987d3e284cd71f1217a6d44a1ac451e08bd18923a974007a20c316fabcad",
+      "bytes": 80766,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-photo-5-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 photo-5 primary-source recheck",
+      "kind": "product-photo",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_05.webp",
+      "archiveName": "a100-photo-5.webp",
+      "attemptedAt": "2026-12-02T22:25:30.048394Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_05.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.406366Z",
+      "sha256": "f7b78893f0d3a7c722e0d4bb7e631c4b141746112d1f3c2f8a89d961290409e4",
+      "bytes": 36234,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-schematic-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 schematic primary-source recheck",
+      "kind": "schematic",
+      "url": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_sch_01.webp",
+      "archiveName": "a100-schematic.webp",
+      "attemptedAt": "2026-12-02T22:25:30.051202Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://static-cdn.m5stack.com/resource/docs/products/hat/c_back_driver/c_back_driver_sch_01.webp",
+      "mediaType": "image/webp",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.433430Z",
+      "sha256": "38624912fb9135b9b6b37974f2d7311e75a49e5973e6544ee964d0aec3d97a4a",
+      "bytes": 137832,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-dimensions-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 dimensions primary-source recheck",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-hatcback_page_01.png",
+      "archiveName": "a100-dimensions.png",
+      "attemptedAt": "2026-12-02T22:25:30.066893Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-hatcback_page_01.png",
+      "mediaType": "image/jpg",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.303266Z",
+      "sha256": "58736062d80c8ad66d3e0fc8178cd38c61acf7bbdeed607c4bb283639e9ba338",
+      "bytes": 290297,
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "a100-dimensions-pdf-recheck-20261203",
+      "title": "Own M5StickC CBack Driver HAT A100 dimensions-pdf primary-source recheck",
+      "kind": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf",
+      "archiveName": "a100-dimensions-pdf.pdf",
+      "attemptedAt": "2026-12-02T22:25:30.182754Z",
+      "httpStatus": 200,
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf",
+      "mediaType": "application/pdf",
+      "status": "fetched",
+      "fetchedAt": "2026-12-02T22:25:30.381917Z",
+      "sha256": "ce61b7249b1f29e2a1c6aee7dacb7162f2d8f83201dcaa677f09c9193755472d",
+      "bytes": 65567,
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "assets": [
+    {
+      "id": "dimensions",
+      "sourceId": "dimensions",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/A100-hatcback_page_01.png"
+    },
+    {
+      "id": "dimensions-pdf",
+      "sourceId": "dimensions-pdf",
+      "role": "dimension-drawing",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/873/hatcback.pdf"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "pcb-layout",
+      "label": "TruePCBoutline/layout/stackup",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Partial UNKNOWN carrier; photoPCBprint doesnotestablish fullsourceCAD."
+    },
+    {
+      "id": "local-pin-fit",
+      "label": "Local3Dpin1/insertion/keyfit",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "No connectedanchors; schematicnets notmeasuredmatingpose."
+    },
+    {
+      "id": "guest-behavior",
+      "label": "Guestbehavior",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Source-backed visual-only preview."
+    },
+    {
+      "id": "cross-brand-power",
+      "label": "Cross-brand/aggregatepower acceptance",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "docs"
+      ],
+      "notes": "Perport supplydirection/pullups/logic/address andsourcehostmapping mustbeverified; no universalQwiic/Grove/Stick acceptance."
+    },
+    {
+      "id": "connector-hidden-joining-plane",
+      "label": "LEGO connector hidden receiver depth/material of rear center points",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "photo-0",
+        "photo-1",
+        "photo-3"
+      ],
+      "notes": "Visible depth estimated ±0.8mm; hidden interface/fastener shafts and material of rear center points unverified. Not a manufacturer CAD/fit model."
+    }
+  ],
+  "collectionNotes": [
+    "CBack Driver 主体有限预览；舵机电压直连 BAT，PortA 共用 I2C，PortB INPUT 同时连主机 G36。无舵机/GPIO行为。",
+    "A100 selected no-host state includes the detachable LEGO-compatible connector seen separately inphoto0 and fitted with empty small bores inphoto3. Raised front crossbar/annular bosses/step/ring ears reconstructed as separate mechanical assembly resource, no standalone consumable SKU. Two silver M2×5 heads appear in host-installed photo0/4 context, not added to no-host state; rear central points material/function unverified. Hidden receiver/join depth estimated ±0.8mm, not CAD/fit.",
+    "No target3DCAD; own boundedLhook/exposedboardframe from exacttarget23.74x49.12x21drawing/photos. Roundedshop23.7x49.2separate. Reject footeronlyvectorcycle as wholecase.",
+    "Source-backed visual-only, no guestI2C/UART/I2S/audio/motor/encoder/GPIO/PWM/LED/OLED behavior or hostinput/ledIndex; connectedanchors disabled.",
+    "Sourceelectricalnettables are separate from local3Dpin1/key/insertion/mating pose, allunverified; neitheruniversalStick norGrove/Qwiiccompatibility inferred.",
+    "Partialcarrier/truelayers/stackup/hiddenwires/components/assemblyremain UNKNOWN; staticvisiblegeometry doesnotestablishPCB CAD.",
+    "Drawing/photo-builtfeatures have boundedestimates, uncalibratedsourcecamera/color and no1:1/mechanicalfit acceptance. Shellcolor affects onlycase, notboard/metal/connector/paper/unlitlenses.",
+    "OriginalHTTPHTML andreceipt research-local unchanged; independentpublic productexcerpt, no unrelatedfooter/contactscript. Officialphotos/derivatives have no separatelyverifiedopenlicense, not relicensedMIT.",
+    "ActualThree/CPU/offlinebytechecks do not establishbrowser/WebGL/firmware/physicalbehavior. Pureloosecable/screw/hexkey/mechanicalLEGOconsumables excludedstandalone; fittedfunctionalportsretained.",
+    "ServopowerdirectBAT, notregulated5V; board15mA notservoaggregatebudget. PortApassiveI2C sharesaddressspace; PortBINPUT sharedhostG36 andMCUPA5.",
+    "Mainframe/hookreconstructionnotmanufacturerCAD; sourcePCBimage notprintedontoplastic. No servosincluded, optionalStickhostincontextphotos notmodeled."
+  ]
+}
