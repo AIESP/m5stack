@@ -4,11 +4,11 @@
   "catalogId": "m5stack-corep4x",
   "kind": "product",
   "title": "M5Stack CoreP4X · C157",
-  "summary": "ESP32-P4NRW32X、16MB Flash/32MB PSRAM，2.64英寸480×480 ST7102/CST3530、双MIC/音频、LAN与USB。提供自身来源估算3D外观；CoreP4X运行板型尚未适配。",
+  "summary": "ESP32-P4NRW32X、16MB Flash/32MB PSRAM，2.64英寸480×480 ST7102/CST3530、双MIC/音频、LAN与USB。提供官方STL壳体与来源估计器件的3D外观；CoreP4X运行板型尚未适配。",
   "summarySourceIds": [
     "official-docs"
   ],
-  "updatedAt": "2026-12-02T17:54:06.641101Z",
+  "updatedAt": "2026-12-04T14:10:36.582931Z",
   "hardwareRevision": "unspecified; schematic20261112 / Stamp-P4X V1.0",
   "identity": {
     "sku": "C157",
@@ -652,50 +652,74 @@
     },
     {
       "id": "body-size-unknown",
-      "label": "机身官方尺寸",
-      "value": null,
-      "basis": "unknown",
+      "label": "机身官方名义尺寸（替代2026-12-02旧WIP观察）",
+      "value": {
+        "nominalMm": [
+          54,
+          54,
+          23.5
+        ],
+        "cornerRadiusMm": 5,
+        "manufacturingToleranceMm": null,
+        "supersededObservation": {
+          "sourceId": "official-docs",
+          "fetchedAt": "2026-12-02T17:45:22.712340Z",
+          "sha256": "48ff385437d2dfbb2455b67d9d73e3be8095562d335c54456f5c763f4008d268",
+          "body": "Product Size=Work in progress"
+        }
+      },
+      "basis": "official",
       "sourceIds": [
-        "official-docs"
+        "official-corep4x-size",
+        "official-corep4x-current-doc"
       ],
-      "reason": "官方Product Size=Work in progress; package values are a separate row."
+      "notes": "PDF是一页二维尺寸图，不是原生3D CAD；官网Product Size与PDF54×54×23.5一致，包装尺寸另计。原ID保留以便追踪旧事实。"
     },
     {
       "id": "estimated-appearance",
       "label": "估算外观/屏壳关系",
       "value": {
-        "bodyEstimateMm": [
-          58,
-          58,
-          23
+        "bodyNominalMm": [
+          54,
+          54,
+          23.5
         ],
-        "broadEstimateBoundsMm": [
-          6,
-          6,
-          5
+        "cornerRadiusMm": 5,
+        "manufacturingToleranceMm": null,
+        "conditionalFrontContoursMm": [
+          50.1,
+          43.2
         ],
-        "AAFromNominalDiagonalMm": [
-          47.41575231924512,
-          47.41575231924512
-        ],
-        "AAUncertaintyMm": 1.2,
-        "frameTopZMm": 11.5,
-        "glassTopZMm": 11.25,
-        "AASurfaceZMm": 11.26,
-        "glassFrameOverlapPerSideMm": 0.1,
+        "electricalAAConfirmed": false,
+        "officialDiagonalInches": 2.64,
+        "sideFromDiagonalMm": 47.41575231924512,
+        "frameTopZMm": 11.75,
+        "glassTopZMm": 11.5,
+        "visibleCarrierZMm": 11.51,
+        "glassFrameOverlapPerSideMm": 0,
         "screenRecessMm": 0.24,
-        "modelSha256": "403f1178d25e5857e8c420bb755f2e486f1298bcfaabeed0eb6d24064a8cfb1c",
-        "geometrySha256": "8f07ddfbb076c448416b46094a6c2b72c3704bd815b4a3dfe59f94e37e120086"
+        "modelSha256": "33de18513424ab18a970514a4d55f00567696de878b82c9232ddd3d7bc279842",
+        "geometrySha256": "71d655329e530cc5c781ca748536cb4abf1de287f2805ae73bd1672d76b630f5",
+        "sourceViewTransformsSha256": "8fb697131a73deb7f1a9001e8e4909dbcb00325e643abbe01149ccdf19b013b4",
+        "sourceFrameDeltaSha256": "71d0ab0c34bba126605dc3f18c1ac7a2cd936b9a8c27e54a950bb95a9af453b4",
+        "actualPcbInstalledDatum": null,
+        "nativeCadBindingSha256": "03f3569d66da07fcb045f42ced0fa8ea4619031ac7cdc825577df3284909862e",
+        "nativeStructuralLogicalParts": 10,
+        "retainedEstimatedNativeParts": 59,
+        "nativeFrontOpeningMm": 50.10000038146973
       },
       "basis": "image-measurement",
       "sourceIds": [
         "official-docs",
         "official-front-photo",
-        "official-weight-photo"
+        "official-weight-photo",
+        "official-corep4x-size",
+        "official-corep4x-current-doc",
+        "official-corep4x-stl"
       ],
-      "method": "Own-SKU official front/weight photographs and user-supplied annotated view constrain proportions and visible port sides. 2.64-inch nominal square display diagonal supplies a bounded display-AA assumption. Body58×58×23mm is a broad photographic modeling estimate, not the 70×68×27mm package dimensions. No sibling CAD is rescaled.",
-      "uncertainty": "Author-selected broad modeling bounds, not manufacturing tolerance/statistical confidence. AA from nominal diagonal ±1.2mm per side; actual enclosure measurements, hidden faces and port depths unknown.",
-      "notes": "Additional private user reference and its actual SHA are in model provenance/source plan. That local image is not a fabricated official HTTP record."
+      "method": "Native C157 enclosure STL from exact M5_Hardware commit; assembled island only, exploded duplicates excluded. One rigid Rz90deg/translation baked into10 logical shell surfaces, scale1. Other59 native parts and UNKNOWN PCB remain source-view/photo estimates.",
+      "uncertainty": "STL has no unit field; mm interpretation independently matches54×54×23.5 PDF. Structural CAD positions are native nominal, not manufacturing tolerances.59 component meshes/PCB datum, glass thickness, electrical AA and contact depth remain estimates.",
+      "notes": "Shape43.2 and50.1 outlines are not labelled AA/CG. The carrier interpretation is conditional;2.64in predicts47.415752mm square, differing by4.215752mm/side. Existing480×480/full-frame UV and board=null remain unchanged."
     },
     {
       "id": "runtime-scope",
@@ -839,6 +863,341 @@
         "factory-partitions",
         "factory-components__m5_corep4_component__m5_corep4_pinmap.h"
       ]
+    },
+    {
+      "id": "dimensioned-port-extents",
+      "label": "官方二维图标注的外部开口/键帽尺寸",
+      "value": {
+        "usbDebugMm": [
+          9.04,
+          3.26
+        ],
+        "portAMm": [
+          10.2,
+          5.23
+        ],
+        "lanMm": [
+          16.3,
+          11.55
+        ],
+        "usbCHostMm": [
+          9.05,
+          3.27
+        ],
+        "powerCapMm": [
+          5.4,
+          7.52
+        ],
+        "mountPitchMm": [
+          44.5,
+          44
+        ],
+        "mountThread": "4-M3铜螺母"
+      },
+      "basis": "official",
+      "sourceIds": [
+        "official-corep4x-size"
+      ],
+      "notes": "二维投影外轮廓尺寸；不是触点面、插深、孔公差或插合许可。USB-A和TF的未标注尺寸仍为估计。"
+    },
+    {
+      "id": "source-view-face-topology",
+      "label": "同SKU逐视图基底与相对面",
+      "value": {
+        "faces": {
+          "debugGrove": "-Y",
+          "lanUsbA": "+X",
+          "hostTfMicIr": "-X",
+          "blankM5Logo": "+Y",
+          "internalComponentSide": "-Z"
+        },
+        "oppositePairs": [
+          [
+            "LAN/USB-A",
+            "Host/TF"
+          ],
+          [
+            "Debug/Grove",
+            "blank/M5-logo"
+          ]
+        ],
+        "hostUsbCenterZMm": -2.475,
+        "hostUsbFormula": "11.75-12.59-3.27/2=-2.475",
+        "pcbInstalledDatum": "UNKNOWN",
+        "providedLocalPhoto": {
+          "sha256": "f51e737aa852591f95ef495a1e6747398877eb13e6f57a14e537cf43da7266fd",
+          "bytes": 2409820,
+          "origin": "user-provided image; no invented HTTP URL/fetch time"
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-corep4x-size",
+        "official-front-photo"
+      ],
+      "method": "Identify display band independently in each projection; verify same-SKU front and dismantled/Host photos; use explicit orthonormal R/Up/N frames, not paper-up as a global axis.",
+      "uncertainty": "Opposite-face topology and labelled USB planar derivation supported; unlabelled XY coordinates/hidden geometry remain estimates. No manufacturing or installed PCB datum claim.",
+      "notes": "Previous private8ec2/062a/85a8 candidate failed source-view orientation; retained as rejected negative example, never current accepted evidence."
+    },
+    {
+      "id": "internal-underside-projection",
+      "label": "内部六接口的底面方位与估计投影",
+      "value": {
+        "connectors": [
+          {
+            "id": "m5-bus",
+            "sourceFrame": "pcb-underside",
+            "projectedCenterMm": [
+              -19.15,
+              0
+            ],
+            "worldXYMm": [
+              0,
+              19.15
+            ],
+            "sizeXYMm": [
+              38.7,
+              4.88
+            ],
+            "tangent": [
+              1,
+              0,
+              0
+            ],
+            "faceRelative": "Next to blank/M5-logo +Y face, opposite Debug/Grove",
+            "basis": "Label19.15 from body centerline to housing center;5.41 from body left to housing left gives width2*(27-5.41-19.15)=4.88.7.65 identifies housing upper edge; length38.7 assumes symmetric end margins from projected outline.2.54 row pitch directly labelled.",
+            "xyUncertaintyMm": 0.8
+          },
+          {
+            "id": "usb-breakout",
+            "sourceFrame": "pcb-underside",
+            "projectedCenterMm": [
+              21.2,
+              7
+            ],
+            "worldXYMm": [
+              -7,
+              -21.2
+            ],
+            "sizeXYMm": [
+              4,
+              6
+            ],
+            "tangent": [
+              0,
+              -1,
+              0
+            ],
+            "faceRelative": "Debug/Grove -Y edge, toward Host -X end",
+            "basis": "Four-cavity connector identified by same-SKU annotated dismantled photo; PDF rectangle around crop x680/y535 in body x192..739,y333..878. Pixel-normalized position estimate, not PCB CAD.",
+            "xyUncertaintyMm": 1.5
+          },
+          {
+            "id": "battery",
+            "sourceFrame": "pcb-underside",
+            "projectedCenterMm": [
+              20.8,
+              -7
+            ],
+            "worldXYMm": [
+              7,
+              -20.8
+            ],
+            "sizeXYMm": [
+              3.5,
+              4
+            ],
+            "tangent": [
+              0,
+              -1,
+              0
+            ],
+            "faceRelative": "Debug/Grove -Y edge, toward LAN +X end",
+            "basis": "Two-cavity socket identified in same-SKU photograph below Debug USB and before Grove; PDF rectangle near x675/y676. No battery installed.",
+            "xyUncertaintyMm": 1.5
+          },
+          {
+            "id": "poe-power",
+            "sourceFrame": "pcb-underside",
+            "projectedCenterMm": [
+              -23.5,
+              -12.5
+            ],
+            "worldXYMm": [
+              12.5,
+              23.5
+            ],
+            "sizeXYMm": [
+              8.5,
+              2.6
+            ],
+            "tangent": [
+              1,
+              0,
+              0
+            ],
+            "faceRelative": "Blank/M5-logo +Y edge, toward LAN +X end, beside lower M5-Bus",
+            "basis": "Annotated BASE PWRCom PoE arrow ends at white six-cavity strip beside M5-Bus, not at LAN/USB-A front edge. PDF thin six-position strip near x227/y732; projected center/size estimates. Does not install PoE module.",
+            "xyUncertaintyMm": 1.5
+          },
+          {
+            "id": "wifi-btb",
+            "sourceFrame": "pcb-underside",
+            "projectedCenterMm": [
+              8.5,
+              5
+            ],
+            "worldXYMm": [
+              -5,
+              -8.5
+            ],
+            "sizeXYMm": [
+              9,
+              2
+            ],
+            "tangent": [
+              1,
+              0,
+              0
+            ],
+            "faceRelative": "Interior Stamp-P4X side toward Debug edge; long axis toward Host/LAN",
+            "basis": "Same-SKU Wi-Fi EXPANSION inset points to long vertical socket on Stamp-P4X edge. PDF long fine-pitch vertical feature around x551/y558, distinct from horizontal CSI socket. Optional A172 not installed.",
+            "xyUncertaintyMm": 1.5
+          },
+          {
+            "id": "mipi-csi",
+            "sourceFrame": "pcb-underside",
+            "projectedCenterMm": [
+              5.6,
+              -2.8
+            ],
+            "worldXYMm": [
+              2.8,
+              -5.6
+            ],
+            "sizeXYMm": [
+              2,
+              9
+            ],
+            "tangent": [
+              0,
+              -1,
+              0
+            ],
+            "faceRelative": "Interior Stamp-P4X lower edge toward LAN, adjacent to Debug side",
+            "basis": "Same-SKU MIPI CSI arrow identifies horizontal fine-pitch socket near PDF x522.5/y633.5. Separate from vertical Wi-Fi socket. No camera installed.",
+            "xyUncertaintyMm": 1.5
+          }
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "placeholderCenterMm": [
+          0,
+          0,
+          0
+        ],
+        "placeholderDimensionsMm": [
+          50,
+          50,
+          1.1
+        ],
+        "actualInstalledDatum": null,
+        "absoluteHeightStatus": "UNKNOWN",
+        "providedLocalPhoto": {
+          "sha256": "f51e737aa852591f95ef495a1e6747398877eb13e6f57a14e537cf43da7266fd",
+          "bytes": 2409820,
+          "origin": "user-provided image; no invented HTTP URL/fetch time"
+        }
+      },
+      "basis": "image-measurement",
+      "sourceIds": [
+        "official-corep4x-size"
+      ],
+      "method": "Map each identified connector independently from underside R=-Y/Up=-X and same-SKU annotated dismantled photograph. Preserve PCB placeholder, stable IDs and board rigid body; do not globally rotate legacy layout.",
+      "uncertainty": "M5-Bus center/edges partly dimensioned; other XY/size estimates ±1.5mm. Negative Z signifies base-facing openings; absolute Z magnitudes inherited modeling assumptions, not measured stackup. Local keyed pin1/contact depth still unknown.",
+      "notes": "User image actual SHA is in provenance; not given an invented HTTP timestamp. Physical/electrical mating remains disabled."
+    },
+    {
+      "id": "native-enclosure-cad",
+      "label": "官方原生壳体STL接入范围",
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "official-corep4x-stl"
+      ],
+      "value": {
+        "commit": "99e69e112c7a01adad03a2b63edadb4ef439b10d",
+        "gitBlobSha1": "3a23a423a44d8ee0857da515a5b1c7de584cb999",
+        "rawSha256": "050de2b1b9825abcbb556d26cbda8f9cd9435a4c89713f5b5161fd09b538c853",
+        "rawTriangles": 21612,
+        "topologyIslands": 4,
+        "selectedNativeTriangles": 10806,
+        "excludedExplodedDuplicateTriangles": 10806,
+        "nativePieces": 3,
+        "logicalModelSurfaceIds": 10,
+        "retainedEstimatedParts": 59,
+        "completeAssembly": false,
+        "transform": {
+          "scale": 1,
+          "rotationRowMajor": [
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "rawAssemblyCenter": [
+            40.63154745101929,
+            35.70581388473511,
+            -10.850000202655792
+          ],
+          "translationModelMm": [
+            35.70581388473511,
+            -40.63154745101929,
+            10.850000202655792
+          ]
+        }
+      },
+      "method": "Binary STL parse plus topology/duplicate matching; use assembled coordinates once. One rigid scale1 transform, no global346mm normalization.10 legacy surface IDs are logical partitions, not manufacturer BOM.",
+      "notes": "59 old component position/normal buffers and17 observation anchors retained exactly from source-view successor. No PCB CAD, installed datum or firmware-board capability inferred."
+    },
+    {
+      "id": "native-front-opening-and-ledges",
+      "label": "原生前框开口与接口后方台阶",
+      "basis": "cad-measurement",
+      "sourceIds": [
+        "official-corep4x-stl"
+      ],
+      "value": {
+        "topOpeningMm": 50.10000038146973,
+        "topOuterLoopMm": [
+          51.99999713897705,
+          52.000000953674316
+        ],
+        "bodyNominalMm": [
+          54,
+          54,
+          23.5
+        ],
+        "glassNominalEdgeOverlapMm": 0,
+        "shellDepthSamples": 30,
+        "samplesHittingNativeInternalLedges": 4,
+        "physicalMatingAccepted": false
+      },
+      "method": "Boundary loops on native front top plane and30 independent same-SKU port depth probes in transformed native shell.",
+      "notes": "Four depth probes hit native LAN/USB-A ledges behind the mouth. Preserve source CAD; do not cut/hide it to force a clearance pass. Source does not identify electrical AA or glass thickness."
     }
   ],
   "revisions": [],
@@ -1190,44 +1549,108 @@
       "mediaType": "application/octet-stream",
       "archiveName": "xiaozhi-release-zip.body",
       "notes": "Raw HTTP body privately archived under firmware-investigation/raw/xiaozhi-release-zip.body; firmware binary is for source/layout audit only, not mirrored into site or Git. Full resolved URL contains an expiring publisher-signed query and is retained only in the original private HTTP receipt; omitted from this public candidate."
+    },
+    {
+      "id": "official-corep4x-size",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157-CoreP4X_model_size.pdf",
+      "attemptedAt": "2026-12-04T07:51:42.930394Z",
+      "status": "fetched",
+      "resolvedUrl": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157-CoreP4X_model_size.pdf",
+      "httpStatus": 200,
+      "fetchedAt": "2026-12-04T07:51:43.223450Z",
+      "bytes": 451770,
+      "sha256": "92ff8d93ac0a96b50fd3582181fa43959164a64f8a6e4b9b4c37bca183b1e16f",
+      "mediaType": "application/pdf",
+      "archiveName": "C157-CoreP4X_model_size.pdf",
+      "title": "M5Stack C157 CoreP4X model-size 2D dimensioned drawing, one page, UNIT:mm",
+      "kind": "manufacturer-document",
+      "notes": "Publisher source reference. A 2D PDF drawing is not native 3D CAD; fetch UTC is not a product release date."
+    },
+    {
+      "id": "official-corep4x-current-doc",
+      "url": "https://docs.m5stack.com/en/core/CoreP4X",
+      "attemptedAt": "2026-12-04T07:51:43.223626Z",
+      "status": "fetched",
+      "resolvedUrl": "https://docs.m5stack.com/en/core/CoreP4X",
+      "httpStatus": 200,
+      "fetchedAt": "2026-12-04T07:51:43.510231Z",
+      "bytes": 178330,
+      "sha256": "940f1a3d00f88bb5d37037fe30a0caef36a13b6864a6d557bef5f84e7e81458d",
+      "mediaType": "text/html; charset=UTF-8",
+      "archiveName": "official-corep4x-current.html",
+      "title": "M5Stack CoreP4X current product page, Product Size54×54×23.5mm",
+      "kind": "manufacturer-document",
+      "notes": "Publisher source reference. A 2D PDF drawing is not native 3D CAD; fetch UTC is not a product release date."
+    },
+    {
+      "id": "official-corep4x-stl",
+      "title": "Official C157 CoreP4X native enclosure STL (assembled plus exploded duplicate display)",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/99e69e112c7a01adad03a2b63edadb4ef439b10d/Products/C157_CoreP4X/Structures/CoreP4X.stl",
+      "resolvedUrl": "https://raw.githubusercontent.com/m5stack/M5_Hardware/99e69e112c7a01adad03a2b63edadb4ef439b10d/Products/C157_CoreP4X/Structures/CoreP4X.stl",
+      "attemptedAt": "2026-12-04T13:56:54.148867Z",
+      "fetchedAt": "2026-12-04T13:56:54.883845Z",
+      "status": "fetched",
+      "httpStatus": 200,
+      "bytes": 1080684,
+      "sha256": "050de2b1b9825abcbb556d26cbda8f9cd9435a4c89713f5b5161fd09b538c853",
+      "mediaType": "application/octet-stream",
+      "archiveName": "CoreP4X.stl",
+      "kind": "manufacturer-cad",
+      "notes": "Directory metadata acquired before binary GET; GitHub connector rejected non-UTF8 binary, so exact-commit raw fallback. Raw Git blob verified, no scale assumption. Exact git blob3a23a423a44d8ee0857da515a5b1c7de584cb999; commit99e69e112c7a01adad03a2b63edadb4ef439b10d."
     }
   ],
   "assets": [
     {
       "id": "model",
-      "sourceId": "official-front-photo",
-      "role": "source-photo-estimated-model",
-      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157_CoreP4X_PWR_button.png",
+      "sourceId": "official-corep4x-size",
+      "role": "2d-drawing-photo-reconstruction-partial",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157-CoreP4X_model_size.pdf",
       "localUrl": "./assets/m5stack-corep4x/model.json"
     },
     {
       "id": "model-plan",
-      "sourceId": "official-front-photo",
+      "sourceId": "official-corep4x-size",
       "role": "reconstruction-plan",
-      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157_CoreP4X_PWR_button.png",
+      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/C157-CoreP4X_model_size.pdf",
       "localUrl": "./assets/m5stack-corep4x/model-plan.json"
+    },
+    {
+      "id": "native-stl-source",
+      "sourceId": "official-corep4x-stl",
+      "role": "original-manufacturer-enclosure-stl",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/99e69e112c7a01adad03a2b63edadb4ef439b10d/Products/C157_CoreP4X/Structures/CoreP4X.stl",
+      "localUrl": "./assets/m5stack-corep4x/source-native-CoreP4X.stl"
+    },
+    {
+      "id": "native-cad-binding",
+      "sourceId": "official-corep4x-stl",
+      "role": "native-triangle-traceability",
+      "url": "https://raw.githubusercontent.com/m5stack/M5_Hardware/99e69e112c7a01adad03a2b63edadb4ef439b10d/Products/C157_CoreP4X/Structures/CoreP4X.stl",
+      "localUrl": "./assets/m5stack-corep4x/native-cad-binding.json"
     }
   ],
   "unknowns": [
     {
       "id": "unknown-1",
-      "label": "Actual enclosure dimensions, unit manufacturing tolerance and hidden surface geometry",
+      "label": "制造公差、隐藏表面与屏幕轮廓身份",
       "value": null,
       "basis": "unknown",
       "sourceIds": [
-        "official-docs"
+        "official-corep4x-size",
+        "official-corep4x-current-doc"
       ],
-      "reason": "Actual enclosure dimensions, unit manufacturing tolerance and hidden surface geometry."
+      "reason": "Published nominal body size is now known. Manufacturing tolerances, hidden geometry,50.1/43.2mm contour identities and conflict with2.64in electrical-AA interpretation remain unresolved."
     },
     {
       "id": "unknown-2",
-      "label": "PCB layout/stackup/components coordinates; fixed M5_Hardware scan found no matching C157/Stamp-P4X C",
+      "label": "实际PCB层叠与器件安装仍未知",
       "value": null,
       "basis": "unknown",
       "sourceIds": [
-        "official-docs"
+        "official-corep4x-stl",
+        "official-corep4x-size"
       ],
-      "reason": "PCB layout/stackup/components coordinates; fixed M5_Hardware scan found no matching C157/Stamp-P4X CAD."
+      "reason": "Official native STL contains three enclosure shells, no PCB or installed connector bodies. Existing PCB datum/stackup/heights and most component envelopes remain source-view/photo estimates."
     },
     {
       "id": "unknown-3",
@@ -1268,12 +1691,35 @@
         "official-docs"
       ],
       "reason": "No exact CoreP4X board runtime, DSI/PM1/IOE1/CST3530/SD/audio/network emulation or real hardware validation claimed."
+    },
+    {
+      "id": "screen-contour-identity-conflict",
+      "label": "43.2mm轮廓与2.64英寸标称值的身份冲突",
+      "value": null,
+      "basis": "unknown",
+      "sourceIds": [
+        "official-corep4x-size",
+        "official-corep4x-current-doc"
+      ],
+      "reason": "The drawing labels43.2mm square without AA/CG identity;2.64in square implies47.415752mm side. Candidate renders43.2mm only as a conditional visible contour, with no electrical or optical certification."
+    },
+    {
+      "id": "native-shell-complete-assembly-gap",
+      "label": "壳体CAD不等于整机装配或插合通过",
+      "basis": "unknown",
+      "value": null,
+      "sourceIds": [
+        "official-corep4x-stl"
+      ],
+      "reason": "STL is enclosure-only with assembled/exploded duplication, four native depth-probe ledges, unknown glass clearance/AA identity and no PCB/component CAD. No physical insertion, real hardware or guest acceptance."
     }
   ],
   "collectionNotes": [
     "Sources are individually UTC/SHA bound; user-provided local annotated image has no invented URL/fetched timestamp and is retained as model provenance/private fixed source plan.",
     "Publicly downloadable manufacturer photographs remain third-party references, no screen photo texture or implied MIT relicensing.",
     "Independent新增1role：products728→729/accessories299 unchanged；既有1027scope不重写，未来总scope1028；本次非全1028验收。",
-    "完整UIFlow2与小智镜像仅私有调查核验，不镜像至材料或站点；两者均P4 revision>=3.0。GitHubUIFlow2与M5Burner同v2.5.5不同构建；验证码失败不伪装404/缺启动布局。"
+    "完整UIFlow2与小智镜像仅私有调查核验，不镜像至材料或站点；两者均P4 revision>=3.0。GitHubUIFlow2与M5Burner同v2.5.5不同构建；验证码失败不伪装404/缺启动布局。",
+    "2026-12-04名义尺寸更正取代旧Product Size WIP；官方二维PDF与现官网逐源保留UTC/hash。此包仅source/model/knowledge/doc，未改变wafer、ROM、固件、runtime、引脚或板级兼容结论。catalog.model.type的manufacturer-cad为既有JSON加载器标识，实际来源由provenance明确为二维图重建；不是厂家3D CAD。",
+    "2026-12-04官方C157 STL补充：原始单位字段为空，以独立PDF名义尺寸验证mm；装配岛与三个分开展示壳件完全对应，排除重复展示。只更新壳体来源，维持P4rev3.2用户目标、board=null及无guest验证。"
   ]
 }
