@@ -1,4 +1,4 @@
 # M5Stack controllers
 
-130 current catalog entries. This directory is reserved even when empty.
+132 current catalog entries. This directory is reserved even when empty.
 Catalog role is preserved; presence here does not establish firmware or physical compatibility.
